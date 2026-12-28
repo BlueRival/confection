@@ -24,7 +24,7 @@ const roomFor = (n: number): number => n * LINE + 2 * PAD - 4;
  * @part legend - The groups, each with its total.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  */
 @Component({
   tag: 'cf-treemap',

@@ -27,7 +27,7 @@
 - 1.4.11 Non-text contrast: each phase color has at least 3:1 contrast with the surface in both modes, and the bar outline carries the bar edge.
 - 2.1.1 Keyboard: every task can be read with the arrow keys.
 - 2.4.7 Focus visible: the plot shows the focus ring.
-- 2.5.8 Target size (minimum): the table disclosure is at least 24 px tall. Rows are read by hover and focus only.
+- 2.5.8 Target size (minimum): the line that opens the data table is at least 24 px tall. Rows are read by hover and focus only.
 - 4.1.3 Status messages: the live region announces each task reading.
 - ARIA pattern: None. The plot is a `group` with a name, and the live region announces readings.
 

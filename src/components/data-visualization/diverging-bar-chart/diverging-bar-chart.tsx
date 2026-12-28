@@ -23,7 +23,7 @@ import type { TextKey } from '../../../shared/language/english';
  * @part legend - The key to increase and decrease.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  */
 @Component({
   tag: 'cf-diverging-bar-chart',

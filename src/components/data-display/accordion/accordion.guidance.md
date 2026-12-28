@@ -7,7 +7,7 @@
 ## When not to use
 
 - Every reader needs the content: show it on the page.
-- A single section hides one extra detail: use `disclosure`.
+- A single section hides one extra detail: use `details`.
 - The content is a set of steps: use `stepper` or an `ordered-list`.
 - The sections are peers that people switch between: use `tabs`.
 - A form step hides required fields: show the fields. Hidden required fields cause errors that people cannot see.
@@ -33,7 +33,7 @@
 
 ## Related items
 
-- `disclosure`: one section that opens.
+- `details`: one section that opens.
 - `tabs`: peer sections that replace each other.
 - `heading`: the level of the headings above and inside the accordion.
 - `paragraph`, `unordered-list`, `table`: content inside a section.

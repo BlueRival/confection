@@ -13,7 +13,7 @@ import { CfScatterPlotBase } from '../../../shared/scatter-plot/scatter-plot-bas
  * @part legend - The legend of 2 or more groups.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  * @part reference-line - A reference line.
  * @part annotation - An annotation.
  */

@@ -8,7 +8,7 @@
 
 - Text that everyone needs: show it.
 - An accessible name for a control that has a visible label: use the label.
-- Text that opens and closes: use `disclosure`. Nothing makes hidden text visible.
+- Text that opens and closes: use `details`. Nothing makes hidden text visible.
 
 ## Content rules
 

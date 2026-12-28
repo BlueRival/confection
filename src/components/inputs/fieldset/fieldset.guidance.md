@@ -8,7 +8,7 @@
 
 - Fields are related only by topic. Use a heading, such as `section-heading`, and separate fields.
 - A group of radio buttons or checkboxes. Use `radio-group` or `checkbox-group`.
-- A group that the user collapses or expands. Use `disclosure` or `accordion`.
+- A group that the user collapses or expands. Use `details` or `accordion`.
 - A group of unrelated buttons. Use `button-group`.
 
 ## Content rules

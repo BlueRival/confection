@@ -74,7 +74,7 @@ const DEFAULTS = { tracks: [] as MediaTrack[], chapters: [] as MediaChapter[], q
     '../../actions/button/button.css',
     '../../actions/link/link.css',
     '../../content/heading/heading.css',
-    '../../data-display/disclosure/disclosure.css',
+    '../../data-display/details/details.css',
     '../../inputs/slider/slider.css',
     '../../text-styles/caption-text/caption-text.css',
     'media-player.css',
@@ -565,8 +565,8 @@ export class CfMediaPlayer {
         </a>
       ) : null,
       this.slots.has('transcript') ? (
-        <details part="transcript" class="cf-disclosure">
-          <summary class="cf-disclosure__summary cf-media-player__summary">
+        <details part="transcript" class="cf-details">
+          <summary class="cf-details__summary cf-media-player__summary">
             <Icon name="document" class="cf-media-player__transcript-icon" />
             {this.say('transcript')}
           </summary>

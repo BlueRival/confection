@@ -1,6 +1,6 @@
-/* Implements components/disclosure/spec.md, spec version 0.1.0. */
+/* Implements components/details/spec.md, spec version 0.1.0. */
 @layer cf.elements {
-  .cf-disclosure {
+  .cf-details {
     display: block;
     color: var(--cf-color-text-primary);
     font-family: var(--cf-type-body-md-font-family);
@@ -9,7 +9,7 @@
     line-height: var(--cf-type-body-md-line-height);
   }
 
-  .cf-disclosure__summary {
+  .cf-details__summary {
     display: inline-flex;
     align-items: center;
     gap: var(--cf-space-100);
@@ -28,35 +28,35 @@
     transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .cf-disclosure__summary::-webkit-details-marker {
+  .cf-details__summary::-webkit-details-marker {
     display: none;
   }
 
-  .cf-disclosure__summary:hover {
+  .cf-details__summary:hover {
     background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent);
   }
 
-  .cf-disclosure__summary:active {
+  .cf-details__summary:active {
     background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-pressed) * 100%), transparent);
   }
 
-  .cf-disclosure__summary:focus-visible {
+  .cf-details__summary:focus-visible {
     outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
     outline-offset: var(--cf-focus-ring-offset);
   }
 
-  .cf-disclosure__icon {
+  .cf-details__icon {
     inline-size: 1.25em;
     block-size: 1.25em;
     flex: none;
     transition: transform var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .cf-disclosure[open] .cf-disclosure__icon {
+  .cf-details[open] .cf-details__icon {
     transform: rotate(0.5turn);
   }
 
-  .cf-disclosure__content {
+  .cf-details__content {
     display: flex;
     flex-direction: column;
     gap: var(--cf-space-150);
@@ -66,17 +66,17 @@
   }
 
   /* Text with a link or a bold word in it stays one sentence. In a column each piece would take a row of its own. */
-  .cf-disclosure__content--text {
+  .cf-details__content--text {
     display: block;
   }
 
-  .cf-disclosure--boxed {
+  .cf-details--boxed {
     border: var(--cf-border-width-thin) solid var(--cf-color-border-default);
     border-radius: var(--cf-radius-container);
     background: var(--cf-color-background-surface-subtle);
   }
 
-  .cf-disclosure--boxed .cf-disclosure__summary {
+  .cf-details--boxed .cf-details__summary {
     display: flex;
     inline-size: 100%;
     min-block-size: var(--cf-size-control-lg);
@@ -85,18 +85,18 @@
     justify-content: space-between;
   }
 
-  .cf-disclosure--boxed .cf-disclosure__content {
+  .cf-details--boxed .cf-details__content {
     margin-inline-start: 0;
     padding: 0 var(--cf-space-250) var(--cf-space-250);
     border-inline-start: 0;
   }
 
   /* The animated form opens and closes the content over a block size transition. */
-  .cf-disclosure--animated {
+  .cf-details--animated {
     interpolate-size: allow-keywords;
   }
 
-  .cf-disclosure--animated::details-content {
+  .cf-details--animated::details-content {
     block-size: 0;
     overflow: clip;
     transition:
@@ -104,12 +104,12 @@
       content-visibility var(--cf-motion-duration-moderate) var(--cf-motion-easing-standard) allow-discrete;
   }
 
-  .cf-disclosure--animated[open]::details-content {
+  .cf-details--animated[open]::details-content {
     block-size: auto;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .cf-disclosure--animated::details-content {
+    .cf-details--animated::details-content {
       transition: none;
     }
   }

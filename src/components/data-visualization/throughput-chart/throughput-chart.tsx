@@ -21,7 +21,7 @@ import type { Printable } from '../../../shared/printable';
  * @part plot - The focusable plot area.
  * @part annotation - A note at a mark.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  */
 @Component({
   tag: 'cf-throughput-chart',

@@ -14,7 +14,7 @@ import type { TextKey } from '../../../shared/language/english';
  * @part reference-line - A reference line.
  * @part annotation - An annotation.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  */
 @Component({
   tag: 'cf-area-chart',

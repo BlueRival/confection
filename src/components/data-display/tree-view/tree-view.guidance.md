@@ -33,5 +33,5 @@
 
 - `side-navigation`: nested site navigation.
 - `data-table`: flat lists of records.
-- `accordion`, `disclosure`: single show and hide.
+- `accordion`, `details`: single show and hide.
 - `diagram-canvas`: a hierarchy as a diagram.

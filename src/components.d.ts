@@ -3774,6 +3774,33 @@ export namespace Components {
         "headingLevel": number;
     }
     /**
+     * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
+     * animation.
+     * @fires toggle - It opened or closed. `detail.open` is the new state.
+     */
+    interface CfDetails {
+        /**
+          * Draws it inside a box.
+          * @default false
+         */
+        "boxed": boolean;
+        /**
+          * A name that several share, of which only one is open at a time.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Whether the content is shown. It fires `toggle` when it opens or closes.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * The text of the heading that opens and closes the content.
+          * @default ''
+         */
+        "summary": string;
+    }
+    /**
      * A diagram canvas is the area of a diagram: a network, a system, a process, an organization. Put the nodes, the groups and the connectors in it, in the order in
      * which they are read. The canvas places them by itself: a node that a connector leads to comes after the node that the connector comes from.
      * It scrolls sideways where the diagram is wider than the page. To place one thing yourself, give it the CSS property `grid-area`.
@@ -3953,33 +3980,6 @@ export namespace Components {
           * @default ''
          */
         "statusText": string;
-    }
-    /**
-     * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
-     * animation.
-     * @fires toggle - The disclosure opened or closed. `detail.open` is the new state.
-     */
-    interface CfDisclosure {
-        /**
-          * Draws the disclosure inside a box.
-          * @default false
-         */
-        "boxed": boolean;
-        /**
-          * A name shared by disclosures of which only one is open at a time.
-          * @default ''
-         */
-        "name": string;
-        /**
-          * Whether the content is shown. The disclosure fires `toggle` when it opens or closes.
-          * @default false
-         */
-        "open": boolean;
-        /**
-          * The text of the heading that opens and closes the content.
-          * @default ''
-         */
-        "summary": string;
     }
     /**
      * A chart that compares a change across categories as horizontal bars that run right (increase) or left (decrease) from
@@ -13806,6 +13806,17 @@ declare global {
         new (): HTMLCfDetailPanelElement;
     };
     /**
+     * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
+     * animation.
+     * @fires toggle - It opened or closed. `detail.open` is the new state.
+     */
+    interface HTMLCfDetailsElement extends Components.CfDetails, HTMLStencilElement {
+    }
+    var HTMLCfDetailsElement: {
+        prototype: HTMLCfDetailsElement;
+        new (): HTMLCfDetailsElement;
+    };
+    /**
      * A diagram canvas is the area of a diagram: a network, a system, a process, an organization. Put the nodes, the groups and the connectors in it, in the order in
      * which they are read. The canvas places them by itself: a node that a connector leads to comes after the node that the connector comes from.
      * It scrolls sideways where the diagram is wider than the page. To place one thing yourself, give it the CSS property `grid-area`.
@@ -13857,17 +13868,6 @@ declare global {
     var HTMLCfDiagramNodeElement: {
         prototype: HTMLCfDiagramNodeElement;
         new (): HTMLCfDiagramNodeElement;
-    };
-    /**
-     * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
-     * animation.
-     * @fires toggle - The disclosure opened or closed. `detail.open` is the new state.
-     */
-    interface HTMLCfDisclosureElement extends Components.CfDisclosure, HTMLStencilElement {
-    }
-    var HTMLCfDisclosureElement: {
-        prototype: HTMLCfDisclosureElement;
-        new (): HTMLCfDisclosureElement;
     };
     interface HTMLCfDivergingBarChartElementEventMap {
         "cf-point-focus": {
@@ -16971,12 +16971,12 @@ declare global {
         "cf-delta-indicator": HTMLCfDeltaIndicatorElement;
         "cf-detail-page": HTMLCfDetailPageElement;
         "cf-detail-panel": HTMLCfDetailPanelElement;
+        "cf-details": HTMLCfDetailsElement;
         "cf-diagram-canvas": HTMLCfDiagramCanvasElement;
         "cf-diagram-group": HTMLCfDiagramGroupElement;
         "cf-diagram-legend": HTMLCfDiagramLegendElement;
         "cf-diagram-legend-item": HTMLCfDiagramLegendItemElement;
         "cf-diagram-node": HTMLCfDiagramNodeElement;
-        "cf-disclosure": HTMLCfDisclosureElement;
         "cf-diverging-bar-chart": HTMLCfDivergingBarChartElement;
         "cf-donut-chart": HTMLCfDonutChartElement;
         "cf-drawer": HTMLCfDrawerElement;
@@ -20824,6 +20824,33 @@ declare namespace LocalJSX {
         "headingLevel"?: number;
     }
     /**
+     * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
+     * animation.
+     * @fires toggle - It opened or closed. `detail.open` is the new state.
+     */
+    interface CfDetails {
+        /**
+          * Draws it inside a box.
+          * @default false
+         */
+        "boxed"?: boolean;
+        /**
+          * A name that several share, of which only one is open at a time.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Whether the content is shown. It fires `toggle` when it opens or closes.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * The text of the heading that opens and closes the content.
+          * @default ''
+         */
+        "summary"?: string;
+    }
+    /**
      * A diagram canvas is the area of a diagram: a network, a system, a process, an organization. Put the nodes, the groups and the connectors in it, in the order in
      * which they are read. The canvas places them by itself: a node that a connector leads to comes after the node that the connector comes from.
      * It scrolls sideways where the diagram is wider than the page. To place one thing yourself, give it the CSS property `grid-area`.
@@ -21003,33 +21030,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "statusText"?: string;
-    }
-    /**
-     * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
-     * animation.
-     * @fires toggle - The disclosure opened or closed. `detail.open` is the new state.
-     */
-    interface CfDisclosure {
-        /**
-          * Draws the disclosure inside a box.
-          * @default false
-         */
-        "boxed"?: boolean;
-        /**
-          * A name shared by disclosures of which only one is open at a time.
-          * @default ''
-         */
-        "name"?: string;
-        /**
-          * Whether the content is shown. The disclosure fires `toggle` when it opens or closes.
-          * @default false
-         */
-        "open"?: boolean;
-        /**
-          * The text of the heading that opens and closes the content.
-          * @default ''
-         */
-        "summary"?: string;
     }
     /**
      * A chart that compares a change across categories as horizontal bars that run right (increase) or left (decrease) from
@@ -30066,6 +30066,12 @@ declare namespace LocalJSX {
         "heading": string;
         "headingLevel": number;
     }
+    interface CfDetailsAttributes {
+        "summary": string;
+        "open": boolean;
+        "boxed": boolean;
+        "name": string;
+    }
     interface CfDiagramCanvasAttributes {
         "label": string;
         "direction": 'across' | 'down';
@@ -30105,12 +30111,6 @@ declare namespace LocalJSX {
         "statusText": string;
         "badge": string;
         "retired": boolean;
-    }
-    interface CfDisclosureAttributes {
-        "summary": string;
-        "open": boolean;
-        "boxed": boolean;
-        "name": string;
     }
     interface CfDivergingBarChartAttributes {
         "skeletonActive": boolean;
@@ -31705,12 +31705,12 @@ declare namespace LocalJSX {
         "cf-delta-indicator": Omit<CfDeltaIndicator, keyof CfDeltaIndicatorAttributes> & { [K in keyof CfDeltaIndicator & keyof CfDeltaIndicatorAttributes]?: CfDeltaIndicator[K] } & { [K in keyof CfDeltaIndicator & keyof CfDeltaIndicatorAttributes as `attr:${K}`]?: CfDeltaIndicatorAttributes[K] } & { [K in keyof CfDeltaIndicator & keyof CfDeltaIndicatorAttributes as `prop:${K}`]?: CfDeltaIndicator[K] };
         "cf-detail-page": Omit<CfDetailPage, keyof CfDetailPageAttributes> & { [K in keyof CfDetailPage & keyof CfDetailPageAttributes]?: CfDetailPage[K] } & { [K in keyof CfDetailPage & keyof CfDetailPageAttributes as `attr:${K}`]?: CfDetailPageAttributes[K] } & { [K in keyof CfDetailPage & keyof CfDetailPageAttributes as `prop:${K}`]?: CfDetailPage[K] };
         "cf-detail-panel": Omit<CfDetailPanel, keyof CfDetailPanelAttributes> & { [K in keyof CfDetailPanel & keyof CfDetailPanelAttributes]?: CfDetailPanel[K] } & { [K in keyof CfDetailPanel & keyof CfDetailPanelAttributes as `attr:${K}`]?: CfDetailPanelAttributes[K] } & { [K in keyof CfDetailPanel & keyof CfDetailPanelAttributes as `prop:${K}`]?: CfDetailPanel[K] };
+        "cf-details": Omit<CfDetails, keyof CfDetailsAttributes> & { [K in keyof CfDetails & keyof CfDetailsAttributes]?: CfDetails[K] } & { [K in keyof CfDetails & keyof CfDetailsAttributes as `attr:${K}`]?: CfDetailsAttributes[K] } & { [K in keyof CfDetails & keyof CfDetailsAttributes as `prop:${K}`]?: CfDetails[K] };
         "cf-diagram-canvas": Omit<CfDiagramCanvas, keyof CfDiagramCanvasAttributes> & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes]?: CfDiagramCanvas[K] } & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes as `attr:${K}`]?: CfDiagramCanvasAttributes[K] } & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes as `prop:${K}`]?: CfDiagramCanvas[K] };
         "cf-diagram-group": Omit<CfDiagramGroup, keyof CfDiagramGroupAttributes> & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes]?: CfDiagramGroup[K] } & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes as `attr:${K}`]?: CfDiagramGroupAttributes[K] } & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes as `prop:${K}`]?: CfDiagramGroup[K] };
         "cf-diagram-legend": Omit<CfDiagramLegend, keyof CfDiagramLegendAttributes> & { [K in keyof CfDiagramLegend & keyof CfDiagramLegendAttributes]?: CfDiagramLegend[K] } & { [K in keyof CfDiagramLegend & keyof CfDiagramLegendAttributes as `attr:${K}`]?: CfDiagramLegendAttributes[K] } & { [K in keyof CfDiagramLegend & keyof CfDiagramLegendAttributes as `prop:${K}`]?: CfDiagramLegend[K] };
         "cf-diagram-legend-item": Omit<CfDiagramLegendItem, keyof CfDiagramLegendItemAttributes> & { [K in keyof CfDiagramLegendItem & keyof CfDiagramLegendItemAttributes]?: CfDiagramLegendItem[K] } & { [K in keyof CfDiagramLegendItem & keyof CfDiagramLegendItemAttributes as `attr:${K}`]?: CfDiagramLegendItemAttributes[K] } & { [K in keyof CfDiagramLegendItem & keyof CfDiagramLegendItemAttributes as `prop:${K}`]?: CfDiagramLegendItem[K] };
         "cf-diagram-node": Omit<CfDiagramNode, keyof CfDiagramNodeAttributes> & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes]?: CfDiagramNode[K] } & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes as `attr:${K}`]?: CfDiagramNodeAttributes[K] } & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes as `prop:${K}`]?: CfDiagramNode[K] };
-        "cf-disclosure": Omit<CfDisclosure, keyof CfDisclosureAttributes> & { [K in keyof CfDisclosure & keyof CfDisclosureAttributes]?: CfDisclosure[K] } & { [K in keyof CfDisclosure & keyof CfDisclosureAttributes as `attr:${K}`]?: CfDisclosureAttributes[K] } & { [K in keyof CfDisclosure & keyof CfDisclosureAttributes as `prop:${K}`]?: CfDisclosure[K] };
         "cf-diverging-bar-chart": Omit<CfDivergingBarChart, keyof CfDivergingBarChartAttributes> & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes]?: CfDivergingBarChart[K] } & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes as `attr:${K}`]?: CfDivergingBarChartAttributes[K] } & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes as `prop:${K}`]?: CfDivergingBarChart[K] };
         "cf-donut-chart": Omit<CfDonutChart, keyof CfDonutChartAttributes> & { [K in keyof CfDonutChart & keyof CfDonutChartAttributes]?: CfDonutChart[K] } & { [K in keyof CfDonutChart & keyof CfDonutChartAttributes as `attr:${K}`]?: CfDonutChartAttributes[K] } & { [K in keyof CfDonutChart & keyof CfDonutChartAttributes as `prop:${K}`]?: CfDonutChart[K] };
         "cf-drawer": Omit<CfDrawer, keyof CfDrawerAttributes> & { [K in keyof CfDrawer & keyof CfDrawerAttributes]?: CfDrawer[K] } & { [K in keyof CfDrawer & keyof CfDrawerAttributes as `attr:${K}`]?: CfDrawerAttributes[K] } & { [K in keyof CfDrawer & keyof CfDrawerAttributes as `prop:${K}`]?: CfDrawer[K] };
@@ -32414,6 +32414,12 @@ declare module "@stencil/core" {
              */
             "cf-detail-panel": LocalJSX.IntrinsicElements["cf-detail-panel"] & JSXBase.HTMLAttributes<HTMLCfDetailPanelElement>;
             /**
+             * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
+             * animation.
+             * @fires toggle - It opened or closed. `detail.open` is the new state.
+             */
+            "cf-details": LocalJSX.IntrinsicElements["cf-details"] & JSXBase.HTMLAttributes<HTMLCfDetailsElement>;
+            /**
              * A diagram canvas is the area of a diagram: a network, a system, a process, an organization. Put the nodes, the groups and the connectors in it, in the order in
              * which they are read. The canvas places them by itself: a node that a connector leads to comes after the node that the connector comes from.
              * It scrolls sideways where the diagram is wider than the page. To place one thing yourself, give it the CSS property `grid-area`.
@@ -32441,12 +32447,6 @@ declare module "@stencil/core" {
              * Give it an `id` and join it to others with `connector`.
              */
             "cf-diagram-node": LocalJSX.IntrinsicElements["cf-diagram-node"] & JSXBase.HTMLAttributes<HTMLCfDiagramNodeElement>;
-            /**
-             * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
-             * animation.
-             * @fires toggle - The disclosure opened or closed. `detail.open` is the new state.
-             */
-            "cf-disclosure": LocalJSX.IntrinsicElements["cf-disclosure"] & JSXBase.HTMLAttributes<HTMLCfDisclosureElement>;
             /**
              * A chart that compares a change across categories as horizontal bars that run right (increase) or left (decrease) from
              * a zero line. `data` is [{ label, value }].

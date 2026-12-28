@@ -11,7 +11,7 @@ import { CfStackedBarChartBase } from '../../../shared/stacked-bar-chart/stacked
  * @part legend - The list of series.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  */
 @Component({
   tag: 'cf-stacked-bar-chart',

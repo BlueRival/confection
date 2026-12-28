@@ -29,7 +29,7 @@
 - 2.1.1 Keyboard: every category and every series value can be read with the arrow keys.
 - 2.3.3 Animation from interactions: the chart does not animate on load, and under reduced motion the hover change is not animated.
 - 2.4.7 Focus visible: the plot shows the focus ring.
-- 2.5.8 Target size (minimum): the table disclosure is at least 24 px tall.
+- 2.5.8 Target size (minimum): the line that opens the data table is at least 24 px tall.
 - 4.1.3 Status messages: the live region announces each reading.
 - ARIA pattern: None. The plot is a `group` with a name, and the live region announces readings.
 

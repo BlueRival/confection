@@ -18,7 +18,7 @@ import type { TextKey } from '../../../shared/language/english';
  * @part plot - The focusable plot area.
  * @part annotation - A note at a mark.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  */
 @Component({
   tag: 'cf-burn-up-chart',

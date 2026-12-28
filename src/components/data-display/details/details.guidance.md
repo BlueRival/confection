@@ -15,7 +15,7 @@
 
 1. The summary names what is inside, not the action: "How budget alerts work", not "Click to read more".
 2. Use sentence case, no final period, and at most 8 words.
-3. Do not put the only copy of a required instruction in a disclosure.
+3. Do not put the only copy of a required instruction in content that is closed.
 4. Content is a few paragraphs or a list. It is not a form step.
 
 ## Accessibility
@@ -31,6 +31,6 @@
 
 ## Related items
 
-- `accordion`: a list of disclosures with expand all.
+- `accordion`: a list of sections with expand all.
 - `callout`: content that every reader should see.
 - `form-field`: the hint for a short explanation.

@@ -13,7 +13,7 @@ import { CfBarChartBase } from '../../../shared/bar-chart/bar-chart-base';
  * @part reference-line - A reference line.
  * @part annotation - An annotation.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  */
 @Component({
   tag: 'cf-bar-chart',

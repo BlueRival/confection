@@ -38,7 +38,7 @@ import type { TextKey } from '../../../shared/language/english';
  * @part legend - The legend of the phases.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  * @part reference-line - The line that marks today.
  */
 @Component({

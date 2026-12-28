@@ -20,7 +20,7 @@ import type { TextKey } from '../../../shared/language/english';
  * @part legend - The list of part names.
  * @part plot - The focusable bar.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  */
 @Component({
   tag: 'cf-proportion-bar',

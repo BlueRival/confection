@@ -21,11 +21,11 @@
 - 1.3.1 Info and relationships: the table has a caption, `th` column headers with `scope="col"`, and a `th` row header for each category with `scope="row"`.
 - 1.4.3 Contrast (minimum): the toggle link meets 4.5:1 against the surface.
 - 1.4.10 Reflow: the table scrolls inside its wrapper at 320 px wide.
-- 2.1.1 Keyboard: the disclosure opens with Enter or Space.
+- 2.1.1 Keyboard: the table opens with Enter or Space.
 - 2.4.7 Focus visible: the toggle shows the focus ring.
 - 2.5.8 Target size (minimum): the toggle is at least 24 px tall.
 - 4.1.2 Name, role, value: the native `details` element exposes the open and closed state.
-- ARIA pattern: no ARIA is added. The native disclosure and table carry the roles.
+- ARIA pattern: no ARIA is added. The native `details` element and table carry the roles.
 
 ## Related items
 

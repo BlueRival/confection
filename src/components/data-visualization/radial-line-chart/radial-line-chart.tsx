@@ -26,7 +26,7 @@ const COLORS = 8;
  * @part legend - The names of the lines, when there are two or more.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  */
 @Component({
   tag: 'cf-radial-line-chart',

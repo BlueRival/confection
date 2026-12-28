@@ -28,9 +28,9 @@
 - 1.1.1 Non-text content: the chart has `role="img"` and a name made from the heading and description. The data table holds every value.
 - 1.4.1 Use of color: decal patterns separate filled series, and the legend and tooltip name each series.
 - 1.4.11 Non-text contrast: each series color has at least 3:1 contrast with the surface in both modes.
-- 2.1.1 Keyboard: the data table disclosure is reachable and operable by keyboard.
-- 2.4.7 Focus visible: the disclosure shows the focus ring.
-- 2.5.8 Target size (minimum): the disclosure is at least 24 px tall.
+- 2.1.1 Keyboard: the line that opens the data table is reachable and operable by keyboard.
+- 2.4.7 Focus visible: that line shows the focus ring.
+- 2.5.8 Target size (minimum): that line is at least 24 px tall.
 - ARIA pattern: None. The chart is an image with a text name, and the table carries the data.
 
 ## Related items

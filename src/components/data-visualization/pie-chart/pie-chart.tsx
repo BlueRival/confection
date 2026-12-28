@@ -21,7 +21,7 @@ import { textOf } from '../../../shared/language/language';
  * @part plot - The focusable pie.
  * @part legend - The list of parts with values and shares.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  */
 @Component({
   tag: 'cf-pie-chart',

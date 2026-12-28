@@ -63,7 +63,7 @@ const WARNING =
  * @part title - The heading.
  * @part description - The description.
  * @part chart - The drawing area.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  */
 @Component({
   tag: 'cf-echart',

@@ -56,7 +56,7 @@ interface Stack {
  * @part reference-line - A reference line.
  * @part annotation - A note at a mark.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  */
 @Component({
   tag: 'cf-stacked-area-chart',

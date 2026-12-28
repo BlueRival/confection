@@ -129,7 +129,7 @@ each spec file.
 | data-display/column-chooser                  | [elements/components/data-display/column-chooser.md](elements/components/data-display/column-chooser.md)                                   |
 | data-display/data-table                      | [elements/components/data-display/data-table.md](elements/components/data-display/data-table.md)                                           |
 | data-display/delta-indicator                 | [elements/components/data-display/delta-indicator.md](elements/components/data-display/delta-indicator.md)                                 |
-| data-display/disclosure                      | [elements/components/data-display/disclosure.md](elements/components/data-display/disclosure.md)                                           |
+| data-display/details                         | [elements/components/data-display/details.md](elements/components/data-display/details.md)                                                 |
 | data-display/drill-down                      | [elements/components/data-display/drill-down.md](elements/components/data-display/drill-down.md)                                           |
 | data-display/legend                          | [elements/components/data-display/legend.md](elements/components/data-display/legend.md)                                                   |
 | data-display/marker                          | [elements/components/data-display/marker.md](elements/components/data-display/marker.md)                                                   |
