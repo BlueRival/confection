@@ -8,7 +8,7 @@
 
 - Several stat blocks in one row that share a period: use `metric-strip`.
 - A number inside a bordered panel with a chart or a link: use `metric-card`.
-- A number that a reader compares across many rows: use `table` with `numeric-cell`.
+- A number that a reader compares across many rows: use `table`.
 - A trend over time: use a line or bar chart.
 
 ## Content rules

@@ -3,7 +3,7 @@
 - Show 5 or more records that share the same fields, such as service projects, budgets, findings, or approvals.
 - Let people find a record by sorting a column or by searching and filtering in the toolbar.
 - Let people choose several records and act on them together, such as exporting or requesting a review.
-- Show status and counts next to each record with `status`, `badge`, and `numeric-cell`.
+- Show status and counts next to each record with `status` and `badge`.
 - Let people open a row to read more about a record without leaving the table: set `expandable` and put the detail of each row in the slot `detail-<id>`.
 
 ## When not to use
@@ -22,7 +22,7 @@
 4. Align numbers to the end and use the same number of decimals in a column. Put the unit in the label or format the value as currency: "$48,200".
 5. Show a status with `status` and `form="pill"`, never with color alone. Show a count with `badge`. Write dates in full, such as "Oct 22, 2026".
 6. The empty message says why the table is empty and what to do: "No projects match your filters. Clear a filter to see more projects."
-7. Name bulk actions with a verb and a result: "Export", "Request review".
+7. Name bulk actions with a verb and a result: "Export", "Request review". With `item-name`, the line below the table reads "2 of 12 projects selected".
 8. The detail of a row holds what does not fit a column: a sentence or two, a short list, or a few fields. Every fact people compare between records stays in a column.
 
 ## Accessibility
@@ -41,11 +41,10 @@
 ## Related items
 
 - `table`: the static table that the data table builds on.
-- `numeric-cell`, `status`, `badge`: the content of cells.
+- `status`, `badge`: the content of cells.
 - `checkbox`: the look of the selection boxes.
 - `pagination`: goes in the footer slot.
 - `search-input`, `filter-bar`: go in the toolbar slot.
 - `empty-state`: a fuller message for an empty table.
-- `selectable-table`: a future item. This table already includes row selection.
-- `column-chooser`: a future item that shows and hides columns.
-- `inline-edit`: a future item for editing a cell in place.
+- `column-chooser`: shows and hides columns.
+- `inline-edit`: edits a value in place.

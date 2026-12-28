@@ -3229,6 +3229,11 @@ export namespace Components {
          */
         "hideCaption": boolean;
         /**
+          * The word for the rows, such as "projects". With it, a table with `selectable` says below itself how many are selected: "2 of 12 projects selected".
+          * @default ''
+         */
+        "itemName": string;
+        /**
           * Shows that content is loading.
           * @default false
          */
@@ -9515,131 +9520,6 @@ export namespace Components {
         "value": string;
     }
     /**
-     * A data table with a checkbox on each row and a summary of how many rows are selected. It is a `cf-data-table` with row
-     * selection already on, and has all of its properties, slots, events, and parts.
-     * @fires cf-selection-change - The selection changed. `detail.ids` lists the selected row ids.
-     * @fires cf-row-toggle - The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
-     * @fires cf-sort - The user changed the sort. `detail.key` and `detail.direction`.
-     */
-    interface CfSelectableTable {
-        /**
-          * The caption that names the table.
-          * @default ''
-         */
-        "caption": string;
-        /**
-          * Clears the selection, fires `cf-selection-change`, and moves focus to the select all checkbox.
-         */
-        "clearSelection": () => Promise<void>;
-        /**
-          * The columns to show, as a list.
-          * @default []
-         */
-        "columns": DataColumn[];
-        /**
-          * How much space a row takes: comfortable or compact.
-          * @default 'comfortable'
-         */
-        "density": 'comfortable' | 'compact';
-        /**
-          * The text shown when there are no rows. Without it, the text `noItems` of the language of the page: "No items to show." in English.
-         */
-        "emptyMessage"?: string;
-        /**
-          * Adds a button to each row that opens its detail under it. The detail is the content of the slot `detail-<id>` with the id of the row.
-          * @default false
-         */
-        "expandable": boolean;
-        /**
-          * Shows only the rows that pass every filter: `[{ key, values }]`, or `[{ search: true, values }]` for words in any column. A `cf-filter-bar` with `table` sets it. With `server-side` it is ignored.
-          * @default []
-         */
-        "filters": RowFilter[];
-        /**
-          * Hides the caption visually. It stays available to screen readers.
-          * @default false
-         */
-        "hideCaption": boolean;
-        /**
-          * The word for the rows in the summary, such as "projects". Without it, the text `rows` of the language of the page: "rows" in English.
-         */
-        "itemName"?: string;
-        /**
-          * Shows that content is loading.
-          * @default false
-         */
-        "loading": boolean;
-        /**
-          * The ids of the rows whose detail is open.
-          * @default []
-         */
-        "openIds": SelectedIds;
-        /**
-          * The rows to show, as a list.
-          * @default []
-         */
-        "rows": DataRow[];
-        /**
-          * Adds a checkbox to each row, a checkbox for all rows, and the bar of actions. On by default for this table.
-          * @default true
-         */
-        "selectable": boolean;
-        /**
-          * The ids of the selected rows.
-          * @default []
-         */
-        "selectedIds": SelectedIds;
-        /**
-          * Leaves sorting and filtering to the server and only announces what the reader asked for.
-          * @default false
-         */
-        "serverSide": boolean;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * The number of rows that the skeleton draws while it is a skeleton. The default is 5.
-          * @default 5
-         */
-        "skeletonRows": number;
-        /**
-          * The direction of the sort: ascending, descending, or none.
-          * @default 'none'
-         */
-        "sortDirection": SortDirection;
-        /**
-          * The key of the column the rows are sorted by.
-          * @default ''
-         */
-        "sortKey": string;
-        /**
-          * The rows in display order. The table keeps it up to date.
-          * @default []
-         */
-        "sortedRows": DataRow[];
-        /**
-          * Keeps the first column in view at every width.
-          * @default false
-         */
-        "stickyFirstColumn": boolean;
-        /**
-          * Keeps the header in view while the rows scroll.
-          * @default false
-         */
-        "stickyHeader": boolean;
-        /**
-          * Shades every second row.
-          * @default false
-         */
-        "striped": boolean;
-    }
-    /**
      * A sequence diagram shows who sends what to whom, in the order of time. Put a `diagram-node` in it for each participant, and then a `connector` for each
      * message, in the order in which they happen. The diagram draws the line of each participant and places every message on it.
      * A dashed connector is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A connector from a participant to
@@ -12449,10 +12329,6 @@ export interface CfSearchInputCustomEvent<T> extends CustomEvent<T> {
 export interface CfSearchResultsPageCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfSearchResultsPageElement;
-}
-export interface CfSelectableTableCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfSelectableTableElement;
 }
 export interface CfSettingsScreenCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -15983,37 +15859,6 @@ declare global {
         prototype: HTMLCfSelectElement;
         new (): HTMLCfSelectElement;
     };
-    interface HTMLCfSelectableTableElementEventMap {
-        "cf-selection-change": {
-    ids: SelectedIds;
-  };
-        "cf-sort": { key: string; direction: SortDirection };
-        "cf-row-toggle": {
-    id: string | number;
-    open: boolean;
-  };
-    }
-    /**
-     * A data table with a checkbox on each row and a summary of how many rows are selected. It is a `cf-data-table` with row
-     * selection already on, and has all of its properties, slots, events, and parts.
-     * @fires cf-selection-change - The selection changed. `detail.ids` lists the selected row ids.
-     * @fires cf-row-toggle - The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
-     * @fires cf-sort - The user changed the sort. `detail.key` and `detail.direction`.
-     */
-    interface HTMLCfSelectableTableElement extends Components.CfSelectableTable, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfSelectableTableElementEventMap>(type: K, listener: (this: HTMLCfSelectableTableElement, ev: CfSelectableTableCustomEvent<HTMLCfSelectableTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfSelectableTableElementEventMap>(type: K, listener: (this: HTMLCfSelectableTableElement, ev: CfSelectableTableCustomEvent<HTMLCfSelectableTableElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfSelectableTableElement: {
-        prototype: HTMLCfSelectableTableElement;
-        new (): HTMLCfSelectableTableElement;
-    };
     /**
      * A sequence diagram shows who sends what to whom, in the order of time. Put a `diagram-node` in it for each participant, and then a `connector` for each
      * message, in the order in which they happen. The diagram draws the line of each participant and places every message on it.
@@ -17096,7 +16941,6 @@ declare global {
         "cf-section-landing-group": HTMLCfSectionLandingGroupElement;
         "cf-section-landing-page": HTMLCfSectionLandingPageElement;
         "cf-select": HTMLCfSelectElement;
-        "cf-selectable-table": HTMLCfSelectableTableElement;
         "cf-sequence-diagram": HTMLCfSequenceDiagramElement;
         "cf-settings-actions": HTMLCfSettingsActionsElement;
         "cf-settings-row": HTMLCfSettingsRowElement;
@@ -20299,6 +20143,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "hideCaption"?: boolean;
+        /**
+          * The word for the rows, such as "projects". With it, a table with `selectable` says below itself how many are selected: "2 of 12 projects selected".
+          * @default ''
+         */
+        "itemName"?: string;
         /**
           * Shows that content is loading.
           * @default false
@@ -26724,140 +26573,6 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
-     * A data table with a checkbox on each row and a summary of how many rows are selected. It is a `cf-data-table` with row
-     * selection already on, and has all of its properties, slots, events, and parts.
-     * @fires cf-selection-change - The selection changed. `detail.ids` lists the selected row ids.
-     * @fires cf-row-toggle - The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
-     * @fires cf-sort - The user changed the sort. `detail.key` and `detail.direction`.
-     */
-    interface CfSelectableTable {
-        /**
-          * The caption that names the table.
-          * @default ''
-         */
-        "caption"?: string;
-        /**
-          * The columns to show, as a list.
-          * @default []
-         */
-        "columns"?: DataColumn[];
-        /**
-          * How much space a row takes: comfortable or compact.
-          * @default 'comfortable'
-         */
-        "density"?: 'comfortable' | 'compact';
-        /**
-          * The text shown when there are no rows. Without it, the text `noItems` of the language of the page: "No items to show." in English.
-         */
-        "emptyMessage"?: string;
-        /**
-          * Adds a button to each row that opens its detail under it. The detail is the content of the slot `detail-<id>` with the id of the row.
-          * @default false
-         */
-        "expandable"?: boolean;
-        /**
-          * Shows only the rows that pass every filter: `[{ key, values }]`, or `[{ search: true, values }]` for words in any column. A `cf-filter-bar` with `table` sets it. With `server-side` it is ignored.
-          * @default []
-         */
-        "filters"?: RowFilter[];
-        /**
-          * Hides the caption visually. It stays available to screen readers.
-          * @default false
-         */
-        "hideCaption"?: boolean;
-        /**
-          * The word for the rows in the summary, such as "projects". Without it, the text `rows` of the language of the page: "rows" in English.
-         */
-        "itemName"?: string;
-        /**
-          * Shows that content is loading.
-          * @default false
-         */
-        "loading"?: boolean;
-        /**
-          * The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
-         */
-        "onCf-row-toggle"?: (event: CfSelectableTableCustomEvent<{
-    id: string | number;
-    open: boolean;
-  }>) => void;
-        /**
-          * The selection changed. `detail.ids` lists the selected row ids.
-         */
-        "onCf-selection-change"?: (event: CfSelectableTableCustomEvent<{
-    ids: SelectedIds;
-  }>) => void;
-        /**
-          * The user changed the sort. `detail.key` is the column key and `detail.direction` is `ascending`, `descending`, or `none`. With `server-side`, the consumer replaces `rows`.
-         */
-        "onCf-sort"?: (event: CfSelectableTableCustomEvent<{ key: string; direction: SortDirection }>) => void;
-        /**
-          * The ids of the rows whose detail is open.
-          * @default []
-         */
-        "openIds"?: SelectedIds;
-        /**
-          * The rows to show, as a list.
-          * @default []
-         */
-        "rows"?: DataRow[];
-        /**
-          * Adds a checkbox to each row, a checkbox for all rows, and the bar of actions. On by default for this table.
-          * @default true
-         */
-        "selectable"?: boolean;
-        /**
-          * The ids of the selected rows.
-          * @default []
-         */
-        "selectedIds"?: SelectedIds;
-        /**
-          * Leaves sorting and filtering to the server and only announces what the reader asked for.
-          * @default false
-         */
-        "serverSide"?: boolean;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * The number of rows that the skeleton draws while it is a skeleton. The default is 5.
-          * @default 5
-         */
-        "skeletonRows"?: number;
-        /**
-          * The direction of the sort: ascending, descending, or none.
-          * @default 'none'
-         */
-        "sortDirection"?: SortDirection;
-        /**
-          * The key of the column the rows are sorted by.
-          * @default ''
-         */
-        "sortKey"?: string;
-        /**
-          * The rows in display order. The table keeps it up to date.
-          * @default []
-         */
-        "sortedRows"?: DataRow[];
-        /**
-          * Keeps the first column in view at every width.
-          * @default false
-         */
-        "stickyFirstColumn"?: boolean;
-        /**
-          * Keeps the header in view while the rows scroll.
-          * @default false
-         */
-        "stickyHeader"?: boolean;
-        /**
-          * Shades every second row.
-          * @default false
-         */
-        "striped"?: boolean;
-    }
-    /**
      * A sequence diagram shows who sends what to whom, in the order of time. Put a `diagram-node` in it for each participant, and then a `connector` for each
      * message, in the order in which they happen. The diagram draws the line of each participant and places every message on it.
      * A dashed connector is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A connector from a participant to
@@ -29983,6 +29698,7 @@ declare namespace LocalJSX {
         "serverSide": boolean;
         "sortKey": string;
         "sortDirection": SortDirection;
+        "itemName": string;
     }
     interface CfDatePickerAttributes {
         "label": string;
@@ -31136,24 +30852,6 @@ declare namespace LocalJSX {
         "autocomplete": string;
         "open": boolean;
     }
-    interface CfSelectableTableAttributes {
-        "skeletonActive": boolean;
-        "caption": string;
-        "hideCaption": boolean;
-        "expandable": boolean;
-        "stickyHeader": boolean;
-        "stickyFirstColumn": boolean;
-        "striped": boolean;
-        "loading": boolean;
-        "skeletonRows": number;
-        "density": 'comfortable' | 'compact';
-        "emptyMessage": string;
-        "serverSide": boolean;
-        "sortKey": string;
-        "sortDirection": SortDirection;
-        "selectable": boolean;
-        "itemName": string;
-    }
     interface CfSequenceDiagramAttributes {
         "label": string;
     }
@@ -31831,7 +31529,6 @@ declare namespace LocalJSX {
         "cf-section-landing-group": Omit<CfSectionLandingGroup, keyof CfSectionLandingGroupAttributes> & { [K in keyof CfSectionLandingGroup & keyof CfSectionLandingGroupAttributes]?: CfSectionLandingGroup[K] } & { [K in keyof CfSectionLandingGroup & keyof CfSectionLandingGroupAttributes as `attr:${K}`]?: CfSectionLandingGroupAttributes[K] } & { [K in keyof CfSectionLandingGroup & keyof CfSectionLandingGroupAttributes as `prop:${K}`]?: CfSectionLandingGroup[K] };
         "cf-section-landing-page": Omit<CfSectionLandingPage, keyof CfSectionLandingPageAttributes> & { [K in keyof CfSectionLandingPage & keyof CfSectionLandingPageAttributes]?: CfSectionLandingPage[K] } & { [K in keyof CfSectionLandingPage & keyof CfSectionLandingPageAttributes as `attr:${K}`]?: CfSectionLandingPageAttributes[K] } & { [K in keyof CfSectionLandingPage & keyof CfSectionLandingPageAttributes as `prop:${K}`]?: CfSectionLandingPage[K] };
         "cf-select": Omit<CfSelect, keyof CfSelectAttributes> & { [K in keyof CfSelect & keyof CfSelectAttributes]?: CfSelect[K] } & { [K in keyof CfSelect & keyof CfSelectAttributes as `attr:${K}`]?: CfSelectAttributes[K] } & { [K in keyof CfSelect & keyof CfSelectAttributes as `prop:${K}`]?: CfSelect[K] };
-        "cf-selectable-table": Omit<CfSelectableTable, keyof CfSelectableTableAttributes> & { [K in keyof CfSelectableTable & keyof CfSelectableTableAttributes]?: CfSelectableTable[K] } & { [K in keyof CfSelectableTable & keyof CfSelectableTableAttributes as `attr:${K}`]?: CfSelectableTableAttributes[K] } & { [K in keyof CfSelectableTable & keyof CfSelectableTableAttributes as `prop:${K}`]?: CfSelectableTable[K] };
         "cf-sequence-diagram": Omit<CfSequenceDiagram, keyof CfSequenceDiagramAttributes> & { [K in keyof CfSequenceDiagram & keyof CfSequenceDiagramAttributes]?: CfSequenceDiagram[K] } & { [K in keyof CfSequenceDiagram & keyof CfSequenceDiagramAttributes as `attr:${K}`]?: CfSequenceDiagramAttributes[K] } & { [K in keyof CfSequenceDiagram & keyof CfSequenceDiagramAttributes as `prop:${K}`]?: CfSequenceDiagram[K] };
         "cf-settings-actions": Omit<CfSettingsActions, keyof CfSettingsActionsAttributes> & { [K in keyof CfSettingsActions & keyof CfSettingsActionsAttributes]?: CfSettingsActions[K] } & { [K in keyof CfSettingsActions & keyof CfSettingsActionsAttributes as `attr:${K}`]?: CfSettingsActionsAttributes[K] } & { [K in keyof CfSettingsActions & keyof CfSettingsActionsAttributes as `prop:${K}`]?: CfSettingsActions[K] };
         "cf-settings-row": Omit<CfSettingsRow, keyof CfSettingsRowAttributes> & { [K in keyof CfSettingsRow & keyof CfSettingsRowAttributes]?: CfSettingsRow[K] } & { [K in keyof CfSettingsRow & keyof CfSettingsRowAttributes as `attr:${K}`]?: CfSettingsRowAttributes[K] } & { [K in keyof CfSettingsRow & keyof CfSettingsRowAttributes as `prop:${K}`]?: CfSettingsRow[K] };
@@ -33306,14 +33003,6 @@ declare module "@stencil/core" {
              * @fires change - When the user chooses another option, after `input`.
              */
             "cf-select": LocalJSX.IntrinsicElements["cf-select"] & JSXBase.HTMLAttributes<HTMLCfSelectElement>;
-            /**
-             * A data table with a checkbox on each row and a summary of how many rows are selected. It is a `cf-data-table` with row
-             * selection already on, and has all of its properties, slots, events, and parts.
-             * @fires cf-selection-change - The selection changed. `detail.ids` lists the selected row ids.
-             * @fires cf-row-toggle - The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
-             * @fires cf-sort - The user changed the sort. `detail.key` and `detail.direction`.
-             */
-            "cf-selectable-table": LocalJSX.IntrinsicElements["cf-selectable-table"] & JSXBase.HTMLAttributes<HTMLCfSelectableTableElement>;
             /**
              * A sequence diagram shows who sends what to whom, in the order of time. Put a `diagram-node` in it for each participant, and then a `connector` for each
              * message, in the order in which they happen. The diagram draws the line of each participant and places every message on it.

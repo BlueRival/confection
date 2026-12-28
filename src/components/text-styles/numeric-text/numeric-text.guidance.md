@@ -5,7 +5,7 @@
 
 ## When not to use
 
-- A number in a table column: use `numeric-cell`.
+- A number in a table column: use `table` with a `numeric` column.
 - A large figure with a label: use `stat-block`.
 - An identifier, a ZIP code, or a phone number: use `body-text`, because the reader does not compare it with others.
 - A project number or a resource ID that the reader copies: use `monospace-text`.
@@ -26,6 +26,6 @@
 
 ## Related items
 
-- `numeric-cell`: the same alignment for a table cell.
+- `table`: a `numeric` column has the same digits.
 - `stat-block`: a large figure with a label and a change.
 - `monospace-text`: identifiers that are not compared as numbers.

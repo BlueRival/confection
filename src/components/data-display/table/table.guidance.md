@@ -13,11 +13,11 @@
 
 ## Content rules
 
-1. The caption names the subject and the period: "Service workloads by account, October 2026". It has no final period.
+1. The caption names the subject and the period: "Service workloads by account, October 2026". It has no final period. `caption-note` adds one sentence on the unit, the period, or the source: "Amounts in US dollars. Source: billing export."
 2. A column name is 1 to 3 words in sentence case. It names the data and puts the unit in the name when every cell shares it: "Monthly cost (USD)".
-3. A cell holds one value. Write numbers with digit grouping and the same number of decimals down a column.
+3. A cell holds one value. Write numbers with digit grouping and the same number of decimals down a column. A column with `numeric` aligns them at the end, in digits of equal width. An identifier, such as a project number, is no such number.
 4. An empty cell is empty. Do not write "N/A" or a dash unless the reader needs to know the value is missing.
-5. The footer row states a total or a count and says which: "Total, 5 workloads".
+5. The last row, from `totals-label` and `totals`, states a total that the rows above add up to and says which: "Total, 5 workloads". `subtotal` makes it a subtotal. A column with no total stays empty.
 6. The name of the wrapper repeats the caption and adds "scrollable". The `label` attribute replaces it.
 
 ## Accessibility
@@ -31,9 +31,7 @@
 
 ## Related items
 
-- `numeric-cell`: the end-aligned style of a cell that holds a number. A column with `numeric` set uses it.
-- `table-caption`: the caption and its note. The `caption` and `caption-note` attributes draw it.
-- `table-totals-row`: the totals row. The `totals-label` attribute and the `totals` property draw it.
+- `figure-and-caption`: the caption of a chart or an image.
 - `status`: a status in a cell.
 - `data-table`: the interactive table.
 - `delta-indicator`: the change in a figure, for use in a cell.

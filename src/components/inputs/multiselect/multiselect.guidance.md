@@ -9,7 +9,7 @@
 - The answer is any number of options from fewer than 7: use `checkbox` options in a group.
 - The answer is one option: use `combobox`, `select`, or `radio-group`.
 - The control filters a list of records on a page: use `filter-bar`, which holds controls such as this one.
-- The user chooses rows in a table: use `selectable-table`.
+- The user chooses rows in a table: use `data-table` with `selectable`.
 
 ## Content rules
 

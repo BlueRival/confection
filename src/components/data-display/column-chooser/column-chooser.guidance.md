@@ -32,6 +32,5 @@
 ## Related items
 
 - `data-table`: the table whose columns it shows and hides.
-- `selectable-table`: a data table with row selection. The chooser works with it.
 - `checkbox`: the options.
 - `filter-bar`: filters rows.

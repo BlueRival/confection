@@ -1,5 +1,5 @@
-// What the data table and the selectable table share. It is in a file of its own because Stencil reads the settings of a
-// base class only through an import. The two components extend it and add what is theirs.
+// The data table without the line that counts the selected rows. It is in a file of its own because Stencil reads the settings of a
+// base class only through an import.
 import { Method, Prop, State, h, Watch, Event, getElement } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';

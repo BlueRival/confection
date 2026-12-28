@@ -562,4 +562,13 @@
       box-shadow: inset var(--cf-border-width-heavy) 0 0 0 Highlight;
     }
   }
+
+  .cf-data-table__summary {
+    margin: var(--cf-space-100) 0 0;
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-weight: var(--cf-type-body-sm-font-weight);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
+  }
 }

@@ -135,13 +135,9 @@ each spec file.
 | data-display/marker                          | [elements/components/data-display/marker.md](elements/components/data-display/marker.md)                                                   |
 | data-display/meter-bar                       | [elements/components/data-display/meter-bar.md](elements/components/data-display/meter-bar.md)                                             |
 | data-display/metric-strip                    | [elements/components/data-display/metric-strip.md](elements/components/data-display/metric-strip.md)                                       |
-| data-display/numeric-cell                    | [elements/components/data-display/numeric-cell.md](elements/components/data-display/numeric-cell.md)                                       |
 | data-display/ranked-bar-list                 | [elements/components/data-display/ranked-bar-list.md](elements/components/data-display/ranked-bar-list.md)                                 |
-| data-display/selectable-table                | [elements/components/data-display/selectable-table.md](elements/components/data-display/selectable-table.md)                               |
 | data-display/stat-block                      | [elements/components/data-display/stat-block.md](elements/components/data-display/stat-block.md)                                           |
 | data-display/table                           | [elements/components/data-display/table.md](elements/components/data-display/table.md)                                                     |
-| data-display/table-caption                   | [elements/components/data-display/table-caption.md](elements/components/data-display/table-caption.md)                                     |
-| data-display/table-totals-row                | [elements/components/data-display/table-totals-row.md](elements/components/data-display/table-totals-row.md)                               |
 | data-display/task-list                       | [elements/components/data-display/task-list.md](elements/components/data-display/task-list.md)                                             |
 | data-display/timeline                        | [elements/components/data-display/timeline.md](elements/components/data-display/timeline.md)                                               |
 | data-display/tree-view                       | [elements/components/data-display/tree-view.md](elements/components/data-display/tree-view.md)                                             |
