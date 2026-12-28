@@ -21,7 +21,8 @@ export const libraryValuesSchema = z
     band: z.object({ count: z.number().int().min(0) }).readonly(),
     // The names of the color families that the tokens of the sequential scales are named after.
     scales: z.object({ info: z.string().min(1) }).readonly(),
-    fiscal: z.object({ startMonth: z.string(), startMonthNumber: z.number().int().min(1).max(12) }).readonly(),
+    // How dates, times and numbers are written, in the text of the attribute data-formats: "uk; time: 24h".
+    formats: z.string(),
   })
   .readonly();
 

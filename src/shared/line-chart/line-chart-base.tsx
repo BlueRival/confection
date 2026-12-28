@@ -99,7 +99,7 @@ export abstract class CfLineChartBase extends CfChart {
 
   // One reading per date. The value text lists every series at that date, so the live announcement reads them all.
   protected override get points(): ChartPoint[] {
-    return this.dates.map((d) => ({ label: dateFormat(this.language, 'long').format(time(d.date)), value: null, date: d.date }));
+    return this.dates.map((d) => ({ label: dateFormat(this.reader, 'long').format(time(d.date)), value: null, date: d.date }));
   }
   protected override get notes(): string[] {
     return textsOfNotes(this.annotations, this.dates, (note, { date }) => note.date === date);
@@ -109,7 +109,7 @@ export abstract class CfLineChartBase extends CfChart {
   }
   protected override get tableRows(): string[][] {
     return this.dates.map((d) => [
-      dateFormat(this.language, 'long').format(time(d.date)),
+      dateFormat(this.reader, 'long').format(time(d.date)),
       ...this.series.map((s) => formatValue(d.values?.[s.key] ?? null, this.fmt)),
     ]);
   }
@@ -120,7 +120,7 @@ export abstract class CfLineChartBase extends CfChart {
       return null;
     }
     const text = this.series.map((s) => `${s.label} ${formatValue(d.values?.[s.key] ?? null, this.fmt)}`).join(', ');
-    return { value: text, label: dateFormat(this.language, 'long').format(time(d.date)) };
+    return { value: text, label: dateFormat(this.reader, 'long').format(time(d.date)) };
   }
 
   override componentDidRender(): void {
@@ -190,7 +190,7 @@ export abstract class CfLineChartBase extends CfChart {
     }
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
-        <span class="cf-chart-tooltip__label">{dateFormat(this.language, 'long').format(time(d.date))}</span>
+        <span class="cf-chart-tooltip__label">{dateFormat(this.reader, 'long').format(time(d.date))}</span>
         {this.series.map((s, i) => (
           <div class="cf-line-chart__tooltip-row">
             <span class={`cf-chart-tooltip__key cf-line-chart__key--s${this.slotOf(s, i)}`}></span>
@@ -279,7 +279,7 @@ export abstract class CfLineChartBase extends CfChart {
       ts: p.ts,
       room: p.w - p.right - p.left,
       x: p.x,
-      text: (t) => dateFormat(this.language, 'short').format(t),
+      text: (t) => dateFormat(this.reader, 'short').format(t),
       start: p.left,
       y,
       size: LABEL_FONT,

@@ -50,6 +50,7 @@ This is a complete brand file, and it works as it is. For your own brand, replac
 - `color` sets the colors your components use.
 - `type` sets the fonts for headings, body text and plain text. Plain text is any block of aligned text, code or not.
 - `shape` sets the corner radius (0, 2, 4, 8, 12, 16 or 24) and line weight (`fine`, `regular` or `strong`).
+- `formats` sets how dates, times and numbers look. Add `"formats": { "preset": "uk" }` for 30/10/2026 and 14:30. Without it, they follow the language of the page.
 
 ## Start a new project {#new}
 

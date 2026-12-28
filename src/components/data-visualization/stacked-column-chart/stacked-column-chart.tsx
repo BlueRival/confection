@@ -57,7 +57,7 @@ export class CfStackedColumnChart extends CfStackedBarChartBase {
   protected override kind: TextKey = 'stackedColumnChart';
 
   protected override get points(): StackPoint[] {
-    return super.points.map((p) => ({ ...p, axis: short(p.label, this.language), label: long(p.label, this.language) }));
+    return super.points.map((p) => ({ ...p, axis: short(p.label, this.reader), label: long(p.label, this.reader) }));
   }
   override get height(): number {
     return HEIGHTS[this.size] ?? HEIGHTS.md;

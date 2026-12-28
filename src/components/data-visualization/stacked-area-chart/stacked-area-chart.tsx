@@ -137,7 +137,7 @@ export class CfStackedAreaChart extends CfLineChartBase {
     const rows = this.series.map((s, i) => ({ s, i })).toReversed();
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
-        <span class="cf-chart-tooltip__label">{dateFormat(this.language, 'long').format(time(d.date))}</span>
+        <span class="cf-chart-tooltip__label">{dateFormat(this.reader, 'long').format(time(d.date))}</span>
         <div class="cf-stacked-area-chart__tip">
           {rows.map(({ s, i }) => (
             <div class="cf-stacked-area-chart__tip-row">
@@ -224,7 +224,7 @@ export class CfStackedAreaChart extends CfLineChartBase {
       ts: p.ts,
       room: p.w - p.right - p.left,
       x: p.x,
-      text: (t) => dateFormat(this.language, 'short').format(t),
+      text: (t) => dateFormat(this.reader, 'short').format(t),
       start: p.left,
       y: plotH - p.bottom + 20,
     });

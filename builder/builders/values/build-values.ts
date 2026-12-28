@@ -1,7 +1,7 @@
 // Makes the values that components read at compile time from a config and the data that the token engines derived from it, and writes them as a module.
 import { z } from 'zod';
 import type { Config } from '../../config/schema.ts';
-import { MONTH_NAMES } from '../../config/words.ts';
+import { formatsText } from '../../config/formats.ts';
 import { libraryValuesSchema } from '../../boundaries/library-values.ts';
 import type { LibraryValues } from '../../boundaries/library-values.ts';
 import type { JsonValue } from '../../pipeline/schemas.ts';
@@ -31,13 +31,12 @@ function brandValues(config: Config): LibraryValues['brand'] {
 /** The values of the library for a config. `data` is the data that generateTokens gives back. */
 export function buildValues(config: Config, data: JsonValue): LibraryValues {
   const engine = engineDataSchema.parse(data);
-  const month = MONTH_NAMES.findIndex((name) => name === config.fiscal.startMonth);
   return libraryValuesSchema.parse({
     brand: brandValues(config),
     theme: { default: config.theme.default },
     band: { count: engine.band.count },
     scales: { info: engine.fam.info.name },
-    fiscal: { startMonth: config.fiscal.startMonth, startMonthNumber: month + 1 },
+    formats: formatsText(config.formats),
   });
 }
 
@@ -51,7 +50,7 @@ export function valuesModule(values: LibraryValues): string {
     "  readonly theme: { readonly default: 'light' | 'dark' };",
     '  readonly band: { readonly count: number };',
     '  readonly scales: { readonly info: string };',
-    '  readonly fiscal: { readonly startMonth: string; readonly startMonthNumber: number };',
+    '  readonly formats: string;',
     '}',
     '/** The scale of the info color. */',
     `export type InfoScale = '${values.scales.info}';`,

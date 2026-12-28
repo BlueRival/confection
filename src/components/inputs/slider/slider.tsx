@@ -4,8 +4,8 @@ import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/co
 import { CfFormControl } from '../../../shared/form-control';
 import { liveValue } from '../../../shared/live';
 import { numberOf, onTrack, withUnit } from '../../../shared/slider/track';
-import { languageOf, textOf } from '../../../shared/language/language';
-import { numberFormat, readNumber } from '../../../shared/language/formats';
+import { readerOf, textOf } from '../../../shared/language/language';
+import { numberFormat, readNumber } from '../../../shared/language/numbers';
 import { fieldText, targetOf } from '../../../shared/event-target';
 
 /**
@@ -74,11 +74,11 @@ export class CfSlider extends CfFormControl {
 
   // The number as a person types it in the language of the page: its decimal mark, and no groups of thousands.
   private typed(n: number): string {
-    return numberFormat(languageOf(this.host), { useGrouping: false, maximumFractionDigits: 20 }).format(n);
+    return numberFormat(readerOf(this.host), { useGrouping: false, maximumFractionDigits: 20 }).format(n);
   }
 
   private text(n: number): string {
-    return withUnit(n, this.unit ?? '', languageOf(this.host));
+    return withUnit(n, this.unit ?? '', readerOf(this.host));
   }
 
   override formResetCallback(): void {
@@ -96,7 +96,7 @@ export class CfSlider extends CfFormControl {
   // hears the native input event of the field, so this sends no second one.
   private readonly handleNumberInput = (event: Event): void => {
     this.draft = fieldText(event);
-    const n = readNumber(languageOf(this.host), this.draft);
+    const n = readNumber(readerOf(this.host), this.draft);
     if (!Number.isNaN(n) && n >= this.min && n <= this.max) {
       this.value = String(n);
       this.internals.setFormValue(this.formValue);
@@ -106,7 +106,7 @@ export class CfSlider extends CfFormControl {
   // On commit the entry is kept inside the range and on a step, and the field shows the number the slider holds.
   private readonly handleNumberChange = (event: Event): void => {
     const input = targetOf(event, HTMLInputElement);
-    const n = readNumber(languageOf(this.host), input.value);
+    const n = readNumber(readerOf(this.host), input.value);
     if (!Number.isNaN(n)) {
       this.value = String(n);
     }

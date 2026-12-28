@@ -1,4 +1,5 @@
-import { languageOf, textOf } from '../../../shared/language/language';
+import { readerOf, textOf } from '../../../shared/language/language';
+import type { Reader } from '../../../shared/language/reader';
 // A text field for a date, with a button that opens a calendar. It renders the form field, text input, button, and date picker inside its shadow root, and the calendar inside its popup.
 import { AttachInternals, Component, Element, Method, Prop, State, Watch, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
@@ -71,6 +72,8 @@ export class CfDatePicker extends CfTextControl {
   @State() _end = false;
 
   private textOf: string | undefined = undefined;
+  // Whom the text is written for.
+  private writtenFor: Reader | undefined = undefined;
   private placeWanted = false;
   private focusWanted = false;
 
@@ -90,7 +93,7 @@ export class CfDatePicker extends CfTextControl {
   }
 
   get limits(): CheckTextOptions {
-    return { min: this.min, max: this.max, isDateDisabled: this.isDateDisabled, language: languageOf(this.host), example: this.example };
+    return { min: this.min, max: this.max, isDateDisabled: this.isDateDisabled, reader: readerOf(this.host), example: this.example };
   }
 
   get todayDate(): string {
@@ -105,13 +108,17 @@ export class CfDatePicker extends CfTextControl {
     return this.host.shadowRoot?.querySelector<HTMLElement>('.cf-date-picker__button') ?? null;
   }
 
-  // A date the consumer sets fills the text. A date the user typed does not rewrite what was typed.
+  // A date the consumer sets fills the text. A date the user typed does not rewrite what was typed. When the page writes its dates another way, the text
+  // follows, unless it is no date.
   componentWillRender(): void {
-    if (this.value === this.textOf) {
-      return;
+    const reader = readerOf(this.host);
+    const isNew = this.value !== this.textOf;
+    const isOtherWriting = this.writtenFor !== undefined && this.writtenFor !== reader && isValidISO(this.value);
+    this.writtenFor = reader;
+    if (isNew || isOtherWriting) {
+      this._text = isValidISO(this.value) ? formatNumeric(this.value, reader) : '';
+      this.textOf = this.value;
     }
-    this._text = isValidISO(this.value) ? formatNumeric(this.value, languageOf(this.host)) : '';
-    this.textOf = this.value;
   }
 
   get problem(): string {
@@ -127,10 +134,10 @@ export class CfDatePicker extends CfTextControl {
   }
 
   override renderHint(): VNode {
-    const language = languageOf(this.host);
-    const format = textOf(language, 'dateFormatHint', {
-      format: typedFormat(language),
-      example: this.example ?? formatNumeric('2026-07-01', language),
+    const reader = readerOf(this.host);
+    const format = textOf(reader, 'dateFormatHint', {
+      format: typedFormat(reader),
+      example: this.example ?? formatNumeric('2026-07-01', reader),
     });
     return (
       <p class="cf-form-field__hint" id="hint">
@@ -293,7 +300,7 @@ export class CfDatePicker extends CfTextControl {
 
   // The user chose a date in the calendar.
   private pick(date: string): void {
-    this._text = formatNumeric(date, languageOf(this.host));
+    this._text = formatNumeric(date, readerOf(this.host));
     this.value = date;
     this.textOf = date;
     this._touched = true;
@@ -337,7 +344,7 @@ export class CfDatePicker extends CfTextControl {
           aria-expanded={this.open ? 'true' : 'false'}
           aria-controls="popup"
           aria-label={
-            this.value ? textOf(this.host, 'changeDate', { date: formatLong(this.value, languageOf(this.host)) }) : textOf(this.host, 'chooseDate')
+            this.value ? textOf(this.host, 'changeDate', { date: formatLong(this.value, readerOf(this.host)) }) : textOf(this.host, 'chooseDate')
           }
           onClick={this.handleToggle}
         >

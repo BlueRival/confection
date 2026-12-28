@@ -4,6 +4,8 @@ import { DAY, NAME_SHARE, clearSpans, labelBox, time, wrapOrCut } from '../../..
 import { dateFormat } from '../../../shared/language/formats';
 import { textOf } from '../../../shared/language/language';
 import type { GanttLayout, GanttPhase, GanttPhaseSlot, GanttRow, GanttRowKind, GanttTask, GanttTimeline } from './gantt-chart.types';
+import { asReader } from '../../../shared/language/reader';
+import type { Audience } from '../../../shared/language/reader';
 
 export const FONT = 13;
 export const HEADER = 64;
@@ -27,16 +29,16 @@ const addMonths = (t: number, n: number): number => {
   const d = new Date(t);
   return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n, 1);
 };
-const shortDate = (t: number, language: string): string => dateFormat(language, 'short').format(t);
-const longDate = (t: number, language: string): string => dateFormat(language, 'long').format(t);
+const shortDate = (t: number, reader: Audience): string => dateFormat(reader, 'short').format(t);
+const longDate = (t: number, reader: Audience): string => dateFormat(reader, 'long').format(t);
 
 export const endOf = (t: GanttTask): string => (t.milestone ? t.start : (t.end ?? t.start));
 
 // The date range of a task, as it is written on its row in a compact chart.
-export const rangeOf = (t: GanttTask, language: string): string =>
+export const rangeOf = (t: GanttTask, reader: Audience): string =>
   t.milestone
-    ? shortDate(time(t.start), language)
-    : textOf(language, 'fromTo', { from: shortDate(time(t.start), language), to: shortDate(time(endOf(t)), language) });
+    ? shortDate(time(t.start), reader)
+    : textOf(reader, 'fromTo', { from: shortDate(time(t.start), reader), to: shortDate(time(endOf(t)), reader) });
 
 export function phaseList(phases: readonly GanttPhase[]): GanttPhaseSlot[] {
   if (phases.length) {
@@ -71,7 +73,7 @@ export function rowList(tasks: readonly GanttTask[], phases: readonly GanttPhase
 
 interface RowContext {
   w: number;
-  language: string;
+  reader: Audience;
   compact: boolean;
   grouped: boolean;
   listW: number;
@@ -82,7 +84,7 @@ interface RowContext {
 // One row placed at `top`: the lines of its name and its height, which grows 16 px with each line after the first.
 function placeRow(r: GanttRowKind, c: RowContext): GanttRow {
   const isTask = r.type === 'task';
-  const range = r.type === 'task' ? rangeOf(r.task, c.language) : '';
+  const range = r.type === 'task' ? rangeOf(r.task, c.reader) : '';
   const nameX = !c.compact && isTask && c.grouped ? 20 : 8;
   // A compact task shares its first line with its range, at the end; a phase label has the width of the row; a wide name has the name column less the room left of it.
   const room = c.compact ? (isTask ? c.w - 24 - range.length * FONT * RANGE_GLYPH : c.w - 16) : c.listW - nameX - 4;
@@ -99,13 +101,13 @@ function placeRow(r: GanttRowKind, c: RowContext): GanttRow {
  * and the pointer all read it. A row is { r, top, height, lines, nameX, baseline, range, index }: `lines` are the lines of its name (a task) or phase label, at most 2 and cut
  * with an ellipsis only when 2 do not hold them, and its height grows 16 px with each line after the first. `end` is the bottom of the last row.
  */
-export function layoutFor(rows: readonly GanttRowKind[], w: number, { grouped, language }: { grouped: boolean; language: string }): GanttLayout {
+export function layoutFor(rows: readonly GanttRowKind[], w: number, { grouped, reader }: { grouped: boolean; reader: Audience }): GanttLayout {
   const compact = w < COMPACT;
   const listW = compact ? 0 : Math.min(300, Math.floor(w * NAME_SHARE));
   const order = rows.flatMap((r) => (r.type === 'task' ? [r.task] : []));
   let top = HEADER;
   const placed = rows.map((r) => {
-    const row = placeRow(r, { w, language, compact, grouped, listW, top, order });
+    const row = placeRow(r, { w, reader, compact, grouped, listW, top, order });
     top += row.height;
     return row;
   });
@@ -133,8 +135,8 @@ export function timelineOf(tasks: readonly GanttTask[], x0: number, x1: number):
   };
 }
 
-export function monthText(line: GanttTimeline, m: number, language: string): string {
-  const name = dateFormat(language, 'monthShort').format(m);
+export function monthText(line: GanttTimeline, m: number, reader: Audience): string {
+  const name = dateFormat(reader, 'monthShort').format(m);
   return line.step > 1 && line.perMonth * line.step < 48 ? [...name].slice(0, 1).join('') : name;
 }
 export const isYearStart = (m: number, i: number): boolean => new Date(m).getUTCMonth() === 0 || i === 0;
@@ -149,13 +151,13 @@ export function nameBoxes(rows: readonly GanttRow[], w: number, compact: boolean
 }
 
 // The year and month labels of the header, which the Today line stops short of as well.
-export function headerBoxes(line: GanttTimeline, language: string): Box[] {
+export function headerBoxes(line: GanttTimeline, reader: Audience): Box[] {
   return line.cells.flatMap((m, i) => [
     ...(isYearStart(m, i) ? [labelBox({ x: line.x(m) + 4, y: 36, text: yearOf(m), size: FONT, glyph: RANGE_GLYPH })] : []),
     labelBox({
       x: (line.x(m) + line.x(line.cellEnd(m))) / 2,
       y: 52,
-      text: monthText(line, m, language),
+      text: monthText(line, m, reader),
       size: FONT,
       glyph: RANGE_GLYPH,
       anchor: 'middle',
@@ -194,20 +196,20 @@ export function connectorPath(points: readonly (readonly [number, number])[], bo
 }
 
 // The sentence that says what a task is: its dates, its progress, and what it depends on.
-export function describeTask(t: GanttTask, nameOf: (id: string) => string, language: string): string {
-  const start = longDate(time(t.start), language);
+export function describeTask(t: GanttTask, nameOf: (id: string) => string, reader: Audience): string {
+  const start = longDate(time(t.start), reader);
   const when = t.milestone
-    ? textOf(language, 'milestoneOn', { date: start })
-    : textOf(language, 'fromTo', { from: start, to: longDate(time(endOf(t)), language) });
-  const percent = formatValue(t.progress, { format: 'percent', language });
-  const done = !t.milestone && t.progress !== null && t.progress !== undefined ? textOf(language, 'withProgress', { when, percent }) : when;
+    ? textOf(reader, 'milestoneOn', { date: start })
+    : textOf(reader, 'fromTo', { from: start, to: longDate(time(endOf(t)), reader) });
+  const percent = formatValue(t.progress, { format: 'percent', reader });
+  const done = !t.milestone && t.progress !== null && t.progress !== undefined ? textOf(reader, 'withProgress', { when, percent }) : when;
   const after = t.dependsOn ?? [];
   if (!after.length) {
     return done;
   }
-  return textOf(language, 'taskDependsOn', {
+  return textOf(reader, 'taskDependsOn', {
     sentence: done,
-    names: new Intl.ListFormat(language, { type: 'conjunction' }).format(after.map(nameOf)),
+    names: new Intl.ListFormat(asReader(reader).language, { type: 'conjunction' }).format(after.map(nameOf)),
   });
 }
 

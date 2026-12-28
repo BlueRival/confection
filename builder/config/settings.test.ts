@@ -99,7 +99,15 @@ const SETTINGS: ReadonlyMap<string, Pair> = new Map<string, Pair>([
   ['brand.adjective', top('brand', { adjective: 'Exemplary' })],
   ['brand.officialSite', top('brand', { officialSite: true })],
   ['terms.serviceName', top('terms', { serviceName: 'Tools' })],
-  ['fiscal.startMonth', top('fiscal', { startMonth: 'July' })],
+  ['formats.preset', top('formats', { preset: 'uk' })],
+  ['formats.date', top('formats', { date: 'D MMM YYYY' })],
+  ['formats.time', top('formats', { time: '24h' })],
+  ['formats.decimal', top('formats', { decimal: ',' })],
+  ['formats.thousands', top('formats', { thousands: 'space' })],
+  ['formats.weekStart', top('formats', { weekStart: 'monday' })],
+  ['formats.currency', top('formats', { currency: 'CAD' })],
+  ['formats.fiscalYearStart', top('formats', { fiscalYearStart: 'July' })],
+  ['formats.units', top('formats', { units: 'metric' })],
 ]);
 // What a theme does not show: build-library.test.ts builds a library with each of these. The last two allow one value.
 const ELSEWHERE = ['terms.tenant', 'sourceMaps', 'minify', 'obfuscate', 'schema', 'type.plain.category'];

@@ -1,2 +1,0 @@
-const e={brand:{name:"Nebular",adjective:"Nebular",serviceName:"Services"},theme:{default:"dark"},scales:{info:"cyan"},fiscal:{startMonthNumber:1}};export{e as v};
-//# sourceMappingURL=p-X8Q6ad5G.js.map

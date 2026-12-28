@@ -5,7 +5,7 @@ import type { FormatOptions } from '../../../shared/chart.helpers';
 import { CfBarLineChartBase } from '../../../shared/combo-chart/bar-line-chart-base';
 import type { BarLinePart, BarLineRow } from '../../../shared/combo-chart/combo-chart.types';
 import { axisText, longText, throughputRows, throughputSeries } from './throughput-chart.helpers';
-import { languageOf, textOf } from '../../../shared/language/language';
+import { readerOf, textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
 import type { Printable } from '../../../shared/printable';
 
@@ -65,15 +65,15 @@ export class CfThroughputChart extends CfBarLineChartBase {
   }
 
   protected override get seriesList(): BarLinePart[] {
-    return throughputSeries(this.itemLabel ?? textOf(this.host, 'itemsCompleted'), this.averageWeeks, languageOf(this.host));
+    return throughputSeries(this.itemLabel ?? textOf(this.host, 'itemsCompleted'), this.averageWeeks, readerOf(this.host));
   }
   protected override get rows(): BarLineRow[] {
     return throughputRows(this.data ?? [], this.averageWeeks);
   }
   protected override axisText(label: Printable): string {
-    return axisText(label, languageOf(this.host));
+    return axisText(label, readerOf(this.host));
   }
   protected override longText(label: Printable): string {
-    return longText(label, languageOf(this.host));
+    return longText(label, readerOf(this.host));
   }
 }

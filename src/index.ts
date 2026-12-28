@@ -11,6 +11,9 @@ export type * from './shared/data-table/data-table.types';
 // The texts of the components in the language of the page: add a language, add texts to one or change them, and read a text by its key.
 export { defineLanguage } from './shared/language/define-language';
 export { languageOf, textOf } from './shared/language/language';
+// How dates, times and numbers are written at the place of an element.
+export { formatsOf } from './shared/language/language';
+export type { Formats } from './shared/language/reader';
 export type { Text, Texts, TextValues } from './shared/language/language';
 export type { TextKey } from './shared/language/english';
 export { arabic, chinese, hindi, spanish } from './shared/language/languages';

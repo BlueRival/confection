@@ -19,7 +19,7 @@ describe('a config with nothing in it', () => {
     expect(config.theme.default).toBe('light');
     expect(config.brand).toEqual({ officialSite: false });
     expect(config.terms).toEqual({ tenant: 'account', serviceName: 'Services' });
-    expect(config.fiscal.startMonth).toBe('January');
+    expect(config.formats.fiscalYearStart).toBe('January');
   });
 });
 
@@ -32,7 +32,11 @@ describe('a wrong config', () => {
       { brand: { oficialSite: true } },
       'brand.oficialSite: unknown key "oficialSite". Nearest valid key: "brand.officialSite".',
     ],
-    ['a key that is close to none', { fiscal: { zzzzzzzzzzzz: 1 } }, 'fiscal.zzzzzzzzzzzz: unknown key "zzzzzzzzzzzz". Valid keys: startMonth.'],
+    [
+      'a key that is close to none',
+      { formats: { zzzzzzzzzzzz: 1 } },
+      'formats.zzzzzzzzzzzz: unknown key "zzzzzzzzzzzz". Valid keys: preset, date, time,',
+    ],
     ['a key named like a member of every object', { terms: { constructor: 'x' } }, 'terms.constructor: unknown key "constructor".'],
     ['an empty path of a logo', { color: { seeds: { from: 'logo', logo: '' } } }, 'color.seeds.logo: a reference must not be empty'],
     ['a prefix in upper case', { prefix: 'AB' }, 'prefix: "AB" is not valid: use 2 to 4 lower case letters'],
@@ -53,8 +57,8 @@ describe('a wrong config', () => {
     ['a number that is not offered', { shape: { corners: 3 } }, 'shape.corners: must be one of 0, 2, 4, 8, 12, 16, 24; got 3'],
     [
       'a month that is misspelled',
-      { fiscal: { startMonth: 'Janury' } },
-      'fiscal.startMonth: "Janury" is not valid: use a full English month name, such as July',
+      { formats: { fiscalYearStart: 'Janury' } },
+      'formats.fiscalYearStart: "Janury" is not valid: use a full English month name, such as July',
     ],
     ['the old name of a font role', { type: { display: { family: 'Inter' } } }, 'the key "display" is not supported; its name is type.headings now'],
     ['a font role with neither a category nor a family', { type: { body: {} } }, 'type.body: needs a category, a family, or both'],

@@ -6,7 +6,7 @@ import type { PairProblem } from '../../../shared/field-pair';
 import { formatTime } from '../../../shared/times';
 import { savedEntries } from '../../../shared/form-state';
 import type { FormValue } from '../../../shared/form-state';
-import { languageOf, textOf } from '../../../shared/language/language';
+import { readerOf, textOf } from '../../../shared/language/language';
 
 /**
  * A start and an end time on one day, in one group, such as opening hours or a room booking. Both fields accept typing,
@@ -84,7 +84,7 @@ export class CfTimeRangePicker extends CfFieldPair {
   // Times as hh:mm in 24 hours sort as text. A picker with text it cannot read says so itself, so it does not count as empty here.
   protected override get pairProblem(): PairProblem | null {
     if (this.start && this.end && this.end < this.start) {
-      return { text: textOf(this.host, 'endTimeFrom', { time: formatTime(this.start, languageOf(this.host)) }), at: 1, missing: false };
+      return { text: textOf(this.host, 'endTimeFrom', { time: formatTime(this.start, readerOf(this.host)) }), at: 1, missing: false };
     }
     const [noStart, noEnd] = [!this.start && !this._own[0], !this.end && !this._own[1]];
     if (noStart && noEnd) {

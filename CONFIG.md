@@ -153,12 +153,50 @@ it.
 
 ## Words
 
-| Setting              | Values                  | Default  | What it does                                                                               |
-| -------------------- | ----------------------- | -------- | ------------------------------------------------------------------------------------------ |
-| `brand.formalName`   | text                    | the name | The full name of the brand, in the page footer.                                            |
-| `brand.reference`    | text                    | the name | How a sentence names the brand. One that starts with `the` gives "website of the ...".     |
-| `brand.adjective`    | text                    | the name | The name as an adjective, as in "the Example fiscal year".                                 |
-| `brand.officialSite` | true, false             | false    | Whether the site says that it is an official one.                                          |
-| `terms.tenant`       | lower case words        | account  | Whom a service is run for. It is part of names: `department` gives a setting `department`. |
-| `terms.serviceName`  | text                    | Services | What the brand calls its services.                                                         |
-| `fiscal.startMonth`  | English name of a month | January  | The month that the fiscal year starts in.                                                  |
+| Setting              | Values           | Default  | What it does                                                                               |
+| -------------------- | ---------------- | -------- | ------------------------------------------------------------------------------------------ |
+| `brand.formalName`   | text             | the name | The full name of the brand, in the page footer.                                            |
+| `brand.reference`    | text             | the name | How a sentence names the brand. One that starts with `the` gives "website of the ...".     |
+| `brand.adjective`    | text             | the name | The name as an adjective, as in "the Example fiscal year".                                 |
+| `brand.officialSite` | true, false      | false    | Whether the site says that it is an official one.                                          |
+| `terms.tenant`       | lower case words | account  | Whom a service is run for. It is part of names: `department` gives a setting `department`. |
+| `terms.serviceName`  | text             | Services | What the brand calls its services.                                                         |
+
+## Formats
+
+How the library writes and reads dates, times and numbers. A preset sets everything in this table but the fiscal year, and a value given beside it goes over
+it: `{ "preset": "uk", "currency": "EUR" }`. What the config leaves out follows the language of the page.
+
+| Setting                   | Values                                    | Default         | What it does                                                                                                                                                             |
+| ------------------------- | ----------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `formats.preset`          | us, canada-en, canada-fr, uk, europe, iso | none            | Sets all of the formats at once, as the next table shows.                                                                                                                |
+| `formats.date`            | letters of a date                         | by the language | How a date in figures is shown and typed: `YYYY-MM-DD`, `MM/DD/YYYY`, `D MMM YYYY`. The letters are `YYYY`, `M` or `MM`, `MMM` for Oct, `MMMM` for October, `D` or `DD`. |
+| `formats.time`            | 24h, AM/PM, am/pm, a.m./p.m., A.M./P.M.   | by the language | Whether a clock counts 24 hours, and else how the two halves of the day are written.                                                                                     |
+| `formats.decimal`         | ., ,                                      | by the language | The mark before the decimals.                                                                                                                                            |
+| `formats.thousands`       | ,, ., ', space, none                      | by the language | The mark between thousands.                                                                                                                                              |
+| `formats.weekStart`       | sunday, monday, saturday                  | by the language | The first day of a week in a calendar.                                                                                                                                   |
+| `formats.currency`        | code of a currency                        | USD             | The currency that the charts write, such as `CAD`.                                                                                                                       |
+| `formats.fiscalYearStart` | English name of a month                   | January         | The month that the fiscal year starts in.                                                                                                                                |
+| `formats.units`           | metric, us                                | none            | The units of your own content. No element of the library shows a measure, so your page reads it with `formatsOf`.                                                        |
+
+| Preset    | Date       | Time              | Number  | Week starts | Currency | Units  |
+| --------- | ---------- | ----------------- | ------- | ----------- | -------- | ------ |
+| us        | 10/30/2026 | 2:30 PM           | 1,234.5 | Sunday      | USD      | us     |
+| canada-en | 2026-10-30 | 2:30 p.m.         | 1,234.5 | Sunday      | CAD      | metric |
+| canada-fr | 2026-10-30 | 14 h 30 in French | 1 234,5 | Sunday      | CAD      | metric |
+| uk        | 30/10/2026 | 14:30             | 1,234.5 | Monday      | GBP      | metric |
+| europe    | 30/10/2026 | 14:30             | 1.234,5 | Monday      | EUR      | metric |
+| iso       | 2026-10-30 | 14:30             | 1 234.5 | Monday      | USD      | metric |
+
+A page, a part of it or one component can differ from the brand. Write the attribute `data-formats` on it, with a preset, single values, or both. The nearest
+one wins, as with `lang`:
+
+```html
+<html lang="en" data-formats="canada-en">
+  <section data-formats="uk; time: AM/PM">...</section>
+  <cf-date-picker data-formats="date: D MMM YYYY"></cf-date-picker>
+</html>
+```
+
+Words stay in the language of the page: a preset puts the day first or the month first, and does not translate. What a form sends never changes: a date is
+always `2026-10-30`, a time is `14:30`, and a number has a point.

@@ -3,7 +3,7 @@ import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import { dateText, timeText } from '../../../shared/language/formats';
-import { languageOf, textOf } from '../../../shared/language/language';
+import { readerOf, textOf } from '../../../shared/language/language';
 import { ChildItems, itemText } from '../../../shared/slots';
 
 /**
@@ -47,9 +47,9 @@ export class CfSignatureBlock {
 
   private dateOf(signer: Element): string {
     const [day, time] = itemText(signer, 'date').split('T');
-    const language = languageOf(this.host);
-    const date = dateText(language, day, 'long');
-    return time === undefined ? date : textOf(this.host, 'dateAtTime', { date, time: timeText(language, time) });
+    const reader = readerOf(this.host);
+    const date = dateText(reader, day, 'long');
+    return time === undefined ? date : textOf(this.host, 'dateAtTime', { date, time: timeText(reader, time) });
   }
 
   private renderTyped(signer: Element): VNode {

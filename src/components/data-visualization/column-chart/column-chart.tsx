@@ -70,7 +70,7 @@ export class CfColumnChart extends CfChart {
   protected override kind: TextKey = 'columnChart';
 
   protected override get points(): ColumnPoint[] {
-    return (this.data ?? []).map((d) => ({ label: long(d.label, this.language), axis: short(d.label, this.language), value: d.value }));
+    return (this.data ?? []).map((d) => ({ label: long(d.label, this.reader), axis: short(d.label, this.reader), value: d.value }));
   }
   protected override get notes(): string[] {
     return textsOfNotes(this.annotations, this.data ?? [], (note, { label }) => note.label === label);

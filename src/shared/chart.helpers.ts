@@ -1,11 +1,13 @@
 // Shared code for every chart component: scales, ticks, number formats, and the sizes the drawing is measured with. The base class of the charts
 // is in chart.tsx. Each chart renders its own marks and styles them with its own stylesheet; the axis, tooltip, and data table use the
 // chart-axis, chart-tooltip, and chart-data-table classes.
-import { numberFormat } from './language/formats';
+import { numberFormat } from './language/numbers';
 import { textOf } from './language/language';
 import type { Box } from './label-boxes';
 import type { NumberFormat } from './setting-types';
 import type { FieldValue, Printable } from './printable';
+import { asReader } from './language/reader';
+import type { Audience } from './language/reader';
 
 // ---- scales and ticks ----------------------------------------------------------------------------------------------
 
@@ -64,12 +66,14 @@ export interface FormatOptions {
   compact?: boolean;
   unit?: string;
   digits?: number;
-  // The language the number is written in. English when none is given.
-  language?: string;
+  // Whom the number is written for. English when none is given.
+  reader?: Audience;
 }
 
-// The cents of one US dollar, as digits (ISO 4217). formatValue writes US dollars only.
-const CURRENCY_DIGITS = 2;
+// The currency of a reader: the one of the page or the brand file, and else US dollars. The digits of its smaller unit are 2 for cents, 0 for yen.
+const currencyOf = (reader: Audience): string => asReader(reader).formats.currency ?? 'USD';
+const currencyDigits = (reader: Audience): number =>
+  new Intl.NumberFormat('en', { style: 'currency', currency: currencyOf(reader) }).resolvedOptions().maximumFractionDigits ?? 2;
 
 // The digits a small number shows, counted from its first digit that is not zero: 12.3, 1.25, 0.125.
 const SMALL_NUMBER_DIGITS = 3;
@@ -78,13 +82,13 @@ const VALUE_DIGITS = 6;
 
 // The decimals of a value when the chart names none. A value of 100 or more is written whole. A smaller one keeps its decimals, so 0.5 never
 // reads 1. Dollars show their cents or none.
-function valueDigits(value: number, format: NumberFormat): number {
+function valueDigits(value: number, format: NumberFormat, reader: Audience): number {
   const size = Math.abs(value);
   if (size >= 100 || Number.isInteger(value)) {
     return 0;
   }
   if (format === 'currency') {
-    return CURRENCY_DIGITS;
+    return currencyDigits(reader);
   }
   return Math.min(VALUE_DIGITS, SMALL_NUMBER_DIGITS - 1 - Math.floor(Math.log10(size)));
 }
@@ -92,26 +96,27 @@ function valueDigits(value: number, format: NumberFormat): number {
 // The style of each format. A percent is written the way the language writes one: 87% in English, 87 % in French.
 const STYLE: Readonly<Record<NumberFormat, Intl.NumberFormatOptions>> = {
   number: {},
-  currency: { style: 'currency', currency: 'USD' },
+  currency: { style: 'currency' },
   percent: { style: 'percent' },
 };
 
-// Formats a value for labels, tooltips, and tables. format: number, currency (US dollars), or percent (the value is
+// Formats a value for labels, tooltips, and tables. format: number, currency (the one of the page or the brand file, and else US dollars), or percent (the value is
 // already in percent). compact uses 12.4K and $4.2M. unit is appended with a space.
 export function formatValue(
   value: number | null | undefined,
-  { format = 'number', compact = false, unit = '', digits, language = 'en' }: FormatOptions = {},
+  { format = 'number', compact = false, unit = '', digits, reader = 'en' }: FormatOptions = {},
 ): string {
   if (value === null || value === undefined || Number.isNaN(value)) {
-    return textOf(language, 'noData');
+    return textOf(reader, 'noData');
   }
-  const max = digits ?? (compact || format === 'percent' ? 1 : valueDigits(value, format));
+  const max = digits ?? (compact || format === 'percent' ? 1 : valueDigits(value, format, reader));
   // The minimum fraction digits are always given. Left out, the engine takes them from the style and the notation, and engines of different
   // ages differ for a compact currency ($20.0K or $20K). Dollars in standard notation show their cents up to `max` ($5.0 with 1 digit, $5.00
   // with 2). Every other text shows only the digits it has, so a compact figure reads $20K and 4.2M.
-  const min = format === 'currency' && !compact ? Math.min(CURRENCY_DIGITS, max) : 0;
+  const min = format === 'currency' && !compact ? Math.min(currencyDigits(reader), max) : 0;
   const opts: Intl.NumberFormatOptions = { minimumFractionDigits: min, maximumFractionDigits: max, notation: compact ? 'compact' : 'standard' };
-  const out = numberFormat(language, { ...opts, ...STYLE[format] }).format(format === 'percent' ? value / 100 : value);
+  const money = format === 'currency' ? { currency: currencyOf(reader) } : {};
+  const out = numberFormat(reader, { ...opts, ...STYLE[format], ...money }).format(format === 'percent' ? value / 100 : value);
   return unit ? `${out} ${unit}` : out;
 }
 
@@ -135,7 +140,7 @@ function tickDigits(ticks: readonly number[], compact: boolean): number {
 export const tickFormat = (ticks: readonly number[], opts: FormatOptions = {}): ((v: number) => string) => {
   const compact = Math.max(...ticks.map((t) => Math.abs(t))) >= 10000;
   const needed = tickDigits(ticks, compact);
-  const digits = opts.format === 'currency' && !compact && needed > 0 ? Math.max(CURRENCY_DIGITS, needed) : needed;
+  const digits = opts.format === 'currency' && !compact && needed > 0 ? Math.max(currencyDigits(opts.reader ?? 'en'), needed) : needed;
   return (v) => formatValue(v, { ...opts, compact, digits });
 };
 

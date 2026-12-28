@@ -3,9 +3,12 @@
 // setting), or in the reader's own time zone.
 
 import { values } from '../generated/values';
-import { dateOrder, dateText, plainDigits } from './language/formats';
+import { dateOrder, dateText, monthNamed } from './language/formats';
+import { plainDigits } from './language/numbers';
 import type { DatePart } from './language/formats';
 import { textOf } from './language/language';
+import { asReader } from './language/reader';
+import type { Audience } from './language/reader';
 
 export type DateParts = [year: number, month: number, day: number];
 
@@ -17,7 +20,7 @@ export interface DateLimits {
 
 export interface CheckTextOptions extends DateLimits {
   // The language the text is typed in, and its messages written in.
-  language: string;
+  reader: Audience;
   example?: string;
 }
 
@@ -129,41 +132,60 @@ export const todayOf = (today: string | null | undefined, timeZone?: string | nu
   today && isValidISO(today) ? today : todayIn(timeZone);
 
 // A date in the language of the page, or '' when it is not an ISO date. In English: "10/30/2026" in figures, as it is typed.
-export const formatNumeric = (iso: string | null | undefined, language: string): string => (parts(iso) ? dateText(language, iso, 'numeric') : '');
+export const formatNumeric = (iso: string | null | undefined, reader: Audience): string => (parts(iso) ? dateText(reader, iso, 'numeric') : '');
 // "October 30, 2026"
-export const formatLong = (iso: string | null | undefined, language: string): string => (parts(iso) ? dateText(language, iso, 'long') : '');
+export const formatLong = (iso: string | null | undefined, reader: Audience): string => (parts(iso) ? dateText(reader, iso, 'long') : '');
 // "Friday, October 30, 2026"
-export const formatFull = (iso: string | null | undefined, language: string): string => (parts(iso) ? dateText(language, iso, 'full') : '');
+export const formatFull = (iso: string | null | undefined, reader: Audience): string => (parts(iso) ? dateText(reader, iso, 'full') : '');
 // "October 2026"
-export const formatMonth = (iso: string | null | undefined, language: string): string => (parts(iso) ? dateText(language, iso, 'month') : '');
+export const formatMonth = (iso: string | null | undefined, reader: Audience): string => (parts(iso) ? dateText(reader, iso, 'month') : '');
 
 /** A period in words: "October 1, 2026 to October 30, 2026" in English, and a whole calendar month as the month, "September 2026". */
-export const periodWords = (start: string, end: string, language: string): string =>
+export const periodWords = (start: string, end: string, reader: Audience): string =>
   start === startOfMonth(start) && end === endOfMonth(start)
-    ? formatMonth(start, language)
-    : textOf(language, 'fromTo', { from: formatLong(start, language), to: formatLong(end, language) });
+    ? formatMonth(start, reader)
+    : textOf(reader, 'fromTo', { from: formatLong(start, reader), to: formatLong(end, reader) });
 
 const LETTERS = { year: 'yearLetters', month: 'monthLetters', day: 'dayLetters' } as const;
 
-// The format a date is typed in, written with the letters of the language: MM/DD/YYYY in English.
-export const typedFormat = (language: string): string => {
-  const { order, separator } = dateOrder(language);
-  return order.map((part) => textOf(language, LETTERS[part])).join(separator);
+// The format a date is typed in, written with the letters of the language: MM/DD/YYYY in English. A format of the page or the brand stands as it is written
+// there, with the letters of the language for the year: D MMM AAAA in Spanish.
+export const typedFormat = (reader: Audience): string => {
+  const letters = asReader(reader).formats.date;
+  if (letters !== undefined) {
+    return letters.replace('YYYY', textOf(reader, 'yearLetters'));
+  }
+  const { order, separator } = dateOrder(reader);
+  return order.map((part) => textOf(reader, LETTERS[part])).join(separator);
 };
 
-// Reads a date typed in figures, in the order of the language: MM/DD/YYYY in English, DD/MM/YYYY in Spanish. Also reads one-digit months and
-// days, the digits of the language, any marks between the figures, and an ISO date. Returns the ISO date, or '' when the text is not a real date.
-export const parseTyped = (text: string | null | undefined, language: string): string => {
+// Reads a date typed in the order of the reader: MM/DD/YYYY in English, DD/MM/YYYY in Spanish. Also reads one-digit months and days, the digits of the
+// language, any marks between the parts, the name of a month, and an ISO date. Returns the ISO date, or '' when the text is not a real date.
+export const parseTyped = (text: string | null | undefined, reader: Audience): string => {
   const value = plainDigits(String(text ?? '').trim());
   if (isValidISO(value)) {
     return value;
   }
-  const m = /^(\d{1,4})\D+(\d{1,4})\D+(\d{1,4})$/.exec(value);
-  if (!m) {
+  const { order } = dateOrder(reader);
+  const figures = /^(\d{1,4})\D+(\d{1,4})\D+(\d{1,4})$/.exec(value);
+  if (figures) {
+    return typedDate(new Map(order.map((part, i) => [part, figures[i + 1] ?? ''])));
+  }
+  // With the month as a word, the two figures are the day and the year, in the order of the reader.
+  const typed = value.match(/\d+|[\p{L}\p{M}]+/gu) ?? [];
+  const month = typed.findIndex((one) => /\D/.test(one));
+  if (typed.length !== 3 || month < 0) {
     return '';
   }
-  const found = new Map<DatePart, string>(dateOrder(language).order.map((part, i) => [part, m[i + 1] ?? '']));
-  const [year, month, day] = [found.get('year') ?? '', Number(found.get('month')), Number(found.get('day'))];
+  const others = order
+    .filter((part) => part !== 'month')
+    .map((part, i): [DatePart, string] => [part, typed.filter((_, at) => at !== month)[i] ?? '']);
+  return typedDate(new Map([...others, ['month', String(monthNamed(reader, typed[month] ?? ''))]]));
+};
+
+// The ISO date of the figures typed for its parts, or '' when they are no real date.
+const typedDate = (typed: ReadonlyMap<DatePart, string>): string => {
+  const [year, month, day] = [typed.get('year') ?? '', Number(typed.get('month')), Number(typed.get('day'))];
   return year.length === 4 && isReal(Number(year), month, day) ? toISO(Number(year), month, day) : '';
 };
 
@@ -179,27 +201,27 @@ export interface CheckTextResult {
 // message that states the problem and the fix when it is not. Empty text is neither: value '' and no problem.
 export const checkText = (
   text: string | null | undefined,
-  { min = '', max = '', isDateDisabled = null, language, example }: CheckTextOptions,
+  { min = '', max = '', isDateDisabled = null, reader, example }: CheckTextOptions,
 ): CheckTextResult => {
   if (!String(text ?? '').trim()) {
     return { value: '', problem: '' };
   }
-  const value = parseTyped(text, language);
+  const value = parseTyped(text, reader);
   const problem = (key: 'dateNotReal' | 'dateTooEarly' | 'dateTooLate' | 'dateNotAvailable', date: string): CheckTextResult => ({
     value: '',
-    problem: textOf(language, key, { format: typedFormat(language), example: example ?? formatNumeric(EXAMPLE_DATE, language), date }),
+    problem: textOf(reader, key, { format: typedFormat(reader), example: example ?? formatNumeric(EXAMPLE_DATE, reader), date }),
   });
   if (!value) {
     return problem('dateNotReal', '');
   }
   if (min && compare(value, min) < 0) {
-    return problem('dateTooEarly', formatNumeric(min, language));
+    return problem('dateTooEarly', formatNumeric(min, reader));
   }
   if (max && compare(value, max) > 0) {
-    return problem('dateTooLate', formatNumeric(max, language));
+    return problem('dateTooLate', formatNumeric(max, reader));
   }
   if (isDateDisabled?.(value)) {
-    return problem('dateNotAvailable', formatLong(value, language));
+    return problem('dateNotAvailable', formatLong(value, reader));
   }
   return { value, problem: '' };
 };
@@ -208,23 +230,23 @@ export const checkText = (
 export const blocked = (iso: string, { min = '', max = '', isDateDisabled = null }: DateLimits = {}): boolean =>
   Boolean((min && compare(iso, min) < 0) || (max && compare(iso, max) > 0) || isDateDisabled?.(iso));
 
-// The fiscal year starts on the first day of month FISCAL_START_MONTH (1 to 12). A year that starts in January equals the calendar
-// year. Any other fiscal year is named for the year it ends: with a July start, July 2026 is fiscal year 2027.
-const FISCAL_START_MONTH = values.fiscal.startMonthNumber;
+// The month the fiscal year of a reader starts in (1 to 12). A year that starts in January equals the calendar year. Any other fiscal year is named for the
+// year it ends: with a July start, July 2026 is fiscal year 2027.
+const fiscalMonth = (reader: Audience): number => asReader(reader).formats.fiscalYearStart ?? 1;
 // 1 when the fiscal year runs past December 31, so its name is one more than the year it starts in.
-const FISCAL_YEAR_OFFSET = FISCAL_START_MONTH > 1 ? 1 : 0;
-export const fiscalYearOf = (iso: string): number => {
+const fiscalOffset = (reader: Audience): number => (fiscalMonth(reader) > 1 ? 1 : 0);
+export const fiscalYearOf = (iso: string, reader: Audience): number => {
   const [y, m] = partsOf(iso);
-  return m >= FISCAL_START_MONTH ? y + FISCAL_YEAR_OFFSET : y - 1 + FISCAL_YEAR_OFFSET;
+  return (m >= fiscalMonth(reader) ? y : y - 1) + fiscalOffset(reader);
 };
-export const fiscalYearStart = (fiscalYear: number): string => toISO(fiscalYear - FISCAL_YEAR_OFFSET, FISCAL_START_MONTH, 1);
-export const fiscalYearEnd = (fiscalYear: number): string => addDays(toISO(fiscalYear - FISCAL_YEAR_OFFSET + 1, FISCAL_START_MONTH, 1), -1);
+export const fiscalYearStart = (fiscalYear: number, reader: Audience): string => toISO(fiscalYear - fiscalOffset(reader), fiscalMonth(reader), 1);
+export const fiscalYearEnd = (fiscalYear: number, reader: Audience): string => addDays(fiscalYearStart(fiscalYear + 1, reader), -1);
 
 /** The sentence that says on which day the fiscal year starts, with the brand when the config names one. */
-export const fiscalStartHint = (language: string): string => {
-  const date = dateText(language, toISO(2026, FISCAL_START_MONTH, 1), 'monthDay');
+export const fiscalStartHint = (reader: Audience): string => {
+  const date = dateText(reader, toISO(2026, fiscalMonth(reader), 1), 'monthDay');
   const brand = values.brand.adjective;
-  return brand ? textOf(language, 'brandFiscalYearStarts', { brand, date }) : textOf(language, 'fiscalYearStarts', { date });
+  return brand ? textOf(reader, 'brandFiscalYearStarts', { brand, date }) : textOf(reader, 'fiscalYearStarts', { date });
 };
 
 let nextId = 0;

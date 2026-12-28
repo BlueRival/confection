@@ -138,9 +138,7 @@
   "adjective": "County",
   "officialSite": true
  },
- "fiscal": {
-  "startMonth": "October"
- },
+ "formats": { "fiscalYearStart": "October" },
  "terms": {
   "tenant": "department",
   "serviceName": "Services"

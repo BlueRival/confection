@@ -5,7 +5,7 @@ import { CfFormControl } from '../../../shared/form-control';
 import { Icon } from '../../../shared/icon/icon';
 import { MB, articleFor, list, sameFile, sizeText, typeName } from './file-upload.helpers';
 import type { FileEntry } from './file-upload.types';
-import { languageOf, textOf } from '../../../shared/language/language';
+import { readerOf, textOf } from '../../../shared/language/language';
 import type { FormValue } from '../../../shared/form-state';
 import type { NativeControl } from '../../../shared/field';
 import { targetOf } from '../../../shared/event-target';
@@ -78,7 +78,7 @@ export class CfFileUpload extends CfFormControl {
     const parts: string[] = [];
     const names = this.typeNames;
     if (names.length) {
-      parts.push(list(names, languageOf(this.host)));
+      parts.push(list(names, readerOf(this.host)));
     }
     if (this.maxSize) {
       parts.push(textOf(this.host, this.multiple ? 'upToSizeEach' : 'upToSize', { size: this.maxSize }));
@@ -103,10 +103,10 @@ export class CfFileUpload extends CfFormControl {
   private problem(file: File): string {
     if (!this.accepts(file)) {
       const names = this.typeNames;
-      return textOf(this.host, 'typeNotAccepted', { article: articleFor(names[0] ?? ''), types: list(names, languageOf(this.host)) });
+      return textOf(this.host, 'typeNotAccepted', { article: articleFor(names[0] ?? ''), types: list(names, readerOf(this.host)) });
     }
     if (this.maxSize && file.size > this.maxSize * MB) {
-      return textOf(this.host, 'fileTooLarge', { size: sizeText(file.size, languageOf(this.host)), limit: this.maxSize });
+      return textOf(this.host, 'fileTooLarge', { size: sizeText(file.size, readerOf(this.host)), limit: this.maxSize });
     }
     return '';
   }
@@ -240,7 +240,7 @@ export class CfFileUpload extends CfFormControl {
         <Icon name="document" class="cf-file-upload__file-icon" />
         <div class="cf-file-upload__file-text">
           <span class="cf-file-upload__file-name">{name}</span>
-          <span class="cf-file-upload__file-size">{sizeText(entry.file.size, languageOf(this.host))}</span>
+          <span class="cf-file-upload__file-size">{sizeText(entry.file.size, readerOf(this.host))}</span>
         </div>
         <button
           part="remove"

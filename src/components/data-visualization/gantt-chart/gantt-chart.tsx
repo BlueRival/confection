@@ -104,7 +104,7 @@ export class CfGanttChart extends CfChart {
     return this.taskList.find((t) => t.id === id)?.label ?? id;
   }
   private layout(w: number): GanttLayout {
-    return layoutFor(this.rowKinds, w, { grouped: (this.phases ?? []).length > 0, language: this.language });
+    return layoutFor(this.rowKinds, w, { grouped: (this.phases ?? []).length > 0, reader: this.reader });
   }
 
   override get height(): number {
@@ -121,8 +121,8 @@ export class CfGanttChart extends CfChart {
     return this.ordered.map((t) => [
       t.label,
       this.phaseFor(t).label || textOf(this.host, 'none'),
-      dateFormat(this.language, 'long').format(time(t.start)),
-      t.milestone ? textOf(this.host, 'milestone') : dateFormat(this.language, 'long').format(time(endOf(t))),
+      dateFormat(this.reader, 'long').format(time(t.start)),
+      t.milestone ? textOf(this.host, 'milestone') : dateFormat(this.reader, 'long').format(time(endOf(t))),
       t.milestone || t.progress === null || t.progress === undefined ? textOf(this.host, 'none') : formatValue(t.progress, { format: 'percent' }),
       (t.dependsOn ?? []).map((id) => this.nameOf(id)).join(', ') || textOf(this.host, 'none'),
     ]);
@@ -134,7 +134,7 @@ export class CfGanttChart extends CfChart {
       return null;
     }
     const phase = this.phaseFor(t).label;
-    return { value: describeTask(t, (id) => this.nameOf(id), this.language), label: phase ? `${t.label}, ${phase}` : t.label };
+    return { value: describeTask(t, (id) => this.nameOf(id), this.reader), label: phase ? `${t.label}, ${phase}` : t.label };
   }
 
   override componentDidRender(): void {
@@ -192,7 +192,7 @@ export class CfGanttChart extends CfChart {
     }
     return {
       w,
-      language: this.language,
+      reader: this.reader,
       compact,
       x0,
       x1,
@@ -229,7 +229,7 @@ export class CfGanttChart extends CfChart {
       label: textOf(this.host, 'today'),
       variant: 'today',
       bounds: [0, f.w],
-      taken: [...f.boxes, ...headerBoxes(f.line, this.language)],
+      taken: [...f.boxes, ...headerBoxes(f.line, this.reader)],
     });
   }
 

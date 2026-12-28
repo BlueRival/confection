@@ -1,4 +1,4 @@
-import { languageOf, textOf } from '../../../shared/language/language';
+import { readerOf, textOf } from '../../../shared/language/language';
 // Implements components/period-picker/spec.md, spec version 0.1.0. Renders the css-elements form field, select, button,
 // and period picker inside its shadow root, with the date range picker for the custom range.
 import { AttachInternals, Component, Element, Prop, State, Watch, Event, h } from '@stencil/core';
@@ -109,7 +109,7 @@ export class CfPeriodPicker extends CfFormControl {
     const preset = presetNamed(this.preset);
     this.preset = preset;
     this.custom = preset === 'custom';
-    const dates = resolvePreset(preset, this.todayDate());
+    const dates = resolvePreset(preset, this.todayDate(), readerOf(this.host));
     if (dates) {
       this.start = dates.start;
       this.end = dates.end;
@@ -173,7 +173,7 @@ export class CfPeriodPicker extends CfFormControl {
   }
 
   protected override get shownHint(): string {
-    return this.hint || fiscalStartHint(languageOf(this.host));
+    return this.hint || fiscalStartHint(readerOf(this.host));
   }
 
   // The period in words: "October 1, 2026 to October 30, 2026 (this month)". A whole calendar month reads "September 2026". A start or end that
@@ -183,9 +183,9 @@ export class CfPeriodPicker extends CfFormControl {
     if (!isValidISO(start) || !isValidISO(end)) {
       return '';
     }
-    const language = languageOf(this.host);
-    const words = periodWords(start, end, language);
-    const note = presetNote(this.applied, fiscalYearOf(end), language);
+    const reader = readerOf(this.host);
+    const words = periodWords(start, end, reader);
+    const note = presetNote(this.applied, fiscalYearOf(end, reader), reader);
     return note ? `${words} (${note})` : words;
   }
 
@@ -244,7 +244,7 @@ export class CfPeriodPicker extends CfFormControl {
           today={this.today || undefined}
           timeZone={this.timeZone || undefined}
           maxDays={366}
-          maxMessage={textOf(this.host, 'endAfterToday', { date: formatLong(today, languageOf(this.host)) })}
+          maxMessage={textOf(this.host, 'endAfterToday', { date: formatLong(today, readerOf(this.host)) })}
         ></cf-date-range-picker>
         <div>
           <button part="apply" type="button" class="cf-button cf-button--primary" onClick={this.handleApply}>

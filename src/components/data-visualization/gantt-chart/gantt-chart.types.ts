@@ -1,4 +1,5 @@
 import type { Box } from '../../../shared/label-boxes';
+import type { Audience } from '../../../shared/language/reader';
 
 // One task: dates are `YYYY-MM-DD`; a milestone has only a start.
 export interface GanttTask {
@@ -63,7 +64,7 @@ export interface GanttTimeline {
 // What the parts of the drawing share.
 export interface GanttFrame {
   w: number;
-  language: string;
+  reader: Audience;
   compact: boolean;
   x0: number;
   x1: number;

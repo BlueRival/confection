@@ -2,21 +2,6 @@
 import { flag, pattern, text } from './kinds.ts';
 import { section } from './structure.ts';
 
-export const MONTH_NAMES = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-] as const;
-
 /** How the brand is named in running text. The brand name itself is the top key `name`. */
 export const brand = section(
   {
@@ -52,8 +37,3 @@ export const terms = section(
   },
   { removed: { identifier: 'set label on the site identifier' } },
 );
-
-/** The fiscal year: the month it starts in. */
-export const fiscal = section({
-  startMonth: pattern(new RegExp(`^(${MONTH_NAMES.join('|')})$`), 'a full English month name, such as July').default('January'),
-});

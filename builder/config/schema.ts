@@ -2,11 +2,12 @@
 // config is `Config`, made from this schema. Every section may be left out; a config of `{}` builds the library with the default look.
 import { z } from 'zod';
 import { color } from './color.ts';
+import { formats } from './formats.ts';
 import { choice, pattern, text } from './kinds.ts';
 import { section, whenValid } from './structure.ts';
 import { shape, theme } from './theme.ts';
 import { type } from './type.ts';
-import { brand, fiscal, terms } from './words.ts';
+import { brand, terms } from './words.ts';
 
 const keys = {
   schema: choice([1]).optional(),
@@ -21,7 +22,7 @@ const keys = {
   shape: shape.prefault({}),
   brand: brand.prefault({}),
   terms: terms.prefault({}),
-  fiscal: fiscal.prefault({}),
+  formats: formats.prefault({}),
   // Whether every compiled script comes with a source map, which shows the source of the library in the tools of a browser.
   sourceMaps: z.boolean().default(true),
   // Whether the compiled scripts of the components and of the email module are written as short as they can be. Off, they can be read.
@@ -35,6 +36,7 @@ const keys = {
 const removed = {
   signature: 'the colors that the brand states meet the way color.blend says',
   compat: 'it had no effect, so remove it',
+  fiscal: 'set formats.fiscalYearStart',
   place: 'set values on the address entry',
 };
 
