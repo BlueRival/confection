@@ -1,16 +1,16 @@
 {
   "coverage": {
     "builder": {
-      "lines": 99.08,
-      "functions": 99.28,
-      "statements": 99.12,
-      "branches": 95.24
+      "lines": 99.09,
+      "functions": 99.29,
+      "statements": 99.13,
+      "branches": 95.21
     },
     "elements": {
-      "lines": 98.96,
-      "functions": 98.23,
-      "statements": 99,
-      "branches": 92.32
+      "lines": 98.97,
+      "functions": 98.22,
+      "statements": 98.99,
+      "branches": 92.33
     }
   },
   "vulnerabilities": 0,
