@@ -28,6 +28,8 @@ const put = (html: string): HTMLElement => {
 
 afterEach(() => {
   document.documentElement.removeAttribute('lang');
+  document.documentElement.removeAttribute('data-formats');
+  document.body.removeAttribute('lang');
   document.body.innerHTML = '';
 });
 
@@ -210,5 +212,25 @@ describe('defining a language', () => {
     const { textOf } = await fresh();
     expect(textOf(put('<b data-it lang="en"></b>'), 'cancel')).toBe('Cancel');
     vi.unstubAllGlobals();
+  });
+});
+
+describe('the formats at an element', () => {
+  it('are those of the page, with those of each part inside it over them', async () => {
+    const { formatsOf } = await fresh();
+    document.documentElement.dataset.formats = 'canada-en';
+    const host = put('<section data-formats="time: 24h"><div data-it data-formats="currency: EUR"></div></section>');
+    const inner = document.createElement('span');
+    host.attachShadow({ mode: 'open' }).append(inner);
+    expect(formatsOf(inner)).toMatchObject({ region: 'CA', date: 'YYYY-MM-DD', time: '24h', currency: 'EUR', units: 'metric' });
+    expect(formatsOf(document.body).currency).toBe('CAD');
+  });
+
+  it('are used for the numbers and the halves of the day in a text', async () => {
+    const { defineLanguage, textOf } = await fresh();
+    defineLanguage('en', { spent: '{amount} spent' });
+    const spot = put('<b data-it data-formats="europe; time: AM/PM"></b>');
+    expect([textOf(spot, 'spent', { amount: 1234.5 }), textOf(spot, 'pm')]).toEqual(['1.234,5 spent', 'PM']);
+    expect([textOf('en', 'spent', { amount: 1234.5 }), textOf('en', 'pm')]).toEqual(['1,234.5 spent', 'p.m.']);
   });
 });

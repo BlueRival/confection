@@ -6,6 +6,10 @@ import {
   checkText,
   daysBetween,
   endOfWeek,
+  fiscalStartHint,
+  fiscalYearEnd,
+  fiscalYearOf,
+  fiscalYearStart,
   formatFull,
   formatLong,
   formatMonth,
@@ -16,8 +20,11 @@ import {
   startOfWeek,
   todayIn,
   todayOf,
+  typedFormat,
   weekday,
 } from './dates.ts';
+import { defineLanguage } from './language/define-language.ts';
+import { readerFor } from './language/reader.ts';
 
 const read =
   (language: string) =>
@@ -96,7 +103,7 @@ describe('a typed date', () => {
   });
 
   it('gets the message for its own problem, accepts both limits themselves, and has no problem when it is empty', () => {
-    const limits = { min: '2026-10-05', max: '2026-10-30', isDateDisabled: (iso: string) => iso === '2026-10-12', language: 'en' };
+    const limits = { min: '2026-10-05', max: '2026-10-30', isDateDisabled: (iso: string) => iso === '2026-10-12', reader: 'en' };
     const problem = (text: string): string => checkText(text, limits).problem;
     expect(problem('10/04/2026')).toBe('Enter a date on or after 10/05/2026');
     expect(problem('10/31/2026')).toBe('Enter a date on or before 10/30/2026');
@@ -110,7 +117,7 @@ describe('a typed date', () => {
   });
 
   it('states its problem in the format of the language', () => {
-    expect(checkText('soon', { language: 'es' }).problem).toContain('DD/MM/YYYY');
+    expect(checkText('soon', { reader: 'es' }).problem).toContain('DD/MM/YYYY');
   });
 
   it('is written in figures, in words, and as its month, and as nothing when it is no date', () => {
@@ -130,5 +137,51 @@ describe('a period', () => {
       'February 2026',
       'February 1, 2026 to February 27, 2026',
     ]);
+  });
+});
+
+const typed = (language: string, date: string, texts: readonly string[]): string[] =>
+  texts.map((text) => parseTyped(text, readerFor(language, `date: ${date}`)));
+
+describe('a date in the format of the brand or the page', () => {
+  it('is read in the order of the format, whatever the language', () => {
+    expect(typed('en', 'DD/MM/YYYY', ['05/10/2026', '5.10.2026', '2026-10-05', '10/30/2026'])).toEqual([
+      '2026-10-05',
+      '2026-10-05',
+      '2026-10-05',
+      '',
+    ]);
+    expect(typed('en', 'YYYY-MM-DD', ['2026/10/5', '05/10/2026'])).toEqual(['2026-10-05', '']);
+  });
+
+  it('is read with the name of a month, wherever it stands', () => {
+    expect(typed('en', 'D MMM YYYY', ['5 Oct 2026', '5 october 2026', 'Oct. 5, 2026', '5 Okt 2026', '31 Feb 2026', 'next week'])).toEqual([
+      '2026-10-05',
+      '2026-10-05',
+      '2026-10-05',
+      '',
+      '',
+      '',
+    ]);
+    expect(parseTyped('5 octubre 2026', 'es')).toBe('2026-10-05');
+  });
+
+  it('is what the hint and the message of a field show, with the letter of the language for the year', () => {
+    defineLanguage('it', { yearLetters: 'AAAA' });
+    expect([typedFormat('it'), typedFormat(readerFor('it', 'date: D MMM YYYY')), typedFormat(readerFor('en', 'uk'))]).toEqual([
+      'DD/MM/AAAA',
+      'D MMM AAAA',
+      'DD/MM/YYYY',
+    ]);
+    expect(checkText('soon', { reader: readerFor('en', 'date: D MMM YYYY') }).problem).toContain('1 Jul 2026');
+  });
+});
+
+describe('the fiscal year', () => {
+  it('is the calendar year when nothing sets it, and else is named for the year it ends in', () => {
+    const july = readerFor('en', 'fiscalYearStart: July');
+    expect([fiscalYearOf('2026-06-30', 'en'), fiscalYearOf('2026-06-30', july), fiscalYearOf('2026-07-01', july)]).toEqual([2026, 2026, 2027]);
+    expect([fiscalYearStart(2027, july), fiscalYearEnd(2027, july), fiscalYearEnd(2026, 'en')]).toEqual(['2026-07-01', '2027-06-30', '2026-12-31']);
+    expect(fiscalStartHint(readerFor('en', 'uk; fiscalYearStart: April'))).toContain('1 April');
   });
 });

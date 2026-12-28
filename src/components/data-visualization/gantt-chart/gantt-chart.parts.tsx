@@ -52,7 +52,7 @@ export function headerLabels(f: GanttFrame): VNode {
             </text>
           ) : null}
           <text class="cf-gantt-chart__month" x={(line.x(m) + line.x(line.cellEnd(m))) / 2} y="52" text-anchor="middle">
-            {monthText(line, m, f.language)}
+            {monthText(line, m, f.reader)}
           </text>
         </Fragment>
       ))}

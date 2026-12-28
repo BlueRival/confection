@@ -13,8 +13,9 @@ import { HEIGHTS, formatValue, isNumberCell } from './chart.helpers';
 import type { ChartPoint, ChartReading, FormatOptions } from './chart.helpers';
 import { resizeObserver } from './observers';
 import type { NumberFormat, Size } from './setting-types';
-import { languageOf, textOf } from './language/language';
+import { readerOf, textOf } from './language/language';
 import type { TextKey } from './language/english';
+import type { Reader } from './language/reader';
 
 /**
  * Base class of every chart. A subclass has the setting `data`, sets `kind` (for the keyboard hint), implements `points` (the readable values,
@@ -91,11 +92,11 @@ export abstract class CfChartFrame extends CfSkeletonElement {
     return HEIGHTS[this.size] ?? HEIGHTS.md;
   }
   // The language of the page, which dates and numbers are written in.
-  protected get language(): string {
-    return languageOf(this.host);
+  protected get reader(): Reader {
+    return readerOf(this.host);
   }
   protected get fmt(): FormatOptions {
-    return { format: this.format, unit: this.unit, language: this.language };
+    return { format: this.format, unit: this.unit, reader: this.reader };
   }
   protected abstract get points(): ChartPoint[];
   protected abstract get tableColumns(): string[];

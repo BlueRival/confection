@@ -2,6 +2,7 @@
 import { addDays, addMonths, endOfMonth, fiscalYearEnd, fiscalYearOf, fiscalYearStart, startOfMonth } from '../../../shared/dates';
 import type { TextKey } from '../../../shared/language/english';
 import { textOf } from '../../../shared/language/language';
+import type { Audience } from '../../../shared/language/reader';
 
 export interface PeriodDates {
   start: string;
@@ -29,22 +30,22 @@ export const PRESETS: ReadonlyArray<{ id: PeriodPickerPreset; label: TextKey; no
 export const presetNamed = (name: string | null): PeriodPickerPreset => PRESETS.find(({ id }) => id === name)?.id ?? DEFAULT_PRESET;
 
 /** The first and last date of a preset on the given day. The custom preset, and a name that is no preset, have none. */
-export const resolvePreset = (preset: string, today: string): PeriodDates | undefined => {
-  const fiscal = fiscalYearOf(today);
+export const resolvePreset = (preset: string, today: string, reader: Audience): PeriodDates | undefined => {
+  const fiscal = fiscalYearOf(today, reader);
   const lastMonth = addMonths(today, -1);
   const dates: Record<string, PeriodDates> = {
     'last-7-days': { start: addDays(today, -6), end: today },
     'last-30-days': { start: addDays(today, -29), end: today },
     'this-month': { start: startOfMonth(today), end: today },
     'last-month': { start: startOfMonth(lastMonth), end: endOfMonth(lastMonth) },
-    'this-fiscal-year': { start: fiscalYearStart(fiscal), end: today },
-    'last-fiscal-year': { start: fiscalYearStart(fiscal - 1), end: fiscalYearEnd(fiscal - 1) },
+    'this-fiscal-year': { start: fiscalYearStart(fiscal, reader), end: today },
+    'last-fiscal-year': { start: fiscalYearStart(fiscal - 1, reader), end: fiscalYearEnd(fiscal - 1, reader) },
   };
   return dates[preset];
 };
 
 /** The words in parentheses after the period, for the preset that applies. The custom preset has none. */
-export const presetNote = (preset: string, fiscal: number, language: string): string => {
+export const presetNote = (preset: string, fiscal: number, reader: Audience): string => {
   const note = PRESETS.find(({ id }) => id === preset)?.note;
-  return note ? textOf(language, note, { year: String(fiscal) }) : '';
+  return note ? textOf(reader, note, { year: String(fiscal) }) : '';
 };

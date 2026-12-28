@@ -1,5 +1,6 @@
 // The numbers of a track: where a thumb can rest, and how a number is written with its unit. The slider and the range slider share it.
 import { numberText } from '../number-text';
+import type { Audience } from '../language/reader';
 
 export interface Track {
   readonly min: number;
@@ -22,6 +23,6 @@ export function numberOf(value: string, otherwise: number): number {
 }
 
 /** Text for a number in the language, such as "30 days" or "75%". A unit that starts with a letter follows a space. */
-export function withUnit(n: number, unit: string, language: string): string {
-  return `${numberText(n, language)}${/^[A-Za-z]/.test(unit) ? ' ' : ''}${unit}`;
+export function withUnit(n: number, unit: string, reader: Audience): string {
+  return `${numberText(n, reader)}${/^[A-Za-z]/.test(unit) ? ' ' : ''}${unit}`;
 }

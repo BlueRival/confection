@@ -1,4 +1,5 @@
 // The numbers of every chart: the ticks of an axis, the text of a value, and the shape of a bar.
+import { readerFor } from './language/reader.ts';
 import { describe, expect, it } from 'vitest';
 import { bandScale, barPath, formatValue, linearScale, niceTicks, tickFormat, wrapLabel } from './chart.helpers.ts';
 import type { FormatOptions } from './chart.helpers.ts';
@@ -95,5 +96,13 @@ describe('the place and the name of a mark', () => {
     expect(wrapLabel('Virtual machines', 10)).toEqual(['Virtual', 'machines']);
     expect(wrapLabel('Monthly cloud spend by project', 10).at(-1)).toMatch(/\.\.\.$/);
     expect(wrapLabel('Incomprehensibilities', 10)).toEqual(['Incompreh...']);
+  });
+});
+
+const amount = (formats: string): string => formatValue(12.5, { format: 'currency', reader: readerFor('en', formats) }).replace(/\s/g, ' ');
+
+describe('an amount of money', () => {
+  it('is in the currency of the formats, with the digits that the currency has, and else in US dollars', () => {
+    expect([amount(''), amount('uk'), amount('europe'), amount('currency: JPY')]).toEqual(['$12.50', '\u00a312.50', '\u20ac12,50', '\u00a513']);
   });
 });

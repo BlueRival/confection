@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { defineLanguage } from '../../../shared/language/define-language.ts';
@@ -33,7 +33,8 @@ describe('number-input', () => {
     const { host, input } = await field();
     const [inputs, changes] = [heard(host, 'input'), heard(host, 'change')];
     await enter(input, '1,250.5');
-    expect([host.value, internalsOf(host).value, inputs.length]).toEqual(['1,250.5', '1250.5', 1]);
+    expect([host.value, internalsOf(host).value, inputs.length]).toEqual(['1250.5', '1250.5', 1]);
+    expect(input.value).toBe('1,250.5');
     await send(input, new Event('change', { bubbles: true }));
     expect(changes).toHaveLength(1);
     await enter(input, '12abc');
@@ -53,6 +54,21 @@ describe('number-input', () => {
       messages.push(shown(host));
     }
     expect(messages).toEqual(['Error: Ingrese un número con dígitos, como 1250 o 12,5', 'Error: Ingrese un número igual o mayor que 10']);
+  });
+
+  it('shows a number that the page gives with the marks of the page, and writes what was typed anew when they change', async () => {
+    const { host, input } = await field({ value: '1250.75' });
+    host.dataset['formats'] = 'europe';
+    await vi.waitFor(() => expect(input.value).toBe('1250,75'));
+    expect([internalsOf(host).value, internalsOf(host).validationMessage]).toEqual(['1250.75', '']);
+    await enter(input, '2.000,5');
+    expect([input.value, host.value]).toEqual(['2.000,5', '2000.5']);
+    host.dataset['formats'] = 'us';
+    await vi.waitFor(() => expect(input.value).toBe('2000.5'));
+    // Text that is no number here stays an error, though it is one elsewhere.
+    host.dataset['formats'] = 'europe';
+    await enter(input, '12.5');
+    expect(internalsOf(host).validationMessage).not.toBe('');
   });
 
   it('checks the entry when the person leaves the field, and says what to fix', async () => {

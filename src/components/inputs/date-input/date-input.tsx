@@ -5,7 +5,7 @@ import type { NativeControl } from '../../../shared/form-control';
 import { compare, formatNumeric, isReal, parts, toISO } from '../../../shared/dates';
 import { dateOrder } from '../../../shared/language/formats';
 import type { TextKey } from '../../../shared/language/english';
-import { languageOf, textOf } from '../../../shared/language/language';
+import { readerOf, textOf } from '../../../shared/language/language';
 import { liveValue } from '../../../shared/live';
 import { targetOf } from '../../../shared/event-target';
 
@@ -107,24 +107,24 @@ export class CfDateInput extends CfFormControl {
     if (missing.length === 3) {
       return '';
     }
-    const language = languageOf(this.host);
+    const reader = readerOf(this.host);
     if (missing.length) {
-      return textOf(language, NEEDS[missing.join(' ')] ?? 'enterDate');
+      return textOf(reader, NEEDS[missing.join(' ')] ?? 'enterDate');
     }
     if (!this.fieldDate) {
       return this._year.length !== 4
-        ? textOf(language, 'yearNeedsFourDigits', { year: EXAMPLE.year })
-        : textOf(language, 'dateNotRealFields', {
-            example: dateOrder(language)
+        ? textOf(reader, 'yearNeedsFourDigits', { year: EXAMPLE.year })
+        : textOf(reader, 'dateNotRealFields', {
+            example: dateOrder(reader)
               .order.map((part) => EXAMPLE[part])
               .join(' '),
           });
     }
     if (this.min && compare(this.fieldDate, this.min) < 0) {
-      return textOf(language, 'dateTooEarly', { date: formatNumeric(this.min, language) });
+      return textOf(reader, 'dateTooEarly', { date: formatNumeric(this.min, reader) });
     }
     if (this.max && compare(this.fieldDate, this.max) > 0) {
-      return textOf(language, 'dateTooLate', { date: formatNumeric(this.max, language) });
+      return textOf(reader, 'dateTooLate', { date: formatNumeric(this.max, reader) });
     }
     return '';
   }
@@ -229,7 +229,7 @@ export class CfDateInput extends CfFormControl {
           {this.renderHint()}
           {this.renderError()}
           <div part="fields" class="cf-date-input__fields">
-            {dateOrder(languageOf(this.host)).order.map((part) => this.renderField(part, textOf(this.host, part), part === 'year' ? 4 : 2))}
+            {dateOrder(readerOf(this.host)).order.map((part) => this.renderField(part, textOf(this.host, part), part === 'year' ? 4 : 2))}
           </div>
         </div>
       </fieldset>

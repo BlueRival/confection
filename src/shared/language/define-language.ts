@@ -2,7 +2,8 @@
 //
 // The texts are checked here by hand, not with zod as the builder checks its input: zod would add about 5 KB, compressed, to the library that every
 // page downloads (measured), and the shape of a text is small.
-import { addTexts, standardCode } from './language';
+import { addTexts } from './language';
+import { standardCode } from './reader';
 import type { Text, Texts } from './language';
 
 const FORMS: ReadonlySet<string> = new Set(['zero', 'one', 'two', 'few', 'many', 'other']);

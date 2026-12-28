@@ -29,7 +29,7 @@ import { Choice } from './calendar.choice.parts';
 import { dayStateOf } from './calendar.day';
 import type { CalendarSelectDetail, DateDisabled } from './calendar.types';
 import { dateText, firstDayOfWeek } from '../../../shared/language/formats';
-import { languageOf, textOf } from '../../../shared/language/language';
+import { readerOf, textOf } from '../../../shared/language/language';
 import { targetOf } from '../../../shared/event-target';
 
 // The days of one week from its first day (Sunday is 0), taken from January 4 to 10, 2026, which start on a Sunday. They name the columns
@@ -330,8 +330,8 @@ export class CfCalendar {
       ArrowRight: () => addDays(date, 1),
       ArrowUp: () => addDays(date, -7),
       ArrowDown: () => addDays(date, 7),
-      Home: () => startOfWeek(date, firstDayOfWeek(languageOf(this.host))),
-      End: () => endOfWeek(date, firstDayOfWeek(languageOf(this.host))),
+      Home: () => startOfWeek(date, firstDayOfWeek(readerOf(this.host))),
+      End: () => endOfWeek(date, firstDayOfWeek(readerOf(this.host))),
       PageUp: () => addMonths(date, shiftKey ? -12 : -1),
       PageDown: () => addMonths(date, shiftKey ? 12 : 1),
     };
@@ -346,7 +346,7 @@ export class CfCalendar {
   };
 
   private renderDay(date: string, tabDate: string): VNode {
-    const language = languageOf(this.host);
+    const reader = readerOf(this.host);
     const [, , day] = parts(date) ?? [0, 0, 0];
     const s = dayStateOf(date, this, this._hover || this._focus);
     const off = blocked(date, this.limits);
@@ -370,7 +370,7 @@ export class CfCalendar {
         aria-selected={selectedLike ? 'true' : 'false'}
         aria-disabled={off ? 'true' : undefined}
         aria-current={isToday ? 'date' : undefined}
-        aria-label={isToday ? textOf(this.host, 'dayIsToday', { date: formatFull(date, language) }) : formatFull(date, language)}
+        aria-label={isToday ? textOf(this.host, 'dayIsToday', { date: formatFull(date, reader) }) : formatFull(date, reader)}
       >
         <span class="cf-calendar__day" aria-hidden="true">
           {day}
@@ -422,7 +422,7 @@ export class CfCalendar {
 
   private renderGrid(first: string, titleId: string): VNode {
     const [year, month] = parts(first) ?? [0, 0];
-    const lead = weekday(first, firstDayOfWeek(languageOf(this.host)));
+    const lead = weekday(first, firstDayOfWeek(readerOf(this.host)));
     const total = daysInMonth(year, month);
     const weeks = Math.ceil((lead + total) / 7);
     const tabDate = this.tabDate;
@@ -439,9 +439,9 @@ export class CfCalendar {
       >
         <thead>
           <tr role="row">
-            {weekFrom(firstDayOfWeek(languageOf(this.host))).map((day) => (
-              <th part="weekday" scope="col" class="cf-calendar__weekday" abbr={dateText(languageOf(this.host), day, 'weekdayLong')}>
-                {dateText(languageOf(this.host), day, 'weekdayShort')}
+            {weekFrom(firstDayOfWeek(readerOf(this.host))).map((day) => (
+              <th part="weekday" scope="col" class="cf-calendar__weekday" abbr={dateText(readerOf(this.host), day, 'weekdayLong')}>
+                {dateText(readerOf(this.host), day, 'weekdayShort')}
               </th>
             ))}
           </tr>
@@ -463,7 +463,7 @@ export class CfCalendar {
         onClick={() => this.toggleChoice(index)}
       >
         <span part="title" class="cf-calendar__title" id={titleId} aria-live="polite">
-          {formatMonth(first, languageOf(this.host))}
+          {formatMonth(first, readerOf(this.host))}
         </span>
         <span class="cf-visually-hidden-text">{textOf(this.host, 'chooseMonthAndYear')}</span>
         <Icon name="chevron-down" class="cf-calendar__title-icon" />
@@ -476,7 +476,7 @@ export class CfCalendar {
     return (
       <div part="choice" class="cf-calendar__choice" onClick={this.handleChoiceClick} onKeyDown={this.handleChoiceKeydown}>
         <Choice
-          language={languageOf(this.host)}
+          reader={readerOf(this.host)}
           shown={first}
           today={today}
           years={yearsFor(first, today, { min, max })}

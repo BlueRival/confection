@@ -2,6 +2,7 @@
 import { formatLong, isValidISO } from '../../../shared/dates';
 import { formatTime } from '../../../shared/times';
 import { textOf } from '../../../shared/language/language';
+import type { Audience } from '../../../shared/language/reader';
 
 export interface DateAndTime {
   readonly date: string;
@@ -19,7 +20,7 @@ export const splitDateTime = (text: string | null | undefined): DateAndTime => {
 export const joinDateTime = ({ date, time }: DateAndTime): string => (date && time ? `${date}T${time}` : '');
 
 // "October 30, 2026, 9:30 a.m." in English. A date or a time alone is written alone.
-export const formatDateTime = ({ date, time }: DateAndTime, language: string): string => {
-  const [day, hour] = [formatLong(date, language), formatTime(time, language)];
-  return day && hour ? textOf(language, 'dateAtTime', { date: day, time: hour }) : day || hour;
+export const formatDateTime = ({ date, time }: DateAndTime, reader: Audience): string => {
+  const [day, hour] = [formatLong(date, reader), formatTime(time, reader)];
+  return day && hour ? textOf(reader, 'dateAtTime', { date: day, time: hour }) : day || hour;
 };

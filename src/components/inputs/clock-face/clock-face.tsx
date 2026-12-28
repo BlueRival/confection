@@ -5,7 +5,7 @@ import type { VNode } from '@stencil/core';
 import { formatTime, pad } from '../../../shared/times';
 import { HALF_DAY, hourOptions, minuteOptions, nearest, readTime, textOf, timesIn } from './clock-face.helpers';
 import type { ClockFaceSelectDetail, ClockOption, ClockView, MinuteStep, TimeLimits } from './clock-face.types';
-import { languageOf, textOf as textIn } from '../../../shared/language/language';
+import { readerOf, textOf as textIn } from '../../../shared/language/language';
 import { usesHalfDays } from '../../../shared/language/formats';
 import { targetOf } from '../../../shared/event-target';
 
@@ -85,8 +85,8 @@ export class CfClockFace {
 
   private get options(): ClockOption[] {
     return this.view === 'hour'
-      ? hourOptions(this.late, this.hour, { limits: this.limits, language: languageOf(this.host) })
-      : minuteOptions(this.hour ?? (this.late ? 12 : 0), this.time, { limits: this.limits, language: languageOf(this.host) });
+      ? hourOptions(this.late, this.hour, { limits: this.limits, reader: readerOf(this.host) })
+      : minuteOptions(this.hour ?? (this.late ? 12 : 0), this.time, { limits: this.limits, reader: readerOf(this.host) });
   }
 
   // The index of the number in the Tab order: the one with focus, else the chosen one, else the first that can be chosen.
@@ -224,7 +224,7 @@ export class CfClockFace {
   }
 
   private get halfDays(): boolean {
-    return usesHalfDays(languageOf(this.host));
+    return usesHalfDays(readerOf(this.host));
   }
 
   private renderTime(): VNode {
@@ -321,7 +321,7 @@ export class CfClockFace {
   }
 
   render(): VNode {
-    const chosen = formatTime(this.time === null ? '' : this.value, languageOf(this.host));
+    const chosen = formatTime(this.time === null ? '' : this.value, readerOf(this.host));
     return (
       <div
         part="clock"

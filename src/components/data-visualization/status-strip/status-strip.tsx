@@ -75,14 +75,14 @@ export class CfStatusStrip extends CfChart {
   }
 
   protected override get points(): ChartPoint[] {
-    return this.days.map((d) => ({ label: dateFormat(this.language, 'long').format(time(d.date)), value: null }));
+    return this.days.map((d) => ({ label: dateFormat(this.reader, 'long').format(time(d.date)), value: null }));
   }
   protected override get tableColumns(): string[] {
     return [textOf(this.host, 'date'), textOf(this.host, 'status'), textOf(this.host, 'note')];
   }
   protected override get tableRows(): string[][] {
     return this.days.map((d) => [
-      dateFormat(this.language, 'long').format(time(d.date)),
+      dateFormat(this.reader, 'long').format(time(d.date)),
       textOf(this.host, statusLabel(d)),
       written(d.note || textOf(this.host, 'none')),
     ]);
@@ -95,7 +95,7 @@ export class CfStatusStrip extends CfChart {
     }
     return {
       value: `${textOf(this.host, statusLabel(d))}${d.note ? `. ${written(d.note)}` : ''}`,
-      label: dateFormat(this.language, 'long').format(time(d.date)),
+      label: dateFormat(this.reader, 'long').format(time(d.date)),
     };
   }
 
@@ -188,7 +188,7 @@ export class CfStatusStrip extends CfChart {
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
         <span class="cf-chart-tooltip__value">{textOf(this.host, statusLabel(d))}</span>
-        <span class="cf-chart-tooltip__label">{dateFormat(this.language, 'long').format(time(d.date))}</span>
+        <span class="cf-chart-tooltip__label">{dateFormat(this.reader, 'long').format(time(d.date))}</span>
         {d.note ? <span class="cf-chart-tooltip__label">{written(d.note)}</span> : null}
       </div>
     );
@@ -263,7 +263,7 @@ export class CfStatusStrip extends CfChart {
     return (
       <Fragment>
         <text class="cf-chart-axis__category" x="0" y={r * STRIDE + BLOCK + 20}>
-          {dateFormat(this.language, 'short').format(time(first?.date))}
+          {dateFormat(this.reader, 'short').format(time(first?.date))}
         </text>
         <text
           class="cf-chart-axis__category"
@@ -271,7 +271,7 @@ export class CfStatusStrip extends CfChart {
           y={r * STRIDE + BLOCK + 20}
           text-anchor="end"
         >
-          {dateFormat(this.language, 'short').format(time(last?.date))}
+          {dateFormat(this.reader, 'short').format(time(last?.date))}
         </text>
       </Fragment>
     );

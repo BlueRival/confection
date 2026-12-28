@@ -7,7 +7,7 @@ const VALUES = {
   band: { count: 3 },
   theme: { default: 'light' as const },
   scales: { info: 'teal' },
-  fiscal: { startMonth: 'July', startMonthNumber: 7 },
+  formats: 'uk; fiscalYearStart: July',
 };
 
 test('names the scale of the info color as a type, so a setting can list it', () => {

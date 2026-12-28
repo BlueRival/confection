@@ -11,6 +11,9 @@
 // is looked for. defineLanguage is the one way to change the table.
 import { forceUpdate } from '@stencil/core';
 import { english } from './english';
+import { numberFormat } from './numbers';
+import { asReader, languageOf, readerAt, standardCode } from './reader';
+import type { Audience, Formats, Reader } from './reader';
 
 /**
  * A text: words, or words for each plural rule of the language (zero, one, two, few, many, other), chosen by the value `count`. "other" is always
@@ -36,15 +39,6 @@ const held: Page | undefined = Reflect.get(globalThis, PAGE);
 const page: Page = held ?? { languages: new Map(), redraws: new Set() };
 Reflect.set(globalThis, PAGE, page);
 
-// The standard form of a language code (es-mx is es-MX), or null when the code is not one.
-const standard = (code: string): string | null => {
-  try {
-    return Intl.getCanonicalLocales(code)[0] ?? null;
-  } catch {
-    return null;
-  }
-};
-
 // The codes a text is looked for in, from the most exact: zh-Hant-TW, zh-Hant, zh, en.
 const lookups = (code: string): string[] => {
   const tags: string[] = [];
@@ -53,19 +47,6 @@ const lookups = (code: string): string[] => {
   }
   return tags.includes(ENGLISH) ? tags : [...tags, ENGLISH];
 };
-
-/** The language of an element: the lang of the nearest element that has one, across shadow roots, in its standard form. English when there is none. */
-export function languageOf(element: Element): string {
-  for (let at: Element | null = element; at !== null;) {
-    const marked = at.closest('[lang]');
-    if (marked !== null) {
-      return standard(marked.getAttribute('lang') ?? '') ?? ENGLISH;
-    }
-    const root = at.getRootNode();
-    at = root instanceof ShadowRoot ? root.host : null;
-  }
-  return ENGLISH;
-}
 
 // The components that have shown a text. Each is held weakly, so one taken off the page can be let go.
 const known = new WeakSet<Element>();
@@ -89,7 +70,11 @@ const remember = (element: Element): void => {
     page.redraws.add(drawAgain);
     // A server that draws the page has no observer, and its page does not change after it is drawn.
     if (typeof MutationObserver !== 'undefined') {
-      new MutationObserver(drawAgain).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'], subtree: true });
+      new MutationObserver(drawAgain).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['lang', 'data-formats'],
+        subtree: true,
+      });
     }
   }
   if (known.has(element)) {
@@ -99,38 +84,58 @@ const remember = (element: Element): void => {
   shown.add(new WeakRef(element));
 };
 
-// The words of a text for the values: the plural form for the count, then each value in its place, a number written the way of the language.
-const words = (text: Text, code: string, values: TextValues): string => {
+/** The language and the formats at the place of an element. The element is drawn again when one of them changes. */
+export function readerOf(element: Element): Reader {
+  remember(element);
+  return readerAt(element);
+}
+
+/** The formats at the place of an element: those of the brand file, with what the page and its parts set over them. A value nobody set is not there. */
+export const formatsOf = (element: Element): Formats => readerAt(element).formats;
+
+// The words of a text for the values: the plural form for the count, then each value in its place, a number written the way of the reader.
+const words = (text: Text, reader: Reader, values: TextValues): string => {
   const count = values.count;
   const form =
-    typeof text === 'string' ? text : ((typeof count === 'number' ? text[new Intl.PluralRules(code).select(count)] : undefined) ?? text.other);
-  const numbers = new Intl.NumberFormat(code, { maximumFractionDigits: 10 });
+    typeof text === 'string'
+      ? text
+      : ((typeof count === 'number' ? text[new Intl.PluralRules(reader.language).select(count)] : undefined) ?? text.other);
   return form.replace(/\{(\w+)\}/g, (part, name: string) => {
     const value = values[name];
     if (value === undefined) {
       return part;
     }
-    return typeof value === 'number' ? numbers.format(value) : value;
+    return typeof value === 'number' ? numberFormat(reader, { maximumFractionDigits: 10 }).format(value) : value;
   });
 };
 
+// The words for a.m. and p.m. in the form of the reader. A language with words of its own for them keeps those.
+function halfDay(word: string, { formats }: Reader): string {
+  const letters = word.replace(/[.\s]/g, '').toLowerCase();
+  const { time } = formats;
+  if (time === undefined || time === '24h' || (letters !== 'am' && letters !== 'pm')) {
+    return word;
+  }
+  return time.split('/')[letters === 'am' ? 0 : 1] ?? word;
+}
+
 /**
- * A text in a language: the language of an element, or a language code. The key is a key of the library or one the application defined. With no
+ * A text for a reader: the one at the place of an element, or a language code. The key is a key of the library or one the application defined. With no
  * language that has the key, the text is the key itself.
  */
-export function textOf(where: Element | string, key: string, values: TextValues = {}): string {
-  const code = typeof where === 'string' ? (standard(where) ?? ENGLISH) : languageOf(where);
-  if (typeof where !== 'string') {
-    remember(where);
+export function textOf(where: Element | Audience, key: string, values: TextValues = {}): string {
+  const given = typeof where !== 'string' && 'closest' in where ? readerOf(where) : asReader(where);
+  const code = standardCode(given.language) ?? ENGLISH;
+  const reader = code === given.language ? given : asReader(code);
+  const text =
+    lookups(code)
+      .map((tag) => page.languages.get(tag)?.[key])
+      .find((one) => one !== undefined) ?? (english as Texts)[key];
+  if (text === undefined) {
+    return key;
   }
-  for (const tag of lookups(code)) {
-    const text = page.languages.get(tag)?.[key];
-    if (text !== undefined) {
-      return words(text, code, values);
-    }
-  }
-  const text: Text | undefined = (english as Texts)[key];
-  return text === undefined ? key : words(text, code, values);
+  const written = words(text, reader, values);
+  return key === 'am' || key === 'pm' ? halfDay(written, reader) : written;
 }
 
 // A character no text holds, put where the element goes so the text can be split there.
@@ -140,7 +145,7 @@ const PLACE = '\u0001';
  * A text with elements of the page inside it, such as a time or a link, as the parts in the order of the language. Each value that is
  * not a string or a number is such an element; the other values go into the words as in textOf.
  */
-export function textAround<T extends object>(where: Element | string, key: string, values: Record<string, string | number | T>): (string | T)[] {
+export function textAround<T extends object>(where: Element | Audience, key: string, values: Record<string, string | number | T>): (string | T)[] {
   const nodes: T[] = [];
   const inserted: Record<string, string | number> = {};
   for (const [name, value] of Object.entries(values)) {
@@ -166,4 +171,4 @@ export function addTexts(code: string, texts: Texts): void {
   }
 }
 
-export { standard as standardCode };
+export { languageOf };

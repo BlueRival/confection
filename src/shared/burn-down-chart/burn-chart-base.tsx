@@ -47,7 +47,7 @@ export abstract class CfBurnChartBase extends CfChart {
   }
 
   protected override get points(): ChartPoint[] {
-    return this.dates.map((d) => ({ label: dateFormat(this.language, 'long').format(time(d.date)), value: null }));
+    return this.dates.map((d) => ({ label: dateFormat(this.reader, 'long').format(time(d.date)), value: null }));
   }
   protected override get notes(): string[] {
     return textsOfNotes(this.annotations, this.dates, (note, { date }) => note.date === date);
@@ -57,7 +57,7 @@ export abstract class CfBurnChartBase extends CfChart {
   }
   protected override get tableRows(): string[][] {
     return this.dates.map((d, i) => [
-      dateFormat(this.language, 'long').format(time(d.date)),
+      dateFormat(this.reader, 'long').format(time(d.date)),
       ...this.lines.map((l) => formatValue(l.values[i], this.fmt)),
     ]);
   }
@@ -69,7 +69,7 @@ export abstract class CfBurnChartBase extends CfChart {
     }
     return {
       value: this.lines.map((l) => `${l.label} ${formatValue(l.values[i], this.fmt)}`).join(', '),
-      label: dateFormat(this.language, 'long').format(time(d.date)),
+      label: dateFormat(this.reader, 'long').format(time(d.date)),
     };
   }
 
@@ -135,7 +135,7 @@ export abstract class CfBurnChartBase extends CfChart {
     const p = this.prefix;
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
-        <span class="cf-chart-tooltip__label">{dateFormat(this.language, 'long').format(time(d.date))}</span>
+        <span class="cf-chart-tooltip__label">{dateFormat(this.reader, 'long').format(time(d.date))}</span>
         {this.lines.map((l) => (
           <div class={`${p}__tooltip-row`}>
             <span class={`cf-chart-tooltip__key ${l.type === 'ideal' ? `${p}__key--ideal` : `${p}__key--s${l.slot}`}`}></span>
@@ -212,7 +212,7 @@ export abstract class CfBurnChartBase extends CfChart {
       ts: f.ts,
       room: f.w - f.right - f.left,
       x: f.x,
-      text: (t) => dateFormat(this.language, 'short').format(t),
+      text: (t) => dateFormat(this.reader, 'short').format(t),
       start: f.left,
       y: f.plotH - f.bottom + 20,
     });

@@ -76,6 +76,7 @@ import { AcmeButton } from 'design-system/react';
 | [`announce`](#announce)                               | Has a screen reader say a message.                                     |
 | [`defineLanguage` and the languages](#definelanguage) | Adds a language, or changes texts of one.                              |
 | [`textOf` and `languageOf`](#textof-and-languageof)   | Reads a text in the language of an element, and that language.         |
+| [`formatsOf`](#formatsof)                             | Tells how dates, times and numbers are written at an element.          |
 | [`h`](#h)                                             | Makes markup, for a table that draws its own cells.                    |
 
 The elements themselves are listed, with examples, in the [documentation](https://bluerival.com/oss/confection).
@@ -112,7 +113,7 @@ The functions come from the main entry, with `import` only:
 import { confirmDialog, defineLanguage, showToast } from 'design-system';
 ```
 
-The types are exported too: `ToastOptions`, `ConfirmationOptions`, `Politeness`, `Text`, `Texts`, `TextValues`, `TextKey` and the types of
+The types are exported too: `ToastOptions`, `ConfirmationOptions`, `Politeness`, `Text`, `Texts`, `TextValues`, `TextKey`, `Formats` and the types of
 the columns of a data table.
 
 The folder `trial-apps` in the repository holds a small complete application for each framework.
@@ -252,6 +253,16 @@ languageOf(element); // 'es'
 `textOf` reads a text by its key, from an element or a language code, for words of your own that sit beside the elements. With no language
 that has the key, the text is the key itself. `languageOf` gives the language of an element in its standard form, English when no element
 above it has a `lang`.
+
+### formatsOf()
+
+```js
+formatsOf(element).units; // 'metric', in a library whose brand file has the preset uk
+```
+
+Gives the formats of dates, times and numbers at an element: those of the brand file, with what `data-formats` on the page sets over them. A value
+nobody set is not there. The elements follow the formats by themselves. Use it for your own content, such as whether to show kilometers or
+miles. [The config](https://github.com/BlueRival/confection/blob/main/CONFIG.md#formats) lists the values.
 
 ### h()
 

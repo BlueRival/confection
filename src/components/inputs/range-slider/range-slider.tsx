@@ -7,7 +7,7 @@ import { numberText } from '../../../shared/number-text';
 import { numberOf, onTrack, withUnit } from '../../../shared/slider/track';
 import { savedEntries } from '../../../shared/form-state';
 import type { FormValue } from '../../../shared/form-state';
-import { languageOf, textOf } from '../../../shared/language/language';
+import { readerOf, textOf } from '../../../shared/language/language';
 
 type End = 'start' | 'end';
 
@@ -190,7 +190,7 @@ export class CfRangeSlider extends CfField {
         ref={liveValue(String(n))}
         disabled={this.disabled}
         aria-label={`${this.label}, ${which === 'start' ? (this.startLabel ?? textOf(this.host, 'lowest')) : (this.endLabel ?? textOf(this.host, 'highest'))}`}
-        aria-valuetext={withUnit(n, this.unit, languageOf(this.host))}
+        aria-valuetext={withUnit(n, this.unit, readerOf(this.host))}
         aria-invalid={this.shownError ? 'true' : undefined}
         onInput={(event: Event) => this.handleInput(which, event)}
         onChange={this.tellChange}
@@ -239,8 +239,8 @@ export class CfRangeSlider extends CfField {
           {this.renderLabel()}
           <output part="value" class="cf-slider__value" htmlFor="control end">
             {textOf(this.host, 'fromTo', {
-              from: numberText(numbers.start, languageOf(this.host)),
-              to: withUnit(numbers.end, this.unit, languageOf(this.host)),
+              from: numberText(numbers.start, readerOf(this.host)),
+              to: withUnit(numbers.end, this.unit, readerOf(this.host)),
             })}
           </output>
         </div>
@@ -250,8 +250,8 @@ export class CfRangeSlider extends CfField {
           {this.renderTrack(numbers)}
           {this.hideScale ? null : (
             <div part="scale" class="cf-slider__scale" aria-hidden="true">
-              <span>{withUnit(this.min, this.unit, languageOf(this.host))}</span>
-              <span>{withUnit(this.max, this.unit, languageOf(this.host))}</span>
+              <span>{withUnit(this.min, this.unit, readerOf(this.host))}</span>
+              <span>{withUnit(this.max, this.unit, readerOf(this.host))}</span>
             </div>
           )}
         </div>

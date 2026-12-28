@@ -2,12 +2,17 @@
 // inside its shadow root.
 import { AttachInternals, Component, Element, Listen, Prop, State, h } from '@stencil/core';
 import { CfTextControl } from '../../../shared/text-control';
+import { fieldText } from '../../../shared/event-target';
 import { liveValue } from '../../../shared/live';
-import { numberFormat, readNumber } from '../../../shared/language/formats';
-import { languageOf, textOf } from '../../../shared/language/language';
+import { decimalMark, numberFormat, readNumber } from '../../../shared/language/numbers';
+import { readerOf, textOf } from '../../../shared/language/language';
 import type { NativeControl } from '../../../shared/field';
+import type { Audience, Reader } from '../../../shared/language/reader';
 
-const format = (n: number, language: string): string => numberFormat(language, { maximumFractionDigits: 20 }).format(n);
+// A number as a page gives it and a form sends it: digits, with a point before the decimals.
+const PLAIN = /^-?\d+(?:\.\d+)?$/;
+
+const format = (n: number, reader: Audience): string => numberFormat(reader, { maximumFractionDigits: 20 }).format(n);
 
 /**
  * A single-line field for a number, with an optional prefix and suffix. It is a text field with a numeric keyboard
@@ -61,15 +66,32 @@ export class CfNumberInput extends CfTextControl {
 
   @State() touched = false;
 
+  // What the person typed, kept as it was typed until the page sets another value or writes its numbers another way.
+  private typed: { readonly text: string; readonly value: string; readonly reader: Reader } | null = null;
+
   // A form that fails validation sends this event to each invalid field, so the problem shows without a blur.
   @Listen('invalid')
   onInvalid(): void {
     this.touched = true;
   }
 
-  // The number the text means in the language of the page, or NaN when the text is not a number.
+  private get isTyped(): boolean {
+    return this.typed !== null && this.typed.value === this.value && this.typed.reader === readerOf(this.host);
+  }
+
+  // The text in the box: as it was typed, or a number that the page gave, with the decimal mark of the page.
+  private get text(): string {
+    const value = this.value ?? '';
+    if (this.isTyped) {
+      return this.typed?.text ?? '';
+    }
+    return PLAIN.test(value) ? value.replace('.', decimalMark(readerOf(this.host))) : value;
+  }
+
+  // The number the text means, or NaN when the text is not a number.
   get valueAsNumber(): number {
-    return readNumber(languageOf(this.host), this.value ?? '');
+    const value = this.value ?? '';
+    return !this.isTyped && PLAIN.test(value) ? Number(value) : readNumber(readerOf(this.host), this.text);
   }
 
   // The first problem with the text, or an empty string. Empty text is a problem only when the field is required.
@@ -78,8 +100,8 @@ export class CfNumberInput extends CfTextControl {
     if (!text) {
       return this.required ? textOf(this.host, 'enterNumber') : '';
     }
-    const [n, language] = [this.valueAsNumber, languageOf(this.host)];
-    const examples = { whole: format(1250, language), decimal: format(12.5, language) };
+    const [n, reader] = [this.valueAsNumber, readerOf(this.host)];
+    const examples = { whole: format(1250, reader), decimal: format(12.5, reader) };
     if (Number.isNaN(n)) {
       return textOf(this.host, this.integer ? 'enterWholeNumberDigits' : 'enterNumberDigits', examples);
     }
@@ -87,10 +109,10 @@ export class CfNumberInput extends CfTextControl {
       return textOf(this.host, 'enterWholeNumber');
     }
     if (this.min !== undefined && !Number.isNaN(this.min) && n < this.min) {
-      return textOf(this.host, 'enterAtLeast', { min: format(this.min, language) });
+      return textOf(this.host, 'enterAtLeast', { min: format(this.min, reader) });
     }
     if (this.max !== undefined && !Number.isNaN(this.max) && n > this.max) {
-      return textOf(this.host, 'enterAtMost', { max: format(this.max, language) });
+      return textOf(this.host, 'enterAtMost', { max: format(this.max, reader) });
     }
     return '';
   }
@@ -117,6 +139,7 @@ export class CfNumberInput extends CfTextControl {
 
   override formResetCallback(): void {
     super.formResetCallback();
+    this.typed = null;
     this.touched = false;
   }
 
@@ -127,11 +150,26 @@ export class CfNumberInput extends CfTextControl {
   };
 
   private readonly handleNumberInput = (event: Event): void => {
-    this.handleInput(event);
+    this.type(event);
     if (this.touched && !this.problem) {
       this.touched = false;
     }
   };
+
+  private readonly handleNumberChange = (event: Event): void => {
+    this.type(event);
+    this.host.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+
+  // The value is the plain number, as the form sends it, or the text itself while that is no number.
+  private type(event: Event): void {
+    const text = fieldText(event);
+    const reader = readerOf(this.host);
+    const n = readNumber(reader, text);
+    this.value = Number.isNaN(n) ? text : String(n);
+    this.typed = { text, value: this.value, reader };
+    this.internals.setFormValue(this.formValue);
+  }
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
     if (event.key !== 'Enter' || event.isComposing || !this.form) {
@@ -168,8 +206,8 @@ export class CfNumberInput extends CfTextControl {
         type="text"
         inputMode={this.integer ? 'numeric' : 'decimal'}
         name={this.name || undefined}
-        value={this.value ?? ''}
-        ref={liveValue(this.value ?? '')}
+        value={this.text}
+        ref={liveValue(this.text)}
         placeholder={this.placeholder || undefined}
         autocomplete={this.autocomplete || 'off'}
         spellcheck={false}
@@ -179,7 +217,7 @@ export class CfNumberInput extends CfTextControl {
         aria-invalid={this.shownError ? 'true' : undefined}
         aria-describedby={this.describedBy}
         onInput={this.handleNumberInput}
-        onChange={this.handleChange}
+        onChange={this.handleNumberChange}
         onBlur={this.handleBlur}
         onKeyDown={this.handleKeydown}
       />

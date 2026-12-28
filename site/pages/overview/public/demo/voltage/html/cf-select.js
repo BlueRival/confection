@@ -1,2 +1,2 @@
-import{C as o,d as s}from"./p-CXkB3UN8.js";const t=o;const p=s;export{t as CfSelect,p as defineCustomElement};
+import{C as o,d as s}from"./p-CFFxl1me.js";const t=o;const m=s;export{t as CfSelect,m as defineCustomElement};
 //# sourceMappingURL=cf-select.js.map

@@ -84,14 +84,14 @@ describe('the rows of a Gantt chart', () => {
   it('give each row a height from its lines, and end below the last one; a name that wraps makes its row taller', () => {
     const long = task('l', '2026-01-01', undefined, { label: 'A very long name for a task that cannot stay on one line of the name column' });
     const rows = rowList([task('s', '2026-01-01'), long], []);
-    const wide = layoutFor(rows, 800, { grouped: false, language: 'en' });
+    const wide = layoutFor(rows, 800, { grouped: false, reader: 'en' });
     expect(wide.compact).toBe(false);
     const [short, tall] = wide.rows;
     expect(tall?.lines.length).toBe(2);
     expect((tall?.height ?? 0) - (short?.height ?? 0)).toBe(16);
     expect(wide.end).toBe((short?.height ?? 0) + (tall?.height ?? 0) + 64);
-    expect(layoutFor(rows, 400, { grouped: false, language: 'en' }).compact).toBe(true);
-    expect(layoutFor([], 800, { grouped: false, language: 'en' }).end).toBe(64);
+    expect(layoutFor(rows, 400, { grouped: false, reader: 'en' }).compact).toBe(true);
+    expect(layoutFor([], 800, { grouped: false, reader: 'en' }).end).toBe(64);
   });
 
   it('join the points of a connector, and cut a vertical run where a label stands in the way', () => {
@@ -132,7 +132,7 @@ describe('a Gantt chart that is narrow or wide', () => {
     [task('a', '2026-11-05', '2026-12-20', { phase: 'p1', label: long }), task('b', '2027-01-10', '2027-02-03', { phase: 'p1' })],
     phases,
   );
-  const at = (w: number): ReturnType<typeof layoutFor> => layoutFor(rows, w, { grouped: true, language: 'en' });
+  const at = (w: number): ReturnType<typeof layoutFor> => layoutFor(rows, w, { grouped: true, reader: 'en' });
 
   it('puts the bar of a narrow chart below the name of its task, and that of a wide chart beside it, inside its row', () => {
     for (const w of [360, 900]) {

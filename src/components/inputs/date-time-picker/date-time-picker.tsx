@@ -5,7 +5,7 @@ import { CfFieldPair } from '../../../shared/field-pair';
 import type { PairProblem } from '../../../shared/field-pair';
 import type { DateDisabled } from '../calendar/calendar.types';
 import { formatDateTime, joinDateTime, splitDateTime } from './date-time-picker.helpers';
-import { languageOf, textOf } from '../../../shared/language/language';
+import { readerOf, textOf } from '../../../shared/language/language';
 
 /**
  * A date picker and a time picker in one group, for one moment such as the start of a maintenance window. Both accept
@@ -92,12 +92,12 @@ export class CfDateTimePicker extends CfFieldPair {
     if (!chosen) {
       return '';
     }
-    const language = languageOf(this.host);
+    const reader = readerOf(this.host);
     if (this.min && chosen < this.min) {
-      return textOf(language, 'dateTimeTooEarly', { date: formatDateTime(splitDateTime(this.min), language) });
+      return textOf(reader, 'dateTimeTooEarly', { date: formatDateTime(splitDateTime(this.min), reader) });
     }
     if (this.max && chosen > this.max) {
-      return textOf(language, 'dateTimeTooLate', { date: formatDateTime(splitDateTime(this.max), language) });
+      return textOf(reader, 'dateTimeTooLate', { date: formatDateTime(splitDateTime(this.max), reader) });
     }
     return '';
   }

@@ -7,8 +7,9 @@ import { headingTag } from '../../../shared/heading';
 import { SlotWatcher } from '../../../shared/slots';
 import { EXAMPLES, appliedFor, checkRange, presetsIn } from './period-selection.helpers';
 import type { AppliedPeriod, PeriodPreset, RangeError } from './period-selection.types';
-import { languageOf, textOf } from '../../../shared/language/language';
+import { readerOf, textOf } from '../../../shared/language/language';
 import { fieldText } from '../../../shared/event-target';
+import type { Reader } from '../../../shared/language/reader';
 
 const DEFAULT_PERIOD = 'last30';
 
@@ -85,11 +86,11 @@ export class CfPeriodSelection {
   // The period in words, with the name of the preset in parentheses.
   private statement(): string {
     const { start, end, note } = this.applied;
-    return `${periodWords(start, end, this.language)}${note ? ` (${note})` : ''}`;
+    return `${periodWords(start, end, this.reader)}${note ? ` (${note})` : ''}`;
   }
 
-  private get language(): string {
-    return languageOf(this.host);
+  private get reader(): Reader {
+    return readerOf(this.host);
   }
 
   connectedCallback(): void {
@@ -101,7 +102,7 @@ export class CfPeriodSelection {
   }
 
   componentWillLoad(): void {
-    this.applied = appliedFor(DEFAULT_PERIOD, this.todayDate(), this.language);
+    this.applied = appliedFor(DEFAULT_PERIOD, this.todayDate(), this.reader);
     // A custom range that is set in the markup is checked at once, so an invalid one shows its errors.
     if (this.period === 'custom' && (this.from || this.to)) {
       this.submit();
@@ -116,7 +117,7 @@ export class CfPeriodSelection {
     if (this.period === 'custom') {
       return;
     }
-    this.applied = appliedFor(this.period, this.todayDate(), this.language);
+    this.applied = appliedFor(this.period, this.todayDate(), this.reader);
     this.errors = [];
   }
 
@@ -132,7 +133,7 @@ export class CfPeriodSelection {
 
   // Applies the custom range, or keeps the previous period and lists the problems. Returns true when it applied.
   private submit(): boolean {
-    const { errors, start, end } = checkRange({ from: this.from, to: this.to }, this.todayDate(), this.language);
+    const { errors, start, end } = checkRange({ from: this.from, to: this.to }, this.todayDate(), this.reader);
     this.errors = errors;
     if (errors.length) {
       return false;
@@ -171,7 +172,7 @@ export class CfPeriodSelection {
           <cf-text-input
             id="period-from"
             label={textOf(this.host, 'from')}
-            hint={textOf(this.host, 'forExample', { example: formatNumeric(EXAMPLES.from, this.language) })}
+            hint={textOf(this.host, 'forExample', { example: formatNumeric(EXAMPLES.from, this.reader) })}
             width="20"
             inputmode="numeric"
             autocomplete="off"
@@ -186,7 +187,7 @@ export class CfPeriodSelection {
           <cf-text-input
             id="period-to"
             label={textOf(this.host, 'to')}
-            hint={textOf(this.host, 'forExample', { example: formatNumeric(EXAMPLES.to, this.language) })}
+            hint={textOf(this.host, 'forExample', { example: formatNumeric(EXAMPLES.to, this.reader) })}
             width="20"
             inputmode="numeric"
             autocomplete="off"
@@ -208,7 +209,7 @@ export class CfPeriodSelection {
 
   private renderControls() {
     const problems = this.errors.length;
-    const hint = fiscalStartHint(this.language);
+    const hint = fiscalStartHint(this.reader);
     return (
       <form
         part="controls"
@@ -231,7 +232,7 @@ export class CfPeriodSelection {
               id="period-select"
               label={textOf(this.host, 'period')}
               hint={hint}
-              options={this.presets ?? presetsIn(this.language)}
+              options={this.presets ?? presetsIn(this.reader)}
               value={this.period}
               onChange={this.handlePeriod}
             ></cf-select>
@@ -250,7 +251,7 @@ export class CfPeriodSelection {
         {this.renderControls()}
         <div class="cf-stack cf-stack--tight">
           <Heading part="statement" class="cf-period-selection__statement" id="statement">
-            {periodWords(start, end, this.language)}
+            {periodWords(start, end, this.reader)}
             {note ? [' ', <span class="cf-period-selection__detail">({note})</span>] : null}
           </Heading>
           {this.slots.has() ? (

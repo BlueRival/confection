@@ -13,8 +13,9 @@ import type { CalendarElement, CalendarSelectDetail, DateDisabled } from '../cal
 import type { RangeEnd } from './date-range-picker.types';
 import { savedEntries } from '../../../shared/form-state';
 import type { FormValue } from '../../../shared/form-state';
-import { languageOf, textOf } from '../../../shared/language/language';
+import { readerOf, textOf } from '../../../shared/language/language';
 import { fieldText } from '../../../shared/event-target';
+import type { Reader } from '../../../shared/language/reader';
 
 interface Problems {
   start: string;
@@ -98,6 +99,8 @@ export class CfDateRangePicker extends CfField {
   @State() _above = false;
   @State() _end = false;
 
+  // Whom the texts are written for.
+  private writtenFor: Reader | undefined = undefined;
   private synced: Record<RangeEnd, string | undefined> = { start: undefined, end: undefined };
   private opener: RangeEnd = 'start';
   private snapshot: { start: string; end: string } | null = null;
@@ -122,16 +125,16 @@ export class CfDateRangePicker extends CfField {
   }
 
   get limits(): CheckTextOptions {
-    return { min: this.min, max: this.max, isDateDisabled: this.isDateDisabled, language: this.language, example: this.example };
+    return { min: this.min, max: this.max, isDateDisabled: this.isDateDisabled, reader: this.reader, example: this.example };
   }
 
-  private get language(): string {
-    return languageOf(this.host);
+  private get reader(): Reader {
+    return readerOf(this.host);
   }
 
   // The format and the example the sentences about typed dates name.
   private get formatValues(): { format: string; example: string } {
-    return { format: typedFormat(this.language), example: this.example ?? formatNumeric('2026-07-01', this.language) };
+    return { format: typedFormat(this.reader), example: this.example ?? formatNumeric('2026-07-01', this.reader) };
   }
 
   get calendar(): CalendarElement | null {
@@ -167,12 +170,16 @@ export class CfDateRangePicker extends CfField {
     }
   }
 
-  // Dates the consumer sets fill the text. Dates the user typed do not rewrite what was typed.
+  // Dates the consumer sets fill the text. Dates the user typed do not rewrite what was typed, until the page writes its dates another way.
   componentWillRender(): void {
+    const { reader } = this;
+    const isOtherWriting = this.writtenFor !== undefined && this.writtenFor !== reader;
+    this.writtenFor = reader;
     for (const which of ['start', 'end'] as const) {
-      if (this.date(which) !== this.synced[which]) {
-        this.setText(which, isValidISO(this.date(which)) ? formatNumeric(this.date(which), this.language) : '');
-        this.synced[which] = this.date(which);
+      const date = this.date(which);
+      if (date !== this.synced[which] || (isOtherWriting && isValidISO(date))) {
+        this.setText(which, isValidISO(date) ? formatNumeric(date, reader) : '');
+        this.synced[which] = date;
       }
     }
   }
@@ -194,7 +201,7 @@ export class CfDateRangePicker extends CfField {
   private ownProblem(text: string, which: RangeEnd): string {
     if (!text.trim()) {
       return this._touched && this.required
-        ? textOf(this.language, which === 'start' ? 'enterStartDateFormat' : 'enterEndDateFormat', this.formatValues)
+        ? textOf(this.reader, which === 'start' ? 'enterStartDateFormat' : 'enterEndDateFormat', this.formatValues)
         : '';
     }
     const checked = checkText(text, this.limits);
@@ -214,9 +221,9 @@ export class CfDateRangePicker extends CfField {
     // A start or end that is not a real date has no text in its field (the field is empty), and has no days to compare or count.
     if (!start && !end && isValidISO(this.start) && isValidISO(this.end)) {
       if (compare(this.start, this.end) > 0) {
-        end = textOf(this.language, 'endBeforeStart');
+        end = textOf(this.reader, 'endBeforeStart');
       } else if (this.maxDays && daysBetween(this.start, this.end) + 1 > this.maxDays) {
-        end = textOf(this.language, 'rangeTooLong', { days: this.maxDays });
+        end = textOf(this.reader, 'rangeTooLong', { days: this.maxDays });
       }
     }
     return { start, end };
@@ -266,7 +273,7 @@ export class CfDateRangePicker extends CfField {
   }
 
   override renderHint(): VNode {
-    const format = textOf(this.language, 'dateFormatHint', this.formatValues);
+    const format = textOf(this.reader, 'dateFormatHint', this.formatValues);
     return (
       <p class="cf-form-field__hint" id="hint">
         {this.hint ? `${this.hint} ` : ''}
@@ -320,7 +327,7 @@ export class CfDateRangePicker extends CfField {
     this.start = start;
     this.end = end;
     for (const which of ['start', 'end'] as const) {
-      this.setText(which, isValidISO(this.date(which)) ? formatNumeric(this.date(which), this.language) : '');
+      this.setText(which, isValidISO(this.date(which)) ? formatNumeric(this.date(which), this.reader) : '');
     }
   }
 
@@ -381,8 +388,8 @@ export class CfDateRangePicker extends CfField {
   private setDates(start: string, end: string): void {
     this.start = start;
     this.end = end;
-    this._startText = start ? formatNumeric(start, this.language) : '';
-    this._endText = end ? formatNumeric(end, this.language) : '';
+    this._startText = start ? formatNumeric(start, this.reader) : '';
+    this._endText = end ? formatNumeric(end, this.reader) : '';
     this.synced = { start, end };
     this.internals.setFormValue(this.formValue);
   }
@@ -487,7 +494,7 @@ export class CfDateRangePicker extends CfField {
             aria-label={
               this.date(which)
                 ? textOf(this.host, which === 'start' ? 'chooseStartDateOf' : 'chooseEndDateOf', {
-                    date: formatLong(this.date(which), this.language),
+                    date: formatLong(this.date(which), this.reader),
                   })
                 : textOf(this.host, which === 'start' ? 'chooseStartDate' : 'chooseEndDate')
             }
@@ -508,14 +515,14 @@ export class CfDateRangePicker extends CfField {
 
   // Tells the user what the next click in the calendar sets.
   get calendarStatus(): string {
-    const language = this.language;
+    const reader = this.reader;
     if (this.start && !this.end) {
-      return textOf(language, 'rangeStartChosen', { date: formatLong(this.start, language) });
+      return textOf(reader, 'rangeStartChosen', { date: formatLong(this.start, reader) });
     }
     if (this.start && this.end) {
-      return textOf(language, 'rangeChosen', { start: formatLong(this.start, language), end: formatLong(this.end, language) });
+      return textOf(reader, 'rangeChosen', { start: formatLong(this.start, reader), end: formatLong(this.end, reader) });
     }
-    return textOf(language, 'rangeChooseStart');
+    return textOf(reader, 'rangeChooseStart');
   }
 
   private renderPopup(): VNode {

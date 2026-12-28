@@ -18,7 +18,7 @@ import {
 import { LegacyGridContainLabel, LabelLayout } from 'echarts/features';
 import { SVGRenderer } from 'echarts/renderers';
 import { isNumberCell } from '../../../shared/chart.helpers';
-import { numberFormat } from '../../../shared/language/formats';
+import { numberFormat } from '../../../shared/language/numbers';
 import { fontsOnTheirWay, inTime, withoutFonts } from './echart.fonts';
 import type { FontsLoading } from './echart.fonts';
 import { isRecord, list, rec } from './echart.helpers';
@@ -27,7 +27,7 @@ import { buildTheme, paletteOf, readTokens } from './echart.theme';
 import type { EchartTable, OptionObject } from './echart.types';
 import { mutationObserver, resizeObserver } from '../../../shared/observers';
 import type { Size } from '../../../shared/setting-types';
-import { languageOf, textOf } from '../../../shared/language/language';
+import { readerOf, textOf } from '../../../shared/language/language';
 
 use([
   LineChart,
@@ -292,7 +292,7 @@ export class CfEchart {
     const numeric = this.numericColumns(table);
     const end = (i: number): string => (numeric[i] ? 'cf-chart-data-table__number' : '');
     const show = (cell: string | number | undefined): string | number | undefined =>
-      typeof cell === 'number' ? numberFormat(languageOf(this.host)).format(cell) : cell;
+      typeof cell === 'number' ? numberFormat(readerOf(this.host)).format(cell) : cell;
     return (
       <details class="cf-chart-data-table cf-echart__table" part="table">
         <summary class="cf-chart-data-table__toggle">{textOf(this.host, 'showDataAsTable')}</summary>

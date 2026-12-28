@@ -5,9 +5,10 @@ import { Icon } from '../../../shared/icon/icon';
 import { CfComboboxBase } from '../../../shared/combobox/combobox-base';
 import type { ActiveStart, ComboOption } from '../../../shared/combobox/combobox.types';
 import { formatTime, pad, parseTime, toMinutes } from '../../../shared/times';
-import { languageOf, textOf } from '../../../shared/language/language';
+import { readerOf, textOf } from '../../../shared/language/language';
 import type { NativeControl } from '../../../shared/field';
 import { fieldText } from '../../../shared/event-target';
+import type { Reader } from '../../../shared/language/reader';
 
 /**
  * A text field for a time of day, with a list of times every 15, 30, or 60 minutes. The user types a time such as
@@ -82,7 +83,7 @@ export class CfTimePicker extends CfComboboxBase {
     const list: ComboOption[] = [];
     for (let t = from; t <= to; t += step) {
       const value = `${pad(Math.floor(t / 60))}:${pad(t % 60)}`;
-      list.push({ value, label: formatTime(value, this.language) });
+      list.push({ value, label: formatTime(value, this.reader) });
     }
     return list;
   }
@@ -91,14 +92,17 @@ export class CfTimePicker extends CfComboboxBase {
     return this.times;
   }
   protected override labelOf(value: string): string {
-    return formatTime(value, this.language);
+    return formatTime(value, this.reader);
   }
   protected override textFor(value: string): string {
-    return formatTime(value, this.language);
+    return formatTime(value, this.reader);
   }
 
-  private get language(): string {
-    return languageOf(this.host);
+  // Whom the text is written for.
+  private writtenFor: Reader | undefined = undefined;
+
+  private get reader(): Reader {
+    return readerOf(this.host);
   }
 
   private inRange(value: string): boolean {
@@ -133,11 +137,11 @@ export class CfTimePicker extends CfComboboxBase {
   // The sentence about the time zone, made of what the element is given: the name and the label, either, or neither.
   private get zoneSentence(): string {
     const named = this.zoneName && this.zone ? `${this.zoneName} (${this.zone})` : this.zoneName || this.zone;
-    return named ? textOf(this.language, 'timeZoneNote', { zone: named }) : '';
+    return named ? textOf(this.reader, 'timeZoneNote', { zone: named }) : '';
   }
 
   override renderHint(): VNode {
-    const parts = [this.hint, textOf(this.language, 'timeHint', { example: formatTime('09:30', this.language) }), this.zoneSentence];
+    const parts = [this.hint, textOf(this.reader, 'timeHint', { example: formatTime('09:30', this.reader) }), this.zoneSentence];
     return (
       <p class="cf-form-field__hint" id="hint">
         {parts.filter(Boolean).join(' ')}
@@ -170,12 +174,12 @@ export class CfTimePicker extends CfComboboxBase {
 
   // What is wrong with the text now, even before the user has left the field.
   private get currentProblem(): string {
-    const { value, problem } = parseTime(this._text, this.language);
+    const { value, problem } = parseTime(this._text, this.reader);
     if (problem) {
       return problem;
     }
     if (value && !this.inRange(value)) {
-      return textOf(this.language, 'timeBetween', { from: formatTime(this.min, this.language), to: formatTime(this.max, this.language) });
+      return textOf(this.reader, 'timeBetween', { from: formatTime(this.min, this.reader), to: formatTime(this.max, this.reader) });
     }
     return '';
   }
@@ -191,6 +195,12 @@ export class CfTimePicker extends CfComboboxBase {
       this.committed = this.value;
     }
     super.componentWillRender();
+    // The page writes its times another way, so a time in the box follows.
+    const { reader } = this;
+    if (this.writtenFor !== undefined && this.writtenFor !== reader && this.value && !this.editing) {
+      this._text = this.textFor(this.value);
+    }
+    this.writtenFor = reader;
   }
 
   protected override show(active: ActiveStart = 'selected'): void {
@@ -211,7 +221,7 @@ export class CfTimePicker extends CfComboboxBase {
     this.editing = true;
     this._text = fieldText(event);
     this._problem = '';
-    const { value, problem } = parseTime(this._text, this.language);
+    const { value, problem } = parseTime(this._text, this.reader);
     const ok = !problem && value !== '' && this.inRange(value);
     this.value = ok ? value : '';
     this.internals.setFormValue(this.formValue);
@@ -247,7 +257,7 @@ export class CfTimePicker extends CfComboboxBase {
     this._query = '';
     this._problem = this.currentProblem;
     if (this.value && !this._problem) {
-      this._text = formatTime(this.value, this.language);
+      this._text = formatTime(this.value, this.reader);
     }
     this.commitValue(this.value);
   }

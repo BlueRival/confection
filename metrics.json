@@ -4,20 +4,20 @@
       "lines": 99.56,
       "functions": 99.84,
       "statements": 99.57,
-      "branches": 96.55
+      "branches": 96.52
     },
     "elements": {
       "lines": 99.83,
-      "functions": 99.27,
-      "statements": 99.83,
-      "branches": 93.32
+      "functions": 99.25,
+      "statements": 99.82,
+      "branches": 93.34
     }
   },
   "vulnerabilities": 0,
   "scorecard": 9,
   "release": {
-    "version": "0.24.3",
-    "minutes": 10.9
+    "version": "0.25.0",
+    "minutes": 12.5
   },
   "elsewhere": {
     "downloadSizes": "library-tests/download-sizes.json",
