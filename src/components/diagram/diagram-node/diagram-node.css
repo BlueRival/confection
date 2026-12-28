@@ -215,7 +215,7 @@
   .cf-diagram-node__badge {
     position: absolute;
     inset-block-start: 0;
-    inset-inline-end: var(--cf-space-100);
+    inset-inline-end: calc(-1 * var(--cf-space-150));
     padding: 0 var(--cf-space-100);
     border: var(--cf-border-width-thin) solid var(--_line);
     border-radius: min(var(--cf-radius-container), 999px);

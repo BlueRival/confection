@@ -18,7 +18,7 @@
   }
 
   .cf-diagram-canvas__drawing--down {
-    gap: 3.5rem 2rem;
+    gap: calc(3.5rem + min(var(--cf-label-length, 0), 1) * 1.5rem) 2rem;
   }
 
   .cf-diagram-canvas__drawing--lanes {

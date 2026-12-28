@@ -1,6 +1,6 @@
 import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { SIDES, labelPlace, pathText, routeOf } from './connector.route.ts';
+import { SIDES, pathText, routeOf } from './connector.route.ts';
 import type { Edges, Point, RouteTask } from './connector.route.ts';
 
 const box = (left: number, top: number, width = 100, height = 40): Edges => ({ left, top, right: left + width, bottom: top + height });
@@ -99,29 +99,5 @@ describe('the drawing of a path', () => {
   it('rounds its bends, at most by half of the shorter piece, and leaves them square without a radius', () => {
     expect(pathText(PATH, 8)).toBe('M0 0L95 0Q100 0 100 5L100 10');
     expect(pathText(PATH, 0)).toBe('M0 0L100 0L100 10');
-  });
-
-  it('has its label on the longest piece, and rather on one that runs across', () => {
-    expect(labelPlace(PATH, 0.5)).toEqual({ x: 50, y: 0, across: true });
-    expect(
-      labelPlace(
-        [
-          { x: 0, y: 0 },
-          { x: 0, y: 120 },
-          { x: 100, y: 120 },
-        ],
-        0.5,
-      ),
-    ).toEqual({ x: 50, y: 120, across: true });
-    expect(
-      labelPlace(
-        [
-          { x: 0, y: 0 },
-          { x: 0, y: 120 },
-        ],
-        0.25,
-      ),
-    ).toEqual({ x: 0, y: 30, across: false });
-    expect(labelPlace([], 0.5)).toEqual({ x: 0, y: 0, across: true });
   });
 });

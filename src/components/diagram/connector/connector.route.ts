@@ -238,18 +238,3 @@ export function pathText(points: readonly Point[], radius: number): string {
     })
     .join('');
 }
-
-/** The place for a label: a point on the longest piece of the path, a part of the way along it, and whether that piece runs across. A piece that runs across wins. */
-export function labelPlace(points: readonly Point[], part: number): Point & { readonly across: boolean } {
-  const pieces = points.slice(1).map((end, index) => {
-    const start = points[index] ?? end;
-    const across = start.y === end.y;
-    return { start, end, across, weight: lengthOf([start, end]) * (across ? 1.6 : 1) };
-  });
-  const [longest] = pieces.toSorted((a, b) => b.weight - a.weight);
-  if (!longest) {
-    return { x: 0, y: 0, across: true };
-  }
-  const { start, end, across } = longest;
-  return { x: start.x + (end.x - start.x) * part, y: start.y + (end.y - start.y) * part, across };
-}

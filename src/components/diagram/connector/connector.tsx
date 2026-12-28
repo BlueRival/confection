@@ -4,13 +4,15 @@ import type { VNode } from '@stencil/core';
 import { textOf } from '../../../shared/language/language';
 import { LinkGroup, endOf } from './connector.group';
 import type { Link } from './connector.group';
-import { labelPlace, pathText } from './connector.route';
+import { labelCenter } from './connector.labels';
+import type { Spot } from './connector.labels';
+import { pathText } from './connector.route';
 import type { Point } from './connector.route';
 import { nameOf, sidesOf, usualSides } from './connector.helpers';
 import type { NamedSide } from './connector.helpers';
 
-/** The radius of the step circle and of the mark on a line that is not open, and the space beside them. */
-const [STEP, MARK, SPACE] = [11, 9, 6];
+/** The radius of the step circle and of the mark on a line that is not open, the space beside them, and about how wide a letter is before it is measured. */
+const [STEP, MARK, SPACE, LETTER] = [11, 9, 6, 7];
 
 /**
  * A connector joins two elements of a drawing by their ids: `from` and `to`. An end can be any element, such as a node, a card or a group. The connector finds its
@@ -52,12 +54,11 @@ export class CfConnector {
   @Prop() toSide: NamedSide = 'auto';
 
   @State() points: readonly Point[] = [];
+  @State() spot: Spot = { x: 0, y: 0, across: true };
   @State() textWidth = 0;
   @State() radius = 0;
 
   private group: LinkGroup | undefined;
-  // The part of the way along its piece of the line where the label is. Connectors between the same two elements have their labels at different parts.
-  private part = 0.5;
   private readonly link: Link = {
     host: this.host,
     ends: () => [endOf(this.host, this.from), endOf(this.host, this.to)],
@@ -71,8 +72,9 @@ export class CfConnector {
       ];
     },
     look: () => [this.line, this.color, this.state, this.arrows].join(' '),
-    draw: (path, part) => {
-      this.part = part;
+    tag: () => ({ width: this.tagWidth(), marked: this.state !== 'open' }),
+    draw: (path, spot) => {
+      this.spot = spot;
       this.radius = Number.parseFloat(getComputedStyle(this.host).borderTopLeftRadius) || 0;
       this.points = path;
     },
@@ -95,13 +97,19 @@ export class CfConnector {
   @Watch('color')
   @Watch('state')
   @Watch('arrows')
+  @Watch('label')
+  @Watch('step')
   layoutChanged(): void {
     this.group?.changed();
   }
 
   componentDidRender(): void {
     const text = this.host.shadowRoot?.querySelector<SVGTextElement>('[part="label"]');
-    this.textWidth = Math.ceil(text?.getComputedTextLength?.() ?? 0);
+    const width = Math.ceil(text?.getComputedTextLength?.() ?? 0);
+    if (width !== this.textWidth) {
+      this.textWidth = width;
+      this.group?.changed();
+    }
   }
 
   // What a screen reader says: "Step 2, Shop to Orders, new order, Broken".
@@ -119,19 +127,20 @@ export class CfConnector {
     return parts.filter(Boolean).join(', ');
   }
 
+  // The width of the step and the label together.
+  private tagWidth(): number {
+    const [step, label] = [this.step === undefined ? 0 : 2 * STEP, this.label ? this.textWidth || this.label.length * LETTER : 0];
+    return step + label + (step && label ? SPACE : 0);
+  }
+
   // Where the label, the step and the mark are. A label moves off a line that has a mark.
   private places(): { readonly mark: Point; readonly step: Point; readonly label: Point } {
-    const { x, y, across } = labelPlace(this.points, this.part);
-    const width = (this.step === undefined ? 0 : 2 * STEP) + (this.step === undefined || !this.label ? 0 : SPACE) + (this.label ? this.textWidth : 0);
-    const marked = this.state !== 'open';
-    const center = {
-      x: x + (marked && !across ? MARK + SPACE + width / 2 : 0),
-      y: y - (marked && across ? MARK + SPACE + STEP : 0),
-    };
+    const width = this.tagWidth();
+    const { x, y } = labelCenter(this.spot, { width, marked: this.state !== 'open' });
     return {
-      mark: { x, y },
-      step: { x: center.x - width / 2 + STEP, y: center.y },
-      label: { x: center.x + width / 2 - this.textWidth / 2, y: center.y },
+      mark: this.spot,
+      step: { x: x - width / 2 + STEP, y },
+      label: { x: x + width / 2 - this.textWidth / 2, y },
     };
   }
 

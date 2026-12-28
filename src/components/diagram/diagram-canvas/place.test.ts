@@ -47,6 +47,18 @@ describe('the places in a diagram', () => {
     ]);
   });
 
+  it('put a thing between the things that lead to it', () => {
+    const merge: Way[] = [
+      [0, 2],
+      [1, 2],
+    ];
+    expect(tracks(merge, 3)).toEqual([
+      [0, 0, 0],
+      [0, 1, 1],
+      [1, 0, 1],
+    ]);
+  });
+
   it('keep the first way out of each thing straight when they are level with it', () => {
     const flow: Way[] = [
       [0, 1],

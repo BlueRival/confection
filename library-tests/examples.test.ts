@@ -18,9 +18,10 @@ describe.each(examples.map((example) => [example.title, example] as const))('the
 
   it('uses only classes and tags of the library', () => {
     const used = named(html, /\sclass="(?<name>[^"]*)"/gu);
-    expect(used.length).toBeGreaterThan(0);
+    const usedTags = named(html, new RegExp(`<(?<name>${prefix}-[a-z0-9-]+)`, 'gu'));
+    expect([...used, ...usedTags]).not.toEqual([]);
     expect(used.filter((name) => !classes.has(name))).toEqual([]);
-    expect(named(html, new RegExp(`<(?<name>${prefix}-[a-z0-9-]+)`, 'gu')).filter((name) => !tags.has(name))).toEqual([]);
+    expect(usedTags.filter((name) => !tags.has(name))).toEqual([]);
   });
 
   it('is no item, and is in no file that a page loads', () => {

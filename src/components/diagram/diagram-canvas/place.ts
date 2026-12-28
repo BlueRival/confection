@@ -89,8 +89,28 @@ export function placesOf(count: number, ways: readonly Way[], align: 'center' | 
       places[one] = { rank, first, last: align === 'center' ? last : first };
     }
   }
-  return places;
+  return align === 'center'
+    ? places.map((place, one) =>
+        between(
+          place,
+          places,
+          forward.filter(([, to]) => to === one).map(([from]) => from),
+        ),
+      )
+    : places;
 }
+
+/** The place of a thing that several others lead to, over the tracks of all of them where nothing else lies there. */
+const between = (place: Place, places: readonly Place[], leading: readonly number[]): Place => {
+  const before = leading.flatMap((one) => places[one] ?? []).filter(({ rank }) => rank === place.rank - 1);
+  if (before.length < 2) {
+    return place;
+  }
+  const first = Math.min(place.first, ...before.map((one) => one.first));
+  const last = Math.max(place.last, ...before.map((one) => one.last));
+  const isFree = places.every((other) => other === place || other.rank !== place.rank || other.last < first || other.first > last);
+  return isFree ? { rank: place.rank, first, last } : place;
+};
 
 /** Places the things in lanes: each at its distance from the start, in the lane it belongs to. Two things in one lane at the same distance lie beside each other. */
 export function placesInLanes(lanes: readonly number[], ways: readonly Way[]): Place[] {
