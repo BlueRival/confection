@@ -21,7 +21,7 @@
 
   .cf-split-panel-screen[data-panel="open"] .cf-split-panel-screen__main,
   .cf-split-panel-screen[data-panel="closed"] .cf-split-panel-screen__panel,
-  .cf-split-panel-screen__divider {
+  .cf-split-panel-screen .cf-split-handle {
     display: none;
   }
 
@@ -189,7 +189,7 @@
       display: block;
     }
 
-    .cf-split-panel-screen[data-panel="closed"] .cf-split-panel-screen__divider {
+    .cf-split-panel-screen[data-panel="closed"] .cf-split-handle {
       display: none;
     }
 
@@ -210,88 +210,8 @@
       display: inline-flex;
     }
 
-    /* The divider is a separator that the user can move. The hairline sits in the middle of a target of the minimum size. */
-    .cf-split-panel-screen__divider {
-      position: relative;
+    .cf-split-panel-screen[data-panel="open"] .cf-split-handle {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      touch-action: none;
-      cursor: col-resize;
-      border-radius: var(--cf-radius-control);
-    }
-
-    .cf-split-panel-screen[data-panel="open"] .cf-split-panel-screen__divider {
-      display: flex;
-    }
-
-    .cf-split-panel-screen__divider::before {
-      content: "";
-      position: absolute;
-      inset-block: 0;
-      inset-inline-start: 50%;
-      inline-size: var(--cf-border-width-thin);
-      translate: -50% 0;
-      background: var(--cf-color-border-default);
-      transition:
-        inline-size var(--cf-motion-duration-fast) var(--cf-motion-easing-standard),
-        background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
-    }
-
-    /* The handle: a short bar that shows where to grab. */
-    .cf-split-panel-screen__divider::after {
-      content: "";
-      position: relative;
-      inline-size: var(--cf-space-100);
-      block-size: var(--cf-space-400);
-      border: var(--cf-border-width-thin) solid var(--cf-color-border-strong);
-      border-radius: var(--cf-radius-pill);
-      background: var(--cf-color-background-surface);
-    }
-
-    .cf-split-panel-screen__divider:hover::before,
-    .cf-split-panel-screen__divider:focus-visible::before,
-    .cf-split-panel-screen[data-dragging] .cf-split-panel-screen__divider::before {
-      inline-size: var(--cf-border-width-heavy);
-      background: var(--cf-color-border-brand);
-    }
-
-    .cf-split-panel-screen__divider:focus-visible {
-      outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
-      outline-offset: calc(-1 * var(--cf-focus-ring-width));
-    }
-
-    .cf-split-panel-screen__divider[aria-orientation="horizontal"] {
-      cursor: row-resize;
-    }
-
-    .cf-split-panel-screen__divider[aria-orientation="horizontal"]::before {
-      inset-block: 50% auto;
-      inset-inline: 0;
-      inline-size: auto;
-      block-size: var(--cf-border-width-thin);
-      translate: 0 -50%;
-      transition:
-        block-size var(--cf-motion-duration-fast) var(--cf-motion-easing-standard),
-        background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
-    }
-
-    .cf-split-panel-screen__divider[aria-orientation="horizontal"]::after {
-      inline-size: var(--cf-space-400);
-      block-size: var(--cf-space-100);
-    }
-
-    .cf-split-panel-screen__divider[aria-orientation="horizontal"]:hover::before,
-    .cf-split-panel-screen__divider[aria-orientation="horizontal"]:focus-visible::before,
-    .cf-split-panel-screen[data-dragging] .cf-split-panel-screen__divider[aria-orientation="horizontal"]::before {
-      inline-size: auto;
-      block-size: var(--cf-border-width-heavy);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .cf-split-panel-screen__divider::before {
-      transition: none;
     }
   }
 }

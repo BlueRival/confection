@@ -9758,6 +9758,38 @@ export namespace Components {
         "expanded": boolean;
     }
     /**
+     * Two panes that share a space, and a handle that the user moves to give one of them more of it: with a mouse, a finger, or the
+     * keyboard. Each pane scrolls by itself. Panes side by side come one under the other, without the handle, where the element is
+     * narrower than 480 pixels. Three or more panes are a splitter inside a pane of another one.
+     * @fires cf-resize - The user moved the handle. The detail holds `size`, in percent.
+     */
+    interface CfSplitter {
+        /**
+          * What the handle resizes, for screen readers, such as "Resize the list". Without it, the text `resizePanel` of the language of the page: "Resize panel" in English.
+         */
+        "label"?: string;
+        /**
+          * The most that the user can give the first pane, in percent.
+          * @default 80
+         */
+        "max": number;
+        /**
+          * The least that the user can give the first pane, in percent.
+          * @default 20
+         */
+        "min": number;
+        /**
+          * Where the panes are: side by side (horizontal), or one above the other (vertical).
+          * @default 'horizontal'
+         */
+        "orientation": 'horizontal' | 'vertical';
+        /**
+          * The part of the space that the first pane takes, in percent.
+          * @default 50
+         */
+        "size": number;
+    }
+    /**
      * A stat block shows one number with its label, and optionally its change and what the change is compared with. The
      * label, value, unit, change, and context are attributes. The direction says where the figure went. The sentiment says
      * whether that is good or bad. With `href`, the label is a link that covers the whole block.
@@ -11709,6 +11741,10 @@ export interface CfSignInPageCustomEvent<T> extends CustomEvent<T> {
 export interface CfSplitPanelScreenCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfSplitPanelScreenElement;
+}
+export interface CfSplitterCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfSplitterElement;
 }
 export interface CfStatusStripCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -15349,6 +15385,29 @@ declare global {
         prototype: HTMLCfSplitPanelTriggerElement;
         new (): HTMLCfSplitPanelTriggerElement;
     };
+    interface HTMLCfSplitterElementEventMap {
+        "cf-resize": { size: number };
+    }
+    /**
+     * Two panes that share a space, and a handle that the user moves to give one of them more of it: with a mouse, a finger, or the
+     * keyboard. Each pane scrolls by itself. Panes side by side come one under the other, without the handle, where the element is
+     * narrower than 480 pixels. Three or more panes are a splitter inside a pane of another one.
+     * @fires cf-resize - The user moved the handle. The detail holds `size`, in percent.
+     */
+    interface HTMLCfSplitterElement extends Components.CfSplitter, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfSplitterElementEventMap>(type: K, listener: (this: HTMLCfSplitterElement, ev: CfSplitterCustomEvent<HTMLCfSplitterElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfSplitterElementEventMap>(type: K, listener: (this: HTMLCfSplitterElement, ev: CfSplitterCustomEvent<HTMLCfSplitterElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCfSplitterElement: {
+        prototype: HTMLCfSplitterElement;
+        new (): HTMLCfSplitterElement;
+    };
     /**
      * A stat block shows one number with its label, and optionally its change and what the change is compared with. The
      * label, value, unit, change, and context are attributes. The direction says where the figure went. The sentiment says
@@ -16093,6 +16152,7 @@ declare global {
         "cf-spinner": HTMLCfSpinnerElement;
         "cf-split-panel-screen": HTMLCfSplitPanelScreenElement;
         "cf-split-panel-trigger": HTMLCfSplitPanelTriggerElement;
+        "cf-splitter": HTMLCfSplitterElement;
         "cf-stat-block": HTMLCfStatBlockElement;
         "cf-status": HTMLCfStatusElement;
         "cf-status-notice": HTMLCfStatusNoticeElement;
@@ -25956,6 +26016,42 @@ declare namespace LocalJSX {
         "expanded"?: boolean;
     }
     /**
+     * Two panes that share a space, and a handle that the user moves to give one of them more of it: with a mouse, a finger, or the
+     * keyboard. Each pane scrolls by itself. Panes side by side come one under the other, without the handle, where the element is
+     * narrower than 480 pixels. Three or more panes are a splitter inside a pane of another one.
+     * @fires cf-resize - The user moved the handle. The detail holds `size`, in percent.
+     */
+    interface CfSplitter {
+        /**
+          * What the handle resizes, for screen readers, such as "Resize the list". Without it, the text `resizePanel` of the language of the page: "Resize panel" in English.
+         */
+        "label"?: string;
+        /**
+          * The most that the user can give the first pane, in percent.
+          * @default 80
+         */
+        "max"?: number;
+        /**
+          * The least that the user can give the first pane, in percent.
+          * @default 20
+         */
+        "min"?: number;
+        /**
+          * The user moved the handle. The detail holds `size`, in percent.
+         */
+        "onCf-resize"?: (event: CfSplitterCustomEvent<{ size: number }>) => void;
+        /**
+          * Where the panes are: side by side (horizontal), or one above the other (vertical).
+          * @default 'horizontal'
+         */
+        "orientation"?: 'horizontal' | 'vertical';
+        /**
+          * The part of the space that the first pane takes, in percent.
+          * @default 50
+         */
+        "size"?: number;
+    }
+    /**
      * A stat block shows one number with its label, and optionally its change and what the change is compared with. The
      * label, value, unit, change, and context are attributes. The direction says where the figure went. The sentiment says
      * whether that is good or bad. With `href`, the label is a link that covers the whole block.
@@ -29413,6 +29509,13 @@ declare namespace LocalJSX {
         "expanded": boolean;
         "action": string;
     }
+    interface CfSplitterAttributes {
+        "orientation": 'horizontal' | 'vertical';
+        "size": number;
+        "min": number;
+        "max": number;
+        "label": string;
+    }
     interface CfStatBlockAttributes {
         "label": string;
         "value": string;
@@ -29931,6 +30034,7 @@ declare namespace LocalJSX {
         "cf-spinner": Omit<CfSpinner, keyof CfSpinnerAttributes> & { [K in keyof CfSpinner & keyof CfSpinnerAttributes]?: CfSpinner[K] } & { [K in keyof CfSpinner & keyof CfSpinnerAttributes as `attr:${K}`]?: CfSpinnerAttributes[K] } & { [K in keyof CfSpinner & keyof CfSpinnerAttributes as `prop:${K}`]?: CfSpinner[K] };
         "cf-split-panel-screen": Omit<CfSplitPanelScreen, keyof CfSplitPanelScreenAttributes> & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes]?: CfSplitPanelScreen[K] } & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes as `attr:${K}`]?: CfSplitPanelScreenAttributes[K] } & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes as `prop:${K}`]?: CfSplitPanelScreen[K] };
         "cf-split-panel-trigger": Omit<CfSplitPanelTrigger, keyof CfSplitPanelTriggerAttributes> & { [K in keyof CfSplitPanelTrigger & keyof CfSplitPanelTriggerAttributes]?: CfSplitPanelTrigger[K] } & { [K in keyof CfSplitPanelTrigger & keyof CfSplitPanelTriggerAttributes as `attr:${K}`]?: CfSplitPanelTriggerAttributes[K] } & { [K in keyof CfSplitPanelTrigger & keyof CfSplitPanelTriggerAttributes as `prop:${K}`]?: CfSplitPanelTrigger[K] };
+        "cf-splitter": Omit<CfSplitter, keyof CfSplitterAttributes> & { [K in keyof CfSplitter & keyof CfSplitterAttributes]?: CfSplitter[K] } & { [K in keyof CfSplitter & keyof CfSplitterAttributes as `attr:${K}`]?: CfSplitterAttributes[K] } & { [K in keyof CfSplitter & keyof CfSplitterAttributes as `prop:${K}`]?: CfSplitter[K] };
         "cf-stat-block": Omit<CfStatBlock, keyof CfStatBlockAttributes> & { [K in keyof CfStatBlock & keyof CfStatBlockAttributes]?: CfStatBlock[K] } & { [K in keyof CfStatBlock & keyof CfStatBlockAttributes as `attr:${K}`]?: CfStatBlockAttributes[K] } & { [K in keyof CfStatBlock & keyof CfStatBlockAttributes as `prop:${K}`]?: CfStatBlock[K] };
         "cf-status": Omit<CfStatus, keyof CfStatusAttributes> & { [K in keyof CfStatus & keyof CfStatusAttributes]?: CfStatus[K] } & { [K in keyof CfStatus & keyof CfStatusAttributes as `attr:${K}`]?: CfStatusAttributes[K] } & { [K in keyof CfStatus & keyof CfStatusAttributes as `prop:${K}`]?: CfStatus[K] };
         "cf-status-notice": Omit<CfStatusNotice, keyof CfStatusNoticeAttributes> & { [K in keyof CfStatusNotice & keyof CfStatusNoticeAttributes]?: CfStatusNotice[K] } & { [K in keyof CfStatusNotice & keyof CfStatusNoticeAttributes as `attr:${K}`]?: CfStatusNoticeAttributes[K] } & { [K in keyof CfStatusNotice & keyof CfStatusNoticeAttributes as `prop:${K}`]?: CfStatusNotice[K] };
@@ -31468,6 +31572,13 @@ declare module "@stencil/core" {
              * "Show details", and is not drawn.
              */
             "cf-split-panel-trigger": LocalJSX.IntrinsicElements["cf-split-panel-trigger"] & JSXBase.HTMLAttributes<HTMLCfSplitPanelTriggerElement>;
+            /**
+             * Two panes that share a space, and a handle that the user moves to give one of them more of it: with a mouse, a finger, or the
+             * keyboard. Each pane scrolls by itself. Panes side by side come one under the other, without the handle, where the element is
+             * narrower than 480 pixels. Three or more panes are a splitter inside a pane of another one.
+             * @fires cf-resize - The user moved the handle. The detail holds `size`, in percent.
+             */
+            "cf-splitter": LocalJSX.IntrinsicElements["cf-splitter"] & JSXBase.HTMLAttributes<HTMLCfSplitterElement>;
             /**
              * A stat block shows one number with its label, and optionally its change and what the change is compared with. The
              * label, value, unit, change, and context are attributes. The direction says where the figure went. The sentiment says

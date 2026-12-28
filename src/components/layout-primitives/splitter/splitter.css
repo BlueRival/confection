@@ -1,0 +1,63 @@
+@layer cf.elements {
+  .cf-splitter {
+    display: grid;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    block-size: 100%;
+  }
+
+  .cf-splitter--horizontal {
+    grid-template-columns: minmax(0, var(--_start)) auto minmax(0, var(--_end));
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .cf-splitter--vertical {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, var(--_start)) auto minmax(0, var(--_end));
+  }
+
+  .cf-splitter__pane {
+    min-inline-size: 0;
+    min-block-size: 0;
+    overflow: auto;
+  }
+
+  /* Text is not selected, and a frame in a pane does not take the pointer, while the user holds the handle. */
+  .cf-splitter--held {
+    user-select: none;
+  }
+
+  .cf-splitter--held .cf-splitter__pane {
+    pointer-events: none;
+  }
+
+  /* Two panes side by side are too narrow to read here. */
+  @container (max-width: 479px) {
+    .cf-splitter--horizontal {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
+      gap: var(--cf-space-300);
+      block-size: auto;
+    }
+
+    .cf-splitter--horizontal .cf-split-handle {
+      display: none;
+    }
+  }
+
+  /* Paper has no handle and does not scroll. */
+  @media print {
+    .cf-splitter {
+      display: block;
+      block-size: auto;
+    }
+
+    .cf-splitter .cf-split-handle {
+      display: none;
+    }
+
+    .cf-splitter__pane {
+      overflow: visible;
+    }
+  }
+}

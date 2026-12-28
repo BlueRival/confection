@@ -247,6 +247,7 @@ each spec file.
 | layout-primitives/grid                       | [elements/components/layout-primitives/grid.md](elements/components/layout-primitives/grid.md)                                             |
 | layout-primitives/masonry                    | [elements/components/layout-primitives/masonry.md](elements/components/layout-primitives/masonry.md)                                       |
 | layout-primitives/scroll-wrapper             | [elements/components/layout-primitives/scroll-wrapper.md](elements/components/layout-primitives/scroll-wrapper.md)                         |
+| layout-primitives/splitter                   | [elements/components/layout-primitives/splitter.md](elements/components/layout-primitives/splitter.md)                                     |
 | layout-primitives/stack                      | [elements/components/layout-primitives/stack.md](elements/components/layout-primitives/stack.md)                                           |
 | layout-primitives/text-columns               | [elements/components/layout-primitives/text-columns.md](elements/components/layout-primitives/text-columns.md)                             |
 | media/avatar                                 | [elements/components/media/avatar.md](elements/components/media/avatar.md)                                                                 |
