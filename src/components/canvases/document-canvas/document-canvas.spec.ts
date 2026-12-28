@@ -74,4 +74,8 @@ describe('document-canvas', () => {
 });
 
 // These three are measures of the paper in the styles alone. library-tests/document-canvas.test.ts checks them in a browser.
-checkContract(import.meta.dirname, samples, { settings: ['margins', 'orientation', 'size'] });
+checkContract(import.meta.dirname, samples, {
+  settings: ['margins', 'orientation', 'size'],
+  // For a canvas that is narrower than its paper, which the same test draws.
+  classes: ['cf-document-canvas__frame--smaller'],
+});

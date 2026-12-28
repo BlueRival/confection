@@ -1,9 +1,10 @@
 // Implements components/table/spec.md, spec version 0.3.0. Renders the css-elements table, table caption, table totals
 // row, and numeric cell inside its shadow root.
-import { Component, Element, Prop, h } from '@stencil/core';
+import { Component, Element, Fragment, Prop, State, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { CfSkeletonElement, DEFAULT_SKELETON_ROWS, lineShape, skeletonColumns, skeletonLabel } from '../../../shared/skeleton';
+import { restHeight, setSplitter, type Pieces, type SheetBreak } from '../../../shared/sheet-parts';
 import { cellContent } from './table.helpers';
 import type { TableCell, TableColumn } from './table.types';
 import { textOf } from '../../../shared/language/language';
@@ -51,6 +52,7 @@ const DEFAULTS = {
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     'table.css',
+    'table-on-sheets.css',
     '../../../shared/status-pill.css',
     '../../actions/link/link.css',
     '../../../shared/skeleton-shape.css',
@@ -88,12 +90,51 @@ export class CfTable extends CfSkeletonElement {
   /** The number of rows that the skeleton draws while it is a skeleton. The default is 5. */
   @Prop() override skeletonRows = DEFAULT_SKELETON_ROWS;
 
+  /** The rows that start a sheet of the document canvas around this table, or undefined outside a canvas. */
+  @State() _breaks: readonly SheetBreak[] | undefined = undefined;
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    setSplitter(this.host, {
+      pieces: () => this.pieces(),
+      breakBefore: (breaks) => {
+        if (JSON.stringify(breaks) !== JSON.stringify(this._breaks)) {
+          this._breaks = breaks;
+        }
+      },
+    });
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this._breaks = undefined;
+  }
+
+  // The rows, with what stands above the first and below the last. The space and the header rows that the table itself adds between sheets are left out.
+  private pieces(): Pieces {
+    const root = this.host.shadowRoot;
+    const rows = Array.from(root?.querySelectorAll('[part="row"]') ?? [], (row) => row.getBoundingClientRect());
+    const header = root?.querySelector('[data-repeated]') ?? root?.querySelector('[part="head"]');
+    const box = this.host.getBoundingClientRect();
+    return {
+      lead: (rows[0]?.top ?? box.top) - box.top,
+      repeated: header?.getBoundingClientRect().height ?? 0,
+      list: rows.map(({ top, height }, index) => ({ height: index === rows.length - 1 ? box.bottom - top : height, before: 0 })),
+    };
+  }
+
   componentWillRender(): void {
     applyDefaults<CfTable>(this, DEFAULTS);
   }
 
   private tableClasses(): Record<string, boolean> {
-    return { 'cf-table': true, 'cf-table--striped': this.striped, 'cf-table--compact': this.compact, 'cf-table--stacked': this.stacked };
+    return {
+      'cf-table': true,
+      'cf-table--striped': this.striped,
+      'cf-table--compact': this.compact,
+      'cf-table--stacked': this.stacked,
+      'cf-table--on-sheets': this._breaks !== undefined,
+    };
   }
 
   private captionClasses(): Record<string, boolean> {
@@ -161,9 +202,38 @@ export class CfTable extends CfSkeletonElement {
     );
   }
 
-  private renderRow(row: TableCell[]): VNode {
+  // The end of a sheet and the start of the next: the empty rest, the margins, and the header row again. A screen reader has read that row already.
+  private renderBreak(rest: number): VNode {
+    const space = (height: string, name: string): VNode => (
+      <tr class={`cf-table__space ${name}`} aria-hidden="true">
+        <td colSpan={this.columns.length} style={{ blockSize: height }}></td>
+      </tr>
+    );
     return (
-      <tr part="row" class="cf-table__row" role="row">
+      <Fragment>
+        {space(restHeight(rest), 'cf-table__space--rest')}
+        {space('var(--_between-sheets)', 'cf-table__space--between')}
+        <tr class="cf-table__row cf-table__row--starts-sheet" aria-hidden="true" data-repeated>
+          {this.columns.map((column) => (
+            <td class={{ 'cf-table__header-cell': true, 'cf-numeric-cell': Boolean(column.numeric) }}>{column.label}</td>
+          ))}
+        </tr>
+      </Fragment>
+    );
+  }
+
+  // The rows of the data. Before a row that starts a sheet stand the end of the sheet before and the header row.
+  private renderRows(): (VNode | null)[] {
+    const rests = new Map(this._breaks?.map(({ piece, rest }) => [piece, rest]));
+    return this.rows.flatMap((row, index) => {
+      const rest = rests.get(index);
+      return [rest === undefined ? null : this.renderBreak(rest), this.renderRow(row, rests.has(index + 1))];
+    });
+  }
+
+  private renderRow(row: TableCell[], endsSheet: boolean): VNode {
+    return (
+      <tr part="row" class={{ 'cf-table__row': true, 'cf-table__row--ends-sheet': endsSheet }} role="row">
         {this.columns.map((column, index) =>
           index === 0 ? (
             <th part="cell" scope="row" class="cf-table__cell cf-table__cell--row-header" data-label={column.label} role="rowheader">
@@ -203,7 +273,7 @@ export class CfTable extends CfSkeletonElement {
     return (
       <div
         part="wrapper"
-        class="cf-table__wrapper"
+        class={{ 'cf-table__wrapper': true, 'cf-table__wrapper--on-sheets': this._breaks !== undefined }}
         tabindex={0}
         role="region"
         aria-label={this.label || textOf(this.host, this.caption ? 'captionScrollable' : 'tableScrollable', { caption: this.caption })}
@@ -225,7 +295,7 @@ export class CfTable extends CfSkeletonElement {
             </tr>
           </thead>
           <tbody part="body" class="cf-table__body" role="rowgroup">
-            {this.rows.map((row) => this.renderRow(row))}
+            {this.renderRows()}
           </tbody>
           {hasTotals ? this.renderTotals() : null}
         </table>

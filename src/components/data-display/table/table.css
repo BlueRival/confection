@@ -80,7 +80,7 @@
   }
 
   /* Striped: every second body row. The header and footer rows are the only row in their group. */
-  .cf-table--striped .cf-table__row:nth-child(even) {
+  .cf-table--striped:not(.cf-table--on-sheets) .cf-table__row:nth-child(even) {
     background: var(--cf-color-background-surface-subtle);
   }
 
