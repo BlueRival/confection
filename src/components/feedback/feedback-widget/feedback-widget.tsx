@@ -113,7 +113,7 @@ export class CfFeedbackWidget {
           part="comment"
           class="cf-feedback-widget__field"
           optional
-          characterCount
+          characterCount="always"
           rows={4}
           maxlength={this.maxlength}
           label={textOf(this.host, yes ? 'whatHelped' : 'howImprove')}

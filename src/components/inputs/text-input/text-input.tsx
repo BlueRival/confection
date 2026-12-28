@@ -2,7 +2,7 @@
 import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
-import { CfTextControl } from '../../../shared/text-control';
+import { CfLimitedText } from '../../../shared/limited-text';
 import { liveValue } from '../../../shared/live';
 import { textOf } from '../../../shared/language/language';
 
@@ -13,6 +13,8 @@ import { textOf } from '../../../shared/language/language';
  * @part input - The native input.
  * @part icon - Each icon it shows.
  * @part clear - The button that clears the field.
+ * @part count - The visible character count.
+ * @part cut - How many characters were cut off, with `over-limit="stop"`.
  */
 @Component({
   tag: 'cf-text-input',
@@ -23,13 +25,14 @@ import { textOf } from '../../../shared/language/language';
     '../../actions/button/button.css',
     '../../feedback/inline-validation-message/inline-validation-message.css',
     'text-input.css',
+    '../../../shared/character-count.css',
     '../../../shared/floating-label.css',
     'text-input.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CfTextInput extends CfTextControl {
+export class CfTextInput extends CfLimitedText {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -41,8 +44,6 @@ export class CfTextInput extends CfTextControl {
   @Prop() autocomplete?: string;
   /** Which on-screen keyboard the field asks for, as an inputmode value. */
   @Prop() inputmode?: string;
-  /** The most characters accepted. */
-  @Prop() maxlength?: number;
   /** The fewest characters accepted. */
   @Prop() minlength?: number;
   /** A regular expression the value must match. */
@@ -94,7 +95,6 @@ export class CfTextInput extends CfTextControl {
         placeholder={this.placeholder || undefined}
         autocomplete={this.autocomplete || undefined}
         inputMode={this.inputmode || undefined}
-        maxLength={this.maxlength}
         minLength={this.minlength}
         pattern={this.pattern || undefined}
         spellcheck={this.spellcheck || undefined}
@@ -103,7 +103,8 @@ export class CfTextInput extends CfTextControl {
         readOnly={this.readonly}
         aria-invalid={this.shownError ? 'true' : undefined}
         aria-describedby={this.describedBy}
-        onInput={this.handleInput}
+        onInput={this.handleLimitedInput}
+        onCompositionend={this.handleLimitedInput}
         onChange={this.handleChange}
         onKeyDown={this.submitOnEnter}
       />
@@ -112,6 +113,7 @@ export class CfTextInput extends CfTextControl {
 
   private readonly clear = (): void => {
     this.value = '';
+    this.cut = 0;
     this.internals.setFormValue(this.formValue);
     this.host.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
     this.host.dispatchEvent(new Event('change', { bubbles: true }));
@@ -171,6 +173,7 @@ export class CfTextInput extends CfTextControl {
         ) : (
           this.renderBox(this.box())
         )}
+        {this.renderLimit()}
       </div>
     );
   }

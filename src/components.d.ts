@@ -1744,20 +1744,6 @@ export namespace Components {
         "row"?: number;
     }
     /**
-     * The remaining characters under a field. It counts the field it names with `for`, or the field it wraps. The limit
-     * is the `limit` attribute, or else the `maxlength` of the field.
-     */
-    interface CfCharacterCount {
-        /**
-          * The id of the field to count.
-         */
-        "for"?: string;
-        /**
-          * The most characters allowed. It takes the place of the maxlength of the field.
-         */
-        "limit"?: number;
-    }
-    /**
      * A card that holds one chart, with its title, a one-sentence takeaway, a legend, the date of the data, and actions.
      */
     interface CfChartCard {
@@ -11337,6 +11323,11 @@ export namespace Components {
          */
         "autocomplete"?: string;
         /**
+          * Shows how many characters are left under the box: off, always, or over, which shows it only while the text is too long. It needs `maxlength`.
+          * @default 'off'
+         */
+        "characterCount": 'off' | 'always' | 'over';
+        /**
           * Shows a button that clears the field while it holds text.
           * @default false
          */
@@ -11380,7 +11371,7 @@ export namespace Components {
          */
         "label": string;
         /**
-          * The most characters accepted.
+          * The most characters accepted. `over-limit` says what happens to more.
          */
         "maxlength"?: number;
         /**
@@ -11397,6 +11388,11 @@ export namespace Components {
           * @default false
          */
         "optional": boolean;
+        /**
+          * What happens to text over `maxlength`: warn keeps it and shows an error, stop cuts it off and says how much was cut.
+          * @default 'warn'
+         */
+        "overLimit": 'warn' | 'stop';
         /**
           * A regular expression the value must match.
          */
@@ -11458,10 +11454,10 @@ export namespace Components {
          */
         "autocomplete"?: string;
         /**
-          * Shows how many characters remain. It needs a maximum length.
-          * @default false
+          * Shows how many characters are left under the box: off, always, or over, which shows it only while the text is too long. It needs `maxlength`.
+          * @default 'off'
          */
-        "characterCount": boolean;
+        "characterCount": 'off' | 'always' | 'over';
         /**
           * Blocks the field.
           * @default false
@@ -11493,7 +11489,7 @@ export namespace Components {
          */
         "label": string;
         /**
-          * The most characters accepted.
+          * The most characters accepted. `over-limit` says what happens to more.
          */
         "maxlength"?: number;
         /**
@@ -11506,6 +11502,11 @@ export namespace Components {
           * @default false
          */
         "optional": boolean;
+        /**
+          * What happens to text over `maxlength`: warn keeps it and shows an error, stop cuts it off and says how much was cut.
+          * @default 'warn'
+         */
+        "overLimit": 'warn' | 'stop';
         /**
           * Example text shown while the field is empty.
          */
@@ -13371,16 +13372,6 @@ declare global {
     var HTMLCfCellGridCellElement: {
         prototype: HTMLCfCellGridCellElement;
         new (): HTMLCfCellGridCellElement;
-    };
-    /**
-     * The remaining characters under a field. It counts the field it names with `for`, or the field it wraps. The limit
-     * is the `limit` attribute, or else the `maxlength` of the field.
-     */
-    interface HTMLCfCharacterCountElement extends Components.CfCharacterCount, HTMLStencilElement {
-    }
-    var HTMLCfCharacterCountElement: {
-        prototype: HTMLCfCharacterCountElement;
-        new (): HTMLCfCharacterCountElement;
     };
     /**
      * A card that holds one chart, with its title, a one-sentence takeaway, a legend, the date of the data, and actions.
@@ -17331,7 +17322,6 @@ declare global {
         "cf-carousel": HTMLCfCarouselElement;
         "cf-cell-grid": HTMLCfCellGridElement;
         "cf-cell-grid-cell": HTMLCfCellGridCellElement;
-        "cf-character-count": HTMLCfCharacterCountElement;
         "cf-chart-card": HTMLCfChartCardElement;
         "cf-chart-empty-state": HTMLCfChartEmptyStateElement;
         "cf-chart-page": HTMLCfChartPageElement;
@@ -19170,20 +19160,6 @@ declare namespace LocalJSX {
           * The row of the cell, counted from 1.
          */
         "row"?: number;
-    }
-    /**
-     * The remaining characters under a field. It counts the field it names with `for`, or the field it wraps. The limit
-     * is the `limit` attribute, or else the `maxlength` of the field.
-     */
-    interface CfCharacterCount {
-        /**
-          * The id of the field to count.
-         */
-        "for"?: string;
-        /**
-          * The most characters allowed. It takes the place of the maxlength of the field.
-         */
-        "limit"?: number;
     }
     /**
      * A card that holds one chart, with its title, a one-sentence takeaway, a legend, the date of the data, and actions.
@@ -29113,6 +29089,11 @@ declare namespace LocalJSX {
          */
         "autocomplete"?: string;
         /**
+          * Shows how many characters are left under the box: off, always, or over, which shows it only while the text is too long. It needs `maxlength`.
+          * @default 'off'
+         */
+        "characterCount"?: 'off' | 'always' | 'over';
+        /**
           * Shows a button that clears the field while it holds text.
           * @default false
          */
@@ -29160,7 +29141,7 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
-          * The most characters accepted.
+          * The most characters accepted. `over-limit` says what happens to more.
          */
         "maxlength"?: number;
         /**
@@ -29177,6 +29158,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "optional"?: boolean;
+        /**
+          * What happens to text over `maxlength`: warn keeps it and shows an error, stop cuts it off and says how much was cut.
+          * @default 'warn'
+         */
+        "overLimit"?: 'warn' | 'stop';
         /**
           * A regular expression the value must match.
          */
@@ -29238,10 +29224,10 @@ declare namespace LocalJSX {
          */
         "autocomplete"?: string;
         /**
-          * Shows how many characters remain. It needs a maximum length.
-          * @default false
+          * Shows how many characters are left under the box: off, always, or over, which shows it only while the text is too long. It needs `maxlength`.
+          * @default 'off'
          */
-        "characterCount"?: boolean;
+        "characterCount"?: 'off' | 'always' | 'over';
         /**
           * Blocks the field.
           * @default false
@@ -29277,7 +29263,7 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
-          * The most characters accepted.
+          * The most characters accepted. `over-limit` says what happens to more.
          */
         "maxlength"?: number;
         /**
@@ -29290,6 +29276,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "optional"?: boolean;
+        /**
+          * What happens to text over `maxlength`: warn keeps it and shows an error, stop cuts it off and says how much was cut.
+          * @default 'warn'
+         */
+        "overLimit"?: 'warn' | 'stop';
         /**
           * Example text shown while the field is empty.
          */
@@ -30475,10 +30466,6 @@ declare namespace LocalJSX {
         "current": boolean;
         "emphasis": boolean;
         "participant": number;
-    }
-    interface CfCharacterCountAttributes {
-        "for": string;
-        "limit": number;
     }
     interface CfChartCardAttributes {
         "eyebrow": string;
@@ -32305,11 +32292,13 @@ declare namespace LocalJSX {
         "hideLabel": boolean;
         "value": string;
         "floatingLabel": boolean;
+        "maxlength": number;
+        "characterCount": 'off' | 'always' | 'over';
+        "overLimit": 'warn' | 'stop';
         "type": string;
         "placeholder": string;
         "autocomplete": string;
         "inputmode": string;
-        "maxlength": number;
         "minlength": number;
         "pattern": string;
         "readonly": boolean;
@@ -32332,9 +32321,10 @@ declare namespace LocalJSX {
         "hideLabel": boolean;
         "value": string;
         "floatingLabel": boolean;
-        "rows": number;
         "maxlength": number;
-        "characterCount": boolean;
+        "characterCount": 'off' | 'always' | 'over';
+        "overLimit": 'warn' | 'stop';
+        "rows": number;
         "placeholder": string;
         "autocomplete": string;
         "spellcheck": string;
@@ -32530,7 +32520,6 @@ declare namespace LocalJSX {
         "cf-carousel": Omit<CfCarousel, keyof CfCarouselAttributes> & { [K in keyof CfCarousel & keyof CfCarouselAttributes]?: CfCarousel[K] } & { [K in keyof CfCarousel & keyof CfCarouselAttributes as `attr:${K}`]?: CfCarouselAttributes[K] } & { [K in keyof CfCarousel & keyof CfCarouselAttributes as `prop:${K}`]?: CfCarousel[K] };
         "cf-cell-grid": Omit<CfCellGrid, keyof CfCellGridAttributes> & { [K in keyof CfCellGrid & keyof CfCellGridAttributes]?: CfCellGrid[K] } & { [K in keyof CfCellGrid & keyof CfCellGridAttributes as `attr:${K}`]?: CfCellGridAttributes[K] } & { [K in keyof CfCellGrid & keyof CfCellGridAttributes as `prop:${K}`]?: CfCellGrid[K] };
         "cf-cell-grid-cell": Omit<CfCellGridCell, keyof CfCellGridCellAttributes> & { [K in keyof CfCellGridCell & keyof CfCellGridCellAttributes]?: CfCellGridCell[K] } & { [K in keyof CfCellGridCell & keyof CfCellGridCellAttributes as `attr:${K}`]?: CfCellGridCellAttributes[K] } & { [K in keyof CfCellGridCell & keyof CfCellGridCellAttributes as `prop:${K}`]?: CfCellGridCell[K] };
-        "cf-character-count": Omit<CfCharacterCount, keyof CfCharacterCountAttributes> & { [K in keyof CfCharacterCount & keyof CfCharacterCountAttributes]?: CfCharacterCount[K] } & { [K in keyof CfCharacterCount & keyof CfCharacterCountAttributes as `attr:${K}`]?: CfCharacterCountAttributes[K] } & { [K in keyof CfCharacterCount & keyof CfCharacterCountAttributes as `prop:${K}`]?: CfCharacterCount[K] };
         "cf-chart-card": Omit<CfChartCard, keyof CfChartCardAttributes> & { [K in keyof CfChartCard & keyof CfChartCardAttributes]?: CfChartCard[K] } & { [K in keyof CfChartCard & keyof CfChartCardAttributes as `attr:${K}`]?: CfChartCardAttributes[K] } & { [K in keyof CfChartCard & keyof CfChartCardAttributes as `prop:${K}`]?: CfChartCard[K] };
         "cf-chart-empty-state": Omit<CfChartEmptyState, keyof CfChartEmptyStateAttributes> & { [K in keyof CfChartEmptyState & keyof CfChartEmptyStateAttributes]?: CfChartEmptyState[K] } & { [K in keyof CfChartEmptyState & keyof CfChartEmptyStateAttributes as `attr:${K}`]?: CfChartEmptyStateAttributes[K] } & { [K in keyof CfChartEmptyState & keyof CfChartEmptyStateAttributes as `prop:${K}`]?: CfChartEmptyState[K] };
         "cf-chart-page": Omit<CfChartPage, keyof CfChartPageAttributes> & { [K in keyof CfChartPage & keyof CfChartPageAttributes]?: CfChartPage[K] } & { [K in keyof CfChartPage & keyof CfChartPageAttributes as `attr:${K}`]?: CfChartPageAttributes[K] } & { [K in keyof CfChartPage & keyof CfChartPageAttributes as `prop:${K}`]?: CfChartPage[K] };
@@ -33003,11 +32992,6 @@ declare module "@stencil/core" {
              * with `row` and `column`, or with `number`, counted from 1.
              */
             "cf-cell-grid-cell": LocalJSX.IntrinsicElements["cf-cell-grid-cell"] & JSXBase.HTMLAttributes<HTMLCfCellGridCellElement>;
-            /**
-             * The remaining characters under a field. It counts the field it names with `for`, or the field it wraps. The limit
-             * is the `limit` attribute, or else the `maxlength` of the field.
-             */
-            "cf-character-count": LocalJSX.IntrinsicElements["cf-character-count"] & JSXBase.HTMLAttributes<HTMLCfCharacterCountElement>;
             /**
              * A card that holds one chart, with its title, a one-sentence takeaway, a legend, the date of the data, and actions.
              */

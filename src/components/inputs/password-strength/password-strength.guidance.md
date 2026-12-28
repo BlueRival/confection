@@ -30,5 +30,4 @@
 ## Related items
 
 - `password-input`: the field that this item reads.
-- `character-count`: the characters left in a field with a limit.
 - `inline-validation-message`: the error of one field.

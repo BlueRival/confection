@@ -1,13 +1,7 @@
 // A multi-line field for longer text. It renders the form field and textarea inside its shadow root.
-import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/core';
-import { CfTextControl } from '../../../shared/text-control';
+import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
+import { CfLimitedText } from '../../../shared/limited-text';
 import { liveValue } from '../../../shared/live';
-import { textOf } from '../../../shared/language/language';
-
-// A screen reader hears the remaining count only when this many characters or fewer remain.
-const ANNOUNCE_AT = 20;
-// The announcement waits for a pause in typing, so it does not interrupt each keystroke.
-const ANNOUNCE_DELAY = 1000;
 
 /**
  * A multi-line field for longer text, with its label, hint, error message, and an optional character count.
@@ -17,6 +11,7 @@ const ANNOUNCE_DELAY = 1000;
  * @part field - The form field around the label, hint, error, textarea, and count.
  * @part textarea - The native textarea.
  * @part count - The visible character count.
+ * @part cut - How many characters were cut off, with `over-limit="stop"`.
  */
 @Component({
   tag: 'cf-textarea',
@@ -26,22 +21,19 @@ const ANNOUNCE_DELAY = 1000;
     '../form-field/form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css',
     'textarea.css',
+    '../../../shared/character-count.css',
     '../../../shared/floating-label.css',
     'textarea.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CfTextarea extends CfTextControl {
+export class CfTextarea extends CfLimitedText {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
   /** The number of visible text lines. */
   @Prop() rows = 5;
-  /** The most characters accepted. */
-  @Prop() maxlength?: number;
-  /** Shows how many characters remain. It needs a maximum length. */
-  @Prop({ reflect: true }) characterCount = false;
   /** Example text shown while the field is empty. */
   @Prop() placeholder?: string;
   /** What the browser may fill in, as an autocomplete token. */
@@ -50,48 +42,6 @@ export class CfTextarea extends CfTextControl {
   @Prop() spellcheck?: string;
   /** Shows the value and blocks changes to it. */
   @Prop({ reflect: true }) readonly = false;
-
-  @State() announcement = '';
-
-  private announceTimer: ReturnType<typeof setTimeout> | undefined;
-
-  disconnectedCallback(): void {
-    clearTimeout(this.announceTimer);
-  }
-
-  private get remaining(): number | null {
-    return this.maxlength ? this.maxlength - (this.value ?? '').length : null;
-  }
-
-  private countText(left: number): string {
-    const n = Math.abs(left);
-    return textOf(this.host, left >= 0 ? 'charactersRemaining' : 'charactersTooMany', { count: n });
-  }
-
-  private readonly handleTextInput = (event: Event): void => {
-    this.handleInput(event);
-    clearTimeout(this.announceTimer);
-    this.announceTimer = setTimeout(() => {
-      const left = this.remaining;
-      this.announcement = left !== null && left <= ANNOUNCE_AT ? this.countText(left) : '';
-    }, ANNOUNCE_DELAY);
-  };
-
-  private renderCount() {
-    if (!this.characterCount || !this.maxlength) {
-      return null;
-    }
-    const left = this.remaining ?? 0;
-    const over = left < 0;
-    return [
-      <p part="count" class={{ 'cf-textarea__count': true, 'cf-textarea__count--over': over }} aria-hidden="true">
-        {this.countText(left)}
-      </p>,
-      <p class="cf-visually-hidden-text" aria-live="polite">
-        {this.announcement}
-      </p>,
-    ];
-  }
 
   render() {
     return (
@@ -109,17 +59,17 @@ export class CfTextarea extends CfTextControl {
             placeholder={this.placeholder || undefined}
             autocomplete={this.autocomplete || undefined}
             spellcheck={this.spellcheck || undefined}
-            maxLength={this.maxlength ?? undefined}
             required={this.required}
             disabled={this.disabled}
             readOnly={this.readonly}
             aria-invalid={this.shownError ? 'true' : undefined}
             aria-describedby={this.describedBy}
-            onInput={this.handleTextInput}
+            onInput={this.handleLimitedInput}
+            onCompositionend={this.handleLimitedInput}
             onChange={this.handleChange}
           />,
         )}
-        {this.renderCount()}
+        {this.renderLimit()}
       </div>
     );
   }

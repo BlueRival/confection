@@ -1,6 +1,6 @@
 import { FIELD_DRAWN } from './drawn';
 
-// A field that another element reads as the user types: the characters left under it, or the rules it meets. The element
+// A field that another element reads as the user types: the rules it meets. The element
 // names the field with its `for` setting, or wraps the field in its slot.
 const FIELDS = 'input, textarea, cf-text-input, cf-textarea, cf-password-input';
 
