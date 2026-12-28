@@ -68,6 +68,7 @@ export const spanish: Record<TextKey, Text> = {
   chooseDates: 'Elegir fechas',
   chooseEndDate: 'Elegir fecha de fin',
   chooseEndDateOf: 'Elegir fecha de fin, {date}',
+  chooseMonthAndYear: 'Elegir mes y año',
   chooseOption: 'Elija una opción',
   chooseRegion: 'Elija una región para abrir su mapa.',
   chooseStartDate: 'Elegir fecha de inicio',
@@ -304,6 +305,7 @@ export const spanish: Record<TextKey, Text> = {
   monitoring: 'En observación',
   month: 'Mes',
   monthLetters: 'MM',
+  months: 'Meses',
   more: 'Más',
   moreActions: 'Más acciones',
   movedTo: '{count} movidos a {list}. {list} tiene ahora {total}.',
@@ -636,6 +638,7 @@ export const spanish: Record<TextKey, Text> = {
   year: 'Año',
   yearLetters: 'AAAA',
   yearNeedsFourDigits: 'Ingrese un año de 4 dígitos, por ejemplo {year}',
+  years: 'Años',
   yes: 'Sí',
   zipCode: 'Código postal',
 };

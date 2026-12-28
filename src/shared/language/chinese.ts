@@ -69,6 +69,7 @@ export const chinese: Record<TextKey, Text> = {
   chooseDates: '选择日期',
   chooseEndDate: '选择结束日期',
   chooseEndDateOf: '选择结束日期，{date}',
+  chooseMonthAndYear: '选择月份和年份',
   chooseOption: '请选择一个选项',
   chooseRegion: '选择一个地区以打开其地图。',
   chooseStartDate: '选择开始日期',
@@ -305,6 +306,7 @@ export const chinese: Record<TextKey, Text> = {
   monitoring: '监控中',
   month: '月',
   monthLetters: 'MM',
+  months: '月份',
   more: '更多',
   moreActions: '更多操作',
   movedTo: '已将 {count} 个移至{list}。{list}现有 {total} 个。',
@@ -637,6 +639,7 @@ export const chinese: Record<TextKey, Text> = {
   year: '年',
   yearLetters: 'YYYY',
   yearNeedsFourDigits: '请输入 4 位数的年份，例如 {year}',
+  years: '年份',
   yes: '是',
   zipCode: '邮政编码',
 };

@@ -40,6 +40,113 @@
     align-items: center;
   }
 
+  /* The title opens the choice of a month and a year. */
+  .cf-calendar__title-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--cf-space-050);
+    justify-self: center;
+    min-block-size: var(--cf-size-control-md);
+    margin: 0;
+    padding: 0 var(--cf-space-100);
+    border: 0;
+    border-radius: var(--cf-radius-control);
+    background: transparent;
+    cursor: pointer;
+    transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
+  }
+
+  .cf-calendar__title-button:hover {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent);
+  }
+
+  .cf-calendar__title-icon {
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    color: var(--cf-color-text-brand);
+    transition: rotate var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
+  }
+
+  .cf-calendar__title-button[aria-expanded="true"] .cf-calendar__title-icon {
+    rotate: 180deg;
+  }
+
+  /* The months and the years take the place of the days, as high as five weeks of them. */
+  .cf-calendar__choice {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: var(--cf-space-150);
+    block-size: calc(var(--cf-size-control-sm) + var(--cf-size-control-md) * 5);
+  }
+
+  .cf-calendar__month-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--cf-space-050);
+  }
+
+  .cf-calendar__year-options {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-space-050);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-inline: var(--cf-space-050);
+    border-inline-start: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+  }
+
+  .cf-calendar__option {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--cf-size-control-sm);
+    border: var(--cf-border-width-thick) solid transparent;
+    border-radius: var(--cf-radius-control);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-body-md-font-family);
+    font-weight: var(--cf-type-body-md-font-weight);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .cf-calendar__option:hover {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent);
+  }
+
+  .cf-calendar__option:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: calc(var(--cf-focus-ring-width) * -1);
+  }
+
+  /* This month and this year look as today does, and the ones on view as a chosen day does. */
+  .cf-calendar__option--now {
+    border-color: var(--cf-color-text-brand);
+    color: var(--cf-color-text-brand);
+    font-weight: var(--cf-font-weight-bold);
+  }
+
+  .cf-calendar__option[aria-selected="true"] {
+    border-color: var(--cf-color-control-selected);
+    background: var(--cf-color-control-selected);
+    color: var(--cf-color-control-on-selected);
+    font-weight: var(--cf-font-weight-bold);
+  }
+
+  .cf-calendar__option[aria-selected="true"]:focus-visible {
+    outline-offset: var(--cf-focus-ring-offset);
+  }
+
+  .cf-calendar__option[aria-disabled="true"] {
+    background: transparent;
+    color: var(--cf-color-text-disabled);
+    text-decoration: line-through;
+    cursor: not-allowed;
+  }
+
   .cf-calendar__title {
     color: var(--cf-color-text-primary);
     font-family: var(--cf-type-title-sm-font-family);
@@ -60,7 +167,7 @@
     border: 0;
     border-radius: var(--cf-radius-control);
     background: transparent;
-    color: var(--cf-color-text-primary);
+    color: var(--cf-color-text-brand);
     cursor: pointer;
     transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
@@ -147,9 +254,10 @@
     outline-offset: var(--cf-focus-ring-offset);
   }
 
-  /* Today has a ring. A selected day is filled, so the ring and the fill never compete. */
+  /* Today has a ring and a number in the brand color. A selected day is filled, so the ring and the fill never compete. */
   .cf-calendar__cell--today .cf-calendar__day {
-    border-color: var(--cf-color-text-primary);
+    border-color: var(--cf-color-text-brand);
+    color: var(--cf-color-text-brand);
     font-weight: var(--cf-font-weight-bold);
   }
 
@@ -194,7 +302,7 @@
   }
 
   .cf-calendar__cell--inside.cf-calendar__cell--today[aria-selected="true"] .cf-calendar__day {
-    border-color: var(--cf-color-text-primary);
+    border-color: var(--cf-color-text-brand);
     box-shadow: none;
     font-weight: var(--cf-font-weight-bold);
   }
@@ -222,6 +330,7 @@
   }
 
   @media (forced-colors: active) {
+    .cf-calendar__option[aria-selected="true"],
     .cf-calendar__cell[aria-selected="true"] .cf-calendar__day {
       border-color: Highlight;
       background: Highlight;

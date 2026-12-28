@@ -23,6 +23,10 @@ import {
 } from '../../../shared/dates';
 import type { DateLimits } from '../../../shared/dates';
 import { Icon } from '../../../shared/icon/icon';
+import { insideLimits, yearsFor } from './calendar.choice';
+import { focusChoice, moveInChoice } from './calendar.choice.focus';
+import { Choice } from './calendar.choice.parts';
+import { dayStateOf } from './calendar.day';
 import type { CalendarSelectDetail, DateDisabled } from './calendar.types';
 import { dateText, firstDayOfWeek } from '../../../shared/language/formats';
 import { languageOf, textOf } from '../../../shared/language/language';
@@ -32,20 +36,12 @@ import { targetOf } from '../../../shared/event-target';
 // in the language of the page.
 const weekFrom = (firstDay: number): string[] => Array.from({ length: 7 }, (_, i) => `2026-01-${String(4 + ((i + firstDay) % 7)).padStart(2, '0')}`);
 
-interface DayState {
-  selected: boolean;
-  first?: boolean;
-  last?: boolean;
-  inside?: boolean;
-  preview?: boolean;
-}
-
 /**
  * A month grid for choosing one date or a range of dates. Follows the Date Picker Dialog pattern of the WAI-ARIA
  * Authoring Practices: the grid is a `role="grid"` with one tab stop, and the arrow keys move by day.
  *
  * `value` holds the chosen date in single mode. `start` and `end` hold the range when `range` is set. Dates are ISO
- * strings such as `2026-10-30`. `isDateDisabled` is a function that takes an ISO date and returns true when the date
+ * strings such as `2026-10-30`. The title of a month opens a choice of months and years, so a date many years away is a few clicks. `isDateDisabled` is a function that takes an ISO date and returns true when the date
  * cannot be chosen.
  *
  * @fires cf-select - When the user chooses a date. `detail.value` in single mode. `detail.start` and `detail.end` in
@@ -54,6 +50,10 @@ interface DayState {
  * @part month - One month with its heading and grid.
  * @part header - The month heading row.
  * @part title - The month and year.
+ * @part title-button - The button around the title, which opens the choice of a month and a year.
+ * @part choice - The months and the years, in the place of the days while the choice is open.
+ * @part month-option - One month of the choice.
+ * @part year-option - One year of the choice.
  * @part nav-button - The previous month and next month buttons.
  * @part grid - The table of days.
  * @part weekday - A weekday column heading.
@@ -96,11 +96,15 @@ export class CfCalendar {
   @State() _view = '';
   @State() _focus = '';
   @State() _hover = '';
+  /** Which of the months on view shows the choice of a month and a year, or -1 for none. */
+  @State() _choosing = -1;
   /** When the user chooses a date. `detail.value` in single mode. `detail.start` and `detail.end` in range mode, where `end` is empty after the first click of a range. */
   @Event({ eventName: 'cf-select', bubbles: true, composed: true, cancelable: false }) cfSelect!: EventEmitter<CalendarSelectDetail>;
 
   private readonly uid = nextUid('cf-calendar');
   private pendingFocus = '';
+  private pendingChoice: 'month' | 'year' | 'title' | undefined;
+  private closedChoice = 0;
 
   get todayDate(): string {
     return todayOf(this.today, this.timeZone);
@@ -145,6 +149,7 @@ export class CfCalendar {
     }
     this._view = '';
     this._focus = '';
+    this._choosing = -1;
   }
 
   /** Shows the month of a date and makes it the date in the Tab order, without moving focus. */
@@ -165,6 +170,7 @@ export class CfCalendar {
       return;
     }
     this._focus = date;
+    this._choosing = -1;
     this.showMonthOf(date);
   }
 
@@ -200,6 +206,15 @@ export class CfCalendar {
   }
 
   componentDidRender(): void {
+    const [wanted, root] = [this.pendingChoice, this.host.shadowRoot];
+    this.pendingChoice = undefined;
+    if (wanted && root) {
+      focusChoice(root, wanted, this.closedChoice);
+    }
+    this.focusPendingDate();
+  }
+
+  private focusPendingDate(): void {
     const wanted = this.pendingFocus;
     if (!wanted) {
       return;
@@ -207,6 +222,50 @@ export class CfCalendar {
     this.pendingFocus = '';
     this.cell(wanted === 'tab' ? this.tabDate : wanted)?.focus();
   }
+
+  private toggleChoice(index: number): void {
+    const isOpen = this._choosing === index;
+    this.closedChoice = index;
+    this._choosing = isOpen ? -1 : index;
+    this.pendingChoice = isOpen ? 'title' : 'month';
+  }
+
+  // A year keeps the choice open for the month. A month closes it, and the focus goes on to the days.
+  private choose(option: HTMLElement): void {
+    const { kind, choose = '' } = option.dataset;
+    if (option.getAttribute('aria-disabled') === 'true') {
+      return;
+    }
+    const first = insideLimits(choose, this);
+    this._view = addMonths(first, -Math.max(this._choosing, 0));
+    if (kind === 'year') {
+      this.pendingChoice = 'year';
+      return;
+    }
+    this._choosing = -1;
+    this.moveFocus(first);
+  }
+
+  private readonly handleChoiceClick = (event: MouseEvent): void => {
+    const option = targetOf(event, globalThis.Element).closest<HTMLElement>('[data-choose]');
+    if (option) {
+      this.choose(option);
+    }
+  };
+
+  private readonly handleChoiceKeydown = (event: KeyboardEvent): void => {
+    const option = targetOf(event, globalThis.Element).closest<HTMLElement>('[data-choose]');
+    if (event.key === 'Escape') {
+      // Escape closes the choice alone, and not the popup around the calendar.
+      event.stopPropagation();
+      this.toggleChoice(this._choosing);
+    } else if (option && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      this.choose(option);
+    } else if (option) {
+      moveInChoice(event, option);
+    }
+  };
 
   private shiftMonth(delta: number): void {
     this._view = addMonths(this.firstMonth, delta);
@@ -286,29 +345,10 @@ export class CfCalendar {
     }
   };
 
-  // How the date relates to the chosen value or range.
-  private dayState(date: string): DayState {
-    if (!this.range) {
-      return { selected: date === this.value };
-    }
-    const { start, end } = this;
-    const picking = Boolean(start) && !end;
-    // While the user picks the end, the date under the pointer or focus previews the range.
-    const preview = picking ? this._hover || this._focus : '';
-    const last = end || (preview && compare(preview, start) > 0 ? preview : '');
-    return {
-      selected: date === start || date === end,
-      first: Boolean(start) && date === start && Boolean(last) && last !== start,
-      last: Boolean(last) && date === last && date !== start,
-      inside: Boolean(start && last) && compare(date, start) > 0 && compare(date, last) < 0,
-      preview: !end && Boolean(last),
-    };
-  }
-
   private renderDay(date: string, tabDate: string): VNode {
     const language = languageOf(this.host);
     const [, , day] = parts(date) ?? [0, 0, 0];
-    const s = this.dayState(date);
+    const s = dayStateOf(date, this, this._hover || this._focus);
     const off = blocked(date, this.limits);
     const isToday = date === this.todayDate;
     const classes = {
@@ -365,11 +405,6 @@ export class CfCalendar {
   }
 
   private renderMonth(first: string, index: number, count: number): VNode {
-    const [year, month] = parts(first) ?? [0, 0];
-    const lead = weekday(first, firstDayOfWeek(languageOf(this.host)));
-    const total = daysInMonth(year, month);
-    const weeks = Math.ceil((lead + total) / 7);
-    const tabDate = this.tabDate;
     const titleId = `${this.uid}-title-${index}`;
     const prevBlocked = Boolean(this.min) && compare(endOfMonth(addMonths(this.firstMonth, -1)), this.min) < 0;
     const nextBlocked = Boolean(this.max) && compare(startOfMonth(addMonths(this.lastMonth, 1)), this.max) > 0;
@@ -377,32 +412,77 @@ export class CfCalendar {
       <div part="month" class="cf-calendar__month">
         <div part="header" class="cf-calendar__header">
           {index === 0 ? this.renderNav('prev', prevBlocked) : <span class="cf-calendar__nav-space"></span>}
-          <div part="title" class="cf-calendar__title" id={titleId} aria-live="polite">
-            {formatMonth(first, languageOf(this.host))}
-          </div>
+          {this.renderTitle(first, index, titleId)}
           {index === count - 1 ? this.renderNav('next', nextBlocked) : <span class="cf-calendar__nav-space"></span>}
         </div>
-        <table
-          part="grid"
-          class="cf-calendar__grid"
-          role="grid"
-          aria-labelledby={titleId}
-          onClick={this.handleClick}
-          onKeyDown={this.handleKeydown}
-          onPointerOver={this.handleHover}
-          onPointerLeave={this.handleLeave}
-        >
-          <thead>
-            <tr role="row">
-              {weekFrom(firstDayOfWeek(languageOf(this.host))).map((day) => (
-                <th part="weekday" scope="col" class="cf-calendar__weekday" abbr={dateText(languageOf(this.host), day, 'weekdayLong')}>
-                  {dateText(languageOf(this.host), day, 'weekdayShort')}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>{Array.from({ length: weeks }, (_, w) => this.renderWeek(year, month, w, lead, total, tabDate))}</tbody>
-        </table>
+        {this._choosing === index ? this.renderChoice(first) : this.renderGrid(first, titleId)}
+      </div>
+    );
+  }
+
+  private renderGrid(first: string, titleId: string): VNode {
+    const [year, month] = parts(first) ?? [0, 0];
+    const lead = weekday(first, firstDayOfWeek(languageOf(this.host)));
+    const total = daysInMonth(year, month);
+    const weeks = Math.ceil((lead + total) / 7);
+    const tabDate = this.tabDate;
+    return (
+      <table
+        part="grid"
+        class="cf-calendar__grid"
+        role="grid"
+        aria-labelledby={titleId}
+        onClick={this.handleClick}
+        onKeyDown={this.handleKeydown}
+        onPointerOver={this.handleHover}
+        onPointerLeave={this.handleLeave}
+      >
+        <thead>
+          <tr role="row">
+            {weekFrom(firstDayOfWeek(languageOf(this.host))).map((day) => (
+              <th part="weekday" scope="col" class="cf-calendar__weekday" abbr={dateText(languageOf(this.host), day, 'weekdayLong')}>
+                {dateText(languageOf(this.host), day, 'weekdayShort')}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>{Array.from({ length: weeks }, (_, w) => this.renderWeek(year, month, w, lead, total, tabDate))}</tbody>
+      </table>
+    );
+  }
+
+  // The title is one part of the button, so a grid takes its name from the month alone.
+  private renderTitle(first: string, index: number, titleId: string): VNode {
+    return (
+      <button
+        part="title-button"
+        type="button"
+        class="cf-calendar__title-button"
+        data-title={index}
+        aria-expanded={this._choosing === index ? 'true' : 'false'}
+        onClick={() => this.toggleChoice(index)}
+      >
+        <span part="title" class="cf-calendar__title" id={titleId} aria-live="polite">
+          {formatMonth(first, languageOf(this.host))}
+        </span>
+        <span class="cf-visually-hidden-text">{textOf(this.host, 'chooseMonthAndYear')}</span>
+        <Icon name="chevron-down" class="cf-calendar__title-icon" />
+      </button>
+    );
+  }
+
+  private renderChoice(first: string): VNode {
+    const { min, max, todayDate: today } = this;
+    return (
+      <div part="choice" class="cf-calendar__choice" onClick={this.handleChoiceClick} onKeyDown={this.handleChoiceKeydown}>
+        <Choice
+          language={languageOf(this.host)}
+          shown={first}
+          today={today}
+          years={yearsFor(first, today, { min, max })}
+          limits={{ min, max }}
+          names={{ months: textOf(this.host, 'months'), years: textOf(this.host, 'years') }}
+        />
       </div>
     );
   }

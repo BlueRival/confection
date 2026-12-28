@@ -1324,7 +1324,7 @@ export namespace Components {
      * A month grid for choosing one date or a range of dates. Follows the Date Picker Dialog pattern of the WAI-ARIA
      * Authoring Practices: the grid is a `role="grid"` with one tab stop, and the arrow keys move by day.
      * `value` holds the chosen date in single mode. `start` and `end` hold the range when `range` is set. Dates are ISO
-     * strings such as `2026-10-30`. `isDateDisabled` is a function that takes an ISO date and returns true when the date
+     * strings such as `2026-10-30`. The title of a month opens a choice of months and years, so a date many years away is a few clicks. `isDateDisabled` is a function that takes an ISO date and returns true when the date
      * cannot be chosen.
      * @fires cf-select - When the user chooses a date. `detail.value` in single mode. `detail.start` and `detail.end` in
      * range mode, where `end` is empty after the first click of a range.
@@ -13230,7 +13230,7 @@ declare global {
      * A month grid for choosing one date or a range of dates. Follows the Date Picker Dialog pattern of the WAI-ARIA
      * Authoring Practices: the grid is a `role="grid"` with one tab stop, and the arrow keys move by day.
      * `value` holds the chosen date in single mode. `start` and `end` hold the range when `range` is set. Dates are ISO
-     * strings such as `2026-10-30`. `isDateDisabled` is a function that takes an ISO date and returns true when the date
+     * strings such as `2026-10-30`. The title of a month opens a choice of months and years, so a date many years away is a few clicks. `isDateDisabled` is a function that takes an ISO date and returns true when the date
      * cannot be chosen.
      * @fires cf-select - When the user chooses a date. `detail.value` in single mode. `detail.start` and `detail.end` in
      * range mode, where `end` is empty after the first click of a range.
@@ -18745,7 +18745,7 @@ declare namespace LocalJSX {
      * A month grid for choosing one date or a range of dates. Follows the Date Picker Dialog pattern of the WAI-ARIA
      * Authoring Practices: the grid is a `role="grid"` with one tab stop, and the arrow keys move by day.
      * `value` holds the chosen date in single mode. `start` and `end` hold the range when `range` is set. Dates are ISO
-     * strings such as `2026-10-30`. `isDateDisabled` is a function that takes an ISO date and returns true when the date
+     * strings such as `2026-10-30`. The title of a month opens a choice of months and years, so a date many years away is a few clicks. `isDateDisabled` is a function that takes an ISO date and returns true when the date
      * cannot be chosen.
      * @fires cf-select - When the user chooses a date. `detail.value` in single mode. `detail.start` and `detail.end` in
      * range mode, where `end` is empty after the first click of a range.
@@ -32949,7 +32949,7 @@ declare module "@stencil/core" {
              * A month grid for choosing one date or a range of dates. Follows the Date Picker Dialog pattern of the WAI-ARIA
              * Authoring Practices: the grid is a `role="grid"` with one tab stop, and the arrow keys move by day.
              * `value` holds the chosen date in single mode. `start` and `end` hold the range when `range` is set. Dates are ISO
-             * strings such as `2026-10-30`. `isDateDisabled` is a function that takes an ISO date and returns true when the date
+             * strings such as `2026-10-30`. The title of a month opens a choice of months and years, so a date many years away is a few clicks. `isDateDisabled` is a function that takes an ISO date and returns true when the date
              * cannot be chosen.
              * @fires cf-select - When the user chooses a date. `detail.value` in single mode. `detail.start` and `detail.end` in
              * range mode, where `end` is empty after the first click of a range.

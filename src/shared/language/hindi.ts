@@ -68,6 +68,7 @@ export const hindi: Record<TextKey, Text> = {
   chooseDates: 'तारीखें चुनें',
   chooseEndDate: 'अंतिम तारीख चुनें',
   chooseEndDateOf: 'अंतिम तारीख चुनें, {date}',
+  chooseMonthAndYear: 'महीना और साल चुनें',
   chooseOption: 'एक विकल्प चुनें',
   chooseRegion: 'किसी क्षेत्र का मानचित्र खोलने के लिए उसे चुनें।',
   chooseStartDate: 'शुरुआती तारीख चुनें',
@@ -304,6 +305,7 @@ export const hindi: Record<TextKey, Text> = {
   monitoring: 'निगरानी में',
   month: 'महीना',
   monthLetters: 'MM',
+  months: 'महीने',
   more: 'और',
   moreActions: 'और कार्रवाइयाँ',
   movedTo: '{count} को {list} में ले जाया गया। {list} में अब {total} हैं।',
@@ -636,6 +638,7 @@ export const hindi: Record<TextKey, Text> = {
   year: 'वर्ष',
   yearLetters: 'YYYY',
   yearNeedsFourDigits: '4 अंकों का वर्ष डालें, जैसे {year}',
+  years: 'साल',
   yes: 'हाँ',
   zipCode: 'पिन कोड',
 };

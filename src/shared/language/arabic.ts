@@ -83,6 +83,7 @@ export const arabic: Record<TextKey, Text> = {
   chooseDates: 'اختيار التواريخ',
   chooseEndDate: 'اختيار تاريخ الانتهاء',
   chooseEndDateOf: 'اختيار تاريخ الانتهاء، {date}',
+  chooseMonthAndYear: 'اختيار الشهر والسنة',
   chooseOption: 'اختر خيارًا',
   chooseRegion: 'اختر منطقة لفتح خريطتها.',
   chooseStartDate: 'اختيار تاريخ البدء',
@@ -333,6 +334,7 @@ export const arabic: Record<TextKey, Text> = {
   monitoring: 'قيد المراقبة',
   month: 'الشهر',
   monthLetters: 'MM',
+  months: 'الأشهر',
   more: 'المزيد',
   moreActions: 'إجراءات أخرى',
   movedTo: 'تم نقل {count} إلى {list}. يحتوي {list} الآن على {total}.',
@@ -692,6 +694,7 @@ export const arabic: Record<TextKey, Text> = {
   year: 'السنة',
   yearLetters: 'YYYY',
   yearNeedsFourDigits: 'أدخل سنة من 4 أرقام، مثل {year}',
+  years: 'السنوات',
   yes: 'نعم',
   zipCode: 'الرمز البريدي',
 };

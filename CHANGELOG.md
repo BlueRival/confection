@@ -6,6 +6,11 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.24.3 - 2026-12-28
+
+- Added: the title of a month in `cf-calendar`, and in every picker with a calendar, opens a choice of months and years.
+- Changed: `cf-calendar` shows today and its arrows in the brand color.
+
 ## 0.24.2 - 2026-12-28
 
 - Added: `cf-form-layout`, columns for the fields of a form, always in order.
