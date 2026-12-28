@@ -4,6 +4,7 @@ import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
+import { LICENSE_FILES } from '../pipeline/compiled-folder.ts';
 import { removeInside } from '../pipeline/remove-tree.ts';
 import { sourceOf } from './source-of-demos.ts';
 import type { BuildLibrary } from './write-demos.ts';
@@ -25,9 +26,6 @@ export interface DemoFolders {
 
 /** The file beside a demo that says what it was made from. */
 export const MADE_FROM = 'made-from.json';
-
-/** The licenses of the library and of its fonts, which go where the fonts go. */
-const LICENSES = ['LICENSE', 'THIRD-PARTY-LICENSES.txt'];
 
 /** The build of a Storybook by its command in a script file, run with the Node.js that runs this one. */
 export function commandBrowser(command: string): BuildBrowser {
@@ -69,7 +67,7 @@ export async function writeDemoLibraries(
       const library = path.join(libraries, brand);
       removeInside(libraries, library);
       fs.cpSync(built, library, { recursive: true });
-      for (const name of LICENSES) {
+      for (const name of LICENSE_FILES) {
         fs.copyFileSync(path.join(application, 'design-system', name), path.join(library, name));
       }
       fs.writeFileSync(path.join(library, MADE_FROM), `${JSON.stringify({ source: sourceOf(root, brandFile) }, null, 2)}\n`);

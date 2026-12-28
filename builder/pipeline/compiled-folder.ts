@@ -9,3 +9,5 @@ export const RUNTIMES_FOLDER = 'runtimes';
 export const BROWSER_MODULES = 'storybook';
 /** The licenses of the software that a library contains, in a library and in the folder of what is compiled. */
 export const LICENSES_FILE = 'THIRD-PARTY-LICENSES.txt';
+/** What goes with every copy of a library: the license of Confection, its copyright notice, and the licenses of the software in the library. */
+export const LICENSE_FILES = ['LICENSE', 'NOTICE', LICENSES_FILE] as const;
