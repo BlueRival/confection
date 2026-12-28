@@ -5,8 +5,8 @@
 ## When not to use
 
 - Two parallel descriptions with no shared criteria: use `two-column-slide`.
-- More than 3 options or more than 4 criteria: use `table-slide`.
-- A single option: use `content-slide`.
+- More than 3 options or more than 4 criteria: use the example "Table slide".
+- A single option: use the example "Content slide".
 
 ## Content rules
 
@@ -28,5 +28,5 @@
 
 ## Related items
 
-- `table-slide`: a larger grid.
+- The example "Table slide": a larger grid.
 - `two-column-slide`: descriptions without criteria.

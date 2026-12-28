@@ -101,6 +101,9 @@
     gap: var(--cf-space-200);
     min-width: 0;
     padding: var(--cf-space-250) var(--cf-space-300);
+    /* A table, a list or a card on a slide takes its text from these tokens. On a slide they have the sizes of a slide. */
+    --cf-type-body-md-font-size: var(--cf-type-body-lg-font-size);
+    --cf-type-body-md-line-height: var(--cf-type-body-lg-line-height);
   }
 
   .cf-slide-frame__source {
@@ -158,6 +161,11 @@
 
     .cf-slide-frame__body {
       font-size: var(--cf-type-title-md-font-size);
+      --cf-type-body-md-font-size: var(--cf-type-title-md-font-size);
+      --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size);
+      --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height);
+      --cf-type-label-md-font-size: var(--cf-type-label-lg-font-size);
+      --cf-type-label-md-line-height: var(--cf-type-label-lg-line-height);
     }
   }
 

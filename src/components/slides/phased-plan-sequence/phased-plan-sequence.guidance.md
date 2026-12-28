@@ -5,7 +5,7 @@
 
 ## When not to use
 
-- A single end state with no phases: use `architecture-diagram-slide`.
+- A single end state with no phases: use the example "Architecture slide".
 - Milestones only: use `timeline-slide`.
 
 ## Content rules
@@ -27,4 +27,4 @@
 
 ## Related items
 
-- `timeline-slide`, `architecture-diagram-slide`, `layer-stack-slide`: the layouts.
+- `timeline-slide`, `layer-stack-slide`, and the example "Architecture slide": the layouts.

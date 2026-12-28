@@ -26,6 +26,6 @@
 
 ## Related items
 
-- `content-slide`, `metric-slide`: layouts whose notes use this style.
+- The examples "Content slide" and "Metrics slide": slides whose notes use this style.
 - `body-text`: the text style it follows.
 - `slide-title`: the slide the notes belong to.

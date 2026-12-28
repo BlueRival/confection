@@ -6,7 +6,7 @@
 ## When not to use
 
 - More than 6 milestones: group them into phases and show the phases.
-- Parallel tracks owned by different teams: use `diagram-canvas` with `lanes` on an `appendix-slide`.
+- Parallel tracks owned by different teams: use `diagram-canvas` with `lanes`, after the talk.
 - Dependencies between tasks: use `diagram-canvas`.
 
 ## Content rules

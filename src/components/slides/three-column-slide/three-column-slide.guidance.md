@@ -5,7 +5,7 @@
 
 ## When not to use
 
-- 2 items: use `two-column-slide`. 4 or more items: use `capability-map-slide` or `table-slide`.
+- 2 items: use `two-column-slide`. 4 or more items: use `capability-map-slide` or the example "Table slide".
 - Options judged on shared criteria: use `comparison-slide`.
 - Steps in order over time: use `timeline-slide`.
 

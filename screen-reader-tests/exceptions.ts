@@ -32,8 +32,6 @@ export const PASSED_OVER: Readonly<Record<string, string>> = {
   'app-shell: Header, navigation, and footer: region "Site identifier"': REGION,
   'app-shell: Internal tool, light and compact, no navigation: region "Site identifier"': REGION,
   'app-shell: With a supporting pane: region "Site identifier"': REGION,
-  'architecture-diagram-slide: Diagram with step list, later slide: StaticText "3"': NUMBER,
-  'architecture-diagram-slide: Diagram with step list: StaticText "3"': NUMBER,
   'code-block: File with a name: region "Code of settings.json"': REGION,
   'code-block: Shell command: region "Shell code"': REGION,
   'comparison-slide: Three options: region "Comparison of the options"': REGION,
