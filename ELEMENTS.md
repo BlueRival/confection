@@ -93,13 +93,8 @@ each spec file.
 | actions/link                                 | [elements/components/actions/link.md](elements/components/actions/link.md)                                                                 |
 | actions/print-this-page                      | [elements/components/actions/print-this-page.md](elements/components/actions/print-this-page.md)                                           |
 | callouts/callout                             | [elements/components/callouts/callout.md](elements/components/callouts/callout.md)                                                         |
-| callouts/error-callout                       | [elements/components/callouts/error-callout.md](elements/components/callouts/error-callout.md)                                             |
-| callouts/key-insight-box                     | [elements/components/callouts/key-insight-box.md](elements/components/callouts/key-insight-box.md)                                         |
 | callouts/recommendation-block                | [elements/components/callouts/recommendation-block.md](elements/components/callouts/recommendation-block.md)                               |
-| callouts/restricted-access-notice            | [elements/components/callouts/restricted-access-notice.md](elements/components/callouts/restricted-access-notice.md)                       |
 | callouts/source-reference-line               | [elements/components/callouts/source-reference-line.md](elements/components/callouts/source-reference-line.md)                             |
-| callouts/success-callout                     | [elements/components/callouts/success-callout.md](elements/components/callouts/success-callout.md)                                         |
-| callouts/warning-callout                     | [elements/components/callouts/warning-callout.md](elements/components/callouts/warning-callout.md)                                         |
 | cards/card                                   | [elements/components/cards/card.md](elements/components/cards/card.md)                                                                     |
 | cards/metric-card                            | [elements/components/cards/metric-card.md](elements/components/cards/metric-card.md)                                                       |
 | content/address-block                        | [elements/components/content/address-block.md](elements/components/content/address-block.md)                                               |

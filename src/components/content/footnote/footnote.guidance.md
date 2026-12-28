@@ -8,7 +8,7 @@
 
 - The information is needed to understand the sentence: put it in the sentence.
 - The note is a single source for a whole chart or table: use `source-reference-line`.
-- The note is a warning: use `warning-callout`.
+- The note is a warning: use `callout` with the type `warning`.
 
 ## Content rules
 

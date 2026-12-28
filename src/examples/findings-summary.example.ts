@@ -111,7 +111,7 @@ export const example: Example = {
         </tfoot>
       </table>
     </div>
-    <div class="cf-callout cf-error-callout" role="note">
+    <div class="cf-callout cf-callout--error" role="note">
       <svg
         class="cf-callout__icon"
         viewBox="0 0 24 24"
@@ -349,7 +349,7 @@ export const example: Example = {
         </tbody>
       </table>
     </div>
-    <div class="cf-callout cf-error-callout" role="note">
+    <div class="cf-callout cf-callout--error" role="note">
       <svg
         class="cf-callout__icon"
         viewBox="0 0 24 24"

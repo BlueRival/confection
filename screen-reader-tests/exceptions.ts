@@ -5,9 +5,8 @@
 export const SAYS_NOTHING: Readonly<Record<string, string>> = {
   'alert-banner: Warning that is announced': 'an alert is said when it appears, not when the page is read',
   'avatar: Small, account with no known name': 'the sample gives no name',
+  'callout: Error with a list of links': 'an alert is said when it appears, not when the page is read',
   'cell-grid: Five rows by six columns': 'the sample gives no label',
-  'error-callout: Form errors list': 'an alert is said when it appears, not when the page is read',
-  'error-callout: Single problem with a link': 'an alert is said when it appears, not when the page is read',
   'form-layout: A field that does not fit starts the next line, and the order stays': 'an empty field is said when it has the focus',
   'form-layout: Two columns, with fields that take both': 'an empty field is said when it has the focus',
   'pull-quote: Centered': 'hidden on purpose: it repeats a sentence of the article',

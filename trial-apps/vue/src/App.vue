@@ -5,6 +5,7 @@ import {
   CfAppShell,
   CfBarChart,
   CfButton,
+  CfCallout,
   CfCard,
   CfCheckbox,
   CfDataTable,
@@ -12,7 +13,6 @@ import {
   CfModalDialog,
   CfPrimaryNavigation,
   CfSelect,
-  CfSuccessCallout,
   CfTextInput,
 } from 'design-system/vue';
 import { BUDGET, COLUMNS, NAVIGATION, PROJECTS, SPEND, TEAMS } from './data';
@@ -91,7 +91,7 @@ const remove = () => {
         </div>
       </form>
     </cf-card>
-    <cf-success-callout v-if="saved !== ''" heading="Alert saved">{{ saved }}</cf-success-callout>
+    <cf-callout v-if="saved !== ''" variant="alert-saved">{{ saved }}</cf-callout>
   </cf-app-shell>
   <cf-modal-dialog heading="Delete all alerts?" :open="asking" @cf-close="asking = false">
     <p class="cf-body-text">This removes the budget alerts of every team.</p>

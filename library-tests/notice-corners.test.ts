@@ -6,7 +6,7 @@ import { launch } from './engines.ts';
 import { openLibraryPage, readPrefix, registerLibrary } from './open-library.ts';
 
 const prefix = readPrefix();
-const NOTICES = ['callout', 'error-callout', 'warning-callout', 'success-callout', 'key-insight-box', 'restricted-access-notice', 'alert-banner'];
+const NOTICES = ['callout', 'alert-banner'];
 const DOCUMENT_BOXES = ['recommendation-block'];
 
 describe('a box with a message', () => {
@@ -36,8 +36,7 @@ describe('a box with a message', () => {
     }, block);
 
   it.each(NOTICES)('has every corner and every line: %s', async (name) => {
-    const block = /^(?:error|warning|success)-callout$/u.test(name) ? 'callout' : name;
-    expect(await boxOf(`${prefix}-${name}:not(#edge)`, `${prefix}-${block}`)).toEqual({ corners: '24px', lines: [true, true, true, true] });
+    expect(await boxOf(`${prefix}-${name}:not(#edge)`, `${prefix}-${name}`)).toEqual({ corners: '24px', lines: [true, true, true, true] });
   });
 
   it.each(DOCUMENT_BOXES)('has every corner in a document: %s', async (name) => {

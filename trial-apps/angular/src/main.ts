@@ -5,6 +5,7 @@ import {
   CfAppShell,
   CfBarChart,
   CfButton,
+  CfCallout,
   CfCard,
   CfCheckbox,
   CfDataTable,
@@ -12,9 +13,9 @@ import {
   CfModalDialog,
   CfPrimaryNavigation,
   CfSelect,
-  CfSuccessCallout,
   CfTextInput,
 } from 'design-system/angular';
+import { defineCallout } from 'design-system';
 import { BUDGET, COLUMNS, NAVIGATION, PROJECTS, SPEND, TEAMS } from './data';
 
 @Component({
@@ -24,6 +25,7 @@ import { BUDGET, COLUMNS, NAVIGATION, PROJECTS, SPEND, TEAMS } from './data';
     CfAppShell,
     CfBarChart,
     CfButton,
+    CfCallout,
     CfCard,
     CfCheckbox,
     CfDataTable,
@@ -31,7 +33,6 @@ import { BUDGET, COLUMNS, NAVIGATION, PROJECTS, SPEND, TEAMS } from './data';
     CfModalDialog,
     CfPrimaryNavigation,
     CfSelect,
-    CfSuccessCallout,
     CfTextInput,
   ],
   template: ` <cf-app-shell>
@@ -101,7 +102,7 @@ import { BUDGET, COLUMNS, NAVIGATION, PROJECTS, SPEND, TEAMS } from './data';
         </form>
       </cf-card>
       @if (saved() !== '') {
-        <cf-success-callout heading="Alert saved">{{ saved() }}</cf-success-callout>
+        <cf-callout variant="alert-saved">{{ saved() }}</cf-callout>
       }
     </cf-app-shell>
     <cf-modal-dialog heading="Delete all alerts?" [open]="asking()" (cf-close)="asking.set(false)">
@@ -135,4 +136,6 @@ class App {
   }
 }
 
+// A type of callout of this application, by its name in every callout.
+defineCallout('alert-saved', { color: 'success', icon: 'bell', heading: 'Alert saved' });
 bootstrapApplication(App, { providers: [provideZonelessChangeDetection()] }).catch(console.error);

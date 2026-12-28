@@ -24,6 +24,7 @@ import { ButtonType } from "./components/actions/button/button";
 import { IconName } from "./shared/icon/icon-paths";
 import { CopyState } from "./components/actions/button/button.copy";
 import { CalendarSelectDetail, DateDisabled } from "./components/inputs/calendar/calendar.types";
+import { CalloutColor, CalloutVariant } from "./components/callouts/callout/callout.types";
 import { CandlePointFocus } from "./components/data-visualization/candlestick-chart/candlestick-chart.types";
 import { CollectionCard, SortOption } from "./components/data-display/card-collection/card-collection.types";
 import { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
@@ -40,7 +41,6 @@ import { DateRangePreset } from "./components/inputs/date-range-picker/date-rang
 import { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
 import { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
 import { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
-import { ErrorCalloutEntry } from "./components/callouts/error-callout/error-callout.types";
 import { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
 import { Answers, FormRules } from "./shared/form-rules/form-rules.types";
 import { FunnelPointFocus } from "./components/data-visualization/funnel-chart/funnel-chart.types";
@@ -116,6 +116,7 @@ export { ButtonType } from "./components/actions/button/button";
 export { IconName } from "./shared/icon/icon-paths";
 export { CopyState } from "./components/actions/button/button.copy";
 export { CalendarSelectDetail, DateDisabled } from "./components/inputs/calendar/calendar.types";
+export { CalloutColor, CalloutVariant } from "./components/callouts/callout/callout.types";
 export { CandlePointFocus } from "./components/data-visualization/candlestick-chart/candlestick-chart.types";
 export { CollectionCard, SortOption } from "./components/data-display/card-collection/card-collection.types";
 export { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
@@ -132,7 +133,6 @@ export { DateRangePreset } from "./components/inputs/date-range-picker/date-rang
 export { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
 export { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
 export { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
-export { ErrorCalloutEntry } from "./components/callouts/error-callout/error-callout.types";
 export { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
 export { Answers, FormRules } from "./shared/form-rules/form-rules.types";
 export { FunnelPointFocus } from "./components/data-visualization/funnel-chart/funnel-chart.types";
@@ -1530,20 +1530,38 @@ export namespace Components {
         "view": string;
     }
     /**
-     * A callout sets one message apart from the text around it. The title is an attribute. The message is the content
-     * between the tags.
+     * A callout sets one message apart from the text around it. The `variant` attribute names its type, which gives the color, the icon and, for
+     * `restricted` and `insight`, the title. The message between the tags is any content. An application defines types of its own with the function
+     * `defineCallout`, and uses them by name on every page.
      */
     interface CfCallout {
         /**
-          * The title of the callout.
-          * @default ''
+          * The color, in place of the color of the type: info, success, warning, error, neutral, brand, or a color of the chart palette from 1 to 8.
          */
-        "heading": string;
+        "color"?: CalloutColor;
         /**
-          * The kind of message: info, success, neutral, or brand.
+          * The title. Without it the title of the type is shown, when the type has one. Set it to an empty text for no title.
+         */
+        "heading"?: string;
+        /**
+          * The icon, in place of the icon of the type.
+         */
+        "icon"?: IconName;
+        /**
+          * Has a screen reader say the callout when it appears. Set it on a callout that a user action brings up. An error interrupts, any other waits.
+          * @default false
+         */
+        "live": boolean;
+        /**
+          * Fills the callout with its color, for the one message a page leads with.
+          * @default false
+         */
+        "strong": boolean;
+        /**
+          * The type of callout: info, success, warning, error, neutral, brand, restricted, insight, or a name given to `defineCallout`.
           * @default 'info'
          */
-        "variant": 'info' | 'success' | 'neutral' | 'brand';
+        "variant": CalloutVariant;
     }
     /**
      * A chart that shows the first, highest, lowest, and last value of each period. `data` is [{ label, open, high, low, close }],
@@ -4284,28 +4302,6 @@ export namespace Components {
         "time": string;
     }
     /**
-     * An error callout reports a problem that blocks progress. The title is an attribute. The message is the content
-     * between the tags. The `errors` property lists the fields to correct, each as a link. Set `live` when the callout
-     * appears after a user action, so a screen reader announces it.
-     */
-    interface CfErrorCallout {
-        /**
-          * The problems to show, as a list. Each entry is `{ href, text }`.
-          * @default []
-         */
-        "errors": ErrorCalloutEntry[];
-        /**
-          * The title of the callout.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * Makes a screen reader announce the callout. Set it when the callout appears after a user action.
-          * @default false
-         */
-        "live": boolean;
-    }
-    /**
      * An error page tells the user what went wrong at the level of a whole page and where to go next. The code, the title,
      * the reference code, and the time are attributes. The explanation is the content between the tags. The button and the
      * link that lead on are the content of the `actions` slot. The help block is drawn from `help-heading`, `help-text`,
@@ -5738,42 +5734,6 @@ export namespace Components {
           * @default 1
          */
         "minVisible": number;
-    }
-    /**
-     * A key insight box states the main finding of a report or section as a large figure or a single sentence. The label,
-     * figure, finding, and source are attributes. The supporting text is the content between the tags.
-     */
-    interface CfKeyInsightBox {
-        /**
-          * The large figure.
-          * @default ''
-         */
-        "figure": string;
-        /**
-          * The finding, drawn as a heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 3
-         */
-        "headingLevel": number;
-        /**
-          * The short label above the finding.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The source of the finding.
-          * @default ''
-         */
-        "source": string;
-        /**
-          * Gives the box the stronger look.
-          * @default false
-         */
-        "strong": boolean;
     }
     /**
      * A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a
@@ -8388,49 +8348,6 @@ export namespace Components {
         "valueLabel"?: string;
     }
     /**
-     * A restricted access notice tells users that content has legal limits on who may see or use it, and what the user
-     * must do. The `variant` attribute sets the form: `page`, `section`, `export`, `document`, or `marker`. The short
-     * texts are attributes. The content between the tags is an extra region below the notice, such as the
-     * acknowledgment form of an export.
-     */
-    interface CfRestrictedAccessNotice {
-        /**
-          * Who answers questions about access.
-          * @default ''
-         */
-        "contact": string;
-        /**
-          * The short name of the restriction.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * Adds the line that says how to ask for access.
-          * @default false
-         */
-        "request": boolean;
-        /**
-          * The address of the policy or training link.
-          * @default ''
-         */
-        "sourceHref": string;
-        /**
-          * The text of the link to the policy or training. Without it no source line is shown.
-          * @default ''
-         */
-        "sourceText": string;
-        /**
-          * Who may use the content and what they must not do.
-          * @default ''
-         */
-        "statement": string;
-        /**
-          * The form of the notice: page, section, export, document, or marker.
-          * @default 'page'
-         */
-        "variant": 'page' | 'section' | 'export' | 'document' | 'marker';
-    }
-    /**
      * A review decision is the screen where a reviewer reads a request and its evidence, records one decision with a reason,
      * and submits it. The element lays the three parts out and draws the evidence list and the recorded result. The summary
      * and the decision panel are content between the tags, and the page owns the flow: the choice, the reason, the checks,
@@ -10054,16 +9971,6 @@ export namespace Components {
         "href": string;
     }
     /**
-     * A success callout confirms that an action has completed. The title is an attribute. The message is the content between the tags.
-     */
-    interface CfSuccessCallout {
-        /**
-          * The title of the callout.
-          * @default ''
-         */
-        "heading": string;
-    }
-    /**
      * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
      * "On" or "Off" word. It submits its value while it is on.
      * @fires input - Native input event, when the state changes.
@@ -11336,16 +11243,6 @@ export namespace Components {
         "variant": MenuButtonVariant;
     }
     /**
-     * A warning callout tells the reader about a risk or a required action. The title is an attribute. The message is the content between the tags.
-     */
-    interface CfWarningCallout {
-        /**
-          * The title of the callout.
-          * @default ''
-         */
-        "heading": string;
-    }
-    /**
      * A chart that shows how a starting value changes to an ending value through increases and decreases. `data` is
      * [{ label, value, total }]. An item with `total: true` is a total drawn from zero (its `value` is the level, and when
      * it is left out the running total is used). Every other item is a change that is added to the running total.
@@ -12313,8 +12210,9 @@ declare global {
         new (): HTMLCfCalendarElement;
     };
     /**
-     * A callout sets one message apart from the text around it. The title is an attribute. The message is the content
-     * between the tags.
+     * A callout sets one message apart from the text around it. The `variant` attribute names its type, which gives the color, the icon and, for
+     * `restricted` and `insight`, the title. The message between the tags is any content. An application defines types of its own with the function
+     * `defineCallout`, and uses them by name on every page.
      */
     interface HTMLCfCalloutElement extends Components.CfCallout, HTMLStencilElement {
     }
@@ -13246,17 +13144,6 @@ declare global {
         new (): HTMLCfEmptyStateElement;
     };
     /**
-     * An error callout reports a problem that blocks progress. The title is an attribute. The message is the content
-     * between the tags. The `errors` property lists the fields to correct, each as a link. Set `live` when the callout
-     * appears after a user action, so a screen reader announces it.
-     */
-    interface HTMLCfErrorCalloutElement extends Components.CfErrorCallout, HTMLStencilElement {
-    }
-    var HTMLCfErrorCalloutElement: {
-        prototype: HTMLCfErrorCalloutElement;
-        new (): HTMLCfErrorCalloutElement;
-    };
-    /**
      * An error page tells the user what went wrong at the level of a whole page and where to go next. The code, the title,
      * the reference code, and the time are attributes. The explanation is the content between the tags. The button and the
      * link that lead on are the content of the `actions` slot. The help block is drawn from `help-heading`, `help-text`,
@@ -13886,16 +13773,6 @@ declare global {
     var HTMLCfInteractiveLegendElement: {
         prototype: HTMLCfInteractiveLegendElement;
         new (): HTMLCfInteractiveLegendElement;
-    };
-    /**
-     * A key insight box states the main finding of a report or section as a large figure or a single sentence. The label,
-     * figure, finding, and source are attributes. The supporting text is the content between the tags.
-     */
-    interface HTMLCfKeyInsightBoxElement extends Components.CfKeyInsightBox, HTMLStencilElement {
-    }
-    var HTMLCfKeyInsightBoxElement: {
-        prototype: HTMLCfKeyInsightBoxElement;
-        new (): HTMLCfKeyInsightBoxElement;
     };
     /**
      * A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a
@@ -14891,18 +14768,6 @@ declare global {
         new (): HTMLCfRegionMapElement;
     };
     /**
-     * A restricted access notice tells users that content has legal limits on who may see or use it, and what the user
-     * must do. The `variant` attribute sets the form: `page`, `section`, `export`, `document`, or `marker`. The short
-     * texts are attributes. The content between the tags is an extra region below the notice, such as the
-     * acknowledgment form of an export.
-     */
-    interface HTMLCfRestrictedAccessNoticeElement extends Components.CfRestrictedAccessNotice, HTMLStencilElement {
-    }
-    var HTMLCfRestrictedAccessNoticeElement: {
-        prototype: HTMLCfRestrictedAccessNoticeElement;
-        new (): HTMLCfRestrictedAccessNoticeElement;
-    };
-    /**
      * A review decision is the screen where a reviewer reads a request and its evidence, records one decision with a reason,
      * and submits it. The element lays the three parts out and draws the evidence list and the recorded result. The summary
      * and the decision panel are content between the tags, and the page owns the flow: the choice, the reason, the checks,
@@ -15469,15 +15334,6 @@ declare global {
         new (): HTMLCfStepperStepElement;
     };
     /**
-     * A success callout confirms that an action has completed. The title is an attribute. The message is the content between the tags.
-     */
-    interface HTMLCfSuccessCalloutElement extends Components.CfSuccessCallout, HTMLStencilElement {
-    }
-    var HTMLCfSuccessCalloutElement: {
-        prototype: HTMLCfSuccessCalloutElement;
-        new (): HTMLCfSuccessCalloutElement;
-    };
-    /**
      * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
      * "On" or "Off" word. It submits its value while it is on.
      * @fires input - Native input event, when the state changes.
@@ -15885,15 +15741,6 @@ declare global {
         prototype: HTMLCfUserMenuElement;
         new (): HTMLCfUserMenuElement;
     };
-    /**
-     * A warning callout tells the reader about a risk or a required action. The title is an attribute. The message is the content between the tags.
-     */
-    interface HTMLCfWarningCalloutElement extends Components.CfWarningCallout, HTMLStencilElement {
-    }
-    var HTMLCfWarningCalloutElement: {
-        prototype: HTMLCfWarningCalloutElement;
-        new (): HTMLCfWarningCalloutElement;
-    };
     interface HTMLCfWaterfallChartElementEventMap {
         "cf-point-focus": {
     index: number;
@@ -16005,7 +15852,6 @@ declare global {
         "cf-dropdown-menu": HTMLCfDropdownMenuElement;
         "cf-echart": HTMLCfEchartElement;
         "cf-empty-state": HTMLCfEmptyStateElement;
-        "cf-error-callout": HTMLCfErrorCalloutElement;
         "cf-error-page": HTMLCfErrorPageElement;
         "cf-error-page-help-item": HTMLCfErrorPageHelpItemElement;
         "cf-exit-this-page": HTMLCfExitThisPageElement;
@@ -16041,7 +15887,6 @@ declare global {
         "cf-inline-message": HTMLCfInlineMessageElement;
         "cf-inline-validation-message": HTMLCfInlineValidationMessageElement;
         "cf-interactive-legend": HTMLCfInteractiveLegendElement;
-        "cf-key-insight-box": HTMLCfKeyInsightBoxElement;
         "cf-key-value-list": HTMLCfKeyValueListElement;
         "cf-key-value-list-row": HTMLCfKeyValueListRowElement;
         "cf-language-selector": HTMLCfLanguageSelectorElement;
@@ -16097,7 +15942,6 @@ declare global {
         "cf-ranked-bar-list": HTMLCfRankedBarListElement;
         "cf-rating-input": HTMLCfRatingInputElement;
         "cf-region-map": HTMLCfRegionMapElement;
-        "cf-restricted-access-notice": HTMLCfRestrictedAccessNoticeElement;
         "cf-review-decision": HTMLCfReviewDecisionElement;
         "cf-ring-progress": HTMLCfRingProgressElement;
         "cf-roadmap-chart": HTMLCfRoadmapChartElement;
@@ -16136,7 +15980,6 @@ declare global {
         "cf-status-strip": HTMLCfStatusStripElement;
         "cf-stepper": HTMLCfStepperElement;
         "cf-stepper-step": HTMLCfStepperStepElement;
-        "cf-success-callout": HTMLCfSuccessCalloutElement;
         "cf-switch": HTMLCfSwitchElement;
         "cf-table": HTMLCfTableElement;
         "cf-table-of-contents": HTMLCfTableOfContentsElement;
@@ -16160,7 +16003,6 @@ declare global {
         "cf-treemap": HTMLCfTreemapElement;
         "cf-unordered-list": HTMLCfUnorderedListElement;
         "cf-user-menu": HTMLCfUserMenuElement;
-        "cf-warning-callout": HTMLCfWarningCalloutElement;
         "cf-waterfall-chart": HTMLCfWaterfallChartElement;
     }
 }
@@ -17557,20 +17399,38 @@ declare namespace LocalJSX {
         "view"?: string;
     }
     /**
-     * A callout sets one message apart from the text around it. The title is an attribute. The message is the content
-     * between the tags.
+     * A callout sets one message apart from the text around it. The `variant` attribute names its type, which gives the color, the icon and, for
+     * `restricted` and `insight`, the title. The message between the tags is any content. An application defines types of its own with the function
+     * `defineCallout`, and uses them by name on every page.
      */
     interface CfCallout {
         /**
-          * The title of the callout.
-          * @default ''
+          * The color, in place of the color of the type: info, success, warning, error, neutral, brand, or a color of the chart palette from 1 to 8.
+         */
+        "color"?: CalloutColor;
+        /**
+          * The title. Without it the title of the type is shown, when the type has one. Set it to an empty text for no title.
          */
         "heading"?: string;
         /**
-          * The kind of message: info, success, neutral, or brand.
+          * The icon, in place of the icon of the type.
+         */
+        "icon"?: IconName;
+        /**
+          * Has a screen reader say the callout when it appears. Set it on a callout that a user action brings up. An error interrupts, any other waits.
+          * @default false
+         */
+        "live"?: boolean;
+        /**
+          * Fills the callout with its color, for the one message a page leads with.
+          * @default false
+         */
+        "strong"?: boolean;
+        /**
+          * The type of callout: info, success, warning, error, neutral, brand, restricted, insight, or a name given to `defineCallout`.
           * @default 'info'
          */
-        "variant"?: 'info' | 'success' | 'neutral' | 'brand';
+        "variant"?: CalloutVariant;
     }
     /**
      * A chart that shows the first, highest, lowest, and last value of each period. `data` is [{ label, open, high, low, close }],
@@ -20377,28 +20237,6 @@ declare namespace LocalJSX {
         "time"?: string;
     }
     /**
-     * An error callout reports a problem that blocks progress. The title is an attribute. The message is the content
-     * between the tags. The `errors` property lists the fields to correct, each as a link. Set `live` when the callout
-     * appears after a user action, so a screen reader announces it.
-     */
-    interface CfErrorCallout {
-        /**
-          * The problems to show, as a list. Each entry is `{ href, text }`.
-          * @default []
-         */
-        "errors"?: ErrorCalloutEntry[];
-        /**
-          * The title of the callout.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * Makes a screen reader announce the callout. Set it when the callout appears after a user action.
-          * @default false
-         */
-        "live"?: boolean;
-    }
-    /**
      * An error page tells the user what went wrong at the level of a whole page and where to go next. The code, the title,
      * the reference code, and the time are attributes. The explanation is the content between the tags. The button and the
      * link that lead on are the content of the `actions` slot. The help block is drawn from `help-heading`, `help-text`,
@@ -21868,42 +21706,6 @@ declare namespace LocalJSX {
           * When an item is switched or Show all is chosen. detail: { key, visible, hidden }.
          */
         "onCf-series-toggle"?: (event: CfInteractiveLegendCustomEvent<SeriesToggleDetail>) => void;
-    }
-    /**
-     * A key insight box states the main finding of a report or section as a large figure or a single sentence. The label,
-     * figure, finding, and source are attributes. The supporting text is the content between the tags.
-     */
-    interface CfKeyInsightBox {
-        /**
-          * The large figure.
-          * @default ''
-         */
-        "figure"?: string;
-        /**
-          * The finding, drawn as a heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 3
-         */
-        "headingLevel"?: number;
-        /**
-          * The short label above the finding.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The source of the finding.
-          * @default ''
-         */
-        "source"?: string;
-        /**
-          * Gives the box the stronger look.
-          * @default false
-         */
-        "strong"?: boolean;
     }
     /**
      * A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a
@@ -24597,49 +24399,6 @@ declare namespace LocalJSX {
         "valueLabel"?: string;
     }
     /**
-     * A restricted access notice tells users that content has legal limits on who may see or use it, and what the user
-     * must do. The `variant` attribute sets the form: `page`, `section`, `export`, `document`, or `marker`. The short
-     * texts are attributes. The content between the tags is an extra region below the notice, such as the
-     * acknowledgment form of an export.
-     */
-    interface CfRestrictedAccessNotice {
-        /**
-          * Who answers questions about access.
-          * @default ''
-         */
-        "contact"?: string;
-        /**
-          * The short name of the restriction.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * Adds the line that says how to ask for access.
-          * @default false
-         */
-        "request"?: boolean;
-        /**
-          * The address of the policy or training link.
-          * @default ''
-         */
-        "sourceHref"?: string;
-        /**
-          * The text of the link to the policy or training. Without it no source line is shown.
-          * @default ''
-         */
-        "sourceText"?: string;
-        /**
-          * Who may use the content and what they must not do.
-          * @default ''
-         */
-        "statement"?: string;
-        /**
-          * The form of the notice: page, section, export, document, or marker.
-          * @default 'page'
-         */
-        "variant"?: 'page' | 'section' | 'export' | 'document' | 'marker';
-    }
-    /**
      * A review decision is the screen where a reviewer reads a request and its evidence, records one decision with a reason,
      * and submits it. The element lays the three parts out and draws the evidence list and the recorded result. The summary
      * and the decision panel are content between the tags, and the page owns the flow: the choice, the reason, the checks,
@@ -26287,16 +26046,6 @@ declare namespace LocalJSX {
         "href"?: string;
     }
     /**
-     * A success callout confirms that an action has completed. The title is an attribute. The message is the content between the tags.
-     */
-    interface CfSuccessCallout {
-        /**
-          * The title of the callout.
-          * @default ''
-         */
-        "heading"?: string;
-    }
-    /**
      * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
      * "On" or "Off" word. It submits its value while it is on.
      * @fires input - Native input event, when the state changes.
@@ -27605,16 +27354,6 @@ declare namespace LocalJSX {
         "variant"?: MenuButtonVariant;
     }
     /**
-     * A warning callout tells the reader about a risk or a required action. The title is an attribute. The message is the content between the tags.
-     */
-    interface CfWarningCallout {
-        /**
-          * The title of the callout.
-          * @default ''
-         */
-        "heading"?: string;
-    }
-    /**
      * A chart that shows how a starting value changes to an ending value through increases and decreases. `data` is
      * [{ label, value, total }]. An item with `total: true` is a total drawn from zero (its `value` is the level, and when
      * it is left out the running total is used). Every other item is a change that is added to the running total.
@@ -27928,8 +27667,12 @@ declare namespace LocalJSX {
         "plain": boolean;
     }
     interface CfCalloutAttributes {
-        "variant": 'info' | 'success' | 'neutral' | 'brand';
+        "variant": CalloutVariant;
         "heading": string;
+        "color": string;
+        "icon": IconName;
+        "strong": boolean;
+        "live": boolean;
     }
     interface CfCandlestickChartAttributes {
         "skeletonActive": boolean;
@@ -28443,10 +28186,6 @@ declare namespace LocalJSX {
         "statusHref": string;
         "retrying": boolean;
     }
-    interface CfErrorCalloutAttributes {
-        "heading": string;
-        "live": boolean;
-    }
     interface CfErrorPageAttributes {
         "code": string;
         "heading": string;
@@ -28715,14 +28454,6 @@ declare namespace LocalJSX {
     interface CfInteractiveLegendAttributes {
         "label": string;
         "minVisible": number;
-    }
-    interface CfKeyInsightBoxAttributes {
-        "strong": boolean;
-        "label": string;
-        "figure": string;
-        "heading": string;
-        "headingLevel": number;
-        "source": string;
     }
     interface CfKeyValueListAttributes {
         "skeletonActive": boolean;
@@ -29204,15 +28935,6 @@ declare namespace LocalJSX {
         "cities": number;
         "valueLabel": string;
     }
-    interface CfRestrictedAccessNoticeAttributes {
-        "variant": 'page' | 'section' | 'export' | 'document' | 'marker';
-        "label": string;
-        "statement": string;
-        "sourceText": string;
-        "sourceHref": string;
-        "contact": string;
-        "request": boolean;
-    }
     interface CfReviewDecisionAttributes {
         "summaryHeading": string;
         "evidenceHeading": string;
@@ -29534,9 +29256,6 @@ declare namespace LocalJSX {
     interface CfStepperStepAttributes {
         "href": string;
     }
-    interface CfSuccessCalloutAttributes {
-        "heading": string;
-    }
     interface CfSwitchAttributes {
         "label": string;
         "hint": string;
@@ -29779,9 +29498,6 @@ declare namespace LocalJSX {
         "account": string;
         "avatarOnly": boolean;
     }
-    interface CfWarningCalloutAttributes {
-        "heading": string;
-    }
     interface CfWaterfallChartAttributes {
         "skeletonActive": boolean;
         "label": string;
@@ -29876,7 +29592,6 @@ declare namespace LocalJSX {
         "cf-dropdown-menu": Omit<CfDropdownMenu, keyof CfDropdownMenuAttributes> & { [K in keyof CfDropdownMenu & keyof CfDropdownMenuAttributes]?: CfDropdownMenu[K] } & { [K in keyof CfDropdownMenu & keyof CfDropdownMenuAttributes as `attr:${K}`]?: CfDropdownMenuAttributes[K] } & { [K in keyof CfDropdownMenu & keyof CfDropdownMenuAttributes as `prop:${K}`]?: CfDropdownMenu[K] };
         "cf-echart": Omit<CfEchart, keyof CfEchartAttributes> & { [K in keyof CfEchart & keyof CfEchartAttributes]?: CfEchart[K] } & { [K in keyof CfEchart & keyof CfEchartAttributes as `attr:${K}`]?: CfEchartAttributes[K] } & { [K in keyof CfEchart & keyof CfEchartAttributes as `prop:${K}`]?: CfEchart[K] };
         "cf-empty-state": Omit<CfEmptyState, keyof CfEmptyStateAttributes> & { [K in keyof CfEmptyState & keyof CfEmptyStateAttributes]?: CfEmptyState[K] } & { [K in keyof CfEmptyState & keyof CfEmptyStateAttributes as `attr:${K}`]?: CfEmptyStateAttributes[K] } & { [K in keyof CfEmptyState & keyof CfEmptyStateAttributes as `prop:${K}`]?: CfEmptyState[K] };
-        "cf-error-callout": Omit<CfErrorCallout, keyof CfErrorCalloutAttributes> & { [K in keyof CfErrorCallout & keyof CfErrorCalloutAttributes]?: CfErrorCallout[K] } & { [K in keyof CfErrorCallout & keyof CfErrorCalloutAttributes as `attr:${K}`]?: CfErrorCalloutAttributes[K] } & { [K in keyof CfErrorCallout & keyof CfErrorCalloutAttributes as `prop:${K}`]?: CfErrorCallout[K] };
         "cf-error-page": Omit<CfErrorPage, keyof CfErrorPageAttributes> & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes]?: CfErrorPage[K] } & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes as `attr:${K}`]?: CfErrorPageAttributes[K] } & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes as `prop:${K}`]?: CfErrorPage[K] };
         "cf-error-page-help-item": Omit<CfErrorPageHelpItem, keyof CfErrorPageHelpItemAttributes> & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes]?: CfErrorPageHelpItem[K] } & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes as `attr:${K}`]?: CfErrorPageHelpItemAttributes[K] } & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes as `prop:${K}`]?: CfErrorPageHelpItem[K] };
         "cf-exit-this-page": Omit<CfExitThisPage, keyof CfExitThisPageAttributes> & { [K in keyof CfExitThisPage & keyof CfExitThisPageAttributes]?: CfExitThisPage[K] } & { [K in keyof CfExitThisPage & keyof CfExitThisPageAttributes as `attr:${K}`]?: CfExitThisPageAttributes[K] } & { [K in keyof CfExitThisPage & keyof CfExitThisPageAttributes as `prop:${K}`]?: CfExitThisPage[K] };
@@ -29912,7 +29627,6 @@ declare namespace LocalJSX {
         "cf-inline-message": Omit<CfInlineMessage, keyof CfInlineMessageAttributes> & { [K in keyof CfInlineMessage & keyof CfInlineMessageAttributes]?: CfInlineMessage[K] } & { [K in keyof CfInlineMessage & keyof CfInlineMessageAttributes as `attr:${K}`]?: CfInlineMessageAttributes[K] } & { [K in keyof CfInlineMessage & keyof CfInlineMessageAttributes as `prop:${K}`]?: CfInlineMessage[K] };
         "cf-inline-validation-message": Omit<CfInlineValidationMessage, keyof CfInlineValidationMessageAttributes> & { [K in keyof CfInlineValidationMessage & keyof CfInlineValidationMessageAttributes]?: CfInlineValidationMessage[K] } & { [K in keyof CfInlineValidationMessage & keyof CfInlineValidationMessageAttributes as `attr:${K}`]?: CfInlineValidationMessageAttributes[K] } & { [K in keyof CfInlineValidationMessage & keyof CfInlineValidationMessageAttributes as `prop:${K}`]?: CfInlineValidationMessage[K] };
         "cf-interactive-legend": Omit<CfInteractiveLegend, keyof CfInteractiveLegendAttributes> & { [K in keyof CfInteractiveLegend & keyof CfInteractiveLegendAttributes]?: CfInteractiveLegend[K] } & { [K in keyof CfInteractiveLegend & keyof CfInteractiveLegendAttributes as `attr:${K}`]?: CfInteractiveLegendAttributes[K] } & { [K in keyof CfInteractiveLegend & keyof CfInteractiveLegendAttributes as `prop:${K}`]?: CfInteractiveLegend[K] };
-        "cf-key-insight-box": Omit<CfKeyInsightBox, keyof CfKeyInsightBoxAttributes> & { [K in keyof CfKeyInsightBox & keyof CfKeyInsightBoxAttributes]?: CfKeyInsightBox[K] } & { [K in keyof CfKeyInsightBox & keyof CfKeyInsightBoxAttributes as `attr:${K}`]?: CfKeyInsightBoxAttributes[K] } & { [K in keyof CfKeyInsightBox & keyof CfKeyInsightBoxAttributes as `prop:${K}`]?: CfKeyInsightBox[K] };
         "cf-key-value-list": Omit<CfKeyValueList, keyof CfKeyValueListAttributes> & { [K in keyof CfKeyValueList & keyof CfKeyValueListAttributes]?: CfKeyValueList[K] } & { [K in keyof CfKeyValueList & keyof CfKeyValueListAttributes as `attr:${K}`]?: CfKeyValueListAttributes[K] } & { [K in keyof CfKeyValueList & keyof CfKeyValueListAttributes as `prop:${K}`]?: CfKeyValueList[K] };
         "cf-key-value-list-row": Omit<CfKeyValueListRow, keyof CfKeyValueListRowAttributes> & { [K in keyof CfKeyValueListRow & keyof CfKeyValueListRowAttributes]?: CfKeyValueListRow[K] } & { [K in keyof CfKeyValueListRow & keyof CfKeyValueListRowAttributes as `attr:${K}`]?: CfKeyValueListRowAttributes[K] } & { [K in keyof CfKeyValueListRow & keyof CfKeyValueListRowAttributes as `prop:${K}`]?: CfKeyValueListRow[K] };
         "cf-language-selector": Omit<CfLanguageSelector, keyof CfLanguageSelectorAttributes> & { [K in keyof CfLanguageSelector & keyof CfLanguageSelectorAttributes]?: CfLanguageSelector[K] } & { [K in keyof CfLanguageSelector & keyof CfLanguageSelectorAttributes as `attr:${K}`]?: CfLanguageSelectorAttributes[K] } & { [K in keyof CfLanguageSelector & keyof CfLanguageSelectorAttributes as `prop:${K}`]?: CfLanguageSelector[K] };
@@ -29968,7 +29682,6 @@ declare namespace LocalJSX {
         "cf-ranked-bar-list": Omit<CfRankedBarList, keyof CfRankedBarListAttributes> & { [K in keyof CfRankedBarList & keyof CfRankedBarListAttributes]?: CfRankedBarList[K] } & { [K in keyof CfRankedBarList & keyof CfRankedBarListAttributes as `attr:${K}`]?: CfRankedBarListAttributes[K] } & { [K in keyof CfRankedBarList & keyof CfRankedBarListAttributes as `prop:${K}`]?: CfRankedBarList[K] };
         "cf-rating-input": Omit<CfRatingInput, keyof CfRatingInputAttributes> & { [K in keyof CfRatingInput & keyof CfRatingInputAttributes]?: CfRatingInput[K] } & { [K in keyof CfRatingInput & keyof CfRatingInputAttributes as `attr:${K}`]?: CfRatingInputAttributes[K] } & { [K in keyof CfRatingInput & keyof CfRatingInputAttributes as `prop:${K}`]?: CfRatingInput[K] };
         "cf-region-map": Omit<CfRegionMap, keyof CfRegionMapAttributes> & { [K in keyof CfRegionMap & keyof CfRegionMapAttributes]?: CfRegionMap[K] } & { [K in keyof CfRegionMap & keyof CfRegionMapAttributes as `attr:${K}`]?: CfRegionMapAttributes[K] } & { [K in keyof CfRegionMap & keyof CfRegionMapAttributes as `prop:${K}`]?: CfRegionMap[K] };
-        "cf-restricted-access-notice": Omit<CfRestrictedAccessNotice, keyof CfRestrictedAccessNoticeAttributes> & { [K in keyof CfRestrictedAccessNotice & keyof CfRestrictedAccessNoticeAttributes]?: CfRestrictedAccessNotice[K] } & { [K in keyof CfRestrictedAccessNotice & keyof CfRestrictedAccessNoticeAttributes as `attr:${K}`]?: CfRestrictedAccessNoticeAttributes[K] } & { [K in keyof CfRestrictedAccessNotice & keyof CfRestrictedAccessNoticeAttributes as `prop:${K}`]?: CfRestrictedAccessNotice[K] };
         "cf-review-decision": Omit<CfReviewDecision, keyof CfReviewDecisionAttributes> & { [K in keyof CfReviewDecision & keyof CfReviewDecisionAttributes]?: CfReviewDecision[K] } & { [K in keyof CfReviewDecision & keyof CfReviewDecisionAttributes as `attr:${K}`]?: CfReviewDecisionAttributes[K] } & { [K in keyof CfReviewDecision & keyof CfReviewDecisionAttributes as `prop:${K}`]?: CfReviewDecision[K] };
         "cf-ring-progress": Omit<CfRingProgress, keyof CfRingProgressAttributes> & { [K in keyof CfRingProgress & keyof CfRingProgressAttributes]?: CfRingProgress[K] } & { [K in keyof CfRingProgress & keyof CfRingProgressAttributes as `attr:${K}`]?: CfRingProgressAttributes[K] } & { [K in keyof CfRingProgress & keyof CfRingProgressAttributes as `prop:${K}`]?: CfRingProgress[K] };
         "cf-roadmap-chart": Omit<CfRoadmapChart, keyof CfRoadmapChartAttributes> & { [K in keyof CfRoadmapChart & keyof CfRoadmapChartAttributes]?: CfRoadmapChart[K] } & { [K in keyof CfRoadmapChart & keyof CfRoadmapChartAttributes as `attr:${K}`]?: CfRoadmapChartAttributes[K] } & { [K in keyof CfRoadmapChart & keyof CfRoadmapChartAttributes as `prop:${K}`]?: CfRoadmapChart[K] };
@@ -30007,7 +29720,6 @@ declare namespace LocalJSX {
         "cf-status-strip": Omit<CfStatusStrip, keyof CfStatusStripAttributes> & { [K in keyof CfStatusStrip & keyof CfStatusStripAttributes]?: CfStatusStrip[K] } & { [K in keyof CfStatusStrip & keyof CfStatusStripAttributes as `attr:${K}`]?: CfStatusStripAttributes[K] } & { [K in keyof CfStatusStrip & keyof CfStatusStripAttributes as `prop:${K}`]?: CfStatusStrip[K] };
         "cf-stepper": Omit<CfStepper, keyof CfStepperAttributes> & { [K in keyof CfStepper & keyof CfStepperAttributes]?: CfStepper[K] } & { [K in keyof CfStepper & keyof CfStepperAttributes as `attr:${K}`]?: CfStepperAttributes[K] } & { [K in keyof CfStepper & keyof CfStepperAttributes as `prop:${K}`]?: CfStepper[K] };
         "cf-stepper-step": Omit<CfStepperStep, keyof CfStepperStepAttributes> & { [K in keyof CfStepperStep & keyof CfStepperStepAttributes]?: CfStepperStep[K] } & { [K in keyof CfStepperStep & keyof CfStepperStepAttributes as `attr:${K}`]?: CfStepperStepAttributes[K] } & { [K in keyof CfStepperStep & keyof CfStepperStepAttributes as `prop:${K}`]?: CfStepperStep[K] };
-        "cf-success-callout": Omit<CfSuccessCallout, keyof CfSuccessCalloutAttributes> & { [K in keyof CfSuccessCallout & keyof CfSuccessCalloutAttributes]?: CfSuccessCallout[K] } & { [K in keyof CfSuccessCallout & keyof CfSuccessCalloutAttributes as `attr:${K}`]?: CfSuccessCalloutAttributes[K] } & { [K in keyof CfSuccessCallout & keyof CfSuccessCalloutAttributes as `prop:${K}`]?: CfSuccessCallout[K] };
         "cf-switch": Omit<CfSwitch, keyof CfSwitchAttributes> & { [K in keyof CfSwitch & keyof CfSwitchAttributes]?: CfSwitch[K] } & { [K in keyof CfSwitch & keyof CfSwitchAttributes as `attr:${K}`]?: CfSwitchAttributes[K] } & { [K in keyof CfSwitch & keyof CfSwitchAttributes as `prop:${K}`]?: CfSwitch[K] };
         "cf-table": Omit<CfTable, keyof CfTableAttributes> & { [K in keyof CfTable & keyof CfTableAttributes]?: CfTable[K] } & { [K in keyof CfTable & keyof CfTableAttributes as `attr:${K}`]?: CfTableAttributes[K] } & { [K in keyof CfTable & keyof CfTableAttributes as `prop:${K}`]?: CfTable[K] };
         "cf-table-of-contents": Omit<CfTableOfContents, keyof CfTableOfContentsAttributes> & { [K in keyof CfTableOfContents & keyof CfTableOfContentsAttributes]?: CfTableOfContents[K] } & { [K in keyof CfTableOfContents & keyof CfTableOfContentsAttributes as `attr:${K}`]?: CfTableOfContentsAttributes[K] } & { [K in keyof CfTableOfContents & keyof CfTableOfContentsAttributes as `prop:${K}`]?: CfTableOfContents[K] };
@@ -30031,7 +29743,6 @@ declare namespace LocalJSX {
         "cf-treemap": Omit<CfTreemap, keyof CfTreemapAttributes> & { [K in keyof CfTreemap & keyof CfTreemapAttributes]?: CfTreemap[K] } & { [K in keyof CfTreemap & keyof CfTreemapAttributes as `attr:${K}`]?: CfTreemapAttributes[K] } & { [K in keyof CfTreemap & keyof CfTreemapAttributes as `prop:${K}`]?: CfTreemap[K] };
         "cf-unordered-list": Omit<CfUnorderedList, keyof CfUnorderedListAttributes> & { [K in keyof CfUnorderedList & keyof CfUnorderedListAttributes]?: CfUnorderedList[K] } & { [K in keyof CfUnorderedList & keyof CfUnorderedListAttributes as `attr:${K}`]?: CfUnorderedListAttributes[K] } & { [K in keyof CfUnorderedList & keyof CfUnorderedListAttributes as `prop:${K}`]?: CfUnorderedList[K] };
         "cf-user-menu": Omit<CfUserMenu, keyof CfUserMenuAttributes> & { [K in keyof CfUserMenu & keyof CfUserMenuAttributes]?: CfUserMenu[K] } & { [K in keyof CfUserMenu & keyof CfUserMenuAttributes as `attr:${K}`]?: CfUserMenuAttributes[K] } & { [K in keyof CfUserMenu & keyof CfUserMenuAttributes as `prop:${K}`]?: CfUserMenu[K] };
-        "cf-warning-callout": Omit<CfWarningCallout, keyof CfWarningCalloutAttributes> & { [K in keyof CfWarningCallout & keyof CfWarningCalloutAttributes]?: CfWarningCallout[K] } & { [K in keyof CfWarningCallout & keyof CfWarningCalloutAttributes as `attr:${K}`]?: CfWarningCalloutAttributes[K] } & { [K in keyof CfWarningCallout & keyof CfWarningCalloutAttributes as `prop:${K}`]?: CfWarningCallout[K] };
         "cf-waterfall-chart": Omit<CfWaterfallChart, keyof CfWaterfallChartAttributes> & { [K in keyof CfWaterfallChart & keyof CfWaterfallChartAttributes]?: CfWaterfallChart[K] } & { [K in keyof CfWaterfallChart & keyof CfWaterfallChartAttributes as `attr:${K}`]?: CfWaterfallChartAttributes[K] } & { [K in keyof CfWaterfallChart & keyof CfWaterfallChartAttributes as `prop:${K}`]?: CfWaterfallChart[K] };
     }
 }
@@ -30252,8 +29963,9 @@ declare module "@stencil/core" {
              */
             "cf-calendar": LocalJSX.IntrinsicElements["cf-calendar"] & JSXBase.HTMLAttributes<HTMLCfCalendarElement>;
             /**
-             * A callout sets one message apart from the text around it. The title is an attribute. The message is the content
-             * between the tags.
+             * A callout sets one message apart from the text around it. The `variant` attribute names its type, which gives the color, the icon and, for
+             * `restricted` and `insight`, the title. The message between the tags is any content. An application defines types of its own with the function
+             * `defineCallout`, and uses them by name on every page.
              */
             "cf-callout": LocalJSX.IntrinsicElements["cf-callout"] & JSXBase.HTMLAttributes<HTMLCfCalloutElement>;
             /**
@@ -30651,12 +30363,6 @@ declare module "@stencil/core" {
              */
             "cf-empty-state": LocalJSX.IntrinsicElements["cf-empty-state"] & JSXBase.HTMLAttributes<HTMLCfEmptyStateElement>;
             /**
-             * An error callout reports a problem that blocks progress. The title is an attribute. The message is the content
-             * between the tags. The `errors` property lists the fields to correct, each as a link. Set `live` when the callout
-             * appears after a user action, so a screen reader announces it.
-             */
-            "cf-error-callout": LocalJSX.IntrinsicElements["cf-error-callout"] & JSXBase.HTMLAttributes<HTMLCfErrorCalloutElement>;
-            /**
              * An error page tells the user what went wrong at the level of a whole page and where to go next. The code, the title,
              * the reference code, and the time are attributes. The explanation is the content between the tags. The button and the
              * link that lead on are the content of the `actions` slot. The help block is drawn from `help-heading`, `help-text`,
@@ -30918,11 +30624,6 @@ declare module "@stencil/core" {
              * @fires cf-series-toggle - When an item is switched or Show all is chosen. detail: { key, visible, hidden }.
              */
             "cf-interactive-legend": LocalJSX.IntrinsicElements["cf-interactive-legend"] & JSXBase.HTMLAttributes<HTMLCfInteractiveLegendElement>;
-            /**
-             * A key insight box states the main finding of a report or section as a large figure or a single sentence. The label,
-             * figure, finding, and source are attributes. The supporting text is the content between the tags.
-             */
-            "cf-key-insight-box": LocalJSX.IntrinsicElements["cf-key-insight-box"] & JSXBase.HTMLAttributes<HTMLCfKeyInsightBoxElement>;
             /**
              * A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a
              * `cf-key-value-list-row` between the tags, with the label as an attribute and the value as its content. A list of plain
@@ -31311,13 +31012,6 @@ declare module "@stencil/core" {
              */
             "cf-region-map": LocalJSX.IntrinsicElements["cf-region-map"] & JSXBase.HTMLAttributes<HTMLCfRegionMapElement>;
             /**
-             * A restricted access notice tells users that content has legal limits on who may see or use it, and what the user
-             * must do. The `variant` attribute sets the form: `page`, `section`, `export`, `document`, or `marker`. The short
-             * texts are attributes. The content between the tags is an extra region below the notice, such as the
-             * acknowledgment form of an export.
-             */
-            "cf-restricted-access-notice": LocalJSX.IntrinsicElements["cf-restricted-access-notice"] & JSXBase.HTMLAttributes<HTMLCfRestrictedAccessNoticeElement>;
-            /**
              * A review decision is the screen where a reviewer reads a request and its evidence, records one decision with a reason,
              * and submits it. The element lays the three parts out and draws the evidence list and the recorded result. The summary
              * and the decision panel are content between the tags, and the page owns the flow: the choice, the reason, the checks,
@@ -31592,10 +31286,6 @@ declare module "@stencil/core" {
              */
             "cf-stepper-step": LocalJSX.IntrinsicElements["cf-stepper-step"] & JSXBase.HTMLAttributes<HTMLCfStepperStepElement>;
             /**
-             * A success callout confirms that an action has completed. The title is an attribute. The message is the content between the tags.
-             */
-            "cf-success-callout": LocalJSX.IntrinsicElements["cf-success-callout"] & JSXBase.HTMLAttributes<HTMLCfSuccessCalloutElement>;
-            /**
              * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
              * "On" or "Off" word. It submits its value while it is on.
              * @fires input - Native input event, when the state changes.
@@ -31759,10 +31449,6 @@ declare module "@stencil/core" {
              * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`. "Sign out" is `sign-out`.
              */
             "cf-user-menu": LocalJSX.IntrinsicElements["cf-user-menu"] & JSXBase.HTMLAttributes<HTMLCfUserMenuElement>;
-            /**
-             * A warning callout tells the reader about a risk or a required action. The title is an attribute. The message is the content between the tags.
-             */
-            "cf-warning-callout": LocalJSX.IntrinsicElements["cf-warning-callout"] & JSXBase.HTMLAttributes<HTMLCfWarningCalloutElement>;
             /**
              * A chart that shows how a starting value changes to an ending value through increases and decreases. `data` is
              * [{ label, value, total }]. An item with `total: true` is a total drawn from zero (its `value` is the level, and when

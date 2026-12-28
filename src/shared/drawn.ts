@@ -1,10 +1,14 @@
+import { Build } from '@stencil/core';
+
 // The start of every tag of the library. The build gives this name another prefix when the config has one.
 const PREFIX = 'cf-element'.replace('element', '');
 
 // The class that a component sets on itself when it has drawn itself for the first time.
 const DRAWN = 'hydrated';
 
+// On a server nothing waits: there is nothing to focus or measure, and the page may be finished before a component asks.
 const isWaiting = (element: Element): boolean =>
+  Build.isBrowser &&
   element.isConnected &&
   element.localName.startsWith(PREFIX) &&
   customElements.get(element.localName) !== undefined &&

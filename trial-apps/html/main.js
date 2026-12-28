@@ -1,4 +1,5 @@
 import { loadConfection } from './packages/design-system/html/confection.js';
+import { defineCallout } from './packages/design-system/html/index.js';
 
 const NAVIGATION = [
   { href: '#overview', label: 'Overview', current: true },
@@ -42,13 +43,14 @@ find('cf-primary-navigation').items = NAVIGATION;
 Object.assign(find('cf-bar-chart'), { data: SPEND, references: BUDGET });
 Object.assign(find('cf-data-table'), { columns: COLUMNS, rows: PROJECTS });
 find('cf-select').options = TEAMS;
+defineCallout('alert-saved', { color: 'success', icon: 'bell', heading: 'Alert saved' });
 loadConfection();
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   const fields = new FormData(form);
-  const callout = document.createElement('cf-success-callout');
-  callout.heading = 'Alert saved';
+  const callout = document.createElement('cf-callout');
+  callout.variant = 'alert-saved';
   const name = fields.get('name');
   callout.textContent = `${typeof name === 'string' ? name : ''} watches ${TEAMS.find(({ value }) => value === fields.get('team'))?.label}. Email is ${fields.has('email') ? 'on' : 'off'}.`;
   saved.replaceChildren(callout);

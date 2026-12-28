@@ -306,9 +306,9 @@ export class CfMultiStepForm {
         heading-level={this.headingLevel}
       >
         <div slot="status" role="status">
-          <cf-success-callout>
+          <cf-callout variant="success">
             <slot name="saved"></slot>
-          </cf-success-callout>
+          </cf-callout>
         </div>
         <cf-button slot="actions" onClick={this.handleResume}>
           {this.resumeLabel ?? textOf(this.host, 'continue')}

@@ -37,7 +37,8 @@ function defaultOf(text: string | undefined): z.infer<ReturnType<typeof z.json>>
 
 // The fixed values of a setting, in the order in which its type lists them. The Stencil build sorts them by name.
 function valuesOf(prop: DocsProp, library: TypeLibrary): readonly string[] | undefined {
-  const given = prop.values.filter((one) => one.type !== 'undefined');
+  // "string & ..." beside fixed values is any other text, such as a name that the application defines. The fixed values are still worth listing.
+  const given = prop.values.filter((one) => one.type !== 'undefined' && !one.type?.startsWith('string & '));
   const values = given.flatMap((one) => (one.value === undefined ? [] : [one.value]));
   if (values.length === 0 || values.length < given.length) {
     return undefined;

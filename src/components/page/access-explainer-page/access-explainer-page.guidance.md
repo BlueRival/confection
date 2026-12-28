@@ -1,11 +1,11 @@
 ## When to use
 
 - A system limits access by role, account, training, or law, and users ask who may use it.
-- A `restricted-access-notice` needs a page that states the policy.
+- A `callout` of the type `restricted` needs a page that states the policy.
 
 ## When not to use
 
-- The page describes a single notice about a legal limit: use `restricted-access-notice`.
+- The page describes a single notice about a legal limit: use `callout` with the type `restricted`.
 - The page explains how to use the system after the user has access: use a how-to guide.
 
 ## Content rules
@@ -32,6 +32,6 @@
 
 ## Related items
 
-- `restricted-access-notice`: states the legal limits shown in `limits`.
+- `callout`: its type `restricted` states the legal limits shown in `limits`.
 - `table`, `process-list`, `unordered-list`, `key-value-list`, `callout`: the elements.
 - `app-header`, `app-footer`: the portal frame.

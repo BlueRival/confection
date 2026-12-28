@@ -41,6 +41,6 @@ export const screen = `
       </form>
     </cf-card>
     <div id="saved" aria-live="polite"></div>
-    <template id="saved-message"><cf-success-callout heading="Alert saved"></cf-success-callout></template>
+    <template id="saved-message"><cf-callout variant="success" heading="Alert saved" live></cf-callout></template>
   </main>
 `;

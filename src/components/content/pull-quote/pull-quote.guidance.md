@@ -6,7 +6,7 @@
 ## When not to use
 
 - The quote appears nowhere else on the page: use `block-quote`.
-- The statement is the main finding of a report: use `key-insight-box`.
+- The statement is the main finding of a report: use `callout` with the type `insight`.
 - The page is short, or the excerpt is longer than 25 words.
 
 ## Content rules
@@ -27,5 +27,5 @@
 ## Related items
 
 - `block-quote`: a quotation that appears once.
-- `key-insight-box`: the main finding of a report.
+- `callout`: its type `insight` holds the main finding of a report.
 - `heading`: the text style source of the type.
