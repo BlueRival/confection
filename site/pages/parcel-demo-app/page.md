@@ -15,33 +15,33 @@ All the data is made up, and nothing is saved. Compare nine themes: Harbor, Orch
 <p class="confection-note">Android, iOS, Material and Nebular are brands of their owners, who have no connection with confection or BlueRival. The four themes imitate the look of these systems.</p>
 
 <div class="confection-chosen" data-brand="harbor">
-<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/harbor.json" download="harbor.json">Download the Harbor Brand File</a> <a href="/oss/confection/overview/_assets/app/harbor">Open the app in Harbor style on its own page</a></p>
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/harbor.json" download="harbor.json">Download the Harbor Brand File</a> <a href="/oss/confection/brand-builder?theme=harbor" target="_blank">Customize this Theme</a> <a href="/oss/confection/overview/_assets/app/harbor">Open the app in Harbor style on its own page</a></p>
 </div>
 <div class="confection-chosen" data-brand="orchard" hidden>
-<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/orchard.json" download="orchard.json">Download the Orchard Brand File</a> <a href="/oss/confection/overview/_assets/app/orchard">Open the app in Orchard style on its own page</a></p>
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/orchard.json" download="orchard.json">Download the Orchard Brand File</a> <a href="/oss/confection/brand-builder?theme=orchard" target="_blank">Customize this Theme</a> <a href="/oss/confection/overview/_assets/app/orchard">Open the app in Orchard style on its own page</a></p>
 </div>
 <div class="confection-chosen" data-brand="voltage" hidden>
-<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/voltage.json" download="voltage.json">Download the Voltage Brand File</a> <a href="/oss/confection/overview/_assets/app/voltage">Open the app in Voltage style on its own page</a></p>
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/voltage.json" download="voltage.json">Download the Voltage Brand File</a> <a href="/oss/confection/brand-builder?theme=voltage" target="_blank">Customize this Theme</a> <a href="/oss/confection/overview/_assets/app/voltage">Open the app in Voltage style on its own page</a></p>
 </div>
 <div class="confection-chosen" data-brand="gazette" hidden>
-<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/gazette.json" download="gazette.json">Download the Gazette Brand File</a> <a href="/oss/confection/overview/_assets/app/gazette">Open the app in Gazette style on its own page</a></p>
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/gazette.json" download="gazette.json">Download the Gazette Brand File</a> <a href="/oss/confection/brand-builder?theme=gazette" target="_blank">Customize this Theme</a> <a href="/oss/confection/overview/_assets/app/gazette">Open the app in Gazette style on its own page</a></p>
 </div>
 <div class="confection-chosen" data-brand="lagoon" hidden>
-<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/lagoon.json" download="lagoon.json">Download the Lagoon Brand File</a> <a href="/oss/confection/overview/_assets/app/lagoon">Open the app in Lagoon style on its own page</a></p>
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/lagoon.json" download="lagoon.json">Download the Lagoon Brand File</a> <a href="/oss/confection/brand-builder?theme=lagoon" target="_blank">Customize this Theme</a> <a href="/oss/confection/overview/_assets/app/lagoon">Open the app in Lagoon style on its own page</a></p>
 </div>
 <div class="confection-chosen" data-brand="android" hidden>
-<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/android.json" download="android.json">Download the Android Brand File</a> <a href="/oss/confection/overview/_assets/app/android">Open the app in Android style on its own page</a></p>
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/android.json" download="android.json">Download the Android Brand File</a> <a href="/oss/confection/brand-builder?theme=android" target="_blank">Customize this Theme</a> <a href="/oss/confection/overview/_assets/app/android">Open the app in Android style on its own page</a></p>
 </div>
 <div class="confection-chosen" data-brand="ios" hidden>
-<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/ios.json" download="ios.json">Download the iOS Brand File</a> <a href="/oss/confection/overview/_assets/app/ios">Open the app in iOS style on its own page</a></p>
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/ios.json" download="ios.json">Download the iOS Brand File</a> <a href="/oss/confection/brand-builder?theme=ios" target="_blank">Customize this Theme</a> <a href="/oss/confection/overview/_assets/app/ios">Open the app in iOS style on its own page</a></p>
 </div>
 
 <div class="confection-chosen" data-brand="material" hidden>
-<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/material.json" download="material.json">Download the Material Brand File</a> <a href="/oss/confection/overview/_assets/app/material">Open the app in Material style on its own page</a></p>
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/material.json" download="material.json">Download the Material Brand File</a> <a href="/oss/confection/brand-builder?theme=material" target="_blank">Customize this Theme</a> <a href="/oss/confection/overview/_assets/app/material">Open the app in Material style on its own page</a></p>
 </div>
 
 <div class="confection-chosen" data-brand="nebular" hidden>
-<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/nebular.json" download="nebular.json">Download the Nebular Brand File</a> <a href="/oss/confection/overview/_assets/app/nebular">Open the app in Nebular style on its own page</a></p>
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/nebular.json" download="nebular.json">Download the Nebular Brand File</a> <a href="/oss/confection/brand-builder?theme=nebular" target="_blank">Customize this Theme</a> <a href="/oss/confection/overview/_assets/app/nebular">Open the app in Nebular style on its own page</a></p>
 </div>
 
 ## Things to try {#try}
