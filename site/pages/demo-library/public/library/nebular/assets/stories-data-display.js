@@ -990,12 +990,12 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},ut=[`Sample1`,`Sampl
   readonly value: string;
   readonly label: string;
   readonly text?: string;
-}`},defaultValue:{summary:`[]`}}},fixedFilter:{control:`boolean`,name:`fixedFilter`,description:`Shows the filter as text only, without the field to change it.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},heading:{control:`text`,name:`heading`,description:`The text of the heading.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},headingLevel:{control:`number`,name:`headingLevel`,description:`The level of the heading, from 1 to 6, that fits the outline of the page.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`1`}}},level:{control:`text`,name:`level`,description:`The id of the level that is shown.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},period:{control:`text`,name:`period`,description:`The period, shown at the start of the context line.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},trail:{control:`object`,name:`trail`,description:`The levels above the one shown, each with an id and a title.`,table:{category:`Settings`,type:{summary:`DrillLevel[]`,detail:`export interface DrillLevel {
+}`},defaultValue:{summary:`[]`}}},fixedFilter:{control:`boolean`,name:`fixedFilter`,description:`Shows the filter as text only, without the field to change it.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},heading:{control:`text`,name:`heading`,description:"The title of the level that is shown. Without it, the `data-title` of its block.",table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},headingLevel:{control:`number`,name:`headingLevel`,description:`The level of the heading, from 1 to 6, that fits the outline of the page.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`1`}}},level:{control:`text`,name:`level`,description:`The id of the level that is shown. Without it, the level of the first block.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},period:{control:`text`,name:`period`,description:`The period, shown at the start of the context line.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},trail:{control:`object`,name:`trail`,description:`The levels above the one shown, each with an id and a title.`,table:{category:`Settings`,type:{summary:`DrillLevel[]`,detail:`export interface DrillLevel {
   readonly id: string;
   readonly title: string;
   readonly filter?: string;
   readonly scroll?: number;
-}`},defaultValue:{summary:`[]`}}},"cf-drill-down slot ":{name:`default`,description:`The figures of the level: stat blocks, a table, or a list.`,control:!1,table:{category:`Slots`}},"cf-drill-down event cf-drill-back":{name:`cf-drill-back`,description:`The user returned to a level above. detail: { level, title, trail, filter }.`,control:!1,table:{category:`Events`,type:{summary:`DrillChange`}}},"cf-drill-down event cf-drill-open":{name:`cf-drill-open`,description:`A link in the figures opened a level. detail: { level, title, trail, filter }.`,control:!1,table:{category:`Events`,type:{summary:`DrillChange`}}},"cf-drill-down event cf-filter-change":{name:`cf-filter-change`,description:`The user changed the filter. detail: { filter }. The change applies to this level and below.`,control:!1,table:{category:`Events`,type:{summary:`{ filter: string; }`}}}},parameters:{docs:{description:{component:"A drill-down is the frame of a page that a figure opens: the breadcrumb of the levels passed through, the title of the level, the line that states the carried period and filter, and the figures of the level between the tags. A link in the figures whose `href` is an id after `#` opens that level. The drill-down moves to it, keeps the trail, the filter, and the scroll position of every level, moves focus to the new title, and fires `cf-drill-open`. The page then sets the content and the attributes of the new level. The breadcrumb and the browser Back button return to a level and fire `cf-drill-back`. `trail` is the levels above the current one, \\[{ id, title }]. `filters` is \\[{ value, label, text }]: the choices of the filter that every level carries. `text` is the words in the context line and defaults to the label.\n\n`<cf-drill-down>`"}},confection:{guidance:`## When to use
+}`},defaultValue:{summary:`[]`}}},"cf-drill-down slot ":{name:`default`,description:"The blocks of the levels, each with `data-level` and `data-title`, or the figures of the level that is shown.",control:!1,table:{category:`Slots`}},"cf-drill-down event cf-drill-back":{name:`cf-drill-back`,description:`The user returned to a level above. detail: { level, title, trail, filter }.`,control:!1,table:{category:`Events`,type:{summary:`DrillChange`}}},"cf-drill-down event cf-drill-open":{name:`cf-drill-open`,description:`A link in the figures opened a level. detail: { level, title, trail, filter }.`,control:!1,table:{category:`Events`,type:{summary:`DrillChange`}}},"cf-drill-down event cf-filter-change":{name:`cf-filter-change`,description:`The user changed the filter. detail: { filter }. The change applies to this level and below.`,control:!1,table:{category:`Events`,type:{summary:`{ filter: string; }`}}}},parameters:{docs:{description:{component:"A drill-down goes from a figure to the figures behind it, one level at a time. Put each level between the tags as a block with `data-level`, the id of the level, and `data-title`, its title. A link in the figures whose `href` is an id after `#` opens that level: the drill-down shows its block, adds the level left to the breadcrumb, and moves the focus to the new title. The breadcrumb and the browser Back button return to a level, with its filter and its scroll position. A block with `data-filter`, the value of a filter, is shown only while that filter is chosen. A level without a block is one that the page loads later: on `cf-drill-open` the page adds its block, or changes the content that is in no block, which every level shows. `trail` is the levels above the current one, \\[{ id, title }]. `filters` is \\[{ value, label, text }]: the choices of the filter that every level carries. `text` is the words in the context line and defaults to the label.\n\n`<cf-drill-down>`"}},confection:{guidance:`## When to use
 
 - A summary figure has records behind it: company-wide spend by account leads to one account's projects, and one project's spend by service.
 - A table row names an entity that has its own page.
@@ -1010,12 +1010,13 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},ut=[`Sample1`,`Sampl
 
 ## Content rules
 
-1. A row link names the entity: "Harbor Supply Company". It never says "View" or "Details".
-2. A stat block link is the stat block label: "Projects over budget". The figure is read with the label.
-3. The destination title is the name of the entity or the condition: "Harbor Supply Company", "Projects over budget".
-4. The context line states the period in words and each active filter: "October 2026, all environments".
-5. A figure that links to a list says the number of items in the list. The list heading repeats the number: "3 projects over budget".
-6. A back link reads "Back to " and the name of the previous level: "Back to Company-wide spend".
+1. Each level is a block between the tags with its id in \`data-level\` and its title in \`data-title\`. A level that is loaded later has no block: the page adds it when it hears \`cf-drill-open\`.
+2. A row link names the entity: "Harbor Supply Company". It never says "View" or "Details".
+3. A stat block link is the stat block label: "Projects over budget". The figure is read with the label.
+4. The destination title is the name of the entity or the condition: "Harbor Supply Company", "Projects over budget".
+5. The context line states the period in words and each active filter: "October 2026, all environments".
+6. A figure that links to a list says the number of items in the list. The list heading repeats the number: "3 projects over budget".
+7. A back link reads "Back to " and the name of the previous level: "Back to Company-wide spend".
 
 ## Accessibility
 
@@ -1032,45 +1033,96 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},ut=[`Sample1`,`Sampl
 - [\`date-range-picker\`](?path=/docs/components-inputs-date-range-picker--docs): the period that every level carries.
 - [\`filter-bar\`](?path=/docs/components-inputs-filter-bar--docs): the filters that every level carries.
 - [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs), [\`metric-strip\`](?path=/docs/components-data-display-metric-strip--docs), [\`data-table\`](?path=/docs/components-data-display-data-table--docs): the sources.
-- [\`link\`](?path=/docs/components-actions-link--docs): the link style.`,components:{"cf-drill-down":{attributes:{eyebrow:`eyebrow`,filter:`filter`,filterLabel:`filter-label`,fixedFilter:`fixed-filter`,heading:`heading`,headingLevel:`heading-level`,level:`level`,period:`period`},defaults:{eyebrow:``,filter:``,filters:[],fixedFilter:!1,heading:``,headingLevel:1,level:``,period:``,trail:[]}}},events:[`cf-drill-back`,`cf-drill-open`,`cf-filter-change`]}}},S={name:`Top level with links to the next level`,args:{eyebrow:`Spend`,filter:`all`,filters:[{value:`all`,label:`All teams`,text:`all teams`},{value:`records`,label:`Records team`,text:`the Records team`},{value:`data`,label:`Data team`,text:`the Data team`},{value:`finance`,label:`Finance team`,text:`the Finance team`}],fixedFilter:!1,heading:`Spend by team`,headingLevel:1,level:`teams`,period:`November 2026`,trail:[],innerHTML:`<cf-stat-block label="Records team" value="$14,400" href="#records"></cf-stat-block>
-<cf-stat-block label="Data team" value="$8,340" href="#data"></cf-stat-block>
-<cf-stat-block label="Finance team" value="$2,115" href="#finance"></cf-stat-block>`},parameters:{confection:{tag:`cf-drill-down`}}},C={name:`Second level with a trail`,args:{eyebrow:`Spend`,filter:`records`,filters:[{value:`all`,label:`All teams`,text:`all teams`},{value:`records`,label:`Records team`,text:`the Records team`},{value:`data`,label:`Data team`,text:`the Data team`},{value:`finance`,label:`Finance team`,text:`the Finance team`}],fixedFilter:!1,heading:`Records team`,headingLevel:2,level:`records`,period:`November 2026`,trail:[{id:`teams`,title:`Spend by team`}],innerHTML:`<cf-stat-block label="storefront-prod" value="$12,480" href="#storefront-prod"></cf-stat-block>
-<cf-stat-block label="storefront-test" value="$1,920" href="#storefront-test"></cf-stat-block>`},parameters:{confection:{tag:`cf-drill-down`}}},w={name:`Fixed filter, two levels deep`,args:{eyebrow:``,filter:`records`,filters:[{value:`all`,label:`All teams`,text:`all teams`},{value:`records`,label:`Records team`,text:`the Records team`},{value:`data`,label:`Data team`,text:`the Data team`},{value:`finance`,label:`Finance team`,text:`the Finance team`}],fixedFilter:!0,heading:`storefront-prod`,headingLevel:1,level:`storefront-prod`,period:`November 2026`,trail:[{id:`teams`,title:`Spend by team`},{id:`records`,title:`Records team`}],filterLabel:`Team`,innerHTML:`<cf-stat-block label="Compute" value="$7,900" href="#compute"></cf-stat-block>
-<cf-stat-block label="Storage" value="$3,100" href="#storage"></cf-stat-block>
-<cf-stat-block label="Network" value="$1,480" href="#network"></cf-stat-block>`},parameters:{confection:{tag:`cf-drill-down`}}},nn=[`Sample1`,`Sample2`,`Sample3`],S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
-  "name": "Top level with links to the next level",
+- [\`link\`](?path=/docs/components-actions-link--docs): the link style.`,components:{"cf-drill-down":{attributes:{eyebrow:`eyebrow`,filter:`filter`,filterLabel:`filter-label`,fixedFilter:`fixed-filter`,heading:`heading`,headingLevel:`heading-level`,level:`level`,period:`period`},defaults:{eyebrow:``,filter:``,filters:[],fixedFilter:!1,heading:``,headingLevel:1,level:``,period:``,trail:[]}}},events:[`cf-drill-back`,`cf-drill-open`,`cf-filter-change`]}}},S={name:`From teams to services: select a name`,args:{eyebrow:`Spend`,filter:``,filters:[],fixedFilter:!1,heading:``,headingLevel:1,level:``,period:`November 2026`,trail:[],innerHTML:`<div data-level="teams" data-title="Spend by team">
+  <cf-stat-block label="Records team" value="$14,400" href="#records"></cf-stat-block>
+  <cf-stat-block label="Data team" value="$8,340" href="#data"></cf-stat-block>
+  <cf-stat-block label="Finance team" value="$2,115" href="#finance"></cf-stat-block>
+</div>
+<div data-level="records" data-title="Records team">
+  <cf-stat-block label="Storefront" value="$12,480" href="#storefront"></cf-stat-block>
+  <cf-stat-block label="Reports" value="$1,920" href="#reports"></cf-stat-block>
+</div>
+<div data-level="data" data-title="Data team">
+  <cf-stat-block label="Warehouse" value="$6,210"></cf-stat-block>
+  <cf-stat-block label="Pipelines" value="$2,130"></cf-stat-block>
+</div>
+<div data-level="finance" data-title="Finance team">
+  <cf-stat-block label="Billing" value="$2,115"></cf-stat-block>
+</div>
+<div data-level="storefront" data-title="Storefront">
+  <cf-stat-block label="Compute" value="$7,900"></cf-stat-block>
+  <cf-stat-block label="Storage" value="$3,100"></cf-stat-block>
+  <cf-stat-block label="Network" value="$1,480"></cf-stat-block>
+</div>
+<div data-level="reports" data-title="Reports">
+  <cf-stat-block label="Compute" value="$1,300"></cf-stat-block>
+  <cf-stat-block label="Storage" value="$620"></cf-stat-block>
+</div>`},parameters:{confection:{tag:`cf-drill-down`}}},C={name:`With a filter that every level keeps`,args:{eyebrow:``,filter:`all`,filters:[{value:`all`,label:`All environments`,text:`all environments`},{value:`production`,label:`Production`,text:`production alone`}],fixedFilter:!1,heading:``,headingLevel:2,level:``,period:`November 2026`,trail:[],filterLabel:`Environment`,innerHTML:`<div data-level="projects" data-title="Spend by project" data-filter="all">
+  <cf-stat-block label="Storefront" value="$12,480" href="#storefront"></cf-stat-block>
+  <cf-stat-block label="Reports" value="$1,920" href="#reports"></cf-stat-block>
+</div>
+<div
+  data-level="projects"
+  data-title="Spend by project"
+  data-filter="production"
+>
+  <cf-stat-block label="Storefront" value="$9,300" href="#storefront"></cf-stat-block>
+  <cf-stat-block label="Reports" value="$1,100" href="#reports"></cf-stat-block>
+</div>
+<div data-level="storefront" data-title="Storefront" data-filter="all">
+  <cf-stat-block label="Compute" value="$7,900"></cf-stat-block>
+  <cf-stat-block label="Storage" value="$3,100"></cf-stat-block>
+  <cf-stat-block label="Network" value="$1,480"></cf-stat-block>
+</div>
+<div data-level="storefront" data-title="Storefront" data-filter="production">
+  <cf-stat-block label="Compute" value="$6,000"></cf-stat-block>
+  <cf-stat-block label="Storage" value="$2,200"></cf-stat-block>
+  <cf-stat-block label="Network" value="$1,100"></cf-stat-block>
+</div>
+<div data-level="reports" data-title="Reports" data-filter="all">
+  <cf-stat-block label="Compute" value="$1,300"></cf-stat-block>
+  <cf-stat-block label="Storage" value="$620"></cf-stat-block>
+</div>
+<div data-level="reports" data-title="Reports" data-filter="production">
+  <cf-stat-block label="Compute" value="$760"></cf-stat-block>
+  <cf-stat-block label="Storage" value="$340"></cf-stat-block>
+</div>`},parameters:{confection:{tag:`cf-drill-down`}}},w={name:`Opened two levels deep, with a filter that is stated and not changed`,args:{eyebrow:``,filter:`all`,filters:[{value:`all`,label:`All environments`,text:`all environments`},{value:`production`,label:`Production`,text:`production alone`}],fixedFilter:!0,heading:`Storefront`,headingLevel:1,level:`storefront`,period:`November 2026`,trail:[{id:`teams`,title:`Spend by team`,filter:`all`},{id:`records`,title:`Records team`,filter:`all`}],innerHTML:`<div data-level="teams" data-title="Spend by team">
+  <cf-stat-block label="Records team" value="$14,400" href="#records"></cf-stat-block>
+  <cf-stat-block label="Data team" value="$8,340" href="#data"></cf-stat-block>
+  <cf-stat-block label="Finance team" value="$2,115" href="#finance"></cf-stat-block>
+</div>
+<div data-level="records" data-title="Records team">
+  <cf-stat-block label="Storefront" value="$12,480" href="#storefront"></cf-stat-block>
+  <cf-stat-block label="Reports" value="$1,920" href="#reports"></cf-stat-block>
+</div>
+<div data-level="data" data-title="Data team">
+  <cf-stat-block label="Warehouse" value="$6,210"></cf-stat-block>
+  <cf-stat-block label="Pipelines" value="$2,130"></cf-stat-block>
+</div>
+<div data-level="finance" data-title="Finance team">
+  <cf-stat-block label="Billing" value="$2,115"></cf-stat-block>
+</div>
+<div data-level="storefront" data-title="Storefront">
+  <cf-stat-block label="Compute" value="$7,900"></cf-stat-block>
+  <cf-stat-block label="Storage" value="$3,100"></cf-stat-block>
+  <cf-stat-block label="Network" value="$1,480"></cf-stat-block>
+</div>
+<div data-level="reports" data-title="Reports">
+  <cf-stat-block label="Compute" value="$1,300"></cf-stat-block>
+  <cf-stat-block label="Storage" value="$620"></cf-stat-block>
+</div>`},parameters:{confection:{tag:`cf-drill-down`}}},nn=[`Sample1`,`Sample2`,`Sample3`],S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
+  "name": "From teams to services: select a name",
   "args": {
     "eyebrow": "Spend",
-    "filter": "all",
-    "filters": [
-      {
-        "value": "all",
-        "label": "All teams",
-        "text": "all teams"
-      },
-      {
-        "value": "records",
-        "label": "Records team",
-        "text": "the Records team"
-      },
-      {
-        "value": "data",
-        "label": "Data team",
-        "text": "the Data team"
-      },
-      {
-        "value": "finance",
-        "label": "Finance team",
-        "text": "the Finance team"
-      }
-    ],
+    "filter": "",
+    "filters": [],
     "fixedFilter": false,
-    "heading": "Spend by team",
+    "heading": "",
     "headingLevel": 1,
-    "level": "teams",
+    "level": "",
     "period": "November 2026",
     "trail": [],
-    "innerHTML": "<cf-stat-block label=\\"Records team\\" value=\\"$14,400\\" href=\\"#records\\"></cf-stat-block>\\n<cf-stat-block label=\\"Data team\\" value=\\"$8,340\\" href=\\"#data\\"></cf-stat-block>\\n<cf-stat-block label=\\"Finance team\\" value=\\"$2,115\\" href=\\"#finance\\"></cf-stat-block>"
+    "innerHTML": "<div data-level=\\"teams\\" data-title=\\"Spend by team\\">\\n  <cf-stat-block label=\\"Records team\\" value=\\"$14,400\\" href=\\"#records\\"></cf-stat-block>\\n  <cf-stat-block label=\\"Data team\\" value=\\"$8,340\\" href=\\"#data\\"></cf-stat-block>\\n  <cf-stat-block label=\\"Finance team\\" value=\\"$2,115\\" href=\\"#finance\\"></cf-stat-block>\\n</div>\\n<div data-level=\\"records\\" data-title=\\"Records team\\">\\n  <cf-stat-block label=\\"Storefront\\" value=\\"$12,480\\" href=\\"#storefront\\"></cf-stat-block>\\n  <cf-stat-block label=\\"Reports\\" value=\\"$1,920\\" href=\\"#reports\\"></cf-stat-block>\\n</div>\\n<div data-level=\\"data\\" data-title=\\"Data team\\">\\n  <cf-stat-block label=\\"Warehouse\\" value=\\"$6,210\\"></cf-stat-block>\\n  <cf-stat-block label=\\"Pipelines\\" value=\\"$2,130\\"></cf-stat-block>\\n</div>\\n<div data-level=\\"finance\\" data-title=\\"Finance team\\">\\n  <cf-stat-block label=\\"Billing\\" value=\\"$2,115\\"></cf-stat-block>\\n</div>\\n<div data-level=\\"storefront\\" data-title=\\"Storefront\\">\\n  <cf-stat-block label=\\"Compute\\" value=\\"$7,900\\"></cf-stat-block>\\n  <cf-stat-block label=\\"Storage\\" value=\\"$3,100\\"></cf-stat-block>\\n  <cf-stat-block label=\\"Network\\" value=\\"$1,480\\"></cf-stat-block>\\n</div>\\n<div data-level=\\"reports\\" data-title=\\"Reports\\">\\n  <cf-stat-block label=\\"Compute\\" value=\\"$1,300\\"></cf-stat-block>\\n  <cf-stat-block label=\\"Storage\\" value=\\"$620\\"></cf-stat-block>\\n</div>"
   },
   "parameters": {
     "confection": {
@@ -1078,44 +1130,30 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},ut=[`Sample1`,`Sampl
     }
   }
 }`,...S.parameters?.docs?.source}}},C.parameters={...C.parameters,docs:{...C.parameters?.docs,source:{originalSource:`{
-  "name": "Second level with a trail",
+  "name": "With a filter that every level keeps",
   "args": {
-    "eyebrow": "Spend",
-    "filter": "records",
+    "eyebrow": "",
+    "filter": "all",
     "filters": [
       {
         "value": "all",
-        "label": "All teams",
-        "text": "all teams"
+        "label": "All environments",
+        "text": "all environments"
       },
       {
-        "value": "records",
-        "label": "Records team",
-        "text": "the Records team"
-      },
-      {
-        "value": "data",
-        "label": "Data team",
-        "text": "the Data team"
-      },
-      {
-        "value": "finance",
-        "label": "Finance team",
-        "text": "the Finance team"
+        "value": "production",
+        "label": "Production",
+        "text": "production alone"
       }
     ],
     "fixedFilter": false,
-    "heading": "Records team",
+    "heading": "",
     "headingLevel": 2,
-    "level": "records",
+    "level": "",
     "period": "November 2026",
-    "trail": [
-      {
-        "id": "teams",
-        "title": "Spend by team"
-      }
-    ],
-    "innerHTML": "<cf-stat-block label=\\"storefront-prod\\" value=\\"$12,480\\" href=\\"#storefront-prod\\"></cf-stat-block>\\n<cf-stat-block label=\\"storefront-test\\" value=\\"$1,920\\" href=\\"#storefront-test\\"></cf-stat-block>"
+    "trail": [],
+    "filterLabel": "Environment",
+    "innerHTML": "<div data-level=\\"projects\\" data-title=\\"Spend by project\\" data-filter=\\"all\\">\\n  <cf-stat-block label=\\"Storefront\\" value=\\"$12,480\\" href=\\"#storefront\\"></cf-stat-block>\\n  <cf-stat-block label=\\"Reports\\" value=\\"$1,920\\" href=\\"#reports\\"></cf-stat-block>\\n</div>\\n<div\\n  data-level=\\"projects\\"\\n  data-title=\\"Spend by project\\"\\n  data-filter=\\"production\\"\\n>\\n  <cf-stat-block label=\\"Storefront\\" value=\\"$9,300\\" href=\\"#storefront\\"></cf-stat-block>\\n  <cf-stat-block label=\\"Reports\\" value=\\"$1,100\\" href=\\"#reports\\"></cf-stat-block>\\n</div>\\n<div data-level=\\"storefront\\" data-title=\\"Storefront\\" data-filter=\\"all\\">\\n  <cf-stat-block label=\\"Compute\\" value=\\"$7,900\\"></cf-stat-block>\\n  <cf-stat-block label=\\"Storage\\" value=\\"$3,100\\"></cf-stat-block>\\n  <cf-stat-block label=\\"Network\\" value=\\"$1,480\\"></cf-stat-block>\\n</div>\\n<div data-level=\\"storefront\\" data-title=\\"Storefront\\" data-filter=\\"production\\">\\n  <cf-stat-block label=\\"Compute\\" value=\\"$6,000\\"></cf-stat-block>\\n  <cf-stat-block label=\\"Storage\\" value=\\"$2,200\\"></cf-stat-block>\\n  <cf-stat-block label=\\"Network\\" value=\\"$1,100\\"></cf-stat-block>\\n</div>\\n<div data-level=\\"reports\\" data-title=\\"Reports\\" data-filter=\\"all\\">\\n  <cf-stat-block label=\\"Compute\\" value=\\"$1,300\\"></cf-stat-block>\\n  <cf-stat-block label=\\"Storage\\" value=\\"$620\\"></cf-stat-block>\\n</div>\\n<div data-level=\\"reports\\" data-title=\\"Reports\\" data-filter=\\"production\\">\\n  <cf-stat-block label=\\"Compute\\" value=\\"$760\\"></cf-stat-block>\\n  <cf-stat-block label=\\"Storage\\" value=\\"$340\\"></cf-stat-block>\\n</div>"
   },
   "parameters": {
     "confection": {
@@ -1123,49 +1161,40 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},ut=[`Sample1`,`Sampl
     }
   }
 }`,...C.parameters?.docs?.source}}},w.parameters={...w.parameters,docs:{...w.parameters?.docs,source:{originalSource:`{
-  "name": "Fixed filter, two levels deep",
+  "name": "Opened two levels deep, with a filter that is stated and not changed",
   "args": {
     "eyebrow": "",
-    "filter": "records",
+    "filter": "all",
     "filters": [
       {
         "value": "all",
-        "label": "All teams",
-        "text": "all teams"
+        "label": "All environments",
+        "text": "all environments"
       },
       {
-        "value": "records",
-        "label": "Records team",
-        "text": "the Records team"
-      },
-      {
-        "value": "data",
-        "label": "Data team",
-        "text": "the Data team"
-      },
-      {
-        "value": "finance",
-        "label": "Finance team",
-        "text": "the Finance team"
+        "value": "production",
+        "label": "Production",
+        "text": "production alone"
       }
     ],
     "fixedFilter": true,
-    "heading": "storefront-prod",
+    "heading": "Storefront",
     "headingLevel": 1,
-    "level": "storefront-prod",
+    "level": "storefront",
     "period": "November 2026",
     "trail": [
       {
         "id": "teams",
-        "title": "Spend by team"
+        "title": "Spend by team",
+        "filter": "all"
       },
       {
         "id": "records",
-        "title": "Records team"
+        "title": "Records team",
+        "filter": "all"
       }
     ],
-    "filterLabel": "Team",
-    "innerHTML": "<cf-stat-block label=\\"Compute\\" value=\\"$7,900\\" href=\\"#compute\\"></cf-stat-block>\\n<cf-stat-block label=\\"Storage\\" value=\\"$3,100\\" href=\\"#storage\\"></cf-stat-block>\\n<cf-stat-block label=\\"Network\\" value=\\"$1,480\\" href=\\"#network\\"></cf-stat-block>"
+    "innerHTML": "<div data-level=\\"teams\\" data-title=\\"Spend by team\\">\\n  <cf-stat-block label=\\"Records team\\" value=\\"$14,400\\" href=\\"#records\\"></cf-stat-block>\\n  <cf-stat-block label=\\"Data team\\" value=\\"$8,340\\" href=\\"#data\\"></cf-stat-block>\\n  <cf-stat-block label=\\"Finance team\\" value=\\"$2,115\\" href=\\"#finance\\"></cf-stat-block>\\n</div>\\n<div data-level=\\"records\\" data-title=\\"Records team\\">\\n  <cf-stat-block label=\\"Storefront\\" value=\\"$12,480\\" href=\\"#storefront\\"></cf-stat-block>\\n  <cf-stat-block label=\\"Reports\\" value=\\"$1,920\\" href=\\"#reports\\"></cf-stat-block>\\n</div>\\n<div data-level=\\"data\\" data-title=\\"Data team\\">\\n  <cf-stat-block label=\\"Warehouse\\" value=\\"$6,210\\"></cf-stat-block>\\n  <cf-stat-block label=\\"Pipelines\\" value=\\"$2,130\\"></cf-stat-block>\\n</div>\\n<div data-level=\\"finance\\" data-title=\\"Finance team\\">\\n  <cf-stat-block label=\\"Billing\\" value=\\"$2,115\\"></cf-stat-block>\\n</div>\\n<div data-level=\\"storefront\\" data-title=\\"Storefront\\">\\n  <cf-stat-block label=\\"Compute\\" value=\\"$7,900\\"></cf-stat-block>\\n  <cf-stat-block label=\\"Storage\\" value=\\"$3,100\\"></cf-stat-block>\\n  <cf-stat-block label=\\"Network\\" value=\\"$1,480\\"></cf-stat-block>\\n</div>\\n<div data-level=\\"reports\\" data-title=\\"Reports\\">\\n  <cf-stat-block label=\\"Compute\\" value=\\"$1,300\\"></cf-stat-block>\\n  <cf-stat-block label=\\"Storage\\" value=\\"$620\\"></cf-stat-block>\\n</div>"
   },
   "parameters": {
     "confection": {
@@ -1673,7 +1702,7 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},ut=[`Sample1`,`Sampl
 ## When not to use
 
 - Items with several measures: use [\`table\`](?path=/docs/components-data-display-table--docs).
-- Many items or a chart that needs axes: use [\`horizontal-bar-chart\`](?path=/docs/components-data-visualization-horizontal-bar-chart--docs).
+- Many items or a chart that needs axes: use [\`bar-chart\`](?path=/docs/components-data-visualization-bar-chart--docs) with horizontal bars.
 - One value against a limit: use [\`meter-bar\`](?path=/docs/components-data-display-meter-bar--docs).
 - Items with no order: use [\`unordered-list\`](?path=/docs/components-content-unordered-list--docs).
 
@@ -1697,7 +1726,7 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},ut=[`Sample1`,`Sampl
 
 ## Related items
 
-- [\`horizontal-bar-chart\`](?path=/docs/components-data-visualization-horizontal-bar-chart--docs): a full chart with axes.
+- [\`bar-chart\`](?path=/docs/components-data-visualization-bar-chart--docs): a full chart with axes.
 - [\`meter-bar\`](?path=/docs/components-data-display-meter-bar--docs): one value against a limit.
 - [\`table\`](?path=/docs/components-data-display-table--docs): items with several measures.
 - [\`key-value-list\`](?path=/docs/components-content-key-value-list--docs): pairs with no bars.`,components:{"cf-ranked-bar-list":{attributes:{label:`label`,numbered:`numbered`,size:`size`},defaults:{items:[],label:``,numbered:!1,size:`medium`}}},events:[]}}},I={name:`Ranked by spend`,args:{items:[{label:`storefront-prod`,value:`$12,480`,percent:100},{label:`analytics-prod`,value:`$8,340`,percent:67},{label:`billing-export`,value:`$2,115`,percent:17},{label:`storefront-test`,value:`$1,920`,percent:15},{label:`audit-archive`,value:`$960`,percent:8}],label:`Spend by project`,numbered:!1,size:`medium`,innerHTML:``},parameters:{confection:{tag:`cf-ranked-bar-list`}}},L={name:`Numbered`,args:{items:[{label:`storefront-prod`,value:`$12,480`,percent:100},{label:`analytics-prod`,value:`$8,340`,percent:67},{label:`billing-export`,value:`$2,115`,percent:17},{label:`storefront-test`,value:`$1,920`,percent:15},{label:`audit-archive`,value:`$960`,percent:8}],label:`Top projects`,numbered:!0,size:`medium`,innerHTML:``},parameters:{confection:{tag:`cf-ranked-bar-list`}}},R={name:`Small, short list`,args:{items:[{label:`Desktop`,value:`58%`,percent:58},{label:`Phone`,value:`27%`,percent:27},{label:`Tablet`,value:`9%`,percent:9}],label:`Visits by device`,numbered:!1,size:`small`,innerHTML:``},parameters:{confection:{tag:`cf-ranked-bar-list`}}},ei=[`Sample1`,`Sample2`,`Sample3`],I.parameters={...I.parameters,docs:{...I.parameters?.docs,source:{originalSource:`{
