@@ -153,6 +153,7 @@ export const spanish: Record<TextKey, Text> = {
   dependsOn: 'Depende de',
   details: 'Detalles',
   detailsOf: 'Detalles de {name}',
+  diagramNodeRetired: 'Retirado',
   differentWord: 'Busque otra palabra',
   dismiss: 'Descartar',
   divergingBarChart: 'Gráfico de barras divergentes',

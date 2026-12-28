@@ -8,7 +8,7 @@ import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
 import { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 import { ApprovalEvent, ApprovalState } from "./components/page/approval-flow/approval-flow.types";
-import { ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, MenuAlign, MenuButtonVariant, NumberFormat, Size, SortOrder, ToastVariant } from "./shared/setting-types";
+import { ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, MenuAlign, MenuButtonVariant, NumberFormat, Size, SortOrder, StatusTone, ToastVariant } from "./shared/setting-types";
 import { ChartRow, RowFocus } from "./shared/chart.helpers";
 import { LineSeries } from "./shared/line-chart/line-chart.types";
 import { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
@@ -102,7 +102,7 @@ import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 export { AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
 export { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 export { ApprovalEvent, ApprovalState } from "./components/page/approval-flow/approval-flow.types";
-export { ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, MenuAlign, MenuButtonVariant, NumberFormat, Size, SortOrder, ToastVariant } from "./shared/setting-types";
+export { ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, MenuAlign, MenuButtonVariant, NumberFormat, Size, SortOrder, StatusTone, ToastVariant } from "./shared/setting-types";
 export { ChartRow, RowFocus } from "./shared/chart.helpers";
 export { LineSeries } from "./shared/line-chart/line-chart.types";
 export { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
@@ -3743,6 +3743,62 @@ export namespace Components {
           * @default 2
          */
         "headingLevel": number;
+    }
+    /**
+     * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
+     * kind it is, and the label names it. It grows with its text.
+     * Give it an `id` and join it to others with `connector`.
+     */
+    interface CfDiagramNode {
+        /**
+          * A small label on the top edge, such as "New".
+          * @default ''
+         */
+        "badge": string;
+        /**
+          * The color: 0 for neutral, or 1 to 8 for a chart color of the brand.
+          * @default 0
+         */
+        "color": number;
+        /**
+          * A second line, such as the product or the owner.
+          * @default ''
+         */
+        "detail": string;
+        /**
+          * How much the node stands out: strong has a thick border, and quiet a gray surface, such as for a system of somebody else.
+          * @default 'none'
+         */
+        "emphasis": 'none' | 'strong' | 'quiet';
+        /**
+          * The icon before the text.
+         */
+        "icon"?: IconName;
+        /**
+          * The name of the thing.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Marks a thing that is no longer in use. Its badge says "Retired" unless `badge` says more.
+          * @default false
+         */
+        "retired": boolean;
+        /**
+          * The shape: a box for a system or a step, a pill for a start or an end, a diamond for a decision, a cylinder for stored data, a tube for a queue, a document for a file, a stack for several of the same.
+          * @default 'box'
+         */
+        "shape": 'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack';
+        /**
+          * The meaning of the status. It shows with `status-text`.
+          * @default 'neutral'
+         */
+        "status": StatusTone;
+        /**
+          * The status in a word or two.
+          * @default ''
+         */
+        "statusText": string;
     }
     /**
      * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
@@ -13696,6 +13752,17 @@ declare global {
         new (): HTMLCfDetailPanelElement;
     };
     /**
+     * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
+     * kind it is, and the label names it. It grows with its text.
+     * Give it an `id` and join it to others with `connector`.
+     */
+    interface HTMLCfDiagramNodeElement extends Components.CfDiagramNode, HTMLStencilElement {
+    }
+    var HTMLCfDiagramNodeElement: {
+        prototype: HTMLCfDiagramNodeElement;
+        new (): HTMLCfDiagramNodeElement;
+    };
+    /**
      * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
      * animation.
      * @fires toggle - The disclosure opened or closed. `detail.open` is the new state.
@@ -16907,6 +16974,7 @@ declare global {
         "cf-delta-indicator": HTMLCfDeltaIndicatorElement;
         "cf-detail-page": HTMLCfDetailPageElement;
         "cf-detail-panel": HTMLCfDetailPanelElement;
+        "cf-diagram-node": HTMLCfDiagramNodeElement;
         "cf-disclosure": HTMLCfDisclosureElement;
         "cf-diverging-bar-chart": HTMLCfDivergingBarChartElement;
         "cf-donut-chart": HTMLCfDonutChartElement;
@@ -20761,6 +20829,62 @@ declare namespace LocalJSX {
           * @default 2
          */
         "headingLevel"?: number;
+    }
+    /**
+     * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
+     * kind it is, and the label names it. It grows with its text.
+     * Give it an `id` and join it to others with `connector`.
+     */
+    interface CfDiagramNode {
+        /**
+          * A small label on the top edge, such as "New".
+          * @default ''
+         */
+        "badge"?: string;
+        /**
+          * The color: 0 for neutral, or 1 to 8 for a chart color of the brand.
+          * @default 0
+         */
+        "color"?: number;
+        /**
+          * A second line, such as the product or the owner.
+          * @default ''
+         */
+        "detail"?: string;
+        /**
+          * How much the node stands out: strong has a thick border, and quiet a gray surface, such as for a system of somebody else.
+          * @default 'none'
+         */
+        "emphasis"?: 'none' | 'strong' | 'quiet';
+        /**
+          * The icon before the text.
+         */
+        "icon"?: IconName;
+        /**
+          * The name of the thing.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Marks a thing that is no longer in use. Its badge says "Retired" unless `badge` says more.
+          * @default false
+         */
+        "retired"?: boolean;
+        /**
+          * The shape: a box for a system or a step, a pill for a start or an end, a diamond for a decision, a cylinder for stored data, a tube for a queue, a document for a file, a stack for several of the same.
+          * @default 'box'
+         */
+        "shape"?: 'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack';
+        /**
+          * The meaning of the status. It shows with `status-text`.
+          * @default 'neutral'
+         */
+        "status"?: StatusTone;
+        /**
+          * The status in a word or two.
+          * @default ''
+         */
+        "statusText"?: string;
     }
     /**
      * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
@@ -30041,6 +30165,18 @@ declare namespace LocalJSX {
         "heading": string;
         "headingLevel": number;
     }
+    interface CfDiagramNodeAttributes {
+        "label": string;
+        "detail": string;
+        "shape": 'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack';
+        "icon": IconName;
+        "color": number;
+        "emphasis": 'none' | 'strong' | 'quiet';
+        "status": StatusTone;
+        "statusText": string;
+        "badge": string;
+        "retired": boolean;
+    }
     interface CfDisclosureAttributes {
         "summary": string;
         "open": boolean;
@@ -31680,6 +31816,7 @@ declare namespace LocalJSX {
         "cf-delta-indicator": Omit<CfDeltaIndicator, keyof CfDeltaIndicatorAttributes> & { [K in keyof CfDeltaIndicator & keyof CfDeltaIndicatorAttributes]?: CfDeltaIndicator[K] } & { [K in keyof CfDeltaIndicator & keyof CfDeltaIndicatorAttributes as `attr:${K}`]?: CfDeltaIndicatorAttributes[K] } & { [K in keyof CfDeltaIndicator & keyof CfDeltaIndicatorAttributes as `prop:${K}`]?: CfDeltaIndicator[K] };
         "cf-detail-page": Omit<CfDetailPage, keyof CfDetailPageAttributes> & { [K in keyof CfDetailPage & keyof CfDetailPageAttributes]?: CfDetailPage[K] } & { [K in keyof CfDetailPage & keyof CfDetailPageAttributes as `attr:${K}`]?: CfDetailPageAttributes[K] } & { [K in keyof CfDetailPage & keyof CfDetailPageAttributes as `prop:${K}`]?: CfDetailPage[K] };
         "cf-detail-panel": Omit<CfDetailPanel, keyof CfDetailPanelAttributes> & { [K in keyof CfDetailPanel & keyof CfDetailPanelAttributes]?: CfDetailPanel[K] } & { [K in keyof CfDetailPanel & keyof CfDetailPanelAttributes as `attr:${K}`]?: CfDetailPanelAttributes[K] } & { [K in keyof CfDetailPanel & keyof CfDetailPanelAttributes as `prop:${K}`]?: CfDetailPanel[K] };
+        "cf-diagram-node": Omit<CfDiagramNode, keyof CfDiagramNodeAttributes> & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes]?: CfDiagramNode[K] } & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes as `attr:${K}`]?: CfDiagramNodeAttributes[K] } & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes as `prop:${K}`]?: CfDiagramNode[K] };
         "cf-disclosure": Omit<CfDisclosure, keyof CfDisclosureAttributes> & { [K in keyof CfDisclosure & keyof CfDisclosureAttributes]?: CfDisclosure[K] } & { [K in keyof CfDisclosure & keyof CfDisclosureAttributes as `attr:${K}`]?: CfDisclosureAttributes[K] } & { [K in keyof CfDisclosure & keyof CfDisclosureAttributes as `prop:${K}`]?: CfDisclosure[K] };
         "cf-diverging-bar-chart": Omit<CfDivergingBarChart, keyof CfDivergingBarChartAttributes> & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes]?: CfDivergingBarChart[K] } & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes as `attr:${K}`]?: CfDivergingBarChartAttributes[K] } & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes as `prop:${K}`]?: CfDivergingBarChart[K] };
         "cf-donut-chart": Omit<CfDonutChart, keyof CfDonutChartAttributes> & { [K in keyof CfDonutChart & keyof CfDonutChartAttributes]?: CfDonutChart[K] } & { [K in keyof CfDonutChart & keyof CfDonutChartAttributes as `attr:${K}`]?: CfDonutChartAttributes[K] } & { [K in keyof CfDonutChart & keyof CfDonutChartAttributes as `prop:${K}`]?: CfDonutChart[K] };
@@ -32391,6 +32528,12 @@ declare module "@stencil/core" {
              * `link` slot beside the title. Put the panels in a `cf-tabs-panel` of a `cf-detail-page`.
              */
             "cf-detail-panel": LocalJSX.IntrinsicElements["cf-detail-panel"] & JSXBase.HTMLAttributes<HTMLCfDetailPanelElement>;
+            /**
+             * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
+             * kind it is, and the label names it. It grows with its text.
+             * Give it an `id` and join it to others with `connector`.
+             */
+            "cf-diagram-node": LocalJSX.IntrinsicElements["cf-diagram-node"] & JSXBase.HTMLAttributes<HTMLCfDiagramNodeElement>;
             /**
              * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
              * animation.

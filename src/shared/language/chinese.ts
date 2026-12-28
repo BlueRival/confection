@@ -154,6 +154,7 @@ export const chinese: Record<TextKey, Text> = {
   dependsOn: '依赖于',
   details: '详细信息',
   detailsOf: '{name} 的详细信息',
+  diagramNodeRetired: '已停用',
   differentWord: '请搜索其他字词',
   dismiss: '关闭',
   divergingBarChart: '发散条形图',

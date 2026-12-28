@@ -175,6 +175,7 @@ export const arabic: Record<TextKey, Text> = {
   dependsOn: 'يعتمد على',
   details: 'التفاصيل',
   detailsOf: 'تفاصيل {name}',
+  diagramNodeRetired: 'متوقف',
   differentWord: 'ابحث عن كلمة أخرى',
   dismiss: 'تجاهل',
   divergingBarChart: 'مخطط شريطي متباعد',

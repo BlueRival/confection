@@ -28,4 +28,4 @@
 ## Related items
 
 - `swimlane-canvas`: the same flow split by owner.
-- `process-node`, `decision-node`, `start-and-end-node`: the node shapes.
+- `diagram-node`: one step.
