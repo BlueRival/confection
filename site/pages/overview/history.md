@@ -1,3 +1,11 @@
+## 0.20.0 - 2026-12-28
+
+- Added: a sequence diagram that draws itself from its participants and messages.
+- Added: the shape `note` of the diagram node.
+- Changed: the diagram legend is a component with one item for each symbol. To upgrade: replace the element with the class `cf-diagram-legend` by `<cf-diagram-legend label="Legend">` with a `<cf-diagram-legend-item>` for each entry.
+- Changed: `sequence-diagram-canvas` and `annotation-note` are gone. To upgrade: use `<cf-sequence-diagram>` with nodes and connectors, and `<cf-diagram-node shape="note">`.
+- Fixed: the fold of a wide document node.
+
 ## 0.19.1 - 2026-12-28
 
 - Added: examples of a system with partners, a supply chain and an ownership chart.
