@@ -96,8 +96,8 @@ describe('what the page says', () => {
 
 describe('the examples of the page', () => {
   it('are shown as their files have them, each in the accordion of its framework', () => {
-    const guide = read(GUIDE);
-    const folds = Array.from(guide.matchAll(/<details[^>]*>\n<summary>(?<name>[^<]+)<\/summary>(?<text>.*?)<\/details>/gs), ({ groups }) => ({
+    const [newProject = '', existingProject = ''] = read(GUIDE).split('\n## Add confection to an existing project');
+    const folds = Array.from(newProject.matchAll(/<details[^>]*>\n<summary>(?<name>[^<]+)<\/summary>(?<text>.*?)<\/details>/gs), ({ groups }) => ({
       name: groups?.['name'],
       code: Array.from((groups?.['text'] ?? '').matchAll(/```\w+ \S+\n(.*?)```/gs), (match) => match[1]),
     }));
@@ -108,6 +108,35 @@ describe('the examples of the page', () => {
       { name: 'React', code: codeOf('react/') },
       { name: 'Vue', code: codeOf('vue/') },
     ]);
+    // An app that exists gets single lines of the same files.
+    const lines = Array.from(
+      existingProject.matchAll(/```(?:markup|javascript) (?:In|At) [^\n]+\n(?<code>.*?)```/gs),
+      ({ groups }) => groups?.['code'] ?? '',
+    )
+      .join('')
+      .split('\n')
+      .map((line) => line.trim())
+      .filter(Boolean);
+    const inFiles = EXAMPLES.join('\n');
+    expect(lines.length).toBeGreaterThan(12);
+    expect(lines.filter((line) => !inFiles.includes(line))).toEqual([]);
+  });
+
+  it('has the same three commands in the guide for a new project and for one that exists', () => {
+    const blocks = Array.from(
+      read(GUIDE).matchAll(/```shell Install confection, build[^\n]*\n(?<commands>.*?)```/gs),
+      ({ groups }) => groups?.['commands'],
+    );
+    expect(blocks).toHaveLength(2);
+    expect(new Set(blocks).size).toBe(1);
+  });
+
+  it('are reached from the contents of the guide, which name every part of it in order', () => {
+    const parts = Array.from(read(GUIDE).matchAll(/^## .*\{#(?<id>[a-z]+)\}$/gm), ({ groups }) => groups?.['id']);
+    const contents = Array.from(read(path.dirname(GUIDE), 'page.yaml').matchAll(/^ {4}- id: (?<id>[a-z]+)$/gm), ({ groups }) => groups?.['id']);
+    expect(contents).toEqual(parts);
+    const links = Array.from(read(GUIDE).matchAll(/how-to-use#(?<id>[a-z]+)\)/g), ({ groups }) => groups?.['id']);
+    expect(links.filter((id) => !parts.includes(id))).toEqual([]);
   });
 
   it('install and load the library from the folder that the build command names', () => {

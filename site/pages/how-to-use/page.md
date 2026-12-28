@@ -2,17 +2,16 @@
 
 confection takes your company's colors, fonts, corners and line thickness and builds a component library: over 250 ready-made parts for web apps and pages. Your apps share one look, and your team doesn't build the same buttons and tables again for each app.
 
-Start with an app that doesn't use the library. Follow the steps for plain HTML, React, Vue or Angular to show Save and Cancel buttons in your company's colors and font. The guide ends with answers to questions about the library's files.
+- [Start a new project](/oss/confection/how-to-use#new) creates an app that uses the library from its first page.
+- [Add confection to an existing project](/oss/confection/how-to-use#existing) keeps the app you have and adds the library to it.
 
-Run every command in your app's folder, the one with its `package.json`, unless a step names another folder.
+Both begin with the same brand file and end with buttons in your company's colors and font on the screen. Each covers plain HTML, React, Vue and Angular.
 
 ## How the library fits into your app {#what}
 
-Put `brand.json` in your app's folder. This brand file sets the colors and fonts, how round the corners are and how thick the lines are. The `confection build` command reads it and writes the library to `packages/design-system` inside that folder.
+A file named `brand.json` sets the colors and fonts, how round the corners are and how thick the lines are. The `confection build` command reads it and writes the library to a folder inside your app.
 
-Connect your app to the library folder once. Your app's own build then takes the parts you use from that folder and puts them in the files you publish.
-
-The drawing shows where to find the brand file, the library folder and your app's own code after you build the library.
+Your app's own build takes the parts you use from that folder and puts them in the files you publish.
 
 ```shell The files in your app's folder
 my-app/
@@ -22,60 +21,15 @@ my-app/
 `-- package.json             # Your app's dependencies and scripts.
 ```
 
-## Before you start {#before}
+## Write your brand file {#brand}
 
-You'll need an app and Node.js 22.18.0 or newer. If you have an app, open its folder in a terminal, check Node.js and go on to step 1.
+You'll need Node.js 22.18.0 or newer. This command prints the version you have.
 
 ```shell Check the version of Node.js
 node --version
 ```
 
-If you need a new app, choose one of the next three commands. Each creates a folder for the app where you run it. Replace `my-app` with your app's name.
-
-**React**
-
-```shell Create a React app
-npm create vite@latest my-app -- --template react
-```
-
-**Vue**
-
-```shell Create a Vue app
-npm create vite@latest my-app -- --template vue
-```
-
-**Angular**
-
-```shell Create an Angular app
-npx @angular/cli@latest new my-app
-```
-
-Once the command creates your app, enter its folder and install its dependencies.
-
-```shell Enter the new app's folder and install its dependencies
-cd my-app
-npm install
-```
-
-For plain HTML, start with a folder that holds an `index.html` file. If the folder has no `package.json`, create one.
-
-```shell Create package.json in your app's folder
-npm init -y
-```
-
-## Build your library and use it {#steps}
-
-<h3 class="confection-step">Step 1. Install confection</h3>
-
-Install confection as a development tool. You use it to generate the library. The app you publish runs without the tool.
-
-```shell Install confection in your app
-npm install --save-dev confection
-```
-
-<h3 class="confection-step">Step 2. Create brand.json</h3>
-
-Create `brand.json` next to `package.json`. Paste the following into the new file.
+This is a complete brand file, and it works as it is. For your own brand, replace `Acme` with your company's name, the `hex` values with its colors, and each `family` with a font from [confection's collection](https://github.com/BlueRival/confection/tree/main/builder/stock/fonts).
 
 ```javascript brand.json
 {
@@ -97,44 +51,67 @@ Create `brand.json` next to `package.json`. Paste the following into the new fil
 - `type` sets the fonts for headings, body text and plain text. Plain text is any block of aligned text, code or not.
 - `shape` sets the corner radius (0, 2, 4, 8, 12, 16 or 24) and line weight (`fine`, `regular` or `strong`).
 
-<h3 class="confection-step">Step 3. Build the component library</h3>
+## Start a new project {#new}
 
-The build takes half a minute. The `--out` option names the output folder, and confection creates it for you.
+<h3 class="confection-step">Step 1. Create the app</h3>
 
-```shell Build the library
-npx confection build brand.json --out packages/design-system
+Run the commands for your framework in the folder where you keep your projects. They create a folder named `my-app` and enter it. To use another name, replace `my-app` in each command.
+
+**React**
+
+```shell Create a React app
+npm create vite@latest my-app -- --template react
+cd my-app
+npm install
 ```
 
-Inside `packages/design-system/` you'll find these files and folders.
+**Vue**
 
-- `styles.css` defines the library's colors, fonts and spacing.
-- `fonts/` holds the font files.
-- `html/` holds components you can use as HTML tags.
-- `react/` and `vue/` hold the components you can import in React and Vue.
-- `angular/` holds the Angular components. It appears only when you run the library build inside an Angular app.
-- `package.json` makes the folder an npm package. Its name, `design-system`, comes from the folder name.
+```shell Create a Vue app
+npm create vite@latest my-app -- --template vue
+cd my-app
+npm install
+```
 
-<h3 class="confection-step">Step 4. Connect the library to your app</h3>
+**Angular**
 
-Run this once. The leading `./` tells npm to use the folder on your disk and skip the online registry for this package.
+```shell Create an Angular app
+npx @angular/cli@latest new my-app
+cd my-app
+```
 
-```shell Connect the library to your app
+**Plain HTML**
+
+```shell Create a folder for plain HTML pages
+mkdir my-app
+cd my-app
+npm init -y
+```
+
+If a tool offers to start the app at once, choose no. The app starts in step 4.
+
+<h3 class="confection-step">Step 2. Add the brand file</h3>
+
+Save [the brand file](/oss/confection/how-to-use#brand) as `brand.json` in `my-app`, next to `package.json`.
+
+<h3 class="confection-step">Step 3. Build the library</h3>
+
+Run these commands in `my-app`. [What the commands do](/oss/confection/how-to-use#commands) explains each one.
+
+```shell Install confection, build the library and connect it to your app
+npm install --save-dev confection
+npx confection build brand.json --out packages/design-system
 npm install ./packages/design-system
 ```
 
-- In the app's `package.json`, npm adds `"design-system": "file:packages/design-system"` to `dependencies`.
-- In `node_modules/`, npm creates a link named `design-system` that points to `packages/design-system/`. Nothing is copied.
+<h3 class="confection-step">Step 4. Show the first buttons</h3>
 
-An import such as `import ... from 'design-system/react'` now follows that link into the library's `react/` folder. After you rebuild the library, the same link gives your app the new version.
-
-<h3 class="confection-step">Step 5. Use a component</h3>
-
-Open the section for your framework or plain HTML. Replace the contents of the named files, then start the app and open it in your browser.
+Open the section for your framework. Replace the contents of the named files, then start the app and open it in your browser.
 
 <details class="confection-fold">
 <summary>VanillaJS</summary>
 
-Create `index.html` next to `package.json`. It loads `styles.css` and one script from `packages/design-system`. `loadConfection()` lets the browser recognize every library element, including `<cf-button>`. For plain HTML, skip the `npm install` in step 4.
+Create `index.html` next to `package.json`. It loads `styles.css` and one script from `packages/design-system`. `loadConfection()` lets the browser recognize every library element, including `<cf-button>`.
 
 **index.html**
 
@@ -170,7 +147,7 @@ Run `npx vite` to start a small local web server. Open `http://localhost:5173` t
 <details class="confection-fold">
 <summary>Angular</summary>
 
-Build the library inside your Angular app because confection writes the Angular files only when Angular is installed there. If `packages/design-system/angular` is missing, rerun the build from step 3 in your app's folder.
+Build the library inside your Angular app because confection writes the Angular files only when Angular is installed there. If `packages/design-system/angular` is missing, run the `npx confection build` command from step 3 again in your app's folder.
 
 In `angular.json`, find `build`, then `options`, then the `styles` list. Add the first style entry shown below at the start of that list.
 
@@ -183,7 +160,7 @@ In `angular.json`, find `build`, then `options`, then the `styles` list. Add the
 ]
 ```
 
-For a first try, replace everything in `src/main.ts` with the code below. It starts the app with a small component that imports `CfButton` from `design-system/angular`. In your own app, import `CfButton` in the component that shows the button.
+Replace everything in `src/main.ts` with the code below. It starts the app with a small component that imports `CfButton` from `design-system/angular`.
 
 **src/main.ts**
 
@@ -300,11 +277,171 @@ Run `npm run dev`, then open `http://localhost:5173` in your browser. The Save a
 
 </details>
 
-If you already have an app, keep your files. Copy only the line that loads the styles, the component import, and the button tag from the example.
+## Add confection to an existing project {#existing}
 
-<h3 class="confection-step">Step 6. Change the brand</h3>
+<h3 class="confection-step">Step 1. Open your app's folder</h3>
 
-Change a color in `brand.json`, save the file and build the library again.
+The library works with React 18 or newer, Vue 3.4.38 or newer and Angular 22. Open a terminal in the folder that holds your app's `package.json`.
+
+If a site of plain HTML has no `package.json`, create one.
+
+```shell Create package.json for plain HTML
+npm init -y
+```
+
+<h3 class="confection-step">Step 2. Add the brand file</h3>
+
+Save [the brand file](/oss/confection/how-to-use#brand) as `brand.json` next to `package.json`.
+
+<h3 class="confection-step">Step 3. Build the library</h3>
+
+Run these commands in the same folder. They add files and dependencies, and change none of your app's code. [What the commands do](/oss/confection/how-to-use#commands) explains each one.
+
+```shell Install confection, build the library and connect it to your app
+npm install --save-dev confection
+npx confection build brand.json --out packages/design-system
+npm install ./packages/design-system
+```
+
+<h3 class="confection-step">Step 4. Load the styles and add a button</h3>
+
+Your files stay as they are, apart from a few new lines. The library's styles also set the page's font, colors and links, and remove the browser's margins around headings, paragraphs and lists.
+
+Your own CSS wins wherever it sets the same thing. This also holds for CSS inside `@layer`, as long as the library's styles load first.
+
+Open the section for your framework.
+
+<details class="confection-fold">
+<summary>Existing VanillaJS page</summary>
+
+Add these lines to the `<head>` of your page. If the page is in another folder than `package.json`, change the two paths to match.
+
+```markup In the head of your page
+<link rel="stylesheet" href="packages/design-system/styles.css" />
+<script type="module">
+  import { loadConfection } from './packages/design-system/html/confection.js';
+  loadConfection();
+</script>
+```
+
+Put the button where you want it in the `<body>`.
+
+```markup In the body of your page
+<cf-button>Save</cf-button>
+```
+
+</details>
+
+<details class="confection-fold">
+<summary>Existing Angular app</summary>
+
+In `angular.json`, find `build`, then `options`, then the `styles` list. Add this entry at the start of the list, before your own styles.
+
+```javascript In the styles list of angular.json
+"design-system/styles.css",
+```
+
+Import the button in the file of the component that shows it.
+
+```javascript At the top of your component's file
+import { CfButton } from 'design-system/angular';
+```
+
+Add `CfButton` to the `imports` list of that component, or of its module if you use modules. Then put the button in the template. `save()` is a method of your component that runs on a click.
+
+```markup In your component's template
+<cf-button (click)="save()">Save</cf-button>
+```
+
+</details>
+
+<details class="confection-fold">
+<summary>Existing React app</summary>
+
+Add this line at the top of the file that starts your app, such as `src/main.jsx` or `src/main.tsx`. It comes before the import of your own styles.
+
+```javascript At the top of the file that starts your app
+import 'design-system/styles.css';
+```
+
+Import the button in the file of the component that shows it.
+
+```javascript At the top of your component's file
+import { CfButton } from 'design-system/react';
+```
+
+Put the button in what the component returns. `save` is a function of your component that runs on a click.
+
+```markup In your component
+<CfButton onClick={save}>Save</CfButton>
+```
+
+</details>
+
+<details class="confection-fold">
+<summary>Existing Vue app</summary>
+
+Add this line at the top of the file that starts your app, such as `src/main.js` or `src/main.ts`. It comes before the import of your own styles.
+
+```javascript At the top of the file that starts your app
+import 'design-system/styles.css';
+```
+
+Import the button in the `<script setup>` of the component that shows it.
+
+```javascript In script setup of your component
+import { CfButton } from 'design-system/vue';
+```
+
+Put the button in the `<template>`. `save` is a function of your component that runs on a click.
+
+```markup In the template of your component
+<cf-button @click="save">Save</cf-button>
+```
+
+</details>
+
+<h3 class="confection-step">Step 5. Start your app</h3>
+
+Start your app as you always do and open the page you changed. It shows a Save button in your brand's colors and font.
+
+If you open a plain HTML page from disk, the browser blocks its script. Start a small local web server in the folder with `package.json` and open the address it prints.
+
+```shell Start a local web server for plain HTML
+npx vite
+```
+
+## What the commands do {#commands}
+
+<h3 class="confection-step">npm install --save-dev confection</h3>
+
+This installs confection as a development tool. You use it to generate the library. The app you publish runs without the tool.
+
+<h3 class="confection-step">npx confection build</h3>
+
+This reads `brand.json` and builds the library, which takes half a minute. The `--out` option names the output folder, and confection creates it for you.
+
+Inside `packages/design-system/` you'll find these files and folders.
+
+- `styles.css` defines the library's colors, fonts and spacing.
+- `fonts/` holds the font files.
+- `html/` holds components you can use as HTML tags.
+- `react/` and `vue/` hold the components you can import in React and Vue.
+- `angular/` holds the Angular components. It appears only when you run the library build inside an Angular app.
+- `package.json` makes the folder an npm package. Its name, `design-system`, comes from the folder name.
+
+<h3 class="confection-step">npm install ./packages/design-system</h3>
+
+This connects the library to your app, and you run it once. The leading `./` tells npm to use the folder on your disk and skip the online registry for this package. Plain HTML pages read the folder directly and don't need this command.
+
+- In the app's `package.json`, npm adds `"design-system": "file:packages/design-system"` to `dependencies`.
+- In `node_modules/`, npm creates a link named `design-system` that points to `packages/design-system/`. Nothing is copied.
+
+An import such as `import ... from 'design-system/react'` now follows that link into the library's `react/` folder. After you rebuild the library, the same link gives your app the new version.
+
+## Change the brand {#change}
+
+Change a `hex` value in `brand.json`, save the file and build the library again.
 
 ```shell Rebuild the library
 npx confection build brand.json --out packages/design-system
@@ -352,7 +489,7 @@ You can also commit `packages/design-system/` and skip the `prebuild` entry. The
 
 <h3 class="confection-step">Can several apps use one library?</h3>
 
-Yes. To share the library you built, enter the generated folder and pack it into an npm archive.
+Yes. To share the library you built, enter the generated folder and pack it into an npm archive. For Angular apps, build the library in an Angular app first.
 
 ```shell Pack the library, starting in your app's folder
 cd packages/design-system
@@ -399,7 +536,7 @@ The React, Vue and Angular wrappers need no separate CDN. The app's build puts t
 
 <h3 class="confection-step">How do I load only the components a page uses?</h3>
 
-With React, Vue and Angular, the app's build includes the components you use. In plain HTML, `loadConfection()` registers every component and makes more than 300 requests. Import one file for each component your page uses.
+With React, Vue and Angular, the app's build includes the components you use. In plain HTML, `loadConfection()` registers every component and makes more than 300 requests. To load less, replace that script with one import for each component your page uses.
 
 ```markup index.html
 <script type="module">
@@ -416,7 +553,7 @@ Uninstall the library and the build tool from your app.
 npm uninstall design-system confection
 ```
 
-Delete `packages/design-system/` and `brand.json`. Remove the library's imports, tags and stylesheet links from your app. If you added a `prebuild` entry for confection, remove it from `package.json`.
+Delete `packages/design-system/` and `brand.json`. Remove the library's imports, tags and stylesheet links from your app. If you added the `design-system` and `prebuild` entries to `package.json`, remove them too.
 
 <div class="confection-request">
 <h3>When your app needs one more component</h3>
