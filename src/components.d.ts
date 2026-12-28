@@ -6,13 +6,15 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { AddressColumns, AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
+import { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
+import { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
 import { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 import { ApprovalEvent, ApprovalState } from "./components/page/approval-flow/approval-flow.types";
-import { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
 import { ChartRow, RowFocus } from "./shared/chart.helpers";
 import { LineSeries } from "./shared/line-chart/line-chart.types";
 import { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
 import { CategoryNote, DateNote } from "./shared/chart-notes";
+import { Ratio } from "./shared/ratio";
 import { GroupPerson } from "./components/media/avatar-group/avatar-group.types";
 import { BarFocus } from "./shared/bar-chart/bar-chart.types";
 import { BottomNavigationItem } from "./components/navigation/bottom-navigation/bottom-navigation.types";
@@ -98,13 +100,15 @@ import { TimelineEvent, TimelineStatus } from "./components/data-display/timelin
 import { TransferItem } from "./components/inputs/transfer-list/transfer-list.types";
 import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 export { AddressColumns, AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
+export { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
+export { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
 export { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 export { ApprovalEvent, ApprovalState } from "./components/page/approval-flow/approval-flow.types";
-export { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
 export { ChartRow, RowFocus } from "./shared/chart.helpers";
 export { LineSeries } from "./shared/line-chart/line-chart.types";
 export { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
 export { CategoryNote, DateNote } from "./shared/chart-notes";
+export { Ratio } from "./shared/ratio";
 export { GroupPerson } from "./components/media/avatar-group/avatar-group.types";
 export { BarFocus } from "./shared/bar-chart/bar-chart.types";
 export { BottomNavigationItem } from "./components/navigation/bottom-navigation/bottom-navigation.types";
@@ -392,6 +396,67 @@ export namespace Components {
         "variant": 'info' | 'success' | 'warning' | 'error' | 'emergency';
     }
     /**
+     * A chart that shows how amounts flow from one stage to the next, such as where the budget of a year goes, or how customers move between plans. It is also
+     * known as a Sankey diagram. `data` is a list of flows, [{ from, to, value }]. The stage of each item follows from the flows. For items that are in several
+     * stages, each flow has the number of the `stage` it starts in, from 1.
+     * @fires cf-point-focus - When a flow becomes the active reading, by pointer or keyboard. detail: { index, from, to, value, share }.
+     */
+    interface CfAlluvialChart {
+        /**
+          * The flows to draw, as a list: where each one comes from, where it goes, and its value. `stage` is the stage it starts in, from 1, for items that are in more than one stage.
+          * @default []
+         */
+        "data": Flow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format": NumberFormat;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable": boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": Size;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * The names of the stages, written above them, as a list.
+          * @default []
+         */
+        "stages": string[];
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit": string;
+        /**
+          * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
+         */
+        "valueLabel"?: string;
+    }
+    /**
      * The bottom of an application: the brand band, columns of links, the site identifier with the standard
      * links, and a copyright line.
      */
@@ -644,6 +709,22 @@ export namespace Components {
           * @default ''
          */
         "unit": string;
+    }
+    /**
+     * A box that keeps its shape at every width, whatever is in it: a map, a frame from another site, a video, or a picture. The page does not move when the
+     * content arrives, because the box has its height from the start. The content fills the box, also when it has a width and a height of its own.
+     */
+    interface CfAspectRatio {
+        /**
+          * What a picture or a video of another shape does: cover fills the box and cuts the edges, contain shows all of it and leaves room beside it.
+          * @default 'cover'
+         */
+        "fit": 'cover' | 'contain';
+        /**
+          * The shape of the box, as width x height: 16x9, 21x9, 4x3, 3x2, 1x1, 2x3, 3x4, 9x16, or any other two numbers, such as 5x2.
+          * @default '16x9'
+         */
+        "ratio": Ratio;
     }
     /**
      * An avatar is a circle that stands for a person or an account. It shows the photo at `src`, the initials taken from
@@ -5665,15 +5746,15 @@ export namespace Components {
          */
         "framed": boolean;
         /**
-          * The shape of the frame, as width x height: 16x9, 4x3, 3x2, 1x1, or 21x9.
+          * The shape of the frame, as width x height: 16x9, 21x9, 4x3, 3x2, 1x1, 2x3, 3x4, 9x16, or any other two numbers, such as 5x2.
           * @default '16x9'
          */
-        "ratio": '16x9' | '4x3' | '3x2' | '1x1' | '21x9';
+        "ratio": Ratio;
     }
     /**
-     * A set of small pictures in a grid. A press on one shows it large in a dialog, where the two buttons and the arrow keys go
-     * to the picture before and after it.
-     * @fires cf-picture-change - When another picture is shown large, and when the dialog closes. `detail.current` is the position of the picture, counted from 1, or 0 when none is shown.
+     * A set of small pictures in a grid. A press on one opens it in a lightbox, where the buttons, the arrow keys and a swipe go to the picture before and after
+     * it, and where it can be made larger.
+     * @fires cf-picture-change - When another picture is shown large, and when the lightbox closes. `detail.current` is the position of the picture, counted from 1, or 0 when none is shown.
      */
     interface CfImageGallery {
         /**
@@ -6070,6 +6151,36 @@ export namespace Components {
           * @default false
          */
         "showValues": boolean;
+    }
+    /**
+     * A lightbox opens anything of a page large over it: a picture, a video, a map, a chart. Each element between its tags is one item, and none of them shows
+     * until the lightbox opens. With more than one item, buttons, the arrow keys and a swipe go to the one before and after. A picture can be made larger.
+     * @fires cf-item-change - When another item shows, and when the lightbox closes. `detail.current` is the position of the item, counted from 1, or 0 when it is closed.
+     */
+    interface CfLightbox {
+        /**
+          * Closes the lightbox.
+         */
+        "close": () => Promise<void>;
+        /**
+          * The position of the item that shows, counted from 1. 0 closes the lightbox.
+          * @default 0
+         */
+        "current": number;
+        /**
+          * What the items are about. It is the heading of the window, in front of the position.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Opens the lightbox with the item at a position, counted from 1.
+         */
+        "show": (position?: number) => Promise<void>;
+        /**
+          * A CSS selector of the elements of the page that open the lightbox: a press on the first one opens the first item, and so on.
+          * @default ''
+         */
+        "trigger": string;
     }
     /**
      * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
@@ -6760,10 +6871,10 @@ export namespace Components {
          */
         "show": () => Promise<void>;
         /**
-          * The width of the window: sm, md, or lg.
+          * The size of the window: sm, md, lg, or full, which leaves only a narrow edge of the page.
           * @default 'md'
          */
-        "size": Size;
+        "size": Size | 'full';
     }
     /**
      * A multi-series line chart compares up to 4 series over time in one line chart, and shows a row of small line charts,
@@ -11807,7 +11918,7 @@ export namespace Components {
         "variant": MenuButtonVariant;
     }
     /**
-     * A video embed shows a video in a 16 by 9 frame, with its title, a short description, and a link to the transcript
+     * A video embed shows a video in a frame that keeps its shape, with its title, a short description, and a link to the transcript
      * under it. The tag loads no video. Without a player, the frame shows a poster with a play mark and the duration.
      * Put an `iframe` or a `video` element between the tags to fill the frame with the player. The player needs its own
      * `title`, because it is a frame.
@@ -11833,6 +11944,11 @@ export namespace Components {
           * @default 3
          */
         "headingLevel": number;
+        /**
+          * The shape of the frame, as width x height: 16x9, 21x9, 4x3, 3x2, 1x1, 2x3, 3x4, 9x16, or any other two numbers, such as 5x2.
+          * @default '16x9'
+         */
+        "ratio": Ratio;
         /**
           * The text of the link to the transcript. The link is drawn only when this is set.
           * @default ''
@@ -11927,6 +12043,10 @@ export interface CfAddressEntryCustomEvent<T> extends CustomEvent<T> {
 export interface CfAlertBannerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfAlertBannerElement;
+}
+export interface CfAlluvialChartCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfAlluvialChartElement;
 }
 export interface CfAppHeaderCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -12127,6 +12247,10 @@ export interface CfInteractiveLegendCustomEvent<T> extends CustomEvent<T> {
 export interface CfLanguageSelectorCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfLanguageSelectorElement;
+}
+export interface CfLightboxCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfLightboxElement;
 }
 export interface CfLineChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -12427,6 +12551,35 @@ declare global {
         prototype: HTMLCfAlertBannerElement;
         new (): HTMLCfAlertBannerElement;
     };
+    interface HTMLCfAlluvialChartElementEventMap {
+        "cf-point-focus": {
+    index: number;
+    from: string;
+    to: string;
+    value: number;
+    share: number;
+  };
+    }
+    /**
+     * A chart that shows how amounts flow from one stage to the next, such as where the budget of a year goes, or how customers move between plans. It is also
+     * known as a Sankey diagram. `data` is a list of flows, [{ from, to, value }]. The stage of each item follows from the flows. For items that are in several
+     * stages, each flow has the number of the `stage` it starts in, from 1.
+     * @fires cf-point-focus - When a flow becomes the active reading, by pointer or keyboard. detail: { index, from, to, value, share }.
+     */
+    interface HTMLCfAlluvialChartElement extends Components.CfAlluvialChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfAlluvialChartElementEventMap>(type: K, listener: (this: HTMLCfAlluvialChartElement, ev: CfAlluvialChartCustomEvent<HTMLCfAlluvialChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfAlluvialChartElementEventMap>(type: K, listener: (this: HTMLCfAlluvialChartElement, ev: CfAlluvialChartCustomEvent<HTMLCfAlluvialChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCfAlluvialChartElement: {
+        prototype: HTMLCfAlluvialChartElement;
+        new (): HTMLCfAlluvialChartElement;
+    };
     /**
      * The bottom of an application: the brand band, columns of links, the site identifier with the standard
      * links, and a copyright line.
@@ -12541,6 +12694,16 @@ declare global {
     var HTMLCfAreaChartElement: {
         prototype: HTMLCfAreaChartElement;
         new (): HTMLCfAreaChartElement;
+    };
+    /**
+     * A box that keeps its shape at every width, whatever is in it: a map, a frame from another site, a video, or a picture. The page does not move when the
+     * content arrives, because the box has its height from the start. The content fills the box, also when it has a width and a height of its own.
+     */
+    interface HTMLCfAspectRatioElement extends Components.CfAspectRatio, HTMLStencilElement {
+    }
+    var HTMLCfAspectRatioElement: {
+        prototype: HTMLCfAspectRatioElement;
+        new (): HTMLCfAspectRatioElement;
     };
     /**
      * An avatar is a circle that stands for a person or an account. It shows the photo at `src`, the initials taken from
@@ -14343,9 +14506,9 @@ declare global {
         "cf-picture-change": { current: number };
     }
     /**
-     * A set of small pictures in a grid. A press on one shows it large in a dialog, where the two buttons and the arrow keys go
-     * to the picture before and after it.
-     * @fires cf-picture-change - When another picture is shown large, and when the dialog closes. `detail.current` is the position of the picture, counted from 1, or 0 when none is shown.
+     * A set of small pictures in a grid. A press on one opens it in a lightbox, where the buttons, the arrow keys and a swipe go to the picture before and after
+     * it, and where it can be made larger.
+     * @fires cf-picture-change - When another picture is shown large, and when the lightbox closes. `detail.current` is the position of the picture, counted from 1, or 0 when none is shown.
      */
     interface HTMLCfImageGalleryElement extends Components.CfImageGallery, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfImageGalleryElementEventMap>(type: K, listener: (this: HTMLCfImageGalleryElement, ev: CfImageGalleryCustomEvent<HTMLCfImageGalleryElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -14539,6 +14702,28 @@ declare global {
     var HTMLCfLegendElement: {
         prototype: HTMLCfLegendElement;
         new (): HTMLCfLegendElement;
+    };
+    interface HTMLCfLightboxElementEventMap {
+        "cf-item-change": { current: number };
+    }
+    /**
+     * A lightbox opens anything of a page large over it: a picture, a video, a map, a chart. Each element between its tags is one item, and none of them shows
+     * until the lightbox opens. With more than one item, buttons, the arrow keys and a swipe go to the one before and after. A picture can be made larger.
+     * @fires cf-item-change - When another item shows, and when the lightbox closes. `detail.current` is the position of the item, counted from 1, or 0 when it is closed.
+     */
+    interface HTMLCfLightboxElement extends Components.CfLightbox, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfLightboxElementEventMap>(type: K, listener: (this: HTMLCfLightboxElement, ev: CfLightboxCustomEvent<HTMLCfLightboxElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfLightboxElementEventMap>(type: K, listener: (this: HTMLCfLightboxElement, ev: CfLightboxCustomEvent<HTMLCfLightboxElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCfLightboxElement: {
+        prototype: HTMLCfLightboxElement;
+        new (): HTMLCfLightboxElement;
     };
     interface HTMLCfLineChartElementEventMap {
         "cf-point-focus": {
@@ -16551,7 +16736,7 @@ declare global {
         new (): HTMLCfUserMenuElement;
     };
     /**
-     * A video embed shows a video in a 16 by 9 frame, with its title, a short description, and a link to the transcript
+     * A video embed shows a video in a frame that keeps its shape, with its title, a short description, and a link to the transcript
      * under it. The tag loads no video. Without a player, the frame shows a poster with a play mark and the duration.
      * Put an `iframe` or a `video` element between the tags to fill the frame with the player. The player needs its own
      * `title`, because it is a frame.
@@ -16607,12 +16792,14 @@ declare global {
         "cf-activity-item": HTMLCfActivityItemElement;
         "cf-address-entry": HTMLCfAddressEntryElement;
         "cf-alert-banner": HTMLCfAlertBannerElement;
+        "cf-alluvial-chart": HTMLCfAlluvialChartElement;
         "cf-app-footer": HTMLCfAppFooterElement;
         "cf-app-header": HTMLCfAppHeaderElement;
         "cf-app-shell": HTMLCfAppShellElement;
         "cf-approval-flow": HTMLCfApprovalFlowElement;
         "cf-approval-stage": HTMLCfApprovalStageElement;
         "cf-area-chart": HTMLCfAreaChartElement;
+        "cf-aspect-ratio": HTMLCfAspectRatioElement;
         "cf-avatar": HTMLCfAvatarElement;
         "cf-avatar-group": HTMLCfAvatarGroupElement;
         "cf-back-link": HTMLCfBackLinkElement;
@@ -16725,6 +16912,7 @@ declare global {
         "cf-key-value-list-row": HTMLCfKeyValueListRowElement;
         "cf-language-selector": HTMLCfLanguageSelectorElement;
         "cf-legend": HTMLCfLegendElement;
+        "cf-lightbox": HTMLCfLightboxElement;
         "cf-line-chart": HTMLCfLineChartElement;
         "cf-link": HTMLCfLinkElement;
         "cf-link-list": HTMLCfLinkListElement;
@@ -17057,6 +17245,73 @@ declare namespace LocalJSX {
         "variant"?: 'info' | 'success' | 'warning' | 'error' | 'emergency';
     }
     /**
+     * A chart that shows how amounts flow from one stage to the next, such as where the budget of a year goes, or how customers move between plans. It is also
+     * known as a Sankey diagram. `data` is a list of flows, [{ from, to, value }]. The stage of each item follows from the flows. For items that are in several
+     * stages, each flow has the number of the `stage` it starts in, from 1.
+     * @fires cf-point-focus - When a flow becomes the active reading, by pointer or keyboard. detail: { index, from, to, value, share }.
+     */
+    interface CfAlluvialChart {
+        /**
+          * The flows to draw, as a list: where each one comes from, where it goes, and its value. `stage` is the stage it starts in, from 1, for items that are in more than one stage.
+          * @default []
+         */
+        "data"?: Flow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format"?: NumberFormat;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable"?: boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * When a flow becomes the active reading, by pointer or keyboard. detail: { index, from, to, value, share }.
+         */
+        "onCf-point-focus"?: (event: CfAlluvialChartCustomEvent<{
+    index: number;
+    from: string;
+    to: string;
+    value: number;
+    share: number;
+  }>) => void;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: Size;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * The names of the stages, written above them, as a list.
+          * @default []
+         */
+        "stages"?: string[];
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit"?: string;
+        /**
+          * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
+         */
+        "valueLabel"?: string;
+    }
+    /**
      * The bottom of an application: the brand band, columns of links, the site identifier with the standard
      * links, and a copyright line.
      */
@@ -17329,6 +17584,22 @@ declare namespace LocalJSX {
           * @default ''
          */
         "unit"?: string;
+    }
+    /**
+     * A box that keeps its shape at every width, whatever is in it: a map, a frame from another site, a video, or a picture. The page does not move when the
+     * content arrives, because the box has its height from the start. The content fills the box, also when it has a width and a height of its own.
+     */
+    interface CfAspectRatio {
+        /**
+          * What a picture or a video of another shape does: cover fills the box and cuts the edges, contain shows all of it and leaves room beside it.
+          * @default 'cover'
+         */
+        "fit"?: 'cover' | 'contain';
+        /**
+          * The shape of the box, as width x height: 16x9, 21x9, 4x3, 3x2, 1x1, 2x3, 3x4, 9x16, or any other two numbers, such as 5x2.
+          * @default '16x9'
+         */
+        "ratio"?: Ratio;
     }
     /**
      * An avatar is a circle that stands for a person or an account. It shows the photo at `src`, the initials taken from
@@ -22474,15 +22745,15 @@ declare namespace LocalJSX {
          */
         "framed"?: boolean;
         /**
-          * The shape of the frame, as width x height: 16x9, 4x3, 3x2, 1x1, or 21x9.
+          * The shape of the frame, as width x height: 16x9, 21x9, 4x3, 3x2, 1x1, 2x3, 3x4, 9x16, or any other two numbers, such as 5x2.
           * @default '16x9'
          */
-        "ratio"?: '16x9' | '4x3' | '3x2' | '1x1' | '21x9';
+        "ratio"?: Ratio;
     }
     /**
-     * A set of small pictures in a grid. A press on one shows it large in a dialog, where the two buttons and the arrow keys go
-     * to the picture before and after it.
-     * @fires cf-picture-change - When another picture is shown large, and when the dialog closes. `detail.current` is the position of the picture, counted from 1, or 0 when none is shown.
+     * A set of small pictures in a grid. A press on one opens it in a lightbox, where the buttons, the arrow keys and a swipe go to the picture before and after
+     * it, and where it can be made larger.
+     * @fires cf-picture-change - When another picture is shown large, and when the lightbox closes. `detail.current` is the position of the picture, counted from 1, or 0 when none is shown.
      */
     interface CfImageGallery {
         /**
@@ -22501,7 +22772,7 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
-          * When another picture is shown large, and when the dialog closes.
+          * When another picture is shown large, and when the lightbox closes.
          */
         "onCf-picture-change"?: (event: CfImageGalleryCustomEvent<{ current: number }>) => void;
         /**
@@ -22890,6 +23161,32 @@ declare namespace LocalJSX {
           * @default false
          */
         "showValues"?: boolean;
+    }
+    /**
+     * A lightbox opens anything of a page large over it: a picture, a video, a map, a chart. Each element between its tags is one item, and none of them shows
+     * until the lightbox opens. With more than one item, buttons, the arrow keys and a swipe go to the one before and after. A picture can be made larger.
+     * @fires cf-item-change - When another item shows, and when the lightbox closes. `detail.current` is the position of the item, counted from 1, or 0 when it is closed.
+     */
+    interface CfLightbox {
+        /**
+          * The position of the item that shows, counted from 1. 0 closes the lightbox.
+          * @default 0
+         */
+        "current"?: number;
+        /**
+          * What the items are about. It is the heading of the window, in front of the position.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * When another item shows, and when the lightbox closes.
+         */
+        "onCf-item-change"?: (event: CfLightboxCustomEvent<{ current: number }>) => void;
+        /**
+          * A CSS selector of the elements of the page that open the lightbox: a press on the first one opens the first item, and so on.
+          * @default ''
+         */
+        "trigger"?: string;
     }
     /**
      * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
@@ -23606,10 +23903,10 @@ declare namespace LocalJSX {
          */
         "persistent"?: boolean;
         /**
-          * The width of the window: sm, md, or lg.
+          * The size of the window: sm, md, lg, or full, which leaves only a narrow edge of the page.
           * @default 'md'
          */
-        "size"?: Size;
+        "size"?: Size | 'full';
     }
     /**
      * A multi-series line chart compares up to 4 series over time in one line chart, and shows a row of small line charts,
@@ -28778,7 +29075,7 @@ declare namespace LocalJSX {
         "variant"?: MenuButtonVariant;
     }
     /**
-     * A video embed shows a video in a 16 by 9 frame, with its title, a short description, and a link to the transcript
+     * A video embed shows a video in a frame that keeps its shape, with its title, a short description, and a link to the transcript
      * under it. The tag loads no video. Without a player, the frame shows a poster with a play mark and the duration.
      * Put an `iframe` or a `video` element between the tags to fill the frame with the player. The player needs its own
      * `title`, because it is a frame.
@@ -28804,6 +29101,11 @@ declare namespace LocalJSX {
           * @default 3
          */
         "headingLevel"?: number;
+        /**
+          * The shape of the frame, as width x height: 16x9, 21x9, 4x3, 3x2, 1x1, 2x3, 3x4, 9x16, or any other two numbers, such as 5x2.
+          * @default '16x9'
+         */
+        "ratio"?: Ratio;
         /**
           * The text of the link to the transcript. The link is drawn only when this is set.
           * @default ''
@@ -28930,6 +29232,16 @@ declare namespace LocalJSX {
         "live": boolean;
         "edgeToEdge": boolean;
     }
+    interface CfAlluvialChartAttributes {
+        "skeletonActive": boolean;
+        "label": string;
+        "summary": string;
+        "format": NumberFormat;
+        "unit": string;
+        "size": Size;
+        "hideTable": boolean;
+        "valueLabel": string;
+    }
     interface CfAppFooterAttributes {
         "accountName": string;
         "copyright": string;
@@ -28975,6 +29287,10 @@ declare namespace LocalJSX {
         "hideLegend": boolean;
         "dateLabel": string;
         "area": boolean;
+    }
+    interface CfAspectRatioAttributes {
+        "ratio": Ratio;
+        "fit": 'cover' | 'contain';
     }
     interface CfAvatarAttributes {
         "name": string;
@@ -29909,7 +30225,7 @@ declare namespace LocalJSX {
         "open": boolean;
     }
     interface CfImageAttributes {
-        "ratio": '16x9' | '4x3' | '3x2' | '1x1' | '21x9';
+        "ratio": Ratio;
         "corners": 'rounded' | 'square';
         "framed": boolean;
         "caption": string;
@@ -29987,6 +30303,11 @@ declare namespace LocalJSX {
         "shape": 'square' | 'line' | 'dot';
         "showValues": boolean;
         "label": string;
+    }
+    interface CfLightboxAttributes {
+        "current": number;
+        "label": string;
+        "trigger": string;
     }
     interface CfLineChartAttributes {
         "skeletonActive": boolean;
@@ -30110,7 +30431,7 @@ declare namespace LocalJSX {
     interface CfModalDialogAttributes {
         "open": boolean;
         "heading": string;
-        "size": Size;
+        "size": Size | 'full';
         "persistent": boolean;
         "alert": boolean;
     }
@@ -31072,6 +31393,7 @@ declare namespace LocalJSX {
         "heading": string;
         "headingLevel": number;
         "description": string;
+        "ratio": Ratio;
         "duration": string;
         "transcript": string;
         "transcriptHref": string;
@@ -31098,12 +31420,14 @@ declare namespace LocalJSX {
         "cf-activity-item": Omit<CfActivityItem, keyof CfActivityItemAttributes> & { [K in keyof CfActivityItem & keyof CfActivityItemAttributes]?: CfActivityItem[K] } & { [K in keyof CfActivityItem & keyof CfActivityItemAttributes as `attr:${K}`]?: CfActivityItemAttributes[K] } & { [K in keyof CfActivityItem & keyof CfActivityItemAttributes as `prop:${K}`]?: CfActivityItem[K] };
         "cf-address-entry": Omit<CfAddressEntry, keyof CfAddressEntryAttributes> & { [K in keyof CfAddressEntry & keyof CfAddressEntryAttributes]?: CfAddressEntry[K] } & { [K in keyof CfAddressEntry & keyof CfAddressEntryAttributes as `attr:${K}`]?: CfAddressEntryAttributes[K] } & { [K in keyof CfAddressEntry & keyof CfAddressEntryAttributes as `prop:${K}`]?: CfAddressEntry[K] };
         "cf-alert-banner": Omit<CfAlertBanner, keyof CfAlertBannerAttributes> & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes]?: CfAlertBanner[K] } & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes as `attr:${K}`]?: CfAlertBannerAttributes[K] } & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes as `prop:${K}`]?: CfAlertBanner[K] };
+        "cf-alluvial-chart": Omit<CfAlluvialChart, keyof CfAlluvialChartAttributes> & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes]?: CfAlluvialChart[K] } & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes as `attr:${K}`]?: CfAlluvialChartAttributes[K] } & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes as `prop:${K}`]?: CfAlluvialChart[K] };
         "cf-app-footer": Omit<CfAppFooter, keyof CfAppFooterAttributes> & { [K in keyof CfAppFooter & keyof CfAppFooterAttributes]?: CfAppFooter[K] } & { [K in keyof CfAppFooter & keyof CfAppFooterAttributes as `attr:${K}`]?: CfAppFooterAttributes[K] } & { [K in keyof CfAppFooter & keyof CfAppFooterAttributes as `prop:${K}`]?: CfAppFooter[K] };
         "cf-app-header": Omit<CfAppHeader, keyof CfAppHeaderAttributes> & { [K in keyof CfAppHeader & keyof CfAppHeaderAttributes]?: CfAppHeader[K] } & { [K in keyof CfAppHeader & keyof CfAppHeaderAttributes as `attr:${K}`]?: CfAppHeaderAttributes[K] } & { [K in keyof CfAppHeader & keyof CfAppHeaderAttributes as `prop:${K}`]?: CfAppHeader[K] };
         "cf-app-shell": Omit<CfAppShell, keyof CfAppShellAttributes> & { [K in keyof CfAppShell & keyof CfAppShellAttributes]?: CfAppShell[K] } & { [K in keyof CfAppShell & keyof CfAppShellAttributes as `attr:${K}`]?: CfAppShellAttributes[K] } & { [K in keyof CfAppShell & keyof CfAppShellAttributes as `prop:${K}`]?: CfAppShell[K] };
         "cf-approval-flow": Omit<CfApprovalFlow, keyof CfApprovalFlowAttributes> & { [K in keyof CfApprovalFlow & keyof CfApprovalFlowAttributes]?: CfApprovalFlow[K] } & { [K in keyof CfApprovalFlow & keyof CfApprovalFlowAttributes as `attr:${K}`]?: CfApprovalFlowAttributes[K] } & { [K in keyof CfApprovalFlow & keyof CfApprovalFlowAttributes as `prop:${K}`]?: CfApprovalFlow[K] };
         "cf-approval-stage": Omit<CfApprovalStage, keyof CfApprovalStageAttributes> & { [K in keyof CfApprovalStage & keyof CfApprovalStageAttributes]?: CfApprovalStage[K] } & { [K in keyof CfApprovalStage & keyof CfApprovalStageAttributes as `attr:${K}`]?: CfApprovalStageAttributes[K] } & { [K in keyof CfApprovalStage & keyof CfApprovalStageAttributes as `prop:${K}`]?: CfApprovalStage[K] };
         "cf-area-chart": Omit<CfAreaChart, keyof CfAreaChartAttributes> & { [K in keyof CfAreaChart & keyof CfAreaChartAttributes]?: CfAreaChart[K] } & { [K in keyof CfAreaChart & keyof CfAreaChartAttributes as `attr:${K}`]?: CfAreaChartAttributes[K] } & { [K in keyof CfAreaChart & keyof CfAreaChartAttributes as `prop:${K}`]?: CfAreaChart[K] };
+        "cf-aspect-ratio": Omit<CfAspectRatio, keyof CfAspectRatioAttributes> & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes]?: CfAspectRatio[K] } & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes as `attr:${K}`]?: CfAspectRatioAttributes[K] } & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes as `prop:${K}`]?: CfAspectRatio[K] };
         "cf-avatar": Omit<CfAvatar, keyof CfAvatarAttributes> & { [K in keyof CfAvatar & keyof CfAvatarAttributes]?: CfAvatar[K] } & { [K in keyof CfAvatar & keyof CfAvatarAttributes as `attr:${K}`]?: CfAvatarAttributes[K] } & { [K in keyof CfAvatar & keyof CfAvatarAttributes as `prop:${K}`]?: CfAvatar[K] };
         "cf-avatar-group": Omit<CfAvatarGroup, keyof CfAvatarGroupAttributes> & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes]?: CfAvatarGroup[K] } & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes as `attr:${K}`]?: CfAvatarGroupAttributes[K] } & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes as `prop:${K}`]?: CfAvatarGroup[K] };
         "cf-back-link": Omit<CfBackLink, keyof CfBackLinkAttributes> & { [K in keyof CfBackLink & keyof CfBackLinkAttributes]?: CfBackLink[K] } & { [K in keyof CfBackLink & keyof CfBackLinkAttributes as `attr:${K}`]?: CfBackLinkAttributes[K] } & { [K in keyof CfBackLink & keyof CfBackLinkAttributes as `prop:${K}`]?: CfBackLink[K] };
@@ -31216,6 +31540,7 @@ declare namespace LocalJSX {
         "cf-key-value-list-row": Omit<CfKeyValueListRow, keyof CfKeyValueListRowAttributes> & { [K in keyof CfKeyValueListRow & keyof CfKeyValueListRowAttributes]?: CfKeyValueListRow[K] } & { [K in keyof CfKeyValueListRow & keyof CfKeyValueListRowAttributes as `attr:${K}`]?: CfKeyValueListRowAttributes[K] } & { [K in keyof CfKeyValueListRow & keyof CfKeyValueListRowAttributes as `prop:${K}`]?: CfKeyValueListRow[K] };
         "cf-language-selector": Omit<CfLanguageSelector, keyof CfLanguageSelectorAttributes> & { [K in keyof CfLanguageSelector & keyof CfLanguageSelectorAttributes]?: CfLanguageSelector[K] } & { [K in keyof CfLanguageSelector & keyof CfLanguageSelectorAttributes as `attr:${K}`]?: CfLanguageSelectorAttributes[K] } & { [K in keyof CfLanguageSelector & keyof CfLanguageSelectorAttributes as `prop:${K}`]?: CfLanguageSelector[K] };
         "cf-legend": Omit<CfLegend, keyof CfLegendAttributes> & { [K in keyof CfLegend & keyof CfLegendAttributes]?: CfLegend[K] } & { [K in keyof CfLegend & keyof CfLegendAttributes as `attr:${K}`]?: CfLegendAttributes[K] } & { [K in keyof CfLegend & keyof CfLegendAttributes as `prop:${K}`]?: CfLegend[K] };
+        "cf-lightbox": Omit<CfLightbox, keyof CfLightboxAttributes> & { [K in keyof CfLightbox & keyof CfLightboxAttributes]?: CfLightbox[K] } & { [K in keyof CfLightbox & keyof CfLightboxAttributes as `attr:${K}`]?: CfLightboxAttributes[K] } & { [K in keyof CfLightbox & keyof CfLightboxAttributes as `prop:${K}`]?: CfLightbox[K] };
         "cf-line-chart": Omit<CfLineChart, keyof CfLineChartAttributes> & { [K in keyof CfLineChart & keyof CfLineChartAttributes]?: CfLineChart[K] } & { [K in keyof CfLineChart & keyof CfLineChartAttributes as `attr:${K}`]?: CfLineChartAttributes[K] } & { [K in keyof CfLineChart & keyof CfLineChartAttributes as `prop:${K}`]?: CfLineChart[K] };
         "cf-link": Omit<CfLink, keyof CfLinkAttributes> & { [K in keyof CfLink & keyof CfLinkAttributes]?: CfLink[K] } & { [K in keyof CfLink & keyof CfLinkAttributes as `attr:${K}`]?: CfLinkAttributes[K] } & { [K in keyof CfLink & keyof CfLinkAttributes as `prop:${K}`]?: CfLink[K] };
         "cf-link-list": Omit<CfLinkList, keyof CfLinkListAttributes> & { [K in keyof CfLinkList & keyof CfLinkListAttributes]?: CfLinkList[K] } & { [K in keyof CfLinkList & keyof CfLinkListAttributes as `attr:${K}`]?: CfLinkListAttributes[K] } & { [K in keyof CfLinkList & keyof CfLinkListAttributes as `prop:${K}`]?: CfLinkList[K] };
@@ -31392,6 +31717,13 @@ declare module "@stencil/core" {
              */
             "cf-alert-banner": LocalJSX.IntrinsicElements["cf-alert-banner"] & JSXBase.HTMLAttributes<HTMLCfAlertBannerElement>;
             /**
+             * A chart that shows how amounts flow from one stage to the next, such as where the budget of a year goes, or how customers move between plans. It is also
+             * known as a Sankey diagram. `data` is a list of flows, [{ from, to, value }]. The stage of each item follows from the flows. For items that are in several
+             * stages, each flow has the number of the `stage` it starts in, from 1.
+             * @fires cf-point-focus - When a flow becomes the active reading, by pointer or keyboard. detail: { index, from, to, value, share }.
+             */
+            "cf-alluvial-chart": LocalJSX.IntrinsicElements["cf-alluvial-chart"] & JSXBase.HTMLAttributes<HTMLCfAlluvialChartElement>;
+            /**
              * The bottom of an application: the brand band, columns of links, the site identifier with the standard
              * links, and a copyright line.
              */
@@ -31434,6 +31766,11 @@ declare module "@stencil/core" {
              * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
              */
             "cf-area-chart": LocalJSX.IntrinsicElements["cf-area-chart"] & JSXBase.HTMLAttributes<HTMLCfAreaChartElement>;
+            /**
+             * A box that keeps its shape at every width, whatever is in it: a map, a frame from another site, a video, or a picture. The page does not move when the
+             * content arrives, because the box has its height from the start. The content fills the box, also when it has a width and a height of its own.
+             */
+            "cf-aspect-ratio": LocalJSX.IntrinsicElements["cf-aspect-ratio"] & JSXBase.HTMLAttributes<HTMLCfAspectRatioElement>;
             /**
              * An avatar is a circle that stands for a person or an account. It shows the photo at `src`, the initials taken from
              * `name`, or a person icon with `neutral`. A photo that does not load gives way to the initials or the icon. A named avatar is an image with the name as its label. Set `decorative` when the name is
@@ -32180,9 +32517,9 @@ declare module "@stencil/core" {
              */
             "cf-image": LocalJSX.IntrinsicElements["cf-image"] & JSXBase.HTMLAttributes<HTMLCfImageElement>;
             /**
-             * A set of small pictures in a grid. A press on one shows it large in a dialog, where the two buttons and the arrow keys go
-             * to the picture before and after it.
-             * @fires cf-picture-change - When another picture is shown large, and when the dialog closes. `detail.current` is the position of the picture, counted from 1, or 0 when none is shown.
+             * A set of small pictures in a grid. A press on one opens it in a lightbox, where the buttons, the arrow keys and a swipe go to the picture before and after
+             * it, and where it can be made larger.
+             * @fires cf-picture-change - When another picture is shown large, and when the lightbox closes. `detail.current` is the position of the picture, counted from 1, or 0 when none is shown.
              */
             "cf-image-gallery": LocalJSX.IntrinsicElements["cf-image-gallery"] & JSXBase.HTMLAttributes<HTMLCfImageGalleryElement>;
             /**
@@ -32261,6 +32598,12 @@ declare module "@stencil/core" {
              * its position. `color` is a palette color name, for a category that is not a chart series.
              */
             "cf-legend": LocalJSX.IntrinsicElements["cf-legend"] & JSXBase.HTMLAttributes<HTMLCfLegendElement>;
+            /**
+             * A lightbox opens anything of a page large over it: a picture, a video, a map, a chart. Each element between its tags is one item, and none of them shows
+             * until the lightbox opens. With more than one item, buttons, the arrow keys and a swipe go to the one before and after. A picture can be made larger.
+             * @fires cf-item-change - When another item shows, and when the lightbox closes. `detail.current` is the position of the item, counted from 1, or 0 when it is closed.
+             */
+            "cf-lightbox": LocalJSX.IntrinsicElements["cf-lightbox"] & JSXBase.HTMLAttributes<HTMLCfLightboxElement>;
             /**
              * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
              * [{ date: '2026-10-01', values: { [key]: number } }], in date order. A series takes the categorical color of its
@@ -33094,7 +33437,7 @@ declare module "@stencil/core" {
              */
             "cf-user-menu": LocalJSX.IntrinsicElements["cf-user-menu"] & JSXBase.HTMLAttributes<HTMLCfUserMenuElement>;
             /**
-             * A video embed shows a video in a 16 by 9 frame, with its title, a short description, and a link to the transcript
+             * A video embed shows a video in a frame that keeps its shape, with its title, a short description, and a link to the transcript
              * under it. The tag loads no video. Without a player, the frame shows a poster with a play mark and the duration.
              * Put an `iframe` or a `video` element between the tags to fill the frame with the player. The player needs its own
              * `title`, because it is a frame.

@@ -1,4 +1,4 @@
-/* Small pictures in a grid. A press on one shows it large in a dialog. */
+/* Small pictures in a grid. A press on one opens it in a lightbox. */
 @layer cf.elements {
   .cf-image-gallery {
     --_thumbnail: 11rem;
@@ -72,37 +72,6 @@
     font-size: var(--cf-type-body-sm-font-size);
     line-height: var(--cf-type-body-sm-line-height);
     overflow-wrap: anywhere;
-  }
-
-  .cf-image-gallery__large {
-    display: flex;
-    flex-direction: column;
-    gap: var(--cf-space-150);
-    margin: 0;
-  }
-
-  /* The box keeps its size from one picture to the next, so the buttons under it do not move. It leaves room for the
-     heading, the caption and the buttons, so the dialog scrolls only in a very low window. */
-  .cf-image-gallery__picture {
-    display: block;
-    inline-size: 100%;
-    aspect-ratio: 3 / 2;
-    max-block-size: max(12rem, calc(100dvh - 21rem));
-    object-fit: contain;
-    border-radius: var(--cf-radius-container);
-    background: var(--cf-color-background-surface-sunken);
-  }
-
-  /* Two lines, so a short caption and a longer one leave the buttons in the same place. */
-  .cf-image-gallery__large .cf-image-gallery__caption {
-    min-block-size: 2lh;
-  }
-
-  .cf-image-gallery__buttons {
-    display: flex;
-    flex: 1;
-    justify-content: space-between;
-    gap: var(--cf-space-150);
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -14,9 +14,10 @@ export const samples: readonly Sample[] = [
     html: '',
   },
   {
-    name: 'Without duration',
+    name: 'Without duration, 4 by 3',
     tag: 'cf-video-embed',
     settings: {
+      ratio: '4x3',
       heading: 'Set up billing alerts',
       description: 'Shown to new project owners. Updated October 2026.',
       transcript: 'Read the transcript of Set up billing alerts',

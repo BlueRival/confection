@@ -1,3 +1,16 @@
+## 0.28.0 - 2026-12-28
+
+- Added: `cf-alluvial-chart`, which shows how amounts flow from one stage to the next.
+- Added: `cf-aspect-ratio`, a box that keeps its shape at every width.
+- Added: `ratio` on `cf-video-embed`.
+- Added: `cf-lightbox`, which opens a picture, a video, a map, a chart or a set of them large over the page.
+- Added: `size="full"` on `cf-modal-dialog`, and `autofocus` for the element that gets the focus first.
+- Changed: the texts `alluvialChart`, `flow`, `shareOfSource` and `unitFlow` are new in the languages. To upgrade: add them to a language of your own.
+- Changed: `ratio` of `cf-image` takes any two numbers, such as `5x2`. To upgrade: the classes `cf-image--4x3`, `cf-image--3x2`, `cf-image--1x1` and `cf-image--21x9` are gone. A page that uses them without the tag sets `aspect-ratio` on `cf-image__frame`.
+- Changed: `cf-image-gallery` opens its pictures in `cf-lightbox`, with zoom, full screen and swipe. To upgrade: the parts `dialog`, `picture`, `previous-button`, `next-button` and `icon` of the gallery are now parts of the lightbox in it.
+- Changed: the texts `zoomIn`, `zoomOut`, `fullScreen` and `exitFullScreen` are new in the languages. To upgrade: add them to a language of your own.
+- Fixed: a second Enter in a multi-step form no longer reloads the page.
+
 ## 0.27.0 - 2026-12-28
 
 - Added: `cf-date-picker` has the setting `autocomplete`. `bday` is for a date of birth.

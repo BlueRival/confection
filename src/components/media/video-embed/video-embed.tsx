@@ -2,17 +2,19 @@
 import { Component, Element, Prop, h } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
 import { Icon } from '../../../shared/icon/icon';
+import { cssRatio } from '../../../shared/ratio';
+import type { Ratio } from '../../../shared/ratio';
 import { SlotWatcher } from '../../../shared/slots';
 
 /**
- * A video embed shows a video in a 16 by 9 frame, with its title, a short description, and a link to the transcript
+ * A video embed shows a video in a frame that keeps its shape, with its title, a short description, and a link to the transcript
  * under it. The tag loads no video. Without a player, the frame shows a poster with a play mark and the duration.
  * Put an `iframe` or a `video` element between the tags to fill the frame with the player. The player needs its own
  * `title`, because it is a frame.
  *
  * @slot - The player: an `iframe` or a `video` element. It covers the poster.
  * @part base - The figure.
- * @part frame - The 16 by 9 area.
+ * @part frame - The box that sets the aspect ratio.
  * @part poster - The region shown when no player is supplied.
  * @part play - The play mark.
  * @part duration - The length of the video.
@@ -44,6 +46,8 @@ export class CfVideoEmbed {
   @Prop({ reflect: true }) headingLevel = 3;
   /** A short description of the video. */
   @Prop() description = '';
+  /** The shape of the frame, as width x height: 16x9, 21x9, 4x3, 3x2, 1x1, 2x3, 3x4, 9x16, or any other two numbers, such as 5x2. */
+  @Prop({ reflect: true }) ratio: Ratio = '16x9';
   /** The length of the video, as the text to show on the poster. */
   @Prop() duration = '';
   /** The text of the link to the transcript. The link is drawn only when this is set. */
@@ -78,7 +82,7 @@ export class CfVideoEmbed {
     const Heading = headingTag(this.headingLevel);
     return (
       <figure part="base" class="cf-video-embed">
-        <div part="frame" class="cf-video-embed__frame">
+        <div part="frame" class="cf-video-embed__frame" style={{ '--_ratio': cssRatio(this.ratio) }}>
           {this.slots.has() ? <slot></slot> : this.renderPoster()}
         </div>
         <figcaption part="caption" class="cf-video-embed__caption">

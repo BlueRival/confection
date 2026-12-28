@@ -16,14 +16,14 @@
 3. Set `label` to say what the pictures are of: "Pictures of the main office".
 4. Use `caption` for what the reader cannot see in the picture, such as the date, the place, or the source. Keep it to 2 lines.
 5. Set `thumbnail` to a smaller file when the pictures are large, so the list loads fast. The large file then loads when the picture opens.
-6. Pick pictures whose subject is near the middle. The list cuts each one to 4:3. The dialog shows all of it.
+6. Pick pictures whose subject is near the middle. The list cuts each one to 4:3. The lightbox shows all of it.
 7. Put the best picture first, and at most about 30 in one gallery.
 
 ## Accessibility
 
 - 1.1.1 Non-text content: the `alt` of a picture is also the name of its button.
-- 2.1.1 Keyboard: each small picture is a button. In the dialog, the Left and Right arrow keys, Home, and End change the picture, and the two buttons do the same.
-- 2.4.3 Focus order: the focus stays on the button that was pressed while the picture changes. When the dialog closes, it goes back to the small picture that opened it.
+- 2.1.1 Keyboard: each small picture is a button. The lightbox has its own keys.
+- 2.4.3 Focus order: when the lightbox closes, the focus goes back to the small picture that opened it.
 - 4.1.3 Status messages: after a move, a screen reader says the position and the `alt` of the new picture.
 - Motion: pictures never change on their own.
 - ARIA pattern: dialog (modal).
@@ -33,4 +33,4 @@
 - `image`: one picture in a frame, with a caption.
 - `card` with `href`: a card that leads to another page.
 - `masonry`: pictures of different heights side by side, each one whole.
-- `modal-dialog`: the dialog the large picture opens in.
+- `lightbox`: shows the large picture. Use it alone for one picture, or for a set of different things.

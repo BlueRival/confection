@@ -8,11 +8,11 @@
     margin: 0;
   }
 
-  /* The frame holds the 16 by 9 area. The player or the poster fills it. */
+  /* The frame keeps its shape. The player or the poster fills it. */
   .cf-video-embed__frame {
     position: relative;
     overflow: hidden;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: var(--_ratio, 16 / 9);
     background: var(--cf-color-background-surface-sunken);
     border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
     border-radius: var(--cf-radius-container);

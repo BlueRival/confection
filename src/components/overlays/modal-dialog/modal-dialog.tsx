@@ -9,7 +9,10 @@ import { canFocus, deepActiveElement } from '../../../shared/focus';
 import { lockScroll, unlockScroll } from '../../../shared/scroll-lock';
 import { resizeObserver } from '../../../shared/observers';
 import type { Size } from '../../../shared/setting-types';
+import { isSlot } from '../../../shared/slots';
 import { targetOf } from '../../../shared/event-target';
+
+const within = (node: Element): readonly Element[] => [node, ...node.querySelectorAll('*')];
 
 /**
  * A window that blocks the page until the user responds. It uses the native dialog element and `showModal()`.
@@ -45,8 +48,8 @@ export class CfModalDialog {
   @Prop({ reflect: true, mutable: true }) open = false;
   /** The heading of the dialog. */
   @Prop() heading = '';
-  /** The width of the window: sm, md, or lg. */
-  @Prop({ reflect: true }) size: Size = 'md';
+  /** The size of the window: sm, md, lg, or full, which leaves only a narrow edge of the page. */
+  @Prop({ reflect: true }) size: Size | 'full' = 'md';
   /** Keeps the dialog open when the user clicks the backdrop. */
   @Prop({ reflect: true }) persistent = false;
   /** Makes the dialog an alert that asks for a decision. */
@@ -161,19 +164,23 @@ export class CfModalDialog {
     this.cfOpen.emit();
   }
 
-  // Focus goes to the first focusable element in the body, or to the heading when the body has none.
+  // Focus goes to the element of the body with `autofocus`, to the first focusable one, or to the heading when the body has none.
   private async moveFocusIn(): Promise<void> {
-    const target = this.focusableIn('slot:not([name])')[0] ?? this.query<HTMLElement>('.cf-modal-dialog__heading');
+    const inBody = this.focusableIn('slot:not([name])');
+    const target = inBody.find((item) => item.matches('[autofocus]')) ?? inBody[0] ?? this.query<HTMLElement>('.cf-modal-dialog__heading');
     if (target) {
       await whenDrawn(target);
       target.focus();
     }
   }
 
-  // The focusable elements assigned to a slot, in document order.
+  // The focusable elements assigned to a slot, in document order. A slot among them, from a component that holds this dialog, gives its own elements.
   private focusableIn(selector: string): HTMLElement[] {
     const slot = this.query<HTMLSlotElement>(selector);
-    return (slot?.assignedElements({ flatten: true }) ?? []).flatMap((node) => [node, ...node.querySelectorAll('*')]).filter(canFocus);
+    return (slot?.assignedElements({ flatten: true }) ?? [])
+      .flatMap(within)
+      .flatMap((node) => (isSlot(node) ? node.assignedElements({ flatten: true }).flatMap(within) : [node]))
+      .filter(canFocus);
   }
 
   // Tab and Shift+Tab wrap inside the dialog, in the order close button, body, footer.

@@ -145,6 +145,7 @@ each spec file.
 | data-display/task-list                       | [elements/components/data-display/task-list.md](elements/components/data-display/task-list.md)                                             |
 | data-display/timeline                        | [elements/components/data-display/timeline.md](elements/components/data-display/timeline.md)                                               |
 | data-display/tree-view                       | [elements/components/data-display/tree-view.md](elements/components/data-display/tree-view.md)                                             |
+| data-visualization/alluvial-chart            | [elements/components/data-visualization/alluvial-chart.md](elements/components/data-visualization/alluvial-chart.md)                       |
 | data-visualization/area-chart                | [elements/components/data-visualization/area-chart.md](elements/components/data-visualization/area-chart.md)                               |
 | data-visualization/bar-chart                 | [elements/components/data-visualization/bar-chart.md](elements/components/data-visualization/bar-chart.md)                                 |
 | data-visualization/bubble-chart              | [elements/components/data-visualization/bubble-chart.md](elements/components/data-visualization/bubble-chart.md)                           |
@@ -254,6 +255,7 @@ each spec file.
 | inputs/time-picker                           | [elements/components/inputs/time-picker.md](elements/components/inputs/time-picker.md)                                                     |
 | inputs/time-range-picker                     | [elements/components/inputs/time-range-picker.md](elements/components/inputs/time-range-picker.md)                                         |
 | inputs/transfer-list                         | [elements/components/inputs/transfer-list.md](elements/components/inputs/transfer-list.md)                                                 |
+| layout-primitives/aspect-ratio               | [elements/components/layout-primitives/aspect-ratio.md](elements/components/layout-primitives/aspect-ratio.md)                             |
 | layout-primitives/carousel                   | [elements/components/layout-primitives/carousel.md](elements/components/layout-primitives/carousel.md)                                     |
 | layout-primitives/cell-grid                  | [elements/components/layout-primitives/cell-grid.md](elements/components/layout-primitives/cell-grid.md)                                   |
 | layout-primitives/cluster                    | [elements/components/layout-primitives/cluster.md](elements/components/layout-primitives/cluster.md)                                       |
@@ -269,6 +271,7 @@ each spec file.
 | media/icon                                   | [elements/components/media/icon.md](elements/components/media/icon.md)                                                                     |
 | media/image                                  | [elements/components/media/image.md](elements/components/media/image.md)                                                                   |
 | media/image-gallery                          | [elements/components/media/image-gallery.md](elements/components/media/image-gallery.md)                                                   |
+| media/lightbox                               | [elements/components/media/lightbox.md](elements/components/media/lightbox.md)                                                             |
 | media/video-embed                            | [elements/components/media/video-embed.md](elements/components/media/video-embed.md)                                                       |
 | navigation/app-footer                        | [elements/components/navigation/app-footer.md](elements/components/navigation/app-footer.md)                                               |
 | navigation/app-header                        | [elements/components/navigation/app-header.md](elements/components/navigation/app-header.md)                                               |

@@ -1,0 +1,20 @@
+@layer cf.elements {
+  .cf-aspect-ratio {
+    overflow: hidden;
+    aspect-ratio: var(--_ratio);
+  }
+
+  /* The base rule `height: auto` for img, svg, and video comes from the page and beats a normal rule of the shadow root, so the height is important. */
+  .cf-aspect-ratio ::slotted(*) {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: 100% !important;
+    border: 0;
+    object-fit: cover;
+  }
+
+  .cf-aspect-ratio--contain ::slotted(*) {
+    object-fit: contain;
+  }
+}
