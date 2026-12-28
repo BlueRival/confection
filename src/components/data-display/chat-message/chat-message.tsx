@@ -65,7 +65,7 @@ export class CfChatMessage {
   private renderHeader(): VNode {
     const hidden = this.continued ? 'cf-visually-hidden-text' : undefined;
     return (
-      <div part="header" id="header" class={`cf-chat-message__header ${hidden ?? ''}`.trim()}>
+      <div part="header" class={`cf-chat-message__header ${hidden ?? ''}`.trim()}>
         <span part="author" class={this.own ? 'cf-visually-hidden-text' : 'cf-chat-message__author'}>
           {this.name()}
         </span>{' '}
@@ -120,7 +120,7 @@ export class CfChatMessage {
         part="base"
         class={{ 'cf-chat-message': true, 'cf-chat-message--own': this.own, 'cf-chat-message--continued': this.continued }}
         role="article"
-        aria-labelledby="header"
+        aria-label={[this.name(), this.time].filter(Boolean).join(' ') || undefined}
         aria-busy={isWriting ? 'true' : undefined}
       >
         {this.slots.has('avatar') ? (

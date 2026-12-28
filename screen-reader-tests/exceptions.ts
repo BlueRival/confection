@@ -5,7 +5,6 @@
 export const SAYS_NOTHING: Readonly<Record<string, string>> = {
   'alert-banner: Warning that is announced': 'an alert is said when it appears, not when the page is read',
   'avatar: Small, account with no known name': 'the sample gives no name',
-  'callout: Error with a list of links': 'an alert is said when it appears, not when the page is read',
   'cell-grid: Five rows by six columns': 'the sample gives no label',
   'form-layout: A field that does not fit starts the next line, and the order stays': 'an empty field is said when it has the focus',
   'form-layout: Two columns, with fields that take both': 'an empty field is said when it has the focus',
@@ -20,6 +19,8 @@ export const SAYS_NOTHING: Readonly<Record<string, string>> = {
 const REGION = 'Orca leaves out the name of a region or a navigation that comes right after a link or a button';
 const FRAME = 'Orca reads what is in a frame and leaves out its title; the title is said when the focus comes into the frame';
 const CLOSE = 'Orca leaves out a button with only an icon at the end of a message; the button is said when it has the focus';
+const LOG = 'Orca leaves out the name of a log; the name is said when the focus comes into it (walks.ts)';
+const COPY = 'Orca leaves out a button that comes right before a region; the button is said when it has the focus (walks.ts)';
 const NUMBER = 'the number is drawn by the style, and Orca reads the steps in order without it';
 
 /** The parts that are not said, each as the start of `element: sample: role "name"`. */
@@ -32,6 +33,12 @@ export const PASSED_OVER: Readonly<Record<string, string>> = {
   'app-shell: Internal tool, light and compact, no navigation: region "Site identifier"': REGION,
   'app-shell: With a supporting pane: region "Site identifier"': REGION,
   'aspect-ratio: A frame of another page, 21 by 9: Iframe "Opening hours"': FRAME,
+  'callout: The other types: StaticText "Key finding"': REGION,
+  'callout: The other types: note "Key finding"': REGION,
+  'chat: A message that was not sent: log "Conversation with the warehouse"': LOG,
+  'chat: Two people: log "Conversation with Mara Lind"': LOG,
+  'chat: With an assistant: button "Copy"': COPY,
+  'chat: With an assistant: log "Conversation with the assistant"': LOG,
   'code-block: File with a name: region "Code of settings.json"': REGION,
   'comparison-slide: Three options: region "Comparison of the options"': REGION,
   'comparison-slide: Two options, no recommendation line: region "Comparison of the options"': REGION,
@@ -41,7 +48,6 @@ export const PASSED_OVER: Readonly<Record<string, string>> = {
     'Orca leaves out an article of which the only text is also its name',
   'page-footer-block: Four link groups with a legal line: region "Site identifier"': REGION,
   'page-footer-block: Two link groups: region "Site identifier"': REGION,
-  'popover: Open': 'Orca leaves out an open dialog that is not modal; the dialog and its controls are said when they have the focus',
   'ring-progress: Servers patched, large: StaticText "87.9%"': 'Orca says a whole number: 87 percent',
   'table-of-contents: Contents of a printed report, with the page of each section: region "Report, page 2 of 3"': REGION,
   'toast: Error message: button "Close"': CLOSE,

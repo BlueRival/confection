@@ -36,6 +36,8 @@ const TREE = [
 ];
 const TABS = '<cf-tabs-panel label="Overview">A summary.</cf-tabs-panel><cf-tabs-panel label="Activity">Recent changes.</cf-tabs-panel>';
 const DIALOG = '<cf-text-input label="Amount"></cf-text-input><cf-button slot="footer">Save alert</cf-button>';
+const CHAT =
+  '<cf-chat-message author="Mara Lind" time="9:41 AM">This one:<cf-code-block language="sql" code="select 1"></cf-code-block></cf-chat-message>';
 
 export const WALKS: readonly Walk[] = [
   walk('a button', 'button', { variant: 'primary' }, 'Submit request', [{ does: 'Tab', says: ['Submit request', 'button'] }]),
@@ -98,5 +100,9 @@ export const WALKS: readonly Walk[] = [
   walk('a checkbox group', 'checkbox-group', { label: 'Which alerts?', options: PLACES, value: ['test'] }, '', [
     { does: 'Tab', says: ['Which alerts?', 'Test', 'check box checked'] },
     { does: 'Tab', says: ['Production', 'check box not checked'] },
+  ]),
+  walk('a chat', 'chat', { label: 'Conversation with Mara Lind' }, CHAT, [
+    { does: 'Tab', says: ['Conversation with Mara Lind'] },
+    { does: 'Tab', says: ['Copy', 'button'] },
   ]),
 ];

@@ -12,8 +12,8 @@ describe('a chat message', () => {
   it('is named by its author and time, also where it does not show them', async () => {
     const host = await mountMessage({ author: 'Mara', time: '9:41 AM', datetime: '2026-10-30T09:41', continued: true });
     const base = inside(host, '[role="article"]');
-    const header = inside(host, `#${base.getAttribute('aria-labelledby') ?? ''}`);
-    expect([header.textContent, header.classList.contains('cf-visually-hidden-text')]).toEqual(['Mara 9:41 AM', true]);
+    const header = inside(host, '[part="header"]');
+    expect([base.getAttribute('aria-label'), header.classList.contains('cf-visually-hidden-text')]).toEqual(['Mara 9:41 AM', true]);
     expect(inside(host, 'time').getAttribute('datetime')).toBe('2026-10-30T09:41');
     expect(textsOf(await mountMessage({ own: true }), '[part="author"]')).toEqual(['You']);
   });
