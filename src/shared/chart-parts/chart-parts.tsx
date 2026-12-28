@@ -28,7 +28,7 @@ export {
   spreadLabels,
 } from './chart-parts.labels';
 export { axisLabels, categoryAxis, categoryText, dateAxisLabels, endLabel, gridIndex } from './chart-parts.axis';
-export { referenceLabelAt, labelBoxes, referenceLine } from './chart-parts.reference';
+export { referenceLabelAt, labelBoxes, referenceLine, verticalLabelAt } from './chart-parts.reference';
 export { annotationPlace, annotationSpot, chartAnnotation } from './chart-parts.annotation';
 export { SIDE_GAP, shareText, sideColumns, sideName, sideValue } from './chart-parts.sides';
 export { CIRCLE_HEIGHTS, circleOf, circleRings, circleTexts, nearestSpoke, spokeUnder } from './chart-parts.circle';

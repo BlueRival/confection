@@ -6,11 +6,11 @@
 
 ## When not to use
 
-- Each category has one value: use `horizontal-bar-chart`.
+- Each category has one value: use `bar-chart`.
 - The reader needs to see how many values fall in each part of the range: use `histogram`.
 - The 2 values are a start and an end date: use `gantt-chart`.
 - The 2 values are steps of a running total: use `waterfall-chart`.
-- The 2 values are separate measures that each need a name: use `grouped-bar-chart`.
+- The 2 values are separate measures that each need a name: use `bar-chart` with several series.
 
 ## Content rules
 
@@ -43,6 +43,5 @@
 
 - `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
 - `chart-axis`, `chart-tooltip`: the parts it reuses.
-- `horizontal-bar-chart`: one value for each category.
+- `bar-chart`: one value for each category, or 2 or more named values.
 - `histogram`: how many values fall in each part of a range.
-- `grouped-bar-chart`: 2 or more named values for each category.

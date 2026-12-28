@@ -7,9 +7,9 @@
 ## When not to use
 
 - The levels are steps that people go through and leave: use `funnel-chart`.
-- The parts have no order: use `donut-chart` or `proportion-bar`.
-- The reader must compare close values: use `horizontal-bar-chart`. Areas show large differences only.
-- A level in the middle is larger than the one under it: use `horizontal-bar-chart`.
+- The parts have no order: use `pie-chart` or `proportion-bar`.
+- The reader must compare close values: use `bar-chart` with horizontal bars. Areas show large differences only.
+- A level in the middle is larger than the one under it: use `bar-chart` with horizontal bars.
 - The order has no numbers: use a list.
 
 ## Content rules
@@ -43,5 +43,5 @@
 - `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
 - `chart-axis`, `chart-tooltip`: the parts it reuses.
 - `funnel-chart`: how many remain at each step of a process.
-- `donut-chart`: parts of a whole that have no order.
+- `pie-chart`: parts of a whole that have no order.
 - `proportion-bar`: parts of a whole in one line.

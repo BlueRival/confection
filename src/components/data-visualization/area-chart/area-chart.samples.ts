@@ -6,56 +6,65 @@ const SPEND = Array.from({ length: 30 }, (_, i) => ({
   date: day(i + 1),
   values: { spend: Math.round(2230 + 6 * i + (WAVE.at(i % WAVE.length) ?? 0) * 2) },
 }));
-const STORED = Array.from({ length: 30 }, (_, i) => ({
+const SERVICES = [
+  { key: 'compute', label: 'Compute' },
+  { key: 'analytics', label: 'Analytics' },
+  { key: 'storage', label: 'Storage' },
+  { key: 'network', label: 'Networking' },
+];
+const BY_SERVICE = Array.from({ length: 30 }, (_, i) => ({
   date: day(i + 1),
-  values: { tb: Math.round((412 + 3.2 * i + (WAVE.at((i + 5) % WAVE.length) ?? 0) / 40) * 10) / 10 },
+  values: {
+    compute: Math.round(980 + 7 * i + (WAVE.at(i % WAVE.length) ?? 0)),
+    analytics: Math.round(360 + 5 * i + (WAVE.at((i + 9) % WAVE.length) ?? 0) / 2),
+    storage: Math.round(340 + 2 * i + (WAVE.at((i + 4) % WAVE.length) ?? 0) / 3),
+    network: Math.round(190 + (WAVE.at((i + 7) % WAVE.length) ?? 0) / 4),
+  },
 }));
-// October 17, 2026 is a Saturday, so the first two days of each week of this data are the weekend.
-const SESSIONS = Array.from({ length: 14 }, (_, i) => ({
-  date: day(i + 17),
-  values: { sessions: Math.round(5200 + (WAVE.at(i % WAVE.length) ?? 0) * 10 - (i % 7 < 2 ? 2600 : 0)) },
+const GAP = Array.from({ length: 12 }, (_, i) => ({
+  date: day(i + 1),
+  values: { compute: 1000 + 12 * i, analytics: i === 5 ? null : 380 + 6 * i, storage: 340 + 2 * i },
 }));
 
 export const samples: readonly Sample[] = [
   {
-    name: 'Daily spend with a budget line',
+    name: 'One series with a budget line and a note, small',
     tag: 'cf-area-chart',
     settings: {
       label: 'Daily spend, October 2026',
       format: 'currency',
       series: [{ key: 'spend', label: 'Storefront', slot: 1 }],
       data: SPEND,
+      size: 'sm',
+      annotations: [{ date: day(20), series: 'spend', text: 'Autumn sale' }],
       reference: { value: 2600, label: 'Daily budget' },
       summary: 'Storefront spent between $2,166 and $2,480 a day and stayed under the $2,600 daily budget.',
     },
     html: '',
   },
   {
-    name: 'Stored data that only grows, large',
+    name: 'Stacked area chart: daily spend by service',
     tag: 'cf-area-chart',
     settings: {
-      label: 'Records data lake size, October 2026',
-      format: 'number',
-      unit: 'TB',
-      size: 'lg',
-      series: [{ key: 'tb', label: 'Stored data', slot: 2 }],
-      data: STORED,
-      annotations: [{ date: day(20), series: 'tb', text: 'New archive' }],
-      summary: 'The records data lake grew every day of October 2026, from 411 TB to 506 TB.',
+      label: 'Daily spend by service, October 2026',
+      format: 'currency',
+      series: SERVICES,
+      data: BY_SERVICE,
+      summary: 'Compute is the largest service every day and total spend rises through October.',
     },
     html: '',
   },
   {
-    name: 'Weekly pattern, small, no table',
+    name: 'Stacked area chart with a missing value and a budget line, large',
     tag: 'cf-area-chart',
     settings: {
-      label: 'Signed-in sessions, last 14 days',
-      format: 'number',
-      size: 'sm',
-      hideTable: true,
-      series: [{ key: 'sessions', label: 'Sessions', slot: 3 }],
-      data: SESSIONS,
-      summary: 'Sessions drop by about half on Saturdays and Sundays.',
+      label: 'Daily spend by service, October 2026',
+      format: 'currency',
+      size: 'lg',
+      series: SERVICES.slice(0, 3),
+      data: GAP,
+      reference: { value: 2200, label: 'Daily budget' },
+      summary: 'No day passed the daily budget of $2,200. Analytics has no value on October 6.',
     },
     html: '',
   },

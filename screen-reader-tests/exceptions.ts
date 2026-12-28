@@ -10,7 +10,6 @@ export const SAYS_NOTHING: Readonly<Record<string, string>> = {
   'error-callout: Single problem with a link': 'an alert is said when it appears, not when the page is read',
   'form-layout: A field that does not fit starts the next line, and the order stays': 'an empty field is said when it has the focus',
   'form-layout: Two columns, with fields that take both': 'an empty field is said when it has the focus',
-  'percent-sparkline: MFA sign-ins, decorative': 'decoration',
   'pull-quote: Centered': 'hidden on purpose: it repeats a sentence of the article',
   'pull-quote: With name and role': 'hidden on purpose: it repeats a sentence of the article',
   'pull-quote: Without attribution': 'hidden on purpose: it repeats a sentence of the article',

@@ -1,9 +1,0 @@
-:host {
-  display: inline-block;
-  container-type: normal !important;
-}
-
-:host([size="lg"]) {
-  inline-size: 12em;
-  block-size: 3em;
-}

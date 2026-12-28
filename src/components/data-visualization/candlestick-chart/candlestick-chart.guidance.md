@@ -8,7 +8,7 @@
 
 - The reader needs only the trend: use `line-chart` with the last value of each period.
 - There are only a low and a high value: use `range-bar-chart`.
-- Each period has one value: use `column-chart`.
+- Each period has one value: use `bar-chart`.
 - The chart shows how often values occur: use `histogram`.
 - There are more than about 40 periods: group them into longer periods, such as weeks in place of days.
 
@@ -45,4 +45,4 @@
 - `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
 - `line-chart`: the trend of one value over time.
 - `range-bar-chart`: a low and a high value for each category.
-- `column-chart`: one value for each period.
+- `bar-chart`: one value for each period.

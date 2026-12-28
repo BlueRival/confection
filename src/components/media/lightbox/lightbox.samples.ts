@@ -19,7 +19,7 @@ export const samples: readonly Sample[] = [
     name: 'One chart, open',
     tag: 'cf-lightbox',
     settings: { label: 'Requests by month', current: 1 },
-    html: '<cf-column-chart label="Requests by month, January to June 2026" size="lg" data-inner="requests" data-caption="Requests rose by a third from January to June."></cf-column-chart>',
+    html: '<cf-bar-chart label="Requests by month, January to June 2026" size="lg" data-inner="requests" data-caption="Requests rose by a third from January to June."></cf-bar-chart>',
     inner: {
       requests: {
         data: [

@@ -78,16 +78,16 @@ const card = (heading: string, takeaway: string, chart: string, id: string, eyeb
 const item = (body: string, wide = false): string => `<cf-chart-page-item${wide ? ' wide' : ''}>${body}</cf-chart-page-item>`;
 const menus = (...ids: string[]): Record<string, SampleValue> => Object.fromEntries(ids.map((id) => [`${id}-menu`, { items: ACTIONS }]));
 
-const lineChart = (name: string, area = false): string =>
-  `<cf-line-chart data-inner="${name}" label="Daily spend, October 2026" format="currency"${area ? ' area' : ''} summary="Spend rose slowly through October and stayed under the daily budget."></cf-line-chart>`;
+const trend = (tag: 'cf-line-chart' | 'cf-area-chart', name: string): string =>
+  `<${tag} data-inner="${name}" label="Daily spend, October 2026" format="currency" summary="Spend rose slowly through October and stayed under the daily budget."></${tag}>`;
 const hbar = (name: string): string =>
-  `<cf-horizontal-bar-chart data-inner="${name}" label="Spend by service" format="currency" category-label="Service" value-label="Spend, last 30 days" summary="Compute is the largest service."></cf-horizontal-bar-chart>`;
+  `<cf-bar-chart orientation="horizontal" sort="value" data-inner="${name}" label="Spend by service" format="currency" category-label="Service" value-label="Spend, last 30 days" summary="Compute is the largest service."></cf-bar-chart>`;
 const donut = (name: string): string =>
-  `<cf-donut-chart data-inner="${name}" label="Spend by environment" center-label="Spend" format="currency" category-label="Environment" value-label="Spend" summary="Production is the largest environment of 3."></cf-donut-chart>`;
+  `<cf-pie-chart donut data-inner="${name}" label="Spend by environment" center-label="Spend" format="currency" category-label="Environment" value-label="Spend" summary="Production is the largest environment of 3."></cf-pie-chart>`;
 const bar = (name: string): string =>
   `<cf-bar-chart data-inner="${name}" label="Open findings by severity" category-label="Severity" value-label="Open findings" summary="Low severity findings are the most common."></cf-bar-chart>`;
 const stacked = (name: string): string =>
-  `<cf-stacked-bar-chart data-inner="${name}" label="Spend by team and service" format="currency" category-label="Team" summary="Compute and analytics are the two largest services for every team."></cf-stacked-bar-chart>`;
+  `<cf-bar-chart orientation="horizontal" stacked sort="value" data-inner="${name}" label="Spend by team and service" format="currency" category-label="Team" summary="Compute and analytics are the two largest services for every team."></cf-bar-chart>`;
 
 export const samples: readonly Sample[] = [
   {
@@ -102,7 +102,7 @@ export const samples: readonly Sample[] = [
     html: [
       select('period', 'Period', 'The last day is October 30, 2026.'),
       select('team', 'Team'),
-      item(card('Daily spend compared with the budget', 'Daily spend stayed under the daily budget.', lineChart('daily'), 'a'), true),
+      item(card('Daily spend compared with the budget', 'Daily spend stayed under the daily budget.', trend('cf-line-chart', 'daily'), 'a'), true),
       item(card('Spend by service', 'Compute is the largest service.', hbar('service'), 'b')),
       item(card('Spend by environment', 'Production is 61 percent of spend.', donut('environment'), 'c')),
       item(card('Open findings by severity', '3 critical findings need a fix by November 6, 2026.', bar('findings'), 'd', 'As of October 30, 2026')),
@@ -124,7 +124,7 @@ export const samples: readonly Sample[] = [
     tag: 'cf-chart-page',
     settings: { heading: 'Spend by environment', headingLevel: 2, statement: 'September 2026, production and test' },
     html: [
-      item(card('Storefront spend', 'Storefront spend grew 6 percent.', lineChart('single', true), 'f', 'October 2026')),
+      item(card('Storefront spend', 'Storefront spend grew 6 percent.', trend('cf-area-chart', 'single'), 'f', 'October 2026')),
       item(card('Spend by environment', 'Test is a fifth of spend.', donut('split'), 'g', 'September 2026')),
     ].join(''),
     inner: {

@@ -26,7 +26,7 @@ Parts of a country that lie far from the rest, such as Alaska and Hawaii, stand 
 
 ## When not to use
 
-- Comparing exact values or ranking places: use `horizontal-bar-chart`.
+- Comparing exact values or ranking places: use `bar-chart` with horizontal bars.
 - The US states when small ones matter as much as large ones: use `choropleth-map`, which gives each state a tile of the same size.
 - Counts that only follow how many people live in a place. Show a rate, such as orders for each 1,000 people.
 - Finding a way, measuring a distance, or a map with streets. The outlines are simplified.
@@ -52,6 +52,6 @@ Parts of a country that lie far from the rest, such as Alaska and Hawaii, stand 
 ## Related items
 
 - `choropleth-map`: the US states as equal tiles.
-- `horizontal-bar-chart`: ranking places.
+- `bar-chart`: ranking places.
 - `chart-with-table-fallback`: the rules for the summary and the data table.
 - `chart-axis`, `chart-tooltip`, `legend`, `back-link`: the parts it reuses.

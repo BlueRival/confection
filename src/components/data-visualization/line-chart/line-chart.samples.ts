@@ -11,7 +11,23 @@ const THREE = Array.from({ length: 30 }, (_, i) => ({
   date: day(i + 1),
   values: { storefront: STOREFRONT.at(i) ?? 0, booking: BOOKING.at(i) ?? 0, records: RECORDS.at(i) ?? 0 },
 }));
-const ONE = Array.from({ length: 30 }, (_, i) => ({ date: day(i + 1), values: { storefront: STOREFRONT.at(i) ?? 0 } }));
+const TEAMS = [
+  { key: 'records', label: 'Records team', start: 22, rise: 2.1 },
+  { key: 'orders', label: 'Orders', start: 18, rise: 2.4 },
+  { key: 'storefront', label: 'Storefront', start: 34, rise: 1.7 },
+  { key: 'booking', label: 'Booking', start: 9, rise: 2.6 },
+  { key: 'platform', label: 'Platform', start: 38, rise: 1.4 },
+  { key: 'archive', label: 'Archive', start: 6, rise: 2.9 },
+];
+const PATCHED = Array.from({ length: 30 }, (_, i) => ({
+  date: day(i + 1),
+  values: Object.fromEntries(
+    TEAMS.map(({ key, start, rise }, k) => [
+      key,
+      Math.min(99.5, Math.round((start + rise * i + (WAVE.at((i + 3 * k) % WAVE.length) ?? 0) / 12) * 10) / 10),
+    ]),
+  ),
+}));
 const GAP = Array.from({ length: 30 }, (_, i) => ({
   date: day(i + 1),
   values: { storefront: STOREFRONT.at(i) ?? 0, booking: i >= 12 && i <= 14 ? null : (BOOKING.at(i) ?? 0) },
@@ -19,7 +35,7 @@ const GAP = Array.from({ length: 30 }, (_, i) => ({
 
 export const samples: readonly Sample[] = [
   {
-    name: 'Three projects with a budget line',
+    name: 'Three series with a budget line',
     tag: 'cf-line-chart',
     settings: {
       label: 'Daily spend, October 2026',
@@ -36,32 +52,33 @@ export const samples: readonly Sample[] = [
     html: '',
   },
   {
-    name: 'One project as an area, large',
+    name: 'Six series, each in a small chart of its own',
+    tag: 'cf-line-chart',
+    settings: {
+      label: 'Servers patched, October 2026',
+      format: 'percent',
+      size: 'sm',
+      min: 0,
+      max: 100,
+      series: TEAMS.map(({ key, label }) => ({ key, label })),
+      data: PATCHED,
+      summary: 'Every team patched more servers through October. Archive started lowest and rose fastest.',
+    },
+    html: '',
+  },
+  {
+    name: 'A gap in the data, and a note, large',
     tag: 'cf-line-chart',
     settings: {
       label: 'Daily spend, October 2026',
       format: 'currency',
       size: 'lg',
-      area: true,
-      series: [{ key: 'storefront', label: 'Storefront' }],
-      data: ONE,
-      summary: 'Storefront spend rose slowly through October.',
-    },
-    html: '',
-  },
-  {
-    name: 'With a gap in the data, small',
-    tag: 'cf-line-chart',
-    settings: {
-      label: 'Daily spend, October 2026',
-      format: 'currency',
-      size: 'sm',
       series: [
         { key: 'storefront', label: 'Storefront' },
         { key: 'booking', label: 'Booking', slot: 3 },
       ],
       data: GAP,
-      annotations: [{ date: day(10), series: 'booking', text: 'Booking was closed' }],
+      annotations: [{ date: day(12), series: 'booking', text: 'Booking was closed' }],
       summary: 'Booking has no data from October 13 to 15.',
     },
     html: '',

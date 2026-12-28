@@ -1,7 +1,7 @@
-import type { ChartPoint } from '../chart.helpers';
+import type { ChartPoint } from '../../../shared/chart.helpers';
 
 // One part of the whole: its name, its value, its categorical color (or the neutral "other"), and its share of the total in percent.
-export interface DonutPart extends ChartPoint {
+export interface PiePart extends ChartPoint {
   label: string;
   value: number;
   color: number | string;

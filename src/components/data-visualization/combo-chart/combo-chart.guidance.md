@@ -8,8 +8,8 @@
 
 - The values have different units, such as dollars and a count. A combo chart has 1 value axis, so show 2 charts.
 - The reader needs only a trend: use `line-chart`.
-- The reader needs only bars: use `column-chart`.
-- Each bar splits into parts of a whole: use `stacked-column-chart`.
+- The reader needs only bars: use `bar-chart`.
+- Each bar splits into parts of a whole: use `bar-chart` with `stacked`.
 - The chart shows weekly counts with a rolling average: use `throughput-chart`.
 
 ## Content rules
@@ -37,7 +37,6 @@
 
 - `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
 - `line-chart`: lines only.
-- `column-chart`: bars only.
-- `stacked-column-chart`: parts of a whole.
+- `bar-chart`: bars only, also with `stacked` for parts of a whole.
 - `throughput-chart`: weekly counts with a rolling average.
 - `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.

@@ -11,6 +11,12 @@ export function endMarks(cx: number, cy: number, slot: number): VNode {
   );
 }
 
+// A level line across the whole drawing: an end of a fixed scale, or the target.
+export function levelMark(w: number, y: number, name: 'scale' | 'target'): VNode {
+  const at = Math.round(y) + 0.5;
+  return <line class={`cf-sparkline__${name}`} x1="0" x2={w} y1={at} y2={at}></line>;
+}
+
 // The area under the line, closed down to `floor` at the last and first points, and the line itself.
 export function lineMarks({
   d,

@@ -6,9 +6,9 @@
 
 ## When not to use
 
-- The categories are not a cycle: use `multi-series-line-chart`, or `radar-chart` for a profile of 3 to 6 measures.
+- The categories are not a cycle: use `line-chart`, or `radar-chart` for a profile of 3 to 6 measures.
 - There is one cycle, and no value is below zero: use `radial-bar-chart`.
-- The reader must read exact changes from one part to the next: use `multi-series-line-chart`. A slope is harder to judge around a circle than on a straight line.
+- The reader must read exact changes from one part to the next: use `line-chart`. A slope is harder to judge around a circle than on a straight line.
 - There are more than 3 cycles: use `heatmap`, with one row for each cycle.
 
 ## Content rules
@@ -43,5 +43,5 @@
 - `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
 - `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
 - `radial-bar-chart`: the values of one cycle.
-- `multi-series-line-chart`: the same lines on a straight axis, for exact changes.
+- `line-chart`: the same lines on a straight axis, for exact changes.
 - `radar-chart`: a profile of 3 to 6 measures that are not a cycle.

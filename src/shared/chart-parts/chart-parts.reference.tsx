@@ -129,6 +129,38 @@ function horizontalLine({ at, from, to, label = '', variant = 'target', avoid = 
   );
 }
 
+export interface VerticalLabel {
+  x: number;
+  y: number;
+  anchor: Anchor;
+  box: Box;
+}
+
+/**
+ * Where the label of a vertical reference line at x `at` goes: above the top of the line, `from`, right of it, or left of it when only that side is inside `bounds`
+ * and clear of the boxes in `taken`.
+ */
+export function verticalLabelAt({
+  at,
+  from,
+  label = '',
+  bounds = [-Infinity, Infinity],
+  taken = [],
+}: Pick<ReferenceLineOptions, 'at' | 'from' | 'label' | 'bounds' | 'taken'>): VerticalLabel {
+  const [min, max] = bounds;
+  const pos = Math.round(at) + 0.5;
+  const width = textWidth(label);
+  const y = from - 8;
+  const placeAt = (anchor: Anchor): VerticalLabel => {
+    const x = anchor === 'end' ? pos - 6 : pos + 6;
+    return { x, y, anchor, box: labelBox({ x, y, text: label, anchor }) };
+  };
+  const [start, end] = [placeAt('start'), placeAt('end')];
+  const fits = ({ anchor, x, box }: VerticalLabel): boolean =>
+    (anchor === 'end' ? x - width >= min : x + width <= max) && !taken.some((other) => boxesTouch(box, other));
+  return [start, end].find(fits) ?? (pos + 6 + width > max ? end : start);
+}
+
 // The vertical line and its label, or its chip when the variant is today.
 function verticalLine({ at, from, to, label = '', variant = 'target', bounds, taken = [] }: ReferenceLineOptions): VNode {
   const lineCls = `cf-reference-line__line cf-reference-line__line--${variant}`;
@@ -148,19 +180,12 @@ function verticalLine({ at, from, to, label = '', variant = 'target', bounds, ta
       </g>
     );
   }
-  const w = textWidth(label);
-  const y = from - 8;
-  const sideAt = (anchor: Anchor): { anchor: Anchor; x: number } => ({ anchor, x: anchor === 'end' ? pos - 6 : pos + 6 });
-  const start = sideAt('start');
-  const end = sideAt('end');
-  const fits = ({ anchor, x }: { anchor: Anchor; x: number }): boolean =>
-    (anchor === 'end' ? x - w >= min : x + w <= max) && !taken.some((box) => boxesTouch(labelBox({ x, y, text: label, anchor }), box));
-  const side = [start, end].find(fits) ?? (pos + 6 + w > max ? end : start);
+  const place = verticalLabelAt({ at, from, label, bounds, taken });
   return (
     <g class="cf-reference-line" part="reference-line">
       {pieces}
       {label ? (
-        <text class="cf-reference-line__label" x={side.x} y={y} text-anchor={side.anchor}>
+        <text class="cf-reference-line__label" x={place.x} y={place.y} text-anchor={place.anchor}>
           {label}
         </text>
       ) : null}

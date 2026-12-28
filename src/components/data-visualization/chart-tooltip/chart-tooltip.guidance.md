@@ -9,7 +9,7 @@ There is nothing to do. The chart makes the tooltip, places it beside the mark a
 - With a pointer: move over the chart.
 - With a keyboard: press Tab to reach the chart, then the arrow keys. Home and End go to the first and the last mark. Escape hides the tooltip.
 - `format` sets how the value is written: `number`, `currency` or `percent`. `unit` adds a word after it, such as "ms". The axis, the tooltip and the table use the same format. A scatter plot has `xFormat` and `xUnit` for its horizontal axis.
-- The charts without a tooltip are `mini-bars`, `percent-sparkline`, `ring-progress` and `sparkline`. They stand beside the number that they show.
+- The charts without a tooltip are `mini-bars`, `ring-progress`, and `sparkline`. They stand beside the number that they show.
 - `echart` takes the tooltip settings of ECharts in its `option`.
 
 ### With a chart from elsewhere

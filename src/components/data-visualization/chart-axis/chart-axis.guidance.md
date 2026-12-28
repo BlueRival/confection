@@ -1,11 +1,11 @@
 ## When to use
 
-- Every chart with a scale uses the axis parts: `bar-chart`, `horizontal-bar-chart`, `column-chart`, `stacked-bar-chart`, and `line-chart`.
+- Every chart with a scale uses the axis parts: `bar-chart` and `line-chart`.
 - The same parts set the plot frame, the focus ring, the hover tint, and the summary line of every chart.
 
 ## When not to use
 
-- A chart without a scale, such as `donut-chart` and `sparkline`, uses only the frame, the summary, and the tooltip.
+- A chart without a scale, such as `pie-chart` and `sparkline`, uses only the frame, the summary, and the tooltip.
 - Do not use these parts outside a chart. A table of figures uses `data-table`.
 
 ## Content rules
@@ -26,5 +26,5 @@
 
 ## Related items
 
-- `bar-chart`, `horizontal-bar-chart`, `column-chart`, `stacked-bar-chart`, `line-chart`: use the axis.
+- `bar-chart`, `line-chart`: use the axis.
 - `chart-tooltip`: the panel that shows a value.

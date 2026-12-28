@@ -1,3 +1,4 @@
+import { linearScale } from '../../../shared/chart.helpers';
 import type { SparkValue } from './sparkline.types';
 
 // Room around the line for the end dot and its ring, in px.
@@ -22,4 +23,20 @@ export function linePath(values: readonly SparkValue[], x: (i: number) => number
       return step;
     })
     .join('');
+}
+
+// The height of a value in the drawing, `plotH` px tall. `min` and `max` fix the ends of the scale, and a value past a fixed end is drawn at that end. An end that is
+// not fixed is the lowest or highest of the values and the target. Equal values are drawn at mid height.
+export function heightOf(
+  values: readonly number[],
+  { min, max, target, plotH }: { min?: number; max?: number; target?: number; plotH: number },
+): (v: number) => number {
+  const all = target === undefined ? values : [...values, target];
+  const lo = min ?? Math.min(...all);
+  const hi = max ?? Math.max(...all);
+  if (hi <= lo) {
+    return () => plotH / 2;
+  }
+  const scale = linearScale([lo, hi], [plotH - PAD, PAD]);
+  return (v) => scale(Math.min(hi, Math.max(lo, v)));
 }

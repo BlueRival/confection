@@ -6,9 +6,9 @@
 
 ## When not to use
 
-- The values are all positive: use `bar-chart` or `horizontal-bar-chart`.
-- The values are a change over time: use `column-chart` or `line-chart`.
-- The values are parts of a whole: use `stacked-bar-chart` or `treemap`.
+- The values are all positive: use `bar-chart` with horizontal bars.
+- The values are a change over time: use `bar-chart` or `line-chart`.
+- The values are parts of a whole: use `treemap`, or `bar-chart` with `stacked`.
 - The changes add up from a start value to an end value: use `waterfall-chart`.
 - There are more than about 30 categories: group the smaller categories or split the chart by group.
 
@@ -42,10 +42,7 @@
 
 - `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
 - `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
-- `bar-chart`: positive values by category.
-- `horizontal-bar-chart`: positive values by category with long names.
-- `column-chart`: a value for each period.
+- `bar-chart`: positive values by category or by period, and with `stacked` parts of a whole.
 - `line-chart`: a trend over time.
 - `waterfall-chart`: changes that add up to an end value.
-- `stacked-bar-chart`: parts of a whole.
 - `treemap`: parts of a whole with many parts.

@@ -35,7 +35,7 @@
 
 - `card`: the frame of each chart in the grid.
 - `chart-layout`: the title, takeaway, and freshness line of each chart.
-- `line-chart`, `bar-chart`, `horizontal-bar-chart`, `stacked-bar-chart`, `donut-chart`, `column-chart`: the charts.
+- `line-chart`, `bar-chart`, `pie-chart`: the charts.
 - `date-range-picker`: the period filter.
 - `filter-bar`: the rules for other filters.
 - `chart-with-table-fallback`: the rules for every chart.

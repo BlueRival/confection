@@ -1,6 +1,6 @@
 import { h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { NAME_LINE } from './stacked-area-chart.helpers';
+import { NAME_LINE } from './area-chart.helpers';
 
 /**
  * The name of a band at the right of its end at (x, y): up to 2 lines, drawn at `labelY` when it was moved apart from other names, with a short leader

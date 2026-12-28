@@ -6,3 +6,8 @@
   block-size: 1.5em;
   line-height: 0;
 }
+
+:host([size="lg"]) {
+  inline-size: 12em;
+  block-size: 3em;
+}

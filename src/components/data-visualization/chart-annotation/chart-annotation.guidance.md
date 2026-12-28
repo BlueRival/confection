@@ -8,20 +8,20 @@
 
 Set `annotations` to a list. Each note has a `text`, and it names its mark in one of three ways.
 
-- By category, `{ label, text }`: `bar-chart`, `candlestick-chart`, `column-chart`, `combo-chart`, `grouped-bar-chart`, `throughput-chart`, `waterfall-chart`.
-- By date, `{ date, text }`: `area-chart`, `burn-down-chart`, `burn-up-chart`, `line-chart`, `stacked-area-chart`.
+- By category, `{ label, text }`: `bar-chart`, `candlestick-chart`, `combo-chart`, `throughput-chart`, `waterfall-chart`.
+- By date, `{ date, text }`: `area-chart`, `burn-down-chart`, `burn-up-chart`, `line-chart`.
 - By point, `{ id, text }`: `bubble-chart`, `scatter-plot`.
 
 In a chart with several series, `series` holds the key of the one that the note belongs to.
 
 ### Charts without notes
 
-- Their marks lie close together, so a note would cover the ones beside it: `choropleth-map`, `diverging-bar-chart`, `gantt-chart`, `heatmap`, `horizontal-bar-chart`, `matrix-grid`, `pyramid-chart`, `range-bar-chart`, `region-map`, `roadmap-chart`, `stacked-bar-chart`, `stacked-column-chart`, `status-strip`, `treemap`.
-- The room around the circle belongs to the names of the parts: `donut-chart`, `pie-chart`, `radar-chart`, `radial-bar-chart`, `radial-line-chart`.
+- Their marks lie close together, so a note would cover the ones beside it: `choropleth-map`, `diverging-bar-chart`, `gantt-chart`, `heatmap`, `matrix-grid`, `pyramid-chart`, `range-bar-chart`, `region-map`, `roadmap-chart`, `status-strip`, `treemap`.
+- The room around the circle belongs to the names of the parts: `pie-chart`, `radar-chart`, `radial-bar-chart`, `radial-line-chart`.
 - Every part already has its name and its value beside it: `alluvial-chart`, `funnel-chart`, `gauge`, `meter-and-progress-chart`, `proportion-bar`.
 - A bar is a range of values and not one thing: `histogram`.
-- The chart is a small picture beside a number: `mini-bars`, `percent-sparkline`, `ring-progress`, `sparkline`.
-- Another component draws it: `multi-series-line-chart` holds line charts, and `echart` takes the marks of ECharts in its `option`.
+- The chart is a small picture beside a number: `mini-bars`, `ring-progress`, `sparkline`.
+- Another component draws it: `echart` takes the marks of ECharts in its `option`.
 
 For these, write the note in the `summary` of the chart.
 

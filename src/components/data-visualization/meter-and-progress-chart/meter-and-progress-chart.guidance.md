@@ -9,7 +9,7 @@
 - The task is running and the reader waits for it: use `progress-bar`.
 - The value is a share of a natural whole with no target: use `ring-progress`.
 - There is a limit on 1 value in a small element: use `meter-bar`.
-- The reader compares values with no target: use `horizontal-bar-chart`.
+- The reader compares values with no target: use `bar-chart` with horizontal bars.
 - The value splits into parts: use `proportion-bar`.
 
 ## Content rules
@@ -41,5 +41,5 @@
 - `progress-bar`: the same task as a bar for work that is running.
 - `meter-bar`: a limit on 1 value, in a small element.
 - `ring-progress`: one value as a share of a whole.
-- `horizontal-bar-chart`: values compared with no target.
+- `bar-chart`: values compared with no target.
 - `chart-tooltip`: the part every chart shares.

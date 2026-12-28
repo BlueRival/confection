@@ -28,8 +28,8 @@
 
 ## Related items
 
-- `bar-chart`, `column-chart`, `grouped-bar-chart`, `line-chart`, `area-chart`, `stacked-area-chart`, `scatter-plot`, `bubble-chart`: charts that take `references`.
+- `bar-chart`, `line-chart`, `area-chart`, `scatter-plot`, `bubble-chart`: charts that take `references`.
 - `gantt-chart`, `roadmap-chart`: charts that draw a today line.
 - `chart-annotation`: a label attached to a point.
-- `line-chart`, `area-chart`, `stacked-area-chart`: also have `reference`, for one line.
+- `line-chart`, `area-chart`: also have `reference`, for one line.
 - `chart-axis`: the axis the line crosses.

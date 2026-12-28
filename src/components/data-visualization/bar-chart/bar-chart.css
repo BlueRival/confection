@@ -1,4 +1,4 @@
-/* Implements components/bar-chart/spec.md, spec version 0.1.0. */
+/* The bars of the bar chart, the labels inside the parts of a stack, and the list of series in the tooltip. */
 @layer cf.elements {
   .cf-bar-chart__bar {
     fill: var(--cf-color-dataviz-categorical-1);
@@ -26,14 +26,157 @@
   .cf-bar-chart__bar--s8 {
     fill: var(--cf-color-dataviz-categorical-8);
   }
+  .cf-bar-chart__bar--severity-critical {
+    fill: var(--cf-color-severity-critical);
+  }
+  .cf-bar-chart__bar--severity-high {
+    fill: var(--cf-color-severity-high);
+  }
+  .cf-bar-chart__bar--severity-medium {
+    fill: var(--cf-color-severity-medium);
+  }
+  .cf-bar-chart__bar--severity-low {
+    fill: var(--cf-color-severity-low);
+  }
 
   .cf-bar-chart__bar--active {
     opacity: 0.8;
   }
 
+  /* A value label that sits across a gridline keeps a halo in the surface color so the line does not strike it. */
+  .cf-bar-chart__value {
+    stroke: var(--cf-color-background-surface);
+    stroke-width: var(--cf-border-width-heavy);
+    stroke-linejoin: round;
+    paint-order: stroke;
+  }
+
+  .cf-bar-chart__label {
+    fill: var(--cf-color-text-on-brand);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-sm-font-size);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A label inside a part takes the label color that the palette has for the color of that part, which reaches 4.5:1 on it. */
+  .cf-bar-chart__label--s1 {
+    fill: var(--cf-color-dataviz-on-categorical-1);
+  }
+  .cf-bar-chart__label--s2 {
+    fill: var(--cf-color-dataviz-on-categorical-2);
+  }
+  .cf-bar-chart__label--s3 {
+    fill: var(--cf-color-dataviz-on-categorical-3);
+  }
+  .cf-bar-chart__label--s4 {
+    fill: var(--cf-color-dataviz-on-categorical-4);
+  }
+  .cf-bar-chart__label--s5 {
+    fill: var(--cf-color-dataviz-on-categorical-5);
+  }
+  .cf-bar-chart__label--s6 {
+    fill: var(--cf-color-dataviz-on-categorical-6);
+  }
+  .cf-bar-chart__label--s7 {
+    fill: var(--cf-color-dataviz-on-categorical-7);
+  }
+  .cf-bar-chart__label--s8 {
+    fill: var(--cf-color-dataviz-on-categorical-8);
+  }
+  .cf-bar-chart__label--severity-critical {
+    fill: var(--cf-color-severity-on-critical);
+  }
+  .cf-bar-chart__label--severity-high {
+    fill: var(--cf-color-severity-on-high);
+  }
+  .cf-bar-chart__label--severity-medium {
+    fill: var(--cf-color-severity-on-medium);
+  }
+  .cf-bar-chart__label--severity-low {
+    fill: var(--cf-color-severity-on-low);
+  }
+
+  .cf-bar-chart__tip {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-space-050);
+    margin-block-start: var(--cf-space-050);
+    padding-block-start: var(--cf-space-100);
+    border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-strong);
+  }
+
+  .cf-bar-chart__tip-row {
+    display: flex;
+    align-items: center;
+    gap: var(--cf-space-100);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-size: var(--cf-type-label-sm-font-size);
+    line-height: var(--cf-type-label-sm-line-height);
+  }
+
+  .cf-bar-chart__tip-value {
+    margin-inline-start: auto;
+    padding-inline-start: var(--cf-space-200);
+    font-weight: var(--cf-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cf-bar-chart__key {
+    flex: none;
+    inline-size: 0.75em;
+    block-size: 0.75em;
+    border-radius: var(--cf-radius-detail);
+    background: var(--cf-color-dataviz-categorical-1);
+  }
+
+  .cf-bar-chart__key--s2 {
+    background: var(--cf-color-dataviz-categorical-2);
+  }
+  .cf-bar-chart__key--s3 {
+    background: var(--cf-color-dataviz-categorical-3);
+  }
+  .cf-bar-chart__key--s4 {
+    background: var(--cf-color-dataviz-categorical-4);
+  }
+  .cf-bar-chart__key--s5 {
+    background: var(--cf-color-dataviz-categorical-5);
+  }
+  .cf-bar-chart__key--s6 {
+    background: var(--cf-color-dataviz-categorical-6);
+  }
+  .cf-bar-chart__key--s7 {
+    background: var(--cf-color-dataviz-categorical-7);
+  }
+  .cf-bar-chart__key--s8 {
+    background: var(--cf-color-dataviz-categorical-8);
+  }
+  .cf-bar-chart__key--severity-critical {
+    background: var(--cf-color-severity-critical);
+  }
+  .cf-bar-chart__key--severity-high {
+    background: var(--cf-color-severity-high);
+  }
+  .cf-bar-chart__key--severity-medium {
+    background: var(--cf-color-severity-medium);
+  }
+  .cf-bar-chart__key--severity-low {
+    background: var(--cf-color-severity-low);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cf-bar-chart__bar {
+      transition: none;
+    }
+  }
+
   @media (forced-colors: active) {
     .cf-bar-chart__bar {
       fill: CanvasText;
+    }
+
+    .cf-bar-chart__label {
+      fill: Canvas;
     }
   }
 }
