@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { PALETTE_CHOICES_FILE, parsePaletteChoices } from '../../boundaries/palette-choices.ts';
-import { registryOf } from '../../lib/engines/registry.ts';
+import { registryOf } from '../../lib/engines/stock-registry.ts';
 import { STOCK_FOLDER } from '../../pipeline/stock-folder.ts';
 import { buildPalette } from './build-palette.ts';
 import { pickInk } from './palette-rules.ts';

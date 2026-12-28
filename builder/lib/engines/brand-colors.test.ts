@@ -6,7 +6,7 @@ import { STOCK_FOLDER } from '../../pipeline/stock-folder.ts';
 import { parseTokenRoles } from '../../pipeline/token-roles.ts';
 import { contrast } from './color.ts';
 import { checkContrast, generateTokens } from './index.ts';
-import { registryOf } from './registry.ts';
+import { registryOf } from './stock-registry.ts';
 import { loadMode, resolveColor } from './tokens.ts';
 
 const registry = registryOf(STOCK_FOLDER);

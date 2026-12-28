@@ -1,7 +1,8 @@
-// The edge of the token step: it reads the token files. read-tokens.ts makes the tokens of each theme from them, and token-css.ts decides what each output says.
-import fs from 'node:fs';
+// The token step: read-tokens.ts makes the tokens of each theme from the texts of the token files, and token-css.ts decides what each output says.
 import { z } from 'zod';
+import { known } from '../../pipeline/known.ts';
 import { filesForMode } from '../../services/token-values.ts';
+import type { Mode } from '../../services/token-values.ts';
 import { describedTokenSchema } from '../../boundaries/token-description.ts';
 import { describeTokens } from './describe-tokens.ts';
 import { tokenValuesSchema } from '../../boundaries/token-values.ts';
@@ -24,12 +25,13 @@ export const tokenOutputsSchema = z
   .readonly();
 export type TokenOutputs = z.infer<typeof tokenOutputsSchema>;
 
-const textsOf = (files: readonly string[]): TokenFile[] => files.map((path) => ({ path, text: fs.readFileSync(path, 'utf8') }));
+const forMode = (mode: Mode, files: ReadonlyMap<string, string>): TokenFile[] =>
+  filesForMode(mode, [...files.keys()]).map((path) => ({ path, text: known(files.get(path), `There is no token file ${path}`) }));
 
-/** The outputs of the token files at the absolute paths `files`. A fault in the files is a BuilderError that names the file and the token. */
-export function buildTokens(files: readonly string[], names: TokenNames): TokenOutputs {
-  const light = readTokens(textsOf(filesForMode('light', files)));
-  const dark = readTokens(textsOf(filesForMode('dark', files)));
+/** The outputs of the token files, given as the text of each by its path. A fault in the files is a BuilderError that names the file and the token. */
+export function buildTokens(files: ReadonlyMap<string, string>, names: TokenNames): TokenOutputs {
+  const light = readTokens(forMode('light', files));
+  const dark = readTokens(forMode('dark', files));
   return {
     css: tokensCss(names, light, dark),
     customMedia: customMediaCss(names.prefix, light),

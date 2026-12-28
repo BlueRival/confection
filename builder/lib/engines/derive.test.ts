@@ -5,7 +5,8 @@ import { STOCK_FOLDER } from '../../pipeline/stock-folder.ts';
 import { deriveExplicit, fillFamilies } from './derive.ts';
 import { colorRamp } from './ramps.ts';
 import { contrast } from './color.ts';
-import { registryOf } from './registry.ts';
+import { seedsFromLogo } from './logo-seeds.ts';
+import { registryOf } from './stock-registry.ts';
 import type { JsonValue } from '../../pipeline/schemas.ts';
 
 const registry = registryOf(STOCK_FOLDER);
@@ -363,26 +364,26 @@ describe('deriveExplicit refuses a color section it cannot derive from', () => {
   });
 });
 
-const logo = (): Buffer => Buffer.from('<svg><path fill="#2D6A4F"/></svg>');
+const logo = () => [{ hex: '#2D6A4F', share: 1 }];
 
 describe('deriveExplicit key colors read from a logo', () => {
   const fromLogo = withSeeds({ from: 'logo', logo: 'mark.svg' });
 
   it('reads the colors of the logo that the section names, and reports them', () => {
     const reads: string[] = [];
-    const result = run(fromLogo, { readReference: (reference: string) => (reads.push(reference), logo()) });
+    const result = run(fromLogo, { colorsOfLogo: (reference: string) => (reads.push(reference), logo()) });
     expect(reads).toEqual(['mark.svg']);
     expect(result.report[0]).toBe('Key colors read from the logo mark.svg, strongest first: 1. #2D6A4F (100.0 percent).');
     expect(result.color.brand?.[0]?.hex).toBe('#2D6A4F');
   });
 
   it.each([
-    ['no logo file', withSeeds({ from: 'logo' }), { readReference: logo }, 'config.color.seeds.logo: name the file of the logo, an SVG or a PNG'],
+    ['no logo file', withSeeds({ from: 'logo' }), { colorsOfLogo: logo }, 'config.color.seeds.logo: name the file of the logo, an SVG or a PNG'],
     ['no reader', fromLogo, {}, 'config.color.seeds.logo: the logo cannot be read because no reader was given'],
     [
       'a file that is no picture',
       fromLogo,
-      { readReference: () => Buffer.from('text') },
+      { colorsOfLogo: () => seedsFromLogo(Buffer.from('text')) },
       'config.color.seeds.logo: mark.svg: Logo colors need an SVG',
     ],
   ])('is refused with %s', (_what, color, context, message) => {
