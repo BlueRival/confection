@@ -1,2 +1,2 @@
-import{C as o,d as s}from"./p-CSZG93Vg.js";const t=o;const p=s;export{t as CfTextInput,p as defineCustomElement};
+import{C as o,d as p}from"./p-CVpqoYHp.js";const s=o;const t=p;export{s as CfTextInput,t as defineCustomElement};
 //# sourceMappingURL=cf-text-input.js.map

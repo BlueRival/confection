@@ -11,7 +11,9 @@ const group = (settings: string): Promise<HTMLElement> => mount(`<cf-diagram-gro
 describe('diagram-group', () => {
   it('is a group with the name of its label', async () => {
     const host = await group('detail="Two services"');
-    expect(inside(host, '[role="group"]').getAttribute('aria-label')).toBe('Orders');
+    const base = inside(host, '[role="group"]');
+    expect([base.getAttribute('aria-labelledby'), base.getAttribute('aria-describedby')]).toEqual(['label', 'detail']);
+    expect(textsOf(host, '#label, #detail')).toEqual(['Orders', 'Two services']);
     expect(textsOf(host, '[part="label"], [part="detail"]')).toEqual(['Orders', 'Two services']);
   });
 

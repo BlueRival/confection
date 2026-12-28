@@ -1,2 +1,0 @@
-import{r as s}from"./p-yKXoh1hQ.js";class t{boxOf;changed;size=s((()=>this.measure()));constructor(s,t){this.boxOf=s;this.changed=t}connect(){const s=this.boxOf();if(s){this.size.observe(s)}}disconnect(){this.size.disconnect()}measure(){const s=this.boxOf();this.changed(s!==undefined&&s.scrollWidth>s.clientWidth)}}export{t as S};
-//# sourceMappingURL=p-CQHYVwUx.js.map

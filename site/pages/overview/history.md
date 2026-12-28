@@ -1,3 +1,10 @@
+## 0.29.1 - 2026-12-28
+
+- Changed: A code block takes the focus of the Tab key only while a line of it does not fit.
+- Changed: In `plain-text` the part `base`, and in `code-block` the part `pre`, is the box around the `pre` element.
+- Fixed: A screen reader names the choice of month and year in the calendar.
+- Fixed: A screen reader says the name and the detail of a diagram group, and the name of plain text and of a code block.
+
 ## 0.29.0 - 2026-12-28
 
 - Added: `media-player` for video, sound and virtual tours: three sets of controls, captions, chapters, sizes, speeds, a playlist, a transcript, picture in picture and full screen.

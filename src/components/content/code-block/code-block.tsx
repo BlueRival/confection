@@ -6,6 +6,7 @@ import { syntaxPieces } from '../../../shared/syntax';
 import { copyText } from '../../../shared/clipboard';
 import { watchFonts } from '../../../shared/font-watch';
 import { dedent } from '../../../shared/plain-text';
+import { scrollBox } from '../../../shared/scroll-watch';
 import { shortenStart } from './code-block.helpers';
 import { mutationObserver, resizeObserver } from '../../../shared/observers';
 import { textOf } from '../../../shared/language/language';
@@ -21,7 +22,7 @@ import { textOf } from '../../../shared/language/language';
  * @part file - The file name, in the code type, on one line. When it does not fit beside the language and the copy button it is cut at its start and begins with an ellipsis, and its full name is its accessible name and its title. Not drawn with `bare`.
  * @part language - The language, by its plain name, on one line, never shortened.
  * @part copy - The copy button.
- * @part pre - The scroll region, a `pre` element that takes keyboard focus.
+ * @part pre - The scroll region around the code. It takes keyboard focus while a line does not fit.
  * @part code - The `code` element that holds the text.
  * @part more - The row under the code that holds the button that shows all lines. Drawn only when the code has more lines than `max-lines`.
  * @part toggle - The button that shows all lines, and then the first lines again.
@@ -55,15 +56,16 @@ export class CfCodeBlock {
   @Prop() maxLines = 0;
 
   @State() open = false;
+  @State() scrolls = false;
 
   private readonly observer = mutationObserver(() => forceUpdate(this.host));
-  private readonly resizeObserver = resizeObserver(() => this.fitFile());
+  private readonly resizeObserver = resizeObserver(() => this.fit());
   private stopFonts: (() => void) | undefined;
 
   connectedCallback(): void {
     this.observer.observe(this.host, { childList: true, characterData: true, subtree: true });
     this.resizeObserver.observe(this.host);
-    this.stopFonts = watchFonts(() => this.fitFile());
+    this.stopFonts = watchFonts(() => this.fit());
   }
 
   disconnectedCallback(): void {
@@ -73,6 +75,12 @@ export class CfCodeBlock {
   }
 
   componentDidRender(): void {
+    this.fit();
+  }
+
+  private fit(): void {
+    const box = this.host.shadowRoot?.getElementById('code');
+    this.scrolls = Boolean(box && box.scrollWidth > box.clientWidth);
     this.fitFile();
   }
 
@@ -186,11 +194,13 @@ export class CfCodeBlock {
     return (
       <figure part="base" class={{ 'cf-code-block': true, 'cf-code-block--bare': this.bare, 'cf-code-block--copy-over': this.bare && !this.noCopy }}>
         {this.renderHeader(copyButton)}
-        <pre part="pre" id="code" class="cf-plain-text cf-code-block__pre" tabIndex={0} role="region" aria-label={this.codeLabel()}>
-          <code part="code" class="cf-code-block__code">
-            {this.pieces(shown.join('\n'))}
-          </code>
-        </pre>
+        <div part="pre" id="code" class="cf-plain-text cf-code-block__pre" {...scrollBox('region', this.codeLabel(), this.scrolls)}>
+          <pre class="cf-plain-text__text">
+            <code part="code" class="cf-code-block__code">
+              {this.pieces(shown.join('\n'))}
+            </code>
+          </pre>
+        </div>
         {this.bare ? copyButton : null}
         {this.more(lines.length)}
       </figure>

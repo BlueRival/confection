@@ -63,7 +63,7 @@ export function looksModule(library: LibraryDescription): string {
 
 // The font of the menu: the upright faces with Latin letters of the text font. Storybook writes them into the page of the menu, so the others stay out.
 function menuFaces(fonts: string, stack: string): readonly string[] {
-  const family = stack.replace(/,.*$/u, '');
+  const [family = stack] = stack.split(',');
   return Array.from(fonts.matchAll(/@font-face \{[^}]*\}/gu), ([face]) => face)
     .filter((face) => face.includes(`font-family: ${family};`) && face.includes('font-style: normal;') && /-latin(?:-ext)?\.woff2"/u.test(face))
     .map((face) => face.replace('url("./', 'url("../'));

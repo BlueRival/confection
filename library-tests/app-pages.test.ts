@@ -91,6 +91,7 @@ describe.concurrent.each(ENGINE_NAMES)('the pages of the sample apps in %s', (en
       return Math.floor((await page.locator('iframe:visible').evaluate((one) => one.clientHeight)) - height);
     };
     await expect.poll(spare).toBe(0);
+    expect(await page.getByRole('radio', { name: 'Voltage' }).isChecked()).toBe(true);
   });
 
   it('changes the brand of the parcel app by keyboard, and keeps the screen that is open', async ({ expect }) => {
@@ -102,7 +103,7 @@ describe.concurrent.each(ENGINE_NAMES)('the pages of the sample apps in %s', (en
     await page.getByRole('radio', { name: 'Harbor' }).focus();
     await page.keyboard.press('ArrowRight');
     await expect.poll(() => shownBy(page)).toEqual(brandOf('app', 'orchard', 'Orchard'));
-    await app.getByRole('heading', { level: 1, name: 'Shipments' }).waitFor();
+    expect(await app.getByRole('heading', { level: 1, name: 'Shipments' }).isVisible()).toBe(true);
   });
 
   it('has every brand loaded: a choice loads nothing again, and shows the brand on the screen that is open', async ({ expect }) => {
@@ -121,6 +122,7 @@ describe.concurrent.each(ENGINE_NAMES)('the pages of the sample apps in %s', (en
   it('shows the first brand for a name that is not a brand', async ({ expect }) => {
     const page = await open('support-desk', '?theme=nobody', ['harbor']);
     await expect.poll(() => shownBy(page)).toEqual(brandOf('demo', 'harbor', 'Harbor'));
+    expect(await page.getByRole('radio', { name: 'Harbor' }).isChecked()).toBe(true);
   });
 });
 

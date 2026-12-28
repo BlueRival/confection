@@ -1,5 +1,5 @@
 // Buttons that stay in reach in a corner of the window, or of one element, while the page scrolls.
-import { Component, Element, Prop, State, h } from '@stencil/core';
+import { Component, Element, Listen, Prop, State, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
 import { placementWatch } from '../../../shared/placement-watch';
@@ -144,12 +144,13 @@ export class CfFloatingButtonGroup {
     this.open = !this.open;
   };
 
-  private readonly handleKeydown = (event: KeyboardEvent): void => {
+  @Listen('keydown')
+  handleKeydown(event: KeyboardEvent): void {
     if (this.collapsible && this.open && event.key === 'Escape') {
       event.preventDefault();
       this.close();
     }
-  };
+  }
 
   // A press on a button is a choice. A press on the space between two buttons is not.
   private readonly handleChoice = (event: MouseEvent): void => {
@@ -158,12 +159,13 @@ export class CfFloatingButtonGroup {
     }
   };
 
-  private readonly handleFocusout = (event: FocusEvent): void => {
+  @Listen('focusout')
+  handleFocusout(event: FocusEvent): void {
     const next = event.relatedTarget;
     if (next instanceof Node && !this.host.contains(next)) {
       this.open = false;
     }
-  };
+  }
 
   private renderToggle() {
     return (
@@ -186,12 +188,7 @@ export class CfFloatingButtonGroup {
 
   render() {
     return (
-      <div
-        part="group"
-        class={{ 'cf-floating-button-group': true, 'cf-floating-button-group--above': this.above }}
-        onKeyDown={this.handleKeydown}
-        onFocusout={this.handleFocusout}
-      >
+      <div part="group" class={{ 'cf-floating-button-group': true, 'cf-floating-button-group--above': this.above }}>
         {this.collapsible ? this.renderToggle() : null}
         <div
           part="buttons"

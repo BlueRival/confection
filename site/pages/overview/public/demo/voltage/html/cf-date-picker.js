@@ -1,2 +1,2 @@
-import{C as o,d as s}from"./p-D-Fcyd1A.js";const t=o;const c=s;export{t as CfDatePicker,c as defineCustomElement};
+import{C as o,d as s}from"./p-DpOlHVij.js";const p=o;const t=s;export{p as CfDatePicker,t as defineCustomElement};
 //# sourceMappingURL=cf-date-picker.js.map
