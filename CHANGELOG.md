@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.29.2 - 2026-12-28
+
+- Internal: the screen reader test no longer lists a removed component.
+
 ## 0.29.1 - 2026-12-28
 
 - Changed: A code block takes the focus of the Tab key only while a line of it does not fit.
