@@ -20,6 +20,8 @@ export interface TokenRun {
   readonly config: Config;
   readonly data: JsonValue;
   readonly report: readonly string[];
+  /** The token files that the engines write, by path. */
+  readonly files: ReadonlyMap<string, string>;
   readonly outputs: TokenOutputs;
 }
 
@@ -29,5 +31,5 @@ export function runTokens(config: Config): TokenRun {
   const tokenRoles = parseTokenRoles(registry.text('token-roles.json'));
   const tokens = generateTokens(config, { templatePrefix: 'cf', registry, tokenRoles });
   const outputs = buildTokens(tokens.files, { prefix: config.prefix, space: tokenOf(tokenRoles, 'tokens.space'), theme: config.theme.default });
-  return { config, data: tokens.data, report: tokens.report, outputs };
+  return { config, data: tokens.data, report: tokens.report, files: tokens.files, outputs };
 }

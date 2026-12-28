@@ -2,11 +2,14 @@
 // properties they become.
 import fs from 'node:fs';
 import path from 'node:path';
+import { TOKENS_FOLDER } from '../builder/boundaries/work-project.ts';
 import { isToken, parseTokenTree } from '../builder/boundaries/token-tree.ts';
+import { parseConfig } from '../builder/config/parse-config.ts';
+import { runTokens } from '../builder/fixtures/token-pipeline.ts';
 import { loadMode, resolveColor } from '../builder/lib/engines/tokens.ts';
 import type { Token, TokenTree } from '../builder/boundaries/token-tree.ts';
 import { generatedProperties } from './sheets.ts';
-import { PREFIX, SPEC_TOKEN_FILES } from './spec-root.ts';
+import { PREFIX } from './spec-root.ts';
 
 export type Tier = 'primitive' | 'semantic';
 /** One token of a group: its path, and the token of each theme file that has it. */
@@ -15,6 +18,10 @@ export interface GroupToken {
   readonly token: Token;
   readonly file: string;
 }
+
+// The token files that the engines write for the config of the spec files, by path.
+const { files: tokenFiles } = runTokens(parseConfig(JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'config.json'), 'utf8'))));
+const pathOf = (tier: Tier, file: string): string => `${TOKENS_FOLDER}/${tier}/${file}`;
 
 // The tokens of a tree, without recursion: a list of the groups still to read.
 function tokensOf(tree: TokenTree, file: string): GroupToken[] {
@@ -35,17 +42,13 @@ function tokensOf(tree: TokenTree, file: string): GroupToken[] {
 
 /** The files of a group: `<name>.tokens.json`, or one file for each theme, `<name>.light.tokens.json` and `<name>.dark.tokens.json`. */
 export function groupFiles(tier: Tier, name: string): string[] {
-  const folder = path.join(SPEC_TOKEN_FILES, tier);
-  return fs
-    .readdirSync(folder)
-    .filter((file) => file === `${name}.tokens.json` || file === `${name}.light.tokens.json` || file === `${name}.dark.tokens.json`);
+  const names = [`${name}.tokens.json`, `${name}.dark.tokens.json`, `${name}.light.tokens.json`];
+  return names.filter((file) => tokenFiles.has(pathOf(tier, file)));
 }
 
 /** The tokens of every file of a group. */
 export function groupTokens(tier: Tier, name: string): GroupToken[] {
-  return groupFiles(tier, name).flatMap((file) =>
-    tokensOf(parseTokenTree(fs.readFileSync(path.join(SPEC_TOKEN_FILES, tier, file), 'utf8'), file), file),
-  );
+  return groupFiles(tier, name).flatMap((file) => tokensOf(parseTokenTree(tokenFiles.get(pathOf(tier, file)) ?? '', file), file));
 }
 
 /** The tokens with no custom property: neither one of their name nor, for a token of several values, ones that start with it. */
@@ -57,13 +60,6 @@ export function withoutProperty(tokens: readonly GroupToken[]): string[] {
 
 /** The color of a token in one theme, as a hex, with every alias followed: the answer for a token path. A token that does not exist is an error. */
 export function themeColors(theme: 'light' | 'dark'): (tokenPath: string) => string {
-  const files = new Map<string, string>();
-  for (const tier of ['primitive', 'semantic']) {
-    const folder = path.join(SPEC_TOKEN_FILES, tier);
-    for (const file of fs.readdirSync(folder)) {
-      files.set(`${tier}/${file}`, fs.readFileSync(path.join(folder, file), 'utf8'));
-    }
-  }
-  const tokens = loadMode(files, theme);
+  const tokens = loadMode(tokenFiles, theme);
   return (tokenPath) => resolveColor(tokenPath, tokens).hex;
 }
