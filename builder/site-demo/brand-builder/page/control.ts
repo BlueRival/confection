@@ -53,7 +53,7 @@ function colorControl(field: Field, path: string, change: Change): Control {
 }
 
 function textControl(field: Field, path: string, change: Change): Control {
-  const hint = [field.hint, field.unset === undefined ? undefined : `Empty means: ${field.unset}.`].filter(Boolean).join(' ');
+  const hint = [field.hint, field.unset === undefined ? undefined : `If blank, confection uses ${field.unset}.`].filter(Boolean).join(' ');
   const element = make('cf-text-input', { label: field.label, hint, autocomplete: 'off', spellcheck: 'false' });
   // The name of a family goes to every setting that names it, so it changes once it is complete.
   const event = /^color\.families\.\d+\.name$/u.test(path) ? 'change' : 'input';

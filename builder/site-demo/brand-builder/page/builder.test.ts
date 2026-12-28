@@ -41,7 +41,7 @@ const choose = async (theme: string): Promise<void> => {
   await vi.runAllTimersAsync();
 };
 const name = async (text: string): Promise<void> => {
-  const field = [...document.querySelectorAll('cf-text-input')].find((one) => Reflect.get(one, 'label') === 'Name of the brand');
+  const field = [...document.querySelectorAll('cf-text-input')].find((one) => Reflect.get(one, 'label') === 'Brand name');
   Object.assign(field ?? {}, { value: text });
   field?.dispatchEvent(new Event('input'));
   await vi.runAllTimersAsync();
@@ -132,7 +132,7 @@ describe('the brand builder', () => {
     previewOf.mockReturnValue({ problems: [{ path: 'shape.corners', message: 'too round' }] });
     await name('Lake');
     expect(find('#theme', page).textContent).toBe(':root{}');
-    expect(find('#problem-list').textContent).toBe('Corners, lines and shadows, Corners, in pixels: too round');
+    expect(find('#problem-list').textContent).toBe('Corners, lines and shadows, Card corner radius (px): too round');
   });
 
   it('keeps the mode that the visitor chose until another brand file opens', async () => {
