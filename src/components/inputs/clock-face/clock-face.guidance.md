@@ -21,7 +21,7 @@
 ## Accessibility
 
 - 1.3.1 Info and relationships: the clock is a group named by its label and the chosen time. Each dial is a list named "Hours" or "Minutes".
-- 1.4.1 Use of color: the chosen number is filled and the hand points at it. A number that cannot be chosen has a line through it.
+- 1.4.1 Use of color: the chosen number is filled and the hand points at it. The hour or the minute whose dial shows has a line under it. A number that cannot be chosen has a line through it.
 - 1.4.11 Non-text contrast: the fill, the hand, and the focus ring meet 3:1 in both modes.
 - 2.1.1 Keyboard: the dial has one Tab stop. The arrow keys move around the dial, Home and End go to the first and last number, and Enter and Space choose. After an hour is chosen, focus moves to the minutes.
 - 2.5.7 Dragging movements: nothing needs a drag. Every number is a click or a tap.

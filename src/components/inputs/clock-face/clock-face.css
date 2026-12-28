@@ -1,6 +1,6 @@
 @layer cf.elements {
   .cf-clock-face {
-    --_dial: calc(var(--cf-size-control-md) * 6.5);
+    --_dial: calc(var(--cf-size-control-md) * 7);
 
     display: flex;
     flex-direction: column;
@@ -22,72 +22,101 @@
     background: transparent;
   }
 
+  /* The time stands above its dial, as large as a headline. */
   .cf-clock-face__time {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: var(--cf-space-100) var(--cf-space-050);
+    gap: var(--cf-space-100) 0;
+  }
+
+  .cf-clock-face__unit,
+  .cf-clock-face__colon {
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-display-sm-font-family);
+    font-weight: var(--cf-type-display-sm-font-weight);
+    font-size: var(--cf-type-display-sm-font-size);
+    line-height: 1;
   }
 
   .cf-clock-face__unit {
-    min-inline-size: calc(var(--cf-size-control-lg) + var(--cf-space-200));
+    min-inline-size: var(--cf-size-control-md);
     min-block-size: var(--cf-size-control-lg);
     margin: 0;
-    padding: 0 var(--cf-space-100);
-    border: var(--cf-border-width-thick) solid transparent;
+    padding: var(--cf-space-050);
+    border: 0;
     border-radius: var(--cf-radius-control);
-    background: color-mix(in srgb, var(--cf-color-text-primary) 8%, transparent);
-    color: var(--cf-color-text-primary);
-    font-family: var(--cf-type-headline-md-font-family);
-    font-weight: var(--cf-type-headline-md-font-weight);
-    font-size: var(--cf-type-headline-md-font-size);
-    line-height: 1;
+    background: transparent;
     cursor: pointer;
     transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  /* The unit whose dial shows has a border. */
+  /* The unit whose dial shows has the brand color, and a line under it. */
   .cf-clock-face__unit[aria-pressed="true"] {
-    border-color: var(--cf-color-control-selected);
-    background: var(--cf-color-state-selected);
+    color: var(--cf-color-text-brand);
+    text-decoration: underline;
+    text-decoration-thickness: var(--cf-border-width-thick);
+    text-underline-offset: 0.22em;
   }
 
   .cf-clock-face__unit:hover {
-    background-image: linear-gradient(color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent) 0 100%);
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent);
   }
 
   .cf-clock-face__unit:focus-visible {
     outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
-    outline-offset: var(--cf-focus-ring-offset);
-  }
-
-  .cf-clock-face__colon {
-    font-family: var(--cf-type-headline-md-font-family);
-    font-weight: var(--cf-type-headline-md-font-weight);
-    font-size: var(--cf-type-headline-md-font-size);
-    line-height: 1;
+    outline-offset: 0;
   }
 
   .cf-clock-face__half {
-    margin-inline-start: var(--cf-space-100);
+    margin-inline-start: var(--cf-space-150);
   }
 
-  /* The face is a tint of the text color, so it shows on any surface, with or without the border.
-     A clock runs clockwise in every language, so the places on the dial are left and top. */
+  /* A pale face with a fine rim. A clock runs clockwise in every language, so the places on the dial are left and top. */
   .cf-clock-face__dial {
     position: relative;
+    box-sizing: border-box;
     inline-size: var(--_dial);
     max-inline-size: 100%;
     aspect-ratio: 1;
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
     border-radius: 50%;
-    background: color-mix(in srgb, var(--cf-color-text-primary) 8%, transparent);
+    background: var(--cf-color-background-surface-subtle);
+  }
+
+  .cf-clock-face__marks,
+  .cf-clock-face__marks,
+  .cf-clock-face__hand {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    pointer-events: none;
+  }
+
+  /* Dashes along a circle. The circle starts between two marks, so that no mark is drawn in two halves. */
+  .cf-clock-face__mark {
+    fill: none;
+    stroke: var(--cf-color-text-secondary);
+    stroke-width: 2.5;
+    stroke-dasharray: 0.024 0.976;
+    stroke-dashoffset: -0.488;
+    transform: rotate(-105deg);
+  }
+
+  .cf-clock-face__mark--minute {
+    stroke: var(--cf-color-border-default);
+    stroke-width: 1.5;
+    stroke-dasharray: 0.1 0.9;
+    stroke-dashoffset: -0.45;
+    transform: rotate(-93deg);
   }
 
   .cf-clock-face__option {
     position: absolute;
-    left: calc(50% + 40% * sin(var(--_turn)));
-    top: calc(50% - 40% * cos(var(--_turn)));
+    left: calc(50% + 37% * sin(var(--_turn)));
+    top: calc(50% - 37% * cos(var(--_turn)));
     display: flex;
     align-items: center;
     justify-content: center;
@@ -105,8 +134,8 @@
 
   /* In a language that counts 24 hours, the hours from 12 sit on a smaller ring inside the first, in smaller circles so twelve fit. */
   .cf-clock-face__option--inner {
-    left: calc(50% + 25% * sin(var(--_turn)));
-    top: calc(50% - 25% * cos(var(--_turn)));
+    left: calc(50% + 22% * sin(var(--_turn)));
+    top: calc(50% - 22% * cos(var(--_turn)));
     inline-size: var(--cf-size-control-sm);
     block-size: var(--cf-size-control-sm);
   }
@@ -142,15 +171,13 @@
   }
 
   .cf-clock-face__hand {
-    position: absolute;
-    inset: 0;
-    inline-size: 100%;
-    block-size: 100%;
     fill: var(--cf-color-control-selected);
     stroke: var(--cf-color-control-selected);
+  }
+
+  .cf-clock-face__hand > line {
     stroke-width: var(--cf-border-width-thick);
     vector-effect: non-scaling-stroke;
-    pointer-events: none;
   }
 
   @media (forced-colors: active) {
@@ -165,7 +192,7 @@
     }
 
     .cf-clock-face__unit[aria-pressed="true"] {
-      border-color: Highlight;
+      color: Highlight;
     }
 
     .cf-clock-face__hand {
