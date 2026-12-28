@@ -39,6 +39,12 @@ const LABELS: Readonly<Record<string, string>> = {
   visited: 'Visited links',
 };
 
+// The list starts with this many colors on show: the brand colors, then the colors of these uses.
+const MOST_SHOWN = 6;
+// A black and white brand has fewer of them, and shows other colors in use beside them.
+const FEWEST_SHOWN = 4;
+const SHOWN_USES = ['primary', 'accent', 'brand', 'page', 'text', 'link'].map((setting) => LABELS[setting] ?? setting);
+
 /** Keys of the scales that are no color family: the brand colors, which are the families' own, and the fixed colors of charts. */
 const NO_FAMILY: ReadonlySet<string> = new Set(['brand', 'chart']);
 const RANKS = ['Primary brand color', 'Secondary brand color'];
@@ -72,8 +78,24 @@ function usesByColor(facts: ColorFacts): ReadonlyMap<string, readonly string[]> 
   return new Map([...byColor].map(([hex, entries]) => [hex, entries.map(([use]) => use)]));
 }
 
-/** The colors in use, each with all its uses, and then the other shades. No color is in the list twice. */
-export function colorList(facts: ColorFacts): { readonly used: readonly ListedColor[]; readonly others: readonly ListedColor[] } {
+/** The colors of a brand in three parts. No color is in two of them. */
+export interface ColorList {
+  /** The few that say the most about the brand. */
+  readonly main: readonly ListedColor[];
+  /** The other colors that the library uses. */
+  readonly used: readonly ListedColor[];
+  /** The shades that the library does not use for one purpose. */
+  readonly others: readonly ListedColor[];
+}
+
+function mainOf(used: readonly ListedColor[], brandColors: number): ReadonlySet<ListedColor> {
+  const byUse = SHOWN_USES.flatMap((use) => used.filter(({ uses }) => uses.includes(use)));
+  const first = new Set([...used.slice(0, brandColors), ...byUse]);
+  return new Set([...new Set([...first, ...used])].slice(0, Math.max(FEWEST_SHOWN, Math.min(MOST_SHOWN, first.size))));
+}
+
+/** The colors in use, each with all its uses, and then the other shades. */
+export function colorList(facts: ColorFacts): ColorList {
   const uses = usesByColor(facts);
   const names = new Map<string, string>();
   for (const { name, hex } of [...facts.families.map((one) => ({ ...one, name: capital(one.name) })), ...shadesOf(facts)]) {
@@ -82,5 +104,6 @@ export function colorList(facts: ColorFacts): { readonly used: readonly ListedCo
   const unnamed = [...uses.keys()].filter((hex) => !names.has(hex));
   const used = [...uses].map(([hex, its]) => ({ name: names.get(hex) ?? `Custom color ${unnamed.indexOf(hex) + 1}`, hex, uses: its }));
   const others = [...names].filter(([hex]) => !uses.has(hex)).map(([hex, name]) => ({ name, hex, uses: [] }));
-  return { used, others };
+  const main = mainOf(used, ranksOf(facts).length);
+  return { main: [...main], used: used.filter((color) => !main.has(color)), others };
 }

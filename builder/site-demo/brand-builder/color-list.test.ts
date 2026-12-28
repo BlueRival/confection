@@ -12,7 +12,8 @@ const FACTS = {
   scales: { white: '#FFFFFF', blue: { 5: '#EEF8FF', 60: '#006688' }, pink: { 70: '#5528A0' }, brand: { sea: '#006688' }, chart: { light: {} } },
   renamed: { blue: 'sea', pink: 'violet' },
 };
-const { used, others } = colorList(FACTS);
+const { main, used: rest, others } = colorList(FACTS);
+const used = [...main, ...rest];
 const usesOf = (hex: string): readonly string[] => used.find((one) => one.hex === hex)?.uses ?? [];
 
 describe('the list of colors', () => {
@@ -33,6 +34,13 @@ describe('the list of colors', () => {
       'Custom color 2',
       'Custom color 3',
     ]);
+  });
+
+  it('starts with the brand colors and the colors that cover the most, six at most', () => {
+    expect(main.map(({ uses }) => uses[0])).toEqual(['Primary brand color', 'Secondary brand color', 'Brand color 3', 'Page']);
+    expect(rest.map(({ uses }) => uses[0])).toEqual(['Selection background', 'Visited links']);
+    const many = colorList({ ...FACTS, stated: ['#010101', '#020202', '#030303', '#040404', '#050505', '#060606', '#070707'] });
+    expect(many.main.map(({ hex }) => hex)).toEqual(['#006688', '#010101', '#020202', '#030303', '#040404', '#050505']);
   });
 
   it('puts the colors without a use after them', () => {
