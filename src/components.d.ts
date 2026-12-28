@@ -4055,12 +4055,13 @@ export namespace Components {
         "size": Size;
     }
     /**
-     * A drill-down is the frame of a page that a figure opens: the breadcrumb of the levels passed through, the title of the
-     * level, the line that states the carried period and filter, and the figures of the level between the tags. A link in the
-     * figures whose `href` is an id after `#` opens that level. The drill-down moves to it, keeps the trail, the filter, and the
-     * scroll position of every level, moves focus to the new title, and fires `cf-drill-open`. The page then sets the content
-     * and the attributes of the new level. The breadcrumb and the browser Back button return to a level and fire
-     * `cf-drill-back`.
+     * A drill-down goes from a figure to the figures behind it, one level at a time. Put each level between the tags as a block
+     * with `data-level`, the id of the level, and `data-title`, its title. A link in the figures whose `href` is an id after `#`
+     * opens that level: the drill-down shows its block, adds the level left to the breadcrumb, and moves the focus to the new
+     * title. The breadcrumb and the browser Back button return to a level, with its filter and its scroll position.
+     * A block with `data-filter`, the value of a filter, is shown only while that filter is chosen. A level without a block is
+     * one that the page loads later: on `cf-drill-open` the page adds its block, or changes the content that is in no block,
+     * which every level shows.
      * `trail` is the levels above the current one, [{ id, title }]. `filters` is [{ value, label, text }]: the choices of the
      * filter that every level carries. `text` is the words in the context line and defaults to the label.
      * @fires cf-drill-open - A link in the figures opened a level. detail: { level, title, trail, filter }.
@@ -4093,7 +4094,7 @@ export namespace Components {
          */
         "fixedFilter": boolean;
         /**
-          * The text of the heading.
+          * The title of the level that is shown. Without it, the `data-title` of its block.
           * @default ''
          */
         "heading": string;
@@ -4103,7 +4104,7 @@ export namespace Components {
          */
         "headingLevel": number;
         /**
-          * The id of the level that is shown.
+          * The id of the level that is shown. Without it, the level of the first block.
           * @default ''
          */
         "level": string;
@@ -13049,12 +13050,13 @@ declare global {
         "cf-filter-change": { filter: string };
     }
     /**
-     * A drill-down is the frame of a page that a figure opens: the breadcrumb of the levels passed through, the title of the
-     * level, the line that states the carried period and filter, and the figures of the level between the tags. A link in the
-     * figures whose `href` is an id after `#` opens that level. The drill-down moves to it, keeps the trail, the filter, and the
-     * scroll position of every level, moves focus to the new title, and fires `cf-drill-open`. The page then sets the content
-     * and the attributes of the new level. The breadcrumb and the browser Back button return to a level and fire
-     * `cf-drill-back`.
+     * A drill-down goes from a figure to the figures behind it, one level at a time. Put each level between the tags as a block
+     * with `data-level`, the id of the level, and `data-title`, its title. A link in the figures whose `href` is an id after `#`
+     * opens that level: the drill-down shows its block, adds the level left to the breadcrumb, and moves the focus to the new
+     * title. The breadcrumb and the browser Back button return to a level, with its filter and its scroll position.
+     * A block with `data-filter`, the value of a filter, is shown only while that filter is chosen. A level without a block is
+     * one that the page loads later: on `cf-drill-open` the page adds its block, or changes the content that is in no block,
+     * which every level shows.
      * `trail` is the levels above the current one, [{ id, title }]. `filters` is [{ value, label, text }]: the choices of the
      * filter that every level carries. `text` is the words in the context line and defaults to the label.
      * @fires cf-drill-open - A link in the figures opened a level. detail: { level, title, trail, filter }.
@@ -19966,12 +19968,13 @@ declare namespace LocalJSX {
         "size"?: Size;
     }
     /**
-     * A drill-down is the frame of a page that a figure opens: the breadcrumb of the levels passed through, the title of the
-     * level, the line that states the carried period and filter, and the figures of the level between the tags. A link in the
-     * figures whose `href` is an id after `#` opens that level. The drill-down moves to it, keeps the trail, the filter, and the
-     * scroll position of every level, moves focus to the new title, and fires `cf-drill-open`. The page then sets the content
-     * and the attributes of the new level. The breadcrumb and the browser Back button return to a level and fire
-     * `cf-drill-back`.
+     * A drill-down goes from a figure to the figures behind it, one level at a time. Put each level between the tags as a block
+     * with `data-level`, the id of the level, and `data-title`, its title. A link in the figures whose `href` is an id after `#`
+     * opens that level: the drill-down shows its block, adds the level left to the breadcrumb, and moves the focus to the new
+     * title. The breadcrumb and the browser Back button return to a level, with its filter and its scroll position.
+     * A block with `data-filter`, the value of a filter, is shown only while that filter is chosen. A level without a block is
+     * one that the page loads later: on `cf-drill-open` the page adds its block, or changes the content that is in no block,
+     * which every level shows.
      * `trail` is the levels above the current one, [{ id, title }]. `filters` is [{ value, label, text }]: the choices of the
      * filter that every level carries. `text` is the words in the context line and defaults to the label.
      * @fires cf-drill-open - A link in the figures opened a level. detail: { level, title, trail, filter }.
@@ -20004,7 +20007,7 @@ declare namespace LocalJSX {
          */
         "fixedFilter"?: boolean;
         /**
-          * The text of the heading.
+          * The title of the level that is shown. Without it, the `data-title` of its block.
           * @default ''
          */
         "heading"?: string;
@@ -20014,7 +20017,7 @@ declare namespace LocalJSX {
          */
         "headingLevel"?: number;
         /**
-          * The id of the level that is shown.
+          * The id of the level that is shown. Without it, the level of the first block.
           * @default ''
          */
         "level"?: string;
@@ -30319,12 +30322,13 @@ declare module "@stencil/core" {
              */
             "cf-drawer": LocalJSX.IntrinsicElements["cf-drawer"] & JSXBase.HTMLAttributes<HTMLCfDrawerElement>;
             /**
-             * A drill-down is the frame of a page that a figure opens: the breadcrumb of the levels passed through, the title of the
-             * level, the line that states the carried period and filter, and the figures of the level between the tags. A link in the
-             * figures whose `href` is an id after `#` opens that level. The drill-down moves to it, keeps the trail, the filter, and the
-             * scroll position of every level, moves focus to the new title, and fires `cf-drill-open`. The page then sets the content
-             * and the attributes of the new level. The breadcrumb and the browser Back button return to a level and fire
-             * `cf-drill-back`.
+             * A drill-down goes from a figure to the figures behind it, one level at a time. Put each level between the tags as a block
+             * with `data-level`, the id of the level, and `data-title`, its title. A link in the figures whose `href` is an id after `#`
+             * opens that level: the drill-down shows its block, adds the level left to the breadcrumb, and moves the focus to the new
+             * title. The breadcrumb and the browser Back button return to a level, with its filter and its scroll position.
+             * A block with `data-filter`, the value of a filter, is shown only while that filter is chosen. A level without a block is
+             * one that the page loads later: on `cf-drill-open` the page adds its block, or changes the content that is in no block,
+             * which every level shows.
              * `trail` is the levels above the current one, [{ id, title }]. `filters` is [{ value, label, text }]: the choices of the
              * filter that every level carries. `text` is the words in the context line and defaults to the label.
              * @fires cf-drill-open - A link in the figures opened a level. detail: { level, title, trail, filter }.

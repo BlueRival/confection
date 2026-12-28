@@ -15,17 +15,19 @@ const DEFAULTS = {
 };
 
 /**
- * A drill-down is the frame of a page that a figure opens: the breadcrumb of the levels passed through, the title of the
- * level, the line that states the carried period and filter, and the figures of the level between the tags. A link in the
- * figures whose `href` is an id after `#` opens that level. The drill-down moves to it, keeps the trail, the filter, and the
- * scroll position of every level, moves focus to the new title, and fires `cf-drill-open`. The page then sets the content
- * and the attributes of the new level. The breadcrumb and the browser Back button return to a level and fire
- * `cf-drill-back`.
+ * A drill-down goes from a figure to the figures behind it, one level at a time. Put each level between the tags as a block
+ * with `data-level`, the id of the level, and `data-title`, its title. A link in the figures whose `href` is an id after `#`
+ * opens that level: the drill-down shows its block, adds the level left to the breadcrumb, and moves the focus to the new
+ * title. The breadcrumb and the browser Back button return to a level, with its filter and its scroll position.
+ *
+ * A block with `data-filter`, the value of a filter, is shown only while that filter is chosen. A level without a block is
+ * one that the page loads later: on `cf-drill-open` the page adds its block, or changes the content that is in no block,
+ * which every level shows.
  *
  * `trail` is the levels above the current one, [{ id, title }]. `filters` is [{ value, label, text }]: the choices of the
  * filter that every level carries. `text` is the words in the context line and defaults to the label.
  *
- * @slot - The figures of the level: stat blocks, a table, or a list.
+ * @slot - The blocks of the levels, each with `data-level` and `data-title`, or the figures of the level that is shown.
  * @fires cf-drill-open - A link in the figures opened a level. detail: { level, title, trail, filter }.
  * @fires cf-drill-back - The user returned to a level above. detail: { level, title, trail, filter }.
  * @fires cf-filter-change - The user changed the filter. detail: { filter }. The change applies to this level and below.
@@ -52,7 +54,7 @@ const DEFAULTS = {
 export class CfDrillDown {
   @Element() host!: HTMLElement;
 
-  /** The text of the heading. */
+  /** The title of the level that is shown. Without it, the `data-title` of its block. */
   @Prop({ mutable: true }) heading = '';
   /** The level of the heading, from 1 to 6, that fits the outline of the page. */
   @Prop({ reflect: true }) headingLevel = 1;
@@ -60,7 +62,7 @@ export class CfDrillDown {
   @Prop() eyebrow = '';
   /** The period, shown at the start of the context line. */
   @Prop() period = '';
-  /** The id of the level that is shown. */
+  /** The id of the level that is shown. Without it, the level of the first block. */
   @Prop({ mutable: true, reflect: true }) level = '';
   /** The label of the filter. Without it, the text `filter` of the language of the page: "Filter" in English. */
   @Prop() filterLabel?: string;
@@ -102,9 +104,12 @@ export class CfDrillDown {
 
   componentWillRender(): void {
     applyDefaults<CfDrillDown>(this, DEFAULTS);
+    this.level ||= this.blocks()[0]?.getAttribute('data-level') ?? '';
+    this.heading ||= this.titleOf(this.level);
   }
 
   componentDidRender(): void {
+    this.showLevel();
     if (this.focusTitle) {
       this.focusTitle = false;
       this.host.shadowRoot?.querySelector<HTMLElement>('[part="title"]')?.focus({ preventScroll: true });
@@ -116,6 +121,26 @@ export class CfDrillDown {
       requestAnimationFrame(() => window.scrollTo(0, top));
     }
   }
+
+  private blocks(): HTMLElement[] {
+    return Array.from(this.host.querySelectorAll<HTMLElement>('[data-level]')).filter((block) => block.parentElement === this.host);
+  }
+
+  private titleOf(level: string): string {
+    return (
+      this.blocks()
+        .find((block) => block.getAttribute('data-level') === level)
+        ?.getAttribute('data-title') ?? ''
+    );
+  }
+
+  // Shows the blocks of the level and the filter, and hides the other blocks.
+  private readonly showLevel = (): void => {
+    for (const block of this.blocks()) {
+      const filter = block.getAttribute('data-filter');
+      block.hidden = block.getAttribute('data-level') !== this.level || (filter !== null && filter !== this.filter);
+    }
+  };
 
   // A link in the figures whose address is an id after # opens that level.
   private figureClick(event: Event): void {
@@ -141,7 +166,7 @@ export class CfDrillDown {
   private open(level: string, title: string): void {
     this.trail = [...this.trail, { id: this.level, title: this.heading, filter: this.filter, scroll: window.scrollY }];
     this.level = level;
-    this.heading = title;
+    this.heading = this.titleOf(level) || title;
     this.focusTitle = true;
     this.scrollTo = 0;
     history.pushState({ depth: this.trail.length }, '');
@@ -222,7 +247,7 @@ export class CfDrillDown {
       </div>,
       this.renderContext(chosen),
       <div part="figures" class="cf-drill-down__figures">
-        <slot></slot>
+        <slot onSlotchange={this.showLevel}></slot>
       </div>,
     ];
   }
