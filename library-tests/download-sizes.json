@@ -1,5 +1,5 @@
 {
-  "total": 1137,
+  "total": 1140,
   "components": {
     "cf-access-explainer-page": 29,
     "cf-access-explainer-section": 13,
@@ -81,7 +81,7 @@
     "cf-diagram-legend": 23,
     "cf-diagram-node": 32,
     "cf-diverging-bar-chart": 35,
-    "cf-document-canvas": 25,
+    "cf-document-canvas": 27,
     "cf-drawer": 34,
     "cf-drill-down": 42,
     "cf-dropdown-menu": 37,
@@ -219,7 +219,7 @@
     "cf-stepper": 31,
     "cf-switch": 33,
     "cf-table-of-contents": 25,
-    "cf-table": 30,
+    "cf-table": 31,
     "cf-tabs-panel": 14,
     "cf-tabs": 22,
     "cf-tag": 31,
