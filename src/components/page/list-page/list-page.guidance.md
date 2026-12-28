@@ -34,7 +34,7 @@
 ## Related items
 
 - `app-shell`: the frame.
-- `data-table`, `pagination`, `text-input`, `select`, `button`, `status-pill`, `badge`: the parts.
+- `data-table`, `pagination`, `text-input`, `select`, `button`, `status`, `badge`: the parts.
 - `empty-state`: the empty list.
 - `detail-page`: the page each row opens.
 - `search-results-page`: text search across content.

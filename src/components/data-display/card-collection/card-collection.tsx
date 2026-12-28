@@ -62,7 +62,7 @@ function compareCards(a: { card: CollectionCard; index: number }, b: { card: Col
     '../../../shared/visually-hidden-text.css',
     '../../cards/card/card.css',
     '../../inputs/select/select.css',
-    '../../status/status-pill/status-pill.css',
+    '../../../shared/status-pill.css',
     'card-collection.css',
     'card-collection.host.css',
   ],

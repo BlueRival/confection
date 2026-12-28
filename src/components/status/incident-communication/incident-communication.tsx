@@ -53,7 +53,7 @@ const pill = (tone: string, word: string): VNode => (
     '../../../shared/visually-hidden-text.css',
     '../../text-styles/eyebrow-label/eyebrow-label.css',
     '../../layout-primitives/stack/stack.css',
-    '../status-pill/status-pill.css',
+    '../../../shared/status-pill.css',
     'incident-communication.css',
     'incident-communication.host.css',
   ],

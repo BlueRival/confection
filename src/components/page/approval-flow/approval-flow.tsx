@@ -61,7 +61,7 @@ const DEFAULTS = {
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     'approval-flow.css',
-    '../../status/status-pill/status-pill.css',
+    '../../../shared/status-pill.css',
     '../../text-styles/section-heading/section-heading.css',
     '../../layout-primitives/stack/stack.css',
     'approval-flow.host.css',

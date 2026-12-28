@@ -1,8 +1,5 @@
 :host {
   display: inline-flex;
   container-type: normal !important;
-}
-
-:host([variant="banner"]) {
-  display: block;
+  max-inline-size: 100%;
 }

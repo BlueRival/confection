@@ -1,0 +1,122 @@
+@layer cf.elements {
+  /* The tone sets the color of the mark. The words stay in the text colors. */
+  .cf-status {
+    --_mark: var(--cf-color-status-neutral-icon);
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--cf-space-100);
+    min-inline-size: 0;
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-body-md-font-family);
+    font-weight: var(--cf-type-body-md-font-weight);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
+    letter-spacing: var(--cf-type-body-md-letter-spacing);
+  }
+
+  .cf-status--success {
+    --_mark: var(--cf-color-status-success-icon);
+  }
+
+  .cf-status--warning {
+    --_mark: var(--cf-color-status-warning-icon);
+  }
+
+  .cf-status--error {
+    --_mark: var(--cf-color-status-error-icon);
+  }
+
+  .cf-status--info {
+    --_mark: var(--cf-color-status-info-icon);
+  }
+
+  /* The mark sits in a box the height of one line of text, so it lines up with the first line of words that wrap. */
+  .cf-status__mark {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    inline-size: 1.25em;
+    block-size: calc(1em * var(--cf-type-body-md-line-height));
+    color: var(--_mark);
+  }
+
+  .cf-status--dot .cf-status__mark {
+    inline-size: 0.625em;
+  }
+
+  .cf-status__icon {
+    inline-size: 1.25em;
+    block-size: 1.25em;
+  }
+
+  .cf-status__dot {
+    inline-size: 0.625em;
+    block-size: 0.625em;
+    border-radius: var(--cf-radius-pill);
+    background: var(--_mark);
+    forced-color-adjust: none;
+  }
+
+  /* One ring that grows and fades once after a change. */
+  .cf-status__mark::after {
+    content: "";
+    position: absolute;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    border: var(--cf-border-width-thick) solid currentColor;
+    border-radius: var(--cf-radius-pill);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cf-status--changed .cf-status__mark::after {
+    animation: cf-status-pulse calc(var(--cf-motion-duration-deliberate) * 2) var(--cf-motion-easing-exit) 1;
+  }
+
+  .cf-status__text {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: baseline;
+    column-gap: var(--cf-space-100);
+    min-inline-size: 0;
+  }
+
+  /* As text, the detail has its own line under the word. */
+  .cf-status--text .cf-status__text {
+    flex-flow: column nowrap;
+  }
+
+  .cf-status__name {
+    color: var(--cf-color-text-secondary);
+  }
+
+  .cf-status__label {
+    font-weight: var(--cf-font-weight-semibold);
+  }
+
+  .cf-status__detail {
+    color: var(--cf-color-text-secondary);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
+  }
+
+  @keyframes cf-status-pulse {
+    from {
+      opacity: 0.7;
+      transform: scale(1);
+    }
+
+    to {
+      opacity: 0;
+      transform: scale(2.2);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cf-status--changed .cf-status__mark::after {
+      animation: none;
+    }
+  }
+}

@@ -33,5 +33,5 @@
 
 - `spinner`: progress with no label, in a small space.
 - `stepper`: progress through the steps of a form.
-- `status-pill`: the state of one item in a list.
+- `status`: the state of one item in a list.
 - `toast`: announces that a task finished.

@@ -31,4 +31,4 @@
 
 - `appendix-slide`: holds full tables.
 - `comparison-slide`: options and criteria.
-- `table`, `status-pill`, `numeric-cell`: the parts.
+- `table`, `status`, `numeric-cell`: the parts.

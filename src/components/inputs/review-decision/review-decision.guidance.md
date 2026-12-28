@@ -37,4 +37,4 @@
 - `approval-flow`: shows the requester the result of this decision.
 - `radio-group`, `textarea`, `text-input`, `form`, `form-field`: the controls.
 - `confirmation-dialog`, `toast`: the Reject confirmation and the confirmation message.
-- `key-value-list`, `status-pill`: the summary and the evidence results.
+- `key-value-list`, `status`: the summary and the evidence results.

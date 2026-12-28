@@ -54,7 +54,7 @@ export const samples: readonly Sample[] = [
     html: [
       '<cf-button size="lg" icon-start="plus">Request a project</cf-button>',
       '<cf-link href="#signin">Sign in to see your projects</cf-link>',
-      '<span slot="hero-aside" class="cf-status-pill cf-status-pill--success">All services operating</span>',
+      '<cf-status slot="hero-aside" form="pill" tone="success" label="All services operating"></cf-status>',
       figure('Projects', '1,284'),
       figure('Teams', '19'),
       figure('Approved in October', '63'),

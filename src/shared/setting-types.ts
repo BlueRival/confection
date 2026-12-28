@@ -33,7 +33,7 @@ export type ChangeDirection = 'increase' | 'decrease' | 'none';
 /** Whether a change is good or bad. */
 export type ChangeSentiment = 'positive' | 'negative' | 'neutral';
 
-/** The meaning of a status pill. */
+/** The meaning of a state. */
 export type StatusTone = 'neutral' | 'success' | 'warning' | 'error' | 'info';
 
 /** The meaning of a range or a cell of a chart. */
@@ -56,6 +56,15 @@ export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'warning' | '
 
 /** What a skeleton draws: one shape (text, title, circle, box), or a ready layout (card, list, row, chart). */
 export type SkeletonShape = 'text' | 'title' | 'circle' | 'box' | 'card' | 'list' | 'row' | 'chart';
+
+/** How a status looks: text with an icon, a small dot, or a pill. */
+export type StatusForm = 'text' | 'dot' | 'pill';
+
+/** The health of a system. */
+export type HealthState = 'operational' | 'degraded' | 'outage' | 'maintenance' | 'unknown';
+
+/** The color of a badge. */
+export type BadgeTone = StatusTone | 'brand';
 
 /** Why a region has nothing to show: nothing yet, a search that found nothing, or content that failed to load. */
 export type EmptyKind = 'empty' | 'no-results' | 'error';

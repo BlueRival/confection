@@ -30,4 +30,4 @@
 ## Related items
 
 - `closing-slide`: ends the deck.
-- `divider`, `status-pill`, `slide-title`: the parts.
+- `divider`, `status`, `slide-title`: the parts.

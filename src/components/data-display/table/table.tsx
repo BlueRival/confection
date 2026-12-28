@@ -54,7 +54,7 @@ const DEFAULTS = {
     '../table-caption/table-caption.css',
     '../table-totals-row/table-totals-row.css',
     '../numeric-cell/numeric-cell.css',
-    '../../status/status-pill/status-pill.css',
+    '../../../shared/status-pill.css',
     '../../actions/link/link.css',
     '../../../shared/skeleton-shape.css',
     'table.host.css',

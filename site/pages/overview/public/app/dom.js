@@ -44,7 +44,7 @@ export const stack = (...children) => el('div', { class: 'cf-stack' }, ...childr
 export const grid = (columns, ...children) => el('div', { class: `app-grid app-grid--${columns}` }, ...children);
 
 /** A word in a colored pill: success, warning, error, info, or none. */
-export const pill = (text, tone) => el('span', { class: tone ? `cf-status-pill cf-status-pill--${tone}` : 'cf-status-pill' }, text);
+export const pill = (label, tone) => el('cf-status', { form: 'pill', label, tone });
 
 export const text = (words) => el('p', { class: 'cf-paragraph cf-body-text' }, words);
 

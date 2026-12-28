@@ -39,7 +39,7 @@ const TONES: Readonly<Record<string, string>> = {
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../card/card.css',
-    '../../status/status-pill/status-pill.css',
+    '../../../shared/status-pill.css',
     'status-card.css',
     'status-card.host.css',
   ],

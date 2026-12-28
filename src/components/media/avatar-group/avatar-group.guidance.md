@@ -26,4 +26,4 @@
 ## Related items
 
 - `avatar`: one person.
-- `count-pill`: a number beside a heading or a tab.
+- `badge`: a number beside a heading or a tab.

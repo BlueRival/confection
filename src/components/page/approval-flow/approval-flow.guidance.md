@@ -9,7 +9,7 @@
 - The user is completing their own multi-step form: use `multi-step-form`.
 - The user completes a list of independent tasks before one submission: use `task-list`.
 - A reviewer records a decision: use `review-decision` for the decision panel. The approval flow shows the result.
-- A system process runs without a person deciding: show a `status-pill` and a timestamp, not a flow.
+- A system process runs without a person deciding: show a `status` and a timestamp, not a flow.
 
 ## Content rules
 
@@ -36,6 +36,6 @@
 
 - `review-decision`: the reviewer's panel that produces the decision.
 - `task-list`: the component for work the user completes before submitting.
-- `status-pill`: the state label in the header.
+- `status`: the state label in the header.
 - `toast`, `confirmation-dialog`: submit feedback and withdraw confirmation.
 - `breadcrumb`, `key-value-list`: request page navigation and request details.

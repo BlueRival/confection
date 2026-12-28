@@ -35,7 +35,7 @@
 ## Related items
 
 - `alert-banner`: the banner on affected services.
-- `status-pill`: the stage and service status words.
+- `status`: the stage and service status words.
 - `status-page`: where the entry lives.
 - `error-page`: a 503 page can link to the entry.
 - `freshness-banner`: data is late because of the incident.

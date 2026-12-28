@@ -1,5 +1,5 @@
-/* Implements components/status-pill/spec.md, spec version 0.1.0. */
-/** A status pill states the health of a system in one word, with a leading shape that gives the same meaning without color. */
+/* The pill that names a state, with a leading shape per tone, so the state never depends on color. The status draws it, and so does every component
+   that shows a state of its own (status.tsx). */
 @layer cf.elements {
   .cf-status-pill {
     display: inline-flex;
@@ -16,6 +16,8 @@
     line-height: var(--cf-type-label-md-line-height);
     letter-spacing: var(--cf-type-label-md-letter-spacing);
     white-space: nowrap;
+    /* The shapes differ in height, and a baseline would follow them. */
+    vertical-align: middle;
   }
 
   /* The leading shape. Each state has its own shape, so the state never depends on color. */

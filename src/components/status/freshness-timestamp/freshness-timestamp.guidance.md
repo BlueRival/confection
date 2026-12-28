@@ -25,5 +25,5 @@
 ## Related items
 
 - `freshness-banner`: a message for a whole page.
-- `status-dot`: a state with a dot.
+- `status`: the state of a service or a request.
 - `caption-text`: small text under a figure.

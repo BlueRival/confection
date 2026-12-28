@@ -10,7 +10,7 @@
 - The job has a known length: use `progress-bar` with the percentage.
 - An action started by a button is running: use the `loading` state of `button`. The button draws its own spinner (`cf-button__spinner`) and keeps its label. Do not place `spinner` inside a button.
 - The wait is longer than about 10 seconds: use `progress-bar` or `skeleton` with text that says what is happening.
-- Nothing is loading, and the item only needs a status: use `status-indicator`.
+- Nothing is loading, and the item only needs a status: use `status`.
 
 ## Content rules
 
@@ -35,5 +35,5 @@
 - `skeleton`: placeholder shapes for a region or page.
 - `progress-bar`: a job of known length.
 - `button`: draws its own spinner in the loading state.
-- `status-indicator`: a status with a shape, not a wait.
+- `status`: a status with a shape, not a wait.
 - `skeleton`: the component that decides between the loading indicators.

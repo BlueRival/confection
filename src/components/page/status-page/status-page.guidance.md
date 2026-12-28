@@ -35,5 +35,5 @@
 ## Related items
 
 - `incident-communication`: the entries that active incidents link to.
-- `status-pill`, `table`, `numeric-cell`, `callout`: the elements.
+- `status`, `table`, `numeric-cell`, `callout`: the elements.
 - `app-header`, `app-footer`: the portal frame.

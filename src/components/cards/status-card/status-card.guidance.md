@@ -5,7 +5,7 @@
 
 ## When not to use
 
-- The state is a single word inside a table row: use `status-pill`.
+- The state is a single word inside a table row: use `status`.
 - The card reports an incident with updates: use `incident-communication`.
 - The card shows one number: use `metric-card`.
 
@@ -28,6 +28,6 @@
 ## Related items
 
 - `card`: the shell and parts.
-- `status-pill`: the state indicator.
+- `status`: the state indicator.
 - `freshness-banner`: the freshness of a whole page.
 - `icon`: the clock and warning icons.

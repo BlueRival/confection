@@ -43,8 +43,6 @@ import { textOf } from '../../../shared/language/language';
     '../../../shared/visually-hidden-text.css',
     '../table/table.css',
     '../numeric-cell/numeric-cell.css',
-    '../../status/status-pill/status-pill.css',
-    '../../status/badge/badge.css',
     '../../actions/button/button.css',
     '../../inputs/checkbox/checkbox.css',
     '../data-table/data-table.css',

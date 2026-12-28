@@ -8,7 +8,7 @@ import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { AddressColumns, AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
 import { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 import { ApprovalEvent, ApprovalState } from "./components/page/approval-flow/approval-flow.types";
-import { ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusTone, ToastVariant } from "./shared/setting-types";
+import { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
 import { ChartRow, RowFocus } from "./shared/chart.helpers";
 import { LineSeries } from "./shared/line-chart/line-chart.types";
 import { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
@@ -101,7 +101,7 @@ import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 export { AddressColumns, AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
 export { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 export { ApprovalEvent, ApprovalState } from "./components/page/approval-flow/approval-flow.types";
-export { ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusTone, ToastVariant } from "./shared/setting-types";
+export { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
 export { ChartRow, RowFocus } from "./shared/chart.helpers";
 export { LineSeries } from "./shared/line-chart/line-chart.types";
 export { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
@@ -726,6 +726,42 @@ export namespace Components {
           * @default ''
          */
         "parent": string;
+    }
+    /**
+     * Shows a count or a short word beside another element, such as 47 beside "Findings" or "Beta" beside the name of a feature.
+     * A `count` is written with the number marks of the page, and one above `max` is cut to "99+". A screen reader hears the whole count, and what it
+     * counts when `counts` says it.
+     */
+    interface CfBadge {
+        /**
+          * The number to show. It takes the place of the word.
+         */
+        "count"?: number;
+        /**
+          * What the number counts, such as "open findings". A screen reader says it, and it is not shown.
+          * @default ''
+         */
+        "counts": string;
+        /**
+          * The word, when it shows no count.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The highest number it shows. A higher count is shown as this number and a plus sign.
+          * @default 99
+         */
+        "max": number;
+        /**
+          * Fills the badge with the strong color of its tone, for the one that matters most.
+          * @default false
+         */
+        "solid": boolean;
+        /**
+          * The color: neutral, brand, success, warning, error, or info.
+          * @default 'neutral'
+         */
+        "tone": BadgeTone;
     }
     /**
      * A chart that compares one value across categories as vertical bars. `references` is [{ value, label, variant }] and
@@ -2950,27 +2986,6 @@ export namespace Components {
         "open": boolean;
     }
     /**
-     * A count pill shows a number in a small rounded shape beside a heading, a tab, or a navigation item. The number and
-     * the words for what it counts are attributes. The `tone` attribute is `neutral`, `brand`, or `error`.
-     */
-    interface CfCountPill {
-        /**
-          * The number to show, as text.
-          * @default ''
-         */
-        "count": string;
-        /**
-          * The words for what the number counts, read by a screen reader and not shown.
-          * @default ''
-         */
-        "counts": string;
-        /**
-          * The color of the pill: neutral, brand, or error.
-          * @default 'neutral'
-         */
-        "tone": 'neutral' | 'brand' | 'error';
-    }
-    /**
      * A create resource flow takes the reader from the primary button of a list, through a form, to the new item in the
      * list. The list is the content between the tags, normally a `cf-data-table`. The tag draws the page header with the
      * create button, the count line, and the form. The form opens in a modal dialog (`form="modal"`, for 3 fields or fewer)
@@ -4065,28 +4080,6 @@ export namespace Components {
           * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
          */
         "valueLabel"?: string;
-    }
-    /**
-     * A draft marker states that a page, a document, or a slide is not approved. The label and the detail are
-     * attributes. The `variant` attribute is `label` (inline), `banner` (the full width of its container), or `lg`
-     * (larger type for a cover).
-     */
-    interface CfDraftMarker {
-        /**
-          * The version or the date.
-          * @default ''
-         */
-        "detail": string;
-        /**
-          * The word that states the draft, such as "Draft".
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The look of the marker: label (inline), banner (the full width of its container), or lg (larger type for a cover).
-          * @default 'label'
-         */
-        "variant": 'label' | 'banner' | 'lg';
     }
     /**
      * A side panel that slides in from the start or end edge and blocks the page until it closes. It uses the native
@@ -10351,6 +10344,43 @@ export namespace Components {
         "value": string;
     }
     /**
+     * Names the state of one thing, such as a service or a request, in a word with a mark in the color of the state. `form` draws it as text with an icon,
+     * as a dot for a dense list, or as a pill that stands out in a table.
+     * `state` takes a health state and brings its word in the language of the page, its color and its icon. For any other state, write the word in `label`
+     * and choose the `tone`. When the word changes while the page is open, a screen reader says the new one.
+     */
+    interface CfStatus {
+        /**
+          * The cause or the time.
+          * @default ''
+         */
+        "detail": string;
+        /**
+          * How it looks: text (with an icon), dot (with a small dot), or pill (a filled shape around the word).
+          * @default 'text'
+         */
+        "form": StatusForm;
+        /**
+          * The word for the state, in place of the word that `state` brings.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The name of the thing that has the state. It stands before the word.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * A health state, which brings its word, color and icon: operational, degraded, outage, maintenance, or unknown.
+          * @default 'unknown'
+         */
+        "state": HealthState;
+        /**
+          * The meaning of the state, which sets the color and the icon: neutral, success, warning, error, or info. Without it, `state` sets them.
+         */
+        "tone"?: StatusTone;
+    }
+    /**
      * A status card shows the state of one service as a word with a shape and a tone, with the time of the last check.
      * The heading, state, detail, and check time are attributes. The impact text is the content between the tags.
      */
@@ -10400,53 +10430,6 @@ export namespace Components {
           * @default 'outlined'
          */
         "variant": CardVariant;
-    }
-    /**
-     * A status dot places a small colored circle before a word that states a state. The state word and the detail are
-     * attributes. The `tone` attribute sets the dot color: `neutral`, `success`, `warning`, `error`, or `info`.
-     */
-    interface CfStatusDot {
-        /**
-          * The cause or the time.
-          * @default ''
-         */
-        "detail": string;
-        /**
-          * The state word.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The color of the dot: neutral, success, warning, error, or info.
-          * @default 'neutral'
-         */
-        "tone": 'neutral' | 'success' | 'warning' | 'error' | 'info';
-    }
-    /**
-     * The current state of one service or item as a glyph and a word. A change after the first render is announced
-     * politely and pulses the glyph once.
-     */
-    interface CfStatusIndicator {
-        /**
-          * A line of detail under the word.
-          * @default ''
-         */
-        "detail": string;
-        /**
-          * Replaces the word of the status.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The name of the service or item.
-          * @default ''
-         */
-        "name": string;
-        /**
-          * The state: operational, degraded, outage, maintenance, or unknown.
-          * @default 'unknown'
-         */
-        "status": 'operational' | 'degraded' | 'outage' | 'maintenance' | 'unknown';
     }
     /**
      * One notice of a `cf-status-page`: an active incident or a planned maintenance. It draws nothing itself: the page draws
@@ -12745,6 +12728,17 @@ declare global {
         prototype: HTMLCfBackLinkElement;
         new (): HTMLCfBackLinkElement;
     };
+    /**
+     * Shows a count or a short word beside another element, such as 47 beside "Findings" or "Beta" beside the name of a feature.
+     * A `count` is written with the number marks of the page, and one above `max` is cut to "99+". A screen reader hears the whole count, and what it
+     * counts when `counts` says it.
+     */
+    interface HTMLCfBadgeElement extends Components.CfBadge, HTMLStencilElement {
+    }
+    var HTMLCfBadgeElement: {
+        prototype: HTMLCfBadgeElement;
+        new (): HTMLCfBadgeElement;
+    };
     interface HTMLCfBarChartElementEventMap {
         "cf-point-focus": BarFocus;
     }
@@ -13546,16 +13540,6 @@ declare global {
         prototype: HTMLCfContextMenuElement;
         new (): HTMLCfContextMenuElement;
     };
-    /**
-     * A count pill shows a number in a small rounded shape beside a heading, a tab, or a navigation item. The number and
-     * the words for what it counts are attributes. The `tone` attribute is `neutral`, `brand`, or `error`.
-     */
-    interface HTMLCfCountPillElement extends Components.CfCountPill, HTMLStencilElement {
-    }
-    var HTMLCfCountPillElement: {
-        prototype: HTMLCfCountPillElement;
-        new (): HTMLCfCountPillElement;
-    };
     interface HTMLCfCreateResourceFlowElementEventMap {
         "cf-open": void;
         "cf-close": void;
@@ -13841,17 +13825,6 @@ declare global {
     var HTMLCfDonutChartElement: {
         prototype: HTMLCfDonutChartElement;
         new (): HTMLCfDonutChartElement;
-    };
-    /**
-     * A draft marker states that a page, a document, or a slide is not approved. The label and the detail are
-     * attributes. The `variant` attribute is `label` (inline), `banner` (the full width of its container), or `lg`
-     * (larger type for a cover).
-     */
-    interface HTMLCfDraftMarkerElement extends Components.CfDraftMarker, HTMLStencilElement {
-    }
-    var HTMLCfDraftMarkerElement: {
-        prototype: HTMLCfDraftMarkerElement;
-        new (): HTMLCfDraftMarkerElement;
     };
     interface HTMLCfDrawerElementEventMap {
         "cf-open": void;
@@ -16233,6 +16206,18 @@ declare global {
         new (): HTMLCfStatBlockElement;
     };
     /**
+     * Names the state of one thing, such as a service or a request, in a word with a mark in the color of the state. `form` draws it as text with an icon,
+     * as a dot for a dense list, or as a pill that stands out in a table.
+     * `state` takes a health state and brings its word in the language of the page, its color and its icon. For any other state, write the word in `label`
+     * and choose the `tone`. When the word changes while the page is open, a screen reader says the new one.
+     */
+    interface HTMLCfStatusElement extends Components.CfStatus, HTMLStencilElement {
+    }
+    var HTMLCfStatusElement: {
+        prototype: HTMLCfStatusElement;
+        new (): HTMLCfStatusElement;
+    };
+    /**
      * A status card shows the state of one service as a word with a shape and a tone, with the time of the last check.
      * The heading, state, detail, and check time are attributes. The impact text is the content between the tags.
      */
@@ -16241,26 +16226,6 @@ declare global {
     var HTMLCfStatusCardElement: {
         prototype: HTMLCfStatusCardElement;
         new (): HTMLCfStatusCardElement;
-    };
-    /**
-     * A status dot places a small colored circle before a word that states a state. The state word and the detail are
-     * attributes. The `tone` attribute sets the dot color: `neutral`, `success`, `warning`, `error`, or `info`.
-     */
-    interface HTMLCfStatusDotElement extends Components.CfStatusDot, HTMLStencilElement {
-    }
-    var HTMLCfStatusDotElement: {
-        prototype: HTMLCfStatusDotElement;
-        new (): HTMLCfStatusDotElement;
-    };
-    /**
-     * The current state of one service or item as a glyph and a word. A change after the first render is announced
-     * politely and pulses the glyph once.
-     */
-    interface HTMLCfStatusIndicatorElement extends Components.CfStatusIndicator, HTMLStencilElement {
-    }
-    var HTMLCfStatusIndicatorElement: {
-        prototype: HTMLCfStatusIndicatorElement;
-        new (): HTMLCfStatusIndicatorElement;
     };
     /**
      * One notice of a `cf-status-page`: an active incident or a planned maintenance. It draws nothing itself: the page draws
@@ -16835,6 +16800,7 @@ declare global {
         "cf-avatar": HTMLCfAvatarElement;
         "cf-avatar-group": HTMLCfAvatarGroupElement;
         "cf-back-link": HTMLCfBackLinkElement;
+        "cf-badge": HTMLCfBadgeElement;
         "cf-bar-chart": HTMLCfBarChartElement;
         "cf-block-quote": HTMLCfBlockQuoteElement;
         "cf-bottom-navigation": HTMLCfBottomNavigationElement;
@@ -16878,7 +16844,6 @@ declare global {
         "cf-connector": HTMLCfConnectorElement;
         "cf-contact-card": HTMLCfContactCardElement;
         "cf-context-menu": HTMLCfContextMenuElement;
-        "cf-count-pill": HTMLCfCountPillElement;
         "cf-create-resource-flow": HTMLCfCreateResourceFlowElement;
         "cf-dashboard": HTMLCfDashboardElement;
         "cf-dashboard-card": HTMLCfDashboardCardElement;
@@ -16897,7 +16862,6 @@ declare global {
         "cf-disclosure": HTMLCfDisclosureElement;
         "cf-diverging-bar-chart": HTMLCfDivergingBarChartElement;
         "cf-donut-chart": HTMLCfDonutChartElement;
-        "cf-draft-marker": HTMLCfDraftMarkerElement;
         "cf-drawer": HTMLCfDrawerElement;
         "cf-drill-down": HTMLCfDrillDownElement;
         "cf-dropdown-menu": HTMLCfDropdownMenuElement;
@@ -17033,9 +16997,8 @@ declare global {
         "cf-stacked-bar-chart": HTMLCfStackedBarChartElement;
         "cf-stacked-column-chart": HTMLCfStackedColumnChartElement;
         "cf-stat-block": HTMLCfStatBlockElement;
+        "cf-status": HTMLCfStatusElement;
         "cf-status-card": HTMLCfStatusCardElement;
-        "cf-status-dot": HTMLCfStatusDotElement;
-        "cf-status-indicator": HTMLCfStatusIndicatorElement;
         "cf-status-notice": HTMLCfStatusNoticeElement;
         "cf-status-page": HTMLCfStatusPageElement;
         "cf-status-service": HTMLCfStatusServiceElement;
@@ -17633,6 +17596,42 @@ declare namespace LocalJSX {
           * @default ''
          */
         "parent"?: string;
+    }
+    /**
+     * Shows a count or a short word beside another element, such as 47 beside "Findings" or "Beta" beside the name of a feature.
+     * A `count` is written with the number marks of the page, and one above `max` is cut to "99+". A screen reader hears the whole count, and what it
+     * counts when `counts` says it.
+     */
+    interface CfBadge {
+        /**
+          * The number to show. It takes the place of the word.
+         */
+        "count"?: number;
+        /**
+          * What the number counts, such as "open findings". A screen reader says it, and it is not shown.
+          * @default ''
+         */
+        "counts"?: string;
+        /**
+          * The word, when it shows no count.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The highest number it shows. A higher count is shown as this number and a plus sign.
+          * @default 99
+         */
+        "max"?: number;
+        /**
+          * Fills the badge with the strong color of its tone, for the one that matters most.
+          * @default false
+         */
+        "solid"?: boolean;
+        /**
+          * The color: neutral, brand, success, warning, error, or info.
+          * @default 'neutral'
+         */
+        "tone"?: BadgeTone;
     }
     /**
      * A chart that compares one value across categories as vertical bars. `references` is [{ value, label, variant }] and
@@ -19934,27 +19933,6 @@ declare namespace LocalJSX {
         "open"?: boolean;
     }
     /**
-     * A count pill shows a number in a small rounded shape beside a heading, a tab, or a navigation item. The number and
-     * the words for what it counts are attributes. The `tone` attribute is `neutral`, `brand`, or `error`.
-     */
-    interface CfCountPill {
-        /**
-          * The number to show, as text.
-          * @default ''
-         */
-        "count"?: string;
-        /**
-          * The words for what the number counts, read by a screen reader and not shown.
-          * @default ''
-         */
-        "counts"?: string;
-        /**
-          * The color of the pill: neutral, brand, or error.
-          * @default 'neutral'
-         */
-        "tone"?: 'neutral' | 'brand' | 'error';
-    }
-    /**
      * A create resource flow takes the reader from the primary button of a list, through a form, to the new item in the
      * list. The list is the content between the tags, normally a `cf-data-table`. The tag draws the page header with the
      * create button, the count line, and the form. The form opens in a modal dialog (`form="modal"`, for 3 fields or fewer)
@@ -21043,28 +21021,6 @@ declare namespace LocalJSX {
           * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
          */
         "valueLabel"?: string;
-    }
-    /**
-     * A draft marker states that a page, a document, or a slide is not approved. The label and the detail are
-     * attributes. The `variant` attribute is `label` (inline), `banner` (the full width of its container), or `lg`
-     * (larger type for a cover).
-     */
-    interface CfDraftMarker {
-        /**
-          * The version or the date.
-          * @default ''
-         */
-        "detail"?: string;
-        /**
-          * The word that states the draft, such as "Draft".
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The look of the marker: label (inline), banner (the full width of its container), or lg (larger type for a cover).
-          * @default 'label'
-         */
-        "variant"?: 'label' | 'banner' | 'lg';
     }
     /**
      * A side panel that slides in from the start or end edge and blocks the page until it closes. It uses the native
@@ -27508,6 +27464,43 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
+     * Names the state of one thing, such as a service or a request, in a word with a mark in the color of the state. `form` draws it as text with an icon,
+     * as a dot for a dense list, or as a pill that stands out in a table.
+     * `state` takes a health state and brings its word in the language of the page, its color and its icon. For any other state, write the word in `label`
+     * and choose the `tone`. When the word changes while the page is open, a screen reader says the new one.
+     */
+    interface CfStatus {
+        /**
+          * The cause or the time.
+          * @default ''
+         */
+        "detail"?: string;
+        /**
+          * How it looks: text (with an icon), dot (with a small dot), or pill (a filled shape around the word).
+          * @default 'text'
+         */
+        "form"?: StatusForm;
+        /**
+          * The word for the state, in place of the word that `state` brings.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The name of the thing that has the state. It stands before the word.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * A health state, which brings its word, color and icon: operational, degraded, outage, maintenance, or unknown.
+          * @default 'unknown'
+         */
+        "state"?: HealthState;
+        /**
+          * The meaning of the state, which sets the color and the icon: neutral, success, warning, error, or info. Without it, `state` sets them.
+         */
+        "tone"?: StatusTone;
+    }
+    /**
      * A status card shows the state of one service as a word with a shape and a tone, with the time of the last check.
      * The heading, state, detail, and check time are attributes. The impact text is the content between the tags.
      */
@@ -27557,53 +27550,6 @@ declare namespace LocalJSX {
           * @default 'outlined'
          */
         "variant"?: CardVariant;
-    }
-    /**
-     * A status dot places a small colored circle before a word that states a state. The state word and the detail are
-     * attributes. The `tone` attribute sets the dot color: `neutral`, `success`, `warning`, `error`, or `info`.
-     */
-    interface CfStatusDot {
-        /**
-          * The cause or the time.
-          * @default ''
-         */
-        "detail"?: string;
-        /**
-          * The state word.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The color of the dot: neutral, success, warning, error, or info.
-          * @default 'neutral'
-         */
-        "tone"?: 'neutral' | 'success' | 'warning' | 'error' | 'info';
-    }
-    /**
-     * The current state of one service or item as a glyph and a word. A change after the first render is announced
-     * politely and pulses the glyph once.
-     */
-    interface CfStatusIndicator {
-        /**
-          * A line of detail under the word.
-          * @default ''
-         */
-        "detail"?: string;
-        /**
-          * Replaces the word of the status.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The name of the service or item.
-          * @default ''
-         */
-        "name"?: string;
-        /**
-          * The state: operational, degraded, outage, maintenance, or unknown.
-          * @default 'unknown'
-         */
-        "status"?: 'operational' | 'degraded' | 'outage' | 'maintenance' | 'unknown';
     }
     /**
      * One notice of a `cf-status-page`: an active incident or a planned maintenance. It draws nothing itself: the page draws
@@ -29382,6 +29328,14 @@ declare namespace LocalJSX {
         "parent": string;
         "href": string;
     }
+    interface CfBadgeAttributes {
+        "label": string;
+        "count": number;
+        "max": number;
+        "counts": string;
+        "tone": BadgeTone;
+        "solid": boolean;
+    }
     interface CfBarChartAttributes {
         "skeletonActive": boolean;
         "label": string;
@@ -29800,11 +29754,6 @@ declare namespace LocalJSX {
         "label": string;
         "open": boolean;
     }
-    interface CfCountPillAttributes {
-        "count": string;
-        "tone": 'neutral' | 'brand' | 'error';
-        "counts": string;
-    }
     interface CfCreateResourceFlowAttributes {
         "form": 'modal' | 'page';
         "heading": string;
@@ -30007,11 +29956,6 @@ declare namespace LocalJSX {
         "centerLabel": string;
         "categoryLabel": string;
         "valueLabel": string;
-    }
-    interface CfDraftMarkerAttributes {
-        "label": string;
-        "detail": string;
-        "variant": 'label' | 'banner' | 'lg';
     }
     interface CfDrawerAttributes {
         "open": boolean;
@@ -31177,6 +31121,14 @@ declare namespace LocalJSX {
         "context": string;
         "href": string;
     }
+    interface CfStatusAttributes {
+        "form": StatusForm;
+        "state": HealthState;
+        "label": string;
+        "tone": StatusTone;
+        "name": string;
+        "detail": string;
+    }
     interface CfStatusCardAttributes {
         "variant": CardVariant;
         "eyebrow": string;
@@ -31187,17 +31139,6 @@ declare namespace LocalJSX {
         "freshness": string;
         "datetime": string;
         "stale": boolean;
-    }
-    interface CfStatusDotAttributes {
-        "label": string;
-        "detail": string;
-        "tone": 'neutral' | 'success' | 'warning' | 'error' | 'info';
-    }
-    interface CfStatusIndicatorAttributes {
-        "status": 'operational' | 'degraded' | 'outage' | 'maintenance' | 'unknown';
-        "name": string;
-        "label": string;
-        "detail": string;
     }
     interface CfStatusNoticeAttributes {
         "kind": '' | 'incident' | 'maintenance';
@@ -31532,6 +31473,7 @@ declare namespace LocalJSX {
         "cf-avatar": Omit<CfAvatar, keyof CfAvatarAttributes> & { [K in keyof CfAvatar & keyof CfAvatarAttributes]?: CfAvatar[K] } & { [K in keyof CfAvatar & keyof CfAvatarAttributes as `attr:${K}`]?: CfAvatarAttributes[K] } & { [K in keyof CfAvatar & keyof CfAvatarAttributes as `prop:${K}`]?: CfAvatar[K] };
         "cf-avatar-group": Omit<CfAvatarGroup, keyof CfAvatarGroupAttributes> & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes]?: CfAvatarGroup[K] } & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes as `attr:${K}`]?: CfAvatarGroupAttributes[K] } & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes as `prop:${K}`]?: CfAvatarGroup[K] };
         "cf-back-link": Omit<CfBackLink, keyof CfBackLinkAttributes> & { [K in keyof CfBackLink & keyof CfBackLinkAttributes]?: CfBackLink[K] } & { [K in keyof CfBackLink & keyof CfBackLinkAttributes as `attr:${K}`]?: CfBackLinkAttributes[K] } & { [K in keyof CfBackLink & keyof CfBackLinkAttributes as `prop:${K}`]?: CfBackLink[K] };
+        "cf-badge": Omit<CfBadge, keyof CfBadgeAttributes> & { [K in keyof CfBadge & keyof CfBadgeAttributes]?: CfBadge[K] } & { [K in keyof CfBadge & keyof CfBadgeAttributes as `attr:${K}`]?: CfBadgeAttributes[K] } & { [K in keyof CfBadge & keyof CfBadgeAttributes as `prop:${K}`]?: CfBadge[K] };
         "cf-bar-chart": Omit<CfBarChart, keyof CfBarChartAttributes> & { [K in keyof CfBarChart & keyof CfBarChartAttributes]?: CfBarChart[K] } & { [K in keyof CfBarChart & keyof CfBarChartAttributes as `attr:${K}`]?: CfBarChartAttributes[K] } & { [K in keyof CfBarChart & keyof CfBarChartAttributes as `prop:${K}`]?: CfBarChart[K] };
         "cf-block-quote": Omit<CfBlockQuote, keyof CfBlockQuoteAttributes> & { [K in keyof CfBlockQuote & keyof CfBlockQuoteAttributes]?: CfBlockQuote[K] } & { [K in keyof CfBlockQuote & keyof CfBlockQuoteAttributes as `attr:${K}`]?: CfBlockQuoteAttributes[K] } & { [K in keyof CfBlockQuote & keyof CfBlockQuoteAttributes as `prop:${K}`]?: CfBlockQuote[K] };
         "cf-bottom-navigation": Omit<CfBottomNavigation, keyof CfBottomNavigationAttributes> & { [K in keyof CfBottomNavigation & keyof CfBottomNavigationAttributes]?: CfBottomNavigation[K] } & { [K in keyof CfBottomNavigation & keyof CfBottomNavigationAttributes as `attr:${K}`]?: CfBottomNavigationAttributes[K] } & { [K in keyof CfBottomNavigation & keyof CfBottomNavigationAttributes as `prop:${K}`]?: CfBottomNavigation[K] };
@@ -31575,7 +31517,6 @@ declare namespace LocalJSX {
         "cf-connector": Omit<CfConnector, keyof CfConnectorAttributes> & { [K in keyof CfConnector & keyof CfConnectorAttributes]?: CfConnector[K] } & { [K in keyof CfConnector & keyof CfConnectorAttributes as `attr:${K}`]?: CfConnectorAttributes[K] } & { [K in keyof CfConnector & keyof CfConnectorAttributes as `prop:${K}`]?: CfConnector[K] };
         "cf-contact-card": Omit<CfContactCard, keyof CfContactCardAttributes> & { [K in keyof CfContactCard & keyof CfContactCardAttributes]?: CfContactCard[K] } & { [K in keyof CfContactCard & keyof CfContactCardAttributes as `attr:${K}`]?: CfContactCardAttributes[K] } & { [K in keyof CfContactCard & keyof CfContactCardAttributes as `prop:${K}`]?: CfContactCard[K] };
         "cf-context-menu": Omit<CfContextMenu, keyof CfContextMenuAttributes> & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes]?: CfContextMenu[K] } & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes as `attr:${K}`]?: CfContextMenuAttributes[K] } & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes as `prop:${K}`]?: CfContextMenu[K] };
-        "cf-count-pill": Omit<CfCountPill, keyof CfCountPillAttributes> & { [K in keyof CfCountPill & keyof CfCountPillAttributes]?: CfCountPill[K] } & { [K in keyof CfCountPill & keyof CfCountPillAttributes as `attr:${K}`]?: CfCountPillAttributes[K] } & { [K in keyof CfCountPill & keyof CfCountPillAttributes as `prop:${K}`]?: CfCountPill[K] };
         "cf-create-resource-flow": Omit<CfCreateResourceFlow, keyof CfCreateResourceFlowAttributes> & { [K in keyof CfCreateResourceFlow & keyof CfCreateResourceFlowAttributes]?: CfCreateResourceFlow[K] } & { [K in keyof CfCreateResourceFlow & keyof CfCreateResourceFlowAttributes as `attr:${K}`]?: CfCreateResourceFlowAttributes[K] } & { [K in keyof CfCreateResourceFlow & keyof CfCreateResourceFlowAttributes as `prop:${K}`]?: CfCreateResourceFlow[K] };
         "cf-dashboard": Omit<CfDashboard, keyof CfDashboardAttributes> & { [K in keyof CfDashboard & keyof CfDashboardAttributes]?: CfDashboard[K] } & { [K in keyof CfDashboard & keyof CfDashboardAttributes as `attr:${K}`]?: CfDashboardAttributes[K] } & { [K in keyof CfDashboard & keyof CfDashboardAttributes as `prop:${K}`]?: CfDashboard[K] };
         "cf-dashboard-card": Omit<CfDashboardCard, keyof CfDashboardCardAttributes> & { [K in keyof CfDashboardCard & keyof CfDashboardCardAttributes]?: CfDashboardCard[K] } & { [K in keyof CfDashboardCard & keyof CfDashboardCardAttributes as `attr:${K}`]?: CfDashboardCardAttributes[K] } & { [K in keyof CfDashboardCard & keyof CfDashboardCardAttributes as `prop:${K}`]?: CfDashboardCard[K] };
@@ -31594,7 +31535,6 @@ declare namespace LocalJSX {
         "cf-disclosure": Omit<CfDisclosure, keyof CfDisclosureAttributes> & { [K in keyof CfDisclosure & keyof CfDisclosureAttributes]?: CfDisclosure[K] } & { [K in keyof CfDisclosure & keyof CfDisclosureAttributes as `attr:${K}`]?: CfDisclosureAttributes[K] } & { [K in keyof CfDisclosure & keyof CfDisclosureAttributes as `prop:${K}`]?: CfDisclosure[K] };
         "cf-diverging-bar-chart": Omit<CfDivergingBarChart, keyof CfDivergingBarChartAttributes> & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes]?: CfDivergingBarChart[K] } & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes as `attr:${K}`]?: CfDivergingBarChartAttributes[K] } & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes as `prop:${K}`]?: CfDivergingBarChart[K] };
         "cf-donut-chart": Omit<CfDonutChart, keyof CfDonutChartAttributes> & { [K in keyof CfDonutChart & keyof CfDonutChartAttributes]?: CfDonutChart[K] } & { [K in keyof CfDonutChart & keyof CfDonutChartAttributes as `attr:${K}`]?: CfDonutChartAttributes[K] } & { [K in keyof CfDonutChart & keyof CfDonutChartAttributes as `prop:${K}`]?: CfDonutChart[K] };
-        "cf-draft-marker": Omit<CfDraftMarker, keyof CfDraftMarkerAttributes> & { [K in keyof CfDraftMarker & keyof CfDraftMarkerAttributes]?: CfDraftMarker[K] } & { [K in keyof CfDraftMarker & keyof CfDraftMarkerAttributes as `attr:${K}`]?: CfDraftMarkerAttributes[K] } & { [K in keyof CfDraftMarker & keyof CfDraftMarkerAttributes as `prop:${K}`]?: CfDraftMarker[K] };
         "cf-drawer": Omit<CfDrawer, keyof CfDrawerAttributes> & { [K in keyof CfDrawer & keyof CfDrawerAttributes]?: CfDrawer[K] } & { [K in keyof CfDrawer & keyof CfDrawerAttributes as `attr:${K}`]?: CfDrawerAttributes[K] } & { [K in keyof CfDrawer & keyof CfDrawerAttributes as `prop:${K}`]?: CfDrawer[K] };
         "cf-drill-down": Omit<CfDrillDown, keyof CfDrillDownAttributes> & { [K in keyof CfDrillDown & keyof CfDrillDownAttributes]?: CfDrillDown[K] } & { [K in keyof CfDrillDown & keyof CfDrillDownAttributes as `attr:${K}`]?: CfDrillDownAttributes[K] } & { [K in keyof CfDrillDown & keyof CfDrillDownAttributes as `prop:${K}`]?: CfDrillDown[K] };
         "cf-dropdown-menu": Omit<CfDropdownMenu, keyof CfDropdownMenuAttributes> & { [K in keyof CfDropdownMenu & keyof CfDropdownMenuAttributes]?: CfDropdownMenu[K] } & { [K in keyof CfDropdownMenu & keyof CfDropdownMenuAttributes as `attr:${K}`]?: CfDropdownMenuAttributes[K] } & { [K in keyof CfDropdownMenu & keyof CfDropdownMenuAttributes as `prop:${K}`]?: CfDropdownMenu[K] };
@@ -31730,9 +31670,8 @@ declare namespace LocalJSX {
         "cf-stacked-bar-chart": Omit<CfStackedBarChart, keyof CfStackedBarChartAttributes> & { [K in keyof CfStackedBarChart & keyof CfStackedBarChartAttributes]?: CfStackedBarChart[K] } & { [K in keyof CfStackedBarChart & keyof CfStackedBarChartAttributes as `attr:${K}`]?: CfStackedBarChartAttributes[K] } & { [K in keyof CfStackedBarChart & keyof CfStackedBarChartAttributes as `prop:${K}`]?: CfStackedBarChart[K] };
         "cf-stacked-column-chart": Omit<CfStackedColumnChart, keyof CfStackedColumnChartAttributes> & { [K in keyof CfStackedColumnChart & keyof CfStackedColumnChartAttributes]?: CfStackedColumnChart[K] } & { [K in keyof CfStackedColumnChart & keyof CfStackedColumnChartAttributes as `attr:${K}`]?: CfStackedColumnChartAttributes[K] } & { [K in keyof CfStackedColumnChart & keyof CfStackedColumnChartAttributes as `prop:${K}`]?: CfStackedColumnChart[K] };
         "cf-stat-block": Omit<CfStatBlock, keyof CfStatBlockAttributes> & { [K in keyof CfStatBlock & keyof CfStatBlockAttributes]?: CfStatBlock[K] } & { [K in keyof CfStatBlock & keyof CfStatBlockAttributes as `attr:${K}`]?: CfStatBlockAttributes[K] } & { [K in keyof CfStatBlock & keyof CfStatBlockAttributes as `prop:${K}`]?: CfStatBlock[K] };
+        "cf-status": Omit<CfStatus, keyof CfStatusAttributes> & { [K in keyof CfStatus & keyof CfStatusAttributes]?: CfStatus[K] } & { [K in keyof CfStatus & keyof CfStatusAttributes as `attr:${K}`]?: CfStatusAttributes[K] } & { [K in keyof CfStatus & keyof CfStatusAttributes as `prop:${K}`]?: CfStatus[K] };
         "cf-status-card": Omit<CfStatusCard, keyof CfStatusCardAttributes> & { [K in keyof CfStatusCard & keyof CfStatusCardAttributes]?: CfStatusCard[K] } & { [K in keyof CfStatusCard & keyof CfStatusCardAttributes as `attr:${K}`]?: CfStatusCardAttributes[K] } & { [K in keyof CfStatusCard & keyof CfStatusCardAttributes as `prop:${K}`]?: CfStatusCard[K] };
-        "cf-status-dot": Omit<CfStatusDot, keyof CfStatusDotAttributes> & { [K in keyof CfStatusDot & keyof CfStatusDotAttributes]?: CfStatusDot[K] } & { [K in keyof CfStatusDot & keyof CfStatusDotAttributes as `attr:${K}`]?: CfStatusDotAttributes[K] } & { [K in keyof CfStatusDot & keyof CfStatusDotAttributes as `prop:${K}`]?: CfStatusDot[K] };
-        "cf-status-indicator": Omit<CfStatusIndicator, keyof CfStatusIndicatorAttributes> & { [K in keyof CfStatusIndicator & keyof CfStatusIndicatorAttributes]?: CfStatusIndicator[K] } & { [K in keyof CfStatusIndicator & keyof CfStatusIndicatorAttributes as `attr:${K}`]?: CfStatusIndicatorAttributes[K] } & { [K in keyof CfStatusIndicator & keyof CfStatusIndicatorAttributes as `prop:${K}`]?: CfStatusIndicator[K] };
         "cf-status-notice": Omit<CfStatusNotice, keyof CfStatusNoticeAttributes> & { [K in keyof CfStatusNotice & keyof CfStatusNoticeAttributes]?: CfStatusNotice[K] } & { [K in keyof CfStatusNotice & keyof CfStatusNoticeAttributes as `attr:${K}`]?: CfStatusNoticeAttributes[K] } & { [K in keyof CfStatusNotice & keyof CfStatusNoticeAttributes as `prop:${K}`]?: CfStatusNotice[K] };
         "cf-status-page": Omit<CfStatusPage, keyof CfStatusPageAttributes> & { [K in keyof CfStatusPage & keyof CfStatusPageAttributes]?: CfStatusPage[K] } & { [K in keyof CfStatusPage & keyof CfStatusPageAttributes as `attr:${K}`]?: CfStatusPageAttributes[K] } & { [K in keyof CfStatusPage & keyof CfStatusPageAttributes as `prop:${K}`]?: CfStatusPage[K] };
         "cf-status-service": Omit<CfStatusService, keyof CfStatusServiceAttributes> & { [K in keyof CfStatusService & keyof CfStatusServiceAttributes]?: CfStatusService[K] } & { [K in keyof CfStatusService & keyof CfStatusServiceAttributes as `attr:${K}`]?: CfStatusServiceAttributes[K] } & { [K in keyof CfStatusService & keyof CfStatusServiceAttributes as `prop:${K}`]?: CfStatusService[K] };
@@ -31881,6 +31820,12 @@ declare module "@stencil/core" {
              * it goes.
              */
             "cf-back-link": LocalJSX.IntrinsicElements["cf-back-link"] & JSXBase.HTMLAttributes<HTMLCfBackLinkElement>;
+            /**
+             * Shows a count or a short word beside another element, such as 47 beside "Findings" or "Beta" beside the name of a feature.
+             * A `count` is written with the number marks of the page, and one above `max` is cut to "99+". A screen reader hears the whole count, and what it
+             * counts when `counts` says it.
+             */
+            "cf-badge": LocalJSX.IntrinsicElements["cf-badge"] & JSXBase.HTMLAttributes<HTMLCfBadgeElement>;
             /**
              * A chart that compares one value across categories as vertical bars. `references` is [{ value, label, variant }] and
              * draws a reference line for each. `annotations` is [{ label, text }] and labels the bar of the category with that label.
@@ -32198,11 +32143,6 @@ declare module "@stencil/core" {
              */
             "cf-context-menu": LocalJSX.IntrinsicElements["cf-context-menu"] & JSXBase.HTMLAttributes<HTMLCfContextMenuElement>;
             /**
-             * A count pill shows a number in a small rounded shape beside a heading, a tab, or a navigation item. The number and
-             * the words for what it counts are attributes. The `tone` attribute is `neutral`, `brand`, or `error`.
-             */
-            "cf-count-pill": LocalJSX.IntrinsicElements["cf-count-pill"] & JSXBase.HTMLAttributes<HTMLCfCountPillElement>;
-            /**
              * A create resource flow takes the reader from the primary button of a list, through a form, to the new item in the
              * list. The list is the content between the tags, normally a `cf-data-table`. The tag draws the page header with the
              * create button, the count line, and the form. The form opens in a modal dialog (`form="modal"`, for 3 fields or fewer)
@@ -32335,12 +32275,6 @@ declare module "@stencil/core" {
              * @fires cf-point-focus - When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
              */
             "cf-donut-chart": LocalJSX.IntrinsicElements["cf-donut-chart"] & JSXBase.HTMLAttributes<HTMLCfDonutChartElement>;
-            /**
-             * A draft marker states that a page, a document, or a slide is not approved. The label and the detail are
-             * attributes. The `variant` attribute is `label` (inline), `banner` (the full width of its container), or `lg`
-             * (larger type for a cover).
-             */
-            "cf-draft-marker": LocalJSX.IntrinsicElements["cf-draft-marker"] & JSXBase.HTMLAttributes<HTMLCfDraftMarkerElement>;
             /**
              * A side panel that slides in from the start or end edge and blocks the page until it closes. It uses the native
              * dialog element and `showModal()`.
@@ -33320,20 +33254,17 @@ declare module "@stencil/core" {
              */
             "cf-stat-block": LocalJSX.IntrinsicElements["cf-stat-block"] & JSXBase.HTMLAttributes<HTMLCfStatBlockElement>;
             /**
+             * Names the state of one thing, such as a service or a request, in a word with a mark in the color of the state. `form` draws it as text with an icon,
+             * as a dot for a dense list, or as a pill that stands out in a table.
+             * `state` takes a health state and brings its word in the language of the page, its color and its icon. For any other state, write the word in `label`
+             * and choose the `tone`. When the word changes while the page is open, a screen reader says the new one.
+             */
+            "cf-status": LocalJSX.IntrinsicElements["cf-status"] & JSXBase.HTMLAttributes<HTMLCfStatusElement>;
+            /**
              * A status card shows the state of one service as a word with a shape and a tone, with the time of the last check.
              * The heading, state, detail, and check time are attributes. The impact text is the content between the tags.
              */
             "cf-status-card": LocalJSX.IntrinsicElements["cf-status-card"] & JSXBase.HTMLAttributes<HTMLCfStatusCardElement>;
-            /**
-             * A status dot places a small colored circle before a word that states a state. The state word and the detail are
-             * attributes. The `tone` attribute sets the dot color: `neutral`, `success`, `warning`, `error`, or `info`.
-             */
-            "cf-status-dot": LocalJSX.IntrinsicElements["cf-status-dot"] & JSXBase.HTMLAttributes<HTMLCfStatusDotElement>;
-            /**
-             * The current state of one service or item as a glyph and a word. A change after the first render is announced
-             * politely and pulses the glyph once.
-             */
-            "cf-status-indicator": LocalJSX.IntrinsicElements["cf-status-indicator"] & JSXBase.HTMLAttributes<HTMLCfStatusIndicatorElement>;
             /**
              * One notice of a `cf-status-page`: an active incident or a planned maintenance. It draws nothing itself: the page draws
              * it in the section that its `kind` names. The `stage` is the word in the status pill, such as `Monitoring`. The `when`

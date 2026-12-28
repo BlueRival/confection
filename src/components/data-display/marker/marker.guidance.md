@@ -7,7 +7,7 @@
 ## When not to use
 
 - A series in a chart legend: use `legend`.
-- A count or a status on an item: use `badge` or `status-indicator`.
+- A count or a status on an item: use `badge` or `status`.
 - A person's picture or initials: use `avatar`.
 - A short label that names a category: use `tag`.
 

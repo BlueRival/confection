@@ -10,7 +10,7 @@
 - The message is about one form field: use `inline-validation-message`.
 - The message applies to the whole page or site: use `alert-banner`.
 - The message reports an action that just finished and then goes away: use `toast`.
-- The message shows the live state of a service: use `status-indicator`.
+- The message shows the live state of a service: use `status`.
 
 ## Content rules
 
@@ -35,4 +35,4 @@
 - `inline-validation-message`: a message for one field.
 - `alert-banner`: a message for a whole page.
 - `toast`: a message that goes away.
-- `status-indicator`: a live status.
+- `status`: a live status.

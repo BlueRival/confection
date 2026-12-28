@@ -24,7 +24,7 @@
 
 - 1.3.1 Info and relationships: each card is an `article` labelled by its `h2`. The heading order is `h1`, then `h2` for every card.
 - 1.3.1 Info and relationships: the heading level of the title is `heading-level` of `cf-dashboard`, and the level of a card title is `heading-level` of its `cf-dashboard-card`. The link of a card has hidden text that names the card.
-- 1.4.1 Use of color: every status has text. A `status-pill` shows words, and a key figure shows its direction in text.
+- 1.4.1 Use of color: every status has text. A `status` shows words, and a key figure shows its direction in text.
 - 1.1.1 Non-text content: a trend line has a text alternative that gives its start, end, and direction.
 - 4.1.3 Status messages: a period change is announced in the polite status region.
 - 1.4.10 Reflow: cards stack to 1 column at 320 CSS pixels. Tables scroll inside their own region.
@@ -34,6 +34,6 @@
 
 - `app-shell`: the frame around the dashboard.
 - `metric-strip`, `stat-block`, `metric-card`: the key figures.
-- `data-table`, `progress-bar`, `status-pill`, `key-value-list`: the card bodies.
+- `data-table`, `progress-bar`, `status`, `key-value-list`: the card bodies.
 - `date-range-picker`: the period control.
 - `list-page`: for a long list.

@@ -36,6 +36,6 @@
 
 - `multi-step-form`: the layout for a fixed order.
 - `approval-flow`: the layout after the user submits.
-- `status-pill`: the status words.
+- `status`: the status words.
 - `breadcrumb`, `page-header-block`: page navigation.
 - `button`: the submit action.

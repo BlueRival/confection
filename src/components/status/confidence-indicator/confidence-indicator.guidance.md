@@ -5,7 +5,7 @@
 
 ## When not to use
 
-- A health state: use `status-dot`.
+- A health state: use `status`.
 - A severity level: use `severity-swatch`.
 - A progress value: use `meter-bar`.
 
@@ -26,5 +26,5 @@
 ## Related items
 
 - `meter-bar`: a value against a limit.
-- `status-dot`: a state with a dot.
+- `status`: the state of a service or a request.
 - `severity-swatch`: a severity level with a shape.

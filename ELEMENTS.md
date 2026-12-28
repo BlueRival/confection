@@ -224,7 +224,6 @@ each spec file.
 | feedback/progress-bar                        | [elements/components/feedback/progress-bar.md](elements/components/feedback/progress-bar.md)                                               |
 | feedback/skeleton                            | [elements/components/feedback/skeleton.md](elements/components/feedback/skeleton.md)                                                       |
 | feedback/spinner                             | [elements/components/feedback/spinner.md](elements/components/feedback/spinner.md)                                                         |
-| feedback/status-indicator                    | [elements/components/feedback/status-indicator.md](elements/components/feedback/status-indicator.md)                                       |
 | feedback/toast                               | [elements/components/feedback/toast.md](elements/components/feedback/toast.md)                                                             |
 | inputs/address-entry                         | [elements/components/inputs/address-entry.md](elements/components/inputs/address-entry.md)                                                 |
 | inputs/calendar                              | [elements/components/inputs/calendar.md](elements/components/inputs/calendar.md)                                                           |
@@ -359,15 +358,12 @@ each spec file.
 | status/badge                                 | [elements/components/status/badge.md](elements/components/status/badge.md)                                                                 |
 | status/confidence-indicator                  | [elements/components/status/confidence-indicator.md](elements/components/status/confidence-indicator.md)                                   |
 | status/confidential-label                    | [elements/components/status/confidential-label.md](elements/components/status/confidential-label.md)                                       |
-| status/count-pill                            | [elements/components/status/count-pill.md](elements/components/status/count-pill.md)                                                       |
-| status/draft-marker                          | [elements/components/status/draft-marker.md](elements/components/status/draft-marker.md)                                                   |
 | status/freshness-banner                      | [elements/components/status/freshness-banner.md](elements/components/status/freshness-banner.md)                                           |
 | status/freshness-timestamp                   | [elements/components/status/freshness-timestamp.md](elements/components/status/freshness-timestamp.md)                                     |
 | status/incident-communication                | [elements/components/status/incident-communication.md](elements/components/status/incident-communication.md)                               |
 | status/phase-tag                             | [elements/components/status/phase-tag.md](elements/components/status/phase-tag.md)                                                         |
 | status/severity-swatch                       | [elements/components/status/severity-swatch.md](elements/components/status/severity-swatch.md)                                             |
-| status/status-dot                            | [elements/components/status/status-dot.md](elements/components/status/status-dot.md)                                                       |
-| status/status-pill                           | [elements/components/status/status-pill.md](elements/components/status/status-pill.md)                                                     |
+| status/status                                | [elements/components/status/status.md](elements/components/status/status.md)                                                               |
 | status/tag                                   | [elements/components/status/tag.md](elements/components/status/tag.md)                                                                     |
 | text-styles/body-text                        | [elements/components/text-styles/body-text.md](elements/components/text-styles/body-text.md)                                               |
 | text-styles/caption-text                     | [elements/components/text-styles/caption-text.md](elements/components/text-styles/caption-text.md)                                         |
