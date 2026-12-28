@@ -6238,6 +6238,8 @@ export namespace Components {
      * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
      * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
      * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
+     * A link to a `cf-section` of the page can say its number: `section-text="number"` writes "4.2" after the text of the link, and the number follows when
+     * sections move.
      * With `variant="skip"` it is the link that takes a keyboard user past the header and the menu. It is hidden until the Tab key reaches it. Place it first
      * in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page. `cf-app-shell` and
      * the page layouts with a header bring this link themselves.
@@ -6258,6 +6260,10 @@ export namespace Components {
           * @default ''
          */
         "href": string;
+        /**
+          * What a link to a section of the page says about it, after its own text: the number, the heading, or both. `href` holds the id of the section.
+         */
+        "sectionText"?: 'number' | 'heading' | 'both';
         /**
           * How the link looks: default, standalone, subtle, on-brand, or skip.
           * @default 'default'
@@ -9449,6 +9455,41 @@ export namespace Components {
         "types": SearchType[];
     }
     /**
+     * A section is a heading with any content below it. Sections lie in sections, and they number themselves over the whole page: 1, 1.1, 1.2, 2. A section that
+     * is added, moved or removed changes the numbers of the others, of the links to them (`cf-link` with `section-text`) and of the `cf-table-of-contents`.
+     * The heading is a real heading element, one level below the heading of the section around it. A section without an `id` takes one from its heading.
+     * Each style of `numbering` counts by itself, so sections with letters after sections with numbers start at A: the appendices of a report.
+     */
+    interface CfSection {
+        /**
+          * The text of the heading. The table of contents and the links to the section show it too.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6. Without it, it is one below the section around it, and 2 for a section that lies in no other.
+         */
+        "headingLevel"?: number;
+        /**
+          * A word before the number, as in "Appendix A".
+          * @default ''
+         */
+        "numberLabel": string;
+        /**
+          * How the section is numbered. Without it, it has numbers, or nothing when the section around it has no number.
+         */
+        "numbering"?: 'numbers' | 'letters' | 'roman' | 'none';
+        /**
+          * Draws a line below the heading.
+          * @default false
+         */
+        "ruled": boolean;
+        /**
+          * The number of this section, for a page that continues another one. The next sections count on from it.
+         */
+        "start"?: number;
+    }
+    /**
      * One page of the section, as a card of a `cf-section-landing-page`. It draws nothing itself: the page draws it. The
      * `heading` is the title of the linked page, the `href` is its address, the `description` is one sentence about it,
      * and the `meta` is the line at the bottom, such as the number of pages inside.
@@ -11049,6 +11090,35 @@ export namespace Components {
           * @default ''
          */
         "totalsLabel": string;
+    }
+    /**
+     * A table of contents lists the sections of the page (`cf-section`) with their numbers, in their order, and links to them. It follows when a section is added,
+     * moved, renamed or removed. With `pages` it shows the sheet of paper (`document-page`) on which each section starts; the first sheet of the page is 1.
+     */
+    interface CfTableOfContents {
+        /**
+          * How many levels of sections it lists.
+          * @default 2
+         */
+        "depth": number;
+        /**
+          * The id of the element whose sections it lists. Without it, it lists all sections of the page.
+         */
+        "for"?: string;
+        /**
+          * The text of the heading. Without it, the text `contents` of the language of the page: "Contents" in English.
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6.
+          * @default 2
+         */
+        "headingLevel": number;
+        /**
+          * Shows the number of the sheet of paper on which each section starts.
+          * @default false
+         */
+        "pages": boolean;
     }
     /**
      * A set of tabs that switch between panels of related content. Put one `cf-tabs-panel` for each tab inside it.
@@ -14948,6 +15018,8 @@ declare global {
      * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
      * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
      * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
+     * A link to a `cf-section` of the page can say its number: `section-text="number"` writes "4.2" after the text of the link, and the number follows when
+     * sections move.
      * With `variant="skip"` it is the link that takes a keyboard user past the header and the menu. It is hidden until the Tab key reaches it. Place it first
      * in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page. `cf-app-shell` and
      * the page layouts with a header bring this link themselves.
@@ -16119,6 +16191,18 @@ declare global {
         new (): HTMLCfSearchResultsPageElement;
     };
     /**
+     * A section is a heading with any content below it. Sections lie in sections, and they number themselves over the whole page: 1, 1.1, 1.2, 2. A section that
+     * is added, moved or removed changes the numbers of the others, of the links to them (`cf-link` with `section-text`) and of the `cf-table-of-contents`.
+     * The heading is a real heading element, one level below the heading of the section around it. A section without an `id` takes one from its heading.
+     * Each style of `numbering` counts by itself, so sections with letters after sections with numbers start at A: the appendices of a report.
+     */
+    interface HTMLCfSectionElement extends Components.CfSection, HTMLStencilElement {
+    }
+    var HTMLCfSectionElement: {
+        prototype: HTMLCfSectionElement;
+        new (): HTMLCfSectionElement;
+    };
+    /**
      * One page of the section, as a card of a `cf-section-landing-page`. It draws nothing itself: the page draws it. The
      * `heading` is the title of the linked page, the `href` is its address, the `description` is one sentence about it,
      * and the `meta` is the line at the bottom, such as the number of pages inside.
@@ -16679,6 +16763,16 @@ declare global {
     var HTMLCfTableElement: {
         prototype: HTMLCfTableElement;
         new (): HTMLCfTableElement;
+    };
+    /**
+     * A table of contents lists the sections of the page (`cf-section`) with their numbers, in their order, and links to them. It follows when a section is added,
+     * moved, renamed or removed. With `pages` it shows the sheet of paper (`document-page`) on which each section starts; the first sheet of the page is 1.
+     */
+    interface HTMLCfTableOfContentsElement extends Components.CfTableOfContents, HTMLStencilElement {
+    }
+    var HTMLCfTableOfContentsElement: {
+        prototype: HTMLCfTableOfContentsElement;
+        new (): HTMLCfTableOfContentsElement;
     };
     interface HTMLCfTabsElementEventMap {
         "cf-tab-change": { index: number };
@@ -17292,6 +17386,7 @@ declare global {
         "cf-search-input": HTMLCfSearchInputElement;
         "cf-search-result": HTMLCfSearchResultElement;
         "cf-search-results-page": HTMLCfSearchResultsPageElement;
+        "cf-section": HTMLCfSectionElement;
         "cf-section-landing-card": HTMLCfSectionLandingCardElement;
         "cf-section-landing-group": HTMLCfSectionLandingGroupElement;
         "cf-section-landing-page": HTMLCfSectionLandingPageElement;
@@ -17329,6 +17424,7 @@ declare global {
         "cf-summary-card": HTMLCfSummaryCardElement;
         "cf-switch": HTMLCfSwitchElement;
         "cf-table": HTMLCfTableElement;
+        "cf-table-of-contents": HTMLCfTableOfContentsElement;
         "cf-tabs": HTMLCfTabsElement;
         "cf-tabs-panel": HTMLCfTabsPanelElement;
         "cf-tag": HTMLCfTagElement;
@@ -23613,6 +23709,8 @@ declare namespace LocalJSX {
      * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
      * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
      * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
+     * A link to a `cf-section` of the page can say its number: `section-text="number"` writes "4.2" after the text of the link, and the number follows when
+     * sections move.
      * With `variant="skip"` it is the link that takes a keyboard user past the header and the menu. It is hidden until the Tab key reaches it. Place it first
      * in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page. `cf-app-shell` and
      * the page layouts with a header bring this link themselves.
@@ -23633,6 +23731,10 @@ declare namespace LocalJSX {
           * @default ''
          */
         "href"?: string;
+        /**
+          * What a link to a section of the page says about it, after its own text: the number, the heading, or both. `href` holds the id of the section.
+         */
+        "sectionText"?: 'number' | 'heading' | 'both';
         /**
           * How the link looks: default, standalone, subtle, on-brand, or skip.
           * @default 'default'
@@ -26972,6 +27074,41 @@ declare namespace LocalJSX {
         "types"?: SearchType[];
     }
     /**
+     * A section is a heading with any content below it. Sections lie in sections, and they number themselves over the whole page: 1, 1.1, 1.2, 2. A section that
+     * is added, moved or removed changes the numbers of the others, of the links to them (`cf-link` with `section-text`) and of the `cf-table-of-contents`.
+     * The heading is a real heading element, one level below the heading of the section around it. A section without an `id` takes one from its heading.
+     * Each style of `numbering` counts by itself, so sections with letters after sections with numbers start at A: the appendices of a report.
+     */
+    interface CfSection {
+        /**
+          * The text of the heading. The table of contents and the links to the section show it too.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6. Without it, it is one below the section around it, and 2 for a section that lies in no other.
+         */
+        "headingLevel"?: number;
+        /**
+          * A word before the number, as in "Appendix A".
+          * @default ''
+         */
+        "numberLabel"?: string;
+        /**
+          * How the section is numbered. Without it, it has numbers, or nothing when the section around it has no number.
+         */
+        "numbering"?: 'numbers' | 'letters' | 'roman' | 'none';
+        /**
+          * Draws a line below the heading.
+          * @default false
+         */
+        "ruled"?: boolean;
+        /**
+          * The number of this section, for a page that continues another one. The next sections count on from it.
+         */
+        "start"?: number;
+    }
+    /**
      * One page of the section, as a card of a `cf-section-landing-page`. It draws nothing itself: the page draws it. The
      * `heading` is the title of the linked page, the `href` is its address, the `description` is one sentence about it,
      * and the `meta` is the line at the bottom, such as the number of pages inside.
@@ -28607,6 +28744,35 @@ declare namespace LocalJSX {
           * @default ''
          */
         "totalsLabel"?: string;
+    }
+    /**
+     * A table of contents lists the sections of the page (`cf-section`) with their numbers, in their order, and links to them. It follows when a section is added,
+     * moved, renamed or removed. With `pages` it shows the sheet of paper (`document-page`) on which each section starts; the first sheet of the page is 1.
+     */
+    interface CfTableOfContents {
+        /**
+          * How many levels of sections it lists.
+          * @default 2
+         */
+        "depth"?: number;
+        /**
+          * The id of the element whose sections it lists. Without it, it lists all sections of the page.
+         */
+        "for"?: string;
+        /**
+          * The text of the heading. Without it, the text `contents` of the language of the page: "Contents" in English.
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6.
+          * @default 2
+         */
+        "headingLevel"?: number;
+        /**
+          * Shows the number of the sheet of paper on which each section starts.
+          * @default false
+         */
+        "pages"?: boolean;
     }
     /**
      * A set of tabs that switch between panels of related content. Put one `cf-tabs-panel` for each tab inside it.
@@ -30976,6 +31142,7 @@ declare namespace LocalJSX {
         "variant": 'default' | 'standalone' | 'subtle' | 'on-brand' | 'skip';
         "external": boolean;
         "arrow": boolean;
+        "sectionText": 'number' | 'heading' | 'both';
     }
     interface CfLinkListAttributes {
         "heading": string;
@@ -31579,6 +31746,14 @@ declare namespace LocalJSX {
         "noResultsHeading": string;
         "noResultsText": string;
     }
+    interface CfSectionAttributes {
+        "heading": string;
+        "numbering": 'numbers' | 'letters' | 'roman' | 'none';
+        "start": number;
+        "numberLabel": string;
+        "headingLevel": number;
+        "ruled": boolean;
+    }
     interface CfSectionLandingCardAttributes {
         "heading": string;
         "href": string;
@@ -31883,6 +32058,13 @@ declare namespace LocalJSX {
         "totalsLabel": string;
         "subtotal": boolean;
         "skeletonRows": number;
+    }
+    interface CfTableOfContentsAttributes {
+        "heading": string;
+        "headingLevel": number;
+        "depth": number;
+        "for": string;
+        "pages": boolean;
     }
     interface CfTabsAttributes {
         "selected": number;
@@ -32309,6 +32491,7 @@ declare namespace LocalJSX {
         "cf-search-input": Omit<CfSearchInput, keyof CfSearchInputAttributes> & { [K in keyof CfSearchInput & keyof CfSearchInputAttributes]?: CfSearchInput[K] } & { [K in keyof CfSearchInput & keyof CfSearchInputAttributes as `attr:${K}`]?: CfSearchInputAttributes[K] } & { [K in keyof CfSearchInput & keyof CfSearchInputAttributes as `prop:${K}`]?: CfSearchInput[K] };
         "cf-search-result": Omit<CfSearchResult, keyof CfSearchResultAttributes> & { [K in keyof CfSearchResult & keyof CfSearchResultAttributes]?: CfSearchResult[K] } & { [K in keyof CfSearchResult & keyof CfSearchResultAttributes as `attr:${K}`]?: CfSearchResultAttributes[K] } & { [K in keyof CfSearchResult & keyof CfSearchResultAttributes as `prop:${K}`]?: CfSearchResult[K] };
         "cf-search-results-page": Omit<CfSearchResultsPage, keyof CfSearchResultsPageAttributes> & { [K in keyof CfSearchResultsPage & keyof CfSearchResultsPageAttributes]?: CfSearchResultsPage[K] } & { [K in keyof CfSearchResultsPage & keyof CfSearchResultsPageAttributes as `attr:${K}`]?: CfSearchResultsPageAttributes[K] } & { [K in keyof CfSearchResultsPage & keyof CfSearchResultsPageAttributes as `prop:${K}`]?: CfSearchResultsPage[K] };
+        "cf-section": Omit<CfSection, keyof CfSectionAttributes> & { [K in keyof CfSection & keyof CfSectionAttributes]?: CfSection[K] } & { [K in keyof CfSection & keyof CfSectionAttributes as `attr:${K}`]?: CfSectionAttributes[K] } & { [K in keyof CfSection & keyof CfSectionAttributes as `prop:${K}`]?: CfSection[K] };
         "cf-section-landing-card": Omit<CfSectionLandingCard, keyof CfSectionLandingCardAttributes> & { [K in keyof CfSectionLandingCard & keyof CfSectionLandingCardAttributes]?: CfSectionLandingCard[K] } & { [K in keyof CfSectionLandingCard & keyof CfSectionLandingCardAttributes as `attr:${K}`]?: CfSectionLandingCardAttributes[K] } & { [K in keyof CfSectionLandingCard & keyof CfSectionLandingCardAttributes as `prop:${K}`]?: CfSectionLandingCard[K] };
         "cf-section-landing-group": Omit<CfSectionLandingGroup, keyof CfSectionLandingGroupAttributes> & { [K in keyof CfSectionLandingGroup & keyof CfSectionLandingGroupAttributes]?: CfSectionLandingGroup[K] } & { [K in keyof CfSectionLandingGroup & keyof CfSectionLandingGroupAttributes as `attr:${K}`]?: CfSectionLandingGroupAttributes[K] } & { [K in keyof CfSectionLandingGroup & keyof CfSectionLandingGroupAttributes as `prop:${K}`]?: CfSectionLandingGroup[K] };
         "cf-section-landing-page": Omit<CfSectionLandingPage, keyof CfSectionLandingPageAttributes> & { [K in keyof CfSectionLandingPage & keyof CfSectionLandingPageAttributes]?: CfSectionLandingPage[K] } & { [K in keyof CfSectionLandingPage & keyof CfSectionLandingPageAttributes as `attr:${K}`]?: CfSectionLandingPageAttributes[K] } & { [K in keyof CfSectionLandingPage & keyof CfSectionLandingPageAttributes as `prop:${K}`]?: CfSectionLandingPage[K] };
@@ -32346,6 +32529,7 @@ declare namespace LocalJSX {
         "cf-summary-card": Omit<CfSummaryCard, keyof CfSummaryCardAttributes> & { [K in keyof CfSummaryCard & keyof CfSummaryCardAttributes]?: CfSummaryCard[K] } & { [K in keyof CfSummaryCard & keyof CfSummaryCardAttributes as `attr:${K}`]?: CfSummaryCardAttributes[K] } & { [K in keyof CfSummaryCard & keyof CfSummaryCardAttributes as `prop:${K}`]?: CfSummaryCard[K] };
         "cf-switch": Omit<CfSwitch, keyof CfSwitchAttributes> & { [K in keyof CfSwitch & keyof CfSwitchAttributes]?: CfSwitch[K] } & { [K in keyof CfSwitch & keyof CfSwitchAttributes as `attr:${K}`]?: CfSwitchAttributes[K] } & { [K in keyof CfSwitch & keyof CfSwitchAttributes as `prop:${K}`]?: CfSwitch[K] };
         "cf-table": Omit<CfTable, keyof CfTableAttributes> & { [K in keyof CfTable & keyof CfTableAttributes]?: CfTable[K] } & { [K in keyof CfTable & keyof CfTableAttributes as `attr:${K}`]?: CfTableAttributes[K] } & { [K in keyof CfTable & keyof CfTableAttributes as `prop:${K}`]?: CfTable[K] };
+        "cf-table-of-contents": Omit<CfTableOfContents, keyof CfTableOfContentsAttributes> & { [K in keyof CfTableOfContents & keyof CfTableOfContentsAttributes]?: CfTableOfContents[K] } & { [K in keyof CfTableOfContents & keyof CfTableOfContentsAttributes as `attr:${K}`]?: CfTableOfContentsAttributes[K] } & { [K in keyof CfTableOfContents & keyof CfTableOfContentsAttributes as `prop:${K}`]?: CfTableOfContents[K] };
         "cf-tabs": Omit<CfTabs, keyof CfTabsAttributes> & { [K in keyof CfTabs & keyof CfTabsAttributes]?: CfTabs[K] } & { [K in keyof CfTabs & keyof CfTabsAttributes as `attr:${K}`]?: CfTabsAttributes[K] } & { [K in keyof CfTabs & keyof CfTabsAttributes as `prop:${K}`]?: CfTabs[K] };
         "cf-tabs-panel": Omit<CfTabsPanel, keyof CfTabsPanelAttributes> & { [K in keyof CfTabsPanel & keyof CfTabsPanelAttributes]?: CfTabsPanel[K] } & { [K in keyof CfTabsPanel & keyof CfTabsPanelAttributes as `attr:${K}`]?: CfTabsPanelAttributes[K] } & { [K in keyof CfTabsPanel & keyof CfTabsPanelAttributes as `prop:${K}`]?: CfTabsPanel[K] };
         "cf-tag": Omit<CfTag, keyof CfTagAttributes> & { [K in keyof CfTag & keyof CfTagAttributes]?: CfTag[K] } & { [K in keyof CfTag & keyof CfTagAttributes as `attr:${K}`]?: CfTagAttributes[K] } & { [K in keyof CfTag & keyof CfTagAttributes as `prop:${K}`]?: CfTag[K] };
@@ -33328,6 +33512,8 @@ declare module "@stencil/core" {
              * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
              * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
              * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
+             * A link to a `cf-section` of the page can say its number: `section-text="number"` writes "4.2" after the text of the link, and the number follows when
+             * sections move.
              * With `variant="skip"` it is the link that takes a keyboard user past the header and the menu. It is hidden until the Tab key reaches it. Place it first
              * in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page. `cf-app-shell` and
              * the page layouts with a header bring this link themselves.
@@ -33794,6 +33980,13 @@ declare module "@stencil/core" {
              */
             "cf-search-results-page": LocalJSX.IntrinsicElements["cf-search-results-page"] & JSXBase.HTMLAttributes<HTMLCfSearchResultsPageElement>;
             /**
+             * A section is a heading with any content below it. Sections lie in sections, and they number themselves over the whole page: 1, 1.1, 1.2, 2. A section that
+             * is added, moved or removed changes the numbers of the others, of the links to them (`cf-link` with `section-text`) and of the `cf-table-of-contents`.
+             * The heading is a real heading element, one level below the heading of the section around it. A section without an `id` takes one from its heading.
+             * Each style of `numbering` counts by itself, so sections with letters after sections with numbers start at A: the appendices of a report.
+             */
+            "cf-section": LocalJSX.IntrinsicElements["cf-section"] & JSXBase.HTMLAttributes<HTMLCfSectionElement>;
+            /**
              * One page of the section, as a card of a `cf-section-landing-page`. It draws nothing itself: the page draws it. The
              * `heading` is the title of the linked page, the `href` is its address, the `description` is one sentence about it,
              * and the `meta` is the line at the bottom, such as the number of pages inside.
@@ -34049,6 +34242,11 @@ declare module "@stencil/core" {
              * are chosen by the author, so the element declares no named slot.
              */
             "cf-table": LocalJSX.IntrinsicElements["cf-table"] & JSXBase.HTMLAttributes<HTMLCfTableElement>;
+            /**
+             * A table of contents lists the sections of the page (`cf-section`) with their numbers, in their order, and links to them. It follows when a section is added,
+             * moved, renamed or removed. With `pages` it shows the sheet of paper (`document-page`) on which each section starts; the first sheet of the page is 1.
+             */
+            "cf-table-of-contents": LocalJSX.IntrinsicElements["cf-table-of-contents"] & JSXBase.HTMLAttributes<HTMLCfTableOfContentsElement>;
             /**
              * A set of tabs that switch between panels of related content. Put one `cf-tabs-panel` for each tab inside it.
              * @fires cf-tab-change - When the user selects a tab. `detail.index` is the zero-based index of the new tab.

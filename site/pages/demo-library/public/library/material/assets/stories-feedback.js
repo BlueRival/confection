@@ -111,7 +111,7 @@ is linked again.`},parameters:{confection:{tag:`cf-alert-banner`}}},s=[`Sample1`
 
 ## Accessibility
 
-- 1.3.1 Info and relationships: the empty state is a \`section\` labelled by its title, and the title is a real heading at the right level for the page. The \`heading-level\` attribute (1 to 6, default 2) sets the level.
+- 1.3.1 Info and relationships: the empty state is a [\`section\`](?path=/docs/components-content-section--docs) labelled by its title, and the title is a real heading at the right level for the page. The \`heading-level\` attribute (1 to 6, default 2) sets the level.
 - 1.1.1 Non-text content: the art is decoration (\`aria-hidden="true"\`); the title carries the meaning.
 - 4.1.3 Status messages: when a user action empties a list (for example, approving the last request), announce the title once through the page's polite status region.
 - ARIA pattern: None.
@@ -194,7 +194,7 @@ the project.`},parameters:{confection:{tag:`cf-empty-state`}}},d=[`Sample1`,`Sam
 
 ## Accessibility
 
-- 1.3.1 Info and relationships: the error state is a \`section\` labelled by its title. The title is a real heading at the right level for the page. The \`heading-level\` attribute (1 to 6) sets the level: 2 by default for the region variant and 1 for the page variant.
+- 1.3.1 Info and relationships: the error state is a [\`section\`](?path=/docs/components-content-section--docs) labelled by its title. The title is a real heading at the right level for the page. The \`heading-level\` attribute (1 to 6) sets the level: 2 by default for the region variant and 1 for the page variant.
 - 1.4.1 Use of color: the icon shape and the title say that this is an error. Color is not the only cue.
 - 1.1.1 Non-text content: the art is decoration (\`aria-hidden="true"\`).
 - 4.1.3 Status messages: a region error uses \`role="alert"\`. Recovery is announced once through the polite status region.
@@ -595,7 +595,7 @@ entering them a second time.`},parameters:{confection:{tag:`cf-error-state`}}},c
 
 ## Accessibility
 
-- 1.3.1 Info and relationships: the state is a \`section\` labelled by its title. The suggestions are a real list. The \`heading-level\` attribute (1 to 6, default 2) sets the level of the title.
+- 1.3.1 Info and relationships: the state is a [\`section\`](?path=/docs/components-content-section--docs) labelled by its title. The suggestions are a real list. The \`heading-level\` attribute (1 to 6, default 2) sets the level of the title.
 - 4.1.3 Status messages: the changed result is announced once through the polite status region. The state itself has no live role.
 - 2.4.3 Focus order: after "Clear filters", focus moves to the search field, so the user can start again.
 - 3.3.3 Error suggestion: the suggestions tell the user how to change the search.

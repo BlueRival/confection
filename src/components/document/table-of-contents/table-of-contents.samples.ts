@@ -1,28 +1,47 @@
 import type { Sample } from '../../../../spec-support/sample.ts';
 
+const p = (text: string): string => `<p class="cf-paragraph">${text}</p>`;
+const sheet = (name: string, content: string): string =>
+  `<section class="cf-document-page" aria-label="${name}"><div class="cf-document-page__body">${content}</div></section>`;
+
 export const samples: readonly Sample[] = [
   {
-    name: 'Contents with two levels',
-    html: `<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
-  <header class="cf-running-header-and-footer__header"><span class="cf-running-header-and-footer__start">Quarterly cost report</span><span class="cf-running-header-and-footer__end">Contents</span></header>
-  <div class="cf-running-header-and-footer__body"><nav class="cf-table-of-contents" aria-labelledby="toc-heading-a"><h2 class="cf-table-of-contents__heading" id="toc-heading-a">Contents</h2><ol class="cf-table-of-contents__list"><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-1"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">Executive summary</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">3</span></a></li><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-1"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">1 Spend by department</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">4</span></a></li><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-2"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">1.1 Parks department</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">4</span></a></li><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-2"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">1.2 Transit agency</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">6</span></a></li><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-1"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">2 Spend by service</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">8</span></a></li><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-2"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">2.1 Data warehouse and pipelines</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">9</span></a></li><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-1"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">3 Forecast for 2027</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">12</span></a></li><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-1"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">Appendix A: Project list</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">15</span></a></li></ol></nav></div>
-  <footer class="cf-running-header-and-footer__footer"><span class="cf-running-header-and-footer__start">Internal</span><span class="cf-running-header-and-footer__end"><span class="cf-page-number"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">5</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">24</span></span></span></footer>
+    name: 'Contents of a policy, taken from its sections',
+    html: `<div id="toc-policy" class="cf-stack">
+<cf-table-of-contents for="toc-policy"></cf-table-of-contents>
+<cf-section heading="Purpose" start="1">${p('This standard sets the labels that every project must carry.')}</cf-section>
+<cf-section heading="Requirements">
+  <cf-section heading="Labels">${p('Every project must have the labels department, workload and environment.')}</cf-section>
+  <cf-section heading="Label values">${p('The platform team publishes the values that each label may have.')}</cf-section>
+</cf-section>
+<cf-section heading="Revision history">${p('Version 1.0 was approved on November 16, 2026.')}</cf-section>
 </div>`,
   },
   {
-    name: 'Contents with one level',
-    html: `<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
-  <header class="cf-running-header-and-footer__header"><span class="cf-running-header-and-footer__start">Quarterly cost report</span><span class="cf-running-header-and-footer__end">Contents</span></header>
-  <div class="cf-running-header-and-footer__body"><nav class="cf-table-of-contents" aria-labelledby="toc-heading-b"><h2 class="cf-table-of-contents__heading" id="toc-heading-b">Contents</h2><ol class="cf-table-of-contents__list"><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-1"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">Executive summary</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">3</span></a></li><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-1"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">1 Spend by department</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">4</span></a></li><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-1"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">2 Spend by service</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">8</span></a></li><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-1"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">3 Forecast for 2027</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">12</span></a></li><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-1"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">Appendix A: Project list</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">15</span></a></li></ol></nav></div>
-  <footer class="cf-running-header-and-footer__footer"><span class="cf-running-header-and-footer__start">Internal</span><span class="cf-running-header-and-footer__end"><span class="cf-page-number"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">5</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">24</span></span></span></footer>
+    name: 'Contents of a printed report, with the page of each section',
+    html: `<div id="toc-report" class="cf-document-page__canvas cf-stack">
+${sheet('Contents, page 1 of 3', '<cf-table-of-contents for="toc-report" pages></cf-table-of-contents>')}
+${sheet(
+  'Report, page 2 of 3',
+  `<cf-section heading="Executive summary" numbering="none">${p('Spend rose 8.0 percent in the third quarter of 2026.')}</cf-section><cf-section heading="Spend by department" start="1"><cf-section heading="Parks department">${p('The Parks department spent $412,300.')}</cf-section><cf-section heading="Transit agency">${p('The Transit agency spent $318,900.')}</cf-section></cf-section>`,
+)}
+${sheet(
+  'Appendix, page 3 of 3',
+  `<cf-section heading="Cost by project" numbering="letters" number-label="Appendix" start="1">${p('Sorted by cost, highest first.')}</cf-section>`,
+)}
 </div>`,
   },
   {
-    name: 'Contents of a short policy',
-    html: `<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
-  <header class="cf-running-header-and-footer__header"><span class="cf-running-header-and-footer__start">Quarterly cost report</span><span class="cf-running-header-and-footer__end">Contents</span></header>
-  <div class="cf-running-header-and-footer__body"><nav class="cf-table-of-contents" aria-labelledby="toc-heading-c"><h2 class="cf-table-of-contents__heading" id="toc-heading-c">Contents</h2><ol class="cf-table-of-contents__list"><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-1"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">1 Purpose</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">2</span></a></li><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-1"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">2 Scope</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">2</span></a></li><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-1"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">3 Definitions</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">3</span></a></li><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-2"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">3.1 Project ID</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">3</span></a></li><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-1"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">4 Requirements</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">4</span></a></li><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-1"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">5 Exceptions</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">5</span></a></li><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-1"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">6 Revision history</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">6</span></a></li></ol></nav></div>
-  <footer class="cf-running-header-and-footer__footer"><span class="cf-running-header-and-footer__start">Internal</span><span class="cf-running-header-and-footer__end"><span class="cf-page-number"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">5</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">24</span></span></span></footer>
+    name: 'Three levels, under another heading',
+    html: `<div id="toc-guide" class="cf-stack">
+<cf-table-of-contents for="toc-guide" heading="In this guide" depth="3"></cf-table-of-contents>
+<cf-section heading="Request a project" start="1">
+  <cf-section heading="Before you start">
+    <cf-section heading="Your cost center">${p('Ask the budget office for the number of your cost center.')}</cf-section>
+    <cf-section heading="Your groups">${p('Name one group of owners and one group of readers.')}</cf-section>
+  </cf-section>
+  <cf-section heading="Send the request">${p('The platform team answers within 2 business days.')}</cf-section>
+</cf-section>
 </div>`,
   },
 ];

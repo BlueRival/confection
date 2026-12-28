@@ -30,7 +30,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - 1.4.1 Use of color: links are underlined.
 - 2.4.7 Focus visible: all links show a focus ring that meets 3:1 on their surface.
 - 2.5.8 Target size (minimum): links are 24 px tall, and 44 px at narrow.
-- 1.3.1 Info and relationships: the footer is a \`footer\` element, each column is a list with a heading, and the identifier is a \`section\` with an accessible name.
+- 1.3.1 Info and relationships: the footer is a \`footer\` element, each column is a list with a heading, and the identifier is a [\`section\`](?path=/docs/components-content-section--docs) with an accessible name.
 - ARIA pattern: none.
 
 ## Related items
@@ -1346,7 +1346,7 @@ The service owner decides. When there is doubt, include it. The component is req
 - [\`side-navigation\`](?path=/docs/components-navigation-side-navigation--docs): links to other pages.
 - [\`tabs\`](?path=/docs/components-navigation-tabs--docs): views that replace each other.
 - [\`accordion\`](?path=/docs/components-data-display-accordion--docs): sections that open and close.
-- [\`table-of-contents\`](?path=/docs/components-document-table-of-contents--docs): the printed form.
+- [\`table-of-contents\`](?path=/docs/components-document-table-of-contents--docs): a list at the start of a document that takes its entries and numbers from the [\`section\`](?path=/docs/components-content-section--docs) elements by itself.
 - [\`heading\`](?path=/docs/components-content-heading--docs): the target of each link.`,components:{"cf-in-page-navigation":{attributes:{current:`current`,heading:`heading`,label:`label`,sticky:`sticky`},defaults:{current:``,items:[],label:``,sticky:!1}}},events:[`cf-section-change`]}}},P={name:`Sections with the current one marked`,args:{current:`eligibility`,items:[{id:`overview`,label:`Overview`},{id:`eligibility`,label:`Eligibility`},{id:`who-can-apply`,label:`Who can apply`,level:3},{id:`documents`,label:`Documents`,level:3},{id:`fees`,label:`Fees`},{id:`contact`,label:`Contact`}],label:``,sticky:!1,innerHTML:``},parameters:{confection:{tag:`cf-in-page-navigation`}}},F={name:`Custom heading and label`,args:{current:`overview`,items:[{id:`overview`,label:`Overview`},{id:`eligibility`,label:`Eligibility`},{id:`who-can-apply`,label:`Who can apply`,level:3}],label:`Guide sections`,sticky:!1,heading:`In this guide`,innerHTML:``},parameters:{confection:{tag:`cf-in-page-navigation`}}},I={name:`Sticky list with sub sections`,args:{current:`documents`,items:[{id:`overview`,label:`Overview`},{id:`eligibility`,label:`Eligibility`},{id:`who-can-apply`,label:`Who can apply`,level:3},{id:`documents`,label:`Documents`,level:3},{id:`fees`,label:`Fees`},{id:`contact`,label:`Contact`}],label:``,sticky:!0,innerHTML:``},parameters:{confection:{tag:`cf-in-page-navigation`}}},sr=[`Sample1`,`Sample2`,`Sample3`],P.parameters={...P.parameters,docs:{...P.parameters?.docs,source:{originalSource:`{
   "name": "Sections with the current one marked",
   "args": {
@@ -2461,7 +2461,7 @@ The service owner decides. When there is doubt, include it. The component is req
 
 ## Accessibility
 
-- 1.3.1 Info and relationships: the block is a \`section\` with an accessible name, and the links are a list.
+- 1.3.1 Info and relationships: the block is a [\`section\`](?path=/docs/components-content-section--docs) with an accessible name, and the links are a list.
 - 1.4.3 Contrast (minimum): [\`color.text.on-brand\`](?path=/story/tokens-colors--all) meets 4.5:1 on [\`color.background.brand\`](?path=/story/tokens-colors--all) in both modes.
 - 1.4.1 Use of color: links are underlined.
 - 2.4.7 Focus visible: the focus ring is the base focus ring.

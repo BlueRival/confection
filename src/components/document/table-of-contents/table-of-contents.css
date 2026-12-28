@@ -44,6 +44,14 @@
 
   .cf-table-of-contents__entry--level-2 {
     padding-inline-start: var(--cf-space-300);
+  }
+
+  .cf-table-of-contents__entry--level-3 {
+    padding-inline-start: var(--cf-space-600);
+  }
+
+  .cf-table-of-contents__entry--level-2,
+  .cf-table-of-contents__entry--level-3 {
     font-family: var(--cf-type-body-md-font-family);
     font-weight: var(--cf-type-body-md-font-weight);
     font-size: var(--cf-type-body-md-font-size);

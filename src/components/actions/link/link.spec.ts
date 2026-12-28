@@ -48,4 +48,5 @@ describe('a link past the menu', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, {});
+// It says something about a section only in a page that has one: the tests of the section do that.
+checkContract(import.meta.dirname, samples, { parts: ['section-text'], settings: ['sectionText'] });

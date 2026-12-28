@@ -45,7 +45,7 @@ export const samples: readonly Sample[] = [
   <div class="cf-document-control-block__fact"><dt class="cf-document-control-block__label">Owner</dt><dd class="cf-document-control-block__value">Records office platform team lead</dd></div>
   <div class="cf-document-control-block__fact"><dt class="cf-document-control-block__label">Approved by</dt><dd class="cf-document-control-block__value">Chief Information Security Officer</dd></div>
   <div class="cf-document-control-block__fact"><dt class="cf-document-control-block__label">Next review</dt><dd class="cf-document-control-block__value">None</dd></div>
-</dl></div><h2 class="cf-heading cf-heading--headline-sm"><span class="cf-section-number">1</span> Purpose</h2><p class="cf-paragraph">This standard sets the labels that every project must carry so that cost and ownership can be reported by department.</p></div></div>
+</dl></div><h2 class="cf-heading cf-heading--headline-sm">1 Purpose</h2><p class="cf-paragraph">This standard sets the labels that every project must carry so that cost and ownership can be reported by department.</p></div></div>
   <footer class="cf-running-header-and-footer__footer"><span class="cf-running-header-and-footer__start">Internal</span><span class="cf-running-header-and-footer__end"><span class="cf-page-number"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">5</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">24</span></span></span></footer>
 </div>`,
   },

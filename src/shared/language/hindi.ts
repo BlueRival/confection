@@ -108,6 +108,7 @@ export const hindi: Record<TextKey, Text> = {
   connectorNoWay: '{from} और {to}',
   connectorStep: 'चरण {step}',
   contact: 'संपर्क',
+  contents: 'विषय-सूची',
   continue: 'जारी रखें',
   copied: 'कॉपी किया गया',
   copy: 'कॉपी करें',

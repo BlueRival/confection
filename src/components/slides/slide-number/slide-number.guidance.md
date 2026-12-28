@@ -6,7 +6,7 @@
 ## When not to use
 
 - The page of a printed document: use `page-number`.
-- The number of a section: use `section-number`.
+- The number of a section: use `section`, which numbers itself.
 - The title slide: it shows no number.
 
 ## Content rules

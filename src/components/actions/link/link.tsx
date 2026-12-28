@@ -1,7 +1,8 @@
 // A link goes to another place. The link text is the content between the tags.
-import { Component, Element, Prop, h } from '@stencil/core';
+import { Component, Element, Prop, State, Watch, h } from '@stencil/core';
 import { ICON_JOINER, Icon } from '../../../shared/icon/icon';
 import { textOf } from '../../../shared/language/language';
+import { sectionAt, watchOutline } from '../../../shared/section-outline/section-outline';
 import { regionOf, skipTo } from '../../../shared/skip-link/skip-link';
 import { NEW_TAB_ICON, NEW_TAB_REL, NEW_TAB_TARGET, NEW_TAB_TEXT } from '../../../shared/new-tab';
 
@@ -12,6 +13,9 @@ const VARIANTS = ['default', 'standalone', 'subtle', 'on-brand', 'skip'];
  * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
  * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
  *
+ * A link to a `cf-section` of the page can say its number: `section-text="number"` writes "4.2" after the text of the link, and the number follows when
+ * sections move.
+ *
  * With `variant="skip"` it is the link that takes a keyboard user past the header and the menu. It is hidden until the Tab key reaches it. Place it first
  * in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page. `cf-app-shell` and
  * the page layouts with a header bring this link themselves.
@@ -19,6 +23,7 @@ const VARIANTS = ['default', 'standalone', 'subtle', 'on-brand', 'skip'];
  * @slot - The link text. It names the destination.
  * @part base - The native `a` element.
  * @part icon - The trailing arrow or external-site icon.
+ * @part section-text - The number, the heading, or both, of the section the link goes to.
  * @part hidden-text - The visually hidden text "(opens in a new tab)".
  */
 @Component({
@@ -43,6 +48,43 @@ export class CfLink {
   @Prop({ reflect: true }) external = false;
   /** Adds a trailing arrow. */
   @Prop({ reflect: true }) arrow = false;
+  /** What a link to a section of the page says about it, after its own text: the number, the heading, or both. `href` holds the id of the section. */
+  @Prop({ reflect: true }) sectionText?: 'number' | 'heading' | 'both';
+
+  @State() private aboutSection = '';
+  private unwatch?: () => void;
+
+  connectedCallback(): void {
+    this.follow();
+  }
+
+  disconnectedCallback(): void {
+    this.unwatch?.();
+  }
+
+  @Watch('sectionText')
+  @Watch('href')
+  follow(): void {
+    this.unwatch?.();
+    this.unwatch = this.sectionText === undefined ? undefined : watchOutline(this.readSection);
+    this.readSection();
+  }
+
+  private readonly readSection = (): void => {
+    const entry = this.sectionText === undefined ? undefined : sectionAt(this.host, this.href);
+    const number = this.sectionText === 'heading' ? '' : entry?.label;
+    const heading = this.sectionText === 'number' ? '' : entry?.heading;
+    this.aboutSection = [number, heading].filter(Boolean).join(' ');
+  };
+
+  // The space before it is there only when the link has a text of its own.
+  private sectionPart() {
+    if (this.aboutSection === '') {
+      return null;
+    }
+    const hasText = (this.host.textContent ?? '').trim() !== '';
+    return <span part="section-text">{`${hasText ? ' ' : ''}${this.aboutSection}`}</span>;
+  }
 
   private trailingIcon() {
     if (this.external) {
@@ -82,6 +124,7 @@ export class CfLink {
         rel={this.external ? NEW_TAB_REL : undefined}
       >
         <slot></slot>
+        {this.sectionPart()}
         {this.trailingIcon()}
         {this.external ? (
           <span part="hidden-text" class="cf-visually-hidden-text">

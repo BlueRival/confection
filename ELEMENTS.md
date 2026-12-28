@@ -120,6 +120,7 @@ each spec file.
 | content/plain-text                           | [elements/components/content/plain-text.md](elements/components/content/plain-text.md)                                                     |
 | content/process-list                         | [elements/components/content/process-list.md](elements/components/content/process-list.md)                                                 |
 | content/pull-quote                           | [elements/components/content/pull-quote.md](elements/components/content/pull-quote.md)                                                     |
+| content/section                              | [elements/components/content/section.md](elements/components/content/section.md)                                                           |
 | content/unordered-list                       | [elements/components/content/unordered-list.md](elements/components/content/unordered-list.md)                                             |
 | content/visually-hidden-text                 | [elements/components/content/visually-hidden-text.md](elements/components/content/visually-hidden-text.md)                                 |
 | data-display/accordion                       | [elements/components/data-display/accordion.md](elements/components/data-display/accordion.md)                                             |
@@ -203,7 +204,6 @@ each spec file.
 | diagram/drawing-title-block                  | [elements/components/diagram/drawing-title-block.md](elements/components/diagram/drawing-title-block.md)                                   |
 | diagram/sequence-diagram                     | [elements/components/diagram/sequence-diagram.md](elements/components/diagram/sequence-diagram.md)                                         |
 | document/address-block                       | [elements/components/document/address-block.md](elements/components/document/address-block.md)                                             |
-| document/appendix-section                    | [elements/components/document/appendix-section.md](elements/components/document/appendix-section.md)                                       |
 | document/citation-reference                  | [elements/components/document/citation-reference.md](elements/components/document/citation-reference.md)                                   |
 | document/cover-page                          | [elements/components/document/cover-page.md](elements/components/document/cover-page.md)                                                   |
 | document/document-control-block              | [elements/components/document/document-control-block.md](elements/components/document/document-control-block.md)                           |
@@ -211,9 +211,7 @@ each spec file.
 | document/page-break-rule                     | [elements/components/document/page-break-rule.md](elements/components/document/page-break-rule.md)                                         |
 | document/page-number                         | [elements/components/document/page-number.md](elements/components/document/page-number.md)                                                 |
 | document/recommendation-block                | [elements/components/document/recommendation-block.md](elements/components/document/recommendation-block.md)                               |
-| document/report-section                      | [elements/components/document/report-section.md](elements/components/document/report-section.md)                                           |
 | document/running-header-and-footer           | [elements/components/document/running-header-and-footer.md](elements/components/document/running-header-and-footer.md)                     |
-| document/section-number                      | [elements/components/document/section-number.md](elements/components/document/section-number.md)                                           |
 | document/signature-block                     | [elements/components/document/signature-block.md](elements/components/document/signature-block.md)                                         |
 | document/table-of-contents                   | [elements/components/document/table-of-contents.md](elements/components/document/table-of-contents.md)                                     |
 | document/two-column-document                 | [elements/components/document/two-column-document.md](elements/components/document/two-column-document.md)                                 |

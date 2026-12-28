@@ -1,0 +1,13 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+/* The space above a section that follows something. In another section the space between the blocks of the content is there already, so it takes less. */
+:host(:not(:first-child)) {
+  margin-block-start: var(--cf-space-400);
+}
+
+.cf-section__content ::slotted(cf-section:not(:first-child)) {
+  margin-block-start: var(--cf-space-200);
+}

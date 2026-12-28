@@ -327,7 +327,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- Content of a page that belongs together: use [\`card\`](?path=/docs/components-cards-card--docs) or \`section\`.
+- Content of a page that belongs together: use [\`card\`](?path=/docs/components-cards-card--docs) or [\`section\`](?path=/docs/components-content-section--docs).
 - One system with a name and a detail: use [\`diagram-node\`](?path=/docs/components-diagram-diagram-node--docs).
 
 ## Content rules

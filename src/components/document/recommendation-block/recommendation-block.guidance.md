@@ -1,6 +1,6 @@
 ## When to use
 
-- The next step at the end of a `report-section`, such as "Delete 14 unattached disks in the sandbox projects".
+- The next step at the end of a `section` of a report, such as "Delete 14 unattached disks in the sandbox projects".
 - The fix for a finding in a security findings report.
 - A list of numbered recommendations at the end of a report.
 
@@ -34,7 +34,7 @@
 
 ## Related items
 
-- `report-section`: holds the block as its next step.
+- `section`: holds the block as its next step.
 - `executive-summary`: holds the summary table of all recommendations.
 - `decision-request`: used when the action needs an approval.
 - `findings-summary`: the findings the actions close.

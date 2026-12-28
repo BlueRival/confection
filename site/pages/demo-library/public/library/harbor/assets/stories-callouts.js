@@ -259,7 +259,7 @@ What never to say:
 ## Accessibility
 
 - 1.4.1 Use of color: the lock icon and the label identify the notice. Color is not the only cue.
-- 1.3.1 Info and relationships: the notice is a \`section\` labelled by its label, and appears before the content in reading order.
+- 1.3.1 Info and relationships: the notice is a [\`section\`](?path=/docs/components-content-section--docs) labelled by its label, and appears before the content in reading order.
 - 3.3.2 Labels or instructions: the acknowledgment checkbox has a visible label.
 - 1.4.3 Contrast (minimum): the text meets 4.5:1 in both modes.
 - ARIA pattern: None.
