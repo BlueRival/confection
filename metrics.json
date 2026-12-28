@@ -16,8 +16,8 @@
   "vulnerabilities": 0,
   "scorecard": 9,
   "release": {
-    "version": "0.28.0",
-    "minutes": 12.7
+    "version": "0.29.0",
+    "minutes": 10.9
   },
   "elsewhere": {
     "downloadSizes": "library-tests/download-sizes.json",
