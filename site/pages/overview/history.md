@@ -1,3 +1,9 @@
+## 0.30.0 - 2026-12-28
+
+- Added: two more themes to try on the project page, Gazette and Lagoon.
+- Changed: the phase tag is a tag with the new setting `solid`. To upgrade: write `<cf-tag solid label="Beta"></cf-tag>` in place of `<span class="cf-phase-tag cf-phase-tag--beta">Beta</span>`, and add `variant="brand"` for alpha and pilot.
+- Fixed: the theme cards on the project page line up.
+
 ## 0.29.2 - 2026-12-28
 
 - Internal: the screen reader test no longer lists a removed component.
