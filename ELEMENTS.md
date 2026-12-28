@@ -201,6 +201,7 @@ each spec file.
 | feedback/inline-message                      | [elements/components/feedback/inline-message.md](elements/components/feedback/inline-message.md)                                           |
 | feedback/inline-validation-message           | [elements/components/feedback/inline-validation-message.md](elements/components/feedback/inline-validation-message.md)                     |
 | feedback/live-region-announcer               | [elements/components/feedback/live-region-announcer.md](elements/components/feedback/live-region-announcer.md)                             |
+| feedback/loading-overlay                     | [elements/components/feedback/loading-overlay.md](elements/components/feedback/loading-overlay.md)                                         |
 | feedback/progress-bar                        | [elements/components/feedback/progress-bar.md](elements/components/feedback/progress-bar.md)                                               |
 | feedback/skeleton                            | [elements/components/feedback/skeleton.md](elements/components/feedback/skeleton.md)                                                       |
 | feedback/spinner                             | [elements/components/feedback/spinner.md](elements/components/feedback/spinner.md)                                                         |

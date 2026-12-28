@@ -6241,6 +6241,31 @@ export namespace Components {
         "announce": (message: string, politeness?: string) => Promise<void>;
     }
     /**
+     * A loading overlay lies over content that loads again or is being saved. The old content stays in sight behind a veil, and
+     * nothing in it takes a click, a key or the focus until `loading` ends. Then the focus goes back to the control that had it.
+     * It blocks the content at once. The veil comes only after a moment, so a fast answer does not flicker.
+     */
+    interface CfLoadingOverlay {
+        /**
+          * How long the overlay waits before it shows, in milliseconds.
+          * @default 300
+         */
+        "delay": number;
+        /**
+          * What loads, such as "Loading the orders". Without it, the text `loading` of the language of the page: "Loading" in English.
+         */
+        "label"?: string;
+        /**
+          * The message for a screen reader at the end. Without it, the text `loaded` of the language of the page: "Loaded" in English.
+         */
+        "loadedLabel"?: string;
+        /**
+          * Lays the overlay over the content.
+          * @default false
+         */
+        "loading": boolean;
+    }
+    /**
      * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
      * that is the shortest so far, so items are read, and reached with Tab, in the order of the page. The number of columns
      * follows the width of the element.
@@ -14082,6 +14107,17 @@ declare global {
         new (): HTMLCfLiveRegionAnnouncerElement;
     };
     /**
+     * A loading overlay lies over content that loads again or is being saved. The old content stays in sight behind a veil, and
+     * nothing in it takes a click, a key or the focus until `loading` ends. Then the focus goes back to the control that had it.
+     * It blocks the content at once. The veil comes only after a moment, so a fast answer does not flicker.
+     */
+    interface HTMLCfLoadingOverlayElement extends Components.CfLoadingOverlay, HTMLStencilElement {
+    }
+    var HTMLCfLoadingOverlayElement: {
+        prototype: HTMLCfLoadingOverlayElement;
+        new (): HTMLCfLoadingOverlayElement;
+    };
+    /**
      * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
      * that is the shortest so far, so items are read, and reached with Tab, in the order of the page. The number of columns
      * follows the width of the element.
@@ -15984,6 +16020,7 @@ declare global {
         "cf-list-and-detail-item": HTMLCfListAndDetailItemElement;
         "cf-list-page": HTMLCfListPageElement;
         "cf-live-region-announcer": HTMLCfLiveRegionAnnouncerElement;
+        "cf-loading-overlay": HTMLCfLoadingOverlayElement;
         "cf-masonry": HTMLCfMasonryElement;
         "cf-matrix-grid": HTMLCfMatrixGridElement;
         "cf-media-player": HTMLCfMediaPlayerElement;
@@ -22311,6 +22348,31 @@ declare namespace LocalJSX {
     message: string;
     politeness: Politeness;
   }>) => void;
+    }
+    /**
+     * A loading overlay lies over content that loads again or is being saved. The old content stays in sight behind a veil, and
+     * nothing in it takes a click, a key or the focus until `loading` ends. Then the focus goes back to the control that had it.
+     * It blocks the content at once. The veil comes only after a moment, so a fast answer does not flicker.
+     */
+    interface CfLoadingOverlay {
+        /**
+          * How long the overlay waits before it shows, in milliseconds.
+          * @default 300
+         */
+        "delay"?: number;
+        /**
+          * What loads, such as "Loading the orders". Without it, the text `loading` of the language of the page: "Loading" in English.
+         */
+        "label"?: string;
+        /**
+          * The message for a screen reader at the end. Without it, the text `loaded` of the language of the page: "Loaded" in English.
+         */
+        "loadedLabel"?: string;
+        /**
+          * Lays the overlay over the content.
+          * @default false
+         */
+        "loading"?: boolean;
     }
     /**
      * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
@@ -28686,6 +28748,12 @@ declare namespace LocalJSX {
         "countText": string;
         "filtersLabel": string;
     }
+    interface CfLoadingOverlayAttributes {
+        "loading": boolean;
+        "label": string;
+        "loadedLabel": string;
+        "delay": number;
+    }
     interface CfMasonryAttributes {
         "columnWidth": 'sm' | 'md' | 'lg';
         "gap": 'tight' | 'default' | 'loose';
@@ -29790,6 +29858,7 @@ declare namespace LocalJSX {
         "cf-list-and-detail-item": Omit<CfListAndDetailItem, keyof CfListAndDetailItemAttributes> & { [K in keyof CfListAndDetailItem & keyof CfListAndDetailItemAttributes]?: CfListAndDetailItem[K] } & { [K in keyof CfListAndDetailItem & keyof CfListAndDetailItemAttributes as `attr:${K}`]?: CfListAndDetailItemAttributes[K] } & { [K in keyof CfListAndDetailItem & keyof CfListAndDetailItemAttributes as `prop:${K}`]?: CfListAndDetailItem[K] };
         "cf-list-page": Omit<CfListPage, keyof CfListPageAttributes> & { [K in keyof CfListPage & keyof CfListPageAttributes]?: CfListPage[K] } & { [K in keyof CfListPage & keyof CfListPageAttributes as `attr:${K}`]?: CfListPageAttributes[K] } & { [K in keyof CfListPage & keyof CfListPageAttributes as `prop:${K}`]?: CfListPage[K] };
         "cf-live-region-announcer": CfLiveRegionAnnouncer;
+        "cf-loading-overlay": Omit<CfLoadingOverlay, keyof CfLoadingOverlayAttributes> & { [K in keyof CfLoadingOverlay & keyof CfLoadingOverlayAttributes]?: CfLoadingOverlay[K] } & { [K in keyof CfLoadingOverlay & keyof CfLoadingOverlayAttributes as `attr:${K}`]?: CfLoadingOverlayAttributes[K] } & { [K in keyof CfLoadingOverlay & keyof CfLoadingOverlayAttributes as `prop:${K}`]?: CfLoadingOverlay[K] };
         "cf-masonry": Omit<CfMasonry, keyof CfMasonryAttributes> & { [K in keyof CfMasonry & keyof CfMasonryAttributes]?: CfMasonry[K] } & { [K in keyof CfMasonry & keyof CfMasonryAttributes as `attr:${K}`]?: CfMasonryAttributes[K] } & { [K in keyof CfMasonry & keyof CfMasonryAttributes as `prop:${K}`]?: CfMasonry[K] };
         "cf-matrix-grid": Omit<CfMatrixGrid, keyof CfMatrixGridAttributes> & { [K in keyof CfMatrixGrid & keyof CfMatrixGridAttributes]?: CfMatrixGrid[K] } & { [K in keyof CfMatrixGrid & keyof CfMatrixGridAttributes as `attr:${K}`]?: CfMatrixGridAttributes[K] } & { [K in keyof CfMatrixGrid & keyof CfMatrixGridAttributes as `prop:${K}`]?: CfMatrixGrid[K] };
         "cf-media-player": Omit<CfMediaPlayer, keyof CfMediaPlayerAttributes> & { [K in keyof CfMediaPlayer & keyof CfMediaPlayerAttributes]?: CfMediaPlayer[K] } & { [K in keyof CfMediaPlayer & keyof CfMediaPlayerAttributes as `attr:${K}`]?: CfMediaPlayerAttributes[K] } & { [K in keyof CfMediaPlayer & keyof CfMediaPlayerAttributes as `prop:${K}`]?: CfMediaPlayer[K] };
@@ -30877,6 +30946,12 @@ declare module "@stencil/core" {
              * @fires cf-announce - When a message is written to a region. `detail.message` and `detail.politeness`.
              */
             "cf-live-region-announcer": LocalJSX.IntrinsicElements["cf-live-region-announcer"] & JSXBase.HTMLAttributes<HTMLCfLiveRegionAnnouncerElement>;
+            /**
+             * A loading overlay lies over content that loads again or is being saved. The old content stays in sight behind a veil, and
+             * nothing in it takes a click, a key or the focus until `loading` ends. Then the focus goes back to the control that had it.
+             * It blocks the content at once. The veil comes only after a moment, so a fast answer does not flicker.
+             */
+            "cf-loading-overlay": LocalJSX.IntrinsicElements["cf-loading-overlay"] & JSXBase.HTMLAttributes<HTMLCfLoadingOverlayElement>;
             /**
              * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
              * that is the shortest so far, so items are read, and reached with Tab, in the order of the page. The number of columns

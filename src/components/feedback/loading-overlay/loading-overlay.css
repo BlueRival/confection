@@ -1,0 +1,74 @@
+/* A loading overlay is a veil over content, with a turning ring and the name of what loads. */
+@layer cf.elements {
+  .cf-loading-overlay {
+    position: relative;
+    outline: none;
+  }
+
+  /* A region without content still has room for the message. */
+  .cf-loading-overlay--veiled {
+    min-block-size: calc(var(--cf-space-1000) + var(--cf-space-200));
+  }
+
+  .cf-loading-overlay__veil {
+    position: absolute;
+    inset: 0;
+    z-index: var(--cf-z-raised);
+    display: grid;
+    place-items: center;
+    padding: var(--cf-space-200);
+    background: color-mix(in srgb, var(--cf-color-background-surface) 70%, transparent);
+    border-radius: var(--cf-radius-container);
+  }
+
+  /* In a region that is higher than the window, the message stays in sight. */
+  .cf-loading-overlay__message {
+    position: sticky;
+    inset-block: var(--cf-space-300);
+    display: flex;
+    align-items: center;
+    gap: var(--cf-space-150);
+    margin: 0;
+    padding: var(--cf-space-100) var(--cf-space-200);
+    background: var(--cf-color-background-surface);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    border-radius: var(--cf-radius-container);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-weight: var(--cf-type-body-sm-font-weight);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
+  }
+
+  /* The ring is a faint circle with one quarter in the full tone, so it reads as a wait when it does not turn. */
+  .cf-loading-overlay__ring {
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--cf-space-300);
+    block-size: var(--cf-space-300);
+    border: var(--cf-border-width-thick) solid color-mix(in srgb, var(--cf-color-text-brand) 25%, transparent);
+    border-block-start-color: var(--cf-color-text-brand);
+    border-radius: var(--cf-radius-pill);
+    animation: cf-loading-overlay-turn var(--cf-motion-duration-deliberate) linear infinite;
+    forced-color-adjust: none;
+  }
+
+  @keyframes cf-loading-overlay-turn {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cf-loading-overlay__ring {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .cf-loading-overlay__ring {
+      border-color: GrayText;
+      border-block-start-color: Highlight;
+    }
+  }
+}
