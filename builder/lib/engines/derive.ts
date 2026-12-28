@@ -329,6 +329,17 @@ function describeSeed({ s, seed, role }: { s: string; seed: number; role: string
   return role === 'brandOnly' ? filled(words.brandOnly, { name: cap(s), seed }) : filled(words.anchor, { name: cap(s), seed, role });
 }
 
+/** The name of a main color that the brand file gives none: its hue zone, or how light it is when it has no hue. */
+function nameOfPrimary({ l, c, zone }: Seed): string {
+  if (c >= MIN_ACHROMATIC) {
+    return zone.name;
+  }
+  if (l < 0.4) {
+    return 'charcoal';
+  }
+  return l > 0.9 ? 'pearl' : 'silver';
+}
+
 // Assigns the 7 colored families: the primary, the 5 roles in hue zones, and the accent.
 function assignFamilies(seeds: readonly Seed[], harmony: Harmony, zones: Zones, name: Namer, chosen: ReadonlyMap<string, Seed>): Map<string, Family> {
   const primary = known(seeds[0], 'There is no key color');
@@ -340,10 +351,10 @@ function assignFamilies(seeds: readonly Seed[], harmony: Harmony, zones: Zones, 
     return seed;
   };
   families.set('primary', {
-    name: name(primary.name, primary.zone.name),
+    name: name(primary.name, nameOfPrimary(primary)),
     hex: primary.hex,
     seed: claim(primary, 'primary'),
-    note: `primary: seed 1 (${primary.hex}), in the ${primary.zone.name} zone.`,
+    note: `primary: seed 1 (${primary.hex}), ${primary.c < MIN_ACHROMATIC ? 'without a hue' : `in the ${primary.zone.name} zone`}.`,
   });
   const visitedZone = ['purple', 'indigo'].includes(primary.zone.name) ? 'pink' : 'purple';
   // A named key color anchors its role before the zone search, so the zone search cannot take it for another role.
