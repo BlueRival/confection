@@ -2,7 +2,7 @@
 import { Component, Element, Prop, State, forceUpdate, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { mutationObserver } from '../../../shared/observers';
-import { ScrollWatch } from '../../../shared/scroll-watch';
+import { ScrollWatch, scrollBox } from '../../../shared/scroll-watch';
 import { itemText } from '../../../shared/slots';
 import { spacesOf, timelineOf } from './sequence';
 import type { Bar, Message, Row } from './sequence';
@@ -134,9 +134,7 @@ export class CfSequenceDiagram {
       <div
         class="cf-sequence-diagram"
         part="base"
-        role="group"
-        aria-label={this.label || undefined}
-        tabindex={this.scrolls ? 0 : undefined}
+        {...scrollBox('group', this.label, this.scrolls)}
         ref={(one) => {
           this.base = one;
         }}

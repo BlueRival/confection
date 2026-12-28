@@ -2,7 +2,7 @@
 // files of the same folder. The demo carries only these, so the website does not serve the whole library three times.
 
 // The word `from` of an import stands after a space or a bracket. In "copy-from" it is the end of a string.
-const IMPORT = /(?:(?<=[\s}])from\s*|\bimport\s*\(?\s*)["']([^"']+)["']/gu;
+const IMPORT = /(?:(?<=[\s}])from\s*|\bimport\s*(?:\(\s*)?)["']([^"']+)["']/gu;
 
 /** What the first group of a pattern finds in a text, each once, in order of name. */
 function namesFound(text: string, pattern: RegExp): string[] {

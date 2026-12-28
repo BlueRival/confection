@@ -52,6 +52,7 @@ describe.each(ENGINE_NAMES)('the choice of a month and a year in %s', (engine) =
     await page.keyboard.press('Escape');
     await picker.locator('[data-date="1996-03-17"]').waitFor();
     await page.keyboard.press('Escape');
-    await picker.locator('[data-date="1996-03-17"]').waitFor({ state: 'hidden' });
+    await expect.poll(() => picker.locator('[data-date="1996-03-17"]').isVisible()).toBe(false);
+    expect(await picker.evaluate((element) => Reflect.get(element, 'value'))).toBe('1996-03-17');
   });
 });

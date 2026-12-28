@@ -474,7 +474,14 @@ export class CfCalendar {
   private renderChoice(first: string): VNode {
     const { min, max, todayDate: today } = this;
     return (
-      <div part="choice" class="cf-calendar__choice" onClick={this.handleChoiceClick} onKeyDown={this.handleChoiceKeydown}>
+      <div
+        part="choice"
+        class="cf-calendar__choice"
+        role="group"
+        aria-label={textOf(this.host, 'chooseMonthAndYear')}
+        onClick={this.handleChoiceClick}
+        onKeyDown={this.handleChoiceKeydown}
+      >
         <Choice
           reader={readerOf(this.host)}
           shown={first}

@@ -2,6 +2,7 @@
 import { Component, Element, Prop, State, forceUpdate, h } from '@stencil/core';
 import { mutationObserver, resizeObserver } from '../../../shared/observers';
 import { dedent } from '../../../shared/plain-text';
+import { scrollBox } from '../../../shared/scroll-watch';
 
 /**
  * Plain text keeps the spaces and line breaks of the text between its tags, in the plain font of the brand, where every character is equally wide. It takes
@@ -56,9 +57,7 @@ export class CfPlainText {
       <pre
         part="base"
         class={{ 'cf-plain-text': true, 'cf-plain-text--wrap': this.wrap, 'cf-plain-text--bordered': this.bordered }}
-        tabindex={this.scrolls ? 0 : undefined}
-        role={this.label ? 'region' : undefined}
-        aria-label={this.label || undefined}
+        {...scrollBox(this.label ? 'region' : undefined, this.label, this.scrolls)}
         ref={(one) => {
           this.base = one;
         }}

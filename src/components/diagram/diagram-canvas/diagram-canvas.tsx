@@ -1,7 +1,7 @@
 // A canvas for a diagram of nodes, groups and connectors. It places the nodes itself, from the connectors between them.
 import { Component, Element, Prop, State, h } from '@stencil/core';
 import { mutationObserver } from '../../../shared/observers';
-import { ScrollWatch } from '../../../shared/scroll-watch';
+import { ScrollWatch, scrollBox } from '../../../shared/scroll-watch';
 import { arrange } from './arrange';
 
 /**
@@ -80,9 +80,7 @@ export class CfDiagramCanvas {
       <div
         class="cf-diagram-canvas"
         part="base"
-        role="group"
-        aria-label={this.label || undefined}
-        tabindex={this.scrolls ? 0 : undefined}
+        {...scrollBox('group', this.label, this.scrolls)}
         ref={(one) => {
           this.base = one;
         }}
