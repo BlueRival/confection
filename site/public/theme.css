@@ -610,3 +610,80 @@
   border-block: 1px solid var(--br-color-brand-cyan);
   background: var(--br-color-brand-ink);
 }
+
+/* The row of frameworks. Without its script, or for a visitor who asked for less motion, it stands still and wraps. */
+.confection-frameworks {
+  margin-block-start: 32px;
+}
+.confection-frameworks-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 56px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.confection-frameworks-row li {
+  display: flex;
+  flex: none;
+  gap: 16px;
+  align-items: center;
+  margin: 0;
+  color: var(--br-color-text-primary);
+  font-size: 22px;
+  font-weight: var(--br-font-weight-semibold);
+  white-space: nowrap;
+}
+.confection-frameworks-row svg {
+  flex: none;
+  width: 56px;
+  height: 56px;
+}
+.confection-frameworks-row small {
+  display: block;
+  color: var(--br-color-text-secondary);
+  font-size: 14px;
+  font-weight: 400;
+}
+.confection-frameworks-window {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.confection-frameworks-track {
+  display: flex;
+  width: max-content;
+  animation: confection-frameworks 48s linear infinite;
+}
+.confection-frameworks-track > ul {
+  flex-wrap: nowrap;
+  padding-inline-end: 56px;
+}
+.confection-frameworks-window:hover > .confection-frameworks-track,
+.confection-frameworks-pause[aria-pressed="true"] ~ .confection-frameworks-window > .confection-frameworks-track {
+  animation-play-state: paused;
+}
+/* The track holds equal copies of the row, and moves by one of them. */
+@keyframes confection-frameworks {
+  to {
+    transform: translateX(calc(-100% / var(--copies)));
+  }
+}
+.confection-frameworks-pause {
+  display: block;
+  margin: 0 0 16px auto;
+  padding: 6px 14px;
+  border: 1px solid var(--br-color-border-default);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--br-color-text-secondary);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.confection-frameworks-pause[hidden] {
+  display: none;
+}
+.confection-frameworks-pause:hover {
+  border-color: var(--br-color-brand-cyan);
+  color: var(--br-color-text-primary);
+}
