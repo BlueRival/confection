@@ -1,6 +1,6 @@
 ## When to use
 
-- Every page of a document: the pages of a report, its contents page and its appendices, and the pages of a `cover-page`, `one-pager`, `letter-document`, `memo-document`, `policy-document`, and `two-column-document`.
+- Every page of a document: the pages of a report, its contents page and its appendices, and the pages of a `cover-page`, `one-pager`, `letter-document`, `memo-document`, and `policy-document`.
 - A page that shows a report component in context, such as an `executive-summary` on a report page.
 - A Tabloid landscape sheet, 17 by 11 inches, for an architecture sheet.
 
@@ -31,4 +31,4 @@
 - `running-header-and-footer`, `page-number`: the rows in the `header` and `footer`.
 - `divider`: its brand look is the content of the `band`.
 - `page-break-rule`: the break rules for blocks inside the `body`.
-- `cover-page`, `one-pager`, `letter-document`, `memo-document`, `policy-document`, `two-column-document`: the layouts that use the sheet.
+- `cover-page`, `one-pager`, `letter-document`, `memo-document`, `policy-document`: the layouts that use the sheet.

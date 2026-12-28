@@ -95,6 +95,7 @@ each spec file.
 | callouts/callout                             | [elements/components/callouts/callout.md](elements/components/callouts/callout.md)                                                         |
 | callouts/error-callout                       | [elements/components/callouts/error-callout.md](elements/components/callouts/error-callout.md)                                             |
 | callouts/key-insight-box                     | [elements/components/callouts/key-insight-box.md](elements/components/callouts/key-insight-box.md)                                         |
+| callouts/recommendation-block                | [elements/components/callouts/recommendation-block.md](elements/components/callouts/recommendation-block.md)                               |
 | callouts/restricted-access-notice            | [elements/components/callouts/restricted-access-notice.md](elements/components/callouts/restricted-access-notice.md)                       |
 | callouts/source-reference-line               | [elements/components/callouts/source-reference-line.md](elements/components/callouts/source-reference-line.md)                             |
 | callouts/success-callout                     | [elements/components/callouts/success-callout.md](elements/components/callouts/success-callout.md)                                         |
@@ -104,7 +105,9 @@ each spec file.
 | cards/metric-card                            | [elements/components/cards/metric-card.md](elements/components/cards/metric-card.md)                                                       |
 | cards/status-card                            | [elements/components/cards/status-card.md](elements/components/cards/status-card.md)                                                       |
 | cards/summary-card                           | [elements/components/cards/summary-card.md](elements/components/cards/summary-card.md)                                                     |
+| content/address-block                        | [elements/components/content/address-block.md](elements/components/content/address-block.md)                                               |
 | content/block-quote                          | [elements/components/content/block-quote.md](elements/components/content/block-quote.md)                                                   |
+| content/citation-reference                   | [elements/components/content/citation-reference.md](elements/components/content/citation-reference.md)                                     |
 | content/code-block                           | [elements/components/content/code-block.md](elements/components/content/code-block.md)                                                     |
 | content/divider                              | [elements/components/content/divider.md](elements/components/content/divider.md)                                                           |
 | content/figure-and-caption                   | [elements/components/content/figure-and-caption.md](elements/components/content/figure-and-caption.md)                                     |
@@ -121,6 +124,7 @@ each spec file.
 | content/process-list                         | [elements/components/content/process-list.md](elements/components/content/process-list.md)                                                 |
 | content/pull-quote                           | [elements/components/content/pull-quote.md](elements/components/content/pull-quote.md)                                                     |
 | content/section                              | [elements/components/content/section.md](elements/components/content/section.md)                                                           |
+| content/table-of-contents                    | [elements/components/content/table-of-contents.md](elements/components/content/table-of-contents.md)                                       |
 | content/unordered-list                       | [elements/components/content/unordered-list.md](elements/components/content/unordered-list.md)                                             |
 | content/visually-hidden-text                 | [elements/components/content/visually-hidden-text.md](elements/components/content/visually-hidden-text.md)                                 |
 | data-display/accordion                       | [elements/components/data-display/accordion.md](elements/components/data-display/accordion.md)                                             |
@@ -203,18 +207,13 @@ each spec file.
 | diagram/diagram-node                         | [elements/components/diagram/diagram-node.md](elements/components/diagram/diagram-node.md)                                                 |
 | diagram/drawing-title-block                  | [elements/components/diagram/drawing-title-block.md](elements/components/diagram/drawing-title-block.md)                                   |
 | diagram/sequence-diagram                     | [elements/components/diagram/sequence-diagram.md](elements/components/diagram/sequence-diagram.md)                                         |
-| document/address-block                       | [elements/components/document/address-block.md](elements/components/document/address-block.md)                                             |
-| document/citation-reference                  | [elements/components/document/citation-reference.md](elements/components/document/citation-reference.md)                                   |
 | document/cover-page                          | [elements/components/document/cover-page.md](elements/components/document/cover-page.md)                                                   |
 | document/document-control-block              | [elements/components/document/document-control-block.md](elements/components/document/document-control-block.md)                           |
 | document/document-page                       | [elements/components/document/document-page.md](elements/components/document/document-page.md)                                             |
 | document/page-break-rule                     | [elements/components/document/page-break-rule.md](elements/components/document/page-break-rule.md)                                         |
 | document/page-number                         | [elements/components/document/page-number.md](elements/components/document/page-number.md)                                                 |
-| document/recommendation-block                | [elements/components/document/recommendation-block.md](elements/components/document/recommendation-block.md)                               |
 | document/running-header-and-footer           | [elements/components/document/running-header-and-footer.md](elements/components/document/running-header-and-footer.md)                     |
 | document/signature-block                     | [elements/components/document/signature-block.md](elements/components/document/signature-block.md)                                         |
-| document/table-of-contents                   | [elements/components/document/table-of-contents.md](elements/components/document/table-of-contents.md)                                     |
-| document/two-column-document                 | [elements/components/document/two-column-document.md](elements/components/document/two-column-document.md)                                 |
 | email/email-footer-with-legal-text           | [elements/components/email/email-footer-with-legal-text.md](elements/components/email/email-footer-with-legal-text.md)                     |
 | email/email-header-band                      | [elements/components/email/email-header-band.md](elements/components/email/email-header-band.md)                                           |
 | email/email-preheader                        | [elements/components/email/email-preheader.md](elements/components/email/email-preheader.md)                                               |
@@ -280,6 +279,7 @@ each spec file.
 | layout-primitives/masonry                    | [elements/components/layout-primitives/masonry.md](elements/components/layout-primitives/masonry.md)                                       |
 | layout-primitives/scroll-wrapper             | [elements/components/layout-primitives/scroll-wrapper.md](elements/components/layout-primitives/scroll-wrapper.md)                         |
 | layout-primitives/stack                      | [elements/components/layout-primitives/stack.md](elements/components/layout-primitives/stack.md)                                           |
+| layout-primitives/text-columns               | [elements/components/layout-primitives/text-columns.md](elements/components/layout-primitives/text-columns.md)                             |
 | media/avatar                                 | [elements/components/media/avatar.md](elements/components/media/avatar.md)                                                                 |
 | media/avatar-group                           | [elements/components/media/avatar-group.md](elements/components/media/avatar-group.md)                                                     |
 | media/icon                                   | [elements/components/media/icon.md](elements/components/media/icon.md)                                                                     |

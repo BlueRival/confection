@@ -8,7 +8,7 @@
 
 - A document of 1 or 2 pages: use `one-pager`, `memo-document`, or `letter-document`.
 - A numbered policy with an owner: use `policy-document`, which has its own title block.
-- The first page of a newsletter: use `two-column-document`.
+- The first page of a newsletter: use a masthead over `text-columns`.
 - An internal note: use `memo-document`.
 
 ## Content rules

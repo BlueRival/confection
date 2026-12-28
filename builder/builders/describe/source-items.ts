@@ -18,7 +18,6 @@ const TITLES: Readonly<Record<string, string>> = {
   'one-pager': 'One-pager',
   'sign-in-page': 'Sign-in page',
   'three-column-slide': 'Three-column slide',
-  'two-column-document': 'Two-column document',
   'two-column-slide': 'Two-column slide',
 };
 
