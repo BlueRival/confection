@@ -1,8 +1,8 @@
 ## Choose a starting point {#about}
 
-Start a new brand, choose one of nine themes or open an existing brand file. If your colors are already in a logo, use the SVG or PNG file as your color source.
+A component library can have every part you need and still look out of place on your site. Here you give your colors, fonts and shapes, and see the parts change at once. You need no design knowledge: each choice says what it does.
 
-Each visual setting you change shows at once in the preview. Your color palette, fonts, boxes and lines are at the top. Below them is a sample page with a header, buttons, a form, a table, a chart and messages. Switch between light and dark mode to check both.
+Start with one color, your logo as an SVG or PNG file, one of nine themes, or a brand file you saved earlier. The builder saves your choices in a brand file, and one command builds the whole confection library from it.
 
 ## Brand builder {#builder}
 
@@ -10,7 +10,7 @@ Each visual setting you change shows at once in the preview. Your color palette,
 
 <p class="confection-brand-links"><a href="/oss/confection/brand-builder/_assets/builder" target="_blank">Open full-page builder</a></p>
 
-Your brand file and logo stay in your browser. Closing the tab clears unsaved changes.
+Your brand file and logo stay in your browser. The builder asks before it replaces changes that you have not downloaded, and your browser asks before you leave the page.
 
 ## Build the library on your machine {#use}
 

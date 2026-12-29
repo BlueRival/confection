@@ -4,7 +4,8 @@ import { z } from 'zod';
 import { textAt } from './brand-file.ts';
 import type { Brand } from './brand-file.ts';
 import { familyNames, sourceOf } from './color-source.ts';
-import type { Choice, Field } from './fields.ts';
+import type { Choice, Field } from './field-types.ts';
+import type { NamedColor } from './preview-of.ts';
 import { cssStack } from '../../lib/engines/fonts.ts';
 
 /** Options under a heading. */
@@ -51,6 +52,8 @@ export interface Named {
   readonly brand: Brand;
   readonly colors: readonly string[];
   readonly fonts: readonly FontChoice[];
+  /** The colors that each harmony leads to, one for each way around the color wheel, or a single one when both lead to the same. */
+  readonly ways: Readonly<Record<string, readonly NamedColor[]>>;
 }
 
 // A role can point at any brand color but the first, which is the primary color.
@@ -59,7 +62,29 @@ const colorChoices = (colors: readonly string[]): readonly Choice[] =>
 
 const nameChoices = (names: readonly string[]): readonly Choice[] => names.map((name) => ({ value: name, label: name }));
 
-function namedBy(field: Field, { brand, colors, fonts }: Named): readonly (Choice | ChoiceGroup)[] {
+/** The choices of a setting, those with a heading in a group under it. */
+function choiceGroups(choices: readonly Choice[]): readonly (Choice | ChoiceGroup)[] {
+  return [...Map.groupBy(choices, ({ under }) => under)].flatMap<Choice | ChoiceGroup>(([group, options]) =>
+    group === undefined ? options : [{ group, options }],
+  );
+}
+
+/** Harmonies with the color each gives: "Opposite color: gold". */
+function harmonyChoices(choices: readonly Choice[], ways: Named['ways']): readonly Choice[] {
+  return choices.map(({ label, ...choice }) => {
+    const names = [...new Set(ways[choice.value]?.map(({ name }) => name))].join(' or ');
+    return { ...choice, label: names === '' ? label : `${label}: ${names}` };
+  });
+}
+
+/** The two ways around the color wheel, by the color that each leads to. */
+function sideChoices([clockwise, counterclockwise]: readonly NamedColor[] = []): readonly Choice[] {
+  return Object.entries({ clockwise, counterclockwise }).flatMap(([value, color]) =>
+    color === undefined ? [] : [{ value, label: `Toward ${color.name}, ${color.hex}` }],
+  );
+}
+
+function namedBy(field: Field, { brand, colors, fonts, ways }: Named): readonly (Choice | ChoiceGroup)[] {
   switch (field.kind) {
     case 'font':
       return fontGroups(fonts);
@@ -69,8 +94,12 @@ function namedBy(field: Field, { brand, colors, fonts }: Named): readonly (Choic
       return nameChoices(familyNames(brand));
     case 'role':
       return sourceOf(brand) === 'families' ? nameChoices(familyNames(brand)) : colorChoices(colors);
+    case 'side':
+      return sideChoices(ways[textAt(brand, 'color.harmony')]);
+    case 'harmony':
+      return choiceGroups(harmonyChoices(field.choices ?? [], ways));
     default:
-      return field.choices ?? [];
+      return choiceGroups(field.choices ?? []);
   }
 }
 

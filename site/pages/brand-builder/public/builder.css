@@ -46,6 +46,9 @@ body {
 .builder__result .builder__bar {
   padding: 0 0 12px;
 }
+.builder__form {
+  container-type: inline-size;
+}
 .builder__form,
 .builder__result {
   box-sizing: border-box;
@@ -95,6 +98,64 @@ body {
   margin: 0;
   color: var(--cf-color-text-secondary);
 }
+.builder__caption {
+  margin: 0;
+  color: var(--cf-color-text-secondary);
+  font-size: 0.875rem;
+}
+.builder__intro {
+  margin: 0;
+}
+.builder__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-block: 8px;
+}
+.builder__section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.builder__section > h2 {
+  margin: 0;
+}
+.builder__explained {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.builder__help {
+  position: absolute;
+  inset-block-start: -8px;
+  inset-inline-end: 0;
+}
+.builder__strip {
+  display: flex;
+  block-size: 24px;
+  overflow: hidden;
+  border: 1px solid var(--cf-color-border-container);
+  border-radius: 4px;
+}
+.builder__strip > span {
+  flex: 1;
+}
+.builder__strip-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.builder__color-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto;
+  gap: 12px;
+  /* The two inputs stand on one line, however long the hints above them are. */
+  align-items: end;
+}
+.builder__color-fields > cf-button {
+  margin-block-end: 4px;
+}
 .builder__list {
   margin: 0;
   padding-inline-start: 20px;
@@ -106,6 +167,14 @@ body {
   block-size: calc(100cqb - 10rem);
   min-block-size: 20rem;
   border: 1px solid var(--cf-color-border-container);
+}
+@container (max-width: 26rem) {
+  .builder__color-fields {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .builder__color-fields > cf-select {
+    grid-row: 2;
+  }
 }
 @media (max-width: 52rem) {
   .builder__bar {
