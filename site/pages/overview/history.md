@@ -1,3 +1,7 @@
+## 0.35.8 - 2026-12-29
+
+- Changed: The project page and the README say first what confection is, and describe the two demo apps as realistic apps built with its components.
+
 ## 0.35.7 - 2026-12-29
 
 - Fixed: A media player that is taken off the page stops loading its file and frees its memory. When it comes back, it stands at the same time.

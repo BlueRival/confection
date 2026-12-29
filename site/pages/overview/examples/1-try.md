@@ -1,10 +1,10 @@
 ## Try confection {#try}
 
-confection is a free, open source tool that builds a component library from one brand file. The file sets the colors, fonts, corner radius and line thickness for over 250 ready-made web app parts, including buttons, forms, tables, charts and maps.
+Here are nine sample themes. Each comes from its own brand file, the file that sets the colors, fonts, corners and lines of a library. Pick one to browse its components and to use two demo apps built from them.
 
-<p class="confection-intro">The nine themes show how different brand files change the look of the same components. Harbor, Orchard, Voltage, Gazette and Lagoon look very different from each other. Android, iOS, Material and Nebular are made to look like the systems they are named after.</p>
+<p class="confection-intro">Harbor, Orchard, Voltage, Gazette and Lagoon look very different from each other. Android, iOS, Material and Nebular are made to look like the systems they are named after.</p>
 
-<p class="confection-intro">Each has its own brand file, and everything below is built from the same code. Pick a theme in any section to see what the brand file changes.</p>
+<p class="confection-intro">Everything below is built from the same code. Only the brand file is different.</p>
 
 <p class="confection-intro">A color that works in a header can be hard to read on a button. Try your own colors on both in the <a href="/oss/confection/brand-builder">brand builder</a>.</p>
 
@@ -226,7 +226,7 @@ The component browser is a catalog with a page for each of the library's compone
 
 ### Explore the parcel app
 
-The parcel app has the seven screens that most back office apps need, such as a dashboard, a searchable table, a map, a form and requests to approve. It tracks parcels, and all its data is made up.
+A realistic demo app for the staff of a parcel delivery company, built with confection's components. Click through its seven screens to see how the components work together. All the data is made up.
 
 <div class="confection-browsers">
 <a class="confection-browser confection-look-harbor" href="/oss/confection/parcel-demo-app?theme=harbor"><strong>Parcel app in Harbor style</strong><em>Open parcel app</em></a>
@@ -242,7 +242,7 @@ The parcel app has the seven screens that most back office apps need, such as a 
 
 ### Explore the support desk app
 
-The support desk app has one screen for a customer support team: how many tickets are open, how long customers wait, and a form that sets an alert. Switch between the nine themes to compare the same screen.
+A realistic demo app for a customer support team, built with the same components. It is smaller than the parcel app: one screen, with made-up data.
 
 <div class="confection-browsers">
 <a class="confection-browser confection-look-harbor" href="/oss/confection/support-desk-demo-app?theme=harbor"><strong>Support desk app in Harbor style</strong><em>Open support desk app</em></a>
