@@ -5,8 +5,6 @@ import { statedPaletteSchema } from './stated-colors.ts';
 import { z } from 'zod';
 import { BLENDS, RESERVED_TOKEN_NAMES } from '../../config/names.ts';
 import { CATEGORIES } from '../../config/categories.ts';
-import { iconSetOf } from '../../config/icon-styles.ts';
-import { iconSetsOf } from './icon-sets.ts';
 import type { Config } from '../../config/schema.ts';
 import { parsed } from '../../pipeline/schemas.ts';
 import { known } from '../../pipeline/known.ts';
@@ -104,10 +102,8 @@ type FontRegistry = z.infer<typeof fontRegistrySchema>;
 const fontSchema = fontEntrySchema.extend({ family: z.string() }).readonly();
 type Font = z.infer<typeof fontSchema>;
 
-/** The type section in the normalized config: the registry, the font of each role, and the icon set. */
-export const typeSchema = z
-  .object({ registry: fontRegistrySchema, display: fontSchema, text: fontSchema, mono: fontSchema, iconStyle: z.string() })
-  .readonly();
+/** The type section in the normalized config: the registry, and the font of each role. */
+export const typeSchema = z.object({ registry: fontRegistrySchema, display: fontSchema, text: fontSchema, mono: fontSchema }).readonly();
 
 /** The elevation of the shape section. */
 export const elevationNameSchema = z.enum(['flat', 'soft', 'layered']);
@@ -371,21 +367,14 @@ function normalizeFont(spec: Config['type']['headings'], role: 'headings' | 'bod
 
 function normalizeType(type: Config['type'], notes: string[], stock: Registry): z.infer<typeof typeSchema> {
   const registry = parsed(fontRegistrySchema, stock.json('fonts.json'), stockFileName('fonts.json'));
+  // The body is read first, so its note comes first.
   const text = normalizeFont(type.body, 'body', registry, notes);
-  // The icons follow the typeface of the text, unless the brand names another set.
-  const sets = iconSetsOf(stock);
-  const iconStyle = type.iconStyle ?? iconSetOf(text.category, sets);
-  const { names } = sets;
-  if (!names.includes(iconStyle)) {
-    fail('type.iconStyle', `expected one of ${names.join(', ')}, got ${JSON.stringify(iconStyle)}`);
-  }
   // The names on the left are those of the tokens, such as font.family.display.
   return {
     registry,
     display: normalizeFont(type.headings, 'headings', registry, notes),
     text,
     mono: normalizeFont(type.plain, 'plain', registry, notes),
-    iconStyle,
   };
 }
 

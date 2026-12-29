@@ -134,15 +134,12 @@ describe('buildData of a config with the template names', () => {
 describe('buildData of a config with the template names, for the icons, the band, and the facts', () => {
   const data = dataOf();
 
-  it('gives the icon set, its name, whether it follows the text family, and the words of its style', () => {
+  it('gives the words of the style of the icons, which follows the lines and the corners of the brand', () => {
     expect(at(data, 'icons')).toEqual({
-      style: 'soft',
-      name: 'Soft',
-      followsText: true,
       strokeWidth: '2',
       lineCap: 'round',
       lineJoin: 'round',
-      cornerRadius: '1.5',
+      cornerRadius: '1',
       lineCapValue: 'round',
       lineJoinValue: 'round',
     });

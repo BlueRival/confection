@@ -61,6 +61,11 @@ describe('a wrong config', () => {
       'formats.fiscalYearStart: "Janury" is not valid: use a full English month name, such as July',
     ],
     ['the old name of a font role', { type: { display: { family: 'Inter' } } }, 'the key "display" is not supported; its name is type.headings now'],
+    [
+      'the icon set, which a brand no longer names',
+      { type: { iconStyle: 'sharp' } },
+      'the key "iconStyle" is not supported; the icons follow shape.lines and shape.corners now, so remove it',
+    ],
     ['a font role with neither a category nor a family', { type: { body: {} } }, 'type.body: needs a category, a family, or both'],
     [
       'a color that is not a hex color',

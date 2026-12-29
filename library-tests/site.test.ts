@@ -66,6 +66,16 @@ describe('what the page says', () => {
   });
 
   // bluerival.com takes no page with a longer paragraph, and then none of the pages change there.
+  it('gives every page of the menu the address that its menu label says', () => {
+    const pages = path.join(ROOT, 'site', 'pages');
+    const listed = (/^pages: \[(?<names>[^\]]*)\]$/mu.exec(read(ROOT, 'site', 'project.yaml'))?.groups?.['names'] ?? '').split(', ');
+    const labels = listed.map((folder) => /^label: '(?<label>[^']*)'$/mu.exec(read(pages, folder, 'page.yaml'))?.groups?.['label'] ?? '');
+    expect(labels.map((label) => label.toLowerCase().replaceAll(' ', '-'))).toEqual(listed);
+    expect(labels).toEqual(expect.arrayContaining(['Big demo app', 'Small demo app']));
+    // Every folder of a page is in the menu, but the overview, which is the project page itself.
+    expect(fs.readdirSync(pages).filter((folder) => folder !== 'overview')).toEqual(listed.toSorted((a, b) => a.localeCompare(b, 'en')));
+  });
+
   it('has no paragraph of more than 260 characters', () => {
     const paragraphs = fs
       .readdirSync(path.join(ROOT, 'site', 'pages'), { recursive: true, encoding: 'utf8' })

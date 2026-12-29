@@ -9,9 +9,9 @@ import type { buildSemanticColor } from './color.tokens.ts';
 import type { Registry } from './registry.ts';
 import type { Token, TokenTree } from '../../boundaries/token-tree.ts';
 import type { TokenRoles } from '../../pipeline/token-roles.ts';
-import { iconSetsOf } from './icon-sets.ts';
+import { iconTableOf } from './icon-table.ts';
 import { tokenOf } from '../../pipeline/token-roles.ts';
-import { iconSetDisplayName, iconSetOf, iconStyleOf, iconStyleWords } from '../../config/icon-styles.ts';
+import { iconStyleOf, iconStyleWords } from '../../config/icon-style.ts';
 
 /** A tree of hex colors (or of the words of tokens) by token path. */
 type Tree = { [name: string]: string | Tree };
@@ -149,8 +149,8 @@ export function buildData(
     readonly tokenRoles: TokenRoles;
   },
 ): z.infer<ReturnType<typeof z.json>> {
-  const sets = iconSetsOf(registry);
-  const iconStyle = iconStyleOf(cfg.type.iconStyle, sets);
+  const table = iconTableOf(registry);
+  const iconStyle = iconStyleOf(cfg.shape, table);
   const lightMap = loadMode(files, 'light');
   const darkMap = loadMode(files, 'dark');
   const inLight = semanticPaths(treeOf(semantic.light));
@@ -177,12 +177,9 @@ export function buildData(
     fam,
     families,
     fonts: fontData(cfg),
-    // The icon set, for the page that explains the icons: its id, its name as a reader sees it, and the values of its style.
+    // The style of the icons, for the page that explains the icons: its values as words, and the ends and joins as the browser names them.
     icons: {
-      style: cfg.type.iconStyle,
-      name: iconSetDisplayName(cfg.type.iconStyle),
-      followsText: cfg.type.iconStyle === iconSetOf(cfg.type.text.category, sets),
-      ...iconStyleWords(iconStyle, sets),
+      ...iconStyleWords(iconStyle, table),
       lineCapValue: iconStyle.lineCap,
       lineJoinValue: iconStyle.lineJoin,
     },

@@ -5,8 +5,6 @@ import type { Writable } from './json.ts';
 import { slugOf } from '../font-faces.ts';
 import { flatten, tokenEntries } from './tokens.ts';
 import { tokenOf } from '../../pipeline/token-roles.ts';
-import { iconStyleOf, iconStyleTokens } from '../../config/icon-styles.ts';
-import { iconSetsOf } from './icon-sets.ts';
 import { isToken } from '../../boundaries/token-tree.ts';
 import { parsed } from '../../pipeline/schemas.ts';
 import type { TokenRoles } from '../../pipeline/token-roles.ts';
@@ -45,7 +43,7 @@ function stackDescription(role: Role, font: Font, registry: NormalizedConfig['ty
 
 // Replaces the family stacks and, when asked, the order of the size steps in the stored font file.
 // The stored file keeps the trailing order, where the steps 050 and 075 follow 1100.
-/** The text of the font token file: the family stacks of the three roles, the size order, and the icon style, with the prefix of the system in place of the template's. */
+/** The text of the font token file: the family stacks of the three roles, and the size order, with the prefix of the system in place of the template's. */
 export function fontFile(cfg: NormalizedConfig, registry: Registry): string {
   // The file that is made here is a copy of the stored one with its parts replaced.
   const file = parsed(fontFileSchema, registry.copy('tokens/primitive/font.tokens.json'), 'tokens/primitive/font.tokens.json');
@@ -55,9 +53,6 @@ export function fontFile(cfg: NormalizedConfig, registry: Registry): string {
     family[role] = { $type: 'fontFamily', $value: stackOf(font), $description: stackDescription(role, font, cfg.type.registry) };
   }
   file.font.family = family;
-  // The drawing style of the icons is a primitive of the type file, because the icons follow the typeface (config/icon-styles.ts).
-  const sets = iconSetsOf(registry);
-  Object.assign(file, iconStyleTokens(iconStyleOf(cfg.type.iconStyle, sets), sets));
   const sizes = file.font.size;
   Object.assign(file.font, {
     size: new Map<string, Writable>([

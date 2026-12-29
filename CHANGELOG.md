@@ -6,6 +6,12 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.36.0 - 2026-12-29
+
+- Changed: there is one icon set, and the icons follow the brand. Their line thickness follows `shape.lines`, and their line ends and corners follow `shape.corners`. The setting `type.iconStyle` is removed. To upgrade: delete `type.iconStyle` from the brand file; set `shape.lines` and `shape.corners` to change how the icons are drawn.
+- Changed: the menu of the project pages says "Big demo app" and "Small demo app", and the two pages are at `/oss/confection/big-demo-app` and `/oss/confection/small-demo-app`.
+- Internal: the metrics step keeps the recorded Scorecard score when the Scorecard service fails.
+
 ## 0.35.9 - 2026-12-29
 
 - Added: the brand builder shows every color that confection makes from the brand's colors, lets each be replaced, marks the replaced ones, and warns when one makes text hard to read.

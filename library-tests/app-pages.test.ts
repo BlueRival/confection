@@ -1,4 +1,4 @@
-// The pages of the two sample apps, site/pages/parcel-demo-app and support-desk-demo-app: each opens the brand that its link names, and changes the brand
+// The pages of the two sample apps, site/pages/big-demo-app (the parcel app) and small-demo-app (the support desk app): each opens the brand that its link names, and changes the brand
 // in place, with the button for the brand file. Every brand is loaded before it is chosen, so a choice only shows what is there.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,7 +14,9 @@ const ASSETS = '/oss/confection/overview/_assets/';
 const ORIGIN = 'https://demo.test';
 const TYPES: Readonly<Record<string, string>> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
 const brands = fs.readdirSync(path.join(SHOWN, 'brands')).map((file) => path.basename(file, '.json'));
-const markdownOf = (app: string): string => fs.readFileSync(path.join(PAGES, `${app}-demo-app`, 'page.md'), 'utf8');
+/** The folder of the page of each app, which is the end of its address and says its menu label: Big demo app, Small demo app. */
+const PAGE_OF: Readonly<Record<string, string>> = { parcel: 'big-demo-app', 'support-desk': 'small-demo-app' };
+const markdownOf = (app: string): string => fs.readFileSync(path.join(PAGES, PAGE_OF[app] ?? '', 'page.md'), 'utf8');
 // The page of the website, cut down to the HTML of our own, with the script of the choice.
 const bodyOf = (app: string): string =>
   `<!doctype html><style>iframe { box-sizing: border-box; width: 1200px; height: 300px }${fs.readFileSync(path.join(SITE, 'public', 'theme.css'), 'utf8')}</style>${markdownOf(app)}<script src="/demo-choice.js"></script>`;
@@ -129,7 +131,7 @@ describe.concurrent.each(ENGINE_NAMES)('the pages of the sample apps in %s', (en
 describe.each(['parcel', 'support-desk'])('the links to the %s app', (app) => {
   it('are on the project page, one for each brand, and its page offers the choice and the file of each', ({ expect }) => {
     const section = fs.readFileSync(path.join(PAGES, 'overview', 'examples', '1-try.md'), 'utf8');
-    expect(linked(section, new RegExp(`href="/oss/confection/${app}-demo-app\\?theme=([a-z]+)"`, 'gu'))).toEqual(brands.toSorted());
+    expect(linked(section, new RegExp(`href="/oss/confection/${PAGE_OF[app] ?? ''}\\?theme=([a-z]+)"`, 'gu'))).toEqual(brands.toSorted());
     expect(linked(markdownOf(app), /type="radio" name="confection-choice" value="([a-z]+)"/gu)).toEqual(brands.toSorted());
     expect(linked(markdownOf(app), /brands\/[a-z]+\.json" download="([a-z]+)\.json"/gu)).toEqual(brands.toSorted());
   });

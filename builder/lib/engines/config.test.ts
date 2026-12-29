@@ -4,13 +4,10 @@ import { parseConfig } from '../../config/parse-config.ts';
 import type { Config } from '../../config/schema.ts';
 import { RESERVED_TOKEN_NAMES } from '../../config/names.ts';
 import { STOCK_FOLDER } from '../../pipeline/stock-folder.ts';
-import { iconSetOf } from '../../config/icon-styles.ts';
 import { normalizeConfig } from './config.ts';
-import { iconSetsOf } from './icon-sets.ts';
 import { registryOf } from './stock-registry.ts';
 
 const registry = registryOf(STOCK_FOLDER);
-const sets = iconSetsOf(registry);
 const context = { templatePrefix: 'tp' };
 type Color = Config['color'];
 type Family = NonNullable<Color['families']>[number];
@@ -327,7 +324,7 @@ describe('normalizeConfig band', () => {
 });
 
 describe('normalizeConfig type', () => {
-  it('reads each role from its family, keeps what the registry says of it, and picks the icon set of the body category', () => {
+  it('reads each role from its family, and keeps what the registry says of it', () => {
     const result = run(
       withType({ headings: { family: 'Cardo' }, body: { family: 'Inter', category: 'sans-grotesque' }, plain: { family: 'Fira Code' } }),
     );
@@ -338,15 +335,7 @@ describe('normalizeConfig type', () => {
       'Fira Code',
     ]);
     expect(result.type.display.fallback).toEqual(result.type.registry.families['Cardo']?.fallback);
-    expect(result.type.iconStyle).toBe(iconSetOf('sans-grotesque', sets));
-    expect(run(withType({ body: { family: 'Cardo' } })).type.iconStyle).toBe(iconSetOf('serif-oldstyle', sets));
     expect(result.notes.filter((note) => note.startsWith('type.'))).toEqual([]);
-  });
-
-  it('takes an icon set the config names when the stock has it, in place of the one of the body category', () => {
-    const named = sets.names.find((name) => name !== iconSetOf('sans-humanist', sets));
-    expect(named).not.toBe(undefined);
-    expect(run(withType({ iconStyle: named })).type.iconStyle).toBe(named);
   });
 
   it.each(CATEGORIES)('finds a tested family for headings in the category %s', (category) => {
@@ -388,11 +377,6 @@ describe('normalizeConfig type', () => {
       'a body role with a mono family',
       withType({ body: { family: 'Fira Code' } }),
       'config.type.body: Fira Code is a mono family and cannot serve the body role',
-    ],
-    [
-      'an icon set that the stock does not have',
-      withType({ iconStyle: 'nowhere' }),
-      `config.type.iconStyle: expected one of ${sets.names.join(', ')}, got "nowhere"`,
     ],
   ])('stops on %s', (_what, config, message) => {
     expect(failure(config)).toBe(message);

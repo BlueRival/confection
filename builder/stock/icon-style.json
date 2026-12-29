@@ -1,0 +1,21 @@
+{
+  "strokeWidth": { "fine": 1.25, "regular": 2, "strong": 2.5 },
+  "corners": [
+    { "from": 0, "lineCap": "square", "lineJoin": "miter", "cornerRadius": 0, "dotCap": "square" },
+    { "from": 2, "lineCap": "round", "lineJoin": "round", "cornerRadius": 0.5, "dotCap": "round" },
+    { "from": 4, "lineCap": "round", "lineJoin": "round", "cornerRadius": 1, "dotCap": "round" },
+    { "from": 8, "lineCap": "round", "lineJoin": "round", "cornerRadius": 2, "dotCap": "round" },
+    { "from": 16, "lineCap": "round", "lineJoin": "round", "cornerRadius": 3, "dotCap": "round" }
+  ],
+  "tokenDescriptions": {
+    "stroke-width": "Line thickness of every icon, at the standard icon size.",
+    "line-cap": "How the ends of the lines of every icon are shaped.",
+    "line-join": "How the corners where icon lines meet are shaped.",
+    "corner-radius": "Rounding of the corners of rectangles drawn in icons.",
+    "dot-cap": "How the dots in icons are shaped."
+  },
+  "words": {
+    "lineCap": { "round": "round", "butt": "flat", "square": "square" },
+    "lineJoin": { "round": "round", "miter": "pointed", "bevel": "cut" }
+  }
+}

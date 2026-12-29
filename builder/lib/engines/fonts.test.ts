@@ -145,12 +145,8 @@ describe('fontFile', () => {
     });
   });
 
-  it('adds the drawing style of the icons of the text family', () => {
-    expect(file.icon['stroke-width']).toEqual({
-      $type: 'dimension',
-      $value: { value: 2, unit: 'px' },
-      $description: 'Line thickness of every icon, at the standard icon size.',
-    });
+  it('leaves the drawing style of the icons to the shape of the brand', () => {
+    expect(Object.keys(file)).not.toContain('icon');
   });
 });
 
