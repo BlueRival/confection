@@ -12,6 +12,8 @@ import { placePopup } from '../../../shared/popup';
 import type { CalendarElement, CalendarSelectDetail, DateDisabled } from '../calendar/calendar.types';
 import type { NativeControl } from '../../../shared/field';
 import { fieldText } from '../../../shared/event-target';
+import { watchPresses } from '../../../shared/outside-press';
+import type { PressPath } from '../../../shared/outside-press';
 
 /**
  * A text field for a date, with a button that opens a calendar. It reads a date in any common form: `10/30/2026`,
@@ -82,19 +84,21 @@ export class CfDatePicker extends CfTextControl {
   private placeWanted = false;
   private focusWanted = false;
 
-  private readonly outsidePointer = (event: Event): void => {
-    if (this.open && !event.composedPath().includes(this.host)) {
+  private stopPresses?: () => void;
+
+  private readonly outsidePointer = (path: PressPath): void => {
+    if (this.open && !path.includes(this.host)) {
       this.closePopup();
     }
   };
 
   override connectedCallback(): void {
     super.connectedCallback();
-    document.addEventListener('pointerdown', this.outsidePointer, true);
+    this.stopPresses = watchPresses(this.outsidePointer);
   }
 
   disconnectedCallback(): void {
-    document.removeEventListener('pointerdown', this.outsidePointer, true);
+    this.stopPresses?.();
   }
 
   get limits(): CheckTextOptions {

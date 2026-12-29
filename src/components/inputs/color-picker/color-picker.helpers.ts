@@ -82,6 +82,12 @@ export function hexOf({ hue, strength, brightness, opacity }: Shade): string {
   return `#${channel(5)}${channel(3)}${channel(1)}${last === 'ff' ? '' : last}`;
 }
 
+/**
+ * The parts for a code that the page set. The parts that the field holds stay when they show that same color: the code alone would lose the hue of
+ * a gray and the strength of black, and a page that writes each value back would move the sliders under the hand of the user.
+ */
+export const partsFor = (read: Shade | null, held: Shade): Shade | null => (read && hexOf(read) === hexOf(held) ? held : read);
+
 /** How far an arrow key moves the color in the area: along its strength, and along its brightness. Null for another key. */
 export function stepOf(key: string, isLarge: boolean): readonly [strength: number, brightness: number] | null {
   const step = isLarge ? 0.1 : 0.01;

@@ -5,6 +5,8 @@ import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import { SlotWatcher } from '../../../shared/slots';
 import { textOf } from '../../../shared/language/language';
+import { watchPresses } from '../../../shared/outside-press';
+import type { PressPath } from '../../../shared/outside-press';
 
 /**
  * The top of an application: the brand band, the account and service name, navigation, search, and actions.
@@ -60,14 +62,14 @@ export class CfAppHeader {
     this.slots.connect();
     this.host.addEventListener('keydown', this.handleKeydown);
     this.host.addEventListener('focusout', this.handleFocusOut);
-    document.addEventListener('pointerdown', this.handleOutside);
+    this.stopPresses = watchPresses(this.handleOutside);
   }
 
   disconnectedCallback(): void {
     this.slots.disconnect();
     this.host.removeEventListener('keydown', this.handleKeydown);
     this.host.removeEventListener('focusout', this.handleFocusOut);
-    document.removeEventListener('pointerdown', this.handleOutside);
+    this.stopPresses?.();
   }
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
@@ -78,8 +80,10 @@ export class CfAppHeader {
     }
   };
 
-  private readonly handleOutside = (event: PointerEvent): void => {
-    if (this.menuOpen && !event.composedPath().includes(this.host)) {
+  private stopPresses?: () => void;
+
+  private readonly handleOutside = (path: PressPath): void => {
+    if (this.menuOpen && !path.includes(this.host)) {
       this.setMenu(false);
     }
   };

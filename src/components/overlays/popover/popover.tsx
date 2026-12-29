@@ -9,6 +9,8 @@ import { resizeObserver } from '../../../shared/observers';
 import { leftInWindow, opensAbove } from '../../../shared/popup';
 import { textOf } from '../../../shared/language/language';
 import { targetOf } from '../../../shared/event-target';
+import { watchPresses } from '../../../shared/outside-press';
+import type { PressPath } from '../../../shared/outside-press';
 
 const MIN_BLOCK = 120;
 
@@ -76,8 +78,10 @@ export class CfPopover {
   private resizeObserver: ResizeObserver | undefined;
   private seen: { open: boolean; placement: string } | null = null;
 
-  private readonly outsidePointer = (event: PointerEvent): void => {
-    if (this.open && !event.composedPath().includes(this.host)) {
+  private stopPresses?: () => void;
+
+  private readonly outsidePointer = (path: PressPath): void => {
+    if (this.open && !path.includes(this.host)) {
       this.closeFor('outside');
     }
   };
@@ -89,13 +93,13 @@ export class CfPopover {
   };
 
   connectedCallback(): void {
-    document.addEventListener('pointerdown', this.outsidePointer, true);
+    this.stopPresses = watchPresses(this.outsidePointer);
     window.addEventListener('resize', this.reposition);
     window.addEventListener('scroll', this.reposition, true);
   }
 
   disconnectedCallback(): void {
-    document.removeEventListener('pointerdown', this.outsidePointer, true);
+    this.stopPresses?.();
     window.removeEventListener('resize', this.reposition);
     window.removeEventListener('scroll', this.reposition, true);
     this.resizeObserver?.disconnect();

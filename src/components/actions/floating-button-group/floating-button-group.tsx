@@ -4,6 +4,8 @@ import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
 import { placementWatch } from '../../../shared/placement-watch';
 import { holdPlace, isAbove } from './floating-button-group.helpers';
+import { watchPresses } from '../../../shared/outside-press';
+import type { PressPath } from '../../../shared/outside-press';
 
 /**
  * One button or a few that float above the page in a corner. Put `cf-button` inside it, or one `cf-button-group` for buttons that are joined.
@@ -50,20 +52,22 @@ export class CfFloatingButtonGroup {
   private watched = false;
   private readonly sizes = placementWatch(() => this.place());
 
-  private readonly outsidePointer = (event: PointerEvent): void => {
-    if (!event.composedPath().includes(this.host)) {
+  private stopPresses?: () => void;
+
+  private readonly outsidePointer = (path: PressPath): void => {
+    if (!path.includes(this.host)) {
       this.open = false;
     }
   };
 
   connectedCallback(): void {
-    document.addEventListener('pointerdown', this.outsidePointer, true);
+    this.stopPresses = watchPresses(this.outsidePointer);
     this.holdParent();
     this.watchPlace();
   }
 
   disconnectedCallback(): void {
-    document.removeEventListener('pointerdown', this.outsidePointer, true);
+    this.stopPresses?.();
     this.release();
     this.sizes.stop();
   }

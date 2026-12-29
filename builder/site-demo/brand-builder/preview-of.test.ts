@@ -85,6 +85,13 @@ describe('a preview', () => {
     expect(fresh.palette.light['accent']).toBe('');
   });
 
+  // The hue of a gray is not defined. Read as red, it made the grays of the pages pink.
+  it.each(['#FFFFFF', '#808080', '#000000'])('has plain grays for the main color %s, which has no hue', (main) => {
+    const { light, dark } = shown(previewOf(withColorAt(NEW_BRAND, 0, main))).palette;
+    const grays = ['page', 'surface', 'raised', 'quiet', 'text', 'mutedText', 'line', 'outline'].flatMap((name) => [light[name], dark[name]]);
+    expect(grays.filter((hex) => hex === undefined || new Set([hex.slice(1, 3), hex.slice(3, 5), hex.slice(5, 7)]).size !== 1)).toEqual([]);
+  });
+
   it('has the names of the library whatever prefix the brand gives', () => {
     expect(shown(previewOf({ prefix: 'acme' })).css).toBe(built.css);
   });

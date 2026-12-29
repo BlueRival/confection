@@ -18,6 +18,8 @@ import type { FormValue } from '../../../shared/form-state';
 import { readerOf, textOf } from '../../../shared/language/language';
 import { fieldText } from '../../../shared/event-target';
 import type { Reader } from '../../../shared/language/reader';
+import { watchPresses } from '../../../shared/outside-press';
+import type { PressPath } from '../../../shared/outside-press';
 
 interface Problems {
   start: string;
@@ -125,19 +127,21 @@ export class CfDateRangePicker extends CfField {
   private focusWanted = false;
   private fieldFocusWanted = '';
 
-  private readonly outsidePointer = (event: Event): void => {
-    if (this.open && !event.composedPath().includes(this.host)) {
+  private stopPresses?: () => void;
+
+  private readonly outsidePointer = (path: PressPath): void => {
+    if (this.open && !path.includes(this.host)) {
       this.closePopup();
     }
   };
 
   connectedCallback(): void {
     this.defaults = { start: this.host.getAttribute('start') ?? '', end: this.host.getAttribute('end') ?? '', preset: this.preset };
-    document.addEventListener('pointerdown', this.outsidePointer, true);
+    this.stopPresses = watchPresses(this.outsidePointer);
   }
 
   disconnectedCallback(): void {
-    document.removeEventListener('pointerdown', this.outsidePointer, true);
+    this.stopPresses?.();
   }
 
   get limits(): CheckTextOptions {
