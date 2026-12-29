@@ -18,7 +18,6 @@ const PREVIEW: Preview = {
   icons: '.icon{}',
   formats: 'us',
   mode: 'light',
-  notes: ['A note.'],
   families: [{ name: 'blue', hex: '#2557D6' }],
   colors: {
     light: {
@@ -34,12 +33,16 @@ const PREVIEW: Preview = {
 
 const previewOf = vi.fn<Setup['previewOf']>();
 const themeFile = vi.fn<Setup['themeFile']>();
-let page: Document;
+let samples: Document;
+let app: Document;
+let leaving: EventTarget;
 const open = async (theme = ''): Promise<void> => {
   await new BrandBuilder({
     previewOf,
     themeFile,
-    page,
+    samples,
+    app,
+    leaving,
     theme,
     store: sessionStorage,
     fonts: fontsOf(fs.readFileSync(path.join(STOCK_FOLDER, 'fonts.json'), 'utf8')),
@@ -61,6 +64,8 @@ const openFile = async (text: string): Promise<void> => {
   field.dispatchEvent(new Event('change'));
   await vi.runAllTimersAsync();
 };
+/** Whether the browser asks when the visitor leaves the page. */
+const asks = (): boolean => !leaving.dispatchEvent(new Event('beforeunload', { cancelable: true }));
 const file = (): string => find('#code').textContent;
 
 beforeEach(async () => {
@@ -69,13 +74,16 @@ beforeEach(async () => {
   document.body.innerHTML = fs
     .readFileSync(path.join(PAGES, 'brand-builder', 'public', 'builder.html'), 'utf8')
     .replace(/^.*<body>|<\/body>.*$|<iframe.*?<\/iframe>/gsu, '');
-  page = document.implementation.createHTMLDocument();
-  page.head.innerHTML = '<style id="theme"></style><style id="icons"></style>';
-  page.body.innerHTML = fs
-    .readFileSync(path.join(PAGES, 'brand-builder', 'public', 'preview.html'), 'utf8')
+  [samples, app] = [document.implementation.createHTMLDocument(), document.implementation.createHTMLDocument()];
+  for (const page of [samples, app]) {
+    page.head.innerHTML = '<style id="theme"></style><style id="icons"></style>';
+  }
+  samples.body.innerHTML = fs
+    .readFileSync(path.join(PAGES, 'brand-builder', 'public', 'samples.html'), 'utf8')
     .replace(/^.*(?=<section class="brand")|(?<=<\/section>).*$/gsu, '');
   previewOf.mockReset().mockReturnValue({ preview: PREVIEW } satisfies PreviewResult);
   themeFile.mockReset().mockResolvedValue(HARBOR);
+  leaving = new EventTarget();
   await open();
 });
 afterEach(() => vi.useRealTimers());
@@ -83,23 +91,24 @@ afterEach(() => vi.useRealTimers());
 describe('the brand builder', () => {
   it('starts with a new brand, its preview and its file', () => {
     expect(file()).toBe(textOf(NEW_BRAND));
-    expect(find('#theme', page).textContent).toBe(':root{}');
-    expect(page.documentElement.dataset).toMatchObject({ formats: 'us', theme: 'light' });
-    expect(find('#notes').textContent).toBe('A note.');
+    for (const page of [samples, app]) {
+      expect(find('#theme', page).textContent).toBe(':root{}');
+      expect(page.documentElement.dataset).toMatchObject({ formats: 'us', theme: 'light' });
+    }
     expect(find('#command').textContent).toBe('npx confection build my-brand.json');
   });
 
-  it('shows the brand above the sample page: its colors in the mode on show, and the names of its fonts', () => {
-    const colors = (): string => find('#brand-colors', page).textContent;
+  it('shows the brand in the samples: its colors in the mode on show, and the names of its fonts', () => {
+    const colors = (): string => find('#brand-colors', samples).textContent;
     expect(colors()).toBe('Blue#2557D6Primary brand color, Main button');
-    expect(find('#brand-shades', page).textContent).toBe('Blue 20#A9C6FF');
-    expect(find('#brand-more', page).textContent).toBe('Blue 30#7DA6FFLinks');
-    expect(find('#brand-more-count', page).textContent).toBe('2');
-    expect(['headings', 'body', 'plain'].map((use) => find(`#brand-font-${use}`, page).textContent)).toEqual(['Aleo', 'Inter', 'Fira Code']);
-    find('.brand__more', page).setAttribute('open', '');
+    expect(find('#brand-shades', samples).textContent).toBe('Blue 20#A9C6FF');
+    expect(find('#brand-more', samples).textContent).toBe('Blue 30#7DA6FFLinks');
+    expect(find('#brand-more-count', samples).textContent).toBe('2');
+    expect(['headings', 'body', 'plain'].map((use) => find(`#brand-font-${use}`, samples).textContent)).toEqual(['Aleo', 'Inter', 'Fira Code']);
+    find('.brand__more', samples).setAttribute('open', '');
     Object.assign(find('#mode'), { value: 'dark' }).dispatchEvent(new Event('change'));
     expect(colors()).toBe('Blue 20#A9C6FFMain button');
-    expect(find('.brand__more', page).hasAttribute('open')).toBe(true);
+    expect(find('.brand__more', samples).hasAttribute('open')).toBe(true);
   });
 
   it('starts with the theme of the address', async () => {
@@ -156,18 +165,27 @@ describe('the brand builder', () => {
   it('keeps the last preview while a setting is wrong, and says where', async () => {
     previewOf.mockReturnValue({ problems: [{ path: 'shape.corners', message: 'too round' }] });
     await name('Lake');
-    expect(find('#theme', page).textContent).toBe(':root{}');
+    expect(find('#theme', samples).textContent).toBe(':root{}');
     expect(find('#problem-list').textContent).toBe('Corners, lines and shadows, Card corner radius (px): too round');
   });
 
   it('keeps the mode that the visitor chose until another brand file opens', async () => {
     Object.assign(find('#mode'), { value: 'dark' }).dispatchEvent(new Event('change'));
     await name('Lake');
-    expect(page.documentElement.dataset['theme']).toBe('dark');
+    expect(app.documentElement.dataset['theme']).toBe('dark');
     await choose('harbor');
     find('#replace').dispatchEvent(new Event('cf-confirm'));
     await vi.runAllTimersAsync();
-    expect(page.documentElement.dataset['theme']).toBe('light');
+    expect(app.documentElement.dataset['theme']).toBe('light');
+  });
+
+  it('has the browser ask before the page is left with changes that are in no file', async () => {
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+    expect(asks()).toBe(false);
+    await name('Lake');
+    expect(asks()).toBe(true);
+    find('#download').click();
+    expect(asks()).toBe(false);
   });
 
   it('downloads the brand file under the name of the brand', () => {

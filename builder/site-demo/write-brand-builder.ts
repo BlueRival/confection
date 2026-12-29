@@ -1,5 +1,5 @@
 // Writes what the page of the brand builder loads: the library of a brand file that states nothing, cut down to the elements of the page, with every font
-// of the stock, the stock as text, and the script of the builder. The pages builder.html and preview.html, with their styles, are written by hand.
+// of the stock, the stock as text, and the script of the builder. The pages builder.html, samples.html and preview.html, with their styles, are written by hand.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -14,7 +14,7 @@ import { elementsOf, filesNeeded } from './demo-files.ts';
 import type { BuildLibrary } from './write-demos.ts';
 
 export interface BrandBuilderFolders {
-  /** The folder public of the page, with builder.html and preview.html. */
+  /** The folder public of the page, with builder.html, samples.html and preview.html. */
   readonly page: string;
   /** The folder with the scripts of the page, in TypeScript. */
   readonly scripts: string;
@@ -49,9 +49,11 @@ const loaderOf = (elements: readonly string[]): string =>
   ].join('\n');
 
 function writeElements(folders: BrandBuilderFolders, library: string, target: string): number {
+  const elementsIn = (page: string): readonly string[] => elementsOf(fs.readFileSync(path.join(folders.page, page), 'utf8'), PREFIX);
   const pages = {
     builder: elementsOfBuilder(folders),
-    preview: elementsOf(fs.readFileSync(path.join(folders.page, 'preview.html'), 'utf8'), PREFIX),
+    samples: elementsIn('samples.html'),
+    preview: elementsIn('preview.html'),
   };
   const components = path.join(library, 'html');
   const scripts = filesNeeded(Object.values(pages).flat(), (name) => fs.readFileSync(path.join(components, name), 'utf8'));

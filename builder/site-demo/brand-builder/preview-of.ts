@@ -34,8 +34,6 @@ export interface Preview {
   /** The text of data-formats on the page. */
   readonly formats: string;
   readonly mode: 'light' | 'dark';
-  /** What the builder says when it builds the library: the colors it made, and the contrast it could not reach. */
-  readonly notes: readonly string[];
   /** The eight color families, the primary one first and the gray one last, each with the color it is made from. */
   readonly families: readonly NamedColor[];
   /** The colors of the brand in the two modes, each color once with what the library uses it for. */
@@ -142,7 +140,6 @@ export function previewsWith(stock: StockText): (brand: Brand, colorsOfLogo?: Re
       icons: theme.icons,
       formats: formatsText(config.formats),
       mode: config.theme.default,
-      notes: theme.report,
       families: familiesOf(theme),
       colors: colorsOf(theme, config),
       fonts: fontsOf(theme),

@@ -42,9 +42,13 @@ export interface Setup {
   readonly fonts: readonly FontChoice[];
   /** Gives the text of the brand file of a theme. */
   readonly themeFile: (name: string) => Promise<string>;
-  /** The page in the frame of the preview. */
-  readonly page: Document;
+  /** The page with the samples of the brand. */
+  readonly samples: Document;
+  /** The page with the sample application. */
+  readonly app: Document;
   readonly store: Storage;
+  /** What hears that the visitor is about to leave: the window. */
+  readonly leaving: EventTarget;
   /** The theme in the address, or an empty text. */
   readonly theme: string;
 }
@@ -105,7 +109,16 @@ export class BrandBuilder {
     const file = find('#file');
     find('#open').addEventListener('click', () => file.click());
     file.addEventListener('change', () => void this.openFile(file));
-    find('#download').addEventListener('click', () => save(this.brand));
+    find('#download').addEventListener('click', () => {
+      save(this.brand);
+      this.edited = false;
+    });
+    // The browser asks before the page is left, in its own words, while there are changes that are not in a file.
+    this.setup.leaving.addEventListener('beforeunload', (event) => {
+      if (this.edited) {
+        event.preventDefault();
+      }
+    });
     const mode = find('#mode');
     mode.addEventListener('change', () => this.showMode(heldBy(mode).value));
     find('#replace').addEventListener('cf-confirm', () => this.replace());
@@ -210,11 +223,11 @@ export class BrandBuilder {
   }
 
   private showPreview(preview: Preview): void {
-    const { page } = this.setup;
-    find('#theme', page).textContent = preview.css;
-    find('#icons', page).textContent = preview.icons;
-    page.documentElement.dataset['formats'] = preview.formats;
-    find('#notes').replaceChildren(...preview.notes.map((note) => make('li', {}, note)));
+    for (const page of [this.setup.samples, this.setup.app]) {
+      find('#theme', page).textContent = preview.css;
+      find('#icons', page).textContent = preview.icons;
+      page.documentElement.dataset['formats'] = preview.formats;
+    }
     // The preview follows the mode of the brand file until the visitor chooses one.
     const mode = this.preview?.mode === preview.mode ? (this.mode ?? preview.mode) : preview.mode;
     this.preview = preview;
@@ -223,10 +236,12 @@ export class BrandBuilder {
 
   private showMode(mode: string): void {
     this.mode = mode;
-    this.setup.page.documentElement.dataset['theme'] = mode;
+    for (const page of [this.setup.samples, this.setup.app]) {
+      page.documentElement.dataset['theme'] = mode;
+    }
     setAll(find('#mode'), { value: mode });
     if (this.preview !== undefined) {
-      showBrand(this.setup.page, this.preview, mode);
+      showBrand(this.setup.samples, this.preview, mode);
     }
   }
 
