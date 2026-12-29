@@ -47,8 +47,10 @@ const builder = new BrandBuilder({
   previewOf: previewsWith(stock),
   fonts: fontsOf(stock.files['fonts.json'] ?? '{}'),
   themeFile: (name) => textAt(`${BRANDS}/${encodeURIComponent(name)}.json`),
-  page: await pageIn(find('#preview')),
+  samples: await pageIn(find('#samples')),
+  app: await pageIn(find('#preview')),
   store: sessionStorage,
+  leaving: globalThis,
   // Only the name of a theme, never a path.
   theme: /^[a-z]+$/u.test(theme) ? theme : '',
 });

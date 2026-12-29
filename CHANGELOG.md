@@ -6,6 +6,16 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.35.4 - 2026-12-29
+
+- Added: The brand builder takes 1 to 8 colors, each with its purpose, and explains the ways to make a second one.
+- Added: The setting `color.harmonySide` chooses the way around the color wheel.
+- Changed: The brand builder shows samples, a preview app and the brand file in three tabs, and asks before changes are lost.
+- Changed: The color that `color.harmony` makes is used by accent buttons, and by gradients and stripes. To keep the main color there, remove `color.harmony`.
+- Changed: The settings of the brand builder stand in five tabs, with an explanation of each choice.
+- Changed: The framework logos on the project page pause while they are held or scrolled, and start at another place on each load.
+- Internal: Vite and the React plugin of the trial applications are updated, and the faulty Stencil 4.45.8 is skipped.
+
 ## 0.35.3 - 2026-12-28
 
 - Fixed: A screen reader says who wrote each message of a chat.

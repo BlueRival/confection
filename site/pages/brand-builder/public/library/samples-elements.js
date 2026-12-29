@@ -1,0 +1,14 @@
+import { defineCustomElement as define0 } from './html/cf-button.js';
+import { defineCustomElement as define1 } from './html/cf-checkbox.js';
+import { defineCustomElement as define2 } from './html/cf-link.js';
+import { defineCustomElement as define3 } from './html/cf-radio-group.js';
+import { defineCustomElement as define4 } from './html/cf-select.js';
+import { defineCustomElement as define5 } from './html/cf-switch.js';
+import { defineCustomElement as define6 } from './html/cf-text-input.js';
+define0();
+define1();
+define2();
+define3();
+define4();
+define5();
+define6();

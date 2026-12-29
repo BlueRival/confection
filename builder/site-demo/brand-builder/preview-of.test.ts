@@ -7,7 +7,7 @@ import { STOCK_FOLDER } from '../../pipeline/stock-folder.ts';
 import type { Brand } from './brand-file.ts';
 import { valueAt, withValue } from './brand-file.ts';
 import { NEW_BRAND, settled, sourceOf, withSource } from './color-source.ts';
-import { COLOR_SOURCES } from './fields.ts';
+import { COLOR_SOURCES } from './field-types.ts';
 import type { Preview, PreviewResult } from './preview-of.ts';
 import { previewsWith } from './preview-of.ts';
 import { stockTextOf } from './stock-text.ts';
@@ -65,7 +65,7 @@ describe('a preview', () => {
     for (const { main, used, others } of [colors.light, colors.dark]) {
       const codes = [...main, ...used, ...others].map(({ hex }) => hex);
       expect(new Set(codes).size).toBe(codes.length);
-      expect(main[0]?.uses[0]).toBe('Primary brand color');
+      expect(main[0]?.uses[0]).toBe('Main brand color');
       expect(main.length).toBeGreaterThanOrEqual(4);
       expect(main.length).toBeLessThanOrEqual(6);
       expect([...main, ...used].every(({ uses }) => uses.length > 0)).toBe(true);
@@ -102,6 +102,36 @@ describe('the way that a brand gives its colors', () => {
   it('keeps the exact colors that the brand states', () => {
     const stated = withValue(NEW_BRAND, 'color.palette.light.primary', '#112233');
     expect(valueAt(withSource(stated, 'exact', colors), 'color')).toEqual({ palette: { light: { primary: '#112233' } } });
+  });
+});
+
+const made = (harmony: string, side?: string) =>
+  shown(
+    previewOf(
+      settled({ color: { seeds: { from: 'keys', keys: [{ hex: '#0B2545' }] }, harmony, ...(side === undefined ? {} : { harmonySide: side }) } }),
+    ),
+  );
+
+describe('a second color that is made up', () => {
+  it('is shown beside the main one, and the buttons use it', () => {
+    const { strips, palette, ways } = made('complementary');
+    expect(strips.second).toHaveLength(2);
+    expect(strips.second[0]).toBe('#0B2545');
+    expect(palette.light['accent']).toMatch(/^#[0-9A-F]{6}$/u);
+    expect(ways['complementary']?.map(({ hex }) => hex)).toEqual([strips.second[1]]);
+  });
+
+  it('is one of two when the two ways around the color wheel differ', () => {
+    const [clockwise, counterclockwise] = made('triadic').ways['triadic'] ?? [];
+    expect(made('triadic', 'clockwise').strips.second[1]).toBe(clockwise?.hex);
+    expect(made('triadic', 'counterclockwise').strips.second[1]).toBe(counterclockwise?.hex);
+    expect(clockwise?.name).not.toBe(counterclockwise?.name);
+  });
+
+  it('is not there when the brand asks for none, and the shades of the brand are', () => {
+    const { strips } = shown(previewOf(NEW_BRAND));
+    expect(strips.second).toEqual([]);
+    expect([strips.main.length, strips.grays.length]).toEqual([11, 11]);
   });
 });
 

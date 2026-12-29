@@ -18,12 +18,12 @@ const usesOf = (hex: string): readonly string[] => used.find((one) => one.hex ==
 
 describe('the list of colors', () => {
   it('has the uses of a color in one entry', () => {
-    expect(used[0]).toEqual({ name: 'Sea', hex: '#006688', uses: ['Primary brand color', 'Main button'] });
-    expect(usesOf('#FFFFFF')).toEqual(['Page', 'Surface']);
+    expect(used[0]).toEqual({ name: 'Sea', hex: '#006688', uses: ['Main brand color', 'Main buttons'] });
+    expect(usesOf('#FFFFFF')).toEqual(['Page', 'Cards and fields']);
   });
 
   it('ranks the colors that the brand file states, with the primary one first', () => {
-    expect(usesOf('#C8102E')).toEqual(['Secondary brand color']);
+    expect(usesOf('#C8102E')).toEqual(['Brand color 2']);
     expect(usesOf('#111122')).toEqual(['Brand color 3']);
   });
 
@@ -37,7 +37,7 @@ describe('the list of colors', () => {
   });
 
   it('starts with the brand colors and the colors that cover the most, six at most', () => {
-    expect(main.map(({ uses }) => uses[0])).toEqual(['Primary brand color', 'Secondary brand color', 'Brand color 3', 'Page']);
+    expect(main.map(({ uses }) => uses[0])).toEqual(['Main brand color', 'Brand color 2', 'Brand color 3', 'Page']);
     expect(rest.map(({ uses }) => uses[0])).toEqual(['Selection background', 'Visited links']);
     const many = colorList({ ...FACTS, stated: ['#010101', '#020202', '#030303', '#040404', '#050505', '#060606', '#070707'] });
     expect(many.main.map(({ hex }) => hex)).toEqual(['#006688', '#010101', '#020202', '#030303', '#040404', '#050505']);

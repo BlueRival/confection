@@ -1,7 +1,7 @@
 // One field of the brand builder: an element of the library that shows a setting of the brand file and changes it.
 import type { JsonValue } from '../../../pipeline/schemas.ts';
 import { textAt } from '../brand-file.ts';
-import type { Field } from '../fields.ts';
+import type { Field, StripName } from '../field-types.ts';
 import { optionsOf, UNSET } from '../options.ts';
 import type { Named } from '../options.ts';
 import type { Preview } from '../preview-of.ts';
@@ -11,6 +11,9 @@ import { heldBy, make, setAll } from './dom.ts';
 export interface View extends Named {
   readonly problems: ReadonlyMap<string, string>;
   readonly palette: Preview['palette'];
+  /** The colors of the light mode with what the library uses them for. */
+  readonly uses: ReadonlyMap<string, readonly string[]>;
+  readonly strips: Preview['strips'];
 }
 
 export interface Control {
@@ -92,23 +95,87 @@ function stepsControl(field: Field, path: string, change: Change): Control {
   return { element, show: (view) => setAll(group, { value: textAt(view.brand, path) || field.unset }) };
 }
 
+/** What a list says under it: what the setting is for, and what the selected choice does. */
+function hintOf({ hint, choices = [], unsetAbout }: Field, value: string): string {
+  const about = value === '' ? unsetAbout : choices.find((one) => one.value === value)?.about;
+  return [hint, about].filter(Boolean).join(' ');
+}
+
 function listControl(field: Field, path: string, change: Change): Control {
-  const element = make('cf-select', { label: field.label, hint: field.hint ?? '' });
+  const element = make('cf-select', { label: field.label });
   element.addEventListener('change', () => {
     const { value } = heldBy(element);
     change(path, value === UNSET ? undefined : value);
   });
   return {
     element,
-    show: (view) => setAll(element, { options: optionsOf(field, path, view), value: textAt(view.brand, path) || UNSET, error: errorAt(view, path) }),
+    show: (view) => {
+      const value = textAt(view.brand, path);
+      setAll(element, { options: optionsOf(field, path, view), value: value || UNSET, hint: hintOf(field, value), error: errorAt(view, path) });
+    },
   };
 }
 
 const CONTROLS = { color: colorControl, text: textControl, flag: flagControl, steps: stepsControl } as const;
 
-/** The control of a setting. `path` is its whole path, with the number of the item in a list. */
+const STRIPS: Readonly<Record<StripName, string>> = {
+  second: 'Your main color and the second color',
+  main: 'Your main color from light to dark',
+  grays: 'Your grays from light to dark',
+};
+
+/** A row of colors with a line that says what they are. */
+function stripControl(name: StripName): Control {
+  const row = make('span', { className: 'builder__strip', ariaHidden: 'true' });
+  const element = make('div', { className: 'builder__strip-block' }, row, make('span', { className: 'builder__caption' }, STRIPS[name]));
+  let drawn = '';
+  return {
+    element,
+    show: ({ strips }) => {
+      const colors = strips[name];
+      element.hidden = colors.length === 0;
+      if (drawn !== colors.join()) {
+        drawn = colors.join();
+        const parts = colors.map((color) => {
+          const part = make('span');
+          part.style.background = color;
+          return part;
+        });
+        row.replaceChildren(...parts);
+      }
+    },
+  };
+}
+
+/** A button that opens an explanation of a word. */
+export function helpButton(label: string, text: string): HTMLElement {
+  const button = make('cf-button', {
+    slot: 'trigger',
+    iconStart: 'help',
+    label: `What does "${label}" mean?`,
+    show: 'icon',
+    variant: 'tertiary',
+    size: 'sm',
+  });
+  return make('cf-popover', { className: 'builder__help', heading: label, placement: 'end', closable: true }, button, make('p', {}, text));
+}
+
+/** The control of a setting, with what explains it. `path` is its whole path, with the number of the item in a list. */
 export function controlOf(field: Field, path: string, change: Change): Control {
-  const { kind } = field;
+  const { kind, help, strip, label } = field;
   const makeOne = kind === 'color' || kind === 'text' || kind === 'flag' || kind === 'steps' ? CONTROLS[kind] : listControl;
-  return makeOne(field, path, change);
+  const control = makeOne(field, path, change);
+  if (help === undefined && strip === undefined) {
+    return control;
+  }
+  const controls = [control, ...(strip === undefined ? [] : [stripControl(strip)])];
+  const parts = [...controls.map(({ element }) => element), ...(help === undefined ? [] : [helpButton(label, help)])];
+  return {
+    element: make('div', { className: 'builder__explained' }, ...parts),
+    show: (view) => {
+      for (const one of controls) {
+        one.show(view);
+      }
+    },
+  };
 }

@@ -1,7 +1,8 @@
 // The brand file that the brand builder edits: a JSON map, read and changed by the path of a setting. Nothing here changes what it is given.
 import { z } from 'zod';
 import type { JsonValue } from '../../pipeline/schemas.ts';
-import { SECTIONS, settingPaths } from './fields.ts';
+import { settingPaths } from './field-types.ts';
+import { SECTIONS } from './fields.ts';
 
 export type Brand = { readonly [key: string]: JsonValue };
 

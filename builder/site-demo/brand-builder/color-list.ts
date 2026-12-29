@@ -1,6 +1,6 @@
 // The colors of a brand as the brand builder lists them: each color once, with its name, its code, and what the built library uses it for.
 import { z } from 'zod';
-import { PALETTE_LABELS } from './fields.ts';
+import { PALETTE_LABELS } from './color-fields.ts';
 import type { NamedColor } from './preview-of.ts';
 
 export interface ListedColor extends NamedColor {
@@ -32,9 +32,6 @@ export const OTHER_USES: Readonly<Record<string, string>> = {
 };
 const LABELS: Readonly<Record<string, string>> = {
   ...PALETTE_LABELS,
-  primary: 'Main button',
-  onPrimary: 'Text on the main button',
-  accent: 'Accent button',
   link: 'Links',
   visited: 'Visited links',
 };
@@ -47,7 +44,6 @@ const SHOWN_USES = ['primary', 'accent', 'brand', 'page', 'text', 'link'].map((s
 
 /** Keys of the scales that are no color family: the brand colors, which are the families' own, and the fixed colors of charts. */
 const NO_FAMILY: ReadonlySet<string> = new Set(['brand', 'chart']);
-const RANKS = ['Primary brand color', 'Secondary brand color'];
 const HEX = /^#[0-9A-F]{6}$/u;
 
 const capital = (name: string): string => `${name.charAt(0).toUpperCase()}${name.slice(1)}`;
@@ -66,7 +62,7 @@ function shadesOf({ scales, renamed }: ColorFacts): readonly NamedColor[] {
 // The primary color leads, also when the brand file states it at another place.
 function ranksOf({ families, stated }: ColorFacts): readonly (readonly [use: string, hex: string])[] {
   const ranked = [...new Set([families[0]?.hex ?? '', ...stated])];
-  return ranked.map((hex, index) => [RANKS[index] ?? `Brand color ${index + 1}`, hex]);
+  return ranked.map((hex, index) => [index === 0 ? 'Main brand color' : `Brand color ${index + 1}`, hex]);
 }
 
 function usesByColor(facts: ColorFacts): ReadonlyMap<string, readonly string[]> {

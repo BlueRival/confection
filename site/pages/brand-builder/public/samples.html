@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <base href="/oss/confection/brand-builder/_assets/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Samples of a brand, confection</title>
+    <link rel="stylesheet" href="library/styles.css" />
+    <link rel="stylesheet" href="library/fonts.css" />
+    <style id="theme"></style>
+    <style id="icons"></style>
+    <link rel="stylesheet" href="samples.css" />
+    <script type="module" src="library/samples-elements.js"></script>
+    <script type="module" src="samples.js"></script>
+  </head>
+  <body>
+    <section class="brand" aria-label="Your brand">
+      <div class="brand__part">
+        <h2 id="samples-colors" class="brand__heading">Colors</h2>
+        <p class="brand__use">Each color with what the library uses it for.</p>
+        <ul id="brand-colors" class="brand__colors"></ul>
+        <details class="brand__more">
+          <summary>
+            <span class="brand__closed">Show <span id="brand-more-count"></span> more colors</span>
+            <span class="brand__open">Show only the main colors</span>
+          </summary>
+          <ul id="brand-more" class="brand__colors"></ul>
+          <h3 class="brand__heading">Other available shades</h3>
+          <p class="brand__use">Made from your colors, for your own pages. A low number is a light shade, a high number a dark one.</p>
+          <ul id="brand-shades" class="brand__colors brand__colors--small"></ul>
+        </details>
+      </div>
+      <div class="brand__part">
+        <h2 id="samples-fonts" class="brand__heading">Fonts</h2>
+        <div class="brand__fonts">
+          <div class="brand__font">
+            <div>
+              <h3 class="brand__family">Heading font</h3>
+              <p id="brand-font-headings" class="brand__use"></p>
+              <p class="brand__use">For page titles, section titles and large numbers.</p>
+            </div>
+            <div>
+              <p class="brand__sample brand__sample--headings">Fresh bread every morning</p>
+              <p class="brand__sample brand__sample--headings brand__sample--small">Opening hours and prices, 0123456789</p>
+            </div>
+          </div>
+          <div class="brand__font">
+            <div>
+              <h3 class="brand__family">Text font</h3>
+              <p id="brand-font-body" class="brand__use"></p>
+              <p class="brand__use">For everything people read and use: paragraphs, buttons, menus and forms.</p>
+            </div>
+            <div>
+              <p class="brand__sample brand__sample--body">
+                We bake at five and open at seven. Order before noon and pick up your bread the same day. This font also comes in
+                <strong>bold</strong> and <em>italic</em>. 0123456789
+              </p>
+            </div>
+          </div>
+          <div class="brand__font">
+            <div>
+              <h3 class="brand__family">Code font</h3>
+              <p id="brand-font-plain" class="brand__use"></p>
+              <p class="brand__use">For code, file names and anything that must line up. Every character has the same width.</p>
+            </div>
+            <div>
+              <p class="brand__sample brand__sample--plain">total = 1042 * 0.15</p>
+              <p class="brand__sample brand__sample--plain">order-1042.json</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="brand__part">
+        <h2 id="samples-shapes" class="brand__heading">Boxes and lines</h2>
+        <p class="brand__use">Shows your corners, line thickness and shadows.</p>
+        <div class="brand__boxes">
+          <span class="brand__box brand__box--card">Card</span>
+          <span class="brand__box brand__box--field">Field</span>
+          <span class="brand__box brand__box--button">Button</span>
+          <span class="brand__box brand__box--menu">Menu</span>
+          <span class="brand__box brand__box--edge">Message</span>
+        </div>
+        <div class="brand__line"><span>Thin line</span><span class="cf-divider" aria-hidden="true"></span></div>
+        <div class="brand__line"><span>Strong line</span><span class="cf-divider cf-divider--strong" aria-hidden="true"></span></div>
+        <div class="brand__line"><span>Accent line</span><span class="cf-divider cf-divider--brand" aria-hidden="true"></span></div>
+        <div class="brand__line">
+          <span>Thick accent line</span><span class="cf-divider cf-divider--brand cf-divider--thick" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="brand__part">
+        <h2 id="samples-icons" class="brand__heading">Icons</h2>
+        <p class="brand__use">The icons most websites need.</p>
+        <ul class="brand__icons">
+          <li><span class="cf-icon cf-icon-search" aria-hidden="true"></span>Search</li>
+          <li><span class="cf-icon cf-icon-menu" aria-hidden="true"></span>Menu</li>
+          <li><span class="cf-icon cf-icon-home" aria-hidden="true"></span>Home</li>
+          <li><span class="cf-icon cf-icon-person" aria-hidden="true"></span>Account</li>
+          <li><span class="cf-icon cf-icon-cart" aria-hidden="true"></span>Cart</li>
+          <li><span class="cf-icon cf-icon-heart" aria-hidden="true"></span>Favorite</li>
+          <li><span class="cf-icon cf-icon-star" aria-hidden="true"></span>Rating</li>
+          <li><span class="cf-icon cf-icon-bell" aria-hidden="true"></span>Alerts</li>
+          <li><span class="cf-icon cf-icon-mail" aria-hidden="true"></span>Mail</li>
+          <li><span class="cf-icon cf-icon-phone" aria-hidden="true"></span>Phone</li>
+          <li><span class="cf-icon cf-icon-calendar" aria-hidden="true"></span>Calendar</li>
+          <li><span class="cf-icon cf-icon-map-pin" aria-hidden="true"></span>Place</li>
+          <li><span class="cf-icon cf-icon-settings" aria-hidden="true"></span>Settings</li>
+          <li><span class="cf-icon cf-icon-lock" aria-hidden="true"></span>Lock</li>
+          <li><span class="cf-icon cf-icon-download" aria-hidden="true"></span>Download</li>
+          <li><span class="cf-icon cf-icon-share" aria-hidden="true"></span>Share</li>
+          <li><span class="cf-icon cf-icon-edit" aria-hidden="true"></span>Edit</li>
+          <li><span class="cf-icon cf-icon-trash" aria-hidden="true"></span>Delete</li>
+          <li><span class="cf-icon cf-icon-plus" aria-hidden="true"></span>Add</li>
+          <li><span class="cf-icon cf-icon-check" aria-hidden="true"></span>Done</li>
+        </ul>
+      </div>
+      <div class="brand__part">
+        <h2 class="brand__heading">Buttons and fields</h2>
+        <div class="brand__buttons">
+          <cf-button>Main button</cf-button>
+          <cf-button variant="secondary">Second button</cf-button>
+          <cf-button variant="tertiary">Quiet button</cf-button>
+          <cf-button variant="accent">Accent button</cf-button>
+          <cf-button variant="destructive">Delete</cf-button>
+        </div>
+        <div class="brand__controls">
+          <div class="brand__column">
+            <cf-text-input label="Name" value="Jordan Reyes"></cf-text-input>
+            <cf-text-input label="Email" value="jordan" error="Enter an email address, such as name@example.com"></cf-text-input>
+            <cf-select id="pickup" label="Pick up" value="shop"></cf-select>
+          </div>
+          <div class="brand__column">
+            <cf-radio-group id="size" label="Size" value="medium"></cf-radio-group>
+            <cf-checkbox label="Slice the bread" checked></cf-checkbox>
+            <cf-switch label="Send updates" checked></cf-switch>
+            <cf-link href="#samples">A link</cf-link>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

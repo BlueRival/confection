@@ -3,7 +3,7 @@
 import { converter } from 'culori';
 import type { Config } from '../../config/schema.ts';
 import { ROLE_BY_POSITION } from './config.ts';
-import { MIN_ACHROMATIC } from './derive.ts';
+import { MIN_ACHROMATIC } from './harmony.ts';
 
 type ColorSection = Config['color'];
 type Stated = Partial<Record<string, string>>;

@@ -25,7 +25,6 @@ You find the form controls you want for a Vue app. Then you open the install gui
 Set the look of confection's components in one brand file. Build once and use your branded library in plain HTML, React, Vue, Angular, Astro, Ember or SolidJS. Native libraries for Android and iOS are planned.
 
 <div class="confection-frameworks" role="group" aria-label="Supported and planned frameworks">
-<button class="confection-frameworks-pause" type="button" aria-pressed="false" hidden>Pause</button>
 <ul class="confection-frameworks-row">
 <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="#e44d26" d="M8 4H56L51.6 53L32 60L12.4 53Z"/><path fill="#f16529" d="M32 8H51.6L47.9 50.1L32 55.8Z"/><path fill="none" stroke="#fff" stroke-width="5" d="M45 18.5H21.5L22.6 31.5H42.5L41.3 43.3L32 46.3L22.9 43.3L22.5 38"/></svg><span>HTML and JavaScript</span></a></li>
 <li><a href="https://react.dev/"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="5.5" fill="#61dafb"/><g fill="none" stroke="#61dafb" stroke-width="3"><ellipse cx="32" cy="32" rx="28" ry="11"/><ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(120 32 32)"/></g></svg><span>React</span></a></li>

@@ -26,15 +26,18 @@
         <section slot="start" id="form" class="builder__form" aria-label="Brand settings"></section>
         <section slot="end" class="builder__result" aria-label="Preview and brand file">
           <cf-alert-banner id="problems" variant="error" live hidden><ul id="problem-list" class="builder__list"></ul></cf-alert-banner>
-          <cf-tabs label="Preview, brand file and build notes">
-            <cf-tabs-panel label="Preview">
-              <div class="builder__bar">
-                <cf-button-group id="mode" label="Preview color mode" selection="single" value="light">
-                  <cf-button value="light" icon-start="sun">Light</cf-button>
-                  <cf-button value="dark" icon-start="moon">Dark</cf-button>
-                </cf-button-group>
-              </div>
-              <iframe id="preview" class="builder__preview" src="preview" title="Sample page with your brand settings"></iframe>
+          <div class="builder__bar">
+            <cf-button-group id="mode" label="Color mode" selection="single" value="light">
+              <cf-button value="light" icon-start="sun">Light</cf-button>
+              <cf-button value="dark" icon-start="moon">Dark</cf-button>
+            </cf-button-group>
+          </div>
+          <cf-tabs label="Samples, preview app and brand file">
+            <cf-tabs-panel label="Samples">
+              <iframe id="samples" class="builder__preview" src="samples" title="Colors, fonts, boxes, icons and fields with your brand"></iframe>
+            </cf-tabs-panel>
+            <cf-tabs-panel label="Preview app">
+              <iframe id="preview" class="builder__preview" src="preview" title="Sample shop with your brand"></iframe>
             </cf-tabs-panel>
             <cf-tabs-panel label="Brand file">
               <div class="builder__fields">
@@ -45,10 +48,6 @@
                 <cf-code-block id="command" language="Shell" syntax="shell"></cf-code-block>
                 <cf-code-block id="code" language="JSON" syntax="json"></cf-code-block>
               </div>
-            </cf-tabs-panel>
-            <cf-tabs-panel label="Build notes">
-              <p>The build reports adjustments such as color changes made to keep text readable.</p>
-              <ul id="notes" class="builder__list"></ul>
             </cf-tabs-panel>
           </cf-tabs>
         </section>
