@@ -3,8 +3,9 @@
 import type { Brand } from './brand-file.ts';
 import { countAt, textAt, valueAt, withValue, withValues } from './brand-file.ts';
 import type { JsonValue } from '../../pipeline/schemas.ts';
-import { isList, SECTIONS } from './fields.ts';
-import type { ColorSource } from './fields.ts';
+import { isList } from './field-types.ts';
+import type { ColorSource } from './field-types.ts';
+import { SECTIONS } from './fields.ts';
 import type { NamedColor } from './preview-of.ts';
 
 /** The colors on show: that of the main button, and the color families. */
@@ -14,7 +15,7 @@ export interface ShownColors {
 }
 
 /** The color that a new brand file starts with, and that the builder uses for a brand that states none. */
-const FIRST_COLOR = '#2557D6';
+export const FIRST_COLOR = '#2557D6';
 const FONT_ROLES = { headings: 'sans-humanist', body: 'sans-humanist', plain: 'mono' };
 
 /** The brand file of someone who starts with nothing. */
@@ -48,6 +49,7 @@ const OWN = [
   'color.families',
   'color.fit',
   'color.harmony',
+  'color.harmonySide',
   'color.roles',
   'color.neutral.hue',
   'color.neutral.hueFrom',
@@ -70,9 +72,12 @@ function settingsOf(source: ColorSource, { primary, families }: ShownColors): Pa
   }
 }
 
+/** The brand file without the settings that say where its colors come from. */
+export const withoutSource = (brand: Brand): Brand => OWN.reduce((result, path) => withValue(result, path, undefined), brand);
+
 /** The brand file with its colors given another way. */
 export function withSource(brand: Brand, source: ColorSource, shown: ShownColors): Brand {
-  const cleared = OWN.reduce((result, path) => withValue(result, path, undefined), brand);
+  const cleared = withoutSource(brand);
   // A brand file that states exact colors keeps them.
   const keeps = source === 'exact' && valueAt(cleared, 'color.palette.light') !== undefined;
   return keeps ? cleared : settled(withValues(cleared, settingsOf(source, shown)));
@@ -94,11 +99,13 @@ function withGrays(brand: Brand): Brand {
   });
 }
 
-/** The brand file with what a setting needs beside it: the colors come from somewhere, the grays of a list of families are its last one, and each of the
+/** The brand file with what a setting needs beside it, and without what another one no longer uses: the colors come from somewhere, the grays of a list of families are its last one, and each of the
  * three fonts is named once one of them is. */
 export function settled(brand: Brand): Brand {
   const colored = valueAt(brand, 'color') === undefined ? withValue(brand, 'color.seeds', { from: 'keys', keys: [{ hex: FIRST_COLOR }] }) : brand;
-  const grayed = countAt(colored, 'color.families') > 0 ? withGrays(colored) : colored;
+  // A side of the color wheel says which way a harmony turns, and says nothing without one.
+  const turned = valueAt(colored, 'color.harmony') === undefined ? withValue(colored, 'color.harmonySide', undefined) : colored;
+  const grayed = countAt(turned, 'color.families') > 0 ? withGrays(turned) : turned;
   if (valueAt(grayed, 'type') === undefined) {
     return grayed;
   }

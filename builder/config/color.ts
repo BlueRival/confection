@@ -108,6 +108,8 @@ export const color = section(
     seeds: seeds.optional(),
     fit: choice(['keep', 'snap', 'strict']).optional(),
     harmony: choice(['monochromatic', 'analogous', 'complementary', 'split-complementary', 'triadic', 'tetradic']).optional(),
+    // Which way the harmony turns on the color wheel.
+    harmonySide: choice(['clockwise', 'counterclockwise']).optional(),
     ramp,
     ink: kindUnion({ text: hex(), map: inkMap }, 'a hex color, or a map with hex and description').optional(),
     roles: roles.optional(),
@@ -158,6 +160,9 @@ export const color = section(
         report([key], `color.${key} belongs to the derived form and needs color.seeds`);
       }
     }
+  }
+  if (value.harmonySide !== undefined && value.harmony === undefined) {
+    report(['harmonySide'], 'color.harmonySide says which way color.harmony turns, so it needs color.harmony');
   }
   const families = value.families?.map((entry) => entry.name);
   const mustBeFamily = (path: readonly string[], name: string | undefined) => {
