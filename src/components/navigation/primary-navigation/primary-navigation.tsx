@@ -8,6 +8,8 @@ import { placePopup } from '../../../shared/popup';
 import { entriesThatFit, holdsCurrent, isGroup } from './primary-navigation.helpers';
 import type { PrimaryNavigationItem, PrimaryNavigationLink } from './primary-navigation.types';
 import { textOf } from '../../../shared/language/language';
+import { watchPresses } from '../../../shared/outside-press';
+import type { PressPath } from '../../../shared/outside-press';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { items: [] as PrimaryNavigationItem[] };
@@ -62,12 +64,12 @@ export class CfPrimaryNavigation {
   private readonly sizes = placementWatch(() => this.fit());
 
   connectedCallback(): void {
-    document.addEventListener('pointerdown', this.handlePointer, true);
+    this.stopPresses = watchPresses(this.handlePointer);
     this.watchRow();
   }
 
   disconnectedCallback(): void {
-    document.removeEventListener('pointerdown', this.handlePointer, true);
+    this.stopPresses?.();
     this.sizes.stop();
     this.watched = null;
   }
@@ -157,9 +159,11 @@ export class CfPrimaryNavigation {
     return this.host.shadowRoot?.querySelector<HTMLElement>('.cf-primary-navigation__panel--open') ?? null;
   }
 
-  private readonly handlePointer = (event: PointerEvent): void => {
+  private stopPresses?: () => void;
+
+  private readonly handlePointer = (path: PressPath): void => {
     const group = this.openPanel()?.parentElement;
-    if (group && !event.composedPath().includes(group)) {
+    if (group && !path.includes(group)) {
       this.closeFloating();
     }
   };

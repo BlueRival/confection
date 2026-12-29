@@ -13,6 +13,8 @@ import { placementWatch } from '../../../shared/placement-watch';
 import { placePopup } from '../../../shared/popup';
 import type { MenubarMenu } from './menubar.types';
 import { textOf } from '../../../shared/language/language';
+import { watchPresses } from '../../../shared/outside-press';
+import type { PressPath } from '../../../shared/outside-press';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { menus: [] as MenubarMenu[] };
@@ -83,18 +85,20 @@ export class CfMenubar {
   private placed = '';
   private resting: number | undefined;
 
-  private readonly outsidePointer = (event: PointerEvent): void => {
-    if (!event.composedPath().includes(this.host)) {
+  private stopPresses?: () => void;
+
+  private readonly outsidePointer = (path: PressPath): void => {
+    if (!path.includes(this.host)) {
       this.show(CLOSED);
     }
   };
 
   connectedCallback(): void {
-    document.addEventListener('pointerdown', this.outsidePointer, true);
+    this.stopPresses = watchPresses(this.outsidePointer);
   }
 
   disconnectedCallback(): void {
-    document.removeEventListener('pointerdown', this.outsidePointer, true);
+    this.stopPresses?.();
     this.show(CLOSED);
     this.placement.stop();
   }

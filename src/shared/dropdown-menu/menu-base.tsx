@@ -9,6 +9,8 @@ import type { OpenSubmenu } from './menu-list';
 import { placementWatch } from '../placement-watch';
 import { placeMenu } from '../popup';
 import type { MenuAlign } from '../setting-types';
+import { watchPresses } from '../outside-press';
+import type { PressPath } from '../outside-press';
 
 let nextId = 0;
 
@@ -41,8 +43,10 @@ export abstract class CfMenuBase {
     this.list.place();
   });
 
-  private readonly outsidePointer = (event: PointerEvent): void => {
-    if (this.open && !event.composedPath().includes(this.host)) {
+  private stopPresses?: () => void;
+
+  private readonly outsidePointer = (path: PressPath): void => {
+    if (this.open && !path.includes(this.host)) {
       this.open = false;
     }
   };
@@ -54,12 +58,12 @@ export abstract class CfMenuBase {
   protected abstract blocked(): boolean;
 
   connectedCallback(): void {
-    document.addEventListener('pointerdown', this.outsidePointer, true);
+    this.stopPresses = watchPresses(this.outsidePointer);
     this.watchPlacement();
   }
 
   disconnectedCallback(): void {
-    document.removeEventListener('pointerdown', this.outsidePointer, true);
+    this.stopPresses?.();
     this.placement.stop();
   }
 

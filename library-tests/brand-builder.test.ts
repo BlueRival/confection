@@ -185,6 +185,24 @@ describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => 
     expect(faults).toEqual([]);
   });
 
+  it('closes the color popup for a press on the samples and for a press on the page around the builder', async () => {
+    await page.goto(`${ORIGIN}/`);
+    const picker = builder.locator('cf-color-picker').first();
+    const isOpen = (): Promise<boolean> => picker.evaluate((one) => Reflect.get(one, 'open') === true);
+    const change = picker.getByRole('button', { name: /^Change color/u });
+    await change.click();
+    await expect.poll(isOpen).toBe(true);
+    // The samples are a frame of the builder: the builder gets no press from there.
+    await samples.locator('#samples-fonts').click();
+    await expect.poll(isOpen).toBe(false);
+    await change.click();
+    await expect.poll(isOpen).toBe(true);
+    // The builder is a frame of this page: a press beside it is no press in the builder.
+    await page.mouse.click(1325, 500);
+    await expect.poll(isOpen).toBe(false);
+    expect(faults).toEqual([]);
+  });
+
   it('sets a color that confection made, is warned when it does not work with the others, and lets confection make it again', async () => {
     await page.goto(`${ORIGIN}/`);
     const heading = samples.locator('#samples-fonts');

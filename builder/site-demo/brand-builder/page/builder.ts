@@ -27,6 +27,8 @@ const PAUSE = 100;
 const NEW = 'new';
 
 /** What a visitor can start from: a new brand, and the themes of the website by the names of their brand files. */
+/** The elements of the form that open a list or a popup. */
+const POPUPS = 'cf-select, cf-color-picker';
 export const STARTS = [
   { value: NEW, label: 'A new brand' },
   {
@@ -152,6 +154,13 @@ export class BrandBuilder {
     this.setup.leaving.addEventListener('beforeunload', (event) => {
       if (this.edited) {
         event.preventDefault();
+      }
+    });
+    // The builder is shown in a frame of a page. A press on that page is no press here: this frame only loses the focus, so its lists and color
+    // popups close then, as they do for a press beside them.
+    this.setup.leaving.addEventListener('blur', () => {
+      for (const popup of document.querySelectorAll<HTMLElement>(POPUPS)) {
+        setAll(popup, { open: false });
       }
     });
     const mode = find('#mode');

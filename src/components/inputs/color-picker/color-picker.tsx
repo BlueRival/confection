@@ -11,6 +11,8 @@ import { CfTextControl } from '../../../shared/text-control';
 import { hexOf, readColor, stepOf, within } from './color-picker.helpers';
 import type { Shade } from './color-picker.helpers';
 import type { ColorChoice } from './color-picker.types';
+import { watchPresses } from '../../../shared/outside-press';
+import type { PressPath } from '../../../shared/outside-press';
 
 const EXAMPLE = '#3366cc';
 // Where the area and the sliders stand while the field is empty.
@@ -92,19 +94,21 @@ export class CfColorPicker extends CfTextControl {
     applyDefaults<CfColorPicker>(this, { colors: [] });
   }
 
-  private readonly outsidePointer = (event: Event): void => {
-    if (this.open && !event.composedPath().includes(this.host)) {
+  private stopPresses?: () => void;
+
+  private readonly outsidePointer = (path: PressPath): void => {
+    if (this.open && !path.includes(this.host)) {
       this.closePopup();
     }
   };
 
   override connectedCallback(): void {
     super.connectedCallback();
-    document.addEventListener('pointerdown', this.outsidePointer, true);
+    this.stopPresses = watchPresses(this.outsidePointer);
   }
 
   disconnectedCallback(): void {
-    document.removeEventListener('pointerdown', this.outsidePointer, true);
+    this.stopPresses?.();
   }
 
   private find(selector: string): HTMLElement | null {

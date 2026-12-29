@@ -9,6 +9,8 @@ import { entriesOf, inFontOf, matchIndex, nearestEnabled } from './select.helper
 import type { SelectEntry, SelectItem } from './select.types';
 import { textOf } from '../../../shared/language/language';
 import type { NativeControl } from '../../../shared/field';
+import { watchPresses } from '../../../shared/outside-press';
+import type { PressPath } from '../../../shared/outside-press';
 
 // Characters typed one after the other within this many milliseconds make one search text, as in the pattern.
 const TYPING_WINDOW = 500;
@@ -80,8 +82,10 @@ export class CfSelect extends CfTextControl {
   private seenOpen = false;
   private seenActive = -1;
 
-  private readonly outsidePointer = (event: Event): void => {
-    if (this.open && !event.composedPath().includes(this.host)) {
+  private stopPresses?: () => void;
+
+  private readonly outsidePointer = (path: PressPath): void => {
+    if (this.open && !path.includes(this.host)) {
       this.close();
     }
   };
@@ -99,13 +103,13 @@ export class CfSelect extends CfTextControl {
 
   override connectedCallback(): void {
     super.connectedCallback();
-    document.addEventListener('pointerdown', this.outsidePointer, true);
+    this.stopPresses = watchPresses(this.outsidePointer);
     window.addEventListener('resize', this.reposition);
     window.addEventListener('scroll', this.followScroll, true);
   }
 
   disconnectedCallback(): void {
-    document.removeEventListener('pointerdown', this.outsidePointer, true);
+    this.stopPresses?.();
     window.removeEventListener('resize', this.reposition);
     window.removeEventListener('scroll', this.followScroll, true);
     this.open = false;

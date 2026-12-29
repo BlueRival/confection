@@ -141,6 +141,19 @@ describe('the brand builder', () => {
     expect(asks()).toBe(false);
   });
 
+  it('closes its open lists and color popups when its frame loses the focus, as after a press on the page around it', () => {
+    const popups = [find('cf-select#start'), ...document.querySelectorAll<HTMLElement>('cf-color-picker')];
+    expect(popups.length).toBeGreaterThan(1);
+    for (const popup of popups) {
+      Reflect.set(popup, 'open', true);
+    }
+    Reflect.set(find('#replace'), 'open', true);
+    pages.leaving.dispatchEvent(new Event('blur'));
+    expect(popups.map((popup) => Reflect.get(popup, 'open'))).toEqual(popups.map(() => false));
+    // The question about changes is a dialog, and it stays until the visitor answers it.
+    expect(Reflect.get(find('#replace'), 'open')).toBe(true);
+  });
+
   it('downloads the brand file under the name of the brand, from the bar and from the last step', async () => {
     const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
     await press(find('#download'));

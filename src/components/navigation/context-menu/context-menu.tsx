@@ -8,6 +8,8 @@ import type { OpenSubmenu } from '../../../shared/dropdown-menu/menu-list';
 import type { DropdownMenuItem, MenuChoice } from '../../../shared/dropdown-menu/dropdown-menu.types';
 import { textOf } from '../../../shared/language/language';
 import { targetOf } from '../../../shared/event-target';
+import { watchPresses } from '../../../shared/outside-press';
+import type { PressPath } from '../../../shared/outside-press';
 
 let nextId = 0;
 
@@ -73,9 +75,11 @@ export class CfContextMenu {
   });
   private pending: { clientX: number; clientY: number } | null = null;
 
-  private readonly outside = (event: Event): void => {
+  private stopPresses?: () => void;
+
+  private readonly outside = (path: PressPath): void => {
     const menu = this.menuElement();
-    if (this.open && !(menu && event.composedPath().includes(menu))) {
+    if (this.open && !(menu && path.includes(menu))) {
       this.close();
     }
   };
@@ -87,13 +91,13 @@ export class CfContextMenu {
   };
 
   connectedCallback(): void {
-    document.addEventListener('pointerdown', this.outside, true);
+    this.stopPresses = watchPresses(this.outside);
     window.addEventListener('resize', this.dismiss);
     window.addEventListener('scroll', this.dismiss, true);
   }
 
   disconnectedCallback(): void {
-    document.removeEventListener('pointerdown', this.outside, true);
+    this.stopPresses?.();
     window.removeEventListener('resize', this.dismiss);
     window.removeEventListener('scroll', this.dismiss, true);
   }

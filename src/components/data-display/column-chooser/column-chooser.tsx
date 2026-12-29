@@ -10,6 +10,8 @@ import type { ChooserColumn } from './column-chooser.types';
 import type { ButtonShow, MenuAlign } from '../../../shared/setting-types';
 import { textOf } from '../../../shared/language/language';
 import { fieldChecked } from '../../../shared/event-target';
+import { watchPresses } from '../../../shared/outside-press';
+import type { PressPath } from '../../../shared/outside-press';
 
 let nextId = 0;
 
@@ -75,18 +77,20 @@ export class CfColumnChooser {
   private readonly uid = `cf-column-chooser-${++nextId}`;
   private placedFor = '';
 
-  private readonly outside = (event: Event): void => {
-    if (this.open && !event.composedPath().includes(this.host)) {
+  private stopPresses?: () => void;
+
+  private readonly outside = (path: PressPath): void => {
+    if (this.open && !path.includes(this.host)) {
       this.open = false;
     }
   };
 
   connectedCallback(): void {
-    document.addEventListener('pointerdown', this.outside, true);
+    this.stopPresses = watchPresses(this.outside);
   }
 
   disconnectedCallback(): void {
-    document.removeEventListener('pointerdown', this.outside, true);
+    this.stopPresses?.();
   }
 
   componentWillRender(): void {

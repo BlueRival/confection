@@ -12,6 +12,8 @@ import type { ActiveStart, ComboEntry, ComboFilter, ComboOption } from './combob
 import { textOf } from '../language/language';
 import type { NativeControl } from '../field';
 import { fieldText } from '../event-target';
+import { watchPresses } from '../outside-press';
+import type { PressPath } from '../outside-press';
 
 export abstract class CfComboboxBase extends CfTextControl {
   /** The choices, as a list. */
@@ -59,19 +61,21 @@ export abstract class CfComboboxBase extends CfTextControl {
   private request = 0;
   private timer = 0;
 
-  private readonly outsidePointer = (event: Event): void => {
-    if (this.open && !event.composedPath().includes(this.host)) {
+  private stopPresses?: () => void;
+
+  private readonly outsidePointer = (path: PressPath): void => {
+    if (this.open && !path.includes(this.host)) {
       this.dismiss();
     }
   };
 
   override connectedCallback(): void {
     super.connectedCallback();
-    document.addEventListener('pointerdown', this.outsidePointer, true);
+    this.stopPresses = watchPresses(this.outsidePointer);
   }
 
   disconnectedCallback(): void {
-    document.removeEventListener('pointerdown', this.outsidePointer, true);
+    this.stopPresses?.();
     clearTimeout(this.timer);
   }
 
