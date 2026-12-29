@@ -1,3 +1,10 @@
+## 0.36.1 - 2026-12-29
+
+- Fixed: a press inside a frame of the page (an embedded page, a map, a video) now closes an open popup: color picker, date pickers, select, lists with a text field, menus, popover, column chooser, floating button group and navigation bars.
+- Fixed: in the brand builder, a press on the samples or on the page around the builder closes the color popup.
+- Fixed: `cf-color-picker` keeps its hue when the page writes back the color that the picker shows. In the brand builder, a color no longer changes its hue when it is dragged through gray or black.
+- Fixed: a brand whose main color is a gray, black or white gets plain grays. Before, its page backgrounds, lines and text had a pink tint.
+
 ## 0.36.0 - 2026-12-29
 
 - Changed: there is one icon set, and the icons follow the brand. Their line thickness follows `shape.lines`, and their line ends and corners follow `shape.corners`. The setting `type.iconStyle` is removed. To upgrade: delete `type.iconStyle` from the brand file; set `shape.lines` and `shape.corners` to change how the icons are drawn.
