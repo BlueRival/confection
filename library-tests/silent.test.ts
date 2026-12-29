@@ -1,8 +1,8 @@
 // The browsers of the tests make no sound, and what plays in them goes on as it does for a reader.
 import type { Browser, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { melody } from '../src/shared/sample-melody.ts';
 import { ENGINE_NAMES, launch } from './engines.ts';
+import { serveMelody } from './sound.ts';
 
 describe.each(ENGINE_NAMES)('a sound in %s', (engine) => {
   let browser: Browser;
@@ -12,7 +12,7 @@ describe.each(ENGINE_NAMES)('a sound in %s', (engine) => {
   beforeAll(async () => {
     browser = await launch(engine);
     page = await browser.newPage();
-    await page.setContent(`<audio controls src="${melody([262, 294, 330, 349])}"></audio><button>Play</button>`);
+    await page.setContent(`<audio controls src="${await serveMelody(page, [262, 294, 330, 349])}"></audio><button>Play</button>`);
     await page.evaluate(() => {
       const one = document.querySelector('audio');
       let start = 0;
