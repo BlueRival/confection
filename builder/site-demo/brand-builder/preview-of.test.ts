@@ -10,7 +10,7 @@ import type { Brand } from './brand-file.ts';
 import { textAt, valueAt, withValue } from './brand-file.ts';
 import { FONT_USES, fontGroups, fontsOf, withFont } from './fonts.ts';
 import type { FontUse } from './fonts.ts';
-import { madeWith } from './made-colors.ts';
+import { madeColors, madeWith } from './made-colors.ts';
 import type { Mode } from './made-colors.ts';
 import { NEW_BRAND } from './new-brand.ts';
 import type { Preview, PreviewResult } from './preview-of.ts';
@@ -126,6 +126,24 @@ describe('a preview', () => {
     const brand = withValue(NEW_BRAND, 'color.seeds', { from: 'logo', logo: 'logo.svg' });
     expect(problems(previewOf(brand))).toEqual(['color.seeds.logo']);
     expect(shown(previewOf(brand, () => [{ hex: '#AA2233', share: 1 }])).palette.light['primary']).toBe('#AA2233');
+  });
+});
+
+/** The warnings that the builder shows for a brand file that the visitor has not changed. */
+const warningsOf = (brand: Brand): readonly string[] =>
+  MODES.flatMap((mode) => madeColors({ brand, began: brand }, mode, shown(previewOf(brand)).palette[mode]).flatMap(({ clash }) => clash ?? []));
+
+describe('the warnings of the builder for a theme as it is', () => {
+  it.each(themes)('%s: none is about a fill that the theme leaves to confection', (_name, brand) => {
+    const made = PALETTE_COLORS.filter((name) => ['accent', 'success', 'warning', 'error', 'info'].includes(name)).filter((name) =>
+      MODES.every((mode) => valueAt(brand, `color.palette.${mode}.${name}`) === undefined),
+    );
+    const text = warningsOf(brand).join(' ').toLowerCase();
+    expect(made.filter((name) => text.includes(`${name} messages`) || text.includes(`${name} buttons`))).toEqual([]);
+  });
+
+  it('are none for a white page that a brand file states with nothing else', () => {
+    expect(warningsOf({ color: { palette: { light: { page: '#FFFFFF' } } } })).toEqual([]);
   });
 });
 

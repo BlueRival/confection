@@ -552,9 +552,11 @@ function buildMode(mode: Mode, entries: readonly Entry[], ctx: Context): Record<
 
 // The smallest contrast of a shape that a person has to see, against what is beside it.
 const MIN_SHAPE = 3;
-// The smallest contrast a filled action has against the page, so that its shape shows. The dark theme asks for more, because a dark
-// brand color on the dark page is hard to see, and the theme has light grades to offer in its place.
-const MIN_FILL = { light: 1.2, dark: 3 };
+/**
+ * The smallest contrast a filled action has against the page, so that its shape shows. The dark theme asks for more, because a dark
+ * brand color on the dark page is hard to see, and the theme has light grades to offer in its place.
+ */
+export const MIN_FILL = { light: 1.2, dark: 3 } as const;
 const FIRST_STATE = { light: 'darker', dark: 'lighter' } as const;
 const PRIMARY_GRADES = { light: [60, 70, 80], dark: [30, 20, 40] } as const;
 

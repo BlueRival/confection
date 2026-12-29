@@ -29,7 +29,11 @@ const fresh = (brand: Brand) => ({ brand, began: {} });
 const one = (brand: Brand, name: string, colors = palette) => madeColors(fresh(brand), 'light', colors).find((color) => color.name === name);
 
 const withMade = madeWith(() => palette, {});
-const ALL: ReadonlySet<string> = new Set(PALETTE_COLORS);
+// The palette of light pages, with every color stated, and set by the visitor.
+const ALL = { mode: 'light', stated: new Set<string>(PALETTE_COLORS), yours: new Set<string>(PALETTE_COLORS) } as const;
+/** The warning about one color of a brand file that the visitor has not changed. */
+const clashOn = (brand: Brand, colors: Readonly<Record<string, string>>, name: string, mode: 'light' | 'dark' = 'light') =>
+  madeColors({ brand, began: brand }, mode, colors).find((color) => color.name === name)?.clash;
 
 describe('the colors that confection makes', () => {
   it('are listed with a name for each, in the order of the brand file', () => {
@@ -161,5 +165,50 @@ describe('a color of the brand file that the visitor started with', () => {
     const from = madeWith(() => palette, both);
     const own = from(both, { mode: 'light', name: 'onPrimary' }, '#FFEEEE');
     expect(from(own, { mode: 'light', name: 'onPrimary' }, undefined)).toEqual(both);
+  });
+});
+
+describe('a fill on the page: buttons and the four kinds of messages', () => {
+  // The warning yellow that confection makes has a contrast of 1.7 with a white page. The dark text on it carries it: its shape only has to show.
+  const made = { ...palette, warning: '#E6C13B' };
+  const page: Brand = { color: { palette: { light: { page: '#FFFFFF' } } } };
+
+  it('is held to the contrast that the build itself asks of a fill, so the warning yellow on a white page is not named', () => {
+    expect(madeColors({ brand: page, began: page }, 'light', made).some(({ clash }) => clash !== undefined)).toBe(false);
+    expect(clashesOf(made, { mode: 'light', stated: new Set(['page']), yours: new Set() }).size).toBe(0);
+    const both: Brand = { color: { palette: { light: { page: '#FFFFFF', warning: '#E6C13B', success: '#34C759' } } } };
+    expect(madeColors({ brand: both, began: both }, 'light', { ...made, success: '#34C759' }).some(({ clash }) => clash !== undefined)).toBe(false);
+  });
+
+  it('is named when its shape does not show on the page', () => {
+    const pale: Brand = { color: { palette: { light: { page: '#FFFFFF', warning: '#FFF9E0' } } } };
+    const colors = { ...palette, warning: '#FFF9E0' };
+    expect(clashOn(pale, colors, 'warning')).toBe('Warning messages (#FFF9E0) are hard to see on the page background.');
+    expect(clashOn(pale, colors, 'page')).toBe('Warning messages are hard to see on the page background (#FFFFFF).');
+  });
+
+  it('needs more contrast on dark pages, as the build gives it there', () => {
+    const colors = { ...palette, page: '#121212', surface: '#121212', text: '#FFFFFF', mutedText: '#B8B8B8', outline: '#8F9099', accent: '#3A2F55' };
+    const accent = { accent: '#3A2F55' };
+    expect(clashOn({ color: { palette: { dark: accent } } }, colors, 'accent', 'dark')).toBe(
+      'Accent buttons (#3A2F55) are hard to see on the page background.',
+    );
+    expect(clashOn({ color: { palette: { light: accent } } }, { ...palette, ...accent }, 'accent')).toBeUndefined();
+  });
+
+  it('needs the contrast of a shape when it is a stated color of main buttons or errors, which the focus ring and the border of a field take', () => {
+    const colors = { ...palette, primary: '#F2A33A', onPrimary: '#1A1D22', error: '#FF9A9C' };
+    const own: Brand = { color: { palette: { light: { page: '#FFFFFF', primary: '#F2A33A', onPrimary: '#1A1D22', error: '#FF9A9C' } } } };
+    expect(clashOn(own, colors, 'primary')).toBe('Main buttons (#F2A33A) are hard to see on the page background.');
+    expect(clashOn(own, colors, 'error')).toBe('Error messages (#FF9A9C) are hard to see on the page background.');
+    // Made by confection, the same colors are fills only, and the page is not held to them.
+    expect(madeColors({ brand: page, began: page }, 'light', colors).some(({ clash }) => clash !== undefined)).toBe(false);
+  });
+
+  it('leaves the page background answerable for the text and the field borders on it', () => {
+    const dark: Brand = { color: { palette: { light: { page: '#30343B' } } } };
+    expect(clashOn(dark, { ...made, page: '#30343B' }, 'page')).toBe(
+      'Main text and hints and captions are hard to read on the page background (#30343B). Field borders are hard to see on the page background (#30343B).',
+    );
   });
 });
