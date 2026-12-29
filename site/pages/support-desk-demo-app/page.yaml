@@ -2,7 +2,7 @@ schema: 2
 type: content
 label: 'Small demo app'
 title: 'Support desk app, confection - BlueRival'
-description: 'Try a sample support desk app built with confection. Compare nine themes on one screen, check first reply times and set a wait-time alert.'
+description: 'Try a realistic support desk app built with confection. Compare nine themes on one screen, check first reply times and set a wait-time alert.'
 hero:
-  title: 'Compare nine themes on one support desk screen'
-  lead: "confection is a free, open source tool that builds web app parts you can reuse when the same form needs a new brand's colors. Switch between nine themes on this sample support desk, each with its own colors and fonts, and try the wait-time alert."
+  title: 'Try a realistic support desk app'
+  lead: 'confection is a free, open source tool that builds web app parts to match your brand. This realistic demo app for a customer support team is made of those parts. Use its one screen in any of nine themes.'

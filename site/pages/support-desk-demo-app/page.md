@@ -2,7 +2,7 @@
 
 Your website and app may use different code and need matching buttons. From one brand file, confection builds a component library of over 250 ready-made parts for web apps and pages. They work in JavaScript, Vue, React, Angular, Astro, Ember and SolidJS.
 
-At shift change, a support team lead checks whether waits are getting longer. This screen shows how many tickets are open, how long a first reply takes and how many customers have waited over an hour. Each figure shows the change from the previous period.
+This is a realistic demo app: the screen a support team keeps open during the day. It shows how many tickets are open, how long a first reply takes and how many customers have waited over an hour. Each figure shows the change from the previous period.
 
 Harbor, Orchard, Voltage, Gazette, Lagoon, Android, iOS, Material and Nebular are themes. The app runs the same code in every theme. Only the brand file changes. That file sets the colors, fonts, corners and lines. The data is made up and nothing is saved.
 

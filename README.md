@@ -12,9 +12,9 @@
 
 [Documentation and examples](https://bluerival.com/oss/confection) · [Change log](https://github.com/BlueRival/confection/blob/main/CHANGELOG.md)
 
-You describe a brand once: its colors, fonts, corners and line thickness. confection builds a component library that fits it, and no
-component needs styling of its own. It is for teams that build web applications, sites and emails and want one set of components in their
-brand.
+confection is a command line tool that builds a component library in your brand: ready-made buttons, form fields, tables, charts and other
+parts that developers put together to make web apps, sites and emails. You describe the brand once, with its colors, fonts, corners and line
+thickness, and every part follows it.
 
 - **Over 250 elements:** buttons and form fields up to data tables, charts, emails and slides.
 - **Seven targets:** custom elements for plain HTML, typed wrappers for React, Vue and Angular, components for Ember and SolidJS, and components for Astro that

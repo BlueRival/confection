@@ -1,20 +1,20 @@
 ## Overview {#points}
 
-### One set of styles for every component
+### What confection is
 
-Set your brand colors, fonts, corner radius and line thickness in one file, by hand or in the [brand builder](/oss/confection/brand-builder). When you build the library, confection applies those settings to every component.
+confection builds a component library from your brand settings. A component library is a set of ready-made parts, such as menus, dialogs and charts, that developers put together to make web apps and pages.
 
-### The same components across frameworks
+### What it is for
 
-One package contains the same components for plain JavaScript, Angular, React, Vue, Astro, Ember and SolidJS. We test the components in Chrome, Firefox and Safari's engine.
+You can find a library you like and still have buttons and menus that look out of place in your app. With confection, your team sets the look once and uses the same parts in every app.
 
-### What's in the library
+### How it works
 
-There are over 250 components and layouts. They include forms, tables, charts, diagrams, documents, slides and emails.
+Write your colors, fonts, corner radius and line thickness in a file, or click through the [brand builder](/oss/confection/brand-builder) to make one. Run confection with your file, then install the library in your apps.
 
-### Light and dark themes
+### What you get
 
-You choose your brand colors. Then confection works out the remaining colors for the light and dark themes.
+The library has over 250 components and layouts for plain JavaScript, Vue, React, Angular, Astro, Ember and SolidJS. confection works out the light and dark colors from your brand colors.
 
 [The documentation: how to install confection, set up your brand and use the components](https://github.com/BlueRival/confection#readme)
 
