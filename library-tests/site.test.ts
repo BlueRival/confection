@@ -86,6 +86,16 @@ describe('what the page says', () => {
     expect(paragraphs.filter((text) => text.length > 260)).toEqual([]);
   });
 
+  it('has no opening text of more than 260 characters', () => {
+    const openings = fs.readdirSync(path.join(ROOT, 'site', 'pages')).flatMap((page) => {
+      const file = path.join(ROOT, 'site', 'pages', page, 'page.yaml');
+      const [, text] = fs.existsSync(file) ? (/^ +lead: (.*)$/mu.exec(read(file)) ?? []) : [];
+      return text === undefined ? [] : [text.replaceAll(/^'|'$/gu, '').replaceAll("''", "'")];
+    });
+    expect(openings.length).toBeGreaterThan(4);
+    expect(openings.filter((text) => text.length > 260)).toEqual([]);
+  });
+
   it('gives a true number of components and layouts wherever it names one, and the README the same', () => {
     const pages = fs
       .readdirSync(path.join(ROOT, 'site', 'pages'), { recursive: true, encoding: 'utf8' })
