@@ -2,64 +2,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { STOCK_FOLDER } from '../../../pipeline/stock-folder.ts';
-import { NEW_BRAND } from '../color-source.ts';
 import { textOf } from '../brand-file.ts';
-import { fontsOf } from '../options.ts';
-import type { Preview, PreviewResult } from '../preview-of.ts';
-import { BrandBuilder, STARTS } from './builder.ts';
-import type { Setup } from './builder.ts';
+import { NEW_BRAND } from '../new-brand.ts';
+import { STARTS } from './builder.ts';
 import { find } from './dom.ts';
+import { button, enter, fileText, HARBOR, labeled, openBuilder, PAGES, press, previewOf, setPages, themeFile } from './test-page.ts';
+import type { Pages } from './test-page.ts';
 
-const PAGES = path.resolve(import.meta.dirname, '..', '..', '..', '..', 'site', 'pages');
-const HARBOR = '{"name":"Harbor","color":{"seeds":{"from":"keys","keys":[{"hex":"#0B2545"}]}}}';
-const PREVIEW: Preview = {
-  css: ':root{}',
-  icons: '.icon{}',
-  formats: 'us',
-  mode: 'light',
-  families: [{ name: 'blue', hex: '#2557D6' }],
-  colors: {
-    light: {
-      main: [{ name: 'Blue', hex: '#2557D6', uses: ['Main brand color', 'Main buttons'] }],
-      used: [{ name: 'Blue 30', hex: '#7DA6FF', uses: ['Links'] }],
-      others: [{ name: 'Blue 20', hex: '#A9C6FF', uses: [] }],
-    },
-    dark: { main: [{ name: 'Blue 20', hex: '#A9C6FF', uses: ['Main buttons'] }], used: [], others: [] },
-  },
-  fonts: { headings: 'Aleo', body: 'Inter', plain: 'Fira Code' },
-  strips: { second: [], main: ['#E8EEFF', '#2557D6'], grays: ['#F2F2F4', '#5A5E63'] },
-  ways: {},
-  palette: { light: { primary: '#2557D6' }, dark: { primary: '#8FB0FF', accent: '' } },
-};
-
-const previewOf = vi.fn<Setup['previewOf']>();
-const themeFile = vi.fn<Setup['themeFile']>();
-let samples: Document;
-let app: Document;
-let leaving: EventTarget;
-const open = async (theme = ''): Promise<void> => {
-  await new BrandBuilder({
-    previewOf,
-    themeFile,
-    samples,
-    app,
-    leaving,
-    theme,
-    store: sessionStorage,
-    fonts: fontsOf(fs.readFileSync(path.join(STOCK_FOLDER, 'fonts.json'), 'utf8')),
-  }).open();
-};
-const choose = async (theme: string): Promise<void> => {
-  Object.assign(find('cf-select#start'), { value: theme }).dispatchEvent(new Event('change'));
-  await vi.runAllTimersAsync();
-};
-const name = async (text: string): Promise<void> => {
-  const field = [...document.querySelectorAll('cf-text-input')].find((one) => Reflect.get(one, 'label') === 'Brand name');
-  Object.assign(field ?? {}, { value: text });
-  field?.dispatchEvent(new Event('input'));
-  await vi.runAllTimersAsync();
-};
+let pages: Pages;
+const choose = async (theme: string): Promise<void> => enter(find('cf-select#start'), theme, 'change');
+const name = async (text: string): Promise<void> => enter(labeled('cf-text-input', 'Brand name'), text);
 const openFile = async (text: string): Promise<void> => {
   const field = find('#file');
   Object.defineProperty(field, 'files', { value: [new File([text], 'brand.json')], configurable: true });
@@ -67,56 +19,43 @@ const openFile = async (text: string): Promise<void> => {
   await vi.runAllTimersAsync();
 };
 /** Whether the browser asks when the visitor leaves the page. */
-const asks = (): boolean => !leaving.dispatchEvent(new Event('beforeunload', { cancelable: true }));
-const file = (): string => find('#code').textContent;
+const asks = (): boolean => !pages.leaving.dispatchEvent(new Event('beforeunload', { cancelable: true }));
+const confirm = async (): Promise<void> => {
+  find('#replace').dispatchEvent(new Event('cf-confirm'));
+  await vi.runAllTimersAsync();
+};
 
 beforeEach(async () => {
   vi.useFakeTimers();
-  sessionStorage.clear();
-  document.body.innerHTML = fs
-    .readFileSync(path.join(PAGES, 'brand-builder', 'public', 'builder.html'), 'utf8')
-    .replace(/^.*<body>|<\/body>.*$|<iframe.*?<\/iframe>/gsu, '');
-  [samples, app] = [document.implementation.createHTMLDocument(), document.implementation.createHTMLDocument()];
-  for (const page of [samples, app]) {
-    page.head.innerHTML = '<style id="theme"></style><style id="icons"></style>';
-  }
-  samples.body.innerHTML = fs
-    .readFileSync(path.join(PAGES, 'brand-builder', 'public', 'samples.html'), 'utf8')
-    .replace(/^.*(?=<section class="brand")|(?<=<\/section>).*$/gsu, '');
-  previewOf.mockReset().mockReturnValue({ preview: PREVIEW } satisfies PreviewResult);
-  themeFile.mockReset().mockResolvedValue(HARBOR);
-  leaving = new EventTarget();
-  await open();
+  pages = setPages();
+  await openBuilder(pages);
 });
 afterEach(() => vi.useRealTimers());
 
 describe('the brand builder', () => {
   it('starts with a new brand, its preview and its file', () => {
-    expect(file()).toBe(textOf(NEW_BRAND));
-    for (const page of [samples, app]) {
-      expect(find('#theme', page).textContent).toBe(':root{}');
+    expect(fileText()).toBe(textOf(NEW_BRAND));
+    for (const page of [pages.samples, pages.app]) {
+      expect(find('#theme', page).textContent).toBe(':root{--name:My brand}');
+      expect(find('#icons', page).textContent).toBe('.icon{}');
       expect(page.documentElement.dataset).toMatchObject({ formats: 'us', theme: 'light' });
     }
-    expect(find('#command').textContent).toBe('npx confection build my-brand.json');
+    expect(find('#problems').hidden).toBe(true);
   });
 
-  it('shows the brand in the samples: its colors in the mode on show, and the names of its fonts', () => {
-    const colors = (): string => find('#brand-colors', samples).textContent;
-    expect(colors()).toBe('Blue#2557D6Main brand color, Main buttons');
-    expect(find('#brand-shades', samples).textContent).toBe('Blue 20#A9C6FF');
-    expect(find('#brand-more', samples).textContent).toBe('Blue 30#7DA6FFLinks');
-    expect(find('#brand-more-count', samples).textContent).toBe('2');
-    expect(['headings', 'body', 'plain'].map((use) => find(`#brand-font-${use}`, samples).textContent)).toEqual(['Aleo', 'Inter', 'Fira Code']);
-    find('.brand__more', samples).setAttribute('open', '');
-    Object.assign(find('#mode'), { value: 'dark' }).dispatchEvent(new Event('change'));
-    expect(colors()).toBe('Blue 20#A9C6FFMain buttons');
-    expect(find('.brand__more', samples).hasAttribute('open')).toBe(true);
+  it('names the fonts of the brand in the samples', () => {
+    expect(['headings', 'body', 'plain'].map((use) => find(`#brand-font-${use}`, pages.samples).textContent)).toEqual([
+      'Atkinson Hyperlegible Next',
+      'Atkinson Hyperlegible Next',
+      'Atkinson Hyperlegible Mono',
+    ]);
   });
 
   it('starts with the theme of the address', async () => {
-    await open('harbor');
+    pages = setPages();
+    await openBuilder(pages, 'harbor');
     expect(themeFile).toHaveBeenCalledExactlyOnceWith('harbor');
-    expect(file()).toContain('"name": "Harbor"');
+    expect(fileText()).toContain('"name": "Harbor"');
   });
 
   it('offers every theme of the website', () => {
@@ -125,35 +64,37 @@ describe('the brand builder', () => {
     expect(offered.toSorted()).toEqual(files.toSorted());
   });
 
-  it('follows a change, and keeps it for a reload', async () => {
-    await name('Lake');
-    expect(file()).toContain('"name": "Lake"');
-    await open();
-    expect(file()).toContain('"name": "Lake"');
+  it('follows a change after a short wait, and keeps it for a reload', async () => {
+    Object.assign(labeled('cf-text-input', 'Brand name'), { value: 'Lake' }).dispatchEvent(new Event('input'));
+    expect(fileText()).toContain('"name": "My brand"');
+    await vi.runAllTimersAsync();
+    expect(fileText()).toContain('"name": "Lake"');
+    expect(find('#theme', pages.app).textContent).toBe(':root{--name:Lake}');
+    await openBuilder(pages);
+    expect(fileText()).toContain('"name": "Lake"');
   });
 
   it('asks before it replaces changes, and not before', async () => {
     await choose('harbor');
-    expect(file()).toContain('"name": "Harbor"');
+    expect(fileText()).toContain('"name": "Harbor"');
     await name('Lake');
     await choose('new');
     expect(find('#replace')).toMatchObject({ open: true });
     find('#replace').dispatchEvent(new Event('cf-cancel'));
     expect(find('cf-select#start')).toMatchObject({ value: 'harbor' });
-    expect(file()).toContain('"name": "Lake"');
+    expect(fileText()).toContain('"name": "Lake"');
     await choose('new');
-    find('#replace').dispatchEvent(new Event('cf-confirm'));
-    await vi.runAllTimersAsync();
-    expect(file()).toBe(textOf(NEW_BRAND));
+    await confirm();
+    expect(fileText()).toBe(textOf(NEW_BRAND));
   });
 
   it('opens a brand file, and says why one does not open', async () => {
     await openFile('{');
-    expect(find('#problems').hidden).toBe(false);
-    expect(file()).toBe(textOf(NEW_BRAND));
+    expect(find('#problems')).toMatchObject({ hidden: false, heading: 'The brand file did not open' });
+    expect(fileText()).toBe(textOf(NEW_BRAND));
     await openFile(HARBOR);
     expect(find('#problems').hidden).toBe(true);
-    expect(file()).toContain('"name": "Harbor"');
+    expect(fileText()).toContain('"name": "Harbor"');
     expect(find('cf-select#start')).toMatchObject({ value: '' });
   });
 
@@ -164,40 +105,31 @@ describe('the brand builder', () => {
     expect(find('cf-select#start')).toMatchObject({ value: 'new' });
   });
 
-  it('keeps the last preview while a setting is wrong, and says where', async () => {
-    previewOf.mockReturnValue({ problems: [{ path: 'shape.corners', message: 'too round' }] });
+  it('shows the rest of a brand file when one setting is wrong, and names the setting', async () => {
+    previewOf.mockImplementation((brand) =>
+      'shape' in brand ? { problems: [{ path: 'shape.corners', message: 'must be one of 0, 2, 4' }] } : { preview: { ...PREVIEW_OF_REST } },
+    );
+    await openFile('{"name":"Lake","shape":{"corners":5}}');
+    expect(find('#theme', pages.samples).textContent).toBe('rest');
+    expect(find('#problem-list').textContent).toBe('shape.corners: must be one of 0, 2, 4');
+    expect(find('#problems')).toMatchObject({ hidden: false, heading: 'Preview skipped invalid settings' });
+    expect(fileText()).toContain('"corners": 5');
+  });
+
+  it('keeps the last preview when a brand file cannot be shown at all', async () => {
+    previewOf.mockReturnValue({ problems: [{ path: '', message: 'the stock is broken' }] });
     await name('Lake');
-    expect(find('#theme', samples).textContent).toBe(':root{}');
-    expect(find('#problem-list').textContent).toBe('Shapes, Corner roundness (px): too round');
-  });
-
-  it('asks for the logo when the colors come from one, and shows no fault', async () => {
-    const calls = previewOf.mock.calls.length;
-    await openFile(JSON.stringify({ name: 'Lake', color: { seeds: { from: 'logo', logo: './lake.svg' } } }));
-    expect(find('#problems')).toMatchObject({ hidden: false, variant: 'info', heading: 'Choose your logo to see its colors' });
-    expect(previewOf.mock.calls.length).toBe(calls);
-    await choose('harbor');
-    expect(find('#problems').hidden).toBe(true);
-  });
-
-  it('scrolls the samples to the subject of the chosen tab', () => {
-    const view = samples.documentElement;
-    Object.defineProperty(samples, 'scrollingElement', { value: view, configurable: true });
-    vi.spyOn(find('#samples-shapes', samples), 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 700, 10, 10));
-    const tabs = [...document.querySelectorAll('cf-tabs')].find((one) => Reflect.get(one, 'label') === 'Brand settings');
-    Object.assign(tabs ?? {}, { selected: 3 });
-    tabs?.dispatchEvent(new Event('cf-tab-change'));
-    expect(view.scrollTop).toBe(676);
+    expect(find('#theme', pages.samples).textContent).toBe(':root{--name:My brand}');
+    expect(find('#problem-list').textContent).toBe('the stock is broken');
   });
 
   it('keeps the mode that the visitor chose until another brand file opens', async () => {
     Object.assign(find('#mode'), { value: 'dark' }).dispatchEvent(new Event('change'));
     await name('Lake');
-    expect(app.documentElement.dataset['theme']).toBe('dark');
+    expect(pages.app.documentElement.dataset['theme']).toBe('dark');
     await choose('harbor');
-    find('#replace').dispatchEvent(new Event('cf-confirm'));
-    await vi.runAllTimersAsync();
-    expect(app.documentElement.dataset['theme']).toBe('light');
+    await confirm();
+    expect(pages.app.documentElement.dataset['theme']).toBe('light');
   });
 
   it('has the browser ask before the page is left with changes that are in no file', async () => {
@@ -205,13 +137,51 @@ describe('the brand builder', () => {
     expect(asks()).toBe(false);
     await name('Lake');
     expect(asks()).toBe(true);
-    find('#download').click();
+    await press(find('#download'));
     expect(asks()).toBe(false);
   });
 
-  it('downloads the brand file under the name of the brand', () => {
+  it('downloads the brand file under the name of the brand, from the bar and from the last step', async () => {
     const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
-    find('#download').click();
-    expect(click.mock.contexts).toMatchObject([{ download: 'my-brand.json' }]);
+    await press(find('#download'));
+    await name('Blue River');
+    await press(button('Download brand file', find('#form')));
+    expect(click.mock.contexts).toMatchObject([{ download: 'my-brand.json' }, { download: 'blue-river.json' }]);
+  });
+});
+
+const PREVIEW_OF_REST = {
+  css: 'rest',
+  icons: '',
+  formats: 'us',
+  mode: 'light' as const,
+  fonts: { headings: 'Aleo', body: 'Inter', plain: 'Fira Code' },
+  palette: { light: {}, dark: {} },
+};
+
+const type = async (text: string): Promise<void> => enter(find('cf-textarea'), text);
+
+describe('the brand file as text', () => {
+  it('replaces the brand when it is a brand file', async () => {
+    await type('{"name":"Typed","shape":{"corners":16}}');
+    expect(find('#theme', pages.samples).textContent).toBe(':root{--name:Typed}');
+    expect(labeled('cf-text-input', 'Brand name')).toMatchObject({ value: 'Typed' });
+    expect(find<HTMLInputElement>('input[name="shape.corners"]:checked').value).toBe('16');
+  });
+
+  it('stays as the visitor typed it, until they leave the field', async () => {
+    await type('{"name":"Typed"}');
+    expect(fileText()).toBe('{"name":"Typed"}');
+    find('cf-textarea').dispatchEvent(new Event('change'));
+    await name('Typed again');
+    expect(fileText()).toBe(textOf({ name: 'Typed again' }));
+  });
+
+  it('says that a text is no brand file, and keeps the brand', async () => {
+    await type('{"name":');
+    expect(find('cf-textarea')).toMatchObject({ error: expect.stringContaining('not JSON') });
+    expect(find('#theme', pages.samples).textContent).toBe(':root{--name:My brand}');
+    await type('{"name":"Typed"}');
+    expect(find('cf-textarea')).toMatchObject({ error: '' });
   });
 });

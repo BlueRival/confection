@@ -3,7 +3,7 @@ body {
   background: var(--cf-color-background-canvas);
   color: var(--cf-color-text-primary);
 }
-/* The parts of the brand: colors, fonts, boxes and lines, icons, controls. */
+/* The parts of the brand: fonts, boxes and lines, icons, controls. */
 .brand {
   display: grid;
   gap: 24px;
@@ -30,64 +30,6 @@ body {
   font-weight: var(--cf-type-title-md-font-weight);
   line-height: var(--cf-type-title-md-line-height);
 }
-.brand__colors {
-  display: grid;
-  gap: 16px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.brand__colors li {
-  display: flex;
-  gap: 12px;
-}
-.brand__color {
-  flex: none;
-  block-size: 56px;
-  inline-size: 56px;
-  border: var(--cf-border-width-thin) solid var(--cf-color-border-default);
-  border-radius: var(--cf-radius-control);
-}
-.brand__words {
-  display: flex;
-  flex-direction: column;
-  min-inline-size: 0;
-}
-.brand__name {
-  font-weight: 600;
-}
-.brand__more > summary {
-  inline-size: fit-content;
-  cursor: pointer;
-  font-weight: 600;
-}
-.brand__more[open] .brand__closed,
-.brand__more:not([open]) .brand__open {
-  display: none;
-}
-.brand__more > .brand__colors {
-  margin-block: 16px 24px;
-}
-.brand__more > .brand__use {
-  margin-block: 4px 12px;
-}
-.brand__colors--small {
-  gap: 8px;
-  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
-}
-.brand__colors--small li {
-  gap: 8px;
-  align-items: center;
-}
-.brand__colors--small .brand__color {
-  block-size: 32px;
-  inline-size: 32px;
-}
-.brand__colors--small .brand__name {
-  font-weight: inherit;
-}
-.brand__hex,
 .brand__use {
   color: var(--cf-color-text-secondary);
 }
@@ -210,4 +152,47 @@ body {
   gap: 12px;
   align-items: center;
   grid-template-columns: 8.5rem 1fr;
+}
+/* One corner of a button, enlarged, because a small corner is hard to judge at its own size. */
+.brand__corner {
+  inline-size: 9rem;
+  block-size: 96px;
+  border-start-start-radius: calc(var(--cf-radius-action) * 4);
+  background: var(--cf-color-action-primary-background);
+}
+.brand__heavy {
+  border-block-start: var(--cf-border-width-heavy) solid var(--cf-color-border-strong);
+}
+/* The three heights of a shadow, each on the kind of box that has it. */
+.brand__shadows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  padding-block: 12px 32px;
+}
+.brand__shadow {
+  display: grid;
+  place-items: center;
+  inline-size: 6.5rem;
+  block-size: 60px;
+  border: var(--cf-border-width-thin) solid var(--cf-color-border-container);
+  border-radius: var(--cf-radius-container);
+  background: var(--cf-color-background-surface-raised);
+}
+.brand__shadow--card {
+  box-shadow: var(--cf-elevation-1);
+}
+.brand__shadow--menu {
+  border-radius: var(--cf-radius-overlay);
+  box-shadow: var(--cf-elevation-3);
+}
+.brand__shadow--dialog {
+  border-radius: var(--cf-radius-overlay);
+  box-shadow: var(--cf-elevation-4);
+}
+.brand__tracks {
+  display: grid;
+  gap: 16px 24px;
+  align-items: center;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
 }

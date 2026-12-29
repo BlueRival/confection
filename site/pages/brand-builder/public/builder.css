@@ -1,12 +1,16 @@
+/* The tool has its own plain look: a dark bar, a white panel with the step, and a gray mat around the window that shows the brand. The colors of the
+   brand appear only inside that window. */
 html,
 body {
   block-size: 100%;
   margin: 0;
 }
 body {
-  background: var(--cf-color-background-canvas);
+  background: var(--cf-color-background-surface-sunken);
   color: var(--cf-color-text-primary);
   font-family: var(--cf-font-body-family, sans-serif);
+  font-size: 0.9375rem;
+  line-height: 1.45;
 }
 [hidden] {
   display: none !important;
@@ -16,175 +20,586 @@ body {
   flex-direction: column;
   block-size: 100%;
 }
-.builder__title {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  margin: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
 .builder__wait {
   margin: 0;
   padding: 24px;
 }
+
+/* The bar */
 .builder__bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 12px 16px;
   align-items: end;
-  padding: 12px 16px;
+  padding: 12px 20px;
+  background: var(--cf-color-background-canvas);
+  color: var(--cf-color-text-primary);
+}
+.builder__title {
+  align-self: center;
+  margin: 0 16px 0 0;
+  font-size: 1.125rem;
+  font-weight: 700;
 }
 .builder__bar cf-select {
-  flex: 1 1 12rem;
-  max-inline-size: 20rem;
+  flex: 0 1 15rem;
 }
-.builder__split {
-  flex: 1;
-  min-block-size: 0;
+.builder__bar-end {
+  margin-inline-start: auto;
 }
-.builder__result .builder__bar {
-  padding: 0 0 12px;
+
+/* The steps */
+.builder__steps {
+  padding: 0 20px;
+  border-block-end: 1px solid var(--cf-color-border-default);
+  background: var(--cf-color-background-surface);
 }
-.builder__form {
-  container-type: inline-size;
-}
-.builder__form,
-.builder__result {
-  box-sizing: border-box;
-  block-size: 100%;
-  overflow: auto;
-  padding: 0 16px 16px;
-}
-.builder__result {
+.builder__step-list {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-  container-type: size;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.builder__fields {
+.builder__step-list > li {
   display: flex;
-  flex-direction: column;
-  gap: 16px;
-  align-items: stretch;
+  align-items: center;
+  gap: 8px;
 }
-.builder__fields > cf-button {
-  align-self: start;
+.builder__step-list > li + li::before {
+  inline-size: 28px;
+  block-size: 2px;
+  background: var(--cf-color-border-strong);
+  content: "";
 }
-.builder__item {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 12px;
-  border: var(--cf-border-width-thin, 1px) solid var(--cf-color-border-container);
-  border-radius: var(--cf-radius-container, 4px);
-}
-.builder__item-head {
+.builder__step {
   display: flex;
   gap: 8px;
   align-items: center;
-  justify-content: space-between;
-}
-.builder__steps {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  align-items: start;
-}
-.builder__label {
+  padding: 12px 6px;
+  border: 0;
+  border-block-end: 3px solid transparent;
+  background: none;
+  color: var(--cf-color-text-secondary);
+  font: inherit;
   font-weight: 600;
+  cursor: pointer;
 }
-.builder__hint {
-  margin: 0;
-  color: var(--cf-color-text-secondary);
+.builder__step:hover {
+  color: var(--cf-color-text-primary);
 }
-.builder__caption {
-  margin: 0;
-  color: var(--cf-color-text-secondary);
-  font-size: 0.875rem;
+.builder__step:focus-visible,
+.builder__made:focus-visible,
+.builder__warn:focus-visible {
+  outline: 2px solid var(--cf-color-border-focus);
+  outline-offset: 2px;
 }
-.builder__intro {
-  margin: 0;
-}
-.builder__panel {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding-block: 8px;
-}
-.builder__section {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.builder__section > h2 {
-  margin: 0;
-}
-.builder__explained {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.builder__help {
-  position: absolute;
-  inset-block-start: -8px;
-  inset-inline-end: 0;
-}
-.builder__strip {
-  display: flex;
-  block-size: 24px;
-  overflow: hidden;
-  border: 1px solid var(--cf-color-border-container);
-  border-radius: 4px;
-}
-.builder__strip > span {
-  flex: 1;
-}
-.builder__strip-block {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.builder__color-fields {
+.builder__step-number {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto;
-  gap: 12px;
-  /* The two inputs stand on one line, however long the hints above them are. */
-  align-items: end;
+  box-sizing: border-box;
+  inline-size: 26px;
+  block-size: 26px;
+  place-items: center;
+  border: 2px solid var(--cf-color-border-strong);
+  border-radius: 50%;
+  font-size: 0.8125rem;
 }
-.builder__color-fields > cf-button {
-  margin-block-end: 4px;
+.builder__step--done .builder__step-number {
+  border: 0;
+  color: var(--cf-color-text-primary);
+}
+.builder__step[aria-current] {
+  border-block-end-color: var(--cf-color-text-primary);
+  color: var(--cf-color-text-primary);
+}
+.builder__step[aria-current] .builder__step-number {
+  border-color: var(--cf-color-background-inverse);
+  background: var(--cf-color-background-inverse);
+  color: var(--cf-color-text-inverse);
+}
+
+/* The step on the left, the brand on the right */
+.builder__work {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(20rem, 32.5rem) minmax(0, 1fr);
+  min-block-size: 0;
+}
+.builder__form {
+  box-sizing: border-box;
+  overflow: auto;
+  padding: 24px 24px 32px;
+  border-inline-end: 1px solid var(--cf-color-border-default);
+  background: var(--cf-color-background-surface);
+}
+.builder__panel,
+.builder__step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.builder__step-body {
+  gap: 20px;
+}
+.builder__question {
+  margin: 0;
+  scroll-margin-block-start: 24px;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+.builder__question:focus {
+  outline: none;
+}
+.builder__subtitle {
+  margin: 12px 0 0;
+  padding-block-start: 20px;
+  border-block-start: 1px solid var(--cf-color-border-default);
+  font-size: 1.0625rem;
+}
+.builder__hint,
+.builder__note {
+  margin: 0;
+  color: var(--cf-color-text-secondary);
+}
+.builder__subtitle + .builder__hint {
+  margin-block-start: -12px;
+}
+.builder__note {
+  padding: 10px 12px;
+  border-inline-start: 4px solid var(--cf-color-border-strong);
+  background: var(--cf-color-background-surface-subtle);
+  color: var(--cf-color-text-primary);
+}
+.builder__block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.builder__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.builder__foot {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  margin-block-start: 12px;
+  padding-block-start: 20px;
+  border-block-start: 1px solid var(--cf-color-border-default);
 }
 .builder__list {
   margin: 0;
   padding-inline-start: 20px;
 }
+
+/* The colors of the visitor */
+.builder__colors {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.builder__color {
+  display: flex;
+  gap: 8px;
+  align-items: end;
+  padding: 12px;
+  border: 1px solid var(--cf-color-border-default);
+  border-radius: 8px;
+  background: var(--cf-color-background-surface-subtle);
+}
+.builder__color > cf-color-picker {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+/* The colors that confection makes */
+.builder__made-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.builder__legend {
+  margin: 0;
+  padding: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.builder__made-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.25rem, 1fr));
+  gap: 12px 8px;
+  /* The editor of a color takes a row of its own, and the boxes after it fill the row before it. */
+  grid-auto-flow: dense;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.builder__made-item {
+  position: relative;
+}
+.builder__made {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  text-align: start;
+  cursor: pointer;
+}
+.builder__made-color {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 40px;
+  border: 1px solid var(--cf-color-border-strong);
+  border-radius: 6px;
+}
+.builder__made[aria-pressed="true"] .builder__made-color {
+  outline: 2px solid var(--cf-color-text-primary);
+  outline-offset: 2px;
+}
+/* The mark of a color that the visitor set: a pencil on a white disc, in the corner of the box. */
+.builder__made-mark {
+  display: none;
+  box-sizing: border-box;
+  inline-size: 20px;
+  block-size: 20px;
+  place-items: center;
+  border: 1px solid #1a1d22;
+  border-radius: 50%;
+  background: #fff;
+  color: #1a1d22;
+}
+.builder__made-mark > .cf-icon {
+  inline-size: 12px;
+  block-size: 12px;
+}
+.builder__made-color > .builder__made-mark {
+  position: absolute;
+  inset-block-end: 4px;
+  inset-inline-end: 4px;
+}
+.builder__made--changed .builder__made-mark,
+.builder__key > .builder__made-mark {
+  display: inline-grid;
+}
+/* The warning of a color that may not work with the others. */
+.builder__warn {
+  display: inline-grid;
+  inline-size: 20px;
+  block-size: 20px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #1a1d22;
+  border-radius: 50%;
+  background: #ffd23f;
+  color: #1a1d22;
+  font: 700 0.8125rem/1 sans-serif;
+  cursor: pointer;
+}
+.builder__warn-tip {
+  position: absolute;
+  inset-block-start: -8px;
+  inset-inline-start: -6px;
+}
+.builder__key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  font-size: 0.8125rem;
+}
+.builder__warn--key {
+  cursor: default;
+}
+.builder__editor {
+  display: flex;
+  flex-direction: column;
+  grid-column: 1 / -1;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--cf-color-border-strong);
+  border-radius: 8px;
+  background: var(--cf-color-background-surface-subtle);
+}
+.builder__clash {
+  margin: 0;
+  padding: 8px 10px;
+  border-inline-start: 4px solid #1a1d22;
+  background: #ffd23f;
+  color: #1a1d22;
+}
+
+/* The fonts */
+.builder__font {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.builder__font-sample {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--cf-color-border-default);
+  border-radius: 8px;
+  background: var(--cf-color-background-surface-subtle);
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+/* A choice of shape, as a picture */
+.builder__tiles {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.builder__tiles > .builder__legend {
+  margin-block-end: 8px;
+}
+.builder__tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.25rem, 1fr));
+  gap: 8px;
+}
+.builder__tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  padding: 14px 6px 10px;
+  border: 1px solid var(--cf-color-border-strong);
+  border-radius: 8px;
+  background: var(--cf-color-background-surface);
+  font-size: 0.8125rem;
+  text-align: center;
+  cursor: pointer;
+}
+.builder__tile:hover {
+  background: var(--cf-color-background-surface-subtle);
+}
+.builder__tile-input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.builder__tile:has(:checked) {
+  border-color: var(--cf-color-text-primary);
+  background: var(--cf-color-background-surface-subtle);
+  box-shadow: inset 0 0 0 1px var(--cf-color-text-primary);
+  font-weight: 700;
+}
+.builder__tile:has(:checked)::after {
+  position: absolute;
+  inset-block-start: -8px;
+  inset-inline-end: -8px;
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: 50%;
+  background: var(--cf-color-background-inverse)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 20px no-repeat;
+  content: "";
+}
+.builder__tile:has(:focus-visible) {
+  outline: 2px solid var(--cf-color-border-focus);
+  outline-offset: 2px;
+}
+.builder__pic {
+  box-sizing: border-box;
+  inline-size: 56px;
+  block-size: 40px;
+  border: 2px solid var(--cf-color-text-secondary);
+  background: var(--cf-color-background-surface);
+}
+.builder__pic[data-shape="lines"] {
+  border-radius: 4px;
+}
+.builder__pic[data-value="fine"] {
+  border-width: 1px;
+  border-inline-start-width: 2px;
+}
+.builder__pic[data-value="regular"] {
+  border-width: 1px;
+  border-inline-start-width: 4px;
+}
+.builder__pic[data-value="strong"] {
+  border-width: 2px;
+  border-inline-start-width: 6px;
+}
+.builder__pic[data-shape="elevation"] {
+  border-width: 1px;
+  border-color: var(--cf-color-border-default);
+  border-radius: 4px;
+}
+.builder__pic[data-value="soft"] {
+  box-shadow: 0 2px 6px rgb(26 29 34 / 0.28);
+}
+.builder__pic[data-value="layered"] {
+  box-shadow:
+    0 10px 16px rgb(26 29 34 / 0.34),
+    0 2px 4px rgb(26 29 34 / 0.3);
+}
+
+/* The last step */
+.builder__next {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding-inline-start: 20px;
+}
+.builder__next cf-code-block {
+  display: block;
+  margin-block-start: 8px;
+}
+
+/* The brand, in its window */
+.builder__result {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding: 20px;
+}
+.builder__window {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-block-size: 0;
+  overflow: hidden;
+  border: 1px solid var(--cf-color-border-strong);
+  border-radius: 10px;
+  background: var(--cf-color-background-surface);
+  box-shadow: 0 6px 20px rgb(26 29 34 / 0.14);
+  container-type: size;
+}
+.builder__window-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px 8px 16px;
+  border-block-end: 1px solid var(--cf-color-border-default);
+  background: var(--cf-color-background-surface-subtle);
+}
+.builder__window-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.builder__views {
+  display: block;
+  padding-inline: 12px;
+}
 .builder__preview {
   display: block;
   box-sizing: border-box;
   inline-size: 100%;
-  block-size: calc(100cqb - 10rem);
-  min-block-size: 20rem;
-  border: 1px solid var(--cf-color-border-container);
+  block-size: calc(100cqb - 7.75rem);
+  min-block-size: 18rem;
+  border: 1px solid var(--cf-color-border-default);
 }
-@container (max-width: 26rem) {
-  .builder__color-fields {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-  .builder__color-fields > cf-select {
-    grid-row: 2;
-  }
+.builder__preview--file {
+  overflow: auto;
+  padding: 12px;
+  border: 0;
 }
-@media (max-width: 52rem) {
-  .builder__bar {
-    gap: 8px;
+
+@media (max-width: 56rem) {
+  html,
+  body,
+  .builder {
+    block-size: auto;
   }
-  .builder__bar cf-select {
-    flex-basis: 100%;
-    max-inline-size: none;
+  .builder__work {
+    display: flex;
+    flex-direction: column;
+  }
+  /* The brand stays in view above the step while the step scrolls, so a choice and what it does are seen together. */
+  .builder__result {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    order: -1;
+    padding: 8px;
+    background: var(--cf-color-background-surface-sunken);
+  }
+  .builder__window {
+    container-type: normal;
+  }
+  .builder__window-head {
+    padding: 4px 8px 4px 12px;
+  }
+  /* The room that the brand takes above the step. */
+  .builder__question {
+    scroll-margin-block-start: 22.5rem;
+  }
+  .builder__title {
+    margin: 0;
+    font-size: 1rem;
+    white-space: nowrap;
   }
   .builder__preview {
-    min-block-size: 24rem;
+    block-size: 13rem;
+    min-block-size: 0;
+  }
+  .builder__form {
+    padding: 20px 16px 28px;
+    border-inline-end: 0;
+    border-block-start: 1px solid var(--cf-color-border-default);
+  }
+  .builder__bar {
+    padding: 12px 16px;
+  }
+  .builder__bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+  }
+  .builder__bar-end {
+    grid-area: 1 / 2;
+    margin-inline-start: 0;
+  }
+  .builder__steps {
+    padding: 0 8px;
+  }
+  .builder__step-list {
+    gap: 2px;
+    justify-content: space-between;
+  }
+  .builder__step-list > li {
+    gap: 2px;
+  }
+  .builder__step-list > li + li::before {
+    inline-size: 8px;
+  }
+  .builder__step {
+    gap: 4px;
+    padding-inline: 2px;
+    font-size: 0.8125rem;
+  }
+  .builder__step-number {
+    inline-size: 22px;
+    block-size: 22px;
   }
 }

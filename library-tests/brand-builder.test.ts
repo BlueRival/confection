@@ -1,9 +1,11 @@
-// The brand builder of the website in each engine: a visitor customizes a theme, sees the change in the sample components, and downloads the brand file.
+// The brand builder of the website in each engine: a visitor answers its four steps, sees each choice in the sample components, and downloads the brand file.
 import fs from 'node:fs';
 import path from 'node:path';
 import { build } from 'esbuild';
-import type { Browser, Page } from 'playwright';
+import type { Browser, FrameLocator, Locator, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { contrast } from '../builder/lib/engines/color.ts';
+import { SHAPES } from '../builder/site-demo/brand-builder/shapes.ts';
 import { stockTextOf } from '../builder/site-demo/brand-builder/stock-text.ts';
 import { ENGINE_NAMES, launch } from './engines.ts';
 
@@ -19,8 +21,26 @@ const TYPES: Readonly<Record<string, string>> = {
   '.json': 'application/json',
   '.woff2': 'font/woff2',
 };
-// The page of the website around the builder: its frame, and the address with the theme.
-const AROUND = `<!doctype html><style>iframe{width:1300px;height:850px}</style><iframe src="${ADDRESS}"></iframe>`;
+// The page of the website around the builder: its frame, and the address with the theme. The page at /phone has the width of a phone.
+const around = (width: number): string =>
+  `<!doctype html><style>iframe{width:${width}px;height:850px;border:0}</style><iframe src="${ADDRESS}"></iframe>`;
+const WIDTHS: Readonly<Record<string, number>> = { '/': 1300, '/phone': 390 };
+/** Two pictures differ for a person when at least this many values of their points differ by more than a sixteenth of the whole range. */
+const SEEN = 250;
+/** The least contrast of text in the tool itself, WCAG 2.2 AA. */
+const FOR_TEXT = 4.5;
+/** The texts of the tool whose contrast is measured, each against the first background behind it: those of the first step, and those of the step of shapes. */
+const TEXTS = [
+  '.builder__title',
+  '.builder__step',
+  '.builder__question',
+  '.builder__legend',
+  '.builder__made-label',
+  '.builder__clash',
+  '.builder__warn',
+  '.builder__window-title',
+];
+const SHAPE_TEXTS = ['.builder__question', '.builder__tiles legend', '.builder__tile-label'];
 
 // The website serves a page without .html at its end.
 function fileOf(pathname: string): string {
@@ -46,19 +66,74 @@ describe('the files of the brand builder', () => {
   });
 });
 
+/** A short number for the stylesheet of the brand in the samples, which changes when the brand does. */
+const sheetOf = (samples: FrameLocator): Promise<number> =>
+  samples.locator('#theme').evaluate((style) => {
+    let sum = 0;
+    for (const letter of style.textContent) {
+      sum = (sum * 31 + letter.charCodeAt(0)) % 2147483647;
+    }
+    return sum;
+  });
+
+/** How many points of two pictures differ clearly. The page decodes them, so no library is needed for it. */
+const differing = (page: Page, pictures: readonly string[]): Promise<number> =>
+  page.evaluate(async (pair) => {
+    const points: Uint8ClampedArray[] = [];
+    for (const picture of pair) {
+      const bytes = Uint8Array.from(atob(picture), (letter) => letter.charCodeAt(0));
+      const bitmap = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+      const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
+      context?.drawImage(bitmap, 0, 0);
+      points.push(context?.getImageData(0, 0, bitmap.width, bitmap.height).data ?? new Uint8ClampedArray());
+    }
+    const [first = new Uint8ClampedArray(), second = new Uint8ClampedArray()] = points;
+    let count = first.length === second.length ? 0 : first.length;
+    for (let at = 0; at < Math.min(first.length, second.length); at += 1) {
+      count += Math.abs((first[at] ?? 0) - (second[at] ?? 0)) > 16 ? 1 : 0;
+    }
+    return count;
+  }, pictures);
+
+const hexOf = (color: string): string =>
+  `#${(color.match(/\d+/gu) ?? [])
+    .slice(0, 3)
+    .map((part) => Number(part).toString(16).padStart(2, '0'))
+    .join('')}`;
+
+/** The color of a text and the first background behind it, as the browser draws them. */
+const colorsOf = (text: Locator): Promise<readonly string[]> =>
+  text.evaluate((element) => {
+    const behind: string[] = [];
+    for (let at: Element | null = element; at !== null; at = at.parentElement) {
+      behind.push(getComputedStyle(at).backgroundColor);
+    }
+    return [getComputedStyle(element).color, behind.find((color) => !color.endsWith(', 0)') && color !== 'transparent') ?? 'rgb(255, 255, 255)'];
+  });
+
 describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => {
   let browser: Browser;
   let page: Page;
+  let builder: FrameLocator;
+  let samples: FrameLocator;
   const faults: string[] = [];
+  const step = (id: string): Locator => builder.locator(`#step-${id}`);
+  const light = (): Locator => builder.getByRole('region', { name: 'Light pages' });
+  const open = async (text: string): Promise<void> => {
+    await builder.locator('#file').setInputFiles({ name: 'lake.json', mimeType: 'application/json', buffer: Buffer.from(text) });
+  };
 
   beforeAll(async () => {
     browser = await launch(engine);
     page = await browser.newPage({ viewport: { width: 1350, height: 900 } });
+    builder = page.frameLocator('iframe');
+    samples = builder.frameLocator('#samples');
     page.on('pageerror', ({ message }) => faults.push(message));
     await page.route('**/*', (route) => {
       const { pathname } = new URL(route.request().url());
-      if (pathname === '/') {
-        return route.fulfill({ contentType: 'text/html', body: AROUND });
+      const width = WIDTHS[pathname];
+      if (width !== undefined) {
+        return route.fulfill({ contentType: 'text/html', body: around(width) });
       }
       const file = fileOf(pathname);
       if (!fs.existsSync(file)) {
@@ -70,30 +145,31 @@ describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => 
   });
   afterAll(() => browser.close());
 
-  it('customizes the theme of the address and downloads its brand file', async () => {
+  /** Checks that each of the texts is on show and has the contrast that text needs. */
+  const readable = async (texts: readonly string[]): Promise<void> => {
+    for (const text of texts) {
+      const shown = builder.locator(`${text}:visible`);
+      const pairs = await Promise.all(Array.from({ length: await shown.count() }, (_, index) => colorsOf(shown.nth(index))));
+      expect(pairs.length, text).toBeGreaterThan(0);
+      expect(Math.min(...pairs.map(([front = '', back = '']) => contrast(hexOf(front), hexOf(back)))), text).toBeGreaterThanOrEqual(FOR_TEXT);
+    }
+  };
+
+  it('changes the main color of the theme of the address and downloads its brand file', async () => {
     await page.goto(`${ORIGIN}/?theme=harbor`);
-    const builder = page.frameLocator('iframe');
-    const button = builder.frameLocator('#samples').getByRole('button', { name: 'Main button' });
+    const button = samples.getByRole('button', { name: 'Main button' });
     const look = (): Promise<string> =>
       button.evaluate((one) => {
         const { backgroundImage, fontFamily } = getComputedStyle(one);
         return `${/rgb\([^)]*\)/u.exec(backgroundImage)?.[0] ?? ''} ${fontFamily.split(',')[0] ?? ''}`;
       });
     await expect.poll(look).toBe('rgb(11, 37, 69) Inter');
-    const bottoms = await Promise.all(
-      [builder.getByRole('textbox', { name: 'Color 1', exact: true }), builder.getByRole('combobox', { name: 'What is color 1 for?' })].map(
-        async (field) => {
-          const box = await field.first().boundingBox();
-          return (box?.y ?? 0) + (box?.height ?? 0);
-        },
-      ),
-    );
-    expect(Math.abs((bottoms[0] ?? 0) - (bottoms[1] ?? 0))).toBeLessThan(8);
-    await builder.getByRole('textbox', { name: 'Color 1', exact: true }).first().fill('#7A1F5C');
+    await builder.getByRole('textbox', { name: 'Main color', exact: true }).fill('#7A1F5C');
     await expect.poll(look).toBe('rgb(122, 31, 92) Inter');
     await builder.getByRole('radio', { name: 'Dark' }).click();
     await expect.poll(look).not.toBe('rgb(122, 31, 92) Inter');
-    const [file] = await Promise.all([page.waitForEvent('download'), builder.getByRole('button', { name: 'Download brand file' }).click()]);
+    const bar = builder.getByRole('banner').getByRole('button', { name: 'Download brand file' });
+    const [file] = await Promise.all([page.waitForEvent('download'), bar.click()]);
     expect(file.suggestedFilename()).toBe('harbor.json');
     expect(JSON.parse(fs.readFileSync(await file.path(), 'utf8'))).toMatchObject({
       color: { seeds: { keys: [{ hex: '#7A1F5C' }, { hex: '#B8860B' }] } },
@@ -101,19 +177,56 @@ describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => 
     expect(faults).toEqual([]);
   });
 
-  it('shows the samples of the brand, and each font of a list in its own letters', async () => {
-    const builder = page.frameLocator('iframe');
-    const samples = builder.frameLocator('#samples');
+  it('sets a color that confection made, is warned when it does not work with the others, and lets confection make it again', async () => {
+    await page.goto(`${ORIGIN}/`);
+    const heading = samples.locator('#samples-fonts');
+    const ink = (): Promise<string> => heading.evaluate((one) => getComputedStyle(one).color);
+    const made = await ink();
+    await light()
+      .getByRole('button', { name: /^Main text, #/u })
+      .click();
+    await light().getByRole('textbox', { name: 'Main text, light pages' }).fill('#C9CED6');
+    await expect.poll(ink).toBe('rgb(201, 206, 214)');
+    expect(await light().getByRole('button', { name: 'Main text, #C9CED6, you changed this color' }).locator('.builder__made-mark').isVisible()).toBe(
+      true,
+    );
+    const warning = light().getByRole('button', { name: 'Main text: hard-to-see text or borders' });
+    await warning.hover();
+    // The tooltip of the library gives its text to the button as its description while it is open.
+    await expect
+      .poll(() => light().locator('cf-tooltip[open] button').getAttribute('aria-description'))
+      .toContain('Main text (#C9CED6) is hard to read on the page background');
+    expect(await light().locator('.builder__warn:visible').count()).toBe(1);
+    await light().getByRole('button', { name: 'Restore suggested color' }).click();
+    await expect.poll(ink).toBe(made);
+    await light().getByRole('button', { name: 'Close color editor' }).click();
+    expect(await warning.isVisible()).toBe(false);
+    expect(await light().locator('.builder__made--changed').count()).toBe(0);
+    expect(faults).toEqual([]);
+  });
+
+  it('has text that can be read in the tool itself', async () => {
+    await light()
+      .getByRole('button', { name: /^Main text, #/u })
+      .click();
+    await light().getByRole('textbox', { name: 'Main text, light pages' }).fill('#C9CED6');
+    await light().locator('.builder__warn:visible').waitFor();
+    await readable(TEXTS);
+    await light().getByRole('button', { name: 'Restore suggested color' }).click();
+    await light().getByRole('button', { name: 'Close color editor' }).click();
+  });
+
+  it('chooses a font from a list that shows each font in its own letters', async () => {
     const loaded = (): Promise<string[]> =>
       builder
         .locator('body')
         .evaluate(() => [...document.fonts].filter(({ status }) => status === 'loaded').map(({ family }) => family.replaceAll('"', '')));
     expect(await loaded()).not.toContain('Aleo');
-    await builder.getByRole('tab', { name: 'Fonts' }).click();
+    await builder.getByRole('navigation', { name: 'Steps' }).getByRole('button', { name: 'Fonts' }).click();
     const top = (): Promise<number> => samples.locator('#samples-fonts').evaluate((heading) => Math.round(heading.getBoundingClientRect().top));
     // A scrolled page stands at a whole pixel, and the heading may not: the engines round it differently.
     await expect.poll(async () => Math.abs((await top()) - 24)).toBeLessThanOrEqual(1);
-    await builder.getByRole('combobox', { name: 'Heading font', exact: true }).click();
+    await step('fonts').getByRole('combobox', { name: 'Heading font', exact: true }).click();
     const aleo = builder.getByRole('option', { name: 'Aleo' });
     expect(
       await aleo
@@ -122,6 +235,8 @@ describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => 
         .evaluate((label) => getComputedStyle(label).fontFamily),
     ).toMatch(/^"?Aleo"?,/u);
     await expect.poll(loaded).toContain('Aleo');
+    // Headings may have a font of one width, text may not, and code has no other.
+    expect(await builder.getByRole('option', { name: 'Fira Code' }).count()).toBe(1);
     await aleo.click();
     await expect.poll(() => samples.locator('#brand-font-headings').textContent()).toBe('Aleo');
     expect(
@@ -130,35 +245,88 @@ describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => 
         .first()
         .evaluate((sample) => getComputedStyle(sample).fontFamily),
     ).toMatch(/^"?Aleo"?,/u);
-    expect(await samples.locator('#brand-colors li').count()).toBeGreaterThanOrEqual(4);
-    expect(await samples.locator('#brand-colors li').count()).toBeLessThanOrEqual(6);
-    expect(await samples.locator('#brand-more').isVisible()).toBe(false);
-    await samples.getByText(/^Show \d+ more colors$/u).click();
-    expect(await samples.locator('#brand-more').isVisible()).toBe(true);
-    expect(await samples.getByText('Show only the main colors').isVisible()).toBe(true);
-    const codes = await samples.locator('.brand__hex').allTextContents();
-    expect(codes.length).toBeGreaterThan(50);
-    expect(new Set(codes).size).toBe(codes.length);
-    const drawn = await samples.locator('.brand__icons .cf-icon').evaluateAll((icons) => icons.map((icon) => getComputedStyle(icon).maskImage));
-    expect(drawn.filter((mask) => mask.startsWith('url(')).length).toBe(20);
-    await builder.getByRole('tab', { name: 'Preview app' }).click();
+    await step('fonts').getByRole('combobox', { name: 'Text font', exact: true }).click();
+    await builder.getByRole('option', { name: 'Inter', exact: true }).waitFor();
+    expect(await builder.getByRole('option', { name: 'Fira Code' }).count()).toBe(0);
+    await page.keyboard.press('Escape');
+    expect(faults).toEqual([]);
+  });
+
+  it.each(SHAPES)('sees each choice of $label in the samples', async ({ label, choices, unset }) => {
+    await builder.getByRole('navigation', { name: 'Steps' }).getByRole('button', { name: 'Shape' }).click();
+    const part = samples.locator('.brand__part', { has: samples.locator('#samples-shapes') });
+    const pictures: string[] = [];
+    // The choice of a new brand comes last, so that every choice changes the brand and the brand ends as it began.
+    const ordered = [...choices.filter(({ value }) => value !== unset), ...choices.filter(({ value }) => value === unset)];
+    for (const choice of ordered) {
+      const before = await sheetOf(samples);
+      await step('shapes').getByRole('group', { name: label }).getByRole('radio', { name: choice.label, exact: true }).click();
+      await expect.poll(() => sheetOf(samples), { message: choice.label }).not.toBe(before);
+      pictures.push(engine === 'chromium' ? (await part.screenshot({ animations: 'disabled' })).toString('base64') : '');
+    }
+    expect(pictures).toHaveLength(choices.length);
+    // Pictures are compared in one engine: the stylesheet above differs in all three, and the three draw it the same way.
+    const pairs = engine === 'chromium' ? pictures.map((picture, index) => [picture, pictures.at(index - 1) ?? '']) : [];
+    const counts: number[] = [];
+    for (const pair of pairs) {
+      counts.push(await differing(page, pair));
+    }
+    expect(Math.min(SEEN + 1, ...counts), label).toBeGreaterThan(SEEN);
+    expect(faults).toEqual([]);
+  });
+
+  it('chooses a shape with the keyboard, and reads the words of the choices', async () => {
+    const chosen = step('shapes').locator('input[name="shape.corners"]:checked');
+    await chosen.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => chosen.inputValue()).toBe('8');
+    await page.keyboard.press('ArrowLeft');
+    await expect.poll(() => chosen.inputValue()).toBe('4');
+    await readable(SHAPE_TEXTS);
+  });
+
+  it('names the brand in the last step, and reads there how to build the library', async () => {
+    await step('shapes').getByRole('button', { name: 'Next: Download' }).click();
+    await step('download').getByRole('textbox', { name: 'Brand name' }).fill('Blue River');
+    await expect.poll(() => step('download').locator('cf-code-block').textContent()).toBe('npx confection build blue-river.json');
+    const [file] = await Promise.all([page.waitForEvent('download'), step('download').getByRole('button', { name: 'Download brand file' }).click()]);
+    expect(file.suggestedFilename()).toBe('blue-river.json');
+    expect(JSON.parse(fs.readFileSync(await file.path(), 'utf8'))).toMatchObject({ name: 'Blue River', type: { headings: { family: 'Aleo' } } });
+    await builder.getByRole('tab', { name: 'Sample app' }).click();
     await builder.frameLocator('#preview').getByRole('button', { name: 'New order' }).waitFor({ state: 'visible' });
     expect(faults).toEqual([]);
   });
 
-  it('opens a brand file, and hears what is wrong with one', async () => {
-    const builder = page.frameLocator('iframe');
-    const open = async (text: string): Promise<void> => {
-      await builder.locator('#file').setInputFiles({ name: 'lake.json', mimeType: 'application/json', buffer: Buffer.from(text) });
-    };
-    await open('{"name":"Lake","shape":{"corners":5}}');
-    await builder.getByRole('button', { name: 'Replace brand' }).click();
+  it('opens a brand file, shows it without a setting that is wrong, and names that setting', async () => {
+    await open('{"name":"Lake","color":{"seeds":{"from":"keys","keys":[{"hex":"#7A1F5C"}]}},"shape":{"corners":5}}');
+    // The brand was downloaded in the step before, so nothing is lost and the builder does not ask.
     const problem = builder.locator('#problems');
     await problem.waitFor({ state: 'visible' });
-    expect(await problem.innerText()).toContain('Corner roundness (px)');
+    expect(await problem.innerText()).toContain('shape.corners');
+    await builder.getByRole('tab', { name: 'Samples' }).click();
+    const button = samples.getByRole('button', { name: 'Main button' });
+    await expect.poll(() => button.evaluate((one) => getComputedStyle(one).backgroundImage)).toContain('rgb(122, 31, 92)');
     await open('{"name":"Lake","shape":{"corners":8}}');
     await problem.waitFor({ state: 'hidden' });
     await builder.getByRole('tab', { name: 'Brand file' }).click();
-    await expect.poll(() => builder.locator('cf-code-block#code').textContent()).toContain('"corners": 8');
+    await expect.poll(() => builder.getByRole('textbox', { name: 'Brand file' }).inputValue()).toContain('"corners": 8');
+    expect(faults).toEqual([]);
+  });
+
+  it('fits a phone: nothing is cut off, and the brand stays in view above the step', async () => {
+    await page.goto(`${ORIGIN}/phone`);
+    await builder.locator('#builder:not([hidden])').waitFor();
+    const [wide, room] = await builder.locator('html').evaluate((root) => [root.scrollWidth, root.clientWidth]);
+    expect(wide).toBeLessThanOrEqual(room ?? 0);
+    const boxes = await Promise.all(['.builder__result', '.builder__question:visible'].map((part) => builder.locator(part).first().boundingBox()));
+    expect((boxes[0]?.y ?? 0) + (boxes[0]?.height ?? 0)).toBeLessThanOrEqual(boxes[1]?.y ?? 0);
+    await builder.getByRole('navigation', { name: 'Steps' }).getByRole('button', { name: 'Shape' }).click();
+    await step('shapes').getByRole('radio', { name: 'Thick', exact: true }).click();
+    const [result, tile] = await Promise.all(
+      ['.builder__result', '#step-shapes .builder__tile:has(input:checked) >> nth=1'].map((part) => builder.locator(part).first().boundingBox()),
+    );
+    expect(result?.y).toBeGreaterThanOrEqual(0);
+    expect((result?.y ?? 0) + (result?.height ?? 0)).toBeLessThanOrEqual(tile?.y ?? 0);
+    expect(faults).toEqual([]);
   });
 });

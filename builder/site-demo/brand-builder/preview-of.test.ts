@@ -1,16 +1,23 @@
 // The previews of the brand builder: each is the theme that a build makes, in the names of the library that is on the page.
+// Every choice of the form is given to the build here, so that none of them makes a brand file that the build refuses.
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { missingProperties } from '../../builders/prefix/in-built-names.ts';
+import { PALETTE_COLORS } from '../../config/names.ts';
 import { STOCK_FOLDER } from '../../pipeline/stock-folder.ts';
 import type { Brand } from './brand-file.ts';
-import { valueAt, withValue } from './brand-file.ts';
-import { NEW_BRAND, settled, sourceOf, withSource } from './color-source.ts';
-import { COLOR_SOURCES } from './field-types.ts';
+import { textAt, valueAt, withValue } from './brand-file.ts';
+import { FONT_USES, fontGroups, fontsOf, withFont } from './fonts.ts';
+import type { FontUse } from './fonts.ts';
+import { madeWith } from './made-colors.ts';
+import type { Mode } from './made-colors.ts';
+import { NEW_BRAND } from './new-brand.ts';
 import type { Preview, PreviewResult } from './preview-of.ts';
 import { previewsWith } from './preview-of.ts';
+import { SHAPES } from './shapes.ts';
 import { stockTextOf } from './stock-text.ts';
+import { asMain, MOST_COLORS, withColorAt, withColors, withNextColor, withoutColor } from './your-colors.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..', '..');
 const BRANDS = path.join(ROOT, 'site', 'pages', 'overview', 'public', 'brands');
@@ -25,33 +32,43 @@ const shown = (result: PreviewResult): Preview => {
   }
   return result.preview;
 };
-const problems = (result: PreviewResult) => ('problems' in result ? result.problems.map(({ path: setting }) => setting) : []);
+const problems = (result: PreviewResult): readonly string[] => ('problems' in result ? result.problems.map(({ path: setting }) => setting) : []);
 const built = shown(previewOf({}));
+const withMade = madeWith((brand, mode) => shown(previewOf(brand)).palette[mode]);
+const fresh = shown(previewOf(NEW_BRAND));
 
-const fontsWith = (place: string, family: string) => shown(previewOf(withValue(NEW_BRAND, place, family))).fonts;
+const MODES: readonly Mode[] = ['light', 'dark'];
+const fonts = fontsOf(fs.readFileSync(path.join(STOCK_FOLDER, 'fonts.json'), 'utf8'));
+const offered = (use: FontUse): readonly string[] => fontGroups(fonts, use).flatMap(({ options }) => options.map(({ value }) => value));
+const at = (list: readonly string[], index: number): string => list[index % list.length] ?? '';
+
+/** A color for each setting of the palette that differs from the one confection makes, so that a test sees that it is used. */
+const OWN = Object.fromEntries(PALETTE_COLORS.map((name, index) => [name, `#${(0x102030 + index * 0x0b0d11).toString(16).toUpperCase()}`]));
+const withAllMade = (brand: Brand): Brand =>
+  MODES.flatMap((mode) => PALETTE_COLORS.map((name) => ({ mode, name }))).reduce((held, place) => withMade(held, place, OWN[place.name]), brand);
+
+/** The brand file after every kind of choice of the form: one more color as the main one, other fonts, other shapes, and every color set by hand. */
+function afterTheForm(brand: Brand, { fonts: families }: Preview): Brand {
+  const colored = asMain(withNextColor(brand), 1);
+  const lettered = FONT_USES.reduce((held, use) => withFont(held, [use, at(offered(use), 3)], families), colored);
+  const shaped = SHAPES.reduce((held, { path: setting, choices, number }) => {
+    const value = choices.at(-1)?.value ?? '';
+    return withValue(held, setting, number ? Number(value) : value);
+  }, lettered);
+  return withAllMade(shaped);
+}
 
 describe('a preview', () => {
   it.each(themes)('of %s sets every custom property of the library on the page', (_name, brand) => {
-    const { css, icons, families, palette } = shown(previewOf(brand));
+    const { css, icons, palette } = shown(previewOf(brand));
     expect(missingProperties(css, built.css)).toEqual([]);
     expect(icons).toContain('.cf-icon-search ');
-    expect(families.map(({ hex }) => hex)).toEqual(Array.from({ length: 8 }, () => expect.stringMatching(/^#[0-9A-F]{6}$/u)));
     expect(Object.entries(palette.light).filter(([name, hex]) => hex === '' && name !== 'accent')).toEqual([]);
   });
 
-  it.each([
-    ['#111111', 'charcoal'],
-    ['#8A8A8A', 'silver'],
-    ['#F4F4F4', 'pearl'],
-    ['#C8102E', 'red'],
-  ])('names the family of the main color %s %s', (color, name) => {
-    const brand = withValue(NEW_BRAND, 'color.seeds.keys', [{ hex: color }]);
-    expect(shown(previewOf(brand)).families[0]?.name).toBe(name);
-  });
-
   it('names the fonts of the brand, chosen or not', () => {
-    expect(fontsWith('type.headings.family', 'Aleo').headings).toBe('Aleo');
-    expect(fontsWith('type.body.family', 'Inter').body).toBe('Inter');
+    expect(shown(previewOf(withValue(NEW_BRAND, 'type.headings.family', 'Aleo'))).fonts.headings).toBe('Aleo');
+    expect(shown(previewOf(withValue(NEW_BRAND, 'type.body.family', 'Inter'))).fonts.body).toBe('Inter');
     expect(Object.values(built.fonts)).not.toContain('');
   });
 
@@ -60,16 +77,12 @@ describe('a preview', () => {
     expect(shown(previewOf(material)).palette.light).toMatchObject(valueAt(material, 'color.palette.light') as object);
   });
 
-  it.each(themes)('of %s lists each color once, and the primary brand color first', (_name, brand) => {
-    const { colors } = shown(previewOf(brand));
-    for (const { main, used, others } of [colors.light, colors.dark]) {
-      const codes = [...main, ...used, ...others].map(({ hex }) => hex);
-      expect(new Set(codes).size).toBe(codes.length);
-      expect(main[0]?.uses[0]).toBe('Main brand color');
-      expect(main.length).toBeGreaterThanOrEqual(4);
-      expect(main.length).toBeLessThanOrEqual(6);
-      expect([...main, ...used].every(({ uses }) => uses.length > 0)).toBe(true);
+  it('has a color for every setting of the palette, in both modes', () => {
+    for (const mode of MODES) {
+      expect(Object.keys(fresh.palette[mode])).toEqual([...PALETTE_COLORS]);
+      expect(Object.values(fresh.palette[mode]).filter((hex) => !/^#[0-9A-F]{6}$/u.test(hex))).toEqual(['']);
     }
+    expect(fresh.palette.light['accent']).toBe('');
   });
 
   it('has the names of the library whatever prefix the brand gives', () => {
@@ -81,77 +94,64 @@ describe('a preview', () => {
     expect(problems(previewOf(withValue(NEW_BRAND, 'type.body.family', 'Comic')))).toEqual(['type.body.family']);
   });
 
-  it('takes its colors from a logo', () => {
-    const brand = withSource(NEW_BRAND, 'logo', { primary: '#2557D6', families: [] });
+  it('takes its colors from a logo when the brand file says so', () => {
+    const brand = withValue(NEW_BRAND, 'color.seeds', { from: 'logo', logo: 'logo.svg' });
     expect(problems(previewOf(brand))).toEqual(['color.seeds.logo']);
     expect(shown(previewOf(brand, () => [{ hex: '#AA2233', share: 1 }])).palette.light['primary']).toBe('#AA2233');
   });
 });
 
-describe('the way that a brand gives its colors', () => {
-  const { families, palette } = shown(previewOf(NEW_BRAND));
-  const colors = { primary: palette.light['primary'] ?? '', families };
-
-  it.each(COLOR_SOURCES)('changes to %s and keeps the main color', (source) => {
-    const changed = withSource(NEW_BRAND, source, colors);
-    expect(sourceOf(changed)).toBe(source);
-    expect(shown(previewOf(changed, () => [{ hex: colors.primary, share: 1 }])).palette.light['primary']).toBe(colors.primary);
-    expect(sourceOf(withSource(changed, 'keys', colors))).toBe('keys');
+describe('every choice of the form gives a brand file that the build accepts', () => {
+  it('each font of each list, in its use', () => {
+    const lists = FONT_USES.map(offered);
+    const rounds = Math.max(...lists.map(({ length }) => length));
+    expect(lists.map(({ length }) => length)).toEqual([21, 16, 5]);
+    for (let round = 0; round < rounds; round += 1) {
+      const brand = FONT_USES.reduce((held, use, index) => withFont(held, [use, at(lists[index] ?? [], round)], fresh.fonts), NEW_BRAND);
+      expect(shown(previewOf(brand)).fonts).toEqual(valueAtFonts(brand));
+    }
   });
 
-  it('keeps the exact colors that the brand states', () => {
-    const stated = withValue(NEW_BRAND, 'color.palette.light.primary', '#112233');
-    expect(valueAt(withSource(stated, 'exact', colors), 'color')).toEqual({ palette: { light: { primary: '#112233' } } });
-  });
-});
-
-const made = (harmony: string, side?: string) =>
-  shown(
-    previewOf(
-      settled({ color: { seeds: { from: 'keys', keys: [{ hex: '#0B2545' }] }, harmony, ...(side === undefined ? {} : { harmonySide: side }) } }),
-    ),
-  );
-
-describe('a second color that is made up', () => {
-  it('is shown beside the main one, and the buttons use it', () => {
-    const { strips, palette, ways } = made('complementary');
-    expect(strips.second).toHaveLength(2);
-    expect(strips.second[0]).toBe('#0B2545');
-    expect(palette.light['accent']).toMatch(/^#[0-9A-F]{6}$/u);
-    expect(ways['complementary']?.map(({ hex }) => hex)).toEqual([strips.second[1]]);
+  it('a font in a brand file that names no font', () => {
+    const brand = withFont({ name: 'Lake' }, ['headings', 'Aleo'], built.fonts);
+    expect(shown(previewOf(brand)).fonts).toEqual({ ...built.fonts, headings: 'Aleo' });
   });
 
-  it('is one of two when the two ways around the color wheel differ', () => {
-    const [clockwise, counterclockwise] = made('triadic').ways['triadic'] ?? [];
-    expect(made('triadic', 'clockwise').strips.second[1]).toBe(clockwise?.hex);
-    expect(made('triadic', 'counterclockwise').strips.second[1]).toBe(counterclockwise?.hex);
-    expect(clockwise?.name).not.toBe(counterclockwise?.name);
+  it.each(SHAPES)('each choice of $label, and each draws the library differently', ({ path: setting, choices, number }) => {
+    const sheets = choices.map(({ value }) => shown(previewOf(withValue(NEW_BRAND, setting, number ? Number(value) : value))).css);
+    expect(new Set(sheets).size).toBe(choices.length);
   });
 
-  it('is not there when the brand asks for none, and the shades of the brand are', () => {
-    const { strips } = shown(previewOf(NEW_BRAND));
-    expect(strips.second).toEqual([]);
-    expect([strips.main.length, strips.grays.length]).toEqual([11, 11]);
-  });
-});
-
-describe('a brand file with one setting', () => {
-  it('gets what that setting needs beside it', () => {
-    expect(problems(previewOf(settled({ type: { iconStyle: 'round' }, color: { blend: 'none', palette: { light: { page: '#FFFFFF' } } } })))).toEqual(
-      [],
-    );
-    expect(problems(previewOf(settled({ type: { body: { family: 'Inter' } } })))).toEqual([]);
-    expect(settled({})).toHaveProperty('color.seeds');
+  it('as many colors as the form allows, a new main color, a changed one and one fewer', () => {
+    const full = Array.from({ length: MOST_COLORS - 1 }).reduce<Brand>((held) => withNextColor(held), NEW_BRAND);
+    expect(valueAt(full, 'color.seeds.keys')).toHaveLength(MOST_COLORS);
+    expect(shown(previewOf(full)).palette.light['accent']).toMatch(/^#[0-9A-F]{6}$/u);
+    const moved = asMain(full, MOST_COLORS - 1);
+    expect(shown(previewOf(moved)).palette.light['primary']).not.toBe(fresh.palette.light['primary']);
+    expect(problems(previewOf(withoutColor(withColorAt(moved, 2, '#101010'), 0)))).toEqual([]);
   });
 
-  it('keeps the gray family of a list of families in step with its name', () => {
-    const brand = withSource(NEW_BRAND, 'families', { primary: '#2557D6', families: Array.from('abcdefgh', (name) => ({ name, hex: '#2557D6' })) });
-    const renamed = settled(withValue(withValue(brand, 'color.families.7.name', 'stone'), 'color.families.0.name', 'sea'));
-    expect(valueAt(renamed, 'color.neutral')).toEqual({ name: 'stone', tint: 'low', hueFrom: 'sea' });
-    expect(valueAt(settled(withValue(renamed, 'color.neutral.hueFrom', 'b')), 'color.neutral.hueFrom')).toBe('b');
+  it('the colors of a logo, as the colors of the brand', () => {
+    expect(problems(previewOf(withColors(NEW_BRAND, ['#0b5fa5', '#F2A33A', '#FFFFFF'])))).toEqual([]);
   });
 
-  it('stays as it is when nothing is missing', () => {
-    expect(themes.map(([, brand]) => settled(brand))).toEqual(themes.map(([, brand]) => brand));
+  it('every color set by hand, in both modes at once, and the preview uses each exactly', () => {
+    const { palette } = shown(previewOf(withAllMade(NEW_BRAND)));
+    expect(palette).toEqual({ light: OWN, dark: OWN });
+  });
+
+  it.each(PALETTE_COLORS)('the color %s set by hand alone', (name) => {
+    const brand = withMade(NEW_BRAND, { mode: 'light', name }, OWN[name]);
+    expect(shown(previewOf(brand)).palette.light[name]).toBe(OWN[name]);
+    expect(shown(previewOf(withMade(brand, { mode: 'light', name }, undefined))).palette.light).toEqual(fresh.palette.light);
+  });
+
+  it.each(themes)('all kinds of choices on the theme %s', (_name, brand) => {
+    expect(problems(previewOf(afterTheForm(brand, shown(previewOf(brand)))))).toEqual([]);
   });
 });
+
+function valueAtFonts(brand: Brand): Readonly<Record<FontUse, string>> {
+  const family = (use: FontUse): string => textAt(brand, `type.${use}.family`);
+  return { headings: family('headings'), body: family('body'), plain: family('plain') };
+}

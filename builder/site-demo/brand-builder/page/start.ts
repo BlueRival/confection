@@ -1,5 +1,5 @@
 // Starts the brand builder on its page.
-import { fontsOf } from '../options.ts';
+import { fontsOf } from '../fonts.ts';
 import { previewsWith, stockTextSchema } from '../preview-of.ts';
 import { BrandBuilder } from './builder.ts';
 import { find } from './dom.ts';
@@ -31,14 +31,6 @@ async function pageIn(frame: HTMLElement): Promise<Document> {
   }
   return frame.contentDocument;
 }
-
-// In a narrow window the preview stands under the form.
-const narrow = matchMedia('(max-width: 52rem)');
-const turn = (): void => {
-  Reflect.set(find('#split'), 'orientation', narrow.matches ? 'vertical' : 'horizontal');
-};
-narrow.addEventListener('change', turn);
-turn();
 
 const stock = stockTextSchema.parse(JSON.parse(await textAt('library/stock.json')));
 // The page of the website names the theme in its own address. The builder in its frame reads it there.

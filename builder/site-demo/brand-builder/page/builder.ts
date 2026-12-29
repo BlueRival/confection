@@ -1,19 +1,26 @@
-// The brand builder: the form, the preview beside it, and the brand file that a visitor opens and downloads.
-import type { LogoColor } from '../../../lib/engines/logo-colors.ts';
+// The brand builder: one step at a time on the left, the brand as the library draws it on the right, and the brand file that a visitor opens and downloads.
 import type { Problem } from '../../../config/problems.ts';
-import { countAt, fileNameOf, readBrand, textAt, textOf } from '../brand-file.ts';
+import { fileNameOf, readBrand, textOf, withValue } from '../brand-file.ts';
 import type { Brand } from '../brand-file.ts';
-import { changed, NEW_BRAND, settled, sourceOf, withSource } from '../color-source.ts';
 import { draftOf, keepDraft } from '../draft.ts';
-import { colorsOfFile, readerOf } from '../logo-file.ts';
-import type { FontChoice } from '../options.ts';
-import type { TabId } from '../field-types.ts';
+import { withFont } from '../fonts.ts';
+import type { FontChoice } from '../fonts.ts';
+import { colorsOfFile } from '../logo-file.ts';
+import { madeWith } from '../made-colors.ts';
+import type { Mode } from '../made-colors.ts';
+import { NEW_BRAND } from '../new-brand.ts';
 import type { Preview, previewsWith } from '../preview-of.ts';
-import { placeOf, problemsByPath } from '../problem-text.ts';
-import { showBrand } from './brand-sheet.ts';
-import type { Control, View } from './control.ts';
+import { soundPart } from '../sound-part.ts';
+import { asMain, withColorAt, withColors, withNextColor, withoutColor } from '../your-colors.ts';
+import { showFonts } from './brand-sheet.ts';
+import { makeColorsStep } from './colors-step.ts';
+import type { ColorActions } from './colors-step.ts';
 import { find, heldBy, make, setAll } from './dom.ts';
-import { makeForm } from './form.ts';
+import { makeFileView } from './file-view.ts';
+import type { FileView } from './file-view.ts';
+import { makeDownloadStep, makeFontsStep, makeShapeStep } from './other-steps.ts';
+import { makeSteps } from './steps.ts';
+import type { Part } from './view.ts';
 
 /** The preview waits this long, in milliseconds, for the next change. */
 const PAUSE = 100;
@@ -54,15 +61,6 @@ export interface Setup {
   readonly theme: string;
 }
 
-/** What the form shows of the colors that were made. */
-function madeBy(preview: Preview | undefined): Pick<View, 'palette' | 'ways' | 'strips' | 'uses'> {
-  if (preview === undefined) {
-    return { palette: { light: {}, dark: {} }, ways: {}, strips: { second: [], main: [], grays: [] }, uses: new Map() };
-  }
-  const { palette, ways, strips, colors } = preview;
-  return { palette, ways, strips, uses: new Map([...colors.light.main, ...colors.light.used].map(({ hex, uses }) => [hex, uses])) };
-}
-
 function save(brand: Brand): void {
   const address = URL.createObjectURL(new Blob([textOf(brand)], { type: 'application/json' }));
   const link = make('a', { href: address, download: fileNameOf(brand) });
@@ -72,30 +70,44 @@ function save(brand: Brand): void {
 
 /** The room above a heading that the samples scroll to, in pixels. */
 const ROOM_ABOVE = 24;
+const WRONG = 'Preview skipped invalid settings';
 
 export class BrandBuilder {
   private brand: Brand = NEW_BRAND;
   private start = NEW;
   private edited = false;
-  private logo: readonly LogoColor[] = [];
   private preview?: Preview;
   private mode?: string;
   private timer?: ReturnType<typeof setTimeout>;
   private replace: () => void = () => undefined;
   private readonly setup: Setup;
-  private readonly form: Control;
+  private readonly parts: readonly Part[];
+  private readonly file: FileView;
 
   constructor(setup: Setup) {
     this.setup = setup;
-    this.form = makeForm({
-      change: (path, value) => this.edit(changed(this.brand, path, value)),
-      replace: (brand) => this.edit(brand),
-      source: (source) =>
-        this.edit(withSource(this.brand, source, { primary: this.preview?.palette.light['primary'] ?? '', families: this.preview?.families ?? [] })),
-      logo: (file) => void this.readLogo(file),
-      tab: (tab) => this.showSamplesOf(tab),
+    const colors = makeColorsStep(this.colorActions());
+    const fonts = makeFontsStep((use, family) =>
+      this.edit(withFont(this.brand, [use, family], this.preview?.fonts ?? { headings: '', body: '', plain: '' })),
+    );
+    const shape = makeShapeStep(({ path, number }, value) => this.edit(withValue(this.brand, path, number ? Number(value) : value)));
+    const download = makeDownloadStep({
+      name: (name) => this.edit(withValue(this.brand, 'name', name === '' ? undefined : name)),
+      download: () => this.download(),
     });
-    find('#form').append(this.form.element);
+    this.parts = [colors, fonts, shape, download];
+    this.file = makeFileView((brand) => this.edit(brand));
+    find('#file-view').append(this.file.element);
+    makeSteps(
+      [
+        { id: 'colors', label: 'Colors', title: 'Add your brand colors', body: colors.element },
+        { id: 'fonts', label: 'Fonts', title: 'Choose your fonts', body: fonts.element },
+        { id: 'shapes', label: 'Shape', title: 'Corners, lines and shadows', body: shape.element },
+        { id: 'download', label: 'Download', title: 'Name your brand and download it', body: download.element },
+      ],
+      { row: find('#steps'), form: find('#form') },
+      (id) => this.showSamplesOf(id),
+    );
     this.listen();
   }
 
@@ -111,6 +123,17 @@ export class BrandBuilder {
     }
   }
 
+  private colorActions(): ColorActions {
+    return {
+      add: () => this.edit(withNextColor(this.brand)),
+      change: (index, hex) => this.edit(withColorAt(this.brand, index, hex)),
+      remove: (index) => this.edit(withoutColor(this.brand, index)),
+      main: (index) => this.edit(asMain(this.brand, index)),
+      logo: (file) => void this.readLogo(file),
+      made: (place, hex) => this.edit(madeWith((brand, mode) => this.madeFor(brand, mode))(this.brand, place, hex)),
+    };
+  }
+
   private listen(): void {
     const start = find('#start');
     setAll(start, { options: STARTS });
@@ -124,10 +147,7 @@ export class BrandBuilder {
     const file = find('#file');
     find('#open').addEventListener('click', () => file.click());
     file.addEventListener('change', () => void this.openFile(file));
-    find('#download').addEventListener('click', () => {
-      save(this.brand);
-      this.edited = false;
-    });
+    find('#download').addEventListener('click', () => this.download());
     // The browser asks before the page is left, in its own words, while there are changes that are not in a file.
     this.setup.leaving.addEventListener('beforeunload', (event) => {
       if (this.edited) {
@@ -138,6 +158,11 @@ export class BrandBuilder {
     mode.addEventListener('change', () => this.showMode(heldBy(mode).value));
     find('#replace').addEventListener('cf-confirm', () => this.replace());
     find('#replace').addEventListener('cf-cancel', () => setAll(start, { value: this.start }));
+  }
+
+  private download(): void {
+    save(this.brand);
+    this.edited = false;
   }
 
   /** Runs an action that replaces the brand file. When the visitor changed the file, it asks first. */
@@ -186,9 +211,8 @@ export class BrandBuilder {
   private begin(brand: Brand, start: string): void {
     this.start = start;
     this.edited = false;
-    this.logo = [];
     delete this.mode;
-    this.brand = settled(brand);
+    this.brand = brand;
     setAll(find('#start'), { value: start });
     this.draw();
   }
@@ -201,49 +225,40 @@ export class BrandBuilder {
     this.timer = setTimeout(() => this.draw(), PAUSE);
   }
 
+  /** The colors of a logo become the colors of the visitor. The picture stays in the browser. */
   private async readLogo(file: File): Promise<void> {
     try {
-      this.logo = await colorsOfFile(file);
-      this.edit(changed(this.brand, 'color.seeds.logo', `./${file.name}`));
+      const colors = await colorsOfFile(file);
+      this.edit(
+        withColors(
+          this.brand,
+          colors.map(({ hex }) => hex),
+        ),
+      );
     } catch (error) {
-      this.showProblems([{ path: 'color.seeds.logo', message: error instanceof Error ? error.message : 'The picture could not be read.' }]);
+      const message = error instanceof Error ? error.message : 'The picture could not be read.';
+      this.showProblems([{ path: '', message }], 'Cannot read logo colors');
     }
   }
 
-  /** The brand colors in their order: those of the file, or those of the logo. */
-  private colors(): readonly string[] {
-    const count = countAt(this.brand, 'color.seeds.keys');
-    return sourceOf(this.brand) === 'logo'
-      ? this.logo.map(({ hex }) => hex)
-      : Array.from({ length: count }, (_, index) => textAt(this.brand, `color.seeds.keys.${index}.hex`));
+  /** The colors that confection makes for a brand file: those on show for the brand as it is, and those of a new preview for another. */
+  private madeFor(brand: Brand, mode: Mode): Readonly<Record<string, string>> {
+    const preview = brand === this.brand ? this.preview : soundPart(brand, (one) => this.setup.previewOf(one)).preview;
+    return preview?.palette[mode] ?? {};
   }
 
-  /** A brand file names its logo and does not hold it, so the visitor has to choose the picture. That is a next step and no fault. */
-  private waitsForLogo(): boolean {
-    return sourceOf(this.brand) === 'logo' && this.logo.length === 0;
-  }
-
-  /** Makes the theme and shows it. While a setting is wrong or the logo is missing, the last preview stays. */
+  /** Makes the theme and shows it. A setting that is wrong is left out and named, and the rest is shown. */
   private draw(): void {
-    const waits = this.waitsForLogo();
-    const result = waits ? { problems: [] } : this.setup.previewOf(this.brand, readerOf(this.logo));
-    const problems = 'problems' in result ? result.problems : [];
-    if ('preview' in result) {
-      this.showPreview(result.preview);
+    const { preview, problems } = soundPart(this.brand, (brand) => this.setup.previewOf(brand));
+    if (preview !== undefined) {
+      this.showPreview(preview);
     }
     this.showProblems(problems);
-    if (waits) {
-      setAll(find('#problems'), { hidden: false, variant: 'info', heading: 'Choose your logo to see its colors' });
+    const view = { brand: this.brand, fonts: this.setup.fonts, ...(this.preview === undefined ? {} : { preview: this.preview }) };
+    for (const part of this.parts) {
+      part.show(view);
     }
-    this.form.show({
-      brand: this.brand,
-      colors: this.colors(),
-      fonts: this.setup.fonts,
-      problems: problemsByPath(problems),
-      ...madeBy(this.preview),
-    });
-    setAll(find('#code'), { textContent: textOf(this.brand), fileName: fileNameOf(this.brand) });
-    setAll(find('#command'), { textContent: `npx confection build ${fileNameOf(this.brand)}` });
+    this.file.show(this.brand);
   }
 
   private showPreview(preview: Preview): void {
@@ -255,13 +270,14 @@ export class BrandBuilder {
     // The preview follows the mode of the brand file until the visitor chooses one.
     const mode = this.preview?.mode === preview.mode ? (this.mode ?? preview.mode) : preview.mode;
     this.preview = preview;
+    showFonts(this.setup.samples, preview);
     this.showMode(mode);
   }
 
-  /** Scrolls the samples to those of the subject that the visitor works on. The page around them stays where it is. */
-  private showSamplesOf(tab: TabId): void {
+  /** Scrolls the samples to those of the step that the visitor works on. The page around them stays where it is. */
+  private showSamplesOf(step: string): void {
     const { samples } = this.setup;
-    const heading = samples.querySelector(`#samples-${tab}`);
+    const heading = samples.querySelector(`#samples-${step}`);
     const view = samples.scrollingElement;
     if (heading !== null && view !== null) {
       view.scrollTop += heading.getBoundingClientRect().top - ROOM_ABOVE;
@@ -274,14 +290,11 @@ export class BrandBuilder {
       page.documentElement.dataset['theme'] = mode;
     }
     setAll(find('#mode'), { value: mode });
-    if (this.preview !== undefined) {
-      showBrand(this.setup.samples, this.preview, mode);
-    }
   }
 
-  private showProblems(problems: readonly Problem[], heading = 'The preview waits for a correction'): void {
-    const texts = [...problemsByPath(problems)].map(([path, message]) => (path === '' ? message : `${placeOf(path)}: ${message}`));
+  private showProblems(problems: readonly Problem[], heading = WRONG): void {
+    const texts = [...new Set(problems.map(({ path, message }) => (path === '' ? message : `${path}: ${message}`)))];
     find('#problem-list').replaceChildren(...texts.map((text) => make('li', {}, text)));
-    setAll(find('#problems'), { hidden: texts.length === 0, variant: 'error', heading });
+    setAll(find('#problems'), { hidden: texts.length === 0, heading });
   }
 }
