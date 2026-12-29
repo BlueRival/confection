@@ -36,9 +36,9 @@ export interface MadeColor {
   readonly name: string;
   readonly label: string;
   readonly hex: string;
-  /** Whether the visitor set the color. */
+  /** Whether the visitor set the color: the brand file states it, and not as the brand file that they started with does. */
   readonly changed: boolean;
-  /** Why a color that the visitor set may not work with the others. */
+  /** Why a color that the brand file states may not work with the others. */
   readonly clash?: string;
 }
 
@@ -59,6 +59,12 @@ const PAIRS: readonly Pair[] = [
 
 const HEX = /^#[0-9a-f]{6}$/iu;
 
+/** A color of one mode. */
+export interface Place {
+  readonly mode: Mode;
+  readonly name: string;
+}
+
 /** A pair of colors that have too little contrast. */
 interface Clash {
   readonly front: Name;
@@ -76,8 +82,17 @@ const listed = (labels: readonly string[]): string =>
 const within = (name: Name): string => MADE_LABELS[name].toLowerCase();
 const startOf = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
 
-/** One sentence for the pairs of a color that need the same contrast: what is hard to read or to see, on what, with the code of the color that the visitor set. */
-function sentenceOf(name: Name, clashes: readonly Clash[], palette: Readonly<Record<string, string>>): string {
+/** A color that a sentence is about, and whether the visitor set it. */
+interface About {
+  readonly name: Name;
+  readonly yours: boolean;
+}
+
+/**
+ * One sentence for the pairs of a color that need the same contrast: what is hard to read or to see, on what, with the code of the color. Only a
+ * color that the visitor set is called so: that of a theme, or of a file that they opened, is not their doing.
+ */
+function sentenceOf({ name, yours }: About, clashes: readonly Clash[], palette: Readonly<Record<string, string>>): string {
   const [first] = clashes;
   const what = first?.least === FOR_TEXT ? 'hard to read' : 'hard to see';
   if (first?.front === name) {
@@ -87,11 +102,11 @@ function sentenceOf(name: Name, clashes: readonly Clash[], palette: Readonly<Rec
   const fronts = clashes.map(({ front }) => front);
   const [only = name] = fronts;
   const verb = fronts.length === 1 && ONE_THING.has(only) ? 'is' : 'are';
-  return `${startOf(listed(fronts.map(within)))} ${verb} ${what} on the ${within(name)} you set (${palette[name]}).`;
+  return `${startOf(listed(fronts.map(within)))} ${verb} ${what} on the ${within(name)}${yours ? ' you set' : ''} (${palette[name]}).`;
 }
 
-/** What may not work in a palette, by the name of each color that is part of it: one sentence for each kind of pair. */
-export function clashesOf(palette: Readonly<Record<string, string>>): ReadonlyMap<string, readonly string[]> {
+/** What may not work in a palette, by the name of each color that is part of it: one sentence for each kind of pair. `yours` names the colors that the visitor set. */
+export function clashesOf(palette: Readonly<Record<string, string>>, yours: ReadonlySet<string>): ReadonlyMap<string, readonly string[]> {
   const found = PAIRS.map((pair) => clashOf(pair, palette)).filter((clash) => clash !== undefined);
   const names = new Set(found.flatMap(({ front, back }) => [front, back]));
   return new Map(
@@ -100,27 +115,37 @@ export function clashesOf(palette: Readonly<Record<string, string>>): ReadonlyMa
         found.filter(({ front, back }) => front === name || back === name),
         ({ front, least }) => `${front === name}-${least}`,
       );
-      return [name, [...groups.values()].map((clashes) => sentenceOf(name, clashes, palette))];
+      return [name, [...groups.values()].map((clashes) => sentenceOf({ name, yours: yours.has(name) }, clashes, palette))];
     }),
   );
 }
 
 const statedAt = (brand: Brand, mode: Mode, name: string): boolean => valueAt(brand, `color.palette.${mode}.${name}`) !== undefined;
 
-/** The colors of one mode in the order of the builder: each with whether the visitor set it, and for those what may not work. */
-export function madeColors(brand: Brand, mode: Mode, palette: Readonly<Record<string, string>>): readonly MadeColor[] {
-  const clashes = clashesOf(palette);
-  return PALETTE_COLORS.map((name) => {
-    const changed = statedAt(brand, mode, name);
-    const clash = changed ? clashes.get(name)?.join(' ') : undefined;
-    return { name, label: MADE_LABELS[name], hex: palette[name] ?? '', changed, ...(clash === undefined ? {} : { clash }) };
-  });
+/** The code of a color that a brand file states for the pages of one mode, in capital letters. */
+function codeAt(brand: Brand, { mode, name }: Place): string | undefined {
+  const code = valueAt(brand, `color.palette.${mode}.${name}`);
+  return typeof code === 'string' ? code.toUpperCase() : undefined;
 }
 
-/** A color of one mode. */
-export interface Place {
-  readonly mode: Mode;
-  readonly name: string;
+/** The brand file as it is, and the one that the visitor started with: a theme, a file that they opened, or a new brand. */
+export interface Files {
+  readonly brand: Brand;
+  readonly began: Brand;
+}
+
+/**
+ * The colors of one mode in the order of the builder: each with whether the visitor set it, and for those that the brand file states what may not
+ * work. A color that the file had when the visitor started is not one that they set.
+ */
+export function madeColors({ brand, began }: Files, mode: Mode, palette: Readonly<Record<string, string>>): readonly MadeColor[] {
+  const isChanged = (name: string): boolean => statedAt(brand, mode, name) && codeAt(brand, { mode, name }) !== codeAt(began, { mode, name });
+  const yours = new Set<string>(PALETTE_COLORS.filter(isChanged));
+  const clashes = clashesOf(palette, yours);
+  return PALETTE_COLORS.map((name) => {
+    const clash = statedAt(brand, mode, name) ? clashes.get(name)?.join(' ') : undefined;
+    return { name, label: MADE_LABELS[name], hex: palette[name] ?? '', changed: yours.has(name), ...(clash === undefined ? {} : { clash }) };
+  });
 }
 
 /** The palette that confection makes for a brand file in one mode. */
@@ -136,11 +161,15 @@ function withoutOnPrimary(brand: Brand, place: Place, madeFor: MadeFor): Brand {
   return isMade ? bare : withValues(brand, { [at(place, 'onPrimary')]: undefined });
 }
 
-/** Gives the function that writes one color into a brand file as the visitor set it, or with undefined lets confection make it again.
- * The build takes the text on the main buttons only together with their color, so the two are written together and go together. */
-export function madeWith(madeFor: MadeFor): (brand: Brand, place: Place, hex: string | undefined) => Brand {
-  return (brand, place, hex) => {
+/**
+ * Gives the function that writes one color into a brand file as the visitor set it, or with undefined restores it: to the color of the brand file
+ * that the visitor started with, or, when that file states none, to the one that confection makes.
+ * The build takes the text on the main buttons only together with their color, so the two are written together and go together.
+ */
+export function madeWith(madeFor: MadeFor, began: Brand): (brand: Brand, place: Place, hex: string | undefined) => Brand {
+  return (brand, place, set) => {
     const { mode, name } = place;
+    const hex = set ?? codeAt(began, place);
     if (name === 'onPrimary' && hex === undefined) {
       return withoutOnPrimary(brand, place, madeFor);
     }

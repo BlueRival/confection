@@ -24,13 +24,16 @@ const palette = {
   info: '#1D4ED8',
 };
 const stated = (brand: Brand, mode = 'light') => valueAt(brand, `color.palette.${mode}`);
-const one = (brand: Brand, name: string, colors = palette) => madeColors(brand, 'light', colors).find((color) => color.name === name);
+// A visitor who started with a brand file that states no color of the pages, where nothing else is said.
+const fresh = (brand: Brand) => ({ brand, began: {} });
+const one = (brand: Brand, name: string, colors = palette) => madeColors(fresh(brand), 'light', colors).find((color) => color.name === name);
 
-const withMade = madeWith(() => palette);
+const withMade = madeWith(() => palette, {});
+const ALL: ReadonlySet<string> = new Set(PALETTE_COLORS);
 
 describe('the colors that confection makes', () => {
   it('are listed with a name for each, in the order of the brand file', () => {
-    const colors = madeColors({}, 'light', palette);
+    const colors = madeColors(fresh({}), 'light', palette);
     expect(colors.map(({ name }) => name)).toEqual([...PALETTE_COLORS]);
     expect(colors.map(({ label }) => label)).toEqual(Object.values(MADE_LABELS));
     expect(new Set(colors.map(({ label }) => label)).size).toBe(PALETTE_COLORS.length);
@@ -38,7 +41,7 @@ describe('the colors that confection makes', () => {
   });
 
   it('are empty until there is a preview', () => {
-    expect(madeColors({}, 'dark', {}).map(({ hex }) => hex)).toEqual(PALETTE_COLORS.map(() => ''));
+    expect(madeColors(fresh({}), 'dark', {}).map(({ hex }) => hex)).toEqual(PALETTE_COLORS.map(() => ''));
   });
 
   it('are marked when the visitor set them, in that mode only', () => {
@@ -46,7 +49,7 @@ describe('the colors that confection makes', () => {
     expect(stated(brand)).toEqual({ page: '#FFFDF5' });
     expect(one(brand, 'page')?.changed).toBe(true);
     expect(one(brand, 'text')?.changed).toBe(false);
-    expect(madeColors(brand, 'dark', palette).some(({ changed }) => changed)).toBe(false);
+    expect(madeColors(fresh(brand), 'dark', palette).some(({ changed }) => changed)).toBe(false);
   });
 
   it('are made by confection again when the visitor says so', () => {
@@ -99,16 +102,64 @@ describe('a color that the visitor set', () => {
   });
 
   it('names every pair that fails, for both colors of the pair, in one sentence for each kind of pair', () => {
-    const clashes = clashesOf({ ...palette, text: '#C9CED6' });
+    const clashes = clashesOf({ ...palette, text: '#C9CED6' }, ALL);
     expect(clashes.get('text')).toHaveLength(1);
     expect(clashes.get('page')).toEqual(['Main text is hard to read on the page background you set (#FFFFFF).']);
-    expect(clashesOf({ ...palette, page: '#30343B' }).get('page')).toHaveLength(2);
+    expect(clashesOf({ ...palette, page: '#30343B' }, ALL).get('page')).toHaveLength(2);
     expect([...clashes.keys()].toSorted((a, b) => a.localeCompare(b, 'en'))).toEqual(['page', 'quiet', 'raised', 'selected', 'surface', 'text']);
-    expect(clashesOf(palette).size).toBe(0);
+    expect(clashesOf(palette, ALL).size).toBe(0);
   });
 
   it('is not checked against a color that is missing or is no color code', () => {
-    expect(clashesOf({ text: '#FFFFFF' }).size).toBe(0);
-    expect(clashesOf({ text: 'white', page: '#FFFFFF' }).size).toBe(0);
+    expect(clashesOf({ text: '#FFFFFF' }, ALL).size).toBe(0);
+    expect(clashesOf({ text: 'white', page: '#FFFFFF' }, ALL).size).toBe(0);
+  });
+});
+
+describe('a color of the brand file that the visitor started with', () => {
+  // A theme that states the colors of its pages, one of them hard to read on: its dark page background.
+  const theme: Brand = { color: { palette: { light: { page: '#30343B', surface: '#ffffff', warning: '#A16207' } } } };
+  const shown = { ...palette, page: '#30343B' };
+  const colorsOf = (brand: Brand) => madeColors({ brand, began: theme }, 'light', shown);
+  const named = (brand: Brand, name: string) => colorsOf(brand).find((color) => color.name === name);
+  const fromTheme = madeWith(() => shown, theme);
+
+  it('is not marked as changed, in whatever letters its code is written', () => {
+    expect(colorsOf(theme).some(({ changed }) => changed)).toBe(false);
+    expect(named({ color: { palette: { light: { surface: '#FFFFFF' } } } }, 'surface')?.changed).toBe(false);
+  });
+
+  it('is named when it is hard to read on, in words that do not say that the visitor set it', () => {
+    expect(named(theme, 'page')?.clash).toContain('Main text and hints and captions are hard to read on the page background (#30343B).');
+    expect(colorsOf(theme).some(({ clash }) => clash?.includes('you set') === true)).toBe(false);
+  });
+
+  it('is marked once the visitor changes it, and the others are not', () => {
+    const own = fromTheme(theme, { mode: 'light', name: 'page' }, '#2A2D33');
+    expect(
+      colorsOf(own)
+        .filter(({ changed }) => changed)
+        .map(({ name }) => name),
+    ).toEqual(['page']);
+    const clash = madeColors({ brand: own, began: theme }, 'light', { ...shown, page: '#2A2D33' }).find(({ name }) => name === 'page')?.clash;
+    expect(clash).toContain('Main text and hints and captions are hard to read on the page background you set (#2A2D33).');
+  });
+
+  it('comes back when the visitor restores it', () => {
+    const own = fromTheme(theme, { mode: 'light', name: 'page' }, '#2A2D33');
+    expect(fromTheme(own, { mode: 'light', name: 'page' }, undefined)).toEqual(theme);
+  });
+
+  it('is not there for a color that the file did not state: restoring that one lets confection make it again', () => {
+    const own = fromTheme(theme, { mode: 'light', name: 'line' }, '#AABBCC');
+    expect(named(own, 'line')?.changed).toBe(true);
+    expect(fromTheme(own, { mode: 'light', name: 'line' }, undefined)).toEqual(theme);
+  });
+
+  it('keeps the color of the main buttons that came with the text on them, when that text is restored', () => {
+    const both: Brand = { color: { palette: { light: { primary: '#AA0000', onPrimary: '#FFFFFF' } } } };
+    const from = madeWith(() => palette, both);
+    const own = from(both, { mode: 'light', name: 'onPrimary' }, '#FFEEEE');
+    expect(from(own, { mode: 'light', name: 'onPrimary' }, undefined)).toEqual(both);
   });
 });

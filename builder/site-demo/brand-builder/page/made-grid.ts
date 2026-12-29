@@ -109,9 +109,9 @@ export function makeMadeGrid(mode: Mode, set: SetMade): Part {
   );
   return {
     element,
-    show: ({ brand, preview }) => {
+    show: ({ brand, began, preview }) => {
       redraw = (): void => {
-        const colors = madeColors(brand, mode, preview?.palette[mode] ?? {});
+        const colors = madeColors({ brand, began }, mode, preview?.palette[mode] ?? {});
         for (const color of colors) {
           boxes.get(color.name)?.show(color, color.name === chosen);
         }

@@ -76,6 +76,8 @@ const WRONG = 'Preview skipped invalid settings';
 
 export class BrandBuilder {
   private brand: Brand = NEW_BRAND;
+  /** The brand file that the visitor started with. A color that it states is not one that the visitor set. */
+  private began: Brand = NEW_BRAND;
   private start = NEW;
   private edited = false;
   private preview?: Preview;
@@ -120,7 +122,7 @@ export class BrandBuilder {
     if (draft === undefined) {
       await this.startFrom(start);
     } else {
-      this.begin(draft, start);
+      this.begin(draft.brand, start, draft.began);
       this.edited = true;
     }
   }
@@ -132,7 +134,7 @@ export class BrandBuilder {
       remove: (index) => this.edit(withoutColor(this.brand, index)),
       main: (index) => this.edit(asMain(this.brand, index)),
       logo: (file) => void this.readLogo(file),
-      made: (place, hex) => this.edit(madeWith((brand, mode) => this.madeFor(brand, mode))(this.brand, place, hex)),
+      made: (place, hex) => this.edit(madeWith((brand, mode) => this.madeFor(brand, mode), this.began)(this.brand, place, hex)),
     };
   }
 
@@ -217,11 +219,12 @@ export class BrandBuilder {
     }
   }
 
-  private begin(brand: Brand, start: string): void {
+  private begin(brand: Brand, start: string, began: Brand = brand): void {
     this.start = start;
     this.edited = false;
     delete this.mode;
     this.brand = brand;
+    this.began = began;
     setAll(find('#start'), { value: start });
     this.draw();
   }
@@ -229,7 +232,7 @@ export class BrandBuilder {
   private edit(brand: Brand): void {
     this.edited = true;
     this.brand = brand;
-    keepDraft(this.setup.store, this.start || NEW, brand);
+    keepDraft(this.setup.store, this.start || NEW, { brand, began: this.began });
     clearTimeout(this.timer);
     this.timer = setTimeout(() => this.draw(), PAUSE);
   }
@@ -263,7 +266,7 @@ export class BrandBuilder {
       this.showPreview(preview);
     }
     this.showProblems(problems);
-    const view = { brand: this.brand, fonts: this.setup.fonts, ...(this.preview === undefined ? {} : { preview: this.preview }) };
+    const view = { brand: this.brand, began: this.began, fonts: this.setup.fonts, ...(this.preview === undefined ? {} : { preview: this.preview }) };
     for (const part of this.parts) {
       part.show(view);
     }

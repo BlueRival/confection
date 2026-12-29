@@ -14,6 +14,13 @@ const openFile = async (text: string): Promise<void> => {
   field.dispatchEvent(new Event('change'));
   await vi.runAllTimersAsync();
 };
+// A reload of the page: the page is new, and the browser still has what the builder kept in this tab.
+const KEPT = 'confection-brand-builder';
+const reload = async (kept = sessionStorage.getItem(KEPT) ?? ''): Promise<void> => {
+  pages = setPages();
+  sessionStorage.setItem(KEPT, kept);
+  await openBuilder(pages);
+};
 const colorRows = (): readonly HTMLElement[] => [...document.querySelectorAll<HTMLElement>('.builder__color')];
 const group = (mode: string): HTMLElement =>
   [...document.querySelectorAll<HTMLElement>('.builder__made-group')].find((one) => one.ariaLabel === `${mode} pages`) ?? find('#none');
@@ -200,6 +207,43 @@ describe('the colors that confection makes', () => {
     expect(valueAt(brandNow(), 'color.palette')).toBeUndefined();
     expect(box('Light', 'Dividing lines').classList.contains('builder__made--changed')).toBe(false);
     expect(button('Restore suggested color', editor('Light')).hidden).toBe(true);
+  });
+
+  it('are not marked, and not called colors that the visitor set, when the brand file that the visitor opened states them', async () => {
+    await openFile('{"color":{"palette":{"light":{"page":"#30343B","surface":"#FFFFFF"}}}}');
+    expect(document.querySelectorAll('.builder__made--changed')).toHaveLength(0);
+    expect(box('Light', 'Page background').ariaLabel).toBe('Page background, #30343B');
+    const tip = find('cf-tooltip', box('Light', 'Page background').closest('li') ?? document);
+    expect(tip).toMatchObject({ hidden: false, text: expect.stringContaining('are hard to read on the page background (#30343B).') });
+    expect(String(Reflect.get(tip, 'text'))).not.toContain('you set');
+    await press(box('Light', 'Page background'));
+    expect(button('Restore suggested color', editor('Light')).hidden).toBe(true);
+  });
+
+  it('are marked once the visitor changes one that the opened brand file states, and restoring it gives the color of that file', async () => {
+    await openFile('{"color":{"palette":{"light":{"page":"#30343B","surface":"#FFFFFF"}}}}');
+    await setMade('Light', 'Page background', '#2A2D33');
+    expect([...document.querySelectorAll('.builder__made--changed')].map((one) => one.textContent)).toEqual(['Page background']);
+    expect(Reflect.get(find('cf-tooltip', box('Light', 'Page background').closest('li') ?? document), 'text')).toContain('you set (#2A2D33)');
+    await press(button('Restore suggested color', editor('Light')));
+    expect(valueAt(brandNow(), 'color.palette.light')).toEqual({ page: '#30343B', surface: '#FFFFFF' });
+    expect(document.querySelectorAll('.builder__made--changed')).toHaveLength(0);
+  });
+
+  it('keep their marks over a reload: the one that the visitor changed has it, and the one of the opened brand file does not', async () => {
+    await openFile('{"color":{"palette":{"light":{"page":"#30343B","surface":"#FFFFFF"}}}}');
+    await setMade('Light', 'Cards and fields', '#F5F5F5');
+    await reload();
+    expect([...document.querySelectorAll('.builder__made--changed')].map((one) => one.textContent)).toEqual(['Cards and fields']);
+    await press(box('Light', 'Cards and fields'));
+    await press(button('Restore suggested color', editor('Light')));
+    expect(valueAt(brandNow(), 'color.palette.light')).toEqual({ page: '#30343B', surface: '#FFFFFF' });
+  });
+
+  it('have no mark in work that was kept before the builder kept the brand file that the visitor started with', async () => {
+    await reload(JSON.stringify({ start: 'new', text: '{"color":{"palette":{"light":{"page":"#30343B"}}}}' }));
+    expect(box('Light', 'Page background').ariaLabel).toBe('Page background, #30343B');
+    expect(document.querySelectorAll('.builder__made--changed')).toHaveLength(0);
   });
 
   it('warn when one that the visitor set may not work with the others, in the box and beside the color', async () => {

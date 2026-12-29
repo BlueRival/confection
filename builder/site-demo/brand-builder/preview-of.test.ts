@@ -34,7 +34,7 @@ const shown = (result: PreviewResult): Preview => {
 };
 const problems = (result: PreviewResult): readonly string[] => ('problems' in result ? result.problems.map(({ path: setting }) => setting) : []);
 const built = shown(previewOf({}));
-const withMade = madeWith((brand, mode) => shown(previewOf(brand)).palette[mode]);
+const withMade = madeWith((brand, mode) => shown(previewOf(brand)).palette[mode], {});
 const fresh = shown(previewOf(NEW_BRAND));
 
 const MODES: readonly Mode[] = ['light', 'dark'];
