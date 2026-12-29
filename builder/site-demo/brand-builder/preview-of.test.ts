@@ -72,9 +72,23 @@ describe('a preview', () => {
     expect(Object.values(built.fonts)).not.toContain('');
   });
 
-  it('shows the colors that the brand states', () => {
-    const material = themes.find(([name]) => name === 'material')?.[1] ?? {};
-    expect(shown(previewOf(material)).palette.light).toMatchObject(valueAt(material, 'color.palette.light') as object);
+  it.each(themes)('shows the colors that the theme %s states, each as it is stated, in both modes', (_name, brand) => {
+    const { palette } = shown(previewOf(brand));
+    const differing = MODES.flatMap((mode) =>
+      PALETTE_COLORS.map((name) => ({
+        mode,
+        name,
+        stated: textAt(brand, `color.palette.${mode}.${name}`).toUpperCase(),
+        shown: palette[mode][name],
+      })),
+    ).filter((one) => one.stated !== '' && one.stated !== one.shown);
+    expect(differing).toEqual([]);
+  });
+
+  it('has accent buttons in a stated accent color that is nearly gray, and makes one for the mode that states none', () => {
+    const { light, dark } = shown(previewOf({ color: { palette: { light: { accent: '#625B71' } } } })).palette;
+    expect(light['accent']).toBe('#625B71');
+    expect(dark['accent']).toMatch(/^#[0-9A-F]{6}$/u);
   });
 
   it('has a color for every setting of the palette, in both modes', () => {

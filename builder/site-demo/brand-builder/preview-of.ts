@@ -45,7 +45,8 @@ const SHOWN_BY: Readonly<Record<string, string>> = {
   brand: 'color.background.brand',
   text: 'color.text.primary',
   mutedText: 'color.text.secondary',
-  line: 'color.border.container',
+  // Not the border of a card: a brand whose cards have no border gives that one the color of the card.
+  line: 'color.border.subtle',
   outline: 'color.control.border',
   primary: 'color.action.primary.background',
   onPrimary: 'color.action.primary.text',
