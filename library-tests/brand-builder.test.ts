@@ -80,7 +80,16 @@ describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => 
         return `${/rgb\([^)]*\)/u.exec(backgroundImage)?.[0] ?? ''} ${fontFamily.split(',')[0] ?? ''}`;
       });
     await expect.poll(look).toBe('rgb(11, 37, 69) Inter');
-    await builder.getByRole('textbox', { name: 'Color', exact: true }).first().fill('#7A1F5C');
+    const bottoms = await Promise.all(
+      [builder.getByRole('textbox', { name: 'Color 1', exact: true }), builder.getByRole('combobox', { name: 'What is color 1 for?' })].map(
+        async (field) => {
+          const box = await field.first().boundingBox();
+          return (box?.y ?? 0) + (box?.height ?? 0);
+        },
+      ),
+    );
+    expect(Math.abs((bottoms[0] ?? 0) - (bottoms[1] ?? 0))).toBeLessThan(8);
+    await builder.getByRole('textbox', { name: 'Color 1', exact: true }).first().fill('#7A1F5C');
     await expect.poll(look).toBe('rgb(122, 31, 92) Inter');
     await builder.getByRole('radio', { name: 'Dark' }).click();
     await expect.poll(look).not.toBe('rgb(122, 31, 92) Inter');
@@ -100,6 +109,9 @@ describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => 
         .locator('body')
         .evaluate(() => [...document.fonts].filter(({ status }) => status === 'loaded').map(({ family }) => family.replaceAll('"', '')));
     expect(await loaded()).not.toContain('Aleo');
+    await builder.getByRole('tab', { name: 'Fonts' }).click();
+    const top = (): Promise<number> => samples.locator('#samples-fonts').evaluate((heading) => Math.round(heading.getBoundingClientRect().top));
+    await expect.poll(top).toBe(24);
     await builder.getByRole('combobox', { name: 'Heading font', exact: true }).click();
     const aleo = builder.getByRole('option', { name: 'Aleo' });
     expect(
@@ -142,7 +154,7 @@ describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => 
     await builder.getByRole('button', { name: 'Replace brand' }).click();
     const problem = builder.locator('#problems');
     await problem.waitFor({ state: 'visible' });
-    expect(await problem.innerText()).toContain('Card corner radius (px)');
+    expect(await problem.innerText()).toContain('Corner roundness (px)');
     await open('{"name":"Lake","shape":{"corners":8}}');
     await problem.waitFor({ state: 'hidden' });
     await builder.getByRole('tab', { name: 'Brand file' }).click();

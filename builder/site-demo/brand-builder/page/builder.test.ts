@@ -21,13 +21,15 @@ const PREVIEW: Preview = {
   families: [{ name: 'blue', hex: '#2557D6' }],
   colors: {
     light: {
-      main: [{ name: 'Blue', hex: '#2557D6', uses: ['Primary brand color', 'Main button'] }],
+      main: [{ name: 'Blue', hex: '#2557D6', uses: ['Main brand color', 'Main buttons'] }],
       used: [{ name: 'Blue 30', hex: '#7DA6FF', uses: ['Links'] }],
       others: [{ name: 'Blue 20', hex: '#A9C6FF', uses: [] }],
     },
-    dark: { main: [{ name: 'Blue 20', hex: '#A9C6FF', uses: ['Main button'] }], used: [], others: [] },
+    dark: { main: [{ name: 'Blue 20', hex: '#A9C6FF', uses: ['Main buttons'] }], used: [], others: [] },
   },
   fonts: { headings: 'Aleo', body: 'Inter', plain: 'Fira Code' },
+  strips: { second: [], main: ['#E8EEFF', '#2557D6'], grays: ['#F2F2F4', '#5A5E63'] },
+  ways: {},
   palette: { light: { primary: '#2557D6' }, dark: { primary: '#8FB0FF', accent: '' } },
 };
 
@@ -100,14 +102,14 @@ describe('the brand builder', () => {
 
   it('shows the brand in the samples: its colors in the mode on show, and the names of its fonts', () => {
     const colors = (): string => find('#brand-colors', samples).textContent;
-    expect(colors()).toBe('Blue#2557D6Primary brand color, Main button');
+    expect(colors()).toBe('Blue#2557D6Main brand color, Main buttons');
     expect(find('#brand-shades', samples).textContent).toBe('Blue 20#A9C6FF');
     expect(find('#brand-more', samples).textContent).toBe('Blue 30#7DA6FFLinks');
     expect(find('#brand-more-count', samples).textContent).toBe('2');
     expect(['headings', 'body', 'plain'].map((use) => find(`#brand-font-${use}`, samples).textContent)).toEqual(['Aleo', 'Inter', 'Fira Code']);
     find('.brand__more', samples).setAttribute('open', '');
     Object.assign(find('#mode'), { value: 'dark' }).dispatchEvent(new Event('change'));
-    expect(colors()).toBe('Blue 20#A9C6FFMain button');
+    expect(colors()).toBe('Blue 20#A9C6FFMain buttons');
     expect(find('.brand__more', samples).hasAttribute('open')).toBe(true);
   });
 
@@ -166,7 +168,26 @@ describe('the brand builder', () => {
     previewOf.mockReturnValue({ problems: [{ path: 'shape.corners', message: 'too round' }] });
     await name('Lake');
     expect(find('#theme', samples).textContent).toBe(':root{}');
-    expect(find('#problem-list').textContent).toBe('Corners, lines and shadows, Card corner radius (px): too round');
+    expect(find('#problem-list').textContent).toBe('Shapes, Corner roundness (px): too round');
+  });
+
+  it('asks for the logo when the colors come from one, and shows no fault', async () => {
+    const calls = previewOf.mock.calls.length;
+    await openFile(JSON.stringify({ name: 'Lake', color: { seeds: { from: 'logo', logo: './lake.svg' } } }));
+    expect(find('#problems')).toMatchObject({ hidden: false, variant: 'info', heading: 'Choose your logo to see its colors' });
+    expect(previewOf.mock.calls.length).toBe(calls);
+    await choose('harbor');
+    expect(find('#problems').hidden).toBe(true);
+  });
+
+  it('scrolls the samples to the subject of the chosen tab', () => {
+    const view = samples.documentElement;
+    Object.defineProperty(samples, 'scrollingElement', { value: view, configurable: true });
+    vi.spyOn(find('#samples-shapes', samples), 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 700, 10, 10));
+    const tabs = [...document.querySelectorAll('cf-tabs')].find((one) => Reflect.get(one, 'label') === 'Brand settings');
+    Object.assign(tabs ?? {}, { selected: 3 });
+    tabs?.dispatchEvent(new Event('cf-tab-change'));
+    expect(view.scrollTop).toBe(676);
   });
 
   it('keeps the mode that the visitor chose until another brand file opens', async () => {

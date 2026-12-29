@@ -4,13 +4,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { settingsOfSchema } from '../../fixtures/setting-paths.ts';
 import { STOCK_FOLDER } from '../../pipeline/stock-folder.ts';
-import { isList, SECTIONS, settingPaths, worksWith } from './fields.ts';
-import type { Field } from './fields.ts';
+import { isList, settingPaths, worksWith } from './field-types.ts';
+import type { Field } from './field-types.ts';
+import { SECTIONS, TABS } from './fields.ts';
 
 const parts = SECTIONS.flatMap((section) => section.parts);
 const singles = parts.filter((part): part is Field => !isList(part));
 // The builder writes the version of the format, asks for the source of the colors at the top of their section, and writes the ink as a map.
 const ASKED_ELSEWHERE = ['schema', 'color.seeds.from', 'color.ink'];
+// The preview says which two colors the ways around the color wheel lead to.
+const NAMED_BY_PREVIEW = ['color.harmonySide'];
 
 describe('the settings that the brand builder asks for', () => {
   it('are all the settings of a brand file, each once', () => {
@@ -24,7 +27,9 @@ describe('the settings that the brand builder asks for', () => {
 
   it('offer the values that the schema allows', () => {
     const offered = new Map(singles.flatMap((field) => (field.choices ? [[field.path, field.choices.map(({ value }) => value)] as const] : [])));
-    for (const { path: setting, choices } of settingsOfSchema().filter((one) => one.choices.length > 0 && !ASKED_ELSEWHERE.includes(one.path))) {
+    for (const { path: setting, choices } of settingsOfSchema().filter(
+      (one) => one.choices.length > 0 && ![...ASKED_ELSEWHERE, ...NAMED_BY_PREVIEW].includes(one.path),
+    )) {
       expect(offered.get(setting)?.toSorted(), setting).toEqual(choices.toSorted());
     }
   });
@@ -37,6 +42,20 @@ describe('the settings that the brand builder asks for', () => {
 
   it('say what holds when a choice, a step or a flag is left out', () => {
     expect(singles.filter(({ kind, unset }) => ['choice', 'steps', 'flag', 'role', 'family'].includes(kind) && unset === undefined)).toEqual([]);
+  });
+
+  it('explain every choice of the first questions about color, and what holds without one', () => {
+    const rest = SECTIONS.find(({ id }) => id === 'rest')?.parts.filter((part): part is Field => !isList(part) && part.kind === 'choice') ?? [];
+    expect(rest.length).toBeGreaterThan(3);
+    for (const { path: setting, choices = [], unsetAbout } of rest) {
+      expect([...choices.map(({ about }) => about), unsetAbout].every(Boolean), setting).toBe(true);
+    }
+  });
+
+  it('stand in a tab that opens with something else than folded sections', () => {
+    for (const { id } of TABS) {
+      expect(SECTIONS.some(({ tab, folded }) => tab === id && folded !== true)).toBe(true);
+    }
   });
 
   it('are left out where they have no effect', () => {

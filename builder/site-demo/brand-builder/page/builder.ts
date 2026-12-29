@@ -7,10 +7,11 @@ import { changed, NEW_BRAND, settled, sourceOf, withSource } from '../color-sour
 import { draftOf, keepDraft } from '../draft.ts';
 import { colorsOfFile, readerOf } from '../logo-file.ts';
 import type { FontChoice } from '../options.ts';
+import type { TabId } from '../field-types.ts';
 import type { Preview, previewsWith } from '../preview-of.ts';
 import { placeOf, problemsByPath } from '../problem-text.ts';
 import { showBrand } from './brand-sheet.ts';
-import type { Control } from './control.ts';
+import type { Control, View } from './control.ts';
 import { find, heldBy, make, setAll } from './dom.ts';
 import { makeForm } from './form.ts';
 
@@ -53,12 +54,24 @@ export interface Setup {
   readonly theme: string;
 }
 
+/** What the form shows of the colors that were made. */
+function madeBy(preview: Preview | undefined): Pick<View, 'palette' | 'ways' | 'strips' | 'uses'> {
+  if (preview === undefined) {
+    return { palette: { light: {}, dark: {} }, ways: {}, strips: { second: [], main: [], grays: [] }, uses: new Map() };
+  }
+  const { palette, ways, strips, colors } = preview;
+  return { palette, ways, strips, uses: new Map([...colors.light.main, ...colors.light.used].map(({ hex, uses }) => [hex, uses])) };
+}
+
 function save(brand: Brand): void {
   const address = URL.createObjectURL(new Blob([textOf(brand)], { type: 'application/json' }));
   const link = make('a', { href: address, download: fileNameOf(brand) });
   link.click();
   URL.revokeObjectURL(address);
 }
+
+/** The room above a heading that the samples scroll to, in pixels. */
+const ROOM_ABOVE = 24;
 
 export class BrandBuilder {
   private brand: Brand = NEW_BRAND;
@@ -76,9 +89,11 @@ export class BrandBuilder {
     this.setup = setup;
     this.form = makeForm({
       change: (path, value) => this.edit(changed(this.brand, path, value)),
+      replace: (brand) => this.edit(brand),
       source: (source) =>
         this.edit(withSource(this.brand, source, { primary: this.preview?.palette.light['primary'] ?? '', families: this.preview?.families ?? [] })),
       logo: (file) => void this.readLogo(file),
+      tab: (tab) => this.showSamplesOf(tab),
     });
     find('#form').append(this.form.element);
     this.listen();
@@ -203,20 +218,29 @@ export class BrandBuilder {
       : Array.from({ length: count }, (_, index) => textAt(this.brand, `color.seeds.keys.${index}.hex`));
   }
 
-  /** Makes the theme and shows it. While a setting is wrong, the last preview stays. */
+  /** A brand file names its logo and does not hold it, so the visitor has to choose the picture. That is a next step and no fault. */
+  private waitsForLogo(): boolean {
+    return sourceOf(this.brand) === 'logo' && this.logo.length === 0;
+  }
+
+  /** Makes the theme and shows it. While a setting is wrong or the logo is missing, the last preview stays. */
   private draw(): void {
-    const result = this.setup.previewOf(this.brand, readerOf(this.logo));
+    const waits = this.waitsForLogo();
+    const result = waits ? { problems: [] } : this.setup.previewOf(this.brand, readerOf(this.logo));
     const problems = 'problems' in result ? result.problems : [];
     if ('preview' in result) {
       this.showPreview(result.preview);
     }
     this.showProblems(problems);
+    if (waits) {
+      setAll(find('#problems'), { hidden: false, variant: 'info', heading: 'Choose your logo to see its colors' });
+    }
     this.form.show({
       brand: this.brand,
       colors: this.colors(),
       fonts: this.setup.fonts,
       problems: problemsByPath(problems),
-      palette: this.preview?.palette ?? { light: {}, dark: {} },
+      ...madeBy(this.preview),
     });
     setAll(find('#code'), { textContent: textOf(this.brand), fileName: fileNameOf(this.brand) });
     setAll(find('#command'), { textContent: `npx confection build ${fileNameOf(this.brand)}` });
@@ -234,6 +258,16 @@ export class BrandBuilder {
     this.showMode(mode);
   }
 
+  /** Scrolls the samples to those of the subject that the visitor works on. The page around them stays where it is. */
+  private showSamplesOf(tab: TabId): void {
+    const { samples } = this.setup;
+    const heading = samples.querySelector(`#samples-${tab}`);
+    const view = samples.scrollingElement;
+    if (heading !== null && view !== null) {
+      view.scrollTop += heading.getBoundingClientRect().top - ROOM_ABOVE;
+    }
+  }
+
   private showMode(mode: string): void {
     this.mode = mode;
     for (const page of [this.setup.samples, this.setup.app]) {
@@ -248,6 +282,6 @@ export class BrandBuilder {
   private showProblems(problems: readonly Problem[], heading = 'The preview waits for a correction'): void {
     const texts = [...problemsByPath(problems)].map(([path, message]) => (path === '' ? message : `${placeOf(path)}: ${message}`));
     find('#problem-list').replaceChildren(...texts.map((text) => make('li', {}, text)));
-    setAll(find('#problems'), { hidden: texts.length === 0, heading });
+    setAll(find('#problems'), { hidden: texts.length === 0, variant: 'error', heading });
   }
 }

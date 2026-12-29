@@ -15,6 +15,10 @@ import type { Theme, ThemeSource } from '../../theme.ts';
 import { z } from 'zod';
 import type { Brand } from './brand-file.ts';
 import { colorList, OTHER_USES, scalesSchema } from './color-list.ts';
+import type { StripName } from './field-types.ts';
+import { describeColor, HARMONY_STEP, harmonyColor } from '../../lib/engines/harmony.ts';
+import type { Harmony } from '../../lib/engines/harmony.ts';
+import { Zones } from '../../lib/engines/hue-zones.ts';
 
 /** The files of the stock by their path, and the stylesheet of the code block. */
 export const stockTextSchema = z.object({ files: z.record(z.string(), z.string()), codeBlockCss: z.string() }).readonly();
@@ -40,6 +44,10 @@ export interface Preview {
   readonly colors: Readonly<Record<'light' | 'dark', ListOfColors>>;
   /** The names of the three fonts of the brand. */
   readonly fonts: Readonly<Record<FontUse, string>>;
+  /** Rows of colors that show what a setting does. */
+  readonly strips: Readonly<Record<StripName, readonly string[]>>;
+  /** The colors that each harmony leads to, one for each way around the color wheel, or a single one when both lead to the same. */
+  readonly ways: Readonly<Record<string, readonly NamedColor[]>>;
   /** The color of each setting of color.palette in the two modes, stated or made. */
   readonly palette: Readonly<Record<'light' | 'dark', Readonly<Record<string, string>>>>;
 }
@@ -114,6 +122,29 @@ function colorsOf(theme: Theme, config: Config): Preview['colors'] {
   return { light: listOf(theme.outputs.light), dark: listOf(theme.outputs.dark) };
 }
 
+function stripsOf(theme: Theme, { harmony }: Config['color']): Preview['strips'] {
+  const { fam, hex, families: renamed } = dataSchema.parse(theme.data);
+  const stated = scaleSchema.parse(hex.color['brand']);
+  const nameOf = (role: string): string => fam[role]?.name ?? '';
+  const scaleOf = (role: string): readonly string[] => {
+    const [, scale] = Object.entries(hex.color).find(([key]) => key !== 'brand' && (renamed[key] ?? key) === nameOf(role)) ?? [];
+    return typeof scale === 'object' ? Object.values(scaleSchema.parse(scale)) : [];
+  };
+  const second = harmony === undefined ? [] : [stated[nameOf('primary')] ?? '', stated[nameOf('accent')] ?? ''];
+  return { second, main: scaleOf('primary'), grays: scaleOf('neutral') };
+}
+
+const HARMONIES = Object.keys(HARMONY_STEP).filter((name): name is Harmony => name in HARMONY_STEP);
+
+function waysOf(main: string, zones: Zones): Preview['ways'] {
+  const named = (hex: string): NamedColor => ({ name: zones.of(describeColor(hex).h).name, hex });
+  const ways = HARMONIES.map((harmony) => {
+    const hexes = [harmonyColor(main, harmony, 'clockwise'), harmonyColor(main, harmony, 'counterclockwise')];
+    return [harmony, [...new Set(hexes)].map(named)] as const;
+  });
+  return Object.fromEntries(ways);
+}
+
 // A message of the engines starts with the path of the setting it is about: "config.type.body.family: ...".
 function problemOf(message: string): Problem {
   const [, path = '', text = message] = /^config\.([A-Za-z0-9.]+): (.*)$/su.exec(message) ?? [];
@@ -129,18 +160,22 @@ export function previewsWith(stock: StockText): (brand: Brand, colorsOfLogo?: Re
     }
     return text;
   });
+  const zones = new Zones(registry);
   const source: ThemeSource = { registry, codeBlockCss: stock.codeBlockCss };
   const built = renamesOf(themeOf(configSchema.parse({}), source).data);
 
   const previewOf = (config: Config, colorsOfLogo?: ReadLogo): Preview => {
     // The built library has the names of the source, whatever prefix the brand file gives to its own.
     const theme = themeOf({ ...config, prefix: SOURCE_PREFIX }, colorsOfLogo ? { ...source, colorsOfLogo } : source);
+    const families = familiesOf(theme);
     return {
       css: inBuiltNames(theme.css, renamesOf(theme.data), built),
       icons: theme.icons,
       formats: formatsText(config.formats),
       mode: config.theme.default,
-      families: familiesOf(theme),
+      families,
+      strips: stripsOf(theme, config.color),
+      ways: waysOf(families[0]?.hex ?? '', zones),
       colors: colorsOf(theme, config),
       fonts: fontsOf(theme),
       palette: { light: paletteOf(theme.outputs.light), dark: paletteOf(theme.outputs.dark) },
