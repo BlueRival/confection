@@ -9,6 +9,8 @@ import { liveValue } from '../../../shared/live';
 import { placePopup } from '../../../shared/popup';
 import { CfTextControl } from '../../../shared/text-control';
 import { hexOf, partsFor, readColor, stepOf, within } from './color-picker.helpers';
+import { Choices, Sample, TrackSlider } from './color-picker.parts';
+import type { Track } from './color-picker.parts';
 import type { Shade } from './color-picker.helpers';
 import type { ColorChoice } from './color-picker.types';
 import { watchPresses } from '../../../shared/outside-press';
@@ -20,16 +22,6 @@ const START: Shade = { hue: 220, strength: 0.75, brightness: 0.8, opacity: 1 };
 const HUES = [0, 60, 120, 180, 240, 300, 360].map((hue) => hexOf({ hue, strength: 1, brightness: 1, opacity: 1 })).join(', ');
 const percent = (part: number): string => `${Math.round(part * 100)}%`;
 
-/** One slider of the popup: its name, its highest number, its number now, and how the number is said. */
-interface Track {
-  readonly part: 'hue' | 'opacity';
-  readonly label: string;
-  readonly max: number;
-  readonly now: number;
-  readonly said: string;
-  readonly rail: string;
-}
-
 /**
  * A field for a color. The user types or pastes a code, such as `#3366cc` or `rgb(51 102 204)`, or opens a popup with an area for how strong and
  * how bright the color is, a slider for its hue, and colors to choose from. With `opacity` a second slider sets how opaque the color is. The control
@@ -40,7 +32,8 @@ interface Track {
  * @part field - The form field around the label, hint, error, and input.
  * @part input - The native text input.
  * @part button - The button that shows the color and opens the popup.
- * @part popup - The popup that holds the area, the sliders, and the colors.
+ * @part sample - The color that is set, beside its code, with `inline`.
+ * @part popup - The popup that holds the area, the sliders, and the colors. With `inline` it stands in the page.
  * @part area - The area for how strong and how bright the color is.
  * @part thumb - The mark in the area at the color that is set.
  * @part hue - The slider for the hue.
@@ -76,6 +69,8 @@ export class CfColorPicker extends CfTextControl {
   @Prop({ reflect: true }) fullWidth = false;
   /** Whether the popup is open. */
   @Prop({ reflect: true, mutable: true }) open = false;
+  /** Shows the area, the sliders and the colors in the page under the field, with no button and no popup. For a page that changes while the color moves. */
+  @Prop({ reflect: true }) inline = false;
 
   @State() _text = '';
   @State() _touched = false;
@@ -186,7 +181,7 @@ export class CfColorPicker extends CfTextControl {
   /** Opens the popup and moves focus into it, unless the field is disabled or the popup is open. */
   @Method()
   async show(): Promise<void> {
-    if (!this.disabled && !this.open) {
+    if (!this.disabled && !this.open && !this.inline) {
       this.open = true;
       this.focusWanted = true;
     }
@@ -366,22 +361,34 @@ export class CfColorPicker extends CfTextControl {
           onChange={this.handleFieldChange}
           onKeyDown={this.handleInputKeydown}
         />
-        <button
-          part="button"
-          type="button"
-          class="cf-date-picker__button"
-          disabled={this.disabled}
-          aria-haspopup="dialog"
-          aria-expanded={this.open ? 'true' : 'false'}
-          aria-controls="popup"
-          aria-label={this.value ? textOf(this.host, 'changeColor', { color: this.value }) : textOf(this.host, 'chooseColor')}
-          onClick={this.handleToggle}
-        >
-          <span class="cf-color-picker__sample cf-color-picker__ground">
-            <span class="cf-color-picker__fill" style={{ background: this.value || 'transparent' }}></span>
-          </span>
-        </button>
+        {this.renderSample()}
       </div>
+    );
+  }
+
+  // In the page there is nothing to open, so the color is shown and not pressed.
+  private renderSample(): VNode {
+    if (this.inline) {
+      return (
+        <span part="sample" class="cf-color-picker__shown">
+          <Sample value={this.value} />
+        </span>
+      );
+    }
+    return (
+      <button
+        part="button"
+        type="button"
+        class="cf-date-picker__button"
+        disabled={this.disabled}
+        aria-haspopup="dialog"
+        aria-expanded={this.open ? 'true' : 'false'}
+        aria-controls="popup"
+        aria-label={this.value ? textOf(this.host, 'changeColor', { color: this.value }) : textOf(this.host, 'chooseColor')}
+        onClick={this.handleToggle}
+      >
+        <Sample value={this.value} />
+      </button>
     );
   }
 
@@ -427,30 +434,6 @@ export class CfColorPicker extends CfTextControl {
     );
   }
 
-  private renderTrack({ part, label, max, now, said, rail }: Track): VNode {
-    return (
-      <div class="cf-slider__track" dir="ltr">
-        <span class="cf-color-picker__rail cf-color-picker__ground">
-          <span class="cf-color-picker__fill" style={{ background: `linear-gradient(to right, ${rail})` }}></span>
-        </span>
-        <input
-          part={part}
-          id={part}
-          class="cf-slider__input"
-          type="range"
-          min="0"
-          max={String(max)}
-          value={String(now)}
-          ref={liveValue(String(now))}
-          aria-label={label}
-          aria-valuetext={said}
-          onInput={this.handlePart}
-          onChange={this.handlePartChange}
-        />
-      </div>
-    );
-  }
-
   private get tracks(): readonly Track[] {
     const { hue, opacity } = this.shade;
     const [solid, none] = [1, 0].map((n) => hexOf({ ...this.shade, opacity: n }));
@@ -461,42 +444,32 @@ export class CfColorPicker extends CfTextControl {
     return this.opacity ? [hues, clear] : [hues];
   }
 
-  private renderChoices(): VNode | null {
-    return this.colors.length > 0 ? (
-      <ul class="cf-color-picker__choices" aria-label={textOf(this.host, 'colorChoices')}>
-        {this.colors.map(({ value, label }) => {
-          const shade = readColor(value);
-          return (
-            <li key={value}>
-              <button
-                part="choice"
-                type="button"
-                class="cf-color-picker__choice cf-color-picker__ground"
-                aria-label={label}
-                aria-pressed={shade && this.value === hexOf(shade) ? 'true' : 'false'}
-                onClick={() => {
-                  this.choose(value);
-                }}
-              >
-                <span class="cf-color-picker__fill" style={{ background: value }}></span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-    ) : null;
-  }
-
   // The colors and the sliders run from left to right in every language, as their pictures do.
   private renderPopup(): VNode {
     return (
-      <div part="popup" id="popup" class="cf-date-picker__popup" role="dialog" aria-label={textOf(this.host, 'chooseColor')} tabindex="-1">
+      <div
+        part="popup"
+        id="popup"
+        class="cf-date-picker__popup"
+        role={this.inline ? 'group' : 'dialog'}
+        aria-label={textOf(this.host, 'chooseColor')}
+        tabindex={this.inline ? undefined : -1}
+      >
         <div class="cf-color-picker__panel">
           <div class="cf-color-picker__panel" dir="ltr">
             {this.renderArea()}
-            {this.tracks.map((track) => this.renderTrack(track))}
+            {this.tracks.map((track) => (
+              <TrackSlider track={track} move={this.handlePart} settle={this.handlePartChange} />
+            ))}
           </div>
-          {this.renderChoices()}
+          <Choices
+            colors={this.colors}
+            value={this.value}
+            name={textOf(this.host, 'colorChoices')}
+            choose={(code) => {
+              this.choose(code);
+            }}
+          />
         </div>
       </div>
     );
@@ -509,6 +482,7 @@ export class CfColorPicker extends CfTextControl {
       'cf-date-picker--above': this._above,
       'cf-date-picker--end': this._end,
       'cf-date-picker--full-width': this.fullWidth,
+      'cf-color-picker--inline': this.inline,
     };
     return (
       <div part="field" class={{ 'cf-form-field': true, 'cf-form-field--error': Boolean(this.shownError) }}>

@@ -2515,6 +2515,11 @@ export namespace Components {
          */
         "hint": string;
         /**
+          * Shows the area, the sliders and the colors in the page under the field, with no button and no popup. For a page that changes while the color moves.
+          * @default false
+         */
+        "inline": boolean;
+        /**
           * The text of the label.
           * @default ''
          */
@@ -18701,6 +18706,11 @@ declare namespace LocalJSX {
          */
         "hint"?: string;
         /**
+          * Shows the area, the sliders and the colors in the page under the field, with no button and no popup. For a page that changes while the color moves.
+          * @default false
+         */
+        "inline"?: boolean;
+        /**
           * The text of the label.
           * @default ''
          */
@@ -28375,6 +28385,7 @@ declare namespace LocalJSX {
         "opacity": boolean;
         "fullWidth": boolean;
         "open": boolean;
+        "inline": boolean;
     }
     interface CfColumnChooserAttributes {
         "label": string;

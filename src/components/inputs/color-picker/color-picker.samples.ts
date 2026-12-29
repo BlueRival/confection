@@ -19,9 +19,9 @@ export const samples: readonly Sample[] = [
     html: '',
   },
   {
-    name: 'With opacity, open',
+    name: 'With opacity, in the page',
     tag: 'cf-color-picker',
-    settings: { label: 'Highlight color', hint: 'The text under the highlight stays visible.', value: '#f9a82580', opacity: true, open: true },
+    settings: { label: 'Highlight color', hint: 'The text under the highlight stays visible.', value: '#f9a82580', opacity: true, inline: true },
     html: '',
   },
   {

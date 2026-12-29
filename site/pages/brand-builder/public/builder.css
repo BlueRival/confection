@@ -336,6 +336,9 @@ body {
   border-radius: 8px;
   background: var(--cf-color-background-surface-subtle);
 }
+.builder__editor-close {
+  align-self: flex-end;
+}
 .builder__clash {
   margin: 0;
   padding: 8px 10px;

@@ -21,6 +21,34 @@
     block-size: 100%;
   }
 
+  /* With inline, the color stands where the button of the popup would be, and nothing is pressed. */
+  .cf-color-picker__shown {
+    position: absolute;
+    inset-block: var(--cf-space-025);
+    inset-inline-end: var(--cf-space-025);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: calc(var(--cf-size-control-md) - var(--cf-space-050));
+    pointer-events: none;
+  }
+
+  /* With inline, the popup is a part of the page under the field: it takes the width of the field and has no box of its own. */
+  .cf-color-picker--inline .cf-date-picker__popup {
+    position: static;
+    display: block;
+    inline-size: auto;
+    min-inline-size: 0;
+    margin-block-start: var(--cf-space-100);
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+
   .cf-color-picker__panel {
     --_slider-thumb: var(--cf-size-target-min);
     --_slider-track: var(--cf-space-150);

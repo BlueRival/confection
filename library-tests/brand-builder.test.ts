@@ -283,9 +283,34 @@ describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => 
     expect(await light().locator('.builder__warn:visible').count()).toBe(1);
     await light().getByRole('button', { name: 'Restore suggested color' }).click();
     await expect.poll(ink).toBe(made);
-    await light().getByRole('button', { name: 'Close color editor' }).click();
+    await light().getByRole('button', { name: 'Close', exact: true }).click();
     expect(await warning.isVisible()).toBe(false);
     expect(await light().locator('.builder__made--changed').count()).toBe(0);
+    expect(faults).toEqual([]);
+  });
+
+  it('edits a color that confection made in one panel in the page, which covers no other color', async () => {
+    await page.goto(`${ORIGIN}/`);
+    const box = light().getByRole('button', { name: /^Main text, #/u });
+    await box.click();
+    const panel = light().locator('.builder__editor');
+    const picker = panel.locator('cf-color-picker');
+    const area = await picker.locator('.cf-color-picker__area').boundingBox();
+    const boxes = await light()
+      .locator('.builder__made-item:visible')
+      .evaluateAll((all) => all.map((one) => one.getBoundingClientRect().toJSON()));
+    const top = area?.y ?? 0;
+    const bottom = top + (area?.height ?? 0);
+    // Each box ends above the area or starts under it.
+    expect(boxes.filter((one: { top: number; bottom: number }) => one.bottom > top && one.top < bottom)).toEqual([]);
+    expect(area?.height).toBeGreaterThan(100);
+    expect(await picker.getByRole('button', { name: /^Change color/u }).count()).toBe(0);
+    await picker.locator('#hue').focus();
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => box.getAttribute('aria-label')).toContain('you changed this color');
+    await panel.getByRole('button', { name: 'Restore suggested color' }).click();
+    await panel.getByRole('button', { name: 'Close', exact: true }).click();
+    expect([await panel.isVisible(), await box.evaluate((one) => one === document.activeElement)]).toEqual([false, true]);
     expect(faults).toEqual([]);
   });
 
@@ -305,7 +330,7 @@ describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => 
     await light().getByRole('button', { name: 'Restore suggested color' }).click();
     await expect.poll(marks).toBe(0);
     expect(await page1.getAttribute('aria-label')).toBe(stated);
-    await light().getByRole('button', { name: 'Close color editor' }).click();
+    await light().getByRole('button', { name: 'Close', exact: true }).click();
     expect(faults).toEqual([]);
     // The tests after this one start from a new brand.
     await page.goto(`${ORIGIN}/`);
@@ -319,7 +344,7 @@ describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => 
     await light().locator('.builder__warn:visible').waitFor();
     await readable(TEXTS);
     await light().getByRole('button', { name: 'Restore suggested color' }).click();
-    await light().getByRole('button', { name: 'Close color editor' }).click();
+    await light().getByRole('button', { name: 'Close', exact: true }).click();
   });
 
   it('chooses a font from a list that shows each font in its own letters', async () => {

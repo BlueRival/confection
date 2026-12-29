@@ -188,8 +188,16 @@ describe('the colors that confection makes', () => {
     expect(box('Light', 'Main text').ariaPressed).toBe('true');
     await press(box('Light', 'Page background'));
     expect([box('Light', 'Main text').ariaPressed, box('Light', 'Page background').ariaPressed]).toEqual(['false', 'true']);
-    await press(button('Close color editor', editor('Light')));
+    await press(button('Close', editor('Light')));
     expect(editor('Light').hidden).toBe(true);
+  });
+
+  it('are edited in one panel in the page: the color area stands in it with no popup, and the close button gives the focus back to the box', async () => {
+    await press(box('Light', 'Main text'));
+    expect(find('cf-color-picker', editor('Light'))).toMatchObject({ inline: true });
+    expect(editor('Light').firstElementChild).toBe(button('Close', editor('Light')));
+    await press(button('Close', editor('Light')));
+    expect([editor('Light').hidden, document.activeElement === box('Light', 'Main text')]).toEqual([true, true]);
   });
 
   it('are set by the visitor one by one, and the box shows a mark', async () => {
@@ -261,7 +269,7 @@ describe('the colors that confection makes', () => {
 
   it('open from the warning too', async () => {
     await setMade('Light', 'Main text', '#C9CED6');
-    await press(button('Close color editor', editor('Light')));
+    await press(button('Close', editor('Light')));
     await press(find('.builder__warn', box('Light', 'Main text').closest('li') ?? document));
     expect(find('cf-color-picker', editor('Light'))).toMatchObject({ label: 'Main text, light pages' });
   });
