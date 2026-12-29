@@ -33,6 +33,8 @@ const EXAMPLE_FILES = [
   'solid/main.jsx',
 ];
 const EXAMPLES = [...EXAMPLE_FILES, 'html/cdn.html', 'html/single.html'].map((file) => read(PUBLIC, file));
+/** The steps of one build target in the guide. */
+const TARGET = /<div class="confection-target" data-target="(?<target>[a-z]+)">\n(?<text>.*?)\n<\/div>/gsu;
 const DEMO_PAGES = fs.readdirSync(path.join(PUBLIC, 'demo')).filter((file) => file.endsWith('.html'));
 
 describe('what the page says', () => {
@@ -107,19 +109,20 @@ describe('what the page says', () => {
 });
 
 describe('the examples of the page', () => {
-  it('are shown as their files have them, each in the accordion of its framework', () => {
+  it('are shown as their files have them, each in the steps of its framework', () => {
     const [newProject = '', existingProject = ''] = read(GUIDE).split('\n## Add confection to an existing project');
-    const folds = Array.from(newProject.matchAll(/<details[^>]*>\n<summary>(?<name>[^<]+)<\/summary>(?<text>.*?)<\/details>/gs), ({ groups }) => ({
-      name: groups?.['name'],
+    const [, firstButtons = ''] = newProject.split('Step 3. Show the first buttons</h3>');
+    const steps = Array.from(firstButtons.matchAll(TARGET), ({ groups }) => ({
+      target: groups?.['target'],
       code: Array.from((groups?.['text'] ?? '').matchAll(/```\w+ \S+\n(.*?)```/gs), (match) => match[1]),
     }));
     const codeOf = (folder: string) => EXAMPLE_FILES.filter((file) => file.startsWith(folder)).map((file) => read(PUBLIC, file));
-    expect(folds).toEqual([
-      { name: 'VanillaJS', code: codeOf('html/') },
-      { name: 'Angular', code: codeOf('angular/') },
-      { name: 'React', code: codeOf('react/') },
-      { name: 'Vue', code: codeOf('vue/') },
-      { name: 'Astro', code: codeOf('astro/') },
+    expect(steps).toEqual([
+      { target: 'react', code: codeOf('react/') },
+      { target: 'vue', code: codeOf('vue/') },
+      { target: 'angular', code: codeOf('angular/') },
+      { target: 'astro', code: codeOf('astro/') },
+      { target: 'html', code: codeOf('html/') },
     ]);
     // An app that exists gets single lines of the same files.
     const lines = Array.from(
@@ -135,13 +138,10 @@ describe('the examples of the page', () => {
     expect(lines.filter((line) => !inFiles.includes(line))).toEqual([]);
   });
 
-  it('has the same three commands in the guide for a new project and for one that exists', () => {
-    const blocks = Array.from(
-      read(GUIDE).matchAll(/```shell Install confection, build[^\n]*\n(?<commands>.*?)```/gs),
-      ({ groups }) => groups?.['commands'],
-    );
-    expect(blocks).toHaveLength(2);
-    expect(new Set(blocks).size).toBe(1);
+  it('has the three commands of the build once in the guide, before the choice of the target', () => {
+    const [shared = '', ...rest] = read(GUIDE).split('\n## Start a new project');
+    expect(shared).toContain('\n```shell Install confection, build');
+    expect(rest.join('')).not.toContain('```shell Install confection, build');
   });
 
   it('are reached from the contents of the guide, which name every part of it in order', () => {

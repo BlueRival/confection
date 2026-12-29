@@ -1,6 +1,6 @@
 ## How to use confection {#use}
 
-Three commands build a component library from `brand.json` and connect it to your app. Follow every step in one sample app with complete files for plain HTML, React, Vue, Angular and Astro. The guide also covers Git, build servers, several apps and a CDN.
+Three commands build a component library from `brand.json` and connect it to your app. In the guide, choose your framework and follow its steps, for a new app or one you already have. It also shows how apps in different frameworks share one library.
 
 ### 1. Describe your brand
 
