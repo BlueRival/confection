@@ -1,6 +1,8 @@
-// Writes the token files of the shape: the semantic radii, and the widths of lines.
+// Writes the token files of the shape: the semantic radii, the widths of lines, and the drawing style of the icons.
+import { iconStyleOf, iconStyleTokens } from '../../config/icon-style.ts';
 import { known } from '../../pipeline/known.ts';
 import { descriptions } from './descriptions.ts';
+import { iconTableOf } from './icon-table.ts';
 import type { Registry } from './registry.ts';
 import { flatten } from './tokens.ts';
 import type { Token, TokenTree } from '../../boundaries/token-tree.ts';
@@ -50,7 +52,11 @@ export function shapeFile(cfg: NormalizedConfig, registry: Registry): TokenTree 
   };
 }
 
-/** The widths of lines. The heavy line is the width of the brand band and of accent edges; a brand without a band has the accent edges only. */
+/**
+ * The widths of lines, and the drawing style of the icons, which is a matter of lines as well: its thickness follows the lines of the brand and its
+ * ends follow the corners (config/icon-style.ts). The heavy line is the width of the brand band and of accent edges; a brand without a band has the
+ * accent edges only.
+ */
 export function borderFile(cfg: NormalizedConfig, registry: Registry): TokenTree {
   const stock = flatten(registry.tokens('tokens/primitive/border.tokens.json'));
   const line = (name: keyof typeof LINE_WIDTHS.regular, words = stock.get(`border.width.${name}`)?.$description): Token => ({
@@ -64,5 +70,6 @@ export function borderFile(cfg: NormalizedConfig, registry: Registry): TokenTree
     $value: { value: cfg.roles.edge === 'none' ? 0 : LINE_WIDTHS[cfg.shape.lines].heavy, unit: 'px' },
     $description: stock.get('border.width.edge')?.$description,
   };
-  return { border: { width: { thin: line('thin'), thick: line('thick'), heavy, edge } } };
+  const table = iconTableOf(registry);
+  return { border: { width: { thin: line('thin'), thick: line('thick'), heavy, edge } }, ...iconStyleTokens(iconStyleOf(cfg.shape, table), table) };
 }

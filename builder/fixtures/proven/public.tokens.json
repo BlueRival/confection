@@ -1,5 +1,6 @@
 {
   "light": {
+    "icon.corner-radius": "1px",
     "color.brand.red": "#AD2F22",
     "color.brand.blue": "#424C7C",
     "color.brand.purple": "#65446C",
@@ -242,10 +243,6 @@
     "font.family.display": "\"Aleo\", \"Museo Slab\", \"Rockwell\", \"Georgia\", serif",
     "font.family.text": "\"Atkinson Hyperlegible Next\", \"Atkinson Hyperlegible\", \"Trebuchet MS\", \"Segoe UI\", system-ui, sans-serif",
     "font.family.mono": "\"Atkinson Hyperlegible Mono\", \"Cascadia Mono\", \"Consolas\", \"SF Mono\", monospace",
-    "icon.line-cap": "round",
-    "icon.line-join": "round",
-    "icon.corner-radius": "1.5px",
-    "icon.dot-cap": "round",
     "radius.control": "4px",
     "radius.action": "4px",
     "radius.container": "4px",

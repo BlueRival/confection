@@ -1,5 +1,5 @@
-// The seven type categories. They sort the typefaces of the registry, and they pick the default icon set (config/icon-styles.ts). One file holds the
-// list so the config section `type` and the icon sets can both read it without importing each other.
+// The seven type categories. They sort the typefaces of the registry. One file holds the
+// list so the config section `type` and the engines can both read it without importing each other.
 
 export const CATEGORIES = [
   'serif-oldstyle',

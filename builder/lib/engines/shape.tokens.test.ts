@@ -75,3 +75,44 @@ describe('borderFile', () => {
     expect(flatten(borderFile(config, registry)).get('border.width.heavy')?.$description).toBe('Accent edges on one side of a container.');
   });
 });
+
+/** The values of the icon tokens of the border file, for a choice of corners and lines. */
+const iconsFor = (shape: { corners?: 0 | 2 | 4 | 8 | 12 | 16 | 24; lines?: 'fine' | 'regular' | 'strong' }) => {
+  const config = normalizeConfig({ ...BASE, shape }, { templatePrefix: 'tp' }, registry);
+  const tokens = flatten(tokenTreeSchema.parse(borderFile(config, registry)));
+  return ['stroke-width', 'line-cap', 'line-join', 'corner-radius', 'dot-cap']
+    .map((name) => {
+      const value = tokens.get(`icon.${name}`)?.$value;
+      return typeof value === 'string' ? value : Object(value).value;
+    })
+    .join(' ');
+};
+
+describe('borderFile, for the icons', () => {
+  it.each([
+    ['fine', '1.25 round round 1 round'],
+    ['regular', '2 round round 1 round'],
+    ['strong', '2.5 round round 1 round'],
+  ] as const)('draws the icons of a brand with %s lines in lines of that thickness', (lines, expected) => {
+    expect(iconsFor({ lines })).toBe(expected);
+  });
+
+  it.each([
+    [0, '2 square miter 0 square'],
+    [2, '2 round round 0.5 round'],
+    [4, '2 round round 1 round'],
+    [8, '2 round round 2 round'],
+    [12, '2 round round 2 round'],
+    [16, '2 round round 3 round'],
+    [24, '2 round round 3 round'],
+  ] as const)('draws the ends, joins and rectangles of the icons from corners of %s', (corners, expected) => {
+    expect(iconsFor({ corners })).toBe(expected);
+  });
+
+  it('describes each icon token', () => {
+    const config = normalizeConfig(BASE, { templatePrefix: 'tp' }, registry);
+    expect(flatten(tokenTreeSchema.parse(borderFile(config, registry))).get('icon.line-cap')?.$description).toBe(
+      'How the ends of the lines of every icon are shaped.',
+    );
+  });
+});

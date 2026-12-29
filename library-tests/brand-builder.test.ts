@@ -27,6 +27,14 @@ const around = (width: number): string =>
 const WIDTHS: Readonly<Record<string, number>> = { '/': 1300, '/phone': 390 };
 /** Two pictures differ for a person when at least this many values of their points differ by more than a sixteenth of the whole range. */
 const SEEN = 250;
+/**
+ * The icons of thin and thick lines, and those of square and very round corners, differ for a person at the size of an icon when at least this many
+ * values differ. Measured in the three engines: 12288 to 12900 for the lines, 1272 to 1733 for the corners.
+ */
+const ICON_LINES_SEEN = 5000;
+const ICON_CORNERS_SEEN = 800;
+const LINES = 'Line and border thickness';
+const CORNERS = 'Corner shape';
 /** The least contrast of text in the tool itself, WCAG 2.2 AA. */
 const FOR_TEXT = 4.5;
 /** The texts of the tool whose contrast is measured, each against the first background behind it: those of the first step, and those of the step of shapes. */
@@ -283,6 +291,41 @@ describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => 
     await page.keyboard.press('ArrowLeft');
     await expect.poll(() => chosen.inputValue()).toBe('4');
     await readable(SHAPE_TEXTS);
+  });
+
+  it('draws the icons with the lines and the corners of the brand', async () => {
+    const icons = samples.locator('.brand__icons');
+    const counts: number[] = [];
+    /** Chooses a shape, waits until the icons differ clearly from a picture, and gives the picture of the icons then. */
+    const drawn = async (group: string, choice: string, against: string): Promise<string> => {
+      await step('shapes').getByRole('group', { name: group }).getByRole('radio', { name: choice, exact: true }).click();
+      let picture = '';
+      let count = 0;
+      await expect
+        .poll(
+          async () => {
+            picture = (await icons.screenshot({ animations: 'disabled' })).toString('base64');
+            count = await differing(page, [against, picture]);
+            return count;
+          },
+          { message: `the icons of ${choice} against those of the choice before` },
+        )
+        .toBeGreaterThan(SEEN);
+      counts.push(count);
+      return picture;
+    };
+    const medium = (await icons.screenshot({ animations: 'disabled' })).toString('base64');
+    const thin = await drawn(LINES, 'Thin', medium);
+    const thick = await drawn(LINES, 'Thick', thin);
+    const slight = await drawn(LINES, 'Medium', thick);
+    const square = await drawn(CORNERS, 'Square', slight);
+    const round = await drawn(CORNERS, 'Very round', square);
+    // The brand ends as it began.
+    await drawn(CORNERS, 'Slightly round', round);
+    // Thin against thick lines, and square against very round corners: the two differences that a person must see at the size of an icon.
+    const [, lines = 0, , , corners = 0] = counts;
+    expect([lines > ICON_LINES_SEEN, corners > ICON_CORNERS_SEEN], counts.join(' ')).toEqual([true, true]);
+    expect(faults).toEqual([]);
   });
 
   it('names the brand in the last step, and reads there how to build the library', async () => {

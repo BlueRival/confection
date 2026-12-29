@@ -7,7 +7,7 @@ export const theme = section({ default: choice(['dark', 'light']) });
 export const shape = section(
   {
     corners: choice([0, 2, 4, 8, 12, 16, 24]).optional(),
-    // How thick borders, rules and strokes are.
+    // How thick borders, rules and strokes are. The lines of the icons follow it (config/icon-style.ts).
     lines: choice(['fine', 'regular', 'strong']).optional(),
     elevation: choice(['flat', 'soft', 'layered']).optional(),
   },

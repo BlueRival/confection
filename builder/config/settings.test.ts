@@ -91,7 +91,6 @@ const SETTINGS: ReadonlyMap<string, Pair> = new Map<string, Pair>([
   ['type.body.category', typed({ body: { category: 'serif-slab' } })],
   ['type.body.family', typed({ body: { family: 'Inter' } })],
   ['type.plain.family', typed({ plain: { family: 'JetBrains Mono' } })],
-  ['type.iconStyle', typed({ iconStyle: 'sharp' })],
   ['shape.corners', [{}, { shape: { corners: 12 } }]],
   ['shape.lines', [{}, { shape: { lines: 'strong' } }]],
   ['shape.elevation', [{}, { shape: { elevation: 'flat' } }]],
