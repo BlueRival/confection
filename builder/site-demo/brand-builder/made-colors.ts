@@ -1,0 +1,155 @@
+// The colors that confection makes from those of the visitor, one for each use, for light and for dark pages. The visitor can set any of them, which
+// writes it in color.palette of the brand file. A color that was set this way is marked, and it is checked against the colors it stands with.
+import { PALETTE_COLORS } from '../../config/names.ts';
+import { contrast } from '../../lib/engines/color.ts';
+import { valueAt, withValues } from './brand-file.ts';
+import type { Brand } from './brand-file.ts';
+
+export type Mode = 'light' | 'dark';
+type Name = (typeof PALETTE_COLORS)[number];
+
+/** What each color is called in the builder. */
+export const MADE_LABELS: Readonly<Record<Name, string>> = {
+  page: 'Page background',
+  surface: 'Cards and fields',
+  raised: 'Menus and dialogs',
+  quiet: 'Shaded areas',
+  brand: 'Header and footer',
+  text: 'Main text',
+  mutedText: 'Hints and captions',
+  line: 'Dividing lines',
+  outline: 'Field borders',
+  primary: 'Main buttons',
+  onPrimary: 'Text on main buttons',
+  selected: 'Selected items',
+  accent: 'Accent buttons',
+  success: 'Success messages',
+  warning: 'Warning messages',
+  error: 'Error messages',
+  info: 'Information messages',
+};
+
+/** The colors whose name is one thing, for the verb of a sentence. */
+const ONE_THING: ReadonlySet<Name> = new Set(['page', 'text', 'onPrimary']);
+
+export interface MadeColor {
+  readonly name: string;
+  readonly label: string;
+  readonly hex: string;
+  /** Whether the visitor set the color. */
+  readonly changed: boolean;
+  /** Why a color that the visitor set may not work with the others. */
+  readonly clash?: string;
+}
+
+/** Text needs this contrast with what it stands on, and a shape that has to be seen needs the lower one (WCAG 2.2, level AA). */
+const FOR_TEXT = 4.5;
+const FOR_SHAPES = 3;
+
+/** One color on another, with the contrast that the two need. */
+type Pair = readonly [front: Name, back: Name, least: number];
+
+const PAIRS: readonly Pair[] = [
+  ...(['page', 'surface', 'raised', 'quiet', 'selected'] as const).map((back): Pair => ['text', back, FOR_TEXT]),
+  ...(['page', 'surface'] as const).map((back): Pair => ['mutedText', back, FOR_TEXT]),
+  ['onPrimary', 'primary', FOR_TEXT],
+  ...(['page', 'surface'] as const).map((back): Pair => ['outline', back, FOR_SHAPES]),
+  ...(['primary', 'accent', 'success', 'warning', 'error', 'info'] as const).map((front): Pair => [front, 'page', FOR_SHAPES]),
+];
+
+const HEX = /^#[0-9a-f]{6}$/iu;
+
+/** A pair of colors that have too little contrast. */
+interface Clash {
+  readonly front: Name;
+  readonly back: Name;
+  readonly least: number;
+}
+
+function clashOf([front, back, least]: Pair, palette: Readonly<Record<string, string>>): Clash | undefined {
+  const [on, under] = [palette[front] ?? '', palette[back] ?? ''];
+  return !HEX.test(on) || !HEX.test(under) || contrast(on, under) >= least ? undefined : { front, back, least };
+}
+
+const listed = (labels: readonly string[]): string =>
+  labels.length < 2 ? labels.join('') : `${labels.slice(0, -1).join(', ')} and ${labels.at(-1)}`;
+const within = (name: Name): string => MADE_LABELS[name].toLowerCase();
+const startOf = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
+
+/** One sentence for the pairs of a color that need the same contrast: what is hard to read or to see, on what, with the code of the color that the visitor set. */
+function sentenceOf(name: Name, clashes: readonly Clash[], palette: Readonly<Record<string, string>>): string {
+  const [first] = clashes;
+  const what = first?.least === FOR_TEXT ? 'hard to read' : 'hard to see';
+  if (first?.front === name) {
+    const backs = listed(clashes.map(({ back }) => within(back)));
+    return `${MADE_LABELS[name]} (${palette[name]}) ${ONE_THING.has(name) ? 'is' : 'are'} ${what} on the ${backs}.`;
+  }
+  const fronts = clashes.map(({ front }) => front);
+  const [only = name] = fronts;
+  const verb = fronts.length === 1 && ONE_THING.has(only) ? 'is' : 'are';
+  return `${startOf(listed(fronts.map(within)))} ${verb} ${what} on the ${within(name)} you set (${palette[name]}).`;
+}
+
+/** What may not work in a palette, by the name of each color that is part of it: one sentence for each kind of pair. */
+export function clashesOf(palette: Readonly<Record<string, string>>): ReadonlyMap<string, readonly string[]> {
+  const found = PAIRS.map((pair) => clashOf(pair, palette)).filter((clash) => clash !== undefined);
+  const names = new Set(found.flatMap(({ front, back }) => [front, back]));
+  return new Map(
+    [...names].map((name) => {
+      const groups = Map.groupBy(
+        found.filter(({ front, back }) => front === name || back === name),
+        ({ front, least }) => `${front === name}-${least}`,
+      );
+      return [name, [...groups.values()].map((clashes) => sentenceOf(name, clashes, palette))];
+    }),
+  );
+}
+
+const statedAt = (brand: Brand, mode: Mode, name: string): boolean => valueAt(brand, `color.palette.${mode}.${name}`) !== undefined;
+
+/** The colors of one mode in the order of the builder: each with whether the visitor set it, and for those what may not work. */
+export function madeColors(brand: Brand, mode: Mode, palette: Readonly<Record<string, string>>): readonly MadeColor[] {
+  const clashes = clashesOf(palette);
+  return PALETTE_COLORS.map((name) => {
+    const changed = statedAt(brand, mode, name);
+    const clash = changed ? clashes.get(name)?.join(' ') : undefined;
+    return { name, label: MADE_LABELS[name], hex: palette[name] ?? '', changed, ...(clash === undefined ? {} : { clash }) };
+  });
+}
+
+/** A color of one mode. */
+export interface Place {
+  readonly mode: Mode;
+  readonly name: string;
+}
+
+/** The palette that confection makes for a brand file in one mode. */
+export type MadeFor = (brand: Brand, mode: Mode) => Readonly<Record<string, string>>;
+
+const at = ({ mode }: Place, color: string): string => `color.palette.${mode}.${color}`;
+
+// The text on the main buttons is stated with their color only, so the color of the buttons goes with it when it is the one
+// that confection makes anyway: it was written for the text, and it is no choice of the visitor.
+function withoutOnPrimary(brand: Brand, place: Place, madeFor: MadeFor): Brand {
+  const bare = withValues(brand, { [at(place, 'onPrimary')]: undefined, [at(place, 'primary')]: undefined });
+  const isMade = madeFor(bare, place.mode)['primary'] === valueAt(brand, at(place, 'primary'));
+  return isMade ? bare : withValues(brand, { [at(place, 'onPrimary')]: undefined });
+}
+
+/** Gives the function that writes one color into a brand file as the visitor set it, or with undefined lets confection make it again.
+ * The build takes the text on the main buttons only together with their color, so the two are written together and go together. */
+export function madeWith(madeFor: MadeFor): (brand: Brand, place: Place, hex: string | undefined) => Brand {
+  return (brand, place, hex) => {
+    const { mode, name } = place;
+    if (name === 'onPrimary' && hex === undefined) {
+      return withoutOnPrimary(brand, place, madeFor);
+    }
+    if (name === 'onPrimary' && !statedAt(brand, mode, 'primary')) {
+      return withValues(brand, { [at(place, 'primary')]: madeFor(brand, mode)['primary'], [at(place, 'onPrimary')]: hex });
+    }
+    if (name === 'primary' && hex === undefined) {
+      return withValues(brand, { [at(place, 'onPrimary')]: undefined, [at(place, 'primary')]: undefined });
+    }
+    return withValues(brand, { [at(place, name)]: hex });
+  };
+}

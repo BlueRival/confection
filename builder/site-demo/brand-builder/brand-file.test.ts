@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { countAt, fileNameOf, readBrand, textAt, textOf, valueAt, withValue, withValues } from './brand-file.ts';
+import { countAt, fileNameOf, readBrand, textAt, textOf, valueAt, without, withValue, withValues } from './brand-file.ts';
 import type { Brand } from './brand-file.ts';
 
 const brand: Brand = {
@@ -29,6 +29,9 @@ describe('a brand file', () => {
   it('gets a new setting in the order of the documentation', () => {
     const named = withValues(brand, { name: 'Sea', 'type.body.family': 'Inter', 'shape.lines': 'fine', 'color.fit': 'snap' });
     expect(Object.keys(named)).toEqual(['schema', 'name', 'color', 'type', 'shape']);
+    const stated = withValues(brand, { 'color.palette.dark.page': '#000000', 'color.palette.light.page': '#FFFFFF', 'color.roles.accent': 'seed:2' });
+    expect(Object.keys(valueAt(stated, 'color') as object)).toEqual(['seeds', 'roles', 'palette']);
+    expect(Object.keys(valueAt(stated, 'color.palette') as object)).toEqual(['light', 'dark']);
     expect(Object.keys(valueAt(withValue(brand, 'color.seeds.keys.0.name', 'x'), 'color.seeds.keys.0') as object)).toEqual(['hex', 'name']);
   });
 
@@ -39,9 +42,16 @@ describe('a brand file', () => {
     expect(withValue(brand, 'type.body.family', undefined)).toEqual(brand);
   });
 
-  it('is read from a file, with the ink as a map', () => {
+  it('loses a setting, and a list loses the item', () => {
+    expect(valueAt(without(brand, 'color.seeds.keys.0'), 'color.seeds.keys')).toEqual([{ hex: '#445566', name: 'sea' }]);
+    expect(without(brand, 'shape.corners')).toEqual({ schema: 1, color: brand['color'] });
+    expect(without(brand, 'shape.lines')).toEqual(brand);
+    expect(without(brand, 'color.seeds.keys.5')).toEqual(brand);
+  });
+
+  it('is read from a file as it is written', () => {
     expect(readBrand(textOf(brand))).toEqual({ brand });
-    expect(readBrand('{"color":{"ink":"#101010"}}')).toEqual({ brand: { color: { ink: { hex: '#101010' } } } });
+    expect(readBrand('{"color":{"ink":"#101010"}}')).toEqual({ brand: { color: { ink: '#101010' } } });
     expect(readBrand('[1]')).toHaveProperty('problem', expect.stringContaining('not a brand file'));
     expect(readBrand('color: red')).toHaveProperty('problem', expect.stringContaining('not JSON'));
   });

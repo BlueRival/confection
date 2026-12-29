@@ -11,8 +11,8 @@ export function make(tag: string, properties: Readonly<Record<string, Property>>
 }
 
 /** The one element of a page that a selector names. */
-export function find(selector: string, root: ParentNode = document): HTMLElement {
-  const element = root.querySelector<HTMLElement>(selector);
+export function find<Found extends HTMLElement = HTMLElement>(selector: string, root: ParentNode = document): Found {
+  const element = root.querySelector<Found>(selector);
   if (element === null) {
     throw new Error(`The page has no ${selector}.`);
   }

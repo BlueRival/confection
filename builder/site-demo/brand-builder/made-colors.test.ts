@@ -1,0 +1,114 @@
+import { describe, expect, it } from 'vitest';
+import { PALETTE_COLORS } from '../../config/names.ts';
+import { valueAt } from './brand-file.ts';
+import type { Brand } from './brand-file.ts';
+import { clashesOf, MADE_LABELS, madeColors, madeWith } from './made-colors.ts';
+
+const palette = {
+  page: '#FFFFFF',
+  surface: '#FFFFFF',
+  raised: '#FFFFFF',
+  quiet: '#F1F3F5',
+  brand: '#0B2545',
+  text: '#1A1D22',
+  mutedText: '#555B66',
+  line: '#D5D9E0',
+  outline: '#6B7280',
+  primary: '#2557D6',
+  onPrimary: '#FFFFFF',
+  selected: '#E3ECFF',
+  accent: '#B45309',
+  success: '#157F3B',
+  warning: '#A16207',
+  error: '#C8102E',
+  info: '#1D4ED8',
+};
+const stated = (brand: Brand, mode = 'light') => valueAt(brand, `color.palette.${mode}`);
+const one = (brand: Brand, name: string, colors = palette) => madeColors(brand, 'light', colors).find((color) => color.name === name);
+
+const withMade = madeWith(() => palette);
+
+describe('the colors that confection makes', () => {
+  it('are listed with a name for each, in the order of the brand file', () => {
+    const colors = madeColors({}, 'light', palette);
+    expect(colors.map(({ name }) => name)).toEqual([...PALETTE_COLORS]);
+    expect(colors.map(({ label }) => label)).toEqual(Object.values(MADE_LABELS));
+    expect(new Set(colors.map(({ label }) => label)).size).toBe(PALETTE_COLORS.length);
+    expect(colors.every(({ changed, clash }) => !changed && clash === undefined)).toBe(true);
+  });
+
+  it('are empty until there is a preview', () => {
+    expect(madeColors({}, 'dark', {}).map(({ hex }) => hex)).toEqual(PALETTE_COLORS.map(() => ''));
+  });
+
+  it('are marked when the visitor set them, in that mode only', () => {
+    const brand = withMade({}, { mode: 'light', name: 'page' }, '#FFFDF5');
+    expect(stated(brand)).toEqual({ page: '#FFFDF5' });
+    expect(one(brand, 'page')?.changed).toBe(true);
+    expect(one(brand, 'text')?.changed).toBe(false);
+    expect(madeColors(brand, 'dark', palette).some(({ changed }) => changed)).toBe(false);
+  });
+
+  it('are made by confection again when the visitor says so', () => {
+    const brand = withMade({ shape: { corners: 4 } }, { mode: 'dark', name: 'text' }, '#FFFFFF');
+    expect(withMade(brand, { mode: 'dark', name: 'text' }, undefined)).toEqual({ shape: { corners: 4 } });
+  });
+
+  it('state the main buttons with the text on them, and let both go together', () => {
+    const brand = withMade({}, { mode: 'light', name: 'onPrimary' }, '#000000');
+    expect(stated(brand)).toEqual({ primary: '#2557D6', onPrimary: '#000000' });
+    expect(withMade(brand, { mode: 'light', name: 'onPrimary' }, undefined)).toEqual({});
+    expect(withMade(brand, { mode: 'light', name: 'primary' }, undefined)).toEqual({});
+  });
+
+  it('keep the color of the main buttons that the visitor set, when the text on them is made again', () => {
+    const own = withMade({}, { mode: 'light', name: 'primary' }, '#AA0000');
+    const both = withMade(own, { mode: 'light', name: 'onPrimary' }, '#FFFFFF');
+    expect(stated(both)).toEqual({ primary: '#AA0000', onPrimary: '#FFFFFF' });
+    expect(stated(withMade(both, { mode: 'light', name: 'onPrimary' }, undefined))).toEqual({ primary: '#AA0000' });
+  });
+});
+
+describe('a color that the visitor set', () => {
+  it.each([
+    [
+      'text',
+      '#C9CED6',
+      'Main text (#C9CED6) is hard to read on the page background, cards and fields, menus and dialogs, shaded areas and selected items.',
+    ],
+    ['page', '#30343B', 'Main text and hints and captions are hard to read on the page background you set (#30343B).'],
+    ['onPrimary', '#9DB7F5', 'Text on main buttons (#9DB7F5) is hard to read on the main buttons.'],
+    [
+      'primary',
+      '#9DB7F5',
+      'Text on main buttons is hard to read on the main buttons you set (#9DB7F5). Main buttons (#9DB7F5) are hard to see on the page background.',
+    ],
+    ['outline', '#E5E7EB', 'Field borders (#E5E7EB) are hard to see on the page background and cards and fields.'],
+    ['error', '#FFD6D6', 'Error messages (#FFD6D6) are hard to see on the page background.'],
+  ])('says why %s as %s may not work with the others', (name, hex, clash) => {
+    const brand = withMade({}, { mode: 'light', name }, hex);
+    expect(one(brand, name, { ...palette, [name]: hex })?.clash).toContain(clash);
+  });
+
+  it('says nothing when it works, and nothing about a color that confection made', () => {
+    const fine = withMade({}, { mode: 'light', name: 'text' }, '#000000');
+    expect(one(fine, 'text', { ...palette, text: '#000000' })?.clash).toBeUndefined();
+    const pale = { ...palette, text: '#C9CED6' };
+    expect(one({}, 'text', pale)?.clash).toBeUndefined();
+    expect(one(withMade({}, { mode: 'light', name: 'text' }, '#C9CED6'), 'page', pale)?.clash).toBeUndefined();
+  });
+
+  it('names every pair that fails, for both colors of the pair, in one sentence for each kind of pair', () => {
+    const clashes = clashesOf({ ...palette, text: '#C9CED6' });
+    expect(clashes.get('text')).toHaveLength(1);
+    expect(clashes.get('page')).toEqual(['Main text is hard to read on the page background you set (#FFFFFF).']);
+    expect(clashesOf({ ...palette, page: '#30343B' }).get('page')).toHaveLength(2);
+    expect([...clashes.keys()].toSorted((a, b) => a.localeCompare(b, 'en'))).toEqual(['page', 'quiet', 'raised', 'selected', 'surface', 'text']);
+    expect(clashesOf(palette).size).toBe(0);
+  });
+
+  it('is not checked against a color that is missing or is no color code', () => {
+    expect(clashesOf({ text: '#FFFFFF' }).size).toBe(0);
+    expect(clashesOf({ text: 'white', page: '#FFFFFF' }).size).toBe(0);
+  });
+});
