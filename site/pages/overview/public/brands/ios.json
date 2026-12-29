@@ -17,7 +17,10 @@
         "outline": "#8E8E93",
         "primary": "#0088FF",
         "onPrimary": "#FFFFFF",
-        "selected": "#E5E5EA"
+        "selected": "#E5E5EA",
+        "accent": "#6155F5",
+        "success": "#34C759",
+        "error": "#FF383C"
       },
       "dark": {
         "page": "#000000",
@@ -31,7 +34,10 @@
         "outline": "#8E8E93",
         "primary": "#0091FF",
         "onPrimary": "#FFFFFF",
-        "selected": "#3A3A3C"
+        "selected": "#3A3A3C",
+        "accent": "#6D7CFF",
+        "success": "#30D158",
+        "error": "#FF4245"
       }
     }
   },

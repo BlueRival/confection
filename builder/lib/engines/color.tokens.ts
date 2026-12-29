@@ -9,6 +9,7 @@ import { blend, contrast, dtcgColor } from './color.ts';
 import { statesOf } from './color-states.ts';
 import { completePalette } from './complete-palette.ts';
 import { statedColor, statedPaletteSchema } from './stated-colors.ts';
+import { ownInk } from './own-ink.ts';
 import { GRADES } from './ramps.ts';
 import { stopLead } from './descriptions.ts';
 import { normalizedConfigSchema } from './config.ts';
@@ -524,8 +525,16 @@ function fillHexes(on: OnSpec, values: ReadonlyMap<string, Value>, ctx: Context)
 }
 
 // The candidates for the text color on fills: white, and the dark color that the value names, or the dark neutral when it names none.
-function inksOf(on: OnSpec, mode: Mode, ctx: Context): Value[] {
-  return on.dark === undefined ? neutralInks(ctx, mode) : ['{color.white}', resolveWord(on.dark, ctx)];
+function inksOf(on: OnSpec, mode: Mode, ctx: Context): readonly [light: Value, dark: Value] {
+  return ['{color.white}', on.dark === undefined ? darkNeutral(ctx, mode) : resolveWord(on.dark, ctx)];
+}
+
+// The text color on fills: the more readable of the two inks, or the one that the brand's own main button points to (see ownInk).
+function textOnFills(on: OnSpec, mode: Mode, { values, ctx }: { readonly values: ReadonlyMap<string, Value>; readonly ctx: Context }): Value {
+  const [light, dark] = inksOf(on, mode, ctx);
+  const fills = fillHexes(on, values, ctx);
+  const own = ownInk(ctx.palettes[mode], [hexOf(ctx, light), hexOf(ctx, dark)], fills);
+  return own === undefined ? pickOn(ctx, [light, dark], fills) : { light, dark }[own];
 }
 
 // Returns the nested token object of one mode.
@@ -541,7 +550,7 @@ function buildMode(mode: Mode, entries: readonly Entry[], ctx: Context): Record<
     }
   }
   for (const { path, on } of texts) {
-    values.set(path, pickOn(ctx, inksOf(on, mode, ctx), fillHexes(on, values, ctx)));
+    values.set(path, textOnFills(on, mode, { values, ctx }));
   }
   const root: Record<string, Token | TokenTree> = {};
   for (const e of entries) {
