@@ -87,6 +87,25 @@ describe.each(ENGINE_NAMES)('the media player in %s', (engine) => {
     await expect.poll(() => part('words').innerText()).toBe('Wind in the trees');
   });
 
+  it('lets go of its file when it is taken off the page, and goes on at the same time when it comes back', async () => {
+    await set({});
+    await expect.poll(lengthShown).toContain('0:06');
+    await part('play-button').focus();
+    await page.keyboard.press('5');
+    await expect.poll(async () => (await media()).time).toBeGreaterThan(2);
+    const gone = await player.evaluate(async (host) => {
+      const one = host.shadowRoot?.querySelector('[part="media"]');
+      host.remove();
+      await new Promise((done) => setTimeout(done, 100));
+      const seen = one instanceof HTMLMediaElement ? [one.hasAttribute('src'), one.readyState] : [];
+      document.body.append(host);
+      return seen;
+    });
+    expect(gone).toEqual([false, 0]);
+    await expect.poll(lengthShown).toContain('0:06');
+    await expect.poll(async () => (await media()).time).toBeGreaterThan(2);
+  });
+
   it('takes a key pressed in the stage, and none pressed in the playlist', async () => {
     await set({
       playlist: [

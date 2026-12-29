@@ -43,6 +43,9 @@ beforeEach(() => {
 });
 afterEach(() => vi.restoreAllMocks());
 
+// The player lets go of its file a moment after it left.
+const later = (): Promise<void> => new Promise((done) => setTimeout(done, 5));
+
 const VIDEO = { src: '/a.mp4', heading: 'The ridge', poster: '/a.jpg', duration: '1:40' };
 
 async function player(settings: Record<string, SettingValue> = {}, html = '') {
@@ -116,10 +119,53 @@ describe('a player', () => {
   it('stops the other players of the page', async () => {
     const one = await player();
     const two = await player();
+    two.host.parentElement?.append(one.host);
+    await rendered();
     const pauses = heard(one.host, 'cf-pause');
     await one.host.play();
     await two.host.play();
     expect([pauses.length, one.media().paused, two.media().paused]).toEqual([1, true, false]);
+  });
+
+  describe('that is taken off the page', () => {
+    it('lets go of its file, and has it again at the same time when it comes back', async () => {
+      const load = vi.spyOn(HTMLMediaElement.prototype, 'load').mockReturnValue();
+      const { host, media, loaded } = await player();
+      const page = host.parentElement;
+      media().currentTime = 42;
+      host.remove();
+      await later();
+      expect([media().hasAttribute('src'), load.mock.contexts.filter((one) => one === media()).length]).toEqual([false, 1]);
+      media().currentTime = 0;
+      page?.append(host);
+      await loaded();
+      expect([media().getAttribute('src'), media().currentTime, media().paused]).toEqual(['/a.mp4', 42, true]);
+    });
+
+    it('keeps its file when it only moves to another place', async () => {
+      const load = vi.spyOn(HTMLMediaElement.prototype, 'load').mockReturnValue();
+      const { host, media } = await player();
+      const page = host.parentElement;
+      host.remove();
+      page?.append(host);
+      await later();
+      expect([media().getAttribute('src'), load.mock.contexts.includes(media())]).toEqual(['/a.mp4', false]);
+    });
+
+    it('starts a new file at its beginning when it got one meanwhile', async () => {
+      vi.spyOn(HTMLMediaElement.prototype, 'load').mockReturnValue();
+      const { host, media, loaded } = await player();
+      const page = host.parentElement;
+      media().currentTime = 42;
+      host.remove();
+      await later();
+      media().currentTime = 0;
+      page?.append(host);
+      Object.assign(host, { src: '/b.mp4' });
+      await rendered();
+      await loaded();
+      expect([media().getAttribute('src'), media().currentTime]).toEqual(['/b.mp4', 0]);
+    });
   });
 
   it('goes to a time with the slider, the buttons and the method, and stays inside the length', async () => {
