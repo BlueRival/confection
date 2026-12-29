@@ -115,6 +115,38 @@ describe('the cards together', () => {
   });
 });
 
+// The three lists of links to a demo, each of nine: a wall of 27 buttons when all of them stand open.
+describe.each([
+  ['demo-library', 'Explore the component library', true],
+  ['big-demo-app', 'Explore the parcel app', false],
+  ['small-demo-app', 'Explore the support desk app', false],
+] as const)('the links to %s', (place, title, open) => {
+  const section = between(page, `<h4>${title}</h4>`, '\n</details>');
+  const before = page.slice(0, page.indexOf(`<h4>${title}</h4>`));
+
+  it('stand in a section that opens and closes without a script, and only the first one starts open', () => {
+    expect(before.slice(before.lastIndexOf('<details'))).toBe(
+      `<details class="confection-fold confection-explore"${open ? ' open' : ''}>\n<summary>`,
+    );
+    expect(Array.from(section.matchAll(new RegExp(`href="/oss/confection/${place}\\?theme=`, 'gu')))).toHaveLength(THEMES.length);
+  });
+
+  // The website reads a third-level heading as the start of a part of the page, and the three sections are one part.
+  it('stand under the one heading of the three sections', () => {
+    expect(
+      before
+        .split('\n### ')
+        .slice(1)
+        .map((part) => part.slice(0, part.indexOf('\n'))),
+    ).toEqual(['Open examples in any theme']);
+  });
+
+  it('say in the handle of the section what the demo is, in one sentence that shows while the section is closed', () => {
+    const handle = section.slice(0, section.indexOf('</summary>'));
+    expect(handle).toMatch(/^<span>[^<.]+\.<\/span>\n$/u);
+  });
+});
+
 describe.each(PLATFORMS)('the card of the platform %s', (id) => {
   it('names the design system and the component library that it follows', () => {
     const follows = between(cardOf(id), '<div class="confection-card-platform">', '</div>');

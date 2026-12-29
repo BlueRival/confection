@@ -1,2 +1,2 @@
-import{C as o,d as s}from"./p-7HkhxaDF.js";const t=o;const a=s;export{t as CfConfirmationDialog,a as defineCustomElement};
+import{C as o,d as s}from"./p-CQwDujSV.js";const t=o;const p=s;export{t as CfConfirmationDialog,p as defineCustomElement};
 //# sourceMappingURL=cf-confirmation-dialog.js.map

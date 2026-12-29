@@ -9,7 +9,7 @@
     "noEmit": true,
     "skipLibCheck": false,
     "types": ["vite/client"],
-    "jsxImportSource": "solid-js"
+    "jsxImportSource": "@solidjs/web"
   },
   "include": ["src"]
 }

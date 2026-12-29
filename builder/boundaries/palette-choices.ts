@@ -22,8 +22,14 @@ export const paletteChoicesSchema = z
       )
       .refine((steps) => steps.every((step) => steps.includes(100 - step)), 'every step has its mirror, 100 minus it, among the steps')
       .readonly(),
-    /** The color tokens whose values no palette name may have as its background, in either theme: the colors that carry a meaning. */
-    reserved: z.array(tokenPathSchema).readonly(),
+    /**
+     * What the family of a meaning keeps for itself, by the role of the meaning (error, warning, and so on). No palette name has one of the `steps`
+     * of that family: they are the steps on which the `colors` of the meaning lie in the light or the dark theme. The steps are named, and not found by
+     * comparing colors, so that every brand has the same names.
+     */
+    reserved: z
+      .record(z.string(), z.strictObject({ steps: z.array(z.number().int()).readonly(), colors: z.array(tokenPathSchema).readonly() }).readonly())
+      .readonly(),
     /** The least contrast of a text on a palette color, and of an icon on it. A system whose inks do not reach it stops the build. */
     textContrast: z.number().min(1).max(21),
     iconContrast: z.number().min(1).max(21),

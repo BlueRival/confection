@@ -194,29 +194,128 @@ body {
   padding-inline-start: 20px;
 }
 
-/* The colors of the visitor */
+/* The colors of the visitor: a list in the order of their priority */
 .builder__colors {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .builder__color {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  padding: 12px;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px;
   border: 1px solid var(--cf-color-border-default);
   border-radius: 8px;
   background: var(--cf-color-background-surface-subtle);
 }
-/* The field takes the whole width, so the line that says what the pages use the color for fits. Its buttons stand under it. */
-.builder__color > cf-color-picker {
-  flex: 1 0 100%;
+.builder__color-head {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+/* The handle of a row. A finger on it drags the row, and the page does not scroll under it. */
+.builder__handle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--cf-color-text-secondary);
+  font-size: 1.25rem;
+  cursor: grab;
+  touch-action: none;
+}
+.builder__handle:hover {
+  background: var(--cf-color-background-surface-sunken);
+  color: var(--cf-color-text-primary);
+}
+.builder__handle:focus-visible,
+.builder__color-open:focus-visible {
+  outline: 2px solid var(--cf-color-border-focus);
+  outline-offset: 2px;
+}
+/* The button of a row: its color, its name, its code, and what the pages use it for. It opens the color in the row. */
+.builder__color-open {
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  align-items: center;
   min-inline-size: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.builder__color-swatch {
+  flex: none;
+  box-sizing: border-box;
+  inline-size: 44px;
+  block-size: 44px;
+  border: 1px solid var(--cf-color-border-strong);
+  border-radius: 6px;
+}
+.builder__color-open[aria-expanded="true"] .builder__color-swatch {
+  outline: 2px solid var(--cf-color-text-primary);
+  outline-offset: 2px;
+}
+.builder__color-text {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  line-height: 1.35;
+}
+.builder__color-name {
+  font-weight: 600;
+}
+.builder__color-code,
+.builder__color-use {
+  color: var(--cf-color-text-secondary);
+  font-size: 0.875rem;
+}
+.builder__color-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 4px 4px;
+  border-block-start: 1px solid var(--cf-color-border-default);
+}
+/* A row that is being dragged lies over the others, and a line shows where it would land. */
+.builder__color--dragged {
+  position: relative;
+  z-index: 1;
+  border-color: var(--cf-color-border-strong);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 25%);
+}
+.builder__color--dragged .builder__handle {
+  cursor: grabbing;
+}
+.builder__color--drop-before {
+  box-shadow: 0 -4px 0 -1px var(--cf-color-border-focus);
+}
+.builder__color--drop-after {
+  box-shadow: 0 4px 0 -1px var(--cf-color-border-focus);
+}
+/* What a visitor who hears the page is told after a row moved. It is not drawn. */
+.builder__heard {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* The colors that confection makes */
@@ -335,6 +434,9 @@ body {
   border: 1px solid var(--cf-color-border-strong);
   border-radius: 8px;
   background: var(--cf-color-background-surface-subtle);
+}
+.builder__editor-close {
+  align-self: flex-end;
 }
 .builder__clash {
   margin: 0;

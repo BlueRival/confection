@@ -9,16 +9,12 @@
     "start": "vite"
   },
   "dependencies": {
-    "solid-js": "1.9.21"
+    "@solidjs/web": "2.0.6",
+    "solid-js": "2.0.6"
   },
   "devDependencies": {
+    "@solidjs/vite-plugin": "3.0.1",
     "typescript": "7.1.2",
-    "vite": "8.4.6",
-    "vite-plugin-solid": "2.11.17"
-  },
-  "overrides": {
-    "babel-plugin-jsx-dom-expressions": {
-      "parse5": "8.1.1"
-    }
+    "vite": "8.4.6"
   }
 }

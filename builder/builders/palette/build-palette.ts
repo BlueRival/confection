@@ -64,6 +64,8 @@ export interface PaletteOutput {
   readonly css: string;
   readonly shadowCss: string;
   readonly offered: readonly string[];
+  /** The offered names that have the color of a meaning of their own family: none when the kept steps of stock/palette.json are right. */
+  readonly clashes: readonly string[];
   readonly colors: readonly PaletteColor[];
   readonly primary: string;
   readonly neutral: string;
@@ -95,11 +97,13 @@ export function buildPalette(data: JsonValue, { prefix, choicesText }: { readonl
   const engine = engineDataSchema.parse(data);
   const choices = parsePaletteChoices(choicesText);
   const hues = PALETTE_ROLES.map((role) => engine.fam[role].name);
-  const palette = choosePalette(hues, { hexOf: hexOfData(engine), neutral: engine.fam.neutral.name, choices });
+  const roles = Object.fromEntries(PALETTE_ROLES.map((role) => [role, engine.fam[role].name]));
+  const palette = choosePalette(hues, { hexOf: hexOfData(engine), neutral: engine.fam.neutral.name, roles, choices });
   return {
     css: paletteCss(palette, { prefix, header: choices.header, theme: engine.theme.default }),
     shadowCss: shadowRules(palette.offered, prefix),
     offered: palette.offered,
+    clashes: palette.clashes,
     colors: colorsOf(palette),
     primary: engine.fam.primary.name,
     neutral: engine.fam.neutral.name,

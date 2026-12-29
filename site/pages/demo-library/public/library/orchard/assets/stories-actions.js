@@ -411,7 +411,6 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Related items
 
 - [\`button\`](?path=/docs/components-actions-button--docs): the base button. This one has its settings \`show\`, \`icon-start\`, \`label\`, \`variant\` and \`size\`.
-- [\`exit-this-page\`](?path=/docs/components-navigation-exit-this-page--docs): another page-level control for content pages.
 - [\`link\`](?path=/docs/components-actions-link--docs): a plain link.`,components:{"cf-print-this-page":{attributes:{iconStart:`icon-start`,label:`label`,show:`show`,size:`size`,variant:`variant`},defaults:{iconStart:`printer`,show:`both`,size:`md`,variant:`secondary`}}},events:[`cf-print`]}}},V={name:`Default label`,args:{iconStart:`printer`,show:`both`,size:`md`,variant:`secondary`,innerHTML:``},parameters:{confection:{tag:`cf-print-this-page`}}},H={name:`Only the icon, small, with another text`,args:{iconStart:`printer`,show:`icon`,size:`sm`,variant:`tertiary`,label:`Print your confirmation`,innerHTML:``},parameters:{confection:{tag:`cf-print-this-page`}}},U={name:`Inside a confirmation card`,args:{innerHTML:`<cf-card>
   <div class="cf-stack">
     <p class="cf-eyebrow-label">Records team</p>

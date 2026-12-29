@@ -1,5 +1,6 @@
 // The colors that confection makes, for one mode: a box for each, with a mark on one that the visitor set, and a warning on one that may not work with
-// the others. Choosing a box opens its color under the row of that box.
+// the others. Choosing a box opens its color under the row of that box: one panel in the page with the color area, the code and the warning. Nothing
+// lies over the boxes or the samples, which change while the color moves.
 import { PALETTE_COLORS } from '../../../config/names.ts';
 import { MADE_LABELS, madeColors } from '../made-colors.ts';
 import type { MadeColor, Mode, Place } from '../made-colors.ts';
@@ -17,6 +18,8 @@ export const makeMark = (): HTMLElement =>
 
 interface Box {
   readonly item: HTMLElement;
+  /** Gives the focus to the box, as when its panel closes. */
+  readonly focus: () => void;
   readonly show: (color: MadeColor, chosen: boolean) => void;
 }
 
@@ -35,6 +38,7 @@ function boxOf(name: (typeof PALETTE_COLORS)[number], choose: (name: string) => 
   const item = make('li', { className: 'builder__made-item' }, button, tip);
   return {
     item,
+    focus: () => button.focus(),
     // A color that the brand does not have, such as the accent of a brand with one color, has no box.
     show: ({ label, hex, changed, clash }, chosen) => {
       color.style.backgroundColor = hex;
@@ -55,10 +59,10 @@ interface Editor {
 }
 
 function editorOf(change: (hex: string | undefined) => void, close: () => void): Editor {
-  const picker = make('cf-color-picker', { fullWidth: true });
+  const picker = make('cf-color-picker', { fullWidth: true, inline: true });
   const clash = make('p', { className: 'builder__clash', role: 'status' });
   const reset = make('cf-button', { variant: 'secondary', size: 'sm' }, 'Restore suggested color');
-  const done = make('cf-button', { variant: 'tertiary', size: 'sm' }, 'Close color editor');
+  const done = make('cf-button', { className: 'builder__editor-close', variant: 'tertiary', size: 'sm', iconStart: 'close' }, 'Close');
   // A code that is being typed has no value yet, and the color waits for it.
   const take = (): void => {
     const { value } = heldBy(picker);
@@ -70,7 +74,7 @@ function editorOf(change: (hex: string | undefined) => void, close: () => void):
   picker.addEventListener('change', take);
   reset.addEventListener('click', () => change(undefined));
   done.addEventListener('click', close);
-  const element = make('li', { className: 'builder__editor', hidden: true }, picker, clash, make('div', { className: 'builder__row' }, reset, done));
+  const element = make('li', { className: 'builder__editor', hidden: true }, done, picker, clash, make('div', { className: 'builder__row' }, reset));
   return {
     element,
     show: (color, mode) => {
@@ -96,10 +100,13 @@ export function makeMadeGrid(mode: Mode, set: SetMade): Part {
     redraw();
   };
   const boxes = new Map<string, Box>(PALETTE_COLORS.map((name) => [name, boxOf(name, choose)]));
-  const editor = editorOf(
-    (hex) => chosen !== undefined && set({ mode, name: chosen }, hex),
-    () => choose(undefined),
-  );
+  // The close button gives the focus back to the box of the color, which is where the visitor was.
+  const close = (): void => {
+    const box = boxes.get(chosen ?? '');
+    choose(undefined);
+    box?.focus();
+  };
+  const editor = editorOf((hex) => chosen !== undefined && set({ mode, name: chosen }, hex), close);
   const list = make('ul', { className: 'builder__made-list' }, ...[...boxes.values()].map(({ item }) => item), editor.element);
   const element = make(
     'section',
@@ -115,8 +122,12 @@ export function makeMadeGrid(mode: Mode, set: SetMade): Part {
         for (const color of colors) {
           boxes.get(color.name)?.show(color, color.name === chosen);
         }
-        // The editor stands in the list after its box, and the styles move it under the row of the box.
-        boxes.get(chosen ?? '')?.item.after(editor.element);
+        // The editor stands in the list after its box, and the styles move it under the row of the box. It moves only for another box: an
+        // element that is put back where it stands leaves the page for a moment, and a press that it is in the middle of is lost.
+        const item = boxes.get(chosen ?? '')?.item;
+        if (item !== undefined && item.nextElementSibling !== editor.element) {
+          item.after(editor.element);
+        }
         editor.show(
           colors.find(({ name }) => name === chosen),
           mode,

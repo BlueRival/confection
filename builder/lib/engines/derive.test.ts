@@ -26,10 +26,26 @@ const hexes = (...list: readonly string[]): Key[] => list.map((hex) => ({ hex })
 const lineOf = (keys: readonly Key[], role: string): string => derive(keys).report.find((line) => line.startsWith(`Color of ${role}:`)) ?? '';
 
 describe('the use of each key color', () => {
-  it('is primary for the first, the meaning of its hue for a red or a green, and accent for the first of the others that has a hue', () => {
+  it('is primary for the first and accent for the second, whatever its hue, and from the third on the meaning of its hue', () => {
     const keys = hexes('#2557D6', '#D32F2F', '#7C3AED', '#808080', '#2E7D32', '#F2A33A');
-    expect(rolesOf(keys)).toEqual(['primary', 'error', 'accent', 'no-hue', 'success', 'unused']);
-    expect(rolesOf(keys, { roles: { accent: 'seed:2' } })).toEqual(['primary', 'accent', 'visited', 'no-hue', 'success', 'unused']);
+    expect(rolesOf(keys)).toEqual(['primary', 'accent', 'visited', 'no-hue', 'success', 'unused']);
+    expect(rolesOf(keys, { roles: { accent: 'seed:2' } })).toEqual(rolesOf(keys));
+    expect(rolesOf(keys, { roles: { accent: 'seed:3' } })).toEqual(['primary', 'error', 'accent', 'no-hue', 'success', 'unused']);
+  });
+
+  it.each([
+    ['a red', '#D32F2F', 'error'],
+    ['a green', '#2E7D32', 'success'],
+    ['a yellow', '#F2C200', 'warning'],
+  ])('is accent for %s second color, and the meaning of that hue gets a color of its own away from it', (_, hex, meaning) => {
+    expect(rolesOf(hexes('#2557D6', hex))).toEqual(['primary', 'accent']);
+    expect(lineOf(hexes('#2557D6', hex), 'accent')).toContain(`seed 2 (${hex})`);
+    expect(lineOf(hexes('#2557D6', hex), meaning)).toContain('functional color');
+    expect(derive(hexes('#2557D6', hex)).report.some((line) => line.startsWith(`Collision to review: the accent (${hex})`))).toBe(true);
+  });
+
+  it('is the made accent for a second color without a hue, and the first color after it with a hue has the meaning of its hue', () => {
+    expect(rolesOf(hexes('#2557D6', '#808080', '#D32F2F', '#7C3AED'))).toEqual(['primary', 'no-hue', 'error', 'accent']);
   });
 
   // Before, a key color was the accent only in a hue zone that no meaning uses: a purple, a second blue and a second red changed nothing on a page.
@@ -43,8 +59,8 @@ describe('the use of each key color', () => {
     expect(lineOf(hexes('#2557D6', hex), 'accent')).toContain(`seed 2 (${hex})`);
   });
 
-  it('is accent for the second red, after the first one is the color of errors', () => {
-    expect(rolesOf(hexes('#2557D6', '#D32F2F', '#B00020', '#000000'))).toEqual(['primary', 'error', 'accent', 'no-hue']);
+  it('is the color of errors for a third color that is a red, beside an accent of another hue', () => {
+    expect(rolesOf(hexes('#2557D6', '#F2A33A', '#D32F2F', '#000000'))).toEqual(['primary', 'accent', 'error', 'no-hue']);
   });
 
   it('is accent for the pink beside a purple main color, and the links that were opened get a color away from it', () => {
@@ -59,12 +75,6 @@ describe('the use of each key color', () => {
     const [, , visited] = color.families ?? [];
     const apart = Math.abs(describeColor(visited?.anchor ?? '').h - describeColor('#7A00CC').h);
     expect(Math.min(apart, 360 - apart)).toBeGreaterThanOrEqual(18 - 1e-6);
-  });
-
-  it('is the meaning alone for a red, a green or a yellow second color, and the accent is then made from the main color', () => {
-    expect(rolesOf(hexes('#2557D6', '#D32F2F'))).toEqual(['primary', 'error']);
-    expect(rolesOf(hexes('#2557D6', '#2E7D32'))).toEqual(['primary', 'success']);
-    expect(lineOf(hexes('#2557D6', '#D32F2F'), 'accent')).toContain('derived from the primary');
   });
 
   it('is unused for a color with a hue when the accent and the meaning of its hue are taken', () => {
@@ -191,18 +201,19 @@ describe('deriveExplicit with several key colors', () => {
 });
 
 describe('deriveExplicit key colors that serve roles by their zone', () => {
-  it('gives a key color in the green zone to success and one in the red zone to the error, takes the middle of the two chromas for the made colors, and names each key color by its zone when its own name is taken', () => {
+  it('gives a key color after the second in the green zone to success and one in the red zone to the error, takes the middle of the two chromas for the made colors, and names each key color by its zone when its own name is taken', () => {
     const result = derive([
       { hex: '#2557D6', name: 'tone' },
+      { hex: '#808080', name: 'gray' },
       { hex: '#2E8B4A', name: 'tone' },
       { hex: '#C0392B', name: 'tone' },
     ]);
     expect(names(result).slice(0, 4)).toEqual(['tone', 'red', 'purple', 'green']);
-    expect(result.report.slice(1, 5)).toEqual([
+    expect(result.report.filter((line) => line.startsWith('Color of ')).slice(0, 4)).toEqual([
       'Color of primary: seed 1 (#2557D6), in the blue zone.',
-      'Color of error: seed 3 (#C0392B), in the red zone.',
+      'Color of error: seed 4 (#C0392B), in the red zone.',
       'Color of visited: purple, functional color #994EA7 at hue 321, chroma 0.153, because no other key color lies in the purple zone.',
-      'Color of success: seed 2 (#2E8B4A), in the green zone.',
+      'Color of success: seed 3 (#2E8B4A), in the green zone.',
     ]);
   });
 });
@@ -260,7 +271,7 @@ describe('deriveExplicit collisions of a made color with key colors', () => {
       { hex: '#B03020', name: 'rust' },
       { hex: '#C04030', name: 'brick' },
     ]);
-    expect(result.color.families?.[1]).toEqual({ name: 'crimson', anchor: '#BE3B56' });
+    expect(result.color.families?.[1]).toEqual({ name: 'crimson', anchor: '#BE3B57' });
     expect(result.color.brand?.[1]).toEqual({
       name: 'brick',
       hex: '#C04030',
@@ -593,7 +604,7 @@ describe('a registry whose file of hue zones lacks a zone that a role needs', ()
   };
 
   it('is refused by deriveExplicit with a message that names the zone', () => {
-    expect(() => deriveExplicit(section([BLUE]), {}, lacking)).toThrow('The file of the hue zones has no zone for zone red');
+    expect(() => deriveExplicit(section([BLUE]), {}, lacking)).toThrow('The file of the hue zones has no zone for zone purple');
   });
 
   it('is refused by fillFamilies with a message that names the zone', () => {

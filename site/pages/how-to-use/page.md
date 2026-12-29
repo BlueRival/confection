@@ -159,7 +159,7 @@ Create the app with [Ember's quick start](https://guides.emberjs.com/release/get
 <div class="confection-target" data-target="solid">
 <p class="confection-target-name"><strong>SolidJS</strong></p>
 
-The library works with SolidJS 1.9. Starter apps made with Vite now use SolidJS 2, which confection isn't tested with yet. With an app on SolidJS 1.9, go on with step 1 of [Add confection to an existing project](/oss/confection/how-to-use#existing).
+Create the app with [the SolidJS quick start](https://docs.solidjs.com/quick-start). Then go to step 1 of [Add confection to an existing project](/oss/confection/how-to-use#existing).
 
 </div>
 
@@ -462,7 +462,7 @@ You need Ember 7, Embroider with Vite, and components written in `.gjs` or `.gts
 <div class="confection-target" data-target="solid">
 <p class="confection-target-name"><strong>SolidJS</strong></p>
 
-You need SolidJS 1.9.
+You need SolidJS 2.0 or later to import from `design-system/solid`. On SolidJS 1.9, import from `design-system/solid-1`.
 
 </div>
 
@@ -625,6 +625,8 @@ Import the button in the file of the component that shows it.
 import { CfButton } from 'design-system/solid';
 ```
 
+On SolidJS 1.9, import `CfButton` from `design-system/solid-1` instead of `design-system/solid`.
+
 Put the button in what the component returns. Define a `save` function in your component, or use one you have. It runs on a click.
 
 ```markup In your component
@@ -683,6 +685,7 @@ Each app takes its part of the library.
 | Astro      | `design-system/astro/components` |
 | Ember      | `design-system/ember`            |
 | SolidJS    | `design-system/solid`            |
+| SolidJS 1  | `design-system/solid-1`          |
 | Plain HTML | `packages/design-system/html/`   |
 
 <h3 class="confection-step">Apps in one repository</h3>

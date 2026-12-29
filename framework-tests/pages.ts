@@ -6,7 +6,7 @@ import path from 'node:path';
 import { build } from 'esbuild';
 import type { Plugin } from 'esbuild';
 import { z } from 'zod';
-import { roomNeeded } from './room.ts';
+import { needsRoom, roomNeeded } from './room.ts';
 import { DEFAULT_SLOT, DURATION, LABEL, wrapperName } from './sheet.ts';
 import type { SheetSample } from './samples.ts';
 import type { Sheet, SheetComponent } from './sheet.ts';
@@ -74,6 +74,7 @@ const asWritten = (html: string): string => html;
 // beside them, and a component that chooses its place from the sides of the window would choose by whether it or this script came first.
 const MAKE_ROOM = `let roomAsked = false;
 const roomNeeded = ${roomNeeded.toString()};
+const needsRoom = ${needsRoom.toString()};
 const NAME_ROOM = 60;
 const grown = (now, more) => Number.parseFloat(now) + more + 'px';
 // Only the samples in which something changed are measured: a page holds about a thousand samples, and one of them changes at a time.
@@ -94,14 +95,14 @@ const makeRoom = () => {
   sections.forEach((section, index) => {
     const { top, bottom, height } = needs[index];
     const margin = getComputedStyle(section);
-    if (top > 0) {
+    if (needsRoom(top)) {
       // One more line of room, for the name of the sample above what opened upward.
       section.style.marginTop = grown(margin.marginTop, top + NAME_ROOM);
       section.style.setProperty('--room-above', section.style.marginTop);
     }
-    if (bottom > 0) section.style.minHeight = Math.ceil(height + bottom) + 'px';
+    if (needsRoom(bottom)) section.style.minHeight = Math.ceil(height + bottom) + 'px';
     // What is placed against the middle of its sample moves when the sample grows, so a sample that grew is measured again until it needs no more.
-    if (top > 0 || bottom > 0) changed.add(section);
+    if (needsRoom(top) || needsRoom(bottom)) changed.add(section);
   });
   if (changed.size === 0) return;
   // An open list has its place on the page, and a component puts it beside its field again when the window changes. Here the samples moved instead.

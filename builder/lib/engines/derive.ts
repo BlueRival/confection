@@ -271,7 +271,7 @@ function nameOfPrimary({ l, c, zone }: Seed): string {
   return l > 0.9 ? 'pearl' : 'silver';
 }
 
-// The roles whose key color is found by its hue alone. They come before the accent, so the red of a brand is its color of errors.
+// The roles whose key color is found by its hue alone, among the key colors from the third on. The second key color is the accent, whatever its hue.
 const MEANING_ROLES = ['error', 'warning', 'success', 'info'] as const;
 
 // A key color that no role has yet, and that has a hue to make the shades of a role from.
@@ -319,8 +319,9 @@ function roleFamily({ role, zone, anchors }: RolePlace, { seeds, zones, name, ch
 }
 
 /**
- * Assigns the 7 colored families: the primary, the roles that a config names, the 4 meanings in their hue zones, the accent, and the links that
- * were opened. The accent is the first key color with a hue that is left, in any zone: a key color that a person adds is used on the pages.
+ * Assigns the 7 colored families: the primary, the roles that a config names, the accent, the 4 meanings in their hue zones, and the links that
+ * were opened. The order of the key colors is their priority: the second one is the accent, whatever its hue, and a meaning in its zone gets a
+ * color of its own away from it. A second key color without a hue leaves the accent to the first key color with a hue that the meanings leave.
  */
 function assignFamilies(seeds: readonly Seed[], turn: Turn, zones: Zones, name: Namer, chosen: ReadonlyMap<string, Seed>): Map<string, Family> {
   const primary = known(seeds[0], 'There is no key color');
@@ -344,9 +345,6 @@ function assignFamilies(seeds: readonly Seed[], turn: Turn, zones: Zones, name: 
   const zoneOf = (role: string): Zone => zones.named(ROLE_ZONE[role] ?? role);
   // The key colors that have a role in a zone: a color that is made for a role in that zone keeps away from them.
   const anchorsIn = (zone: Zone): Anchor[] => [...families].flatMap(([label, { seed }]) => (seed?.zone.name === zone.name ? [{ label, seed }] : []));
-  for (const role of MEANING_ROLES.filter((one) => !chosen.has(one))) {
-    families.set(role, roleFamily({ role, zone: zoneOf(role), anchors: anchorsIn(zoneOf(role)) }, search));
-  }
   const visitedZone = zones.named(['purple', 'indigo'].includes(primary.zone.name) ? 'pink' : 'purple');
   const visited = (): void => {
     if (!chosen.has('visited')) {
@@ -358,9 +356,19 @@ function assignFamilies(seeds: readonly Seed[], turn: Turn, zones: Zones, name: 
       families.set('accent', pickAccent({ seeds, primary, taken: takenBy(families, visitedZone, zoneOf), turn, zones, name, claim }));
     }
   };
-  // The links that were opened come first, as they did, so the names of the families stay. They wait for an accent that lies in their own zone.
+  const second = seeds[1];
+  const isSecond = second !== undefined && isFree(second);
+  if (isSecond) {
+    accent();
+  }
+  for (const role of MEANING_ROLES.filter((one) => !chosen.has(one))) {
+    families.set(role, roleFamily({ role, zone: zoneOf(role), anchors: anchorsIn(zoneOf(role)) }, search));
+  }
+  // The links that were opened come before an accent that is found late, as they did, so the names of the families stay. They wait for an accent
+  // that lies in their own zone.
   const first = chosen.has('accent') ? undefined : seeds.find(isFree);
-  for (const step of first?.zone.name === visitedZone.name ? [accent, visited] : [visited, accent]) {
+  const late = first?.zone.name === visitedZone.name ? [accent, visited] : [visited, accent];
+  for (const step of isSecond ? [visited] : late) {
     step();
   }
   return families;

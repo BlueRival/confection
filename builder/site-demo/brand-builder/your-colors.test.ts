@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { textAt, valueAt } from './brand-file.ts';
 import type { Brand } from './brand-file.ts';
 import { NEW_BRAND } from './new-brand.ts';
-import { asMain, canList, MOST_COLORS, withColor, withColorAt, withColors, withNextColor, withoutColor, yourColors } from './your-colors.ts';
+import { canList, MOST_COLORS, withColor, withColorAt, withColorMoved, withColors, withNextColor, withoutColor, yourColors } from './your-colors.ts';
 
 const three: Brand = {
   color: {
@@ -70,12 +70,30 @@ describe('the colors of a visitor', () => {
   });
 
   it('get a new main color, which moves to the front with its name and without its roles, which the build takes for no main color', () => {
-    const turned = asMain(three, 2);
+    const turned = withColorMoved(three, 2, 0);
     expect(colorsOf(turned)).toEqual(['#333333', '#111111', '#222222']);
     expect(textAt(turned, 'color.seeds.keys.2.name')).toBe('sea');
     expect(valueAt(turned, 'color.roles')).toEqual({ success: 'seed:3', accent: 'sea', info: 'blue' });
-    expect(valueAt(asMain(three, 1), 'color.roles')).toEqual({ error: 'seed:3', info: 'blue' });
-    expect([asMain(three, 0), asMain(three, 3)]).toEqual([three, three]);
+    expect(valueAt(withColorMoved(three, 1, 0), 'color.roles')).toEqual({ error: 'seed:3', info: 'blue' });
+  });
+
+  it('move to any place of the order, down as well as up, and the roles follow', () => {
+    const down = withColorMoved(three, 0, 2);
+    expect(colorsOf(down)).toEqual(['#222222', '#333333', '#111111']);
+    expect(valueAt(down, 'color.roles')).toEqual({ error: 'seed:2', info: 'blue' });
+    expect(colorsOf(withColorMoved(three, 0, 1))).toEqual(['#222222', '#111111', '#333333']);
+    expect(colorsOf(withColorMoved(three, 2, 1))).toEqual(['#111111', '#333333', '#222222']);
+    expect(valueAt(withColorMoved(three, 2, 1), 'color.roles')).toEqual({ success: 'seed:3', error: 'seed:2', accent: 'sea', info: 'blue' });
+  });
+
+  it.each([
+    [0, 0],
+    [3, 0],
+    [0, 3],
+    [-1, 1],
+    [1, 1.5],
+  ])('stay as they are when a move from %d to %d is no move or names a place that is not there', (from, to) => {
+    expect(withColorMoved(three, from, to)).toBe(three);
   });
 
   it('are replaced by those of a logo, in capital letters and no more than a file holds', () => {

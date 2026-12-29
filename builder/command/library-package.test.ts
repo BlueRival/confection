@@ -19,6 +19,7 @@ describe('the package.json of a library', () => {
     const { peerDependencies, peerDependenciesMeta } = library();
     expect(Object.keys(Object(peerDependencies)).toSorted((a, b) => a.localeCompare(b, 'en'))).toEqual([
       '@angular/core',
+      '@solidjs/web',
       'astro',
       'ember-source',
       'react',
@@ -34,6 +35,7 @@ describe('the package.json of a library', () => {
     expect(Object.keys(Object(exports))).not.toContain('./angular');
     expect(Object.keys(Object(exports))).toContain('./react');
     expect(Object.keys(Object(peerDependencies)).toSorted((a, b) => a.localeCompare(b, 'en'))).toEqual([
+      '@solidjs/web',
       'astro',
       'ember-source',
       'react',

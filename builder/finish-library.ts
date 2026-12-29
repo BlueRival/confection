@@ -5,7 +5,7 @@ import { build } from 'esbuild';
 import path from 'node:path';
 import { z } from 'zod';
 import { DESCRIPTION_FILE, SOURCE_ITEMS_FILE, sourceItemsSchema } from './boundaries/library-description.ts';
-import { SOLID_FOLDER, SOLID_RUNTIME, solidFiles } from './builders/solid/components.ts';
+import { SOLID_1_FOLDER, SOLID_FOLDER, SOLID_RUNTIME, solid1Files, solidFiles } from './builders/solid/components.ts';
 import { stencilDocsSchema } from './boundaries/stencil-docs.ts';
 import { ASTRO_FOLDER, ASTRO_RUNTIME, astroFiles } from './builders/astro/components.ts';
 import { EMBER_FOLDER, EMBER_RUNTIME, emberFiles } from './builders/ember/components.ts';
@@ -136,6 +136,8 @@ async function writeOwnEntries(root: string): Promise<void> {
   ];
   await Promise.all(entries.map(async ({ folder, runtime }) => await bundle(root, folder, path.join(root, 'dist', folder, runtime))));
   entries.forEach(({ folder, files }) => writeEntry(path.join(root, 'dist', folder), files));
+  // The entry for SolidJS 1 runs the file of the entry for SolidJS 2, so nothing is bundled for it.
+  writeEntry(path.join(root, 'dist', SOLID_1_FOLDER), solid1Files(components));
 }
 
 const TYPES_END = '.d.ts';

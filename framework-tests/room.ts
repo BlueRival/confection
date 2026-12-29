@@ -102,5 +102,14 @@ export function roomNeeded(section: HTMLElement): Room {
   return need;
 }
 
+/**
+ * Runs in the page. Whether a sample has to grow for a need. A browser lays out in steps of a sixtieth of a pixel or more, and reports places as
+ * numbers that are no finer than that far down a long page. So a need below a twentieth of a pixel is what is left of two such numbers, and a
+ * sample that grew for it would grow by a whole pixel in one run and not in the next.
+ */
+export function needsRoom(need: number): boolean {
+  return need > 0.05;
+}
+
 /** An expression for the page: the titles of the samples that do not hold what they draw. One pixel is allowed for rounding. */
 export const SAMPLES_OUT_OF_ROOM = `[...document.querySelectorAll('[data-sheet="sample"]')].filter((one) => Object.values((${roomNeeded.toString()})(one)).some((side) => side > 1)).map((one) => one.title)`;

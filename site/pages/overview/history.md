@@ -1,3 +1,17 @@
+## 0.37.0 - 2026-12-29
+
+- Added: the setting `inline` of the color picker (`cf-color-picker`) shows its color area in the page, with no popup.
+- Added: in the brand builder, the colors are a list that is sorted by priority, by dragging, by the arrow keys or by two buttons.
+- Added: SolidJS 2 is supported, from `design-system/solid`. It needs `solid-js` 2 and `@solidjs/web`.
+- Changed: the component Exit this page (`cf-exit-this-page`) is removed. Upgrade: use a `cf-button` with `href` set to the page to leave for.
+- Changed: the language selector (`cf-language-selector`) is removed. Upgrade: use a `cf-select` with the languages as its options.
+- Changed: the second key color of a brand is always its accent. Upgrade: a brand whose second key color is a red, a green or a yellow gets that color as its accent, and its error, success or warning color moves 18 degrees away; look at the brand again after the upgrade.
+- Changed: `design-system/solid` is now for SolidJS 2. Upgrade: if you use SolidJS 1.9, replace that path with `design-system/solid-1` in your imports.
+- Fixed: in the brand builder, the editor of a made color is one panel in the page with a Close button, in place of a line and a popup.
+- Fixed: every brand has the same palette names. Upgrade: the name `yellow-80` (step 80 of the warning family) is no longer offered by any brand: in the dark theme it is the fill of a warning. Use `yellow-60` or `yellow-90`.
+- Internal: the demo links of the project page are three sections that open and close.
+- Internal: the framework test no longer fails by one pixel in some runs in Firefox.
+
 ## 0.36.4 - 2026-12-29
 
 - Internal: Bump the npm group across 2 directories with 1 update

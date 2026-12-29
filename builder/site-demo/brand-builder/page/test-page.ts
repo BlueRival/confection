@@ -158,3 +158,11 @@ export async function press(element: HTMLElement): Promise<void> {
 
 /** The step that is on show. */
 export const stepShown = (): HTMLElement => find('.builder__panel:not([hidden])');
+
+/** Opens a brand file in the builder, as a visitor does with the field of the page. */
+export async function openFile(text: string): Promise<void> {
+  const field = find('#file');
+  Object.defineProperty(field, 'files', { value: [new File([text], 'brand.json')], configurable: true });
+  field.dispatchEvent(new Event('change'));
+  await vi.runAllTimersAsync();
+}

@@ -1,5 +1,5 @@
 import 'design-system/styles.css';
-import { render } from 'solid-js/web';
+import { render } from '@solidjs/web';
 import { CfButton } from 'design-system/solid';
 
 const save = () => console.log('Saved');

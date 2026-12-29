@@ -57,7 +57,6 @@ import { InPageItem } from "./components/navigation/in-page-navigation/in-page-n
 import { AffectedService, IncidentUpdate } from "./components/status/incident-communication/incident-communication.types";
 import { LegendItem, SeriesToggleDetail } from "./components/data-visualization/interactive-legend/interactive-legend.types";
 import { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
-import { Language } from "./components/navigation/language-selector/language-selector.types";
 import { LegendItem as LegendItem1 } from "./components/data-display/legend/legend.types";
 import { LinkListLink } from "./components/content/link-list/link-list.types";
 import { ListAndDetailView } from "./components/screen/list-and-detail/list-and-detail.types";
@@ -151,7 +150,6 @@ export { InPageItem } from "./components/navigation/in-page-navigation/in-page-n
 export { AffectedService, IncidentUpdate } from "./components/status/incident-communication/incident-communication.types";
 export { LegendItem, SeriesToggleDetail } from "./components/data-visualization/interactive-legend/interactive-legend.types";
 export { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
-export { Language } from "./components/navigation/language-selector/language-selector.types";
 export { LegendItem as LegendItem1 } from "./components/data-display/legend/legend.types";
 export { LinkListLink } from "./components/content/link-list/link-list.types";
 export { ListAndDetailView } from "./components/screen/list-and-detail/list-and-detail.types";
@@ -2517,6 +2515,11 @@ export namespace Components {
          */
         "hint": string;
         /**
+          * Shows the area, the sliders and the colors in the page under the field, with no button and no popup. For a page that changes while the color moves.
+          * @default false
+         */
+        "inline": boolean;
+        /**
           * The text of the label.
           * @default ''
          */
@@ -4551,32 +4554,6 @@ export namespace Components {
         "iconName": string;
     }
     /**
-     * A control fixed to the top of the viewport that leaves the site at once. A click, Enter, or 3 presses of Shift
-     * within 1 second replace the page with the neutral site, so Back does not return to it. It does not clear the
-     * browser history. See the spec for what else a service must do.
-     * @fires cf-exit - Before the page is replaced. Cancelable. `detail.reason` is `click`, `keyboard`, or `method`.
-     * Clear client storage here.
-     */
-    interface CfExitThisPage {
-        /**
-          * Fires the cancelable cf-exit event, then replaces the page. Returns false when a listener canceled the exit.
-         */
-        "exit": (reason?: string) => Promise<boolean>;
-        /**
-          * The hint under the label. Without it, the text `exitPageHint` of the language of the page: "Press Shift 3 times" in English.
-         */
-        "hint"?: string;
-        /**
-          * The address of the neutral site that replaces the page.
-          * @default 'https://www.google.com'
-         */
-        "href": string;
-        /**
-          * The text of the control. Without it, the text `exitPage` of the language of the page: "Exit this page" in English.
-         */
-        "label"?: string;
-    }
-    /**
      * Asks "Was this page helpful?" with Yes and No buttons, then collects an optional comment. It fires `cf-feedback` and
      * shows a thank-you message. It does not send anything itself.
      * @fires cf-feedback - When the user sends feedback. `detail` is `{ helpful: boolean, comment: string }`.
@@ -5971,38 +5948,6 @@ export namespace Components {
           * @default ''
          */
         "label": string;
-    }
-    /**
-     * A control that lists languages by their own names and sets the language of the page. It sets `lang` on the `html`
-     * element and fires `cf-language-change`. It does not translate text.
-     * `languages` is an array of `{ code, label }`.
-     * @fires cf-language-change - The language changed. `detail.code` is the language code and `detail.label` is its name.
-     */
-    interface CfLanguageSelector {
-        /**
-          * Hides the label and draws a smaller select.
-          * @default false
-         */
-        "compact": boolean;
-        /**
-          * The text of the label. Without it, the text `language` of the language of the page: "Language" in English.
-         */
-        "label"?: string;
-        /**
-          * The languages offered, each with a code and its own name.
-          * @default structuredClone(DEFAULTS.languages)
-         */
-        "languages": Language[];
-        /**
-          * The key under which the choice is kept in the browser. An empty key keeps nothing.
-          * @default ''
-         */
-        "storageKey": string;
-        /**
-          * The code of the chosen language, such as en.
-          * @default ''
-         */
-        "value": string;
     }
     /**
      * A legend names the series of a chart: a swatch with the color and the shape of the series, and its label. The entries
@@ -11722,10 +11667,6 @@ export interface CfEmptyStateCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfEmptyStateElement;
 }
-export interface CfExitThisPageCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfExitThisPageElement;
-}
 export interface CfFeedbackWidgetCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfFeedbackWidgetElement;
@@ -11781,10 +11722,6 @@ export interface CfInlineEditCustomEvent<T> extends CustomEvent<T> {
 export interface CfInteractiveLegendCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfInteractiveLegendElement;
-}
-export interface CfLanguageSelectorCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfLanguageSelectorElement;
 }
 export interface CfLightboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -13525,30 +13462,6 @@ declare global {
         prototype: HTMLCfErrorPageHelpItemElement;
         new (): HTMLCfErrorPageHelpItemElement;
     };
-    interface HTMLCfExitThisPageElementEventMap {
-        "cf-exit": { reason: string };
-    }
-    /**
-     * A control fixed to the top of the viewport that leaves the site at once. A click, Enter, or 3 presses of Shift
-     * within 1 second replace the page with the neutral site, so Back does not return to it. It does not clear the
-     * browser history. See the spec for what else a service must do.
-     * @fires cf-exit - Before the page is replaced. Cancelable. `detail.reason` is `click`, `keyboard`, or `method`.
-     * Clear client storage here.
-     */
-    interface HTMLCfExitThisPageElement extends Components.CfExitThisPage, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfExitThisPageElementEventMap>(type: K, listener: (this: HTMLCfExitThisPageElement, ev: CfExitThisPageCustomEvent<HTMLCfExitThisPageElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfExitThisPageElementEventMap>(type: K, listener: (this: HTMLCfExitThisPageElement, ev: CfExitThisPageCustomEvent<HTMLCfExitThisPageElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfExitThisPageElement: {
-        prototype: HTMLCfExitThisPageElement;
-        new (): HTMLCfExitThisPageElement;
-    };
     interface HTMLCfFeedbackWidgetElementEventMap {
         "cf-feedback": {
     helpful: boolean;
@@ -14153,32 +14066,6 @@ declare global {
     var HTMLCfKeyValueListRowElement: {
         prototype: HTMLCfKeyValueListRowElement;
         new (): HTMLCfKeyValueListRowElement;
-    };
-    interface HTMLCfLanguageSelectorElementEventMap {
-        "cf-language-change": {
-    code: string;
-    label: string;
-  };
-    }
-    /**
-     * A control that lists languages by their own names and sets the language of the page. It sets `lang` on the `html`
-     * element and fires `cf-language-change`. It does not translate text.
-     * `languages` is an array of `{ code, label }`.
-     * @fires cf-language-change - The language changed. `detail.code` is the language code and `detail.label` is its name.
-     */
-    interface HTMLCfLanguageSelectorElement extends Components.CfLanguageSelector, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfLanguageSelectorElementEventMap>(type: K, listener: (this: HTMLCfLanguageSelectorElement, ev: CfLanguageSelectorCustomEvent<HTMLCfLanguageSelectorElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfLanguageSelectorElementEventMap>(type: K, listener: (this: HTMLCfLanguageSelectorElement, ev: CfLanguageSelectorCustomEvent<HTMLCfLanguageSelectorElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfLanguageSelectorElement: {
-        prototype: HTMLCfLanguageSelectorElement;
-        new (): HTMLCfLanguageSelectorElement;
     };
     /**
      * A legend names the series of a chart: a swatch with the color and the shape of the series, and its label. The entries
@@ -16267,7 +16154,6 @@ declare global {
         "cf-empty-state": HTMLCfEmptyStateElement;
         "cf-error-page": HTMLCfErrorPageElement;
         "cf-error-page-help-item": HTMLCfErrorPageHelpItemElement;
-        "cf-exit-this-page": HTMLCfExitThisPageElement;
         "cf-feedback-widget": HTMLCfFeedbackWidgetElement;
         "cf-fieldset": HTMLCfFieldsetElement;
         "cf-figure-and-caption": HTMLCfFigureAndCaptionElement;
@@ -16302,7 +16188,6 @@ declare global {
         "cf-interactive-legend": HTMLCfInteractiveLegendElement;
         "cf-key-value-list": HTMLCfKeyValueListElement;
         "cf-key-value-list-row": HTMLCfKeyValueListRowElement;
-        "cf-language-selector": HTMLCfLanguageSelectorElement;
         "cf-legend": HTMLCfLegendElement;
         "cf-lightbox": HTMLCfLightboxElement;
         "cf-line-chart": HTMLCfLineChartElement;
@@ -18821,6 +18706,11 @@ declare namespace LocalJSX {
          */
         "hint"?: string;
         /**
+          * Shows the area, the sliders and the colors in the page under the field, with no button and no popup. For a page that changes while the color moves.
+          * @default false
+         */
+        "inline"?: boolean;
+        /**
           * The text of the label.
           * @default ''
          */
@@ -20898,32 +20788,6 @@ declare namespace LocalJSX {
         "iconName"?: string;
     }
     /**
-     * A control fixed to the top of the viewport that leaves the site at once. A click, Enter, or 3 presses of Shift
-     * within 1 second replace the page with the neutral site, so Back does not return to it. It does not clear the
-     * browser history. See the spec for what else a service must do.
-     * @fires cf-exit - Before the page is replaced. Cancelable. `detail.reason` is `click`, `keyboard`, or `method`.
-     * Clear client storage here.
-     */
-    interface CfExitThisPage {
-        /**
-          * The hint under the label. Without it, the text `exitPageHint` of the language of the page: "Press Shift 3 times" in English.
-         */
-        "hint"?: string;
-        /**
-          * The address of the neutral site that replaces the page.
-          * @default 'https://www.google.com'
-         */
-        "href"?: string;
-        /**
-          * The text of the control. Without it, the text `exitPage` of the language of the page: "Exit this page" in English.
-         */
-        "label"?: string;
-        /**
-          * Before the page is replaced. Cancelable. `detail.reason` is `click`, `keyboard`, or `method`.
-         */
-        "onCf-exit"?: (event: CfExitThisPageCustomEvent<{ reason: string }>) => void;
-    }
-    /**
      * Asks "Was this page helpful?" with Yes and No buttons, then collects an optional comment. It fires `cf-feedback` and
      * shows a thank-you message. It does not send anything itself.
      * @fires cf-feedback - When the user sends feedback. `detail` is `{ helpful: boolean, comment: string }`.
@@ -22351,45 +22215,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "label"?: string;
-    }
-    /**
-     * A control that lists languages by their own names and sets the language of the page. It sets `lang` on the `html`
-     * element and fires `cf-language-change`. It does not translate text.
-     * `languages` is an array of `{ code, label }`.
-     * @fires cf-language-change - The language changed. `detail.code` is the language code and `detail.label` is its name.
-     */
-    interface CfLanguageSelector {
-        /**
-          * Hides the label and draws a smaller select.
-          * @default false
-         */
-        "compact"?: boolean;
-        /**
-          * The text of the label. Without it, the text `language` of the language of the page: "Language" in English.
-         */
-        "label"?: string;
-        /**
-          * The languages offered, each with a code and its own name.
-          * @default structuredClone(DEFAULTS.languages)
-         */
-        "languages"?: Language[];
-        /**
-          * The language changed. `detail.code` is the language code and `detail.label` is its name.
-         */
-        "onCf-language-change"?: (event: CfLanguageSelectorCustomEvent<{
-    code: string;
-    label: string;
-  }>) => void;
-        /**
-          * The key under which the choice is kept in the browser. An empty key keeps nothing.
-          * @default ''
-         */
-        "storageKey"?: string;
-        /**
-          * The code of the chosen language, such as en.
-          * @default ''
-         */
-        "value"?: string;
     }
     /**
      * A legend names the series of a chart: a swatch with the color and the shape of the series, and its label. The entries
@@ -28560,6 +28385,7 @@ declare namespace LocalJSX {
         "opacity": boolean;
         "fullWidth": boolean;
         "open": boolean;
+        "inline": boolean;
     }
     interface CfColumnChooserAttributes {
         "label": string;
@@ -28924,11 +28750,6 @@ declare namespace LocalJSX {
     interface CfErrorPageHelpItemAttributes {
         "iconName": string;
     }
-    interface CfExitThisPageAttributes {
-        "href": string;
-        "label": string;
-        "hint": string;
-    }
     interface CfFeedbackWidgetAttributes {
         "question": string;
         "commentOn": 'no' | 'both' | 'none';
@@ -29188,12 +29009,6 @@ declare namespace LocalJSX {
     }
     interface CfKeyValueListRowAttributes {
         "label": string;
-    }
-    interface CfLanguageSelectorAttributes {
-        "value": string;
-        "label": string;
-        "compact": boolean;
-        "storageKey": string;
     }
     interface CfLegendAttributes {
         "layout": 'horizontal' | 'vertical';
@@ -30341,7 +30156,6 @@ declare namespace LocalJSX {
         "cf-empty-state": Omit<CfEmptyState, keyof CfEmptyStateAttributes> & { [K in keyof CfEmptyState & keyof CfEmptyStateAttributes]?: CfEmptyState[K] } & { [K in keyof CfEmptyState & keyof CfEmptyStateAttributes as `attr:${K}`]?: CfEmptyStateAttributes[K] } & { [K in keyof CfEmptyState & keyof CfEmptyStateAttributes as `prop:${K}`]?: CfEmptyState[K] };
         "cf-error-page": Omit<CfErrorPage, keyof CfErrorPageAttributes> & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes]?: CfErrorPage[K] } & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes as `attr:${K}`]?: CfErrorPageAttributes[K] } & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes as `prop:${K}`]?: CfErrorPage[K] };
         "cf-error-page-help-item": Omit<CfErrorPageHelpItem, keyof CfErrorPageHelpItemAttributes> & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes]?: CfErrorPageHelpItem[K] } & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes as `attr:${K}`]?: CfErrorPageHelpItemAttributes[K] } & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes as `prop:${K}`]?: CfErrorPageHelpItem[K] };
-        "cf-exit-this-page": Omit<CfExitThisPage, keyof CfExitThisPageAttributes> & { [K in keyof CfExitThisPage & keyof CfExitThisPageAttributes]?: CfExitThisPage[K] } & { [K in keyof CfExitThisPage & keyof CfExitThisPageAttributes as `attr:${K}`]?: CfExitThisPageAttributes[K] } & { [K in keyof CfExitThisPage & keyof CfExitThisPageAttributes as `prop:${K}`]?: CfExitThisPage[K] };
         "cf-feedback-widget": Omit<CfFeedbackWidget, keyof CfFeedbackWidgetAttributes> & { [K in keyof CfFeedbackWidget & keyof CfFeedbackWidgetAttributes]?: CfFeedbackWidget[K] } & { [K in keyof CfFeedbackWidget & keyof CfFeedbackWidgetAttributes as `attr:${K}`]?: CfFeedbackWidgetAttributes[K] } & { [K in keyof CfFeedbackWidget & keyof CfFeedbackWidgetAttributes as `prop:${K}`]?: CfFeedbackWidget[K] };
         "cf-fieldset": Omit<CfFieldset, keyof CfFieldsetAttributes> & { [K in keyof CfFieldset & keyof CfFieldsetAttributes]?: CfFieldset[K] } & { [K in keyof CfFieldset & keyof CfFieldsetAttributes as `attr:${K}`]?: CfFieldsetAttributes[K] } & { [K in keyof CfFieldset & keyof CfFieldsetAttributes as `prop:${K}`]?: CfFieldset[K] };
         "cf-figure-and-caption": Omit<CfFigureAndCaption, keyof CfFigureAndCaptionAttributes> & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes]?: CfFigureAndCaption[K] } & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes as `attr:${K}`]?: CfFigureAndCaptionAttributes[K] } & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes as `prop:${K}`]?: CfFigureAndCaption[K] };
@@ -30376,7 +30190,6 @@ declare namespace LocalJSX {
         "cf-interactive-legend": Omit<CfInteractiveLegend, keyof CfInteractiveLegendAttributes> & { [K in keyof CfInteractiveLegend & keyof CfInteractiveLegendAttributes]?: CfInteractiveLegend[K] } & { [K in keyof CfInteractiveLegend & keyof CfInteractiveLegendAttributes as `attr:${K}`]?: CfInteractiveLegendAttributes[K] } & { [K in keyof CfInteractiveLegend & keyof CfInteractiveLegendAttributes as `prop:${K}`]?: CfInteractiveLegend[K] };
         "cf-key-value-list": Omit<CfKeyValueList, keyof CfKeyValueListAttributes> & { [K in keyof CfKeyValueList & keyof CfKeyValueListAttributes]?: CfKeyValueList[K] } & { [K in keyof CfKeyValueList & keyof CfKeyValueListAttributes as `attr:${K}`]?: CfKeyValueListAttributes[K] } & { [K in keyof CfKeyValueList & keyof CfKeyValueListAttributes as `prop:${K}`]?: CfKeyValueList[K] };
         "cf-key-value-list-row": Omit<CfKeyValueListRow, keyof CfKeyValueListRowAttributes> & { [K in keyof CfKeyValueListRow & keyof CfKeyValueListRowAttributes]?: CfKeyValueListRow[K] } & { [K in keyof CfKeyValueListRow & keyof CfKeyValueListRowAttributes as `attr:${K}`]?: CfKeyValueListRowAttributes[K] } & { [K in keyof CfKeyValueListRow & keyof CfKeyValueListRowAttributes as `prop:${K}`]?: CfKeyValueListRow[K] };
-        "cf-language-selector": Omit<CfLanguageSelector, keyof CfLanguageSelectorAttributes> & { [K in keyof CfLanguageSelector & keyof CfLanguageSelectorAttributes]?: CfLanguageSelector[K] } & { [K in keyof CfLanguageSelector & keyof CfLanguageSelectorAttributes as `attr:${K}`]?: CfLanguageSelectorAttributes[K] } & { [K in keyof CfLanguageSelector & keyof CfLanguageSelectorAttributes as `prop:${K}`]?: CfLanguageSelector[K] };
         "cf-legend": Omit<CfLegend, keyof CfLegendAttributes> & { [K in keyof CfLegend & keyof CfLegendAttributes]?: CfLegend[K] } & { [K in keyof CfLegend & keyof CfLegendAttributes as `attr:${K}`]?: CfLegendAttributes[K] } & { [K in keyof CfLegend & keyof CfLegendAttributes as `prop:${K}`]?: CfLegend[K] };
         "cf-lightbox": Omit<CfLightbox, keyof CfLightboxAttributes> & { [K in keyof CfLightbox & keyof CfLightboxAttributes]?: CfLightbox[K] } & { [K in keyof CfLightbox & keyof CfLightboxAttributes as `attr:${K}`]?: CfLightboxAttributes[K] } & { [K in keyof CfLightbox & keyof CfLightboxAttributes as `prop:${K}`]?: CfLightbox[K] };
         "cf-line-chart": Omit<CfLineChart, keyof CfLineChartAttributes> & { [K in keyof CfLineChart & keyof CfLineChartAttributes]?: CfLineChart[K] } & { [K in keyof CfLineChart & keyof CfLineChartAttributes as `attr:${K}`]?: CfLineChartAttributes[K] } & { [K in keyof CfLineChart & keyof CfLineChartAttributes as `prop:${K}`]?: CfLineChart[K] };
@@ -31157,14 +30970,6 @@ declare module "@stencil/core" {
              */
             "cf-error-page-help-item": LocalJSX.IntrinsicElements["cf-error-page-help-item"] & JSXBase.HTMLAttributes<HTMLCfErrorPageHelpItemElement>;
             /**
-             * A control fixed to the top of the viewport that leaves the site at once. A click, Enter, or 3 presses of Shift
-             * within 1 second replace the page with the neutral site, so Back does not return to it. It does not clear the
-             * browser history. See the spec for what else a service must do.
-             * @fires cf-exit - Before the page is replaced. Cancelable. `detail.reason` is `click`, `keyboard`, or `method`.
-             * Clear client storage here.
-             */
-            "cf-exit-this-page": LocalJSX.IntrinsicElements["cf-exit-this-page"] & JSXBase.HTMLAttributes<HTMLCfExitThisPageElement>;
-            /**
              * Asks "Was this page helpful?" with Yes and No buttons, then collects an optional comment. It fires `cf-feedback` and
              * shows a thank-you message. It does not send anything itself.
              * @fires cf-feedback - When the user sends feedback. `detail` is `{ helpful: boolean, comment: string }`.
@@ -31416,13 +31221,6 @@ declare module "@stencil/core" {
              * One pair of a `cf-key-value-list`. It draws nothing itself: the list draws it.
              */
             "cf-key-value-list-row": LocalJSX.IntrinsicElements["cf-key-value-list-row"] & JSXBase.HTMLAttributes<HTMLCfKeyValueListRowElement>;
-            /**
-             * A control that lists languages by their own names and sets the language of the page. It sets `lang` on the `html`
-             * element and fires `cf-language-change`. It does not translate text.
-             * `languages` is an array of `{ code, label }`.
-             * @fires cf-language-change - The language changed. `detail.code` is the language code and `detail.label` is its name.
-             */
-            "cf-language-selector": LocalJSX.IntrinsicElements["cf-language-selector"] & JSXBase.HTMLAttributes<HTMLCfLanguageSelectorElement>;
             /**
              * A legend names the series of a chart: a swatch with the color and the shape of the series, and its label. The entries
              * are a property: `items` is [{ label, value, slot, color }]. `slot` is the chart color from 1 to 8, or a severity level

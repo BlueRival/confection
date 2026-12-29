@@ -151,6 +151,22 @@ describe('color-picker', () => {
     expect(host.open).toBe(false);
   });
 
+  it('with inline, shows the area and the sliders in the page: no button, no popup, and nothing to open', async () => {
+    const { host, input } = await picker({ value: '#ff0000', inline: true });
+    const panel = inside(host, '#popup');
+    expect([panel.getAttribute('role'), panel.getAttribute('aria-label'), allInside(host, '[part="button"]').length]).toEqual([
+      'group',
+      'Choose color',
+      0,
+    ]);
+    expect(inside(host, '.cf-date-picker').classList.contains('cf-color-picker--inline')).toBe(true);
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', altKey: true, bubbles: true }));
+    await rendered();
+    expect(host.open).toBe(false);
+    await enter(inside<HTMLInputElement>(host, '#hue'), '120');
+    expect([host.value, inside(host, '[part="sample"] .cf-color-picker__fill').style.background]).toEqual(['#00ff00', '#00ff00']);
+  });
+
   it('stays closed while it is disabled, and asks for a color that is required', async () => {
     const { host } = await picker({ disabled: true });
     await click(inside(host, '[part="button"]'));

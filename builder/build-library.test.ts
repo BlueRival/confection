@@ -328,6 +328,8 @@ describe('the step after the Stencil build', () => {
     expect(text('public', 'dist', 'ember', 'runtime.js')).toContain('applySettings');
     expect(text('public', 'dist', 'solid', 'index.js')).toContain("component('ec-button', defineEcButton)");
     expect(text('public', 'dist', 'solid', 'runtime.js')).toContain('inSolid');
+    expect(text('public', 'dist', 'solid-1', 'index.js')).toContain("import { inSolid1 } from '../solid/runtime.js';");
+    expect(fs.readdirSync(at('public', 'dist', 'solid-1'))).toEqual(['index.d.ts', 'index.js']);
   });
 
   it('writes the module that registers every component, and gives the entry the types of the tags', () => {

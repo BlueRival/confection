@@ -10,7 +10,21 @@ import { removeWhole } from '../builder/pipeline/remove-tree.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const ANGULAR = path.join(ROOT, 'wrappers', 'angular', 'node_modules');
-const ENTRIES = ['', '/confection', '/react', '/vue', '/angular', '/astro', '/astro/components', '/ember', '/solid', '/email', '/tokens', '/hydrate'];
+const ENTRIES = [
+  '',
+  '/confection',
+  '/react',
+  '/vue',
+  '/angular',
+  '/astro',
+  '/astro/components',
+  '/ember',
+  '/solid',
+  '/solid-1',
+  '/email',
+  '/tokens',
+  '/hydrate',
+];
 const MISUSE = 'misuse.ts';
 const MARK = /\/\/ does not compile: \S/u;
 
@@ -41,6 +55,11 @@ const FRAMEWORKS = `declare module '@ember/component/template-only' {
 }
 declare module 'solid-js' {
   export type Component<Settings> = (props: Settings) => object;
+  export namespace JSX {
+    interface HTMLAttributes<Tag> { id?: string; onClick?: (event: MouseEvent & { currentTarget: Tag }) => void }
+  }
+}
+declare module '@solidjs/web' {
   export namespace JSX {
     interface HTMLAttributes<Tag> { id?: string; onClick?: (event: MouseEvent & { currentTarget: Tag }) => void }
   }

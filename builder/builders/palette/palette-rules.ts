@@ -2,10 +2,9 @@
 // palette.css and palette.json. The edge that reads the tokens and writes the files is build-palette.ts.
 //
 // A palette name is "<hue>-<step>". Each name sets 4 custom properties: --<prefix>-palette-background, -foreground, -border, and -icon. In
-// dark mode a name resolves to the mirrored step (5 and 95, 10 and 90, and so on). A name whose background equals a background, border, icon,
-// or solid value of a status color (info, success, warning, or error) in either theme, or the background of a severity color (severity
-// values are error colors), is not offered. Which steps a name may have, which colors are reserved, and which colors an ink may be, the design
-// system says (boundaries/palette-choices.ts).
+// dark mode a name resolves to the mirrored step (5 and 95, 10 and 90, and so on). The family of a meaning (info, success, warning, or error, whose
+// colors are also the severities) keeps some of its steps for the meaning: no name has them. Which steps a name may have, which steps a meaning keeps,
+// and which colors an ink may be, the design system says (boundaries/palette-choices.ts), so every brand has the same names.
 import { z } from 'zod';
 import { filled } from '../../boundaries/filled.ts';
 import { paletteChoicesSchema } from '../../boundaries/palette-choices.ts';
@@ -25,7 +24,15 @@ const modeSchema = z.enum(MODES);
 export type HexOf = (mode: Mode, path: string) => string;
 
 /** What the palette reads of the system: its colors, the family that the ink comes from, and what the design system decides about the palette. */
-const paletteContextSchema = z.object({ hexOf: functionOf<HexOf>(), neutral: z.string(), choices: paletteChoicesSchema }).readonly();
+const paletteContextSchema = z
+  .object({
+    hexOf: functionOf<HexOf>(),
+    neutral: z.string(),
+    /** The family of each role, such as yellow for warning. */
+    roles: z.record(z.string(), z.string()).readonly(),
+    choices: paletteChoicesSchema,
+  })
+  .readonly();
 export type PaletteContext = z.infer<typeof paletteContextSchema>;
 
 /** The colors that one name resolves to in one theme. */
@@ -44,7 +51,7 @@ const resolvedSchema = z
   .readonly();
 export type Resolved = z.infer<typeof resolvedSchema>;
 
-const excludedSchema = z.object({ name: z.string(), themes: z.array(modeSchema).readonly(), light: z.string(), dark: z.string() }).readonly();
+const excludedSchema = z.object({ name: z.string(), light: z.string(), dark: z.string() }).readonly();
 export type Excluded = z.infer<typeof excludedSchema>;
 
 const ruleSchema = z.object({ name: z.string(), colors: resolvedSchema }).readonly();
@@ -54,6 +61,8 @@ const paletteSchema = z
   .object({
     offered: z.array(z.string()).readonly(),
     excluded: z.array(excludedSchema).readonly(),
+    /** The offered names that have the color of a meaning of their own family, each with the theme: none when the kept steps are the right ones. */
+    clashes: z.array(z.string()).readonly(),
     rules: z.record(modeSchema, z.array(ruleSchema).readonly()).readonly(),
   })
   .readonly();
@@ -66,9 +75,16 @@ export const mirror = (step: number): number => 100 - step;
 const stepBy = (steps: readonly number[], step: number, delta: number): number =>
   steps[Math.min(steps.length - 1, Math.max(0, steps.indexOf(step) + delta))] ?? step;
 
-/** The hex values, in upper case, of the reserved colors in one theme: the colors of the meanings and of the severities. */
-export const exclusiveValues = (mode: Mode, { hexOf, choices }: Pick<PaletteContext, 'hexOf' | 'choices'>): Set<string> =>
-  new Set(choices.reserved.map((token) => hexOf(mode, token).toUpperCase()));
+// The most that red, green or blue of two colors may differ, of 255, for the two to be one color to a person. The ramp of a family passes near the
+// color of the family, and the two are rounded on their own, so the codes say nothing.
+const SAME_COLOR = 2;
+const channelsOf = (hex: string): readonly number[] => [1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16));
+
+/** Whether two colors are one color to a person. */
+export function sameColor(one: string, other: string): boolean {
+  const theirs = channelsOf(other);
+  return channelsOf(one).every((value, index) => Math.abs(value - (theirs[index] ?? 0)) <= SAME_COLOR);
+}
 
 /**
  * The ink for a text or an icon on a background: of the candidates of the design system (a dark ink and the darkest ink of the neutral ramp, white,
@@ -101,31 +117,40 @@ export function resolve(hue: string, step: number, mode: Mode, context: PaletteC
   return { used, background, border, foreground: foreground.c, icon: icon.c, textRatio: foreground.r, iconRatio: icon.r };
 }
 
+// What the meanings keep of one family: the steps that no name has, and the colors of the meanings.
+function keptOf(hue: string, { roles, choices }: PaletteContext): { readonly steps: readonly number[]; readonly colors: readonly string[] } {
+  const kept = Object.entries(choices.reserved).flatMap(([role, entry]) => (roles[role] === hue ? [entry] : []));
+  return { steps: kept.flatMap((entry) => entry.steps), colors: kept.flatMap((entry) => entry.colors) };
+}
+
 /**
- * Chooses the names of the palette: every step of every hue, in the order of the hues and then of the steps, except a name whose background is a
- * color of a meaning or a severity in either theme. A name that is left out is listed with the themes in which it clashed.
+ * Chooses the names of the palette: every step of every hue, in the order of the hues and then of the steps, except the steps that the meanings
+ * keep of their family. The names do not depend on the colors, so every brand has the same ones. An offered name that has the color of a meaning of
+ * its own family, to the eye, is named in `clashes`.
  */
 export function choosePalette(hues: readonly string[], context: PaletteContext): Palette {
-  const exclusive = { light: exclusiveValues('light', context), dark: exclusiveValues('dark', context) };
   const offered: string[] = [];
   const excluded: Excluded[] = [];
+  const clashes: string[] = [];
   const rules: Record<Mode, Rule[]> = { light: [], dark: [] };
-  for (const hue of hues) {
-    for (const step of context.choices.steps) {
-      const name = `${hue}-${step}`;
-      const colors = { light: resolve(hue, step, 'light', context), dark: resolve(hue, step, 'dark', context) };
-      const themes = MODES.filter((mode) => exclusive[mode].has(colors[mode].background.toUpperCase()));
-      if (themes.length > 0) {
-        excluded.push({ name, themes, light: colors.light.background, dark: colors.dark.background });
-        continue;
-      }
-      offered.push(name);
-      for (const mode of MODES) {
-        rules[mode].push({ name, colors: colors[mode] });
+  for (const { hue, step, kept } of hues.flatMap((name) =>
+    context.choices.steps.map((at) => ({ hue: name, step: at, kept: keptOf(name, context) })),
+  )) {
+    const name = `${hue}-${step}`;
+    const colors = { light: resolve(hue, step, 'light', context), dark: resolve(hue, step, 'dark', context) };
+    if (kept.steps.includes(step)) {
+      excluded.push({ name, light: colors.light.background, dark: colors.dark.background });
+      continue;
+    }
+    offered.push(name);
+    for (const mode of MODES) {
+      rules[mode].push({ name, colors: colors[mode] });
+      if (kept.colors.some((token) => sameColor(context.hexOf(mode, token), colors[mode].background))) {
+        clashes.push(`${name} ${mode}`);
       }
     }
   }
-  return { offered, excluded, rules };
+  return { offered, excluded, clashes, rules };
 }
 
 /** What the stylesheet of the palette depends on besides the colors: the prefix, the comment at its top, and the theme of a page that names none. */

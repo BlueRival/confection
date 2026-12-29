@@ -24,9 +24,9 @@ it('are every script that npm test runs', () => {
 });
 
 it('are the framework tests of every engine, and every trial application', () => {
-  const chosen = commands.flatMap((command) => command.match(/(?<=--project )[a-z-]+/gu) ?? []);
-  expect(chosen.toSorted()).toEqual([...ENGINE_NAMES, 'angular-ember-html', 'react-vue-astro-solid'].toSorted());
-  expect(['angular-ember-html', 'react-vue-astro-solid'].flatMap((name) => name.split('-')).toSorted()).toEqual(APPLICATIONS.toSorted());
+  const chosen = commands.flatMap((command) => command.match(/(?<=--project )[a-z0-9-]+/gu) ?? []);
+  expect(chosen.toSorted()).toEqual([...ENGINE_NAMES, 'angular-ember-html-solid1', 'react-vue-astro-solid'].toSorted());
+  expect(['angular-ember-html-solid1', 'react-vue-astro-solid'].flatMap((name) => name.split('-')).toSorted()).toEqual(APPLICATIONS.toSorted());
 });
 
 // A machine takes one part of the files: 1/2 is the first of two.
