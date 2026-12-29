@@ -2,20 +2,22 @@
 import type { Browser, Locator, Page } from 'playwright';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { samples } from '../src/components/media/media-player/media-player.samples.ts';
-import { melody } from '../src/shared/sample-melody.ts';
 import { ENGINE_NAMES, launch } from './engines.ts';
 import { openLibraryPage, readPrefix, registerLibrary } from './open-library.ts';
+import { serveMelody } from './sound.ts';
 
 const PREFIX = readPrefix();
 const TAG = `${PREFIX}-media-player`;
 // A browser plays a sound in a video element as well, so the tests need no video file.
-const SOUND = melody([262, 294, 330, 349, 392, 440, 494, 523, 494, 440, 392, 349]);
-const SETTINGS = { ...samples[0]?.settings, src: SOUND, transcript: '' };
+const NOTES = [262, 294, 330, 349, 392, 440, 494, 523, 494, 440, 392, 349];
+const SETTINGS = { ...samples[0]?.settings, transcript: '' };
 
 describe.each(ENGINE_NAMES)('the media player in %s', (engine) => {
   let browser: Browser;
   let page: Page;
   let player: Locator;
+  // The address of the sound that the page answers.
+  let sound = '';
   const part = (name: string): Locator => player.locator(`[part="${name}"]`);
   // The lightbox has a part with the same name.
   const stage = (): Locator => player.locator('[part="stage"][class*="media-player"]');
@@ -23,15 +25,16 @@ describe.each(ENGINE_NAMES)('the media player in %s', (engine) => {
     part('media').evaluate((one) =>
       one instanceof HTMLMediaElement ? { time: one.currentTime, isPaused: one.paused } : { time: -1, isPaused: true },
     );
-  // The time that the player shows. A failure also says what the media element does, because without it nobody can tell why a length does not come.
-  const lengthShown = async (): Promise<string> => {
-    const does = await part('media').evaluate((one) =>
+  // What the media element does. A failure says it, because without it nobody can tell why a length does not come or why nothing plays.
+  const does = (): Promise<string> =>
+    part('media').evaluate((one) =>
       one instanceof HTMLMediaElement
-        ? `ready ${one.readyState}, network ${one.networkState}, length ${one.duration}, error ${one.error?.message ?? 'none'}`
+        ? `time ${one.currentTime}, paused ${one.paused}, ready ${one.readyState}, network ${one.networkState}, length ${one.duration}, error ${one.error?.message ?? 'none'}, page ${document.visibilityState}`
         : 'no media element',
     );
-    return `${await part('time').innerText()} (${does})`;
-  };
+  const lengthShown = async (): Promise<string> => `${await part('time').innerText()} (${await does()})`;
+  // 'played' once the media element is past a time, and what the element does until then.
+  const pastTime = (least: number) => async (): Promise<string> => ((await media()).time > least ? 'played' : does());
   const focused = (): Promise<string> =>
     page.evaluate(() => {
       let active = document.activeElement;
@@ -46,7 +49,7 @@ describe.each(ENGINE_NAMES)('the media player in %s', (engine) => {
         document.body.innerHTML = `<${tag}></${tag}>`;
         Object.assign(document.body.firstElementChild ?? {}, JSON.parse(json ?? '{}'));
       },
-      [TAG, JSON.stringify({ ...SETTINGS, ...settings })],
+      [TAG, JSON.stringify({ ...SETTINGS, src: sound, ...settings })],
     );
     await part('start-button').waitFor();
   };
@@ -54,6 +57,7 @@ describe.each(ENGINE_NAMES)('the media player in %s', (engine) => {
   beforeAll(async () => {
     browser = await launch(engine);
     page = await openLibraryPage(browser, `<${TAG}></${TAG}>`);
+    sound = await serveMelody(page, NOTES);
     await registerLibrary(page, [TAG]);
     player = page.locator(TAG);
   });
@@ -63,7 +67,7 @@ describe.each(ENGINE_NAMES)('the media player in %s', (engine) => {
   it('plays when the reader presses the picture, moves the focus to the button that pauses, and pauses', async () => {
     await set({});
     await part('start-button').click();
-    await expect.poll(async () => (await media()).time).toBeGreaterThan(0.2);
+    await expect.poll(pastTime(0.2)).toBe('played');
     expect([await focused(), await part('play-button').getAttribute('aria-label'), await part('start-button').count()]).toEqual([
       'play-button',
       'Pause',
@@ -92,7 +96,7 @@ describe.each(ENGINE_NAMES)('the media player in %s', (engine) => {
     await expect.poll(lengthShown).toContain('0:06');
     await part('play-button').focus();
     await page.keyboard.press('5');
-    await expect.poll(async () => (await media()).time).toBeGreaterThan(2);
+    await expect.poll(pastTime(2)).toBe('played');
     const gone = await player.evaluate(async (host) => {
       const one = host.shadowRoot?.querySelector('[part="media"]');
       host.remove();
@@ -103,14 +107,14 @@ describe.each(ENGINE_NAMES)('the media player in %s', (engine) => {
     });
     expect(gone).toEqual([false, 0]);
     await expect.poll(lengthShown).toContain('0:06');
-    await expect.poll(async () => (await media()).time).toBeGreaterThan(2);
+    await expect.poll(pastTime(2)).toBe('played');
   });
 
   it('takes a key pressed in the stage, and none pressed in the playlist', async () => {
     await set({
       playlist: [
-        { src: SOUND, heading: 'First' },
-        { src: SOUND, heading: 'Second' },
+        { src: sound, heading: 'First' },
+        { src: sound, heading: 'Second' },
       ],
     });
     await expect.poll(lengthShown).toContain('0:06');
@@ -119,7 +123,7 @@ describe.each(ENGINE_NAMES)('the media player in %s', (engine) => {
     await part('play-button').focus();
     expect((await media()).time).toBe(0);
     await page.keyboard.press('5');
-    await expect.poll(async () => (await media()).time).toBeGreaterThan(2);
+    await expect.poll(pastTime(2)).toBe('played');
   });
 
   it('goes to the chapter that the reader picks from the menu', async () => {
@@ -161,7 +165,7 @@ describe.each(ENGINE_NAMES)('the media player in %s', (engine) => {
   it('plays in a lightbox, whole in the window, and stops when it closes', async () => {
     await set({ place: 'lightbox' });
     await part('start-button').click();
-    await expect.poll(async () => (await media()).time).toBeGreaterThan(0.1);
+    await expect.poll(pastTime(0.1)).toBe('played');
     const box = await stage().boundingBox();
     expect([(box?.y ?? -1) > 0, (box?.y ?? 0) + (box?.height ?? 999) < 700, (box?.width ?? 0) > 500]).toEqual([true, true, true]);
     await page.keyboard.press('Escape');
@@ -173,7 +177,7 @@ describe.each(ENGINE_NAMES)('the media player in %s', (engine) => {
     await set({ place: 'full-screen' });
     const canFill = await page.evaluate(() => document.fullscreenEnabled);
     await part('start-button').click();
-    await expect.poll(async () => (await media()).time).toBeGreaterThan(0.1);
+    await expect.poll(pastTime(0.1)).toBe('played');
     if (canFill) {
       await expect.poll(() => part('full-screen-button').getAttribute('aria-label')).toBe('Exit full screen');
       await part('full-screen-button').click();
