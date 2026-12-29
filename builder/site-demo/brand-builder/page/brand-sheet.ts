@@ -1,5 +1,4 @@
-// The brand itself, above the sample application: its colors, a sample of each font, and boxes and lines. The page holds the samples of the fonts, the boxes and
-// the lines, whose looks come from the theme. The colors and the names of the fonts are written here.
+// The samples of the brand: its colors, its fonts, boxes and lines, icons and controls. The page holds everything whose look comes from the theme. The colors and the names of the fonts are written here.
 import type { ListedColor } from '../color-list.ts';
 import type { FontUse, Preview } from '../preview-of.ts';
 import { find, make } from './dom.ts';
@@ -17,7 +16,7 @@ function swatchOf({ name, hex, uses }: ListedColor): HTMLElement {
   return make('li', {}, color, words);
 }
 
-/** Shows the brand on the page of the preview, with the colors of one mode. */
+/** Shows the brand on the page of the samples, with the colors of one mode. */
 export function showBrand(page: Document, { colors, fonts }: Preview, mode: string): void {
   const { main, used, others } = colors[mode === 'dark' ? 'dark' : 'light'];
   find('#brand-colors', page).replaceChildren(...main.map(swatchOf));

@@ -41,6 +41,7 @@ beforeEach(() => {
   write('site/pages/overview/public/app/app.js', "el('cf-button')");
   write('site/pages/brand-builder/public/builder.html', '<main></main>');
   write('site/pages/brand-builder/public/preview.html', '<cf-button>Save</cf-button>');
+  write('site/pages/brand-builder/public/samples.html', '<cf-button>Save</cf-button>');
   write('site/pages/brand-builder/public/library/old.js', '');
   write('builder/site-demo/brand-builder/page/start.ts', "const make = (tag: string): string => tag;\nconsole.log(make('cf-button'));");
   write('builder/stock/fonts.json', '{"families":{"Inter":{},"System UI":{"system":true}}}');
@@ -74,6 +75,7 @@ describe('the demos of the website', () => {
       'fonts.css',
       'html',
       'preview-elements.js',
+      'samples-elements.js',
       'stock.json',
       'styles.css',
     ];

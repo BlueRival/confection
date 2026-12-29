@@ -5,7 +5,7 @@
     <base href="/oss/confection/brand-builder/_assets/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Preview of a brand, confection</title>
+    <title>Sample application, confection</title>
     <link rel="stylesheet" href="library/styles.css" />
     <link rel="stylesheet" href="library/fonts.css" />
     <style id="theme"></style>
@@ -15,58 +15,6 @@
     <script type="module" src="preview.js"></script>
   </head>
   <body>
-    <section class="brand" aria-label="Your brand">
-      <div class="brand__part">
-        <h2 class="brand__heading">Brand colors</h2>
-        <p class="brand__use">Each color with what the library uses it for.</p>
-        <ul id="brand-colors" class="brand__colors"></ul>
-        <details class="brand__more">
-          <summary>
-            <span class="brand__closed">Show <span id="brand-more-count"></span> more colors</span>
-            <span class="brand__open">Show only the main colors</span>
-          </summary>
-          <ul id="brand-more" class="brand__colors"></ul>
-          <h3 class="brand__heading">Other available shades</h3>
-          <p class="brand__use">Made from your colors, for your own pages. A low number is a light shade, a high number a dark one.</p>
-          <ul id="brand-shades" class="brand__colors brand__colors--small"></ul>
-        </details>
-      </div>
-      <div class="brand__pair">
-        <div class="brand__part">
-          <h2 class="brand__heading">Fonts</h2>
-          <div class="brand__font">
-            <p class="brand__use">Headings: <span id="brand-font-headings"></span></p>
-            <p class="brand__sample brand__sample--headings">Sphinx of black quartz, judge my vow</p>
-          </div>
-          <div class="brand__font">
-            <p class="brand__use">Body text: <span id="brand-font-body"></span></p>
-            <p class="brand__sample brand__sample--body">
-              Sphinx of black quartz, judge my vow. <strong>Bold text</strong>, <em>italic text</em> and 0123456789.
-            </p>
-          </div>
-          <div class="brand__font">
-            <p class="brand__use">Code: <span id="brand-font-plain"></span></p>
-            <p class="brand__sample brand__sample--plain">total = 1042 * 0.15 // Il1 O0</p>
-          </div>
-        </div>
-        <div class="brand__part">
-          <h2 class="brand__heading">Boxes and lines</h2>
-          <div class="brand__boxes">
-            <span class="brand__box brand__box--card">Card</span>
-            <span class="brand__box brand__box--field">Field</span>
-            <span class="brand__box brand__box--button">Button</span>
-            <span class="brand__box brand__box--menu">Menu</span>
-            <span class="brand__box brand__box--edge">Message</span>
-          </div>
-          <div class="brand__line"><span>Thin line</span><span class="cf-divider" aria-hidden="true"></span></div>
-          <div class="brand__line"><span>Strong line</span><span class="cf-divider cf-divider--strong" aria-hidden="true"></span></div>
-          <div class="brand__line"><span>Accent line</span><span class="cf-divider cf-divider--brand" aria-hidden="true"></span></div>
-          <div class="brand__line">
-            <span>Thick accent line</span><span class="cf-divider cf-divider--brand cf-divider--thick" aria-hidden="true"></span>
-          </div>
-        </div>
-      </div>
-    </section>
     <cf-app-header service-name="Sample shop" account-name="Orders" href="#home">
       <cf-primary-navigation id="navigation" slot="navigation" variant="on-brand"></cf-primary-navigation>
     </cf-app-header>
