@@ -1,5 +1,5 @@
 import { createSignal, For, Show } from 'solid-js';
-import { render } from 'solid-js/web';
+import { render } from '@solidjs/web';
 import {
   CfAppHeader,
   CfAppShell,
@@ -61,7 +61,7 @@ function App() {
         </CfAppHeader>
         <div class="cf-stack">
           <h1 class="cf-page-title">Cloud spending, October 2026</h1>
-          <p class="cf-lead-paragraph">A trial app in SolidJS. Its components are from a library that one command built from brand.json.</p>
+          <p class="cf-lead-paragraph">A trial app in SolidJS 2. Its components are from a library that one command built from brand.json.</p>
         </div>
         <div class="cf-grid cf-grid--cols-3">
           <For each={METRICS}>{(metric) => <CfMetricCard {...metric} />}</For>

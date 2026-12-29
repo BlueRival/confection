@@ -12,6 +12,7 @@ updates:
       - /trial-apps/ember
       - /trial-apps/react
       - /trial-apps/solid
+      - /trial-apps/solid1
       - /trial-apps/vue
       - /wrappers/angular
     schedule:
@@ -25,6 +26,12 @@ updates:
     ignore:
       - dependency-name: '@stencil/core'
         versions: ['4.45.8']
+      # The trial application in /trial-apps/solid1 stays on SolidJS 1, the version that the entry `solid-1` of the library is for.
+      # /trial-apps/solid follows SolidJS itself, so a new major version of it is raised by hand there.
+      - dependency-name: 'solid-js'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'vite-plugin-solid'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:

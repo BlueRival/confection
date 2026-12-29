@@ -19,7 +19,8 @@ const OUTPUT = 64 * 1024 * 1024;
 // Ends a command that hangs before the limit of the hook around it (vitest.trial.config.ts), so the error names the command.
 const LIMIT = 240_000;
 
-export const APPLICATIONS = ['react', 'vue', 'angular', 'astro', 'ember', 'solid', 'html'] as const;
+// SolidJS has two: `solid` on the version of today, and `solid1` on version 1, which has an entry of its own in the library.
+export const APPLICATIONS = ['react', 'vue', 'angular', 'astro', 'ember', 'solid', 'solid1', 'html'] as const;
 export type Application = (typeof APPLICATIONS)[number];
 
 const packedEntrySchema = z.object({ filename: z.string().min(1), files: z.array(z.object({ path: z.string() })) });

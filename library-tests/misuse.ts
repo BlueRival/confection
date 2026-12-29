@@ -4,6 +4,7 @@ import 'confection';
 import { CfButton as CfButtonOfAstro, CfDataTable as CfDataTableOfAstro } from 'confection/astro/components';
 import type { CfButton as CfButtonOfEmber, CfModalDialog as CfModalDialogOfEmber } from 'confection/ember';
 import { CfButton as CfButtonOfSolid, CfModalDialog as CfModalDialogOfSolid } from 'confection/solid';
+import { CfButton as CfButtonOfSolid1, CfModalDialog as CfModalDialogOfSolid1 } from 'confection/solid-1';
 
 const button = document.createElement('cf-button');
 button.variant = 'loud'; // does not compile: a variant is one of the listed values
@@ -56,5 +57,9 @@ CfButtonOfSolid({ variant: 'secondary', id: 'save', onClick: (event) => event.cu
 CfButtonOfSolid({ variant: 'secnodary' }); // does not compile: the variant is not one of the button
 CfModalDialogOfSolid({ heading: 'Delete?', onCfClose: (event) => event.detail.reason });
 CfModalDialogOfSolid({ heading: 'Delete?', onCfClose: (event) => event.detail.by }); // does not compile: the event carries no such detail
+CfButtonOfSolid1({ variant: 'secondary', id: 'save', onClick: (event) => event.currentTarget.variant });
+CfButtonOfSolid1({ variant: 'secnodary' }); // does not compile: the variant is not one of the button
+CfModalDialogOfSolid1({ heading: 'Delete?', onCfClose: (event) => event.detail.reason });
+CfModalDialogOfSolid1({ heading: 'Delete?', onCfClose: (event) => event.detail.by }); // does not compile: the event carries no such detail
 const dialogInEmber: Partial<(typeof CfModalDialogOfEmber)['signature']['Args']> = { onCfClose: (event) => event.detail.reason };
 dialogInEmber.onCfClose = (event) => event.detail.by; // does not compile: the event carries no such detail
