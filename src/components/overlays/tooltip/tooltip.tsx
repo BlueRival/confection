@@ -53,12 +53,21 @@ export class CfTooltip {
     }
   };
 
+  // A press anywhere closes the bubble. A touch screen has no pointer that leaves the trigger, so without this the bubble stays over the page.
+  private readonly onDocumentPointerDown = (): void => {
+    if (this.open) {
+      this.hideNow();
+    }
+  };
+
   connectedCallback(): void {
     document.addEventListener('keydown', this.onDocumentKeydown, true);
+    document.addEventListener('pointerdown', this.onDocumentPointerDown, true);
   }
 
   disconnectedCallback(): void {
     document.removeEventListener('keydown', this.onDocumentKeydown, true);
+    document.removeEventListener('pointerdown', this.onDocumentPointerDown, true);
     clearTimeout(this.timer);
     this.watch.stop();
     this.clearDescription();

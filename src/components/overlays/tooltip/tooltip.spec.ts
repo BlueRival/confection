@@ -98,6 +98,15 @@ describe('using a tooltip', () => {
     expect(host.open).toBe(false);
   });
 
+  // On a touch screen no pointer leaves the trigger: WebKit sends nothing to the trigger when a person taps elsewhere.
+  it('closes when a person presses elsewhere on the page', async () => {
+    const { host } = await around();
+    await host.show();
+    await rendered();
+    document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+    expect(host.open).toBe(false);
+  });
+
   it('opens at once with show and closes with hide, and tells a screen reader nothing about the bubble itself', async () => {
     const { host } = await around();
     await host.show();
