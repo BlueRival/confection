@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.36.4 - 2026-12-29
+
+- Internal: Bump the npm group across 2 directories with 1 update
+
 ## 0.36.3 - 2026-12-29
 
 - Internal: the file of the color tokens is split into four files of at most 225 lines.
