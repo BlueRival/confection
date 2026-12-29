@@ -158,11 +158,12 @@ export class CfMediaPlayer {
 
   connectedCallback(): void {
     this.slots.connect();
+    this.playback.comeBack();
   }
 
   disconnectedCallback(): void {
     this.slots.disconnect();
-    this.playback.pause();
+    this.playback.leave();
   }
 
   componentWillRender(): void {

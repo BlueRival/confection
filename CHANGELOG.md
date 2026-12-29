@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.35.7 - 2026-12-29
+
+- Fixed: A media player that is taken off the page stops loading its file and frees its memory. When it comes back, it stands at the same time.
+
 ## 0.35.6 - 2026-12-29
 
 - Fixed: The website shows the new how-to-use guide with a choice of the build target.
