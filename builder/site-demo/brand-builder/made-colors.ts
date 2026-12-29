@@ -2,7 +2,7 @@
 // writes it in color.palette of the brand file. A color that was set this way is marked, and it is checked against the colors it stands with.
 import { PALETTE_COLORS } from '../../config/names.ts';
 import { contrast } from '../../lib/engines/color.ts';
-import { MIN_FILL } from '../../lib/engines/color.tokens.ts';
+import { MIN_FILL } from '../../lib/engines/color.decisions.ts';
 import { valueAt, withValues } from './brand-file.ts';
 import type { Brand } from './brand-file.ts';
 
