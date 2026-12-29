@@ -50,6 +50,7 @@ const SETTINGS: ReadonlyMap<string, Pair> = new Map<string, Pair>([
     seeded({ seeds: { from: 'keys', keys: [{ hex: '#E8E060' }] }, fit: 'snap' }, { seeds: { from: 'keys', keys: [{ hex: '#E8E060' }] } }),
   ],
   ['color.harmony', seeded({ harmony: 'triadic' })],
+  ['color.harmonySide', seeded({ harmony: 'triadic', harmonySide: 'counterclockwise' }, { harmony: 'triadic' })],
   ['color.ramp.chroma', seeded({ ramp: { chroma: 'vivid' } })],
   ['color.ramp.hueDrift', seeded({ ramp: { hueDrift: 'natural' } })],
   ...['light', 'dark'].flatMap((mode) => PALETTE_COLORS.map((name) => exact(mode, name, '#7A2E8E'))),

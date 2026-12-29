@@ -1,13 +1,14 @@
 // The derived color form: key colors (seeds) in, the explicit color section out. The rest of the pipeline runs on
 // the explicit section unchanged. Everything derived is listed in the report.
-import { converter, clampChroma } from 'culori';
-import { contrast, rgbToHex } from './color.ts';
+import { converter } from 'culori';
+import { contrast } from './color.ts';
+import { describeColor, HARMONY_STEP, harmonyColor, hexFromOklch, MID_LIGHTNESS, MIN_ACHROMATIC, norm } from './harmony.ts';
+import type { Described, Harmony, HarmonySide } from './harmony.ts';
+import { Zones } from './hue-zones.ts';
+import type { Zone } from './hue-zones.ts';
 import { colorRamp, neutralRamp, GRADES } from './ramps.ts';
 import type { RampStyle } from './ramps.ts';
 import { RESERVED, ROLE_BY_POSITION } from './config.ts';
-import { stockFileName } from '../../pipeline/stock-file-name.ts';
-import { z } from 'zod';
-import { parsed } from '../../pipeline/schemas.ts';
 import { known } from '../../pipeline/known.ts';
 import { messageOf } from '../../pipeline/builder-error.ts';
 import type { LogoColor } from './logo-colors.ts';
@@ -18,8 +19,6 @@ import type { Config } from '../../config/schema.ts';
 import type { Registry } from './registry.ts';
 
 type ColorSection = Config['color'];
-type Zone = { readonly name: string; readonly alt: string; readonly from: number; readonly to: number };
-type Described = { readonly l: number; readonly c: number; readonly h: number };
 /** A key color: its hex and name, its number from 1, how it is described in OKLCH, its hue zone, whether it only serves the brand, and the role it was given. */
 type Seed = Described & {
   readonly hex: string;
@@ -47,7 +46,8 @@ type Tint = 'none' | 'low' | 'medium';
 export type ReadLogo = (reference: string) => readonly LogoColor[];
 type NeutralHue = 'primary' | 'warm' | 'cool' | 'none';
 type Fit = 'keep' | 'snap' | 'strict';
-type Harmony = keyof typeof HARMONY_STEP;
+/** The harmony of the second color, with its side when the config names one. */
+type Turn = { readonly harmony: Harmony; readonly side: HarmonySide | undefined };
 type Context = { readonly colorsOfLogo?: ReadLogo | undefined };
 /** What the config says of the neutral. A hue from a hex or a family comes before one by name. */
 type NeutralChoice = { readonly tint: Tint; readonly hue: NeutralHue; readonly hueHex?: string | undefined; readonly hueFrom?: string | undefined };
@@ -59,12 +59,9 @@ type Fitting = { readonly neutrals: Ramp; readonly style: RampStyle };
 type Passed = Pick<ColorSection, 'roles' | 'ink' | 'ramp' | 'blend' | 'palette'>;
 type Problem = { readonly seed: Seed; readonly text: string; readonly job: 'primary' | 'text' };
 
-const toOklch = converter('oklch');
 const toOklab = converter('oklab');
-const toRgb = converter('rgb');
 
-const HARMONY_STEP = { analogous: 30, complementary: 180, 'split-complementary': 150, triadic: 120, tetradic: 90, monochromatic: 15 };
-const DERIVED_KEYS = ['seeds', 'fit', 'harmony', 'neutral', 'roles', 'ink', 'ramp', 'blend', 'palette'];
+const DERIVED_KEYS = ['seeds', 'fit', 'harmony', 'harmonySide', 'neutral', 'roles', 'ink', 'ramp', 'blend', 'palette'];
 
 // The families of the explicit form, in template order. The error, warning, success, info, and visited roles
 // each lie in a hue zone.
@@ -73,8 +70,6 @@ const ROLE_ZONE: Readonly<Record<string, string>> = { error: 'red', warning: 'ye
 const MIN_COLLISION_DISTANCE = 18;
 const FUNCTIONAL_CHROMA = { min: 0.1, max: 0.19, fallback: 0.15 };
 const WARNING_LIGHTNESS = 0.82;
-const MID_LIGHTNESS = 0.55;
-export const MIN_ACHROMATIC = 0.04;
 const MIN_TEXT = 4.5;
 const COOL_HUE = 250;
 const WARM_HUE = 70;
@@ -82,23 +77,10 @@ const WARM_HUE = 70;
 const cap = (s: string): string => (s[0] ?? '').toUpperCase() + s.slice(1);
 // A line of the report about a family starts with its role. Alone, "Error: red" reads as a failure of the build.
 const reportLine = (line: string): string => cap(line.replace(/^(\w+): /, 'color of $1: '));
-const norm = (h: number): number => ((h % 360) + 360) % 360;
 const hueDistance = (a: number, b: number): number => Math.abs(((a - b + 540) % 360) - 180);
 
 function fail(path: string, message: string): never {
   throw new Error(`config.color.${path}: ${message}`);
-}
-
-const toByte = (v: number): number => Math.min(255, Math.max(0, Math.round(v * 255)));
-
-function hexFromOklch(l: number, c: number, h: number): string {
-  const rgb = toRgb(clampChroma({ mode: 'oklch', l, c, h }, 'oklch'));
-  return rgbToHex([toByte(rgb.r), toByte(rgb.g), toByte(rgb.b)]);
-}
-
-function describeColor(hex: string): Described {
-  const c = toOklch(hex);
-  return { l: c.l, c: c.c ?? 0, h: norm(c.h ?? 0) };
 }
 
 function oklabDistance(hexA: string, hexB: string): number {
@@ -114,57 +96,7 @@ function normalizeHexInput(value: string | undefined, path: string): string {
   return value.toUpperCase();
 }
 
-// The file of the hue zones of the registry: a note for its reader, and the zones. A zone runs from `from` up to `to`, in degrees of hue, and past 360.
-const hueZonesSchema = z
-  .strictObject({
-    note: z.string(),
-    zones: z
-      .array(
-        z
-          .strictObject({ name: z.string().min(1), alt: z.string().min(1), from: z.number().min(0).max(360), to: z.number().min(0).max(360) })
-          .readonly(),
-      )
-      .min(1)
-      .readonly(),
-  })
-  .readonly();
-
-// A zone of the file of the hue zones. The file covers the whole circle and holds every zone that the roles name, so a zone that is missing is a fault of the file.
-function found(zone: Zone | undefined, what: string): Zone {
-  if (zone === undefined) {
-    throw new TypeError(`The file of the hue zones has no zone for ${what}`);
-  }
-  return zone;
-}
-
-class Zones {
-  readonly list: readonly Zone[];
-
-  constructor(registry: Registry) {
-    this.list = parsed(hueZonesSchema, registry.json('hue-zones.json'), stockFileName('hue-zones.json')).zones;
-  }
-
-  of(h: number): Zone {
-    return found(
-      this.list.find((zone) => (zone.from < zone.to ? h >= zone.from && h < zone.to : h >= zone.from || h < zone.to)),
-      `hue ${h}`,
-    );
-  }
-
-  named(name: string): Zone {
-    return found(
-      this.list.find((zone) => zone.name === name),
-      `zone ${name}`,
-    );
-  }
-
-  center(zone: Zone): number {
-    const width = norm(zone.to - zone.from);
-    return norm(zone.from + width / 2);
-  }
-}
-
-function checkInput(color: ColorSection): { fit: Fit; harmony: Harmony; tint: Tint; hue: NeutralHue } {
+function checkInput(color: ColorSection): { fit: Fit; turn: Turn; tint: Tint; hue: NeutralHue } {
   if (color.brand !== undefined || color.families !== undefined) {
     fail('seeds', 'the config has both the derived form (seeds) and the explicit form (brand, families). Use one');
   }
@@ -177,7 +109,7 @@ function checkInput(color: ColorSection): { fit: Fit; harmony: Harmony; tint: Ti
   const harmony = color.harmony ?? 'analogous';
   const tint = color.neutral?.tint ?? 'low';
   const hue = color.neutral?.hue ?? 'primary';
-  return { fit, harmony, tint, hue };
+  return { fit, turn: { harmony, side: color.harmonySide }, tint, hue };
 }
 
 function readSeeds(spec: ColorSection['seeds'], context: Context, report: string[]): { hex: string; name?: string | undefined }[] {
@@ -341,7 +273,7 @@ function nameOfPrimary({ l, c, zone }: Seed): string {
 }
 
 // Assigns the 7 colored families: the primary, the 5 roles in hue zones, and the accent.
-function assignFamilies(seeds: readonly Seed[], harmony: Harmony, zones: Zones, name: Namer, chosen: ReadonlyMap<string, Seed>): Map<string, Family> {
+function assignFamilies(seeds: readonly Seed[], turn: Turn, zones: Zones, name: Namer, chosen: ReadonlyMap<string, Seed>): Map<string, Family> {
   const primary = known(seeds[0], 'There is no key color');
   const families = new Map<string, Family>();
   const taken = new Set([primary.zone.name]);
@@ -408,7 +340,7 @@ function assignFamilies(seeds: readonly Seed[], harmony: Harmony, zones: Zones, 
     }
   }
   if (!chosen.has('accent')) {
-    families.set('accent', pickAccent({ seeds, primary, taken, harmony, zones, name, claim }));
+    families.set('accent', pickAccent({ seeds, primary, taken, turn, zones, name, claim }));
   }
   return families;
 }
@@ -425,11 +357,18 @@ function collisionLine(role: string, label: string, hue: number, zone: Zone, anc
   return `Collision to review: ${who} ${anchors.length === 1 ? 'lies' : 'lie'} in the ${zone.name} zone, so the ${role} family was moved to ${label}, a functional color at hue ${Math.round(hue)}, ${where}.`;
 }
 
+// A neighbor of the main color turns the other way when the first way leads to the hue of an error, a warning or another meaning.
+function freeSide(primary: Seed, { harmony, taken, zones }: { harmony: Harmony; taken: ReadonlySet<string>; zones: Zones }): HarmonySide {
+  const step = HARMONY_STEP[harmony];
+  const isTaken = (hue: number): boolean => taken.has(zones.of(norm(hue)).name);
+  return harmony === 'analogous' && isTaken(primary.h + step) && !isTaken(primary.h - step) ? 'counterclockwise' : 'clockwise';
+}
+
 function pickAccent({
   seeds,
   primary,
   taken,
-  harmony,
+  turn,
   zones,
   name,
   claim,
@@ -437,7 +376,7 @@ function pickAccent({
   seeds: readonly Seed[];
   primary: Seed;
   taken: ReadonlySet<string>;
-  harmony: Harmony;
+  turn: Turn;
   zones: Zones;
   name: Namer;
   claim: (seed: Seed, role: string) => Seed;
@@ -451,15 +390,10 @@ function pickAccent({
       note: `accent: seed ${seed.i} (${seed.hex}), in the ${seed.zone.name} zone.`,
     };
   }
-  const step = HARMONY_STEP[harmony];
-  let hue = norm(primary.h + step);
-  if (harmony === 'analogous' && taken.has(zones.of(hue).name) && !taken.has(zones.of(norm(primary.h - step)).name)) {
-    hue = norm(primary.h - step);
-  }
+  const { harmony } = turn;
+  const hex = harmonyColor(primary.hex, harmony, turn.side ?? freeSide(primary, { harmony, taken, zones }));
+  const { h: hue } = describeColor(hex);
   const zone = zones.of(hue);
-  const chroma = harmony === 'monochromatic' ? primary.c * 0.6 : primary.c;
-  // A primary that is nearly gray has no color to turn, so its accent is a functional color.
-  const hex = primary.c < MIN_ACHROMATIC ? functionalHex('accent', hue, functionalChroma(seeds)) : hexFromOklch(primary.l, chroma, hue);
   const label = name(zone.name, zone.alt);
   return {
     name: label,
@@ -581,15 +515,16 @@ function passThrough(color: ColorSection): Passed {
 }
 
 /**
- * The explicit form of the color section that is made from key colors (seeds), with what was derived in the report and the names of the key colors. The key colors
- * of a logo come from `colorsOfLogo`, which gets the reference that the section names.
+ * The explicit form of the color section that is made from key colors (seeds), with what was derived in the report, the names of the key colors (`stated`), and the
+ * name of a second color that the config asked for with a harmony (`asked`). The key colors of a logo come from `colorsOfLogo`, which gets the reference that the section names.
  */
 export function deriveExplicit(
   colorSection: ColorSection,
   context: Context,
   registry: Registry,
-): { readonly color: ColorSection; readonly report: string[]; readonly stated: readonly string[] } {
-  const { fit, harmony, tint, hue } = checkInput(colorSection);
+): { readonly color: ColorSection; readonly report: string[]; readonly stated: readonly string[]; readonly asked: readonly string[] } {
+  const { fit, turn, tint, hue } = checkInput(colorSection);
+  const { harmony } = turn;
   const report: string[] = [];
   const zones = new Zones(registry);
   const seeds = readSeeds(colorSection.seeds, context, report).map((s, k): Seed => {
@@ -598,7 +533,7 @@ export function deriveExplicit(
   });
   const name = makeNamer();
   const chosen = readChosen(colorSection, seeds);
-  const families = assignFamilies(seeds, harmony, zones, name, chosen);
+  const families = assignFamilies(seeds, turn, zones, name, chosen);
   const primaryFamily = known(families.get('primary'), 'There is no primary family');
   const firstSeed = known(seeds[0], 'There is no key color');
   const choice = { ...colorSection.neutral, tint, hue };
@@ -664,7 +599,10 @@ export function deriveExplicit(
     },
     ...withoutChosen(passThrough(colorSection), chosen),
   };
-  return { color, report, stated: seeds.map((seed) => known(brandNameOf.get(seed.i), `Key color ${seed.i} has no name`)) };
+  // A config that names a harmony asks for a second color. Without one, the color is there for the pages of a person, and no component uses it.
+  const accent = familyOf('accent');
+  const asked = colorSection.harmony !== undefined && accent.seed === undefined ? [accent.name] : [];
+  return { color, report, asked, stated: seeds.map((seed) => known(brandNameOf.get(seed.i), `Key color ${seed.i} has no name`)) };
 }
 
 // The harmony of an accent that the explicit form makes: the default of the derived form.
@@ -694,11 +632,8 @@ function givenFamilies(color: Explicit): Given[] {
 function madeColor(role: string, colors: readonly (Described & { readonly hex: string })[], zones: Zones): { hex: string; how: string } {
   const primary = known(colors[0], 'There is no first family color');
   if (role === 'accent') {
-    const hue = norm(primary.h + HARMONY_STEP[FILL_HARMONY]);
-    return {
-      hex: hexFromOklch(primary.l, primary.c, hue),
-      how: `made from the first family by the ${FILL_HARMONY} harmony, at hue ${Math.round(hue)}`,
-    };
+    const hex = harmonyColor(primary.hex, FILL_HARMONY);
+    return { hex, how: `made from the first family by the ${FILL_HARMONY} harmony, at hue ${Math.round(describeColor(hex).h)}` };
   }
   const visitedZone = ['purple', 'indigo'].includes(zones.of(primary.h).name) ? 'pink' : 'purple';
   const zone = zones.named(role === 'visited' ? visitedZone : (ROLE_ZONE[role] ?? role));

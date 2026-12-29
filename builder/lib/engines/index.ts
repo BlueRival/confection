@@ -106,8 +106,8 @@ function expandDerivedForm(config: Config, context: TokenContext, registry: Regi
     const { color, report } = fillFamilies(section, registry);
     return { config: { ...config, color }, report };
   }
-  const { color, report, stated } = deriveExplicit(section, context, registry);
-  return { config: { ...config, color }, report, stated: stated.slice(0, statedKeys) };
+  const { color, report, stated, asked } = deriveExplicit(section, context, registry);
+  return { config: { ...config, color }, report, stated: [...stated.slice(0, statedKeys), ...asked] };
 }
 
 /** The token files that the engines write for the config given (an object of the config file), by their path from the work directory, with their text. */

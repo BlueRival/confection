@@ -3,6 +3,7 @@ import { parseConfig } from '../../config/parse-config.ts';
 import type { Config } from '../../config/schema.ts';
 import { STOCK_FOLDER } from '../../pipeline/stock-folder.ts';
 import { deriveExplicit, fillFamilies } from './derive.ts';
+import { harmonyColor } from './harmony.ts';
 import { colorRamp } from './ramps.ts';
 import { contrast } from './color.ts';
 import { seedsFromLogo } from './logo-seeds.ts';
@@ -249,17 +250,22 @@ describe('deriveExplicit official colors', () => {
 });
 
 describe('deriveExplicit harmony of the made accent', () => {
-  it.each([
-    ['monochromatic', 'Color of accent: indigo, a color derived from the primary by the monochromatic harmony, at hue 279, #575BA8.'],
-    ['complementary', 'Color of accent: amber, a color derived from the primary by the complementary harmony, at hue 84, #805F00.'],
-  ])('turns the primary by the step of the %s harmony', (harmony, line) => {
-    expect(derive([BLUE], { harmony }).report).toContain(line);
+  it('names a second color as asked for only when the config names a harmony', () => {
+    expect(derive([BLUE]).asked).toEqual([]);
+    expect(derive([BLUE], { harmony: 'complementary' }).asked).toEqual(['amber']);
+  });
+
+  it('turns to the side that the config names', () => {
+    const hexOf = (side: string): string | undefined => derive([BLUE], { harmony: 'triadic', harmonySide: side }).color.brand?.[5]?.hex;
+    expect(hexOf('clockwise')).toBe(harmonyColor(BLUE.hex, 'triadic'));
+    expect(hexOf('counterclockwise')).toBe(harmonyColor(BLUE.hex, 'triadic', 'counterclockwise'));
   });
 
   it('turns the other way in the analogous harmony when the first way lands in a zone that a role uses', () => {
-    expect(derive([{ hex: '#65389F', name: 'plum' }]).report).toContain(
-      'Color of accent: blue, a color derived from the primary by the analogous harmony, at hue 270, #3549AD.',
-    );
+    const plum = '#65389F';
+    const line = derive([{ hex: plum, name: 'plum' }]).report.find((one) => one.startsWith('Color of accent: '));
+    expect(line).toContain(`blue, a color derived from the primary by the analogous harmony`);
+    expect(line).toContain(harmonyColor(plum, 'analogous', 'counterclockwise'));
   });
 });
 

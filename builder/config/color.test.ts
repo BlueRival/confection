@@ -121,6 +121,12 @@ describe('the keys that belong to one form', () => {
     ]);
   });
 
+  it('refuses a side without a harmony that turns to it', () => {
+    expect(problems(derived({ harmonySide: 'clockwise' }))).toEqual([
+      { path: 'harmonySide', message: 'color.harmonySide says which way color.harmony turns, so it needs color.harmony' },
+    ]);
+  });
+
   it('refuses seeds from keys that has no keys', () => {
     expect(problems({ seeds: { from: 'keys' } })).toEqual([{ path: 'seeds', message: 'seeds.from is "keys", so seeds.keys is required' }]);
   });
