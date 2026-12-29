@@ -173,36 +173,36 @@ Choose a theme. The brand file and the library below change with it. To build a 
   "color": {
     "palette": {
       "light": {
-        "page": "#FEF7FF",
-        "surface": "#FEF7FF",
-        "raised": "#F3EDF7",
-        "quiet": "#F3EDF7",
-        "brand": "#F3EDF7",
-        "text": "#1D1B20",
-        "mutedText": "#49454F",
-        "line": "#CAC4D0",
-        "outline": "#79747E",
-        "primary": "#6750A4",
+        "page": "#FAF8FF",
+        "surface": "#FAF8FF",
+        "raised": "#EEEDF4",
+        "quiet": "#EEEDF4",
+        "brand": "#EEEDF4",
+        "text": "#1A1B20",
+        "mutedText": "#44464F",
+        "line": "#C5C6D0",
+        "outline": "#757780",
+        "primary": "#475D92",
         "onPrimary": "#FFFFFF",
-        "selected": "#E8DEF8",
-        "accent": "#625B71",
-        "error": "#B3261E"
+        "selected": "#DCE2F9",
+        "accent": "#575E71",
+        "error": "#BA1A1A"
       },
       "dark": {
-        "page": "#141218",
-        "surface": "#141218",
-        "raised": "#211F26",
-        "quiet": "#211F26",
-        "brand": "#211F26",
-        "text": "#E6E0E9",
-        "mutedText": "#CAC4D0",
-        "line": "#49454F",
-        "outline": "#938F99",
-        "primary": "#D0BCFF",
-        "onPrimary": "#381E72",
-        "selected": "#4A4458",
-        "accent": "#CCC2DC",
-        "error": "#F2B8B5"
+        "page": "#121318",
+        "surface": "#121318",
+        "raised": "#1E1F25",
+        "quiet": "#1E1F25",
+        "brand": "#1E1F25",
+        "text": "#E2E2E9",
+        "mutedText": "#C5C6D0",
+        "line": "#44464F",
+        "outline": "#8F9099",
+        "primary": "#B0C6FF",
+        "onPrimary": "#152E60",
+        "selected": "#404659",
+        "accent": "#C0C6DC",
+        "error": "#FFB4AB"
       }
     }
   },
@@ -246,7 +246,10 @@ Choose a theme. The brand file and the library below change with it. To build a 
         "outline": "#8E8E93",
         "primary": "#0088FF",
         "onPrimary": "#FFFFFF",
-        "selected": "#E5E5EA"
+        "selected": "#E5E5EA",
+        "accent": "#6155F5",
+        "success": "#34C759",
+        "error": "#FF383C"
       },
       "dark": {
         "page": "#000000",
@@ -260,7 +263,10 @@ Choose a theme. The brand file and the library below change with it. To build a 
         "outline": "#8E8E93",
         "primary": "#0091FF",
         "onPrimary": "#FFFFFF",
-        "selected": "#3A3A3C"
+        "selected": "#3A3A3C",
+        "accent": "#6D7CFF",
+        "success": "#30D158",
+        "error": "#FF4245"
       }
     }
   },

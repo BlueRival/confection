@@ -115,7 +115,7 @@ Here are nine sample themes. Each comes from its own brand file, the file that s
 </ul>
 </li>
 <li class="confection-card confection-look-android">
-<ul class="confection-card-colors"><li><strong>Primary</strong><span>Purple</span><span>#6750A4</span></li><li><strong>Secondary</strong><span>Gray purple</span><span>#625B71</span></li></ul>
+<ul class="confection-card-colors"><li><strong>Primary</strong><span>Blue</span><span>#475D92</span></li><li><strong>Secondary</strong><span>Gray blue</span><span>#575E71</span></li></ul>
 <h4>Android</h4>
 <p class="confection-card-file"><a href="/oss/confection/overview/_assets/brands/android.json" download="android.json">Download the brand file</a> <a href="/oss/confection/brand-builder?theme=android" target="_blank">Customize this Theme</a></p>
 <h5>Fonts</h5>

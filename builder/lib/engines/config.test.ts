@@ -250,6 +250,12 @@ describe('normalizeConfig roles', () => {
     expect([run(config).roles.accentAction, made.roles.accentAction]).toEqual(['solid', 'none']);
   });
 
+  it('has an accent action when the palette states an accent color, in either theme, whatever its hue', () => {
+    const palettes = [{ light: { accent: '#625B71' } }, { dark: { accent: '#CCC2DC' } }, { light: { page: '#FFFFFF' } }, {}];
+    const actions = palettes.map((palette) => normalizeConfig(withColor({ palette }), { ...context, stated: ['blue'] }, registry).roles.accentAction);
+    expect(actions).toEqual(['solid', 'solid', 'none', 'none']);
+  });
+
   it.each([
     [
       'a role family that does not exist',

@@ -1,10 +1,10 @@
 {
   "coverage": {
     "builder": {
-      "lines": 99.28,
-      "functions": 99.49,
-      "statements": 99.23,
-      "branches": 95.52
+      "lines": 99.27,
+      "functions": 99.5,
+      "statements": 99.22,
+      "branches": 95.47
     },
     "elements": {
       "lines": 98.97,

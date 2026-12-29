@@ -15,8 +15,8 @@ import { fontFile, typeFile, untestedReport, weightReport } from './fonts.ts';
 import { seedsFromPalette } from './palette-seeds.ts';
 import { checkContrast, describeFailure } from './contrast.ts';
 import { buildData } from './data.ts';
-import { deriveExplicit, fillFamilies } from './derive.ts';
-import type { ReadLogo } from './derive.ts';
+import { deriveExplicit, fillFamilies, KEY_USES } from './derive.ts';
+import type { KeyUse, ReadLogo } from './derive.ts';
 import { TOKENS_FOLDER } from '../../boundaries/work-project.ts';
 import { tokenTreeSchema } from '../../boundaries/token-tree.ts';
 import type { Config } from '../../config/schema.ts';
@@ -46,7 +46,15 @@ const tokenContextSchema = configContextSchema
 type TokenContext = z.infer<typeof tokenContextSchema>;
 
 /** What generateTokens gives back: the token files by path with their text, the data of the template, and the report lines. */
-const tokensSchema = z.object({ files: z.map(z.string(), z.string()).readonly(), data: z.json(), report: z.array(z.string()) }).readonly();
+const tokensSchema = z
+  .object({
+    files: z.map(z.string(), z.string()).readonly(),
+    data: z.json(),
+    report: z.array(z.string()),
+    /** What the pages use each key color of the config for, in their order. Empty for a config without key colors. */
+    keyUses: z.array(z.enum(KEY_USES)).readonly(),
+  })
+  .readonly();
 type Tokens = z.infer<typeof tokensSchema>;
 
 /** The parts that the token files are written from, besides the semantic colors. */
@@ -97,23 +105,30 @@ function assembleFiles(cfg: NormalizedConfig, parts: Parts, from: { readonly sem
 }
 
 // The explicit form of a config, what was derived for it, and the names of the brand colors that the brand states itself.
-type Expanded = { readonly config: Config; readonly report: readonly string[]; readonly stated?: readonly string[] };
+type Expanded = {
+  readonly config: Config;
+  readonly report: readonly string[];
+  readonly stated?: readonly string[];
+  readonly keyUses: readonly KeyUse[];
+};
 
 // Turns the derived color form into the explicit one. The explicit form may give fewer colors than it has families: the families with none get one.
 function expandDerivedForm(config: Config, context: TokenContext, registry: Registry): Expanded {
   const { color: section, statedKeys } = seedsFromPalette(config.color);
   if (section.seeds === undefined) {
     const { color, report } = fillFamilies(section, registry);
-    return { config: { ...config, color }, report };
+    return { config: { ...config, color }, report, keyUses: [] };
   }
-  const { color, report, stated, asked } = deriveExplicit(section, context, registry);
-  return { config: { ...config, color }, report, stated: [...stated.slice(0, statedKeys), ...asked] };
+  const { color, report, stated, asked, keyUses } = deriveExplicit(section, context, registry);
+  // The palette adds key colors of its own after those of the config.
+  const own = config.color.seeds === undefined ? 0 : statedKeys;
+  return { config: { ...config, color }, report, stated: [...stated.slice(0, statedKeys), ...asked], keyUses: keyUses.slice(0, own) };
 }
 
 /** The token files that the engines write for the config given (an object of the config file), by their path from the work directory, with their text. */
 export function generateTokens(rawConfig: Config, context: TokenContext): Tokens {
   const { registry } = context;
-  const { config, report: derivedReport, stated } = expandDerivedForm(rawConfig, context, registry);
+  const { config, report: derivedReport, stated, keyUses } = expandDerivedForm(rawConfig, context, registry);
   const cfg = normalizeConfig(config, { ...context, stated }, registry);
   const report = [...derivedReport, ...cfg.notes];
   const rampsObj = rampsFile(cfg, buildRamps(cfg), registry);
@@ -134,5 +149,5 @@ export function generateTokens(rawConfig: Config, context: TokenContext): Tokens
     ...untestedReport(cfg),
     ...checkContrast(files, context.tokenRoles).map(describeFailure),
   );
-  return { files, data: buildData(cfg, { files, palette, semantic, registry, tokenRoles: context.tokenRoles }), report };
+  return { files, data: buildData(cfg, { files, palette, semantic, registry, tokenRoles: context.tokenRoles }), report, keyUses };
 }

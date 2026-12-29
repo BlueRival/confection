@@ -127,6 +127,11 @@ describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => 
   const faults: string[] = [];
   const step = (id: string): Locator => builder.locator(`#step-${id}`);
   const light = (): Locator => builder.getByRole('region', { name: 'Light pages' });
+  /** How many colors carry the mark of a color that the visitor changed. */
+  const marks = (): Promise<number> => builder.locator('.builder__made--changed').count();
+  /** The text of every warning about colors that are hard to see. */
+  const warnings = (): Promise<string> =>
+    builder.locator('cf-tooltip').evaluateAll((all) => all.map((one) => String(Reflect.get(one, 'text'))).join(' '));
   const open = async (text: string): Promise<void> => {
     await builder.locator('#file').setInputFiles({ name: 'lake.json', mimeType: 'application/json', buffer: Buffer.from(text) });
   };
@@ -228,6 +233,34 @@ describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => 
     expect(faults).toEqual([]);
   });
 
+  it('uses a second color for the accent button, a purple and a second blue too, and says under each color what the pages use it for', async () => {
+    await page.goto(`${ORIGIN}/`);
+    const accent = samples.getByRole('button', { name: 'Accent button' });
+    const shade = (): Promise<string> =>
+      accent.evaluate((one) => {
+        const { backgroundImage, backgroundColor } = getComputedStyle(one);
+        return /rgb\([^)]*\)/u.exec(backgroundImage)?.[0] ?? backgroundColor;
+      });
+    const says = (text: string): Promise<number> => builder.locator('.builder__color').nth(1).getByText(text).count();
+    await expect.poll(() => accent.count()).toBe(1);
+    const without = await shade();
+    await builder.getByRole('button', { name: 'Add a color' }).click();
+    const second = builder.getByRole('textbox', { name: 'Color 2', exact: true });
+    // A purple is where the links that were opened lie. Before, it was their color, which no sample shows.
+    await second.fill('#7A00CC');
+    await expect.poll(shade).toBe('rgb(122, 0, 204)');
+    await expect.poll(() => says('Buttons like the one labeled "Accent button" use it.')).toBe(1);
+    // A second blue beside the blue main color had no use.
+    await second.fill('#0A84FF');
+    await expect.poll(shade).not.toBe('rgb(122, 0, 204)');
+    expect(await shade()).not.toBe(without);
+    // A gray has no hue to make shades from, and the line says that the samples stay.
+    await second.fill('#808080');
+    await expect.poll(shade).toBe(without);
+    await expect.poll(() => says("Gray, black or white won't change the samples.")).toBe(1);
+    expect(faults).toEqual([]);
+  });
+
   it('sets a color that confection made, is warned when it does not work with the others, and lets confection make it again', async () => {
     await page.goto(`${ORIGIN}/`);
     const heading = samples.locator('#samples-fonts');
@@ -254,6 +287,28 @@ describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => 
     expect(await warning.isVisible()).toBe(false);
     expect(await light().locator('.builder__made--changed').count()).toBe(0);
     expect(faults).toEqual([]);
+  });
+
+  it('shows the colors that a starting theme states without the mark of a changed color, and marks the one that the visitor changes', async () => {
+    // The theme Material states the colors of its pages one by one.
+    await page.goto(`${ORIGIN}/?theme=material`);
+    const page1 = light().getByRole('button', { name: /^Page background, #/u });
+    await expect.poll(() => page1.count()).toBe(1);
+    const stated = await page1.getAttribute('aria-label');
+    expect(stated).not.toContain('you changed');
+    expect(await marks()).toBe(0);
+    expect(await warnings()).not.toContain('you set');
+    await page1.click();
+    await light().getByRole('textbox', { name: 'Page background, light pages' }).fill('#30343B');
+    await expect.poll(marks).toBe(1);
+    await expect.poll(warnings).toContain('on the page background you set (#30343B)');
+    await light().getByRole('button', { name: 'Restore suggested color' }).click();
+    await expect.poll(marks).toBe(0);
+    expect(await page1.getAttribute('aria-label')).toBe(stated);
+    await light().getByRole('button', { name: 'Close color editor' }).click();
+    expect(faults).toEqual([]);
+    // The tests after this one start from a new brand.
+    await page.goto(`${ORIGIN}/`);
   });
 
   it('has text that can be read in the tool itself', async () => {

@@ -65,7 +65,6 @@ const DERIVED_KEYS = ['seeds', 'fit', 'harmony', 'harmonySide', 'neutral', 'role
 
 // The families of the explicit form, in template order. The error, warning, success, info, and visited roles
 // each lie in a hue zone.
-const ROLE_ORDER = ['error', 'warning', 'success', 'info', 'visited'] as const;
 const ROLE_ZONE: Readonly<Record<string, string>> = { error: 'red', warning: 'yellow', success: 'green', info: 'cyan', visited: 'purple' };
 const MIN_COLLISION_DISTANCE = 18;
 const FUNCTIONAL_CHROMA = { min: 0.1, max: 0.19, fallback: 0.15 };
@@ -272,12 +271,60 @@ function nameOfPrimary({ l, c, zone }: Seed): string {
   return l > 0.9 ? 'pearl' : 'silver';
 }
 
-// Assigns the 7 colored families: the primary, the 5 roles in hue zones, and the accent.
+// The roles whose key color is found by its hue alone. They come before the accent, so the red of a brand is its color of errors.
+const MEANING_ROLES = ['error', 'warning', 'success', 'info'] as const;
+
+// A key color that no role has yet, and that has a hue to make the shades of a role from.
+const isFree = (s: Seed): boolean => s.i > 1 && !s.role && !s.brandOnly;
+
+// The zones that a neighbor of the main color keeps out of: those of the key colors with a role, of the meanings, and of the links that were opened.
+function takenBy(families: ReadonlyMap<string, Family>, visitedZone: Zone, zoneOf: (role: string) => Zone): Set<string> {
+  const ofKeys = [...families.values()].flatMap(({ seed }) => seed?.zone.name ?? []);
+  return new Set([...ofKeys, ...MEANING_ROLES.map((role) => zoneOf(role).name), visitedZone.name]);
+}
+
+type RoleSearch = {
+  readonly seeds: readonly Seed[];
+  readonly zones: Zones;
+  readonly name: Namer;
+  readonly chroma: number;
+  readonly claim: (seed: Seed, role: string) => Seed;
+};
+type RolePlace = { readonly role: string; readonly zone: Zone; readonly anchors: readonly Anchor[] };
+
+/**
+ * The family of a role with a meaning: the first free key color in the hue zone of the role, or a color that is made there, away from the key
+ * colors that already have a role in that zone.
+ */
+function roleFamily({ role, zone, anchors }: RolePlace, { seeds, zones, name, chroma, claim }: RoleSearch): Family {
+  const isClear = (s: Seed): boolean => anchors.every((a) => hueDistance(s.h, a.seed.h) >= MIN_COLLISION_DISTANCE);
+  const seed = seeds.find((s) => isFree(s) && s.zone.name === zone.name && isClear(s));
+  if (seed) {
+    const note = `${role}: seed ${seed.i} (${seed.hex}), in the ${zone.name} zone.`;
+    return { name: name(seed.name, zone.name, zone.alt), hex: seed.hex, seed: claim(seed, role), note };
+  }
+  const collides = anchors.length > 0;
+  const hue = collides
+    ? placeAway(
+        zones,
+        zone,
+        anchors.map((a) => a.seed.h),
+      )
+    : zones.center(zone);
+  const hex = functionalHex(role, hue, chroma);
+  const label = name(...(collides ? [zone.alt, zone.name] : [zone.name, zone.alt]));
+  const how = `functional color ${hex} at hue ${Math.round(hue)}, chroma ${chroma.toFixed(3)}, because no other key color lies in the ${zone.name} zone`;
+  const made: Family = { name: label, hex, functional: true, zone, note: `${role}: ${label}, ${how}.` };
+  return collides ? { ...made, collision: collisionLine(role, label, hue, zone, anchors) } : made;
+}
+
+/**
+ * Assigns the 7 colored families: the primary, the roles that a config names, the 4 meanings in their hue zones, the accent, and the links that
+ * were opened. The accent is the first key color with a hue that is left, in any zone: a key color that a person adds is used on the pages.
+ */
 function assignFamilies(seeds: readonly Seed[], turn: Turn, zones: Zones, name: Namer, chosen: ReadonlyMap<string, Seed>): Map<string, Family> {
   const primary = known(seeds[0], 'There is no key color');
   const families = new Map<string, Family>();
-  const taken = new Set([primary.zone.name]);
-  const chroma = functionalChroma(seeds);
   const claim = (seed: Seed, role: string): Seed => {
     seed.role = role;
     return seed;
@@ -288,59 +335,33 @@ function assignFamilies(seeds: readonly Seed[], turn: Turn, zones: Zones, name: 
     seed: claim(primary, 'primary'),
     note: `primary: seed 1 (${primary.hex}), ${primary.c < MIN_ACHROMATIC ? 'without a hue' : `in the ${primary.zone.name} zone`}.`,
   });
-  const visitedZone = ['purple', 'indigo'].includes(primary.zone.name) ? 'pink' : 'purple';
   // A named key color anchors its role before the zone search, so the zone search cannot take it for another role.
   for (const [role, seed] of chosen) {
-    claim(seed, role);
-    families.set(role, {
-      name: name(seed.name, seed.zone.name, seed.zone.alt),
-      hex: seed.hex,
-      seed,
-      note: `${role}: seed ${seed.i} (${seed.hex}), in the ${seed.zone.name} zone, named by roles.${role}.`,
-    });
-    taken.add(seed.zone.name);
+    const note = `${role}: seed ${seed.i} (${seed.hex}), in the ${seed.zone.name} zone, named by roles.${role}.`;
+    families.set(role, { name: name(seed.name, seed.zone.name, seed.zone.alt), hex: seed.hex, seed: claim(seed, role), note });
   }
-  for (const role of ROLE_ORDER) {
-    if (chosen.has(role)) {
-      continue;
-    }
-    const zone = zones.named(role === 'visited' ? visitedZone : (ROLE_ZONE[role] ?? role));
-    const anchors: Anchor[] = [{ label: 'primary', seed: primary }, ...[...chosen].map(([r, seed]) => ({ label: r, seed }))].filter(
-      (a) => a.seed.zone.name === zone.name,
-    );
-    const collides = anchors.length > 0;
-    const seed = seeds.find(
-      (s) =>
-        s.i > 1 && !s.role && !s.brandOnly && s.zone.name === zone.name && anchors.every((a) => hueDistance(s.h, a.seed.h) >= MIN_COLLISION_DISTANCE),
-    );
-    taken.add(zone.name);
-    if (seed) {
-      families.set(role, {
-        name: name(seed.name, zone.name, zone.alt),
-        hex: seed.hex,
-        seed: claim(seed, role),
-        note: `${role}: seed ${seed.i} (${seed.hex}), in the ${zone.name} zone.`,
-      });
-      continue;
-    }
-    const hue = collides
-      ? placeAway(
-          zones,
-          zone,
-          anchors.map((a) => a.seed.h),
-        )
-      : zones.center(zone);
-    const hex = functionalHex(role, hue, chroma);
-    const label = name(...(collides ? [zone.alt, zone.name] : [zone.name, zone.alt]));
-    const how = `functional color ${hex} at hue ${Math.round(hue)}, chroma ${chroma.toFixed(3)}, because no other key color lies in the ${zone.name} zone`;
-    families.set(role, { name: label, hex, functional: true, zone, note: `${role}: ${label}, ${how}.` });
-    const made = families.get(role);
-    if (collides && made !== undefined) {
-      made.collision = collisionLine(role, label, hue, zone, anchors);
-    }
+  const search: RoleSearch = { seeds, zones, name, chroma: functionalChroma(seeds), claim };
+  const zoneOf = (role: string): Zone => zones.named(ROLE_ZONE[role] ?? role);
+  // The key colors that have a role in a zone: a color that is made for a role in that zone keeps away from them.
+  const anchorsIn = (zone: Zone): Anchor[] => [...families].flatMap(([label, { seed }]) => (seed?.zone.name === zone.name ? [{ label, seed }] : []));
+  for (const role of MEANING_ROLES.filter((one) => !chosen.has(one))) {
+    families.set(role, roleFamily({ role, zone: zoneOf(role), anchors: anchorsIn(zoneOf(role)) }, search));
   }
-  if (!chosen.has('accent')) {
-    families.set('accent', pickAccent({ seeds, primary, taken, turn, zones, name, claim }));
+  const visitedZone = zones.named(['purple', 'indigo'].includes(primary.zone.name) ? 'pink' : 'purple');
+  const visited = (): void => {
+    if (!chosen.has('visited')) {
+      families.set('visited', roleFamily({ role: 'visited', zone: visitedZone, anchors: anchorsIn(visitedZone) }, search));
+    }
+  };
+  const accent = (): void => {
+    if (!chosen.has('accent')) {
+      families.set('accent', pickAccent({ seeds, primary, taken: takenBy(families, visitedZone, zoneOf), turn, zones, name, claim }));
+    }
+  };
+  // The links that were opened come first, as they did, so the names of the families stay. They wait for an accent that lies in their own zone.
+  const first = chosen.has('accent') ? undefined : seeds.find(isFree);
+  for (const step of first?.zone.name === visitedZone.name ? [accent, visited] : [visited, accent]) {
+    step();
   }
   return families;
 }
@@ -381,7 +402,7 @@ function pickAccent({
   name: Namer;
   claim: (seed: Seed, role: string) => Seed;
 }): Family {
-  const seed = seeds.find((s) => s.i > 1 && !s.role && !s.brandOnly && !taken.has(s.zone.name));
+  const seed = seeds.find(isFree);
   if (seed) {
     return {
       name: name(seed.name, seed.zone.name, seed.zone.alt),
@@ -515,14 +536,33 @@ function passThrough(color: ColorSection): Passed {
 }
 
 /**
+ * What the pages use a key color for: the role whose shades are made from it, `no-hue` for a gray, a black, a white or an ink, which has no hue to
+ * make shades from, and `unused` for a color with a hue that no role is left for.
+ */
+export const KEY_USES = ['primary', 'accent', 'error', 'warning', 'success', 'info', 'visited', 'no-hue', 'unused'] as const;
+export type KeyUse = (typeof KEY_USES)[number];
+
+function useOf({ role, brandOnly }: Seed): KeyUse {
+  const use = KEY_USES.find((one) => one === role);
+  return use ?? (brandOnly ? 'no-hue' : 'unused');
+}
+
+/** The explicit form that the derived form gives, and what the build says about the key colors. */
+export interface Derived {
+  readonly color: ColorSection;
+  readonly report: string[];
+  /** The name of each key color, in their order. */
+  readonly stated: readonly string[];
+  readonly asked: readonly string[];
+  /** What the pages use each key color for, in their order. */
+  readonly keyUses: readonly KeyUse[];
+}
+
+/**
  * The explicit form of the color section that is made from key colors (seeds), with what was derived in the report, the names of the key colors (`stated`), and the
  * name of a second color that the config asked for with a harmony (`asked`). The key colors of a logo come from `colorsOfLogo`, which gets the reference that the section names.
  */
-export function deriveExplicit(
-  colorSection: ColorSection,
-  context: Context,
-  registry: Registry,
-): { readonly color: ColorSection; readonly report: string[]; readonly stated: readonly string[]; readonly asked: readonly string[] } {
+export function deriveExplicit(colorSection: ColorSection, context: Context, registry: Registry): Derived {
   const { fit, turn, tint, hue } = checkInput(colorSection);
   const { harmony } = turn;
   const report: string[] = [];
@@ -602,7 +642,8 @@ export function deriveExplicit(
   // A config that names a harmony asks for a second color. Without one, the color is there for the pages of a person, and no component uses it.
   const accent = familyOf('accent');
   const asked = colorSection.harmony !== undefined && accent.seed === undefined ? [accent.name] : [];
-  return { color, report, asked, stated: seeds.map((seed) => known(brandNameOf.get(seed.i), `Key color ${seed.i} has no name`)) };
+  const stated = seeds.map((seed) => known(brandNameOf.get(seed.i), `Key color ${seed.i} has no name`));
+  return { color, report, asked, stated, keyUses: seeds.map(useOf) };
 }
 
 // The harmony of an accent that the explicit form makes: the default of the derived form.

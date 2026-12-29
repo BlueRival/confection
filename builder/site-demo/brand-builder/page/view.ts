@@ -5,6 +5,8 @@ import type { Preview } from '../preview-of.ts';
 
 export interface View {
   readonly brand: Brand;
+  /** The brand file that the visitor started with: a theme, a file that they opened, or a new brand. */
+  readonly began: Brand;
   /** The preview of the brand file, as far as the file is right. */
   readonly preview?: Preview;
   readonly fonts: readonly FontChoice[];

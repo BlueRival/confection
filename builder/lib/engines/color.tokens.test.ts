@@ -301,6 +301,21 @@ describe('the exact colors that a brand states', () => {
   });
 });
 
+describe('the text on a stated fill, for a brand whose own main button has less contrast than text needs', () => {
+  const TEXTS = ['color.action.destructive.text', 'color.status.error.on-solid', 'color.status.success.on-solid'];
+  const textsOf = (light: Record<string, string>) => hexesOf(build(make([NAVY], { palette: { light } })), 'light', TEXTS);
+
+  it('is white on its bright red, as on its bright blue, and dark where white would reach less', () => {
+    const texts = textsOf({ primary: '#0088FF', onPrimary: '#FFFFFF', error: '#FF383C', success: '#34C759' });
+    expect(texts.slice(0, 2)).toEqual(['{color.white}', '{color.white}']);
+    expect(texts[2]).not.toBe('{color.white}');
+  });
+
+  it('is the most readable one for a brand whose main button text can be read', () => {
+    expect(textsOf({ primary: '#1976D2', onPrimary: '#FFFFFF', error: '#FF383C' })[1]).not.toBe('{color.white}');
+  });
+});
+
 /** The border of a card for a choice of lines and a light palette. */
 const borderOf = (lines: string, light: Record<string, string>) =>
   valuesOf(build(make([NAVY], { palette: { light } }, { shape: { lines } })), 'light', ['color.border.container'])['color.border.container'];

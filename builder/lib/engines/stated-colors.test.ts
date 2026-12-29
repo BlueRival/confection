@@ -29,6 +29,15 @@ describe('a color of the palette that the brand states', () => {
     expect(colorOf('primary.on', { primary: '#0088FF' })).toBe('#101820');
   });
 
+  it('takes white as its text for a brand that draws white on a main button of less contrast, and so gets darker under the pointer', () => {
+    const bright = { primary: '#0088FF', onPrimary: '#FFFFFF', error: '#FF383C', success: '#34C759' };
+    expect([colorOf('error.on', bright), colorOf('success.on', bright)]).toEqual(['#FFFFFF', '#101820']);
+    expect(colorOf('error.on', { error: '#FF383C' })).toBe('#101820');
+    const [hover, pressed] = [colorOf('error.hover', bright) ?? '', colorOf('error.pressed', bright) ?? ''];
+    expect(contrast(hover, '#FFFFFF')).toBeGreaterThan(contrast('#FF383C', '#FFFFFF'));
+    expect(contrast(pressed, '#FFFFFF')).toBeGreaterThan(contrast(hover, '#FFFFFF'));
+  });
+
   it('is the color of links only where it can be read on every background that the brand states', () => {
     expect(colorOf('primary.text', { primary: '#6750A4', page: '#FEF7FF' })).toBe('#6750A4');
     expect(colorOf('primary.text', { primary: '#0088FF', page: '#F2F2F7' })).toBeUndefined();

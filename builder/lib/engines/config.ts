@@ -307,11 +307,13 @@ function normalizeRoles(
 ): Omit<z.infer<typeof rolesSchema>, 'track' | 'cards' | 'edge'> {
   const named = roleFamilies(isObject(color.roles) ? color.roles : undefined, families);
   const states = (name: string): boolean => stated.some((one) => one.name === name);
+  // An accent color of the palette counts too. One that is nearly gray gives no key color, and is still the color of the accent actions.
+  const inPalette = [color.palette?.light, color.palette?.dark].some((theme) => theme?.accent !== undefined);
   return {
     ...named,
     dark: color.ink !== undefined || states('ink') ? 'ink' : 'none',
     primaryAction: color.blend === 'gradient' ? 'gradient' : 'solid',
-    accentAction: states(named.accent) ? 'solid' : 'none',
+    accentAction: states(named.accent) || inPalette ? 'solid' : 'none',
   };
 }
 

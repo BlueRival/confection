@@ -1,3 +1,18 @@
+## 0.36.2 - 2026-12-29
+
+- Added: the brand builder says under each color what the pages use it for.
+- Changed: the first color of a brand that is not its color of errors, warnings, success or information is its accent, whatever its hue. Before, a purple, a second blue or a pink beside a purple main color was not used for accent buttons.
+- Changed: the theme Voltage has pink accent buttons.
+- Changed: the theme Android has the default colors of the platform, slate blue on a nearly white page, where it had the purple scheme of Material Design 3.
+- Changed: the theme iOS has the bright red, the green and the indigo of the system for Delete buttons, messages and accent buttons.
+- Changed: a brand that states a main button with white text of less contrast than 4.5 gets white text on its other stated button and message colors too, where that reaches as much contrast.
+- Fixed: the brand builder no longer marks the colors of a starting theme, or of a brand file that was opened, as changed by the visitor, and its warnings no longer say "you set" about them.
+- Fixed: "Restore suggested color" in the brand builder gives the color of the theme or file that the visitor started with.
+- Fixed: the brand builder no longer warns about warning messages on a light page background. It holds buttons and messages to the contrast that the build itself gives them.
+- Fixed: a brand whose palette states an accent color with almost no hue, such as a slate, has accent buttons in that color. Before, the color was dropped. The theme Android is one of them.
+- Fixed: the box "Dividing lines" of the brand builder shows the color of the lines, also for a brand whose cards have no border.
+- Fixed: a Delete button in a stated error color keeps that color under the pointer and while pressed, a little darker, where it jumped to another red.
+
 ## 0.36.1 - 2026-12-29
 
 - Fixed: a press inside a frame of the page (an embedded page, a map, a video) now closes an open popup: color picker, date pickers, select, lists with a text field, menus, popover, column chooser, floating button group and navigation bars.
