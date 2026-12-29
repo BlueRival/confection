@@ -6,6 +6,11 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.36.3 - 2026-12-29
+
+- Internal: the file of the color tokens is split into four files of at most 225 lines.
+- Internal: the tests of the media player get their sound from a server address, which ends a test that failed now and then in WebKit on Linux.
+
 ## 0.36.2 - 2026-12-29
 
 - Added: the brand builder says under each color what the pages use it for.
