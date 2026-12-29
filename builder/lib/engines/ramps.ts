@@ -34,6 +34,10 @@ export const TARGET_Y: Readonly<Record<Grade, number>> = {
 export const TOLERANCE = 0.03;
 
 // Neutral chroma for grades up to 30 and for darker grades. A low tint stays close to a plain gray.
+// Below this chroma the hue of a color is the rounding of its code: #808080 has none, and #7F8081 has one that nobody sees. The warm dark text
+// and the cream page of a brand lie above it, at 0.006 and more, and tint the grays as before.
+const NO_HUE = 0.004;
+
 const NEUTRAL_CHROMA: Readonly<Record<'none' | 'low' | 'medium', readonly [number, number]>> = {
   none: [0, 0],
   low: [0.006, 0.01],
@@ -198,7 +202,8 @@ export function colorRamp(anchorHex: string, style: RampStyle): Record<Grade, st
 // Ramp for the neutral family. The hue comes from another color, the chroma from the tint.
 /** A ramp for the neutral family: the hex of each grade, by grade. The hue comes from `hueHex`, a 6-digit hex, and the chroma from the tint. */
 export function neutralRamp(hueHex: string, tint: 'none' | 'low' | 'medium'): Record<Grade, string> {
-  const [low, high] = NEUTRAL_CHROMA[tint];
-  const { h } = hexToOklch(hueHex);
+  const { h, c } = hexToOklch(hueHex);
+  // A gray, black or white has no hue to give. Read as a number its hue is 0, which is red, and the grays would come out pink.
+  const [low, high] = NEUTRAL_CHROMA[c < NO_HUE ? 'none' : tint];
   return solveRamp((g) => ({ c: g <= 30 ? low : high, h }));
 }

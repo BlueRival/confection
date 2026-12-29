@@ -47,6 +47,28 @@ describe('a ramp', () => {
   });
 });
 
+const isPlain = (hex: string): boolean => new Set(hexToRgb(hex)).size === 1;
+
+describe('the grays of a color without a hue', () => {
+  // The hue of a gray is not defined, and read as a number it is 0, which is red: the grays came out pink.
+  it.each(['#FFFFFF', '#808080', '#000000', '#7F8081'])('are plain grays for %s, whatever the tint', (hue) => {
+    for (const tint of ['none', 'low', 'medium'] as const) {
+      expect(Object.values(neutralRamp(hue, tint)).filter((hex) => !isPlain(hex))).toEqual([]);
+    }
+  });
+  it('are the grays that no tint gives', () => {
+    expect(neutralRamp('#808080', 'medium')).toEqual(neutralRamp('#2557D6', 'none'));
+  });
+  // The grays of the two phone systems and the page of a cream brand: little color, and a hue that people see.
+  it.each(['#F2F2F7', '#1A1B20', '#F8F5EE'])('keep the tint of the near gray %s', (hue) => {
+    expect(Object.values(neutralRamp(hue, 'low')).some((hex) => !isPlain(hex))).toBe(true);
+  });
+  it('keep the tint of a color that has a hue', () => {
+    expect(Object.values(neutralRamp('#2557D6', 'low')).some((hex) => !isPlain(hex))).toBe(true);
+    expect(hueAt(neutralRamp('#2557D6', 'medium'), 50)).toBeCloseTo(oklch('#2557D6').h, -1);
+  });
+});
+
 describe('a ramp in each style', () => {
   // The corners of the color cube, the ends of gray, and ordinary brand colors: the hues and chromas that reach furthest out of sRGB.
   const ANCHORS = [

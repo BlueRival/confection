@@ -91,7 +91,7 @@ describe('the brand text and the brand fill of the primary family', () => {
       'color.background.brand': '{color.blue.70}',
     });
     expect(result.notes).toEqual([
-      'color.brand.blue has 3.81:1 against the light surfaces, below 4.5:1. color.text.brand and color.border.brand use {color.blue.60} instead.',
+      'color.brand.blue has 3.80:1 against the light surfaces, below 4.5:1. color.text.brand and color.border.brand use {color.blue.60} instead.',
       'Neither white nor the dark neutral reaches 4.5:1 on color.brand.blue (best 4.29:1). color.background.brand uses {color.blue.70} instead.',
       'The brand has no color named yellow, so warning fills use {color.yellow.20}.',
       'color.brand.blue cannot fill a solid primary action: its text is not readable in every state, or the action does not show on the page. {color.blue.60} fills it instead.',
