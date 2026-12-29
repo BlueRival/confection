@@ -78,6 +78,8 @@ describe.each(CASES)('a config with $name', ({ name, prefix, fontFolders, primar
     const palette = buildPalette(run.data, { prefix, choicesText: registry.text(PALETTE_CHOICES_FILE) });
     expect(palette.primary).toBe(primary);
     expect(palette.offered.length).toBeGreaterThan(0);
+    // The steps that stock/palette.json keeps for the meanings are the ones on which their colors lie.
+    expect(palette.clashes).toEqual([]);
     expect(palette.css).toContain(`--${prefix}-palette-background:`);
     expect(palette.colors.map((color) => color.name)).toEqual(palette.offered);
     // The stylesheet sets the light colors first, then the dark ones.
