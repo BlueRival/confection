@@ -1435,7 +1435,7 @@ The bar adds the rest:
 
 ### Connect it to a table
 
-Give the bar the \`id\` of the table. It is the same in HTML, React, Vue and Angular, and needs no script:
+Give the bar the \`id\` of the table. It is the same for every build target, and needs no script:
 
 \`\`\`html
 <cf-filter-bar noun="projects" table="#projects">

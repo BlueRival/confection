@@ -674,3 +674,22 @@
   flex-wrap: nowrap;
   padding-inline-end: 56px;
 }
+
+/* The choice of the build target in the guide, and the steps of each target. */
+.confection-target-choice {
+  margin-block-end: 32px;
+}
+.confection-target-choice > p {
+  margin: 0 0 14px;
+}
+.confection-target-choice > .confection-segments {
+  width: fit-content;
+}
+.confection-target > :first-child:not(.confection-step),
+.confection-target > .confection-target-name[hidden] + * {
+  margin-block-start: 0;
+}
+.confection-target[hidden],
+.confection-target-choice[hidden] {
+  display: none;
+}
