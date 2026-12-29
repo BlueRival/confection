@@ -11,6 +11,7 @@ const preview: Preview = {
   mode: 'light',
   fonts: { headings: '', body: '', plain: '' },
   palette: { light: {}, dark: {} },
+  keyUses: [],
 };
 
 /** A mock of the preview: it refuses the settings that are listed as wrong, and those that need another one that is missing. */

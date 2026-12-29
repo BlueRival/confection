@@ -3,7 +3,7 @@ import { parseConfig } from '../../config/parse-config.ts';
 import type { Config } from '../../config/schema.ts';
 import { STOCK_FOLDER } from '../../pipeline/stock-folder.ts';
 import { deriveExplicit, fillFamilies } from './derive.ts';
-import { harmonyColor } from './harmony.ts';
+import { describeColor, harmonyColor } from './harmony.ts';
 import { colorRamp } from './ramps.ts';
 import { contrast } from './color.ts';
 import { seedsFromLogo } from './logo-seeds.ts';
@@ -20,6 +20,63 @@ const section = (keys: readonly Key[], extra: Extra = {}): Config['color'] =>
 const derive = (keys: readonly Key[], extra: Extra = {}, context = {}) => deriveExplicit(section(keys, extra), context, registry);
 const names = (result: ReturnType<typeof derive>): string[] => (result.color.families ?? []).map((family) => family.name);
 const BLUE = { hex: '#2557D6', name: 'blue' };
+
+const rolesOf = (keys: readonly Key[], extra: Extra = {}): readonly string[] => derive(keys, extra).keyUses;
+const hexes = (...list: readonly string[]): Key[] => list.map((hex) => ({ hex }));
+const lineOf = (keys: readonly Key[], role: string): string => derive(keys).report.find((line) => line.startsWith(`Color of ${role}:`)) ?? '';
+
+describe('the use of each key color', () => {
+  it('is primary for the first, the meaning of its hue for a red or a green, and accent for the first of the others that has a hue', () => {
+    const keys = hexes('#2557D6', '#D32F2F', '#7C3AED', '#808080', '#2E7D32', '#F2A33A');
+    expect(rolesOf(keys)).toEqual(['primary', 'error', 'accent', 'no-hue', 'success', 'unused']);
+    expect(rolesOf(keys, { roles: { accent: 'seed:2' } })).toEqual(['primary', 'accent', 'visited', 'no-hue', 'success', 'unused']);
+  });
+
+  // Before, a key color was the accent only in a hue zone that no meaning uses: a purple, a second blue and a second red changed nothing on a page.
+  it.each([
+    ['a purple, where links that were opened lie', '#7A00CC'],
+    ['a second blue', '#0A84FF'],
+    ['a pink', '#D81B60'],
+    ['an orange', '#F2A33A'],
+  ])('is accent for %s beside a blue main color', (_, hex) => {
+    expect(rolesOf(hexes('#2557D6', hex))).toEqual(['primary', 'accent']);
+    expect(lineOf(hexes('#2557D6', hex), 'accent')).toContain(`seed 2 (${hex})`);
+  });
+
+  it('is accent for the second red, after the first one is the color of errors', () => {
+    expect(rolesOf(hexes('#2557D6', '#D32F2F', '#B00020', '#000000'))).toEqual(['primary', 'error', 'accent', 'no-hue']);
+  });
+
+  it('is accent for the pink beside a purple main color, and the links that were opened get a color away from it', () => {
+    const keys = hexes('#7A1FA2', '#D81B60');
+    expect(rolesOf(keys)).toEqual(['primary', 'accent']);
+    expect(lineOf(keys, 'visited')).toContain('functional color');
+    expect(derive(keys).report.some((line) => line.startsWith('Collision to review: the accent (#D81B60) lies in the pink zone'))).toBe(true);
+  });
+
+  it('moves the color of opened links at least 18 degrees from a purple accent', () => {
+    const { color } = derive(hexes('#2557D6', '#7A00CC'));
+    const [, , visited] = color.families ?? [];
+    const apart = Math.abs(describeColor(visited?.anchor ?? '').h - describeColor('#7A00CC').h);
+    expect(Math.min(apart, 360 - apart)).toBeGreaterThanOrEqual(18 - 1e-6);
+  });
+
+  it('is the meaning alone for a red, a green or a yellow second color, and the accent is then made from the main color', () => {
+    expect(rolesOf(hexes('#2557D6', '#D32F2F'))).toEqual(['primary', 'error']);
+    expect(rolesOf(hexes('#2557D6', '#2E7D32'))).toEqual(['primary', 'success']);
+    expect(lineOf(hexes('#2557D6', '#D32F2F'), 'accent')).toContain('derived from the primary');
+  });
+
+  it('is unused for a color with a hue when the accent and the meaning of its hue are taken', () => {
+    expect(rolesOf(hexes('#2557D6', '#F2A33A', '#1F9D8B', '#F28C28'))).toEqual(['primary', 'accent', 'unused', 'unused']);
+    expect(rolesOf([BLUE, { hex: '#1A2A44', name: 'ink' }])).toEqual(['primary', 'no-hue']);
+  });
+
+  it('is no-hue for a color without a hue, and primary alone for one key color', () => {
+    expect(rolesOf(hexes('#2557D6', '#808080', '#000000', '#FFFFFF'))).toEqual(['primary', 'no-hue', 'no-hue', 'no-hue']);
+    expect(rolesOf([BLUE])).toEqual(['primary']);
+  });
+});
 
 describe('deriveExplicit from one key color', () => {
   const result = derive([BLUE]);
@@ -198,7 +255,7 @@ describe('deriveExplicit key colors that cannot do their job when the fit is kee
 });
 
 describe('deriveExplicit collisions of a made color with key colors', () => {
-  it('does not give a key color the role of a zone it shares with a color closer than 18 degrees, and makes the role a color of its own', () => {
+  it('does not make a key color the color of errors in a zone it shares with a color closer than 18 degrees: errors get a color of their own, and the key color is the accent', () => {
     const result = derive([
       { hex: '#B03020', name: 'rust' },
       { hex: '#C04030', name: 'brick' },
@@ -207,8 +264,9 @@ describe('deriveExplicit collisions of a made color with key colors', () => {
     expect(result.color.brand?.[1]).toEqual({
       name: 'brick',
       hex: '#C04030',
-      description: 'Brick, key color 2 of the brand, kept as a brand color without a ramp.',
+      description: 'Brick, key color 2 of the brand, the anchor of the accent ramp.',
     });
+    expect(result.keyUses).toEqual(['primary', 'accent']);
   });
 
   it('moves a made color away from every key color that lies in its zone, and reports each', () => {

@@ -205,15 +205,17 @@ body {
 }
 .builder__color {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  align-items: end;
+  align-items: center;
   padding: 12px;
   border: 1px solid var(--cf-color-border-default);
   border-radius: 8px;
   background: var(--cf-color-background-surface-subtle);
 }
+/* The field takes the whole width, so the line that says what the pages use the color for fits. Its buttons stand under it. */
 .builder__color > cf-color-picker {
-  flex: 1;
+  flex: 1 0 100%;
   min-inline-size: 0;
 }
 

@@ -11,7 +11,7 @@ import type { CodeColorsSource } from './builders/palette/code-colors.ts';
 import { buildTokens } from './builders/tokens/build-tokens.ts';
 import type { TokenOutputs } from './builders/tokens/build-tokens.ts';
 import { bandStopsOf, bandStopsRule } from './builders/values/band-stops.ts';
-import type { ReadLogo } from './lib/engines/derive.ts';
+import type { KeyUse, ReadLogo } from './lib/engines/derive.ts';
 import { generateTokens } from './lib/engines/index.ts';
 import type { Registry } from './lib/engines/registry.ts';
 import { parseTokenRoles, tokenOf } from './pipeline/token-roles.ts';
@@ -32,6 +32,8 @@ export interface Theme {
   /** What the token engines derived from the config, and the lines they report. */
   readonly data: JsonValue;
   readonly report: readonly string[];
+  /** What the pages use each key color of the config for, in their order. Empty for a config without key colors. */
+  readonly keyUses: readonly KeyUse[];
   readonly outputs: TokenOutputs;
   readonly palette: PaletteOutput;
   readonly codeColors: CodeColorsSource;
@@ -46,7 +48,7 @@ export interface Theme {
 export function themeOf(config: Config, { registry, codeBlockCss, colorsOfLogo }: ThemeSource): Theme {
   const { prefix, theme } = config;
   const tokenRoles = parseTokenRoles(registry.text('token-roles.json'));
-  const { data, files, report } = generateTokens(config, { templatePrefix: SOURCE_PREFIX, registry, tokenRoles, colorsOfLogo });
+  const { data, files, report, keyUses } = generateTokens(config, { templatePrefix: SOURCE_PREFIX, registry, tokenRoles, colorsOfLogo });
   const outputs = buildTokens(files, { prefix, space: tokenOf(tokenRoles, 'tokens.space'), theme: theme.default });
   const palette = buildPalette(data, { prefix, choicesText: registry.text(PALETTE_CHOICES_FILE) });
   // The colors of code are made from the palette, the values of the tokens, and the surface that the stylesheet of the code block names.
@@ -63,6 +65,7 @@ export function themeOf(config: Config, { registry, codeBlockCss, colorsOfLogo }
   return {
     data,
     report: [...report, ...ignoredSettings(config)],
+    keyUses,
     outputs,
     palette,
     codeColors,

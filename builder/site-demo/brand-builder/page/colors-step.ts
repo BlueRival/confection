@@ -1,4 +1,5 @@
 // The step "Colors": the colors of the visitor, and below them the colors that confection makes from them.
+import { useLine } from '../color-uses.ts';
 import { canList, MOST_COLORS, yourColors } from '../your-colors.ts';
 import type { Way } from '../your-colors.ts';
 import { heldBy, make, setAll } from './dom.ts';
@@ -25,12 +26,13 @@ const NOTES: Readonly<Record<Way, string>> = {
 
 interface Row {
   readonly element: HTMLElement;
-  readonly show: (hex: string, more: boolean) => void;
+  /** Shows the color, with the line under it: what the pages use it for. Without a line, the one that it has stays. */
+  readonly show: (hex: string, more: boolean, use?: string) => void;
 }
 
 function rowOf(index: number, actions: ColorActions): Row {
   const title = index === 0 ? 'Main color' : `Color ${index + 1}`;
-  const picker = make('cf-color-picker', { label: title, fullWidth: true, hint: index === 0 ? 'Buttons and links use it.' : '' });
+  const picker = make('cf-color-picker', { label: title, fullWidth: true, hint: index === 0 ? useLine('primary') : '' });
   const main = make('cf-button', { variant: 'secondary', size: 'sm' }, 'Set as main color');
   const remove = make('cf-button', { iconStart: 'trash', label: `Remove ${title.toLowerCase()}`, show: 'icon', variant: 'tertiary', size: 'sm' });
   // A code that is being typed has no value yet, and the color waits for it.
@@ -46,8 +48,8 @@ function rowOf(index: number, actions: ColorActions): Row {
   remove.addEventListener('click', () => actions.remove(index));
   return {
     element: make('li', { className: 'builder__color' }, picker, main, remove),
-    show: (hex, more) => {
-      setAll(picker, { value: hex });
+    show: (hex, more, use) => {
+      setAll(picker, use === undefined ? { value: hex } : { value: hex, hint: use });
       main.hidden = index === 0 || !more;
       remove.hidden = !more;
     },
@@ -78,15 +80,18 @@ function yoursOf(actions: ColorActions): Part {
   });
   return {
     element: make('div', { className: 'builder__block' }, note, list, make('div', { className: 'builder__row' }, add, logo, file)),
-    show: ({ brand }) => {
+    show: ({ brand, preview }) => {
       const { way, colors } = yourColors(brand);
+      // A brand file that does not list its colors has a main color all the same. While a file cannot be shown, the lines stay.
+      const useAt = (index: number): string | undefined =>
+        preview === undefined ? undefined : useLine(preview.keyUses[index] ?? (index === 0 ? 'primary' : undefined));
       if (rows.length !== colors.length) {
         rows = colors.map((_, index) => rowOf(index, actions));
         list.replaceChildren(...rows.map(({ element }) => element));
       }
       const listed = canList(brand);
       for (const [index, hex] of colors.entries()) {
-        rows[index]?.show(hex, listed && colors.length > 1);
+        rows[index]?.show(hex, listed && colors.length > 1, useAt(index));
       }
       note.textContent = NOTES[way];
       note.hidden = NOTES[way] === '';

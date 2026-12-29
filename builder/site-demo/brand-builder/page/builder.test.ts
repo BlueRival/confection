@@ -170,6 +170,7 @@ const PREVIEW_OF_REST = {
   mode: 'light' as const,
   fonts: { headings: 'Aleo', body: 'Inter', plain: 'Fira Code' },
   palette: { light: {}, dark: {} },
+  keyUses: [],
 };
 
 const type = async (text: string): Promise<void> => enter(find('cf-textarea'), text);

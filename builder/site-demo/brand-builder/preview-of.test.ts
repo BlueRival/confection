@@ -17,7 +17,7 @@ import type { Preview, PreviewResult } from './preview-of.ts';
 import { previewsWith } from './preview-of.ts';
 import { SHAPES } from './shapes.ts';
 import { stockTextOf } from './stock-text.ts';
-import { asMain, MOST_COLORS, withColorAt, withColors, withNextColor, withoutColor } from './your-colors.ts';
+import { asMain, MOST_COLORS, withColor, withColorAt, withColors, withNextColor, withoutColor } from './your-colors.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..', '..');
 const BRANDS = path.join(ROOT, 'site', 'pages', 'overview', 'public', 'brands');
@@ -90,6 +90,27 @@ describe('a preview', () => {
     const { light, dark } = shown(previewOf(withColorAt(NEW_BRAND, 0, main))).palette;
     const grays = ['page', 'surface', 'raised', 'quiet', 'text', 'mutedText', 'line', 'outline'].flatMap((name) => [light[name], dark[name]]);
     expect(grays.filter((hex) => hex === undefined || new Set([hex.slice(1, 3), hex.slice(3, 5), hex.slice(5, 7)]).size !== 1)).toEqual([]);
+  });
+
+  it('says what the pages use each color of the brand for', () => {
+    const colors = ['#D32F2F', '#7C3AED', '#808080', '#2E7D32'].reduce((brand, hex) => withColor(brand, hex), withColorAt(NEW_BRAND, 0, '#2557D6'));
+    expect(shown(previewOf(colors)).keyUses).toEqual(['primary', 'error', 'accent', 'no-hue', 'success']);
+    expect(fresh.keyUses).toEqual(['primary']);
+  });
+
+  // Before, a purple, a second blue and a pink beside a purple had no use that a sample shows, and the samples stopped following the color.
+  it.each(['#7A00CC', '#0A84FF', '#D81B60', '#F2A33A'])('uses the second color %s for the accent, which follows it', (hex) => {
+    const blue = withColorAt(NEW_BRAND, 0, '#2557D6');
+    const { palette, keyUses } = shown(previewOf(withColor(blue, hex)));
+    expect(keyUses).toEqual(['primary', 'accent']);
+    expect(palette.light['accent']).not.toBe(shown(previewOf(blue)).palette.light['accent']);
+  });
+
+  it('counts only the colors of the brand, not those that its palette adds for a meaning', () => {
+    const material = themes.find(([name]) => name === 'material')?.[1] ?? {};
+    expect(shown(previewOf(material)).keyUses).toEqual([]);
+    const stated = withValue(withColor(withColorAt(NEW_BRAND, 0, '#2557D6'), '#F2A33A'), 'color.palette.light.error', '#C4001A');
+    expect(shown(previewOf(stated)).keyUses).toEqual(['primary', 'accent']);
   });
 
   it('has the names of the library whatever prefix the brand gives', () => {

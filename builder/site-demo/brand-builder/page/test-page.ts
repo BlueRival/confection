@@ -6,6 +6,8 @@ import { STOCK_FOLDER } from '../../../pipeline/stock-folder.ts';
 import { readBrand, textAt, valueAt } from '../brand-file.ts';
 import type { Brand } from '../brand-file.ts';
 import { fontsOf } from '../fonts.ts';
+import type { KeyUse } from '../../../lib/engines/derive.ts';
+import { yourColors } from '../your-colors.ts';
 import type { PreviewResult } from '../preview-of.ts';
 import { BrandBuilder } from './builder.ts';
 import type { Setup } from './builder.ts';
@@ -52,6 +54,18 @@ const statedAt = (brand: Brand, mode: string): Readonly<Record<string, string>> 
   );
 };
 
+// The use of each color as the mock gives it: the second is the accent, a mid gray has no hue, and the others have no use.
+const useAt = (hex: string, index: number): KeyUse => {
+  if (index < 2) {
+    return index === 0 ? 'primary' : 'accent';
+  }
+  return hex === '#808080' ? 'no-hue' : 'unused';
+};
+const usesOf = (brand: Brand): KeyUse[] => {
+  const { way, colors } = yourColors(brand);
+  return way === 'keys' ? colors.map((hex, index) => useAt(hex, index)) : [];
+};
+
 /** The preview of a brand file, as the mock gives it: the colors and fonts that the file states, and fixed ones for the rest. */
 export function mockPreview(brand: Brand): PreviewResult {
   return {
@@ -66,6 +80,7 @@ export function mockPreview(brand: Brand): PreviewResult {
         plain: textAt(brand, 'type.plain.family') || 'Fira Code',
       },
       palette: { light: { ...LIGHT, ...statedAt(brand, 'light') }, dark: { ...DARK, ...statedAt(brand, 'dark') } },
+      keyUses: usesOf(brand),
     },
   };
 }

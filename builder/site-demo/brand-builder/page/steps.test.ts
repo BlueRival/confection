@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { valueAt } from '../brand-file.ts';
+import { useLine } from '../color-uses.ts';
 import { find } from './dom.ts';
 import { brandNow, button, enter, labeled, openBuilder, press, setPages, stepShown } from './test-page.ts';
 import type { Pages } from './test-page.ts';
@@ -100,6 +101,20 @@ describe('the colors of the visitor, in the first step', () => {
     await press(button('Remove main color'));
     expect(valueAt(brandNow(), 'color.seeds.keys')).toEqual([{ hex: '#AA2233' }]);
     expect(colorRows()).toHaveLength(1);
+  });
+
+  it('say under each one what the pages use it for, and why a gray has no use', async () => {
+    const hint = (row: number): string => String(Reflect.get(find('cf-color-picker', colorRows()[row]), 'hint'));
+    await press(button('Add a color'));
+    await press(button('Add a color'));
+    expect([hint(0), hint(1), hint(2)]).toEqual([useLine('primary'), useLine('accent'), useLine('unused')]);
+    await enter(find('cf-color-picker', colorRows()[2]), '#808080');
+    expect(hint(2)).toBe(useLine('no-hue'));
+  });
+
+  it('say that buttons and links use the main color of a brand file that lists its color families itself, and nothing for its other colors', async () => {
+    await openFile('{"color":{"brand":[{"name":"red","hex":"#AA0000"},{"name":"sea","hex":"#0055AA"}],"families":[]}}');
+    expect(colorRows().map((row) => Reflect.get(find('cf-color-picker', row), 'hint'))).toEqual([useLine('primary'), '']);
   });
 
   it('wait for a color code that is being typed', async () => {

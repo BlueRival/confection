@@ -7,7 +7,7 @@ import { configSchema } from '../../config/schema.ts';
 import type { Config } from '../../config/schema.ts';
 import { inBuiltNames } from '../../builders/prefix/in-built-names.ts';
 import { renamesOf } from '../../builders/prefix/rename-families.ts';
-import type { ReadLogo } from '../../lib/engines/derive.ts';
+import type { KeyUse, ReadLogo } from '../../lib/engines/derive.ts';
 import { registryFrom } from '../../lib/engines/registry.ts';
 import { messageOf } from '../../pipeline/builder-error.ts';
 import { SOURCE_PREFIX, themeOf } from '../../theme.ts';
@@ -30,6 +30,8 @@ export interface Preview {
   readonly fonts: Readonly<Record<FontUse, string>>;
   /** The color of each setting of color.palette in the two modes, stated or made. */
   readonly palette: Readonly<Record<'light' | 'dark', Readonly<Record<string, string>>>>;
+  /** What the pages use each color of the brand for, in their order. Empty for a brand file without a list of its colors. */
+  readonly keyUses: readonly KeyUse[];
 }
 
 export type PreviewResult = { readonly preview: Preview } | { readonly problems: readonly Problem[] };
@@ -96,6 +98,7 @@ export function previewsWith(stock: StockText): (brand: Brand, colorsOfLogo?: Re
       mode: config.theme.default,
       fonts: fontsOf(theme),
       palette: { light: paletteOf(theme.outputs.light), dark: paletteOf(theme.outputs.dark) },
+      keyUses: theme.keyUses,
     };
   };
 
