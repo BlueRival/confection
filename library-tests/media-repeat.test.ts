@@ -5,11 +5,13 @@ import { samples } from '../src/components/media/media-player/media-player.sampl
 import { melody } from '../src/shared/sample-melody.ts';
 import { launch } from './engines.ts';
 import { openLibraryPage, readPrefix, registerLibrary } from './open-library.ts';
+import { serveMelody } from './sound.ts';
 
 const PREFIX = readPrefix();
 const TAG = `${PREFIX}-media-player`;
-const IN_PAGE = melody([262, 294, 330, 349, 392, 440, 494, 523, 494, 440, 392, 349]);
-const FROM_SERVER = 'https://library.test/sound.wav';
+const NOTES = [262, 294, 330, 349, 392, 440, 494, 523, 494, 440, 392, 349];
+const IN_PAGE = melody(NOTES);
+const FROM_SERVER = 'https://sounds.test/melody.wav';
 const SETTINGS = { ...samples[0]?.settings, transcript: '' };
 const WAIT = 10_000;
 const TURNS = 250;
@@ -62,9 +64,7 @@ describe('the load of a sound in webkit, again and again', () => {
   beforeAll(async () => {
     browser = await launch('webkit');
     page = await openLibraryPage(browser, `<${TAG}></${TAG}>`);
-    await page.route(FROM_SERVER, (route) =>
-      route.fulfill({ contentType: 'audio/wav', body: Buffer.from(IN_PAGE.slice(IN_PAGE.indexOf(',') + 1), 'base64') }),
-    );
+    await serveMelody(page, NOTES);
     await registerLibrary(page, [TAG]);
   });
   afterAll(() => browser.close());
