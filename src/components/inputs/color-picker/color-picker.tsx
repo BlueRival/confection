@@ -8,7 +8,7 @@ import { textOf } from '../../../shared/language/language';
 import { liveValue } from '../../../shared/live';
 import { placePopup } from '../../../shared/popup';
 import { CfTextControl } from '../../../shared/text-control';
-import { hexOf, readColor, stepOf, within } from './color-picker.helpers';
+import { hexOf, partsFor, readColor, stepOf, within } from './color-picker.helpers';
 import type { Shade } from './color-picker.helpers';
 import type { ColorChoice } from './color-picker.types';
 import { watchPresses } from '../../../shared/outside-press';
@@ -127,7 +127,7 @@ export class CfColorPicker extends CfTextControl {
     if (this.value !== this.writtenFor) {
       this.writtenFor = this.value;
       this._text = this.value;
-      this.shade = this.read(this.value) ?? START;
+      this.shade = partsFor(this.read(this.value), this.shade) ?? START;
     }
   }
 

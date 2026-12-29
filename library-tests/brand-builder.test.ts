@@ -203,6 +203,31 @@ describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => 
     expect(faults).toEqual([]);
   });
 
+  it('keeps the hue of a color that is dragged through gray and black and back', async () => {
+    await page.goto(`${ORIGIN}/`);
+    const picker = builder.locator('cf-color-picker').first();
+    const hue = (): Promise<string | null> => picker.locator('#hue').getAttribute('aria-valuetext');
+    await picker.getByRole('button', { name: /^Change color/u }).click();
+    const area = await picker.locator('.cf-color-picker__area').boundingBox();
+    const { x = 0, y = 0, width = 0, height = 0 } = area ?? {};
+    const code = picker.locator('#control');
+    const start = await hue();
+    await page.mouse.move(x + width * 0.8, y + height * 0.2);
+    await page.mouse.down();
+    // The corner at the top left is white, a color without a hue. The builder writes each color back in capital letters.
+    await page.mouse.move(x, y, { steps: 4 });
+    await expect.poll(() => code.inputValue()).toBe('#FFFFFF');
+    // The bottom edge is black.
+    await page.mouse.move(x + width * 0.5, y + height - 1, { steps: 4 });
+    await page.mouse.move(x + width * 0.8, y + height * 0.2, { steps: 4 });
+    await page.mouse.up();
+    await expect.poll(() => code.inputValue()).toMatch(/^#[0-9A-F]{6}$/u);
+    expect(start).toMatch(/^\d+°$/u);
+    expect(await hue()).toBe(start);
+    await page.keyboard.press('Escape');
+    expect(faults).toEqual([]);
+  });
+
   it('sets a color that confection made, is warned when it does not work with the others, and lets confection make it again', async () => {
     await page.goto(`${ORIGIN}/`);
     const heading = samples.locator('#samples-fonts');

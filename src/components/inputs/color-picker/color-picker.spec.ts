@@ -100,6 +100,25 @@ describe('color-picker', () => {
     expect(host.value).toBe('#3366cc');
   });
 
+  it('keeps the hue when the page sets the gray that the field just gave, in other letters too', async () => {
+    const { host, input } = await picker({ value: '#3366cc', open: true });
+    const show = async (value: string): Promise<void> => {
+      host.value = value;
+      await rendered();
+    };
+    await enter(inside<HTMLInputElement>(host, '#strength'), '0');
+    expect([host.value, said(host, 'hue')]).toEqual(['#cccccc', '220°']);
+    // A page that holds the color in one place writes each value back, as a form with one state does.
+    await show('#CCCCCC');
+    expect([input.value, said(host, 'hue'), said(host, 'strength')]).toEqual(['#CCCCCC', '220°', '0%']);
+    await enter(inside<HTMLInputElement>(host, '#brightness'), '0');
+    await show('#000');
+    expect([input.value, said(host, 'hue')]).toEqual(['#000', '220°']);
+    // Another color is another hue.
+    await show('#00ff00');
+    expect(said(host, 'hue')).toBe('120°');
+  });
+
   it('sets the hue with its slider', async () => {
     const { host } = await picker({ value: '#ff0000', open: true });
     await enter(inside<HTMLInputElement>(host, '#hue'), '120');
