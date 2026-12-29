@@ -1,3 +1,7 @@
+## 0.35.6 - 2026-12-29
+
+- Fixed: The website shows the new how-to-use guide with a choice of the build target.
+
 ## 0.35.5 - 2026-12-29
 
 - Added: The how-to-use page shows how several apps in different frameworks share one library built from one brand file.
