@@ -1,3 +1,8 @@
+## 0.35.5 - 2026-12-29
+
+- Added: The how-to-use page shows how several apps in different frameworks share one library built from one brand file.
+- Changed: The how-to-use page shows only the steps of the build target you choose.
+
 ## 0.35.4 - 2026-12-29
 
 - Added: The brand builder takes 1 to 8 colors, each with its purpose, and explains the ways to make a second one.
