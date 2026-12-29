@@ -10,6 +10,12 @@ export const labelOf = (category: string): string => (category.charAt(0).toUpper
 /** The title of the page of an item, which is also its place in the menu. */
 export const titleOf = ({ category, title }: Item): string => `Components/${labelOf(category)}/${title}`;
 
+/**
+ * The title of an item for the search of the menu, which reads names only: the title with the tags of the item after it, so that a person finds an item
+ * by a tag. The menu shows the part before the colon.
+ */
+export const titleWithTags = (item: Item): string => `${titleOf(item)}: ${item.components.map(({ tag }) => tag).join(' ')}`.replace(/: $/, '');
+
 /** The title of the page of an example. */
 export const titleOfExample = ({ title }: Pick<Example, 'title'>): string => `Examples/${title}`;
 

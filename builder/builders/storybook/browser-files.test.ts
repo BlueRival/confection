@@ -83,8 +83,12 @@ const table = textOf('components/data-display/data-table.stories.js');
 const link = textOf('components/overlays/skip-link.stories.js');
 
 describe('the page of a component', () => {
+  it('is found by each of its tags: the name in the menu ends with them', () => {
+    expect(table).toContain('"title": "Components/Data display/Data table: x-table x-table-row"');
+  });
+
   it('is in the menu under its category, with a page of documentation', () => {
-    expect(table).toContain('"title": "Components/Data display/Data table"');
+    expect(table).toContain('"id": "components-data-display-data-table"');
     expect(table).toContain('"autodocs"');
     expect(table).toContain('Rows of data, as \\\\[{ \\\\[key]: number }] or `[1]`.\\n\\n`<x-table>` `<x-table-row>`');
   });
