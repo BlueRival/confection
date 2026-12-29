@@ -141,8 +141,8 @@ describe('the brand builder', () => {
     expect(asks()).toBe(false);
   });
 
-  it('closes its open lists and color popups when its frame loses the focus, as after a press on the page around it', () => {
-    const popups = [find('cf-select#start'), ...document.querySelectorAll<HTMLElement>('cf-color-picker')];
+  it('closes its open lists when its frame loses the focus, as after a press on the page around it', () => {
+    const popups = [...document.querySelectorAll<HTMLElement>('cf-select')];
     expect(popups.length).toBeGreaterThan(1);
     for (const popup of popups) {
       Reflect.set(popup, 'open', true);

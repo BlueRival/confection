@@ -11,7 +11,7 @@ import type { Mode } from '../made-colors.ts';
 import { NEW_BRAND } from '../new-brand.ts';
 import type { Preview, previewsWith } from '../preview-of.ts';
 import { soundPart } from '../sound-part.ts';
-import { asMain, withColorAt, withColors, withNextColor, withoutColor } from '../your-colors.ts';
+import { withColorAt, withColorMoved, withColors, withNextColor, withoutColor } from '../your-colors.ts';
 import { showFonts } from './brand-sheet.ts';
 import { makeColorsStep } from './colors-step.ts';
 import type { ColorActions } from './colors-step.ts';
@@ -27,8 +27,8 @@ const PAUSE = 100;
 const NEW = 'new';
 
 /** What a visitor can start from: a new brand, and the themes of the website by the names of their brand files. */
-/** The elements of the form that open a list or a popup. */
-const POPUPS = 'cf-select, cf-color-picker';
+/** The elements of the form that open a list over the page. The colors open in the page, and have nothing to close. */
+const POPUPS = 'cf-select';
 export const STARTS = [
   { value: NEW, label: 'A new brand' },
   {
@@ -132,7 +132,7 @@ export class BrandBuilder {
       add: () => this.edit(withNextColor(this.brand)),
       change: (index, hex) => this.edit(withColorAt(this.brand, index, hex)),
       remove: (index) => this.edit(withoutColor(this.brand, index)),
-      main: (index) => this.edit(asMain(this.brand, index)),
+      move: (from, to) => this.edit(withColorMoved(this.brand, from, to)),
       logo: (file) => void this.readLogo(file),
       made: (place, hex) => this.edit(madeWith((brand, mode) => this.madeFor(brand, mode), this.began)(this.brand, place, hex)),
     };
@@ -158,8 +158,8 @@ export class BrandBuilder {
         event.preventDefault();
       }
     });
-    // The builder is shown in a frame of a page. A press on that page is no press here: this frame only loses the focus, so its lists and color
-    // popups close then, as they do for a press beside them.
+    // The builder is shown in a frame of a page. A press on that page is no press here: this frame only loses the focus, so its lists close
+    // then, as they do for a press beside them.
     this.setup.leaving.addEventListener('blur', () => {
       for (const popup of document.querySelectorAll<HTMLElement>(POPUPS)) {
         setAll(popup, { open: false });

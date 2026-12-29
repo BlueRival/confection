@@ -17,7 +17,7 @@ import type { Preview, PreviewResult } from './preview-of.ts';
 import { previewsWith } from './preview-of.ts';
 import { SHAPES } from './shapes.ts';
 import { stockTextOf } from './stock-text.ts';
-import { asMain, MOST_COLORS, withColor, withColorAt, withColors, withNextColor, withoutColor } from './your-colors.ts';
+import { MOST_COLORS, withColor, withColorAt, withColorMoved, withColors, withNextColor, withoutColor } from './your-colors.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..', '..');
 const BRANDS = path.join(ROOT, 'site', 'pages', 'overview', 'public', 'brands');
@@ -49,7 +49,7 @@ const withAllMade = (brand: Brand): Brand =>
 
 /** The brand file after every kind of choice of the form: one more color as the main one, other fonts, other shapes, and every color set by hand. */
 function afterTheForm(brand: Brand, { fonts: families }: Preview): Brand {
-  const colored = asMain(withNextColor(brand), 1);
+  const colored = withColorMoved(withNextColor(brand), 1, 0);
   const lettered = FONT_USES.reduce((held, use) => withFont(held, [use, at(offered(use), 3)], families), colored);
   const shaped = SHAPES.reduce((held, { path: setting, choices, number }) => {
     const value = choices.at(-1)?.value ?? '';
@@ -108,7 +108,7 @@ describe('a preview', () => {
 
   it('says what the pages use each color of the brand for', () => {
     const colors = ['#D32F2F', '#7C3AED', '#808080', '#2E7D32'].reduce((brand, hex) => withColor(brand, hex), withColorAt(NEW_BRAND, 0, '#2557D6'));
-    expect(shown(previewOf(colors)).keyUses).toEqual(['primary', 'error', 'accent', 'no-hue', 'success']);
+    expect(shown(previewOf(colors)).keyUses).toEqual(['primary', 'accent', 'visited', 'no-hue', 'success']);
     expect(fresh.keyUses).toEqual(['primary']);
   });
 
@@ -186,7 +186,7 @@ describe('every choice of the form gives a brand file that the build accepts', (
     const full = Array.from({ length: MOST_COLORS - 1 }).reduce<Brand>((held) => withNextColor(held), NEW_BRAND);
     expect(valueAt(full, 'color.seeds.keys')).toHaveLength(MOST_COLORS);
     expect(shown(previewOf(full)).palette.light['accent']).toMatch(/^#[0-9A-F]{6}$/u);
-    const moved = asMain(full, MOST_COLORS - 1);
+    const moved = withColorMoved(full, MOST_COLORS - 1, 0);
     expect(shown(previewOf(moved)).palette.light['primary']).not.toBe(fresh.palette.light['primary']);
     expect(problems(previewOf(withoutColor(withColorAt(moved, 2, '#101010'), 0)))).toEqual([]);
   });

@@ -1,4 +1,4 @@
-// The colors that a visitor gives as their own: the key colors of a brand file. The builder adds one, changes one, removes one and makes one the main color.
+// The colors that a visitor gives as their own: the key colors of a brand file. The builder adds one, changes one, removes one and moves one in the order.
 // A brand file that lists its color families itself keeps its list: its colors can be changed here, and the list is edited in the file.
 import type { JsonValue } from '../../pipeline/schemas.ts';
 import { countAt, textAt, valueAt, withValue, withValues } from './brand-file.ts';
@@ -98,10 +98,17 @@ export function withoutColor(brand: Brand, index: number): Brand {
   return count < 2 || index >= count ? brand : rearranged(brand, numbers(count).toSpliced(index, 1));
 }
 
-/** The brand file with one of its key colors as the main one, which is the first. */
-export function asMain(brand: Brand, index: number): Brand {
+/**
+ * The brand file with one of its key colors at another place of the order. The order is the priority of the colors: the first is the main color
+ * and the second the accent.
+ */
+export function withColorMoved(brand: Brand, from: number, to: number): Brand {
   const count = countAt(brand, KEYS);
-  return index < 1 || index >= count ? brand : rearranged(brand, [index, ...numbers(count).toSpliced(index, 1)]);
+  const isPlace = (index: number): boolean => Number.isInteger(index) && index >= 0 && index < count;
+  if (from === to || !isPlace(from) || !isPlace(to)) {
+    return brand;
+  }
+  return rearranged(brand, numbers(count).toSpliced(from, 1).toSpliced(to, 0, from));
 }
 
 /** The brand file with the colors of a logo as its key colors. Without a color, it keeps what it has. */

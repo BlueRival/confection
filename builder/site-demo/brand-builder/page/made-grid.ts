@@ -122,8 +122,12 @@ export function makeMadeGrid(mode: Mode, set: SetMade): Part {
         for (const color of colors) {
           boxes.get(color.name)?.show(color, color.name === chosen);
         }
-        // The editor stands in the list after its box, and the styles move it under the row of the box.
-        boxes.get(chosen ?? '')?.item.after(editor.element);
+        // The editor stands in the list after its box, and the styles move it under the row of the box. It moves only for another box: an
+        // element that is put back where it stands leaves the page for a moment, and a press that it is in the middle of is lost.
+        const item = boxes.get(chosen ?? '')?.item;
+        if (item !== undefined && item.nextElementSibling !== editor.element) {
+          item.after(editor.element);
+        }
         editor.show(
           colors.find(({ name }) => name === chosen),
           mode,

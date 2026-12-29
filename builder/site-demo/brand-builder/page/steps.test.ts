@@ -1,19 +1,12 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { valueAt } from '../brand-file.ts';
-import { useLine } from '../color-uses.ts';
 import { find } from './dom.ts';
-import { brandNow, button, enter, labeled, openBuilder, press, setPages, stepShown } from './test-page.ts';
+import { brandNow, button, enter, labeled, openBuilder, openFile, press, setPages, stepShown } from './test-page.ts';
 import type { Pages } from './test-page.ts';
 
 let pages: Pages;
 const stepButtons = (): readonly HTMLElement[] => [...document.querySelectorAll<HTMLElement>('#steps .builder__step')];
-const openFile = async (text: string): Promise<void> => {
-  const field = find('#file');
-  Object.defineProperty(field, 'files', { value: [new File([text], 'brand.json')], configurable: true });
-  field.dispatchEvent(new Event('change'));
-  await vi.runAllTimersAsync();
-};
 // A reload of the page: the page is new, and the browser still has what the builder kept in this tab.
 const KEPT = 'confection-brand-builder';
 const reload = async (kept = sessionStorage.getItem(KEPT) ?? ''): Promise<void> => {
@@ -21,7 +14,6 @@ const reload = async (kept = sessionStorage.getItem(KEPT) ?? ''): Promise<void> 
   sessionStorage.setItem(KEPT, kept);
   await openBuilder(pages);
 };
-const colorRows = (): readonly HTMLElement[] => [...document.querySelectorAll<HTMLElement>('.builder__color')];
 const group = (mode: string): HTMLElement =>
   [...document.querySelectorAll<HTMLElement>('.builder__made-group')].find((one) => one.ariaLabel === `${mode} pages`) ?? find('#none');
 const box = (mode: string, label: string): HTMLElement => {
@@ -93,84 +85,6 @@ describe('the steps', () => {
   });
 });
 
-describe('the colors of the visitor, in the first step', () => {
-  it('start with one, which cannot be removed', () => {
-    expect(colorRows()).toHaveLength(1);
-    expect(find('cf-color-picker', colorRows()[0])).toMatchObject({ label: 'Main color', value: '#2557D6' });
-    expect([...(colorRows()[0]?.querySelectorAll<HTMLElement>('cf-button') ?? [])].every((one) => one.hidden)).toBe(true);
-  });
-
-  it('get one more, change, and lose one', async () => {
-    await press(button('Add a color'));
-    expect(colorRows()).toHaveLength(2);
-    await enter(find('cf-color-picker', colorRows()[1]), '#aa2233');
-    expect(valueAt(brandNow(), 'color.seeds.keys')).toEqual([{ hex: '#2557D6' }, { hex: '#AA2233' }]);
-    await press(button('Remove main color'));
-    expect(valueAt(brandNow(), 'color.seeds.keys')).toEqual([{ hex: '#AA2233' }]);
-    expect(colorRows()).toHaveLength(1);
-  });
-
-  it('say under each one what the pages use it for, and why a gray has no use', async () => {
-    const hint = (row: number): string => String(Reflect.get(find('cf-color-picker', colorRows()[row]), 'hint'));
-    await press(button('Add a color'));
-    await press(button('Add a color'));
-    expect([hint(0), hint(1), hint(2)]).toEqual([useLine('primary'), useLine('accent'), useLine('unused')]);
-    await enter(find('cf-color-picker', colorRows()[2]), '#808080');
-    expect(hint(2)).toBe(useLine('no-hue'));
-  });
-
-  it('say that buttons and links use the main color of a brand file that lists its color families itself, and nothing for its other colors', async () => {
-    await openFile('{"color":{"brand":[{"name":"red","hex":"#AA0000"},{"name":"sea","hex":"#0055AA"}],"families":[]}}');
-    expect(colorRows().map((row) => Reflect.get(find('cf-color-picker', row), 'hint'))).toEqual([useLine('primary'), '']);
-  });
-
-  it('wait for a color code that is being typed', async () => {
-    await enter(find('cf-color-picker', colorRows()[0]), '');
-    expect(valueAt(brandNow(), 'color.seeds.keys.0.hex')).toBe('#2557D6');
-  });
-
-  it('get a new main color', async () => {
-    await press(button('Add a color'));
-    await press(button('Set as main color', colorRows()[1]));
-    expect(valueAt(brandNow(), 'color.seeds.keys')).toEqual([{ hex: '#F2A33A' }, { hex: '#2557D6' }]);
-    expect(find('cf-color-picker', colorRows()[0])).toMatchObject({ value: '#F2A33A' });
-  });
-
-  it('are no more than a brand file holds', async () => {
-    for (let count = 1; count < 8; count += 1) {
-      await press(button('Add a color'));
-    }
-    expect(colorRows()).toHaveLength(8);
-    expect(button('Add a color').hidden).toBe(true);
-  });
-
-  it('come from a logo that the visitor chooses', async () => {
-    const field = find('input[type="file"]', stepShown());
-    const logo = new File(['<svg xmlns="http://www.w3.org/2000/svg"><rect fill="#0B5FA5"/><circle fill="#F2A33A"/></svg>'], 'logo.svg');
-    Object.defineProperty(field, 'files', { value: [logo], configurable: true });
-    field.dispatchEvent(new Event('change'));
-    await vi.runAllTimersAsync();
-    expect(colorRows().map((row) => Reflect.get(find('cf-color-picker', row), 'value'))).toEqual(['#F2A33A', '#0B5FA5']);
-  });
-
-  it('say why a logo gave no colors', async () => {
-    const field = find('input[type="file"]', stepShown());
-    Object.defineProperty(field, 'files', { value: [new File(['x'], 'logo.gif')], configurable: true });
-    field.dispatchEvent(new Event('change'));
-    await vi.runAllTimersAsync();
-    expect(find('#problems')).toMatchObject({ hidden: false, heading: 'Cannot read logo colors' });
-    expect(colorRows()).toHaveLength(1);
-  });
-
-  it('can be changed and not listed in a brand file that lists its color families itself', async () => {
-    await openFile('{"color":{"brand":[{"hex":"#AA0000","name":"red"}],"families":[]}}');
-    expect(find('.builder__note').textContent).toContain('lists its color families itself');
-    expect(button('Add a color').hidden).toBe(true);
-    await enter(find('cf-color-picker', colorRows()[0]), '#00AA00');
-    expect(valueAt(brandNow(), 'color.brand.0')).toEqual({ hex: '#00AA00', name: 'red' });
-  });
-});
-
 describe('the colors that confection makes', () => {
   it('are shown for light and for dark pages, each in a box with its name', () => {
     expect([...group('Light').querySelectorAll('.builder__made-item:not([hidden])')]).toHaveLength(17);
@@ -198,6 +112,17 @@ describe('the colors that confection makes', () => {
     expect(editor('Light').firstElementChild).toBe(button('Close', editor('Light')));
     await press(button('Close', editor('Light')));
     expect([editor('Light').hidden, document.activeElement === box('Light', 'Main text')]).toEqual([true, true]);
+  });
+
+  // Before, each drawing took the panel out of the page and put it back. A press on Close that began before and ended after did nothing.
+  it('keep their panel in the page while the colors are drawn again, so a press in it is not lost', async () => {
+    await press(box('Light', 'Main text'));
+    const moves = vi.spyOn(editor('Light').previousElementSibling ?? document.body, 'after');
+    await setMade('Light', 'Main text', '#C9CED6');
+    await setMade('Light', 'Main text', '#101010');
+    expect(moves).not.toHaveBeenCalled();
+    await press(box('Light', 'Page background'));
+    expect(editor('Light').previousElementSibling?.textContent).toContain('Page background');
   });
 
   it('are set by the visitor one by one, and the box shows a mark', async () => {
