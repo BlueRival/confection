@@ -3,8 +3,8 @@
     "builder": {
       "lines": 99.27,
       "functions": 99.5,
-      "statements": 99.22,
-      "branches": 95.47
+      "statements": 99.23,
+      "branches": 95.48
     },
     "elements": {
       "lines": 98.97,
@@ -16,8 +16,8 @@
   "vulnerabilities": 0,
   "scorecard": 9,
   "release": {
-    "version": "0.36.0",
-    "minutes": 17.8
+    "version": "0.36.2",
+    "minutes": 13.8
   },
   "elsewhere": {
     "downloadSizes": "library-tests/download-sizes.json",
