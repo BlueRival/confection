@@ -20,6 +20,11 @@ updates:
       npm:
         patterns: ['*']
         update-types: [minor, patch]
+    # Stencil 4.45.8 writes source maps without the text of the source: its new version of Terser leaves the text out
+    # unless `includeSources` is set, and Stencil does not set it. The next version is tried again.
+    ignore:
+      - dependency-name: '@stencil/core'
+        versions: ['4.45.8']
   - package-ecosystem: github-actions
     directory: /
     schedule:
