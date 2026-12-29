@@ -5,4 +5,4 @@ title: 'Brand builder for web components, confection - BlueRival'
 description: 'See how a component library fits your brand before you install it. Try a theme or your logo colors on a sample page, then save your settings as JSON.'
 hero:
   title: "A component demo shows someone else's brand"
-  lead: 'Try your own colors and fonts in this browser-based brand builder. confection is a free, open source command line tool that turns one JSON brand file into a library of over 250 components and layouts for React, Vue, Angular, Astro, Ember, SolidJS and plain HTML.'
+  lead: 'Try your own colors and fonts in this browser-based brand builder. confection is a free, open source command line tool that turns one JSON brand file into a library of over 250 components for React, Vue, Angular, Astro, Ember, SolidJS and plain HTML.'
