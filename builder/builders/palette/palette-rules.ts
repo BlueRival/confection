@@ -66,9 +66,20 @@ export const mirror = (step: number): number => 100 - step;
 const stepBy = (steps: readonly number[], step: number, delta: number): number =>
   steps[Math.min(steps.length - 1, Math.max(0, steps.indexOf(step) + delta))] ?? step;
 
-/** The hex values, in upper case, of the reserved colors in one theme: the colors of the meanings and of the severities. */
-export const exclusiveValues = (mode: Mode, { hexOf, choices }: Pick<PaletteContext, 'hexOf' | 'choices'>): Set<string> =>
-  new Set(choices.reserved.map((token) => hexOf(mode, token).toUpperCase()));
+// The most that red, green or blue of two colors may differ, of 255, for the two to be one color to a person. The ramp of a family passes through
+// the color of the family, and the two are rounded on their own, so a comparison of the codes would hold in one brand and not in the next.
+const SAME_COLOR = 2;
+const channelsOf = (hex: string): readonly number[] => [1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16));
+
+/** Whether two colors are one color to a person. */
+export function sameColor(one: string, other: string): boolean {
+  const theirs = channelsOf(other);
+  return channelsOf(one).every((value, index) => Math.abs(value - (theirs[index] ?? 0)) <= SAME_COLOR);
+}
+
+/** The reserved colors in one theme: the colors of the meanings and of the severities. */
+export const exclusiveValues = (mode: Mode, { hexOf, choices }: Pick<PaletteContext, 'hexOf' | 'choices'>): readonly string[] =>
+  choices.reserved.map((token) => hexOf(mode, token));
 
 /**
  * The ink for a text or an icon on a background: of the candidates of the design system (a dark ink and the darkest ink of the neutral ramp, white,
@@ -103,7 +114,7 @@ export function resolve(hue: string, step: number, mode: Mode, context: PaletteC
 
 /**
  * Chooses the names of the palette: every step of every hue, in the order of the hues and then of the steps, except a name whose background is a
- * color of a meaning or a severity in either theme. A name that is left out is listed with the themes in which it clashed.
+ * color of a meaning or a severity in either theme, to the eye. A name that is left out is listed with the themes in which it clashed.
  */
 export function choosePalette(hues: readonly string[], context: PaletteContext): Palette {
   const exclusive = { light: exclusiveValues('light', context), dark: exclusiveValues('dark', context) };
@@ -114,7 +125,7 @@ export function choosePalette(hues: readonly string[], context: PaletteContext):
     for (const step of context.choices.steps) {
       const name = `${hue}-${step}`;
       const colors = { light: resolve(hue, step, 'light', context), dark: resolve(hue, step, 'dark', context) };
-      const themes = MODES.filter((mode) => exclusive[mode].has(colors[mode].background.toUpperCase()));
+      const themes = MODES.filter((mode) => exclusive[mode].some((reserved) => sameColor(reserved, colors[mode].background)));
       if (themes.length > 0) {
         excluded.push({ name, themes, light: colors.light.background, dark: colors.dark.background });
         continue;
