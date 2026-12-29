@@ -491,6 +491,58 @@
   outline-offset: 3px;
 }
 
+/* A part of "Try confection" that opens and closes: its title and one sentence are the handle, and an arrow says which way it goes. */
+.confection-explore {
+  margin-block: 16px;
+}
+.confection-explore > summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 20px;
+  align-items: center;
+  padding: 18px 22px;
+  border-radius: 12px;
+  list-style: none;
+}
+.confection-explore > summary::-webkit-details-marker {
+  display: none;
+}
+.confection-explore > summary::after {
+  grid-area: 1 / 2 / span 2;
+  width: 10px;
+  height: 10px;
+  margin-inline: 6px;
+  border: solid var(--br-color-brand-cyan);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-3px) rotate(45deg);
+  content: "";
+}
+.confection-explore[open] > summary {
+  border-radius: 12px 12px 0 0;
+}
+.confection-explore[open] > summary::after {
+  transform: translateY(3px) rotate(-135deg);
+}
+.confection-explore > summary h4 {
+  margin: 0;
+  font-size: 22px;
+}
+.confection-explore > summary span {
+  grid-column: 1;
+  color: var(--br-color-text-secondary);
+  font-weight: normal;
+}
+.confection-explore > summary:hover h4 {
+  color: var(--br-color-brand-cyan);
+}
+.confection-explore > summary:focus-visible {
+  outline: 3px solid var(--br-color-border-focus);
+  outline-offset: 3px;
+}
+.confection-explore > p {
+  color: var(--br-color-text-secondary);
+}
+
 /* The text that says what the themes are, and the note on versions. */
 .confection-intro {
   margin-block: 12px 28px;

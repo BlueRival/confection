@@ -208,10 +208,12 @@ Here are nine sample themes. Each comes from its own brand file, the file that s
 
 <p class="confection-note">The logos are simplified drawings of trademarks that belong to their owners. Android, iOS, Material and Nebular are brands of their owners too. None of the owners has any connection with confection or BlueRival.</p>
 
-### Explore the component library
+### Open examples in any theme
 
-The component browser is a catalog with a page for each of the library's components and layouts, over 250 of them. Change a component's settings, read its code, look up design tokens (the named colors, sizes and fonts), and copy or download the brand file.
-
+<details class="confection-fold confection-explore" open>
+<summary><h4>Explore the component library</h4><span>The component browser is a catalog with a page for each of the library's components and layouts, over 250 of them.</span>
+</summary>
+<p>Change a component's settings, read its code, look up design tokens (the named colors, sizes and fonts), and copy or download the brand file.</p>
 <div class="confection-browsers">
 <a class="confection-browser confection-look-harbor" href="/oss/confection/demo-library?theme=harbor"><strong>Component browser in Harbor style</strong><em>Open component browser</em></a>
 <a class="confection-browser confection-look-orchard" href="/oss/confection/demo-library?theme=orchard"><strong>Component browser in Orchard style</strong><em>Open component browser</em></a>
@@ -223,11 +225,12 @@ The component browser is a catalog with a page for each of the library's compone
 <a class="confection-browser confection-look-material" href="/oss/confection/demo-library?theme=material"><strong>Component browser in Material style</strong><em>Open component browser</em></a>
 <a class="confection-browser confection-look-nebular" href="/oss/confection/demo-library?theme=nebular"><strong>Component browser in Nebular style</strong><em>Open component browser</em></a>
 </div>
+</details>
 
-### Explore the parcel app
-
-A realistic demo app for the staff of a parcel delivery company, built with confection's components. Click through its seven screens to see how the components work together. All the data is made up.
-
+<details class="confection-fold confection-explore">
+<summary><h4>Explore the parcel app</h4><span>A realistic demo app for the staff of a parcel delivery company, built with confection's components.</span>
+</summary>
+<p>Click through its seven screens to see how the components work together. All the data is made up.</p>
 <div class="confection-browsers">
 <a class="confection-browser confection-look-harbor" href="/oss/confection/big-demo-app?theme=harbor"><strong>Parcel app in Harbor style</strong><em>Open parcel app</em></a>
 <a class="confection-browser confection-look-orchard" href="/oss/confection/big-demo-app?theme=orchard"><strong>Parcel app in Orchard style</strong><em>Open parcel app</em></a>
@@ -239,11 +242,12 @@ A realistic demo app for the staff of a parcel delivery company, built with conf
 <a class="confection-browser confection-look-material" href="/oss/confection/big-demo-app?theme=material"><strong>Parcel app in Material style</strong><em>Open parcel app</em></a>
 <a class="confection-browser confection-look-nebular" href="/oss/confection/big-demo-app?theme=nebular"><strong>Parcel app in Nebular style</strong><em>Open parcel app</em></a>
 </div>
+</details>
 
-### Explore the support desk app
-
-A realistic demo app for a customer support team, built with the same components. It is smaller than the parcel app: one screen, with made-up data.
-
+<details class="confection-fold confection-explore">
+<summary><h4>Explore the support desk app</h4><span>A realistic demo app for a customer support team, built with the same components.</span>
+</summary>
+<p>It is smaller than the parcel app: one screen, with made-up data.</p>
 <div class="confection-browsers">
 <a class="confection-browser confection-look-harbor" href="/oss/confection/small-demo-app?theme=harbor"><strong>Support desk app in Harbor style</strong><em>Open support desk app</em></a>
 <a class="confection-browser confection-look-orchard" href="/oss/confection/small-demo-app?theme=orchard"><strong>Support desk app in Orchard style</strong><em>Open support desk app</em></a>
@@ -255,3 +259,4 @@ A realistic demo app for a customer support team, built with the same components
 <a class="confection-browser confection-look-material" href="/oss/confection/small-demo-app?theme=material"><strong>Support desk app in Material style</strong><em>Open support desk app</em></a>
 <a class="confection-browser confection-look-nebular" href="/oss/confection/small-demo-app?theme=nebular"><strong>Support desk app in Nebular style</strong><em>Open support desk app</em></a>
 </div>
+</details>
