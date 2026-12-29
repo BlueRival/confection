@@ -108,7 +108,7 @@ describe('the cards together', () => {
 
   it('fill whole rows of three, as the links to the library and to each app do', () => {
     expect(THEMES.length % 3).toBe(0);
-    for (const place of ['demo-library', 'parcel-demo-app', 'support-desk-demo-app']) {
+    for (const place of ['demo-library', 'big-demo-app', 'small-demo-app']) {
       const linked = Array.from(page.matchAll(new RegExp(`href="/oss/confection/${place}\\?theme=(\\w+)"`, 'gu')), ([, id]) => id);
       expect(linked).toEqual(THEMES);
     }

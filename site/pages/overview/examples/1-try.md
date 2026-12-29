@@ -229,15 +229,15 @@ The component browser is a catalog with a page for each of the library's compone
 A realistic demo app for the staff of a parcel delivery company, built with confection's components. Click through its seven screens to see how the components work together. All the data is made up.
 
 <div class="confection-browsers">
-<a class="confection-browser confection-look-harbor" href="/oss/confection/parcel-demo-app?theme=harbor"><strong>Parcel app in Harbor style</strong><em>Open parcel app</em></a>
-<a class="confection-browser confection-look-orchard" href="/oss/confection/parcel-demo-app?theme=orchard"><strong>Parcel app in Orchard style</strong><em>Open parcel app</em></a>
-<a class="confection-browser confection-look-voltage" href="/oss/confection/parcel-demo-app?theme=voltage"><strong>Parcel app in Voltage style</strong><em>Open parcel app</em></a>
-<a class="confection-browser confection-look-gazette" href="/oss/confection/parcel-demo-app?theme=gazette"><strong>Parcel app in Gazette style</strong><em>Open parcel app</em></a>
-<a class="confection-browser confection-look-lagoon" href="/oss/confection/parcel-demo-app?theme=lagoon"><strong>Parcel app in Lagoon style</strong><em>Open parcel app</em></a>
-<a class="confection-browser confection-look-android" href="/oss/confection/parcel-demo-app?theme=android"><strong>Parcel app in Android style</strong><em>Open parcel app</em></a>
-<a class="confection-browser confection-look-ios" href="/oss/confection/parcel-demo-app?theme=ios"><strong>Parcel app in iOS style</strong><em>Open parcel app</em></a>
-<a class="confection-browser confection-look-material" href="/oss/confection/parcel-demo-app?theme=material"><strong>Parcel app in Material style</strong><em>Open parcel app</em></a>
-<a class="confection-browser confection-look-nebular" href="/oss/confection/parcel-demo-app?theme=nebular"><strong>Parcel app in Nebular style</strong><em>Open parcel app</em></a>
+<a class="confection-browser confection-look-harbor" href="/oss/confection/big-demo-app?theme=harbor"><strong>Parcel app in Harbor style</strong><em>Open parcel app</em></a>
+<a class="confection-browser confection-look-orchard" href="/oss/confection/big-demo-app?theme=orchard"><strong>Parcel app in Orchard style</strong><em>Open parcel app</em></a>
+<a class="confection-browser confection-look-voltage" href="/oss/confection/big-demo-app?theme=voltage"><strong>Parcel app in Voltage style</strong><em>Open parcel app</em></a>
+<a class="confection-browser confection-look-gazette" href="/oss/confection/big-demo-app?theme=gazette"><strong>Parcel app in Gazette style</strong><em>Open parcel app</em></a>
+<a class="confection-browser confection-look-lagoon" href="/oss/confection/big-demo-app?theme=lagoon"><strong>Parcel app in Lagoon style</strong><em>Open parcel app</em></a>
+<a class="confection-browser confection-look-android" href="/oss/confection/big-demo-app?theme=android"><strong>Parcel app in Android style</strong><em>Open parcel app</em></a>
+<a class="confection-browser confection-look-ios" href="/oss/confection/big-demo-app?theme=ios"><strong>Parcel app in iOS style</strong><em>Open parcel app</em></a>
+<a class="confection-browser confection-look-material" href="/oss/confection/big-demo-app?theme=material"><strong>Parcel app in Material style</strong><em>Open parcel app</em></a>
+<a class="confection-browser confection-look-nebular" href="/oss/confection/big-demo-app?theme=nebular"><strong>Parcel app in Nebular style</strong><em>Open parcel app</em></a>
 </div>
 
 ### Explore the support desk app
@@ -245,13 +245,13 @@ A realistic demo app for the staff of a parcel delivery company, built with conf
 A realistic demo app for a customer support team, built with the same components. It is smaller than the parcel app: one screen, with made-up data.
 
 <div class="confection-browsers">
-<a class="confection-browser confection-look-harbor" href="/oss/confection/support-desk-demo-app?theme=harbor"><strong>Support desk app in Harbor style</strong><em>Open support desk app</em></a>
-<a class="confection-browser confection-look-orchard" href="/oss/confection/support-desk-demo-app?theme=orchard"><strong>Support desk app in Orchard style</strong><em>Open support desk app</em></a>
-<a class="confection-browser confection-look-voltage" href="/oss/confection/support-desk-demo-app?theme=voltage"><strong>Support desk app in Voltage style</strong><em>Open support desk app</em></a>
-<a class="confection-browser confection-look-gazette" href="/oss/confection/support-desk-demo-app?theme=gazette"><strong>Support desk app in Gazette style</strong><em>Open support desk app</em></a>
-<a class="confection-browser confection-look-lagoon" href="/oss/confection/support-desk-demo-app?theme=lagoon"><strong>Support desk app in Lagoon style</strong><em>Open support desk app</em></a>
-<a class="confection-browser confection-look-android" href="/oss/confection/support-desk-demo-app?theme=android"><strong>Support desk app in Android style</strong><em>Open support desk app</em></a>
-<a class="confection-browser confection-look-ios" href="/oss/confection/support-desk-demo-app?theme=ios"><strong>Support desk app in iOS style</strong><em>Open support desk app</em></a>
-<a class="confection-browser confection-look-material" href="/oss/confection/support-desk-demo-app?theme=material"><strong>Support desk app in Material style</strong><em>Open support desk app</em></a>
-<a class="confection-browser confection-look-nebular" href="/oss/confection/support-desk-demo-app?theme=nebular"><strong>Support desk app in Nebular style</strong><em>Open support desk app</em></a>
+<a class="confection-browser confection-look-harbor" href="/oss/confection/small-demo-app?theme=harbor"><strong>Support desk app in Harbor style</strong><em>Open support desk app</em></a>
+<a class="confection-browser confection-look-orchard" href="/oss/confection/small-demo-app?theme=orchard"><strong>Support desk app in Orchard style</strong><em>Open support desk app</em></a>
+<a class="confection-browser confection-look-voltage" href="/oss/confection/small-demo-app?theme=voltage"><strong>Support desk app in Voltage style</strong><em>Open support desk app</em></a>
+<a class="confection-browser confection-look-gazette" href="/oss/confection/small-demo-app?theme=gazette"><strong>Support desk app in Gazette style</strong><em>Open support desk app</em></a>
+<a class="confection-browser confection-look-lagoon" href="/oss/confection/small-demo-app?theme=lagoon"><strong>Support desk app in Lagoon style</strong><em>Open support desk app</em></a>
+<a class="confection-browser confection-look-android" href="/oss/confection/small-demo-app?theme=android"><strong>Support desk app in Android style</strong><em>Open support desk app</em></a>
+<a class="confection-browser confection-look-ios" href="/oss/confection/small-demo-app?theme=ios"><strong>Support desk app in iOS style</strong><em>Open support desk app</em></a>
+<a class="confection-browser confection-look-material" href="/oss/confection/small-demo-app?theme=material"><strong>Support desk app in Material style</strong><em>Open support desk app</em></a>
+<a class="confection-browser confection-look-nebular" href="/oss/confection/small-demo-app?theme=nebular"><strong>Support desk app in Nebular style</strong><em>Open support desk app</em></a>
 </div>

@@ -8,7 +8,7 @@ import { ENGINE_NAMES, launch } from './engines.ts';
 
 const SITE = path.resolve(import.meta.dirname, '..', 'site');
 const read = (...parts: string[]): string => fs.readFileSync(path.join(SITE, ...parts), 'utf8');
-const PAGES = ['demo-library', 'parcel-demo-app', 'support-desk-demo-app'];
+const PAGES = ['demo-library', 'big-demo-app', 'small-demo-app'];
 const ORIGIN = 'https://demo.test';
 /** What stands in each frame in place of a demo: a page that follows the stored choice, as the demos do. */
 const MOCK = `<!doctype html><main>Mock</main><script>
@@ -48,7 +48,7 @@ describe.each(ENGINE_NAMES)('a visitor in %s', (engine) => {
       }
       return route.fulfill({
         contentType: 'text/html',
-        body: pathname === '/' ? `<!doctype html>${read('pages', 'parcel-demo-app', 'page.md')}${scripts}` : MOCK,
+        body: pathname === '/' ? `<!doctype html>${read('pages', 'big-demo-app', 'page.md')}${scripts}` : MOCK,
       });
     });
     await page.goto(`${ORIGIN}/${query}`);
