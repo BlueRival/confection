@@ -3,12 +3,14 @@
 //
 // `node spec-support/write-metrics.ts` writes the file. With `--check` it writes nothing and fetches neither the OpenSSF Scorecard score nor the time
 // of the latest release on npm, which are measured on main and which no pull request changes. The release time needs the tags (`git fetch --tags`). Either way it fails when
-// coverage is below its floor or another number got worse than the file says.
+// coverage is below its floor or another number got worse than the file says. When the Scorecard service fails, the recorded score is kept and a
+// warning says so (scorecard.ts).
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
 import { releaseSeconds } from './release-time.ts';
+import { scoreOf } from './scorecard.ts';
 import { metricsSchema, nextMetrics } from './metrics.ts';
 import type { Coverage, Measured, MeasuredRelease } from './metrics.ts';
 
@@ -19,8 +21,6 @@ const SUMMARIES = { builder: 'coverage/builder/coverage-summary.json', elements:
 const pct = z.object({ pct: z.number() });
 const summarySchema = z.object({ total: z.object({ lines: pct, functions: pct, statements: pct, branches: pct }) });
 const auditSchema = z.object({ metadata: z.object({ vulnerabilities: z.object({ total: z.number().int().min(0) }) }) });
-// https://api.securityscorecards.dev/ gives the latest score of a public repository as { score, checks, ... }.
-const scorecardSchema = z.object({ score: z.number().min(0).max(10) });
 // https://registry.npmjs.org/<package> gives the time of each version and the version tagged latest.
 const registrySchema = z.object({ 'dist-tags': z.object({ latest: z.string() }), time: z.record(z.string(), z.string()) });
 const pipelineSchema = z.object({ releaseTimeMinutes: z.number().positive() });
@@ -53,15 +53,6 @@ function countVulnerabilities(): number {
   return total;
 }
 
-/** The latest OpenSSF Scorecard score of the repository. */
-async function fetchScorecard(): Promise<number> {
-  const response = await fetch(SCORECARD);
-  if (!response.ok) {
-    throw new Error(`The Scorecard API answered ${String(response.status)}.`);
-  }
-  return scorecardSchema.parse(await response.json()).score;
-}
-
 /** How long the latest release on npm took from its merge commit, the tagged commit, to npm, against the limit in .github/pipeline.json. */
 async function fetchRelease(): Promise<MeasuredRelease> {
   const response = await fetch(REGISTRY);
@@ -79,21 +70,25 @@ async function fetchRelease(): Promise<MeasuredRelease> {
   return { version, minutes: Math.round(seconds / 6) / 10, limitMinutes };
 }
 
-async function measure(): Promise<Measured> {
-  return {
+/** The numbers, and the notes on those that could not be measured. A Scorecard service that fails gives a note, and the recorded score is kept. */
+async function measure(): Promise<{ readonly measured: Measured; readonly notes: readonly string[] }> {
+  const scored = CHECK ? { score: null, note: null } : await scoreOf(() => fetch(SCORECARD));
+  const measured = {
     coverage: { builder: readCoverage(SUMMARIES.builder), elements: readCoverage(SUMMARIES.elements) },
     vulnerabilities: countVulnerabilities(),
-    scorecard: CHECK ? null : await fetchScorecard(),
+    scorecard: scored.score,
     release: CHECK ? null : await fetchRelease(),
   };
+  return { measured, notes: scored.note === null ? [] : [scored.note] };
 }
 
 const recorded = metricsSchema.parse(JSON.parse(fs.readFileSync(FILE, 'utf8')));
-const { metrics, worse, warnings } = nextMetrics(recorded, await measure());
+const { measured, notes } = await measure();
+const { metrics, worse, warnings } = nextMetrics(recorded, measured);
 if (!CHECK) {
   fs.writeFileSync(FILE, `${JSON.stringify(metrics, null, 2)}\n`);
 }
-for (const line of warnings) {
+for (const line of [...notes, ...warnings]) {
   console.warn(`Warning: ${line}`);
 }
 for (const line of worse) {
