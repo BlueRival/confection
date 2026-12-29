@@ -30,5 +30,4 @@
 ## Related items
 
 - `button`: the base button. This one has its settings `show`, `icon-start`, `label`, `variant` and `size`.
-- `exit-this-page`: another page-level control for content pages.
 - `link`: a plain link.

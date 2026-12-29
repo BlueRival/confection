@@ -4551,32 +4551,6 @@ export namespace Components {
         "iconName": string;
     }
     /**
-     * A control fixed to the top of the viewport that leaves the site at once. A click, Enter, or 3 presses of Shift
-     * within 1 second replace the page with the neutral site, so Back does not return to it. It does not clear the
-     * browser history. See the spec for what else a service must do.
-     * @fires cf-exit - Before the page is replaced. Cancelable. `detail.reason` is `click`, `keyboard`, or `method`.
-     * Clear client storage here.
-     */
-    interface CfExitThisPage {
-        /**
-          * Fires the cancelable cf-exit event, then replaces the page. Returns false when a listener canceled the exit.
-         */
-        "exit": (reason?: string) => Promise<boolean>;
-        /**
-          * The hint under the label. Without it, the text `exitPageHint` of the language of the page: "Press Shift 3 times" in English.
-         */
-        "hint"?: string;
-        /**
-          * The address of the neutral site that replaces the page.
-          * @default 'https://www.google.com'
-         */
-        "href": string;
-        /**
-          * The text of the control. Without it, the text `exitPage` of the language of the page: "Exit this page" in English.
-         */
-        "label"?: string;
-    }
-    /**
      * Asks "Was this page helpful?" with Yes and No buttons, then collects an optional comment. It fires `cf-feedback` and
      * shows a thank-you message. It does not send anything itself.
      * @fires cf-feedback - When the user sends feedback. `detail` is `{ helpful: boolean, comment: string }`.
@@ -11722,10 +11696,6 @@ export interface CfEmptyStateCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfEmptyStateElement;
 }
-export interface CfExitThisPageCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfExitThisPageElement;
-}
 export interface CfFeedbackWidgetCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfFeedbackWidgetElement;
@@ -13524,30 +13494,6 @@ declare global {
     var HTMLCfErrorPageHelpItemElement: {
         prototype: HTMLCfErrorPageHelpItemElement;
         new (): HTMLCfErrorPageHelpItemElement;
-    };
-    interface HTMLCfExitThisPageElementEventMap {
-        "cf-exit": { reason: string };
-    }
-    /**
-     * A control fixed to the top of the viewport that leaves the site at once. A click, Enter, or 3 presses of Shift
-     * within 1 second replace the page with the neutral site, so Back does not return to it. It does not clear the
-     * browser history. See the spec for what else a service must do.
-     * @fires cf-exit - Before the page is replaced. Cancelable. `detail.reason` is `click`, `keyboard`, or `method`.
-     * Clear client storage here.
-     */
-    interface HTMLCfExitThisPageElement extends Components.CfExitThisPage, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfExitThisPageElementEventMap>(type: K, listener: (this: HTMLCfExitThisPageElement, ev: CfExitThisPageCustomEvent<HTMLCfExitThisPageElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfExitThisPageElementEventMap>(type: K, listener: (this: HTMLCfExitThisPageElement, ev: CfExitThisPageCustomEvent<HTMLCfExitThisPageElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfExitThisPageElement: {
-        prototype: HTMLCfExitThisPageElement;
-        new (): HTMLCfExitThisPageElement;
     };
     interface HTMLCfFeedbackWidgetElementEventMap {
         "cf-feedback": {
@@ -16267,7 +16213,6 @@ declare global {
         "cf-empty-state": HTMLCfEmptyStateElement;
         "cf-error-page": HTMLCfErrorPageElement;
         "cf-error-page-help-item": HTMLCfErrorPageHelpItemElement;
-        "cf-exit-this-page": HTMLCfExitThisPageElement;
         "cf-feedback-widget": HTMLCfFeedbackWidgetElement;
         "cf-fieldset": HTMLCfFieldsetElement;
         "cf-figure-and-caption": HTMLCfFigureAndCaptionElement;
@@ -20896,32 +20841,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "iconName"?: string;
-    }
-    /**
-     * A control fixed to the top of the viewport that leaves the site at once. A click, Enter, or 3 presses of Shift
-     * within 1 second replace the page with the neutral site, so Back does not return to it. It does not clear the
-     * browser history. See the spec for what else a service must do.
-     * @fires cf-exit - Before the page is replaced. Cancelable. `detail.reason` is `click`, `keyboard`, or `method`.
-     * Clear client storage here.
-     */
-    interface CfExitThisPage {
-        /**
-          * The hint under the label. Without it, the text `exitPageHint` of the language of the page: "Press Shift 3 times" in English.
-         */
-        "hint"?: string;
-        /**
-          * The address of the neutral site that replaces the page.
-          * @default 'https://www.google.com'
-         */
-        "href"?: string;
-        /**
-          * The text of the control. Without it, the text `exitPage` of the language of the page: "Exit this page" in English.
-         */
-        "label"?: string;
-        /**
-          * Before the page is replaced. Cancelable. `detail.reason` is `click`, `keyboard`, or `method`.
-         */
-        "onCf-exit"?: (event: CfExitThisPageCustomEvent<{ reason: string }>) => void;
     }
     /**
      * Asks "Was this page helpful?" with Yes and No buttons, then collects an optional comment. It fires `cf-feedback` and
@@ -28924,11 +28843,6 @@ declare namespace LocalJSX {
     interface CfErrorPageHelpItemAttributes {
         "iconName": string;
     }
-    interface CfExitThisPageAttributes {
-        "href": string;
-        "label": string;
-        "hint": string;
-    }
     interface CfFeedbackWidgetAttributes {
         "question": string;
         "commentOn": 'no' | 'both' | 'none';
@@ -30341,7 +30255,6 @@ declare namespace LocalJSX {
         "cf-empty-state": Omit<CfEmptyState, keyof CfEmptyStateAttributes> & { [K in keyof CfEmptyState & keyof CfEmptyStateAttributes]?: CfEmptyState[K] } & { [K in keyof CfEmptyState & keyof CfEmptyStateAttributes as `attr:${K}`]?: CfEmptyStateAttributes[K] } & { [K in keyof CfEmptyState & keyof CfEmptyStateAttributes as `prop:${K}`]?: CfEmptyState[K] };
         "cf-error-page": Omit<CfErrorPage, keyof CfErrorPageAttributes> & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes]?: CfErrorPage[K] } & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes as `attr:${K}`]?: CfErrorPageAttributes[K] } & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes as `prop:${K}`]?: CfErrorPage[K] };
         "cf-error-page-help-item": Omit<CfErrorPageHelpItem, keyof CfErrorPageHelpItemAttributes> & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes]?: CfErrorPageHelpItem[K] } & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes as `attr:${K}`]?: CfErrorPageHelpItemAttributes[K] } & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes as `prop:${K}`]?: CfErrorPageHelpItem[K] };
-        "cf-exit-this-page": Omit<CfExitThisPage, keyof CfExitThisPageAttributes> & { [K in keyof CfExitThisPage & keyof CfExitThisPageAttributes]?: CfExitThisPage[K] } & { [K in keyof CfExitThisPage & keyof CfExitThisPageAttributes as `attr:${K}`]?: CfExitThisPageAttributes[K] } & { [K in keyof CfExitThisPage & keyof CfExitThisPageAttributes as `prop:${K}`]?: CfExitThisPage[K] };
         "cf-feedback-widget": Omit<CfFeedbackWidget, keyof CfFeedbackWidgetAttributes> & { [K in keyof CfFeedbackWidget & keyof CfFeedbackWidgetAttributes]?: CfFeedbackWidget[K] } & { [K in keyof CfFeedbackWidget & keyof CfFeedbackWidgetAttributes as `attr:${K}`]?: CfFeedbackWidgetAttributes[K] } & { [K in keyof CfFeedbackWidget & keyof CfFeedbackWidgetAttributes as `prop:${K}`]?: CfFeedbackWidget[K] };
         "cf-fieldset": Omit<CfFieldset, keyof CfFieldsetAttributes> & { [K in keyof CfFieldset & keyof CfFieldsetAttributes]?: CfFieldset[K] } & { [K in keyof CfFieldset & keyof CfFieldsetAttributes as `attr:${K}`]?: CfFieldsetAttributes[K] } & { [K in keyof CfFieldset & keyof CfFieldsetAttributes as `prop:${K}`]?: CfFieldset[K] };
         "cf-figure-and-caption": Omit<CfFigureAndCaption, keyof CfFigureAndCaptionAttributes> & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes]?: CfFigureAndCaption[K] } & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes as `attr:${K}`]?: CfFigureAndCaptionAttributes[K] } & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes as `prop:${K}`]?: CfFigureAndCaption[K] };
@@ -31156,14 +31069,6 @@ declare module "@stencil/core" {
              * and its content. The content is text or a link.
              */
             "cf-error-page-help-item": LocalJSX.IntrinsicElements["cf-error-page-help-item"] & JSXBase.HTMLAttributes<HTMLCfErrorPageHelpItemElement>;
-            /**
-             * A control fixed to the top of the viewport that leaves the site at once. A click, Enter, or 3 presses of Shift
-             * within 1 second replace the page with the neutral site, so Back does not return to it. It does not clear the
-             * browser history. See the spec for what else a service must do.
-             * @fires cf-exit - Before the page is replaced. Cancelable. `detail.reason` is `click`, `keyboard`, or `method`.
-             * Clear client storage here.
-             */
-            "cf-exit-this-page": LocalJSX.IntrinsicElements["cf-exit-this-page"] & JSXBase.HTMLAttributes<HTMLCfExitThisPageElement>;
             /**
              * Asks "Was this page helpful?" with Yes and No buttons, then collects an optional comment. It fires `cf-feedback` and
              * shows a thank-you message. It does not send anything itself.

@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (310)
+## Components and layouts (309)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -269,7 +269,6 @@ each spec file.
 | navigation/command-palette                   | [elements/components/navigation/command-palette.md](elements/components/navigation/command-palette.md)                                     |
 | navigation/context-menu                      | [elements/components/navigation/context-menu.md](elements/components/navigation/context-menu.md)                                           |
 | navigation/dropdown-menu                     | [elements/components/navigation/dropdown-menu.md](elements/components/navigation/dropdown-menu.md)                                         |
-| navigation/exit-this-page                    | [elements/components/navigation/exit-this-page.md](elements/components/navigation/exit-this-page.md)                                       |
 | navigation/global-search                     | [elements/components/navigation/global-search.md](elements/components/navigation/global-search.md)                                         |
 | navigation/in-page-navigation                | [elements/components/navigation/in-page-navigation.md](elements/components/navigation/in-page-navigation.md)                               |
 | navigation/language-selector                 | [elements/components/navigation/language-selector.md](elements/components/navigation/language-selector.md)                                 |
