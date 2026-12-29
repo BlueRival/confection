@@ -39,7 +39,9 @@ export class Playback {
   private listening = new AbortController();
   private reading = new AbortController();
   // Where to go on when another file of the same thing, or the next thing, has loaded.
-  private goOn: { readonly time: number; readonly isPlaying: boolean } | null = null;
+  private goOn: { readonly time: number; readonly isPlaying: boolean; readonly file?: string } | null = null;
+  // The file and the time of an element that left the page.
+  private left: { readonly media: HTMLMediaElement; readonly file: string; readonly time: number } | null = null;
   private readonly listener: PlaybackListener;
 
   constructor(listener: PlaybackListener) {
@@ -71,6 +73,39 @@ export class Playback {
     }
   };
 
+  /** Pauses an element that leaves the page, and lets go of its file unless the element is back at once, as after a move. */
+  leave(): void {
+    this.pause();
+    setTimeout(() => {
+      const { media } = this;
+      const file = media?.getAttribute('src');
+      if (media && file && !media.isConnected) {
+        this.left = { media, file, time: media.currentTime };
+        this.letGo(media);
+      }
+    });
+  }
+
+  // Without this, a browser goes on loading the file and holds it until it clears the element away.
+  private letGo(media: HTMLMediaElement): void {
+    this.follow(undefined);
+    playing = playing === media ? null : playing;
+    media.removeAttribute('src');
+    media.load();
+  }
+
+  /** Gives an element that is back on the page its file again, at the time where it was. */
+  comeBack(): void {
+    const { left } = this;
+    this.left = null;
+    if (left) {
+      // Only this file goes on there: the page may give the player another one before it has loaded.
+      this.goOn = { time: left.time, isPlaying: false, file: left.file };
+      this.follow(left.media);
+      left.media.setAttribute('src', left.file);
+    }
+  }
+
   private readonly read = (): void => {
     if (this.media) {
       this.state = stateOf(this.media);
@@ -89,7 +124,7 @@ export class Playback {
   private readonly handleLoaded = (): void => {
     const { goOn, media } = this;
     this.goOn = null;
-    if (goOn && media) {
+    if (goOn && media && (goOn.file ?? media.getAttribute('src')) === media.getAttribute('src')) {
       media.currentTime = goOn.time;
       if (goOn.isPlaying) {
         this.play();
