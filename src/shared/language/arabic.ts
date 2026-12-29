@@ -301,7 +301,6 @@ export const arabic: Record<TextKey, Text> = {
   labelText: '{label}: {text}',
   labelTotal: '{label}، الإجمالي',
   lane: 'المسار',
-  language: 'اللغة',
   largestCities: 'أكبر المدن: {names}.',
   last30Days: 'آخر 30 يومًا',
   last7Days: 'آخر 7 أيام',

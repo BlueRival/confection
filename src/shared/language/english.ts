@@ -272,7 +272,6 @@ export const english = {
   labelText: '{label}: {text}',
   labelTotal: '{label}, total',
   lane: 'Lane',
-  language: 'Language',
   largestCities: 'The largest cities: {names}.',
   last30Days: 'Last 30 days',
   last7Days: 'Last 7 days',

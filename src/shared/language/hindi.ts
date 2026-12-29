@@ -272,7 +272,6 @@ export const hindi: Record<TextKey, Text> = {
   labelText: '{label}: {text}',
   labelTotal: '{label}, कुल',
   lane: 'लेन',
-  language: 'भाषा',
   largestCities: 'सबसे बड़े शहर: {names}।',
   last30Days: 'पिछले 30 दिन',
   last7Days: 'पिछले 7 दिन',

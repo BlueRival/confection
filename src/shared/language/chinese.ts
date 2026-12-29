@@ -273,7 +273,6 @@ export const chinese: Record<TextKey, Text> = {
   labelText: '{label}：{text}',
   labelTotal: '{label}，合计',
   lane: '泳道',
-  language: '语言',
   largestCities: '最大的城市：{names}。',
   last30Days: '过去 30 天',
   last7Days: '过去 7 天',

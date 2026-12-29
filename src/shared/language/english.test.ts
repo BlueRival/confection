@@ -52,8 +52,8 @@ const NOT_TEXT = new Set([
 ]);
 // The tables of texts, English and the languages the library comes with, are the words themselves, not code that writes words.
 const TABLE = /language[\\/](english|spanish|chinese|hindi|arabic)\.ts$/;
-// Names written in their own language in every language: the states of the United States, as an address or a map names them, and each language as a language selector names it.
-const OWN_NAME_FILES = /((address-entry|choropleth-map)\.helpers|language-selector)\.tsx?$/;
+// Names written in their own language in every language: the states of the United States, as an address or a map names them.
+const OWN_NAME_FILES = /(address-entry|choropleth-map)\.helpers\.tsx?$/;
 // Comments are not written on a page.
 const COMMENT = /\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm;
 

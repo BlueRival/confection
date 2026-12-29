@@ -272,7 +272,6 @@ export const spanish: Record<TextKey, Text> = {
   labelText: '{label}: {text}',
   labelTotal: '{label}, total',
   lane: 'Carril',
-  language: 'Idioma',
   largestCities: 'Las ciudades más grandes: {names}.',
   last30Days: 'Últimos 30 días',
   last7Days: 'Últimos 7 días',

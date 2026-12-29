@@ -57,7 +57,6 @@ import { InPageItem } from "./components/navigation/in-page-navigation/in-page-n
 import { AffectedService, IncidentUpdate } from "./components/status/incident-communication/incident-communication.types";
 import { LegendItem, SeriesToggleDetail } from "./components/data-visualization/interactive-legend/interactive-legend.types";
 import { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
-import { Language } from "./components/navigation/language-selector/language-selector.types";
 import { LegendItem as LegendItem1 } from "./components/data-display/legend/legend.types";
 import { LinkListLink } from "./components/content/link-list/link-list.types";
 import { ListAndDetailView } from "./components/screen/list-and-detail/list-and-detail.types";
@@ -151,7 +150,6 @@ export { InPageItem } from "./components/navigation/in-page-navigation/in-page-n
 export { AffectedService, IncidentUpdate } from "./components/status/incident-communication/incident-communication.types";
 export { LegendItem, SeriesToggleDetail } from "./components/data-visualization/interactive-legend/interactive-legend.types";
 export { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
-export { Language } from "./components/navigation/language-selector/language-selector.types";
 export { LegendItem as LegendItem1 } from "./components/data-display/legend/legend.types";
 export { LinkListLink } from "./components/content/link-list/link-list.types";
 export { ListAndDetailView } from "./components/screen/list-and-detail/list-and-detail.types";
@@ -5947,38 +5945,6 @@ export namespace Components {
         "label": string;
     }
     /**
-     * A control that lists languages by their own names and sets the language of the page. It sets `lang` on the `html`
-     * element and fires `cf-language-change`. It does not translate text.
-     * `languages` is an array of `{ code, label }`.
-     * @fires cf-language-change - The language changed. `detail.code` is the language code and `detail.label` is its name.
-     */
-    interface CfLanguageSelector {
-        /**
-          * Hides the label and draws a smaller select.
-          * @default false
-         */
-        "compact": boolean;
-        /**
-          * The text of the label. Without it, the text `language` of the language of the page: "Language" in English.
-         */
-        "label"?: string;
-        /**
-          * The languages offered, each with a code and its own name.
-          * @default structuredClone(DEFAULTS.languages)
-         */
-        "languages": Language[];
-        /**
-          * The key under which the choice is kept in the browser. An empty key keeps nothing.
-          * @default ''
-         */
-        "storageKey": string;
-        /**
-          * The code of the chosen language, such as en.
-          * @default ''
-         */
-        "value": string;
-    }
-    /**
      * A legend names the series of a chart: a swatch with the color and the shape of the series, and its label. The entries
      * are a property: `items` is [{ label, value, slot, color }]. `slot` is the chart color from 1 to 8, or a severity level
      * (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of
@@ -11752,10 +11718,6 @@ export interface CfInteractiveLegendCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfInteractiveLegendElement;
 }
-export interface CfLanguageSelectorCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfLanguageSelectorElement;
-}
 export interface CfLightboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfLightboxElement;
@@ -14100,32 +14062,6 @@ declare global {
         prototype: HTMLCfKeyValueListRowElement;
         new (): HTMLCfKeyValueListRowElement;
     };
-    interface HTMLCfLanguageSelectorElementEventMap {
-        "cf-language-change": {
-    code: string;
-    label: string;
-  };
-    }
-    /**
-     * A control that lists languages by their own names and sets the language of the page. It sets `lang` on the `html`
-     * element and fires `cf-language-change`. It does not translate text.
-     * `languages` is an array of `{ code, label }`.
-     * @fires cf-language-change - The language changed. `detail.code` is the language code and `detail.label` is its name.
-     */
-    interface HTMLCfLanguageSelectorElement extends Components.CfLanguageSelector, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfLanguageSelectorElementEventMap>(type: K, listener: (this: HTMLCfLanguageSelectorElement, ev: CfLanguageSelectorCustomEvent<HTMLCfLanguageSelectorElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfLanguageSelectorElementEventMap>(type: K, listener: (this: HTMLCfLanguageSelectorElement, ev: CfLanguageSelectorCustomEvent<HTMLCfLanguageSelectorElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfLanguageSelectorElement: {
-        prototype: HTMLCfLanguageSelectorElement;
-        new (): HTMLCfLanguageSelectorElement;
-    };
     /**
      * A legend names the series of a chart: a swatch with the color and the shape of the series, and its label. The entries
      * are a property: `items` is [{ label, value, slot, color }]. `slot` is the chart color from 1 to 8, or a severity level
@@ -16247,7 +16183,6 @@ declare global {
         "cf-interactive-legend": HTMLCfInteractiveLegendElement;
         "cf-key-value-list": HTMLCfKeyValueListElement;
         "cf-key-value-list-row": HTMLCfKeyValueListRowElement;
-        "cf-language-selector": HTMLCfLanguageSelectorElement;
         "cf-legend": HTMLCfLegendElement;
         "cf-lightbox": HTMLCfLightboxElement;
         "cf-line-chart": HTMLCfLineChartElement;
@@ -22270,45 +22205,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "label"?: string;
-    }
-    /**
-     * A control that lists languages by their own names and sets the language of the page. It sets `lang` on the `html`
-     * element and fires `cf-language-change`. It does not translate text.
-     * `languages` is an array of `{ code, label }`.
-     * @fires cf-language-change - The language changed. `detail.code` is the language code and `detail.label` is its name.
-     */
-    interface CfLanguageSelector {
-        /**
-          * Hides the label and draws a smaller select.
-          * @default false
-         */
-        "compact"?: boolean;
-        /**
-          * The text of the label. Without it, the text `language` of the language of the page: "Language" in English.
-         */
-        "label"?: string;
-        /**
-          * The languages offered, each with a code and its own name.
-          * @default structuredClone(DEFAULTS.languages)
-         */
-        "languages"?: Language[];
-        /**
-          * The language changed. `detail.code` is the language code and `detail.label` is its name.
-         */
-        "onCf-language-change"?: (event: CfLanguageSelectorCustomEvent<{
-    code: string;
-    label: string;
-  }>) => void;
-        /**
-          * The key under which the choice is kept in the browser. An empty key keeps nothing.
-          * @default ''
-         */
-        "storageKey"?: string;
-        /**
-          * The code of the chosen language, such as en.
-          * @default ''
-         */
-        "value"?: string;
     }
     /**
      * A legend names the series of a chart: a swatch with the color and the shape of the series, and its label. The entries
@@ -29103,12 +28999,6 @@ declare namespace LocalJSX {
     interface CfKeyValueListRowAttributes {
         "label": string;
     }
-    interface CfLanguageSelectorAttributes {
-        "value": string;
-        "label": string;
-        "compact": boolean;
-        "storageKey": string;
-    }
     interface CfLegendAttributes {
         "layout": 'horizontal' | 'vertical';
         "shape": 'square' | 'line' | 'dot';
@@ -30289,7 +30179,6 @@ declare namespace LocalJSX {
         "cf-interactive-legend": Omit<CfInteractiveLegend, keyof CfInteractiveLegendAttributes> & { [K in keyof CfInteractiveLegend & keyof CfInteractiveLegendAttributes]?: CfInteractiveLegend[K] } & { [K in keyof CfInteractiveLegend & keyof CfInteractiveLegendAttributes as `attr:${K}`]?: CfInteractiveLegendAttributes[K] } & { [K in keyof CfInteractiveLegend & keyof CfInteractiveLegendAttributes as `prop:${K}`]?: CfInteractiveLegend[K] };
         "cf-key-value-list": Omit<CfKeyValueList, keyof CfKeyValueListAttributes> & { [K in keyof CfKeyValueList & keyof CfKeyValueListAttributes]?: CfKeyValueList[K] } & { [K in keyof CfKeyValueList & keyof CfKeyValueListAttributes as `attr:${K}`]?: CfKeyValueListAttributes[K] } & { [K in keyof CfKeyValueList & keyof CfKeyValueListAttributes as `prop:${K}`]?: CfKeyValueList[K] };
         "cf-key-value-list-row": Omit<CfKeyValueListRow, keyof CfKeyValueListRowAttributes> & { [K in keyof CfKeyValueListRow & keyof CfKeyValueListRowAttributes]?: CfKeyValueListRow[K] } & { [K in keyof CfKeyValueListRow & keyof CfKeyValueListRowAttributes as `attr:${K}`]?: CfKeyValueListRowAttributes[K] } & { [K in keyof CfKeyValueListRow & keyof CfKeyValueListRowAttributes as `prop:${K}`]?: CfKeyValueListRow[K] };
-        "cf-language-selector": Omit<CfLanguageSelector, keyof CfLanguageSelectorAttributes> & { [K in keyof CfLanguageSelector & keyof CfLanguageSelectorAttributes]?: CfLanguageSelector[K] } & { [K in keyof CfLanguageSelector & keyof CfLanguageSelectorAttributes as `attr:${K}`]?: CfLanguageSelectorAttributes[K] } & { [K in keyof CfLanguageSelector & keyof CfLanguageSelectorAttributes as `prop:${K}`]?: CfLanguageSelector[K] };
         "cf-legend": Omit<CfLegend, keyof CfLegendAttributes> & { [K in keyof CfLegend & keyof CfLegendAttributes]?: CfLegend[K] } & { [K in keyof CfLegend & keyof CfLegendAttributes as `attr:${K}`]?: CfLegendAttributes[K] } & { [K in keyof CfLegend & keyof CfLegendAttributes as `prop:${K}`]?: CfLegend[K] };
         "cf-lightbox": Omit<CfLightbox, keyof CfLightboxAttributes> & { [K in keyof CfLightbox & keyof CfLightboxAttributes]?: CfLightbox[K] } & { [K in keyof CfLightbox & keyof CfLightboxAttributes as `attr:${K}`]?: CfLightboxAttributes[K] } & { [K in keyof CfLightbox & keyof CfLightboxAttributes as `prop:${K}`]?: CfLightbox[K] };
         "cf-line-chart": Omit<CfLineChart, keyof CfLineChartAttributes> & { [K in keyof CfLineChart & keyof CfLineChartAttributes]?: CfLineChart[K] } & { [K in keyof CfLineChart & keyof CfLineChartAttributes as `attr:${K}`]?: CfLineChartAttributes[K] } & { [K in keyof CfLineChart & keyof CfLineChartAttributes as `prop:${K}`]?: CfLineChart[K] };
@@ -31321,13 +31210,6 @@ declare module "@stencil/core" {
              * One pair of a `cf-key-value-list`. It draws nothing itself: the list draws it.
              */
             "cf-key-value-list-row": LocalJSX.IntrinsicElements["cf-key-value-list-row"] & JSXBase.HTMLAttributes<HTMLCfKeyValueListRowElement>;
-            /**
-             * A control that lists languages by their own names and sets the language of the page. It sets `lang` on the `html`
-             * element and fires `cf-language-change`. It does not translate text.
-             * `languages` is an array of `{ code, label }`.
-             * @fires cf-language-change - The language changed. `detail.code` is the language code and `detail.label` is its name.
-             */
-            "cf-language-selector": LocalJSX.IntrinsicElements["cf-language-selector"] & JSXBase.HTMLAttributes<HTMLCfLanguageSelectorElement>;
             /**
              * A legend names the series of a chart: a swatch with the color and the shape of the series, and its label. The entries
              * are a property: `items` is [{ label, value, slot, color }]. `slot` is the chart color from 1 to 8, or a severity level
