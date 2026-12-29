@@ -1,3 +1,9 @@
+## 0.37.1 - 2026-12-29
+
+- Fixed: the search of the component library finds a component by any of its tags.
+- Fixed: a tooltip no longer stays open on a touch screen after a tap elsewhere on the page.
+- Internal: the recorded OpenSSF Scorecard score is the measured one, 8.8.
+
 ## 0.37.0 - 2026-12-29
 
 - Added: the setting `inline` of the color picker (`cf-color-picker`) shows its color area in the page, with no popup.

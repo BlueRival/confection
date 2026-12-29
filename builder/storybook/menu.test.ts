@@ -9,7 +9,10 @@ const LOOKS = { light: { base: 'light', appBg: '#eeeeee' }, dark: { base: 'dark'
 
 // A mock of the part of Storybook that holds the settings of the menu and tells an addon what happens.
 const mock = vi.hoisted(() => {
-  const config: { theme?: { readonly appBg?: string } } = {};
+  const config: {
+    theme?: { readonly appBg?: string };
+    sidebar?: { readonly renderLabel: (item: { readonly type: string; readonly name: string }) => string };
+  } = {};
   const heard = new Map<string, (sent: { readonly globals: { readonly theme?: string } }) => void>();
   const setOptions = vi.fn<(options: { readonly theme: { readonly appBg: string } }) => void>();
   return { config, heard, setOptions };
@@ -57,5 +60,13 @@ describe('the menu', () => {
     expect(isOurs(mock.config.theme)).toBe(false);
     mock.heard.get(GLOBALS_UPDATED)?.({ globals: { theme: 'dark' } });
     expect(mock.setOptions).not.toHaveBeenCalled();
+  });
+
+  it('shows the title of a component without the tags that the search finds it by', () => {
+    start();
+    const label = mock.config.sidebar?.renderLabel;
+    expect(label?.({ type: 'component', name: 'Data table: x-table x-table-row' })).toBe('Data table');
+    expect(label?.({ type: 'story', name: 'Sorted: by date' })).toBe('Sorted: by date');
+    expect(label?.({ type: 'group', name: 'Data display' })).toBe('Data display');
   });
 });

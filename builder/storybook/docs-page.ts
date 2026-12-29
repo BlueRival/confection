@@ -8,7 +8,7 @@ import { watchWindows } from './window-edges.ts';
 
 /** What the file of a component says for its page. */
 interface PageParameters {
-  readonly confection?: { readonly guidance?: string };
+  readonly confection?: { readonly guidance?: string; readonly title?: string };
 }
 
 /** The page of the browser that a plain click leads to, or nothing for any other click. A click with a key held down opens a new tab, as everywhere. */
@@ -38,7 +38,8 @@ export function ComponentPage() {
   return createElement(
     'div',
     { onClick: follow, ref: page },
-    createElement(Title),
+    // The name of the page carries the tags for the search; the heading is the title alone.
+    createElement(Title, null, confection.title),
     createElement(Description),
     createElement(Primary),
     createElement(Controls),

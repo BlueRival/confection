@@ -6,7 +6,7 @@ import { formatHtml } from '../../storybook/format-html.ts';
 import { isKept } from '../../storybook/html-parts.ts';
 import { controlOf } from './controls.ts';
 import type { Known } from './controls.ts';
-import { addressOf, titleOf, titleOfExample } from './item-links.ts';
+import { addressOf, titleOf, titleOfExample, titleWithTags } from './item-links.ts';
 import type { Linker, Manner } from './item-links.ts';
 import { literal } from './story-file.ts';
 import type { StoryFile } from './story-file.ts';
@@ -143,7 +143,9 @@ function metaOf(item: Item, { icons, link }: Surroundings) {
   const describe: Describe = (text) => link(asMarkdown(text), item, 'code');
   const height = FRAMED[item.category];
   return {
-    title: titleOf(item),
+    // The address of the page stays that of the title alone.
+    id: addressOf(titleOf(item)),
+    title: titleWithTags(item),
     tags: ['autodocs'],
     argTypes: {
       ...CONTENT,
@@ -153,6 +155,7 @@ function metaOf(item: Item, { icons, link }: Surroundings) {
       ...(height !== undefined && { layout: 'fullscreen' }),
       docs: { description: { component: introduction(item, describe) }, ...(height !== undefined && { story: { inline: false, height } }) },
       confection: {
+        title: item.title,
         guidance: guidanceText(item, link),
         components: Object.fromEntries(
           item.components.map((component) => [component.tag, { attributes: attributesOf(component), defaults: defaultsOf(component) }]),

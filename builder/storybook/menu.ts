@@ -19,6 +19,15 @@ const mark = (theme: string | undefined): void => {
   document.documentElement.dataset['menuTheme'] = theme === 'dark' ? 'dark' : 'light';
 };
 
+/** One entry of the menu. */
+interface Entry {
+  readonly type: string;
+  readonly name: string;
+}
+
+// The name of a component ends with its tags, for the search. The menu shows its title alone.
+const labelOf = ({ type, name }: Entry): string => (type === 'component' ? (name.split(': ')[0] ?? name) : name);
+
 export { themeOf };
 
 /** Gives the menu the look of the library. */
@@ -27,6 +36,7 @@ export function showMenu(looks: BrandLooks): void {
   mark(first);
   addons.setConfig({
     theme: themeOf(looks, first),
+    sidebar: { renderLabel: labelOf },
     layoutCustomisations: {
       showPanel: ({ storyId }: { readonly storyId?: string }, usual: boolean): boolean => usual && !NOTHING_TO_CHANGE.test(storyId ?? ''),
     },

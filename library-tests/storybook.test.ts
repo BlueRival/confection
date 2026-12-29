@@ -122,7 +122,7 @@ const MENU = [
 
 describe('the browser of the library', () => {
   it('has a page of documentation and every sample of every item, and the tokens', () => {
-    const titles = new Set(entries.filter(({ type }) => type === 'docs').map(({ title }) => title.split('/').at(-1)));
+    const titles = new Set(entries.filter(({ type }) => type === 'docs').map(({ title }) => title.split('/').at(-1)?.split(': ')[0]));
     expect(library.items.filter(({ title }) => !titles.has(title))).toEqual([]);
     const stories = entries.filter(({ type, title }) => type === 'story' && title.startsWith('Components/'));
     expect(stories).toHaveLength(library.items.flatMap(({ samples }) => samples).length);
@@ -151,6 +151,7 @@ describe('the browser of the library', () => {
     const { page, faults } = await open('components-actions-button--docs', '', 'docs');
     const guidance = page.getByRole('heading', { name: 'When to use' });
     await guidance.waitFor();
+    expect(await page.locator('h1.sbdocs-title').textContent()).toBe('Button');
     const top = async (part: string): Promise<number> => (await page.locator(part).first().boundingBox())?.y ?? Number.NaN;
     const [sample, controls, text] = [
       await top(`.docs-story ${library.prefix}-button`),
@@ -315,6 +316,25 @@ describe('the menu of the browser', () => {
       const wanted = await asDrawn(page, style, token);
       await expect.poll(() => styleOf(page, part, style, pseudo), { message: `${part} ${style}` }).toBe(wanted);
     }
+    await page.close();
+  });
+
+  it.each(['cf-detail-panel', 'cf-settings-actions'])('finds a component by a tag: %s', async (tag) => {
+    const { page } = await newPage(BUTTON);
+    await page.goto(`${ORIGIN}/index.html?path=/story/${BUTTON}`);
+    await page.locator(CHOSEN).waitFor();
+    await page.locator('#storybook-explorer-searchfield').fill(tag);
+    const found = page.locator('#storybook-explorer-menu [data-id]').first();
+    await found.waitFor({ timeout: 5000 });
+    expect(await found.textContent()).toContain(tag);
+    await page.close();
+  });
+
+  it('shows a component in the menu by its title alone', async () => {
+    const { page } = await newPage(BUTTON);
+    await page.goto(`${ORIGIN}/index.html?path=/story/${BUTTON}`);
+    await page.locator(CHOSEN).waitFor();
+    expect(await page.locator('.sidebar-container [data-item-id="components-actions-button-cf-button"]').first().textContent()).toBe('Button');
     await page.close();
   });
 

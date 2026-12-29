@@ -24,6 +24,7 @@
 ## Accessibility
 
 - 1.4.13 Content on hover or focus: the tooltip is dismissible with Escape, hoverable because it stays shown while the pointer is on it, and persistent until the user dismisses it or moves away.
+- On a touch screen the tooltip opens after a tap on its trigger, while the trigger also does its action, and closes with the next tap anywhere.
 - 1.4.3 Contrast (minimum): the text meets 4.5:1 on `color.background.inverse` in both modes.
 - 2.1.1 Keyboard: the tooltip shows on keyboard focus.
 - 2.4.7 Focus visible: the tooltip does not cover or replace the trigger's focus ring.

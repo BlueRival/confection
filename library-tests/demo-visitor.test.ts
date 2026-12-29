@@ -90,7 +90,7 @@ describe.concurrent.each(ENGINE_NAMES.map((engine, index) => [engine, brands[ind
       const demo = page.frameLocator('iframe:visible');
       const shown = demo.frameLocator('#storybook-preview-iframe');
       await demo.locator('[data-item-id="components-actions"]').click();
-      await demo.locator('[data-item-id="components-actions-button"]').click();
+      await demo.locator('[data-item-id="components-actions-button-cf-button"]').click();
       await demo.locator('[data-item-id="components-actions-button--docs"]').click();
       await shown.locator('#storybook-docs h1', { hasText: 'Button' }).waitFor();
       const theme = shown.locator('html');
@@ -134,7 +134,7 @@ describe.concurrent.each(ENGINE_NAMES.map((engine, index) => [engine, brands[ind
         };
         await isOf(brand);
         await demo.locator('[data-item-id="components-actions"]').click();
-        await demo.locator('[data-item-id="components-actions-button"]').click();
+        await demo.locator('[data-item-id="components-actions-button-cf-button"]').click();
         await demo.locator('[data-item-id="components-actions-button--docs"]').click();
         await shown.locator('#storybook-docs h1', { hasText: 'Button' }).waitFor();
         // Every library is loaded, and the one beside this has followed to the component, so the choice below loads nothing again.
