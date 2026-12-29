@@ -6,6 +6,13 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.35.9 - 2026-12-29
+
+- Added: the brand builder shows every color that confection makes from the brand's colors, lets each be replaced, marks the replaced ones, and warns when one makes text hard to read.
+- Changed: the brand builder asks four questions, one step at a time, in plain words: colors, fonts, shape, download.
+- Fixed: the brand builder offered fonts that the build refused, named the default twice in its lists, and stopped drawing the samples after one wrong setting.
+- Fixed: the samples of the brand builder did not show a change of lines or shadows.
+
 ## 0.35.8 - 2026-12-29
 
 - Changed: The project page and the README say first what confection is, and describe the two demo apps as realistic apps built with its components.
