@@ -32,3 +32,4 @@
 - `form-field`: the label, hint, and error structure of one field. A form field can itself be a fieldset.
 - `radio-group`, `checkbox-group`: groups of choices that render a fieldset.
 - `form`: checks the answers and lists every problem at the top.
+- The examples "Date and time" and "Start and end time": two pickers in the `row` slot, with one error for both.

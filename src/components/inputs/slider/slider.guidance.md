@@ -7,7 +7,7 @@
 
 ## When not to use
 
-- The answer is a range of dates or times: use `date-range-picker` or `time-range-picker`.
+- The answer is a range of dates or times: use `date-range-picker`, or two `time-picker` elements as the example "Start and end time" shows.
 - The user must enter an exact value, such as a dollar amount or a count. Prefer `number-input`. Typing an exact number is faster, easier to do with a keyboard or a screen reader, and easier to do with a tremor than placing a handle on a track. For an exact range, use two number inputs.
 - The range is unbounded or has very many steps.
 - The choice is between a few named options: use `radio-group`, or `button-group` with `selection`.
@@ -39,7 +39,7 @@
 
 - `number-input`: the item to prefer for an exact value, and the field beside the track.
 - `form-field`: the label, hint, and error structure.
-- `date-range-picker`, `time-range-picker`: a range of dates or times.
+- `date-range-picker`: a range of dates.
 - `filter-bar`: the filters of a list.
 - `radio-group`, `button-group`: choices between a few named options.
 - `progress-bar`: shows a value that the user does not set.
