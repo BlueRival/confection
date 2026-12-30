@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (217)
+## Components and layouts (216)
 
 | Element                              | Entry                                                                                                                      |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
@@ -211,8 +211,10 @@ each spec file.
 | layout-primitives/container          | [elements/components/layout-primitives/container.md](elements/components/layout-primitives/container.md)                   |
 | layout-primitives/form-layout        | [elements/components/layout-primitives/form-layout.md](elements/components/layout-primitives/form-layout.md)               |
 | layout-primitives/grid               | [elements/components/layout-primitives/grid.md](elements/components/layout-primitives/grid.md)                             |
+| layout-primitives/list-and-detail    | [elements/components/layout-primitives/list-and-detail.md](elements/components/layout-primitives/list-and-detail.md)       |
 | layout-primitives/masonry            | [elements/components/layout-primitives/masonry.md](elements/components/layout-primitives/masonry.md)                       |
 | layout-primitives/scroll-wrapper     | [elements/components/layout-primitives/scroll-wrapper.md](elements/components/layout-primitives/scroll-wrapper.md)         |
+| layout-primitives/split-panel        | [elements/components/layout-primitives/split-panel.md](elements/components/layout-primitives/split-panel.md)               |
 | layout-primitives/splitter           | [elements/components/layout-primitives/splitter.md](elements/components/layout-primitives/splitter.md)                     |
 | layout-primitives/stack              | [elements/components/layout-primitives/stack.md](elements/components/layout-primitives/stack.md)                           |
 | layout-primitives/text-columns       | [elements/components/layout-primitives/text-columns.md](elements/components/layout-primitives/text-columns.md)             |
@@ -242,9 +244,6 @@ each spec file.
 | overlays/onboarding-tour             | [elements/components/overlays/onboarding-tour.md](elements/components/overlays/onboarding-tour.md)                         |
 | overlays/popover                     | [elements/components/overlays/popover.md](elements/components/overlays/popover.md)                                         |
 | overlays/tooltip                     | [elements/components/overlays/tooltip.md](elements/components/overlays/tooltip.md)                                         |
-| screen/app-shell                     | [elements/components/screen/app-shell.md](elements/components/screen/app-shell.md)                                         |
-| screen/list-and-detail               | [elements/components/screen/list-and-detail.md](elements/components/screen/list-and-detail.md)                             |
-| screen/split-panel-screen            | [elements/components/screen/split-panel-screen.md](elements/components/screen/split-panel-screen.md)                       |
 | slides/slide-footer                  | [elements/components/slides/slide-footer.md](elements/components/slides/slide-footer.md)                                   |
 | slides/slide-frame                   | [elements/components/slides/slide-frame.md](elements/components/slides/slide-frame.md)                                     |
 | status/badge                         | [elements/components/status/badge.md](elements/components/status/badge.md)                                                 |

@@ -476,7 +476,6 @@ export const spanish: Record<TextKey, Text> = {
   submitted: 'Enviado',
   success: 'Correcto',
   summary: 'Resumen',
-  supportingInformation: 'Información adicional',
   tableScrollable: 'Tabla, desplazable',
   target: 'Objetivo',
   targetReading: '{label}, objetivo {target}, {status}',

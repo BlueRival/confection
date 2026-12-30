@@ -476,7 +476,6 @@ export const hindi: Record<TextKey, Text> = {
   submitted: 'जमा किया गया',
   success: 'सफल',
   summary: 'सारांश',
-  supportingInformation: 'सहायक जानकारी',
   tableScrollable: 'तालिका, स्क्रॉल करने योग्य',
   target: 'लक्ष्य',
   targetReading: '{label}, लक्ष्य {target}, {status}',

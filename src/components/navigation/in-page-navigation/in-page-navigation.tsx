@@ -8,6 +8,7 @@ import { intersectionObserver } from '../../../shared/observers';
 import type { IntersectionWatch } from '../../../shared/observers';
 import { textOf } from '../../../shared/language/language';
 import { CfInteractive } from '../../../shared/interactive';
+import { StickyRegion } from '../../../shared/sticky-region';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { items: [] as InPageItem[] };
@@ -26,7 +27,13 @@ const DEFAULTS = { items: [] as InPageItem[] };
  */
 @Component({
   tag: 'cf-in-page-navigation',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'in-page-navigation.css', 'in-page-navigation.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'in-page-navigation.css',
+    'in-page-navigation.host.css',
+    '../../../shared/sticky-region.css',
+  ],
   shadow: true,
 })
 export class CfInPageNavigation extends CfInteractive {
@@ -45,10 +52,16 @@ export class CfInPageNavigation extends CfInteractive {
   /** The section in view changed. `detail.id` is the id of the section, or empty before the first one. */
   @Event({ eventName: 'cf-change', bubbles: true, composed: true, cancelable: false }) cfChange!: EventEmitter<{ id: string }>;
 
+  private readonly region = new StickyRegion();
   private readonly visible = new Set<string>();
   private given = '';
   private observer: IntersectionWatch | null = null;
   private readonly onScroll = (): void => this.mark();
+
+  @Watch('sticky')
+  stickyChanged(): void {
+    this.region.watch(this.sticky);
+  }
 
   @Watch('items')
   itemsChanged(): void {
@@ -69,10 +82,12 @@ export class CfInPageNavigation extends CfInteractive {
 
   connectedCallback(): void {
     window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.stickyChanged();
   }
 
   disconnectedCallback(): void {
     window.removeEventListener('scroll', this.onScroll);
+    this.region.stop();
     this.observer?.disconnect();
   }
 

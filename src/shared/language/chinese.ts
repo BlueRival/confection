@@ -477,7 +477,6 @@ export const chinese: Record<TextKey, Text> = {
   submitted: '已提交',
   success: '成功',
   summary: '摘要',
-  supportingInformation: '补充信息',
   tableScrollable: '表格，可滚动',
   target: '目标',
   targetReading: '{label}，目标 {target}，{status}',

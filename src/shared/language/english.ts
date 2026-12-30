@@ -476,7 +476,6 @@ export const english = {
   submitted: 'Submitted',
   success: 'Success',
   summary: 'Summary',
-  supportingInformation: 'Supporting information',
   tableScrollable: 'Table, scrollable',
   target: 'Target',
   targetReading: '{label}, target {target}, {status}',

@@ -1,41 +1,41 @@
-/* Implements layouts/split-panel-screen/spec.md, spec version 0.2.0. */
+/* Implements layouts/split-panel/spec.md, spec version 0.2.0. */
 @layer cf.elements {
   /* The block is a container, so its parts follow the width of the region that holds it and not the page. A script sets
      the private property --_panel-size on the body, as a percent, while the user moves the divider. */
-  .cf-split-panel-screen {
+  .cf-split-panel {
     container-type: inline-size;
     min-width: 0;
   }
 
-  .cf-split-panel-screen[data-dragging] {
+  .cf-split-panel[data-dragging] {
     user-select: none;
   }
 
   /* Narrow and default: 1 view at a time. data-panel says which one shows. */
-  .cf-split-panel-screen__body {
+  .cf-split-panel__body {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--cf-space-300);
     min-width: 0;
   }
 
-  .cf-split-panel-screen[data-panel="open"] .cf-split-panel-screen__main,
-  .cf-split-panel-screen[data-panel="closed"] .cf-split-panel-screen__panel,
-  .cf-split-panel-screen .cf-split-handle {
+  .cf-split-panel[data-panel="open"] .cf-split-panel__main,
+  .cf-split-panel[data-panel="closed"] .cf-split-panel__panel,
+  .cf-split-panel .cf-split-handle {
     display: none;
   }
 
-  .cf-split-panel-screen__main {
+  .cf-split-panel__main {
     min-width: 0;
   }
 
   /* The main content and the panel body are the consumer's content. They shrink inside their regions. */
-  .cf-split-panel-screen__main ::slotted(*),
-  .cf-split-panel-screen__panel-body ::slotted(*) {
+  .cf-split-panel__main ::slotted(*),
+  .cf-split-panel__panel-body ::slotted(*) {
     min-width: 0;
   }
 
-  .cf-split-panel-screen__panel {
+  .cf-split-panel__panel {
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -46,7 +46,7 @@
     background: var(--cf-color-background-surface);
   }
 
-  .cf-split-panel-screen__panel-header {
+  .cf-split-panel__panel-header {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -57,7 +57,7 @@
     background: var(--cf-color-background-surface-subtle);
   }
 
-  .cf-split-panel-screen__title {
+  .cf-split-panel__title {
     flex: 1 1 0;
     min-width: 0;
     margin: 0;
@@ -70,11 +70,11 @@
     overflow-wrap: anywhere;
   }
 
-  .cf-split-panel-screen__title:focus {
+  .cf-split-panel__title:focus {
     outline: none;
   }
 
-  .cf-split-panel-screen__panel-body {
+  .cf-split-panel__panel-body {
     display: flex;
     flex: 1;
     flex-direction: column;
@@ -84,12 +84,12 @@
   }
 
   /* The close button shows from wide. Below wide the back control does the same job. */
-  .cf-split-panel-screen__close-button {
+  .cf-split-panel__close-button {
     display: none;
   }
 
   /* The back control returns from the panel view to main. It shows only when the panel replaces main. */
-  .cf-split-panel-screen__back {
+  .cf-split-panel__back {
     display: inline-flex;
     flex: 1 1 100%;
     align-items: center;
@@ -109,18 +109,18 @@
     cursor: pointer;
   }
 
-  .cf-split-panel-screen__back:hover {
+  .cf-split-panel__back:hover {
     color: var(--cf-color-text-link-hover);
   }
 
-  .cf-split-panel-screen__back-icon {
+  .cf-split-panel__back-icon {
     inline-size: 1.25em;
     block-size: 1.25em;
   }
 
   /* The control in main that opens the panel. The open row shows a bar at its start edge and a heavier weight, so the
      selection does not rely on color. */
-  .cf-split-panel-screen__trigger {
+  .cf-split-panel__trigger {
     display: inline-flex;
     align-items: center;
     min-block-size: var(--cf-size-target-min);
@@ -140,11 +140,11 @@
     overflow-wrap: anywhere;
   }
 
-  .cf-split-panel-screen__trigger:hover {
+  .cf-split-panel__trigger:hover {
     color: var(--cf-color-text-link-hover);
   }
 
-  .cf-split-panel-screen__trigger[aria-expanded="true"] {
+  .cf-split-panel__trigger[aria-expanded="true"] {
     border-inline-start-color: var(--cf-color-state-selected-border);
     background: var(--cf-color-state-selected);
     color: var(--cf-color-text-primary);
@@ -154,14 +154,14 @@
 
   /* Forced colors drop the background, and a brand with round corners has no bar. */
   @media (forced-colors: active) {
-    .cf-split-panel-screen__trigger[aria-expanded="true"] {
+    .cf-split-panel__trigger[aria-expanded="true"] {
       border-inline-start: var(--cf-border-width-heavy) solid Highlight;
     }
   }
 
   /* Wide: main and panel share the width. The divider is a column between them. */
   @container (min-width: 800px) {
-    .cf-split-panel-screen__body {
+    .cf-split-panel__body {
       --_main: minmax(0, 1fr);
       --_divider: var(--cf-size-target-min);
       --_panel: var(--_panel-size, 33%);
@@ -171,46 +171,46 @@
       block-size: calc(var(--cf-space-1200) * 7);
     }
 
-    .cf-split-panel-screen[data-panel="closed"] .cf-split-panel-screen__body {
+    .cf-split-panel[data-panel="closed"] .cf-split-panel__body {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .cf-split-panel-screen[data-variant="bottom"] .cf-split-panel-screen__body {
+    .cf-split-panel[data-variant="bottom"] .cf-split-panel__body {
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: var(--_main) var(--_divider) var(--_panel);
       block-size: calc(var(--cf-space-1200) * 8);
     }
 
-    .cf-split-panel-screen[data-variant="bottom"][data-panel="closed"] .cf-split-panel-screen__body {
+    .cf-split-panel[data-variant="bottom"][data-panel="closed"] .cf-split-panel__body {
       grid-template-rows: minmax(0, 1fr);
     }
 
-    .cf-split-panel-screen[data-panel="open"] .cf-split-panel-screen__main {
+    .cf-split-panel[data-panel="open"] .cf-split-panel__main {
       display: block;
     }
 
-    .cf-split-panel-screen[data-panel="closed"] .cf-split-handle {
+    .cf-split-panel[data-panel="closed"] .cf-split-handle {
       display: none;
     }
 
-    .cf-split-panel-screen__main {
+    .cf-split-panel__main {
       min-block-size: 0;
       overflow: auto;
     }
 
-    .cf-split-panel-screen__panel-body {
+    .cf-split-panel__panel-body {
       overflow: auto;
     }
 
-    .cf-split-panel-screen__back {
+    .cf-split-panel__back {
       display: none;
     }
 
-    .cf-split-panel-screen__close-button {
+    .cf-split-panel__close-button {
       display: inline-flex;
     }
 
-    .cf-split-panel-screen[data-panel="open"] .cf-split-handle {
+    .cf-split-panel[data-panel="open"] .cf-split-handle {
       display: flex;
     }
   }

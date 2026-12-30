@@ -13,26 +13,22 @@ const TALL = '<div style="block-size: 4000px">Content</div>';
 // What a list that takes its entries as a setting is given.
 const entries = (count: number): { id: string; label: string }[] =>
   Array.from({ length: count }, (_, index) => ({ id: `to-${index}`, label: `Link ${index}` }));
-const links = (count: number): string => Array.from({ length: count }, (_, index) => `<p><a href="#to-${index}">Link ${index}</a></p>`).join('');
 
-// Each region: the element that has it, the part that stays in view (`host` is the element itself), and the element with so many entries.
+// Each region: the element that stays in view, and a page with it.
 const REGIONS = [
   {
-    element: 'app-shell',
-    part: 'nav',
-    draw: (count: number) => `<${prefix}-app-shell><nav slot="nav">${links(count)}</nav>${TALL}</${prefix}-app-shell>`,
+    element: 'side-navigation',
+    html: `<div class="${prefix}-container"><div class="${prefix}-grid ${prefix}-grid--side-start ${prefix}-grid--side-fit"><${prefix}-side-navigation sticky></${prefix}-side-navigation>${TALL}</div></div>`,
   },
   {
     element: 'in-page-navigation',
-    part: 'host',
-    draw: () => `<div style="display: flex"><${prefix}-in-page-navigation sticky></${prefix}-in-page-navigation>${TALL}</div>`,
+    html: `<div style="display: flex"><${prefix}-in-page-navigation sticky></${prefix}-in-page-navigation>${TALL}</div>`,
   },
 ] as const;
 
 interface Region {
   readonly element: string;
-  readonly part: string;
-  readonly draw: (count: number) => string;
+  readonly html: string;
 }
 
 describe.each(ENGINE_NAMES)('a side region that stays in view in %s', (engine) => {
@@ -41,7 +37,7 @@ describe.each(ENGINE_NAMES)('a side region that stays in view in %s', (engine) =
 
   beforeAll(async () => {
     browser = await launch(engine);
-    page = await openLibraryPage(browser, `<main>${REGIONS.map(({ draw }) => draw(SHORT)).join('')}</main>`);
+    page = await openLibraryPage(browser, `<main>${REGIONS.map(({ html }) => html).join('')}</main>`);
     await page.setViewportSize({ width: 1280, height: 800 });
     await registerLibrary(
       page,
@@ -50,42 +46,38 @@ describe.each(ENGINE_NAMES)('a side region that stays in view in %s', (engine) =
   });
   afterAll(() => browser.close());
 
-  async function show({ element, draw }: Region, count: number): Promise<void> {
+  async function show({ element, html }: Region, count: number): Promise<void> {
     await page.evaluate(
-      ({ html, list, items }) => {
+      ({ content, list, items }) => {
         const main = document.querySelector('main');
         if (!main) {
           throw new Error('The page has no main region');
         }
-        main.innerHTML = html;
+        main.innerHTML = content;
         Object.assign(main.querySelector(list) ?? {}, { items });
       },
-      { html: draw(count), list: `${prefix}-in-page-navigation`, items: entries(count) },
+      { content: html, list: `${prefix}-${element}`, items: entries(count) },
     );
     await page.locator(`${prefix}-${element}.hydrated`).waitFor();
   }
 
   // Scrolls the page until the region stays in view, and the region to its end. Gives whether the region scrolled, and whether its end is in the window.
-  const readEnd = ({ element, part }: Region): Promise<{ scrolled: boolean; endInView: boolean; focusable: boolean }> =>
-    page.evaluate(
-      ([tag, name]) => {
-        const host = document.querySelector(tag);
-        const region = name === 'host' ? host : host?.shadowRoot?.querySelector(`[part="${name}"]`);
-        if (!region) {
-          throw new Error(`No ${name} in ${tag}`);
-        }
-        window.scrollTo(0, 1000);
-        region.scrollTop = region.scrollHeight;
-        return {
-          scrolled: region.scrollTop > 0,
-          endInView: region.getBoundingClientRect().bottom <= window.innerHeight,
-          focusable: region.hasAttribute('tabindex'),
-        };
-      },
-      [`${prefix}-${element}`, part] as const,
-    );
+  const readEnd = ({ element }: Region): Promise<{ scrolled: boolean; endInView: boolean; focusable: boolean }> =>
+    page.evaluate((tag) => {
+      const region = document.querySelector(tag);
+      if (!region) {
+        throw new Error(`No ${tag}`);
+      }
+      window.scrollTo(0, 1000);
+      region.scrollTop = region.scrollHeight;
+      return {
+        scrolled: region.scrollTop > 0,
+        endInView: region.getBoundingClientRect().bottom <= window.innerHeight,
+        focusable: region.hasAttribute('tabindex'),
+      };
+    }, `${prefix}-${element}`);
 
-  it.each(REGIONS)('scrolls the $part of $element by itself when it is longer than the window, and only then', async (region) => {
+  it.each(REGIONS)('scrolls $element by itself when it is longer than the window, and only then', async (region) => {
     // A menu is reached through its links, so the region itself takes no focus.
     const focusable = false;
     await show(region, LONG);
@@ -98,24 +90,24 @@ describe.each(ENGINE_NAMES)('a side region that stays in view in %s', (engine) =
     await expect.poll(() => readEnd(region)).toEqual({ scrolled: false, endInView: true, focusable: false });
   });
 
-  it.each(REGIONS.filter(({ element }) => element !== 'app-shell'))(
-    'keeps the $part of $element below the header of an application shell',
-    async (region) => {
-      const shell = `<${prefix}-app-shell><div slot="header" style="block-size: 90px">Header</div>`;
-      await show({ ...region, draw: (count) => `${shell}${region.draw(count)}${TALL}</${prefix}-app-shell>` }, LONG);
-      const readGap = (): Promise<number> =>
-        page.evaluate(
-          ([start, tag, name]) => {
-            window.scrollTo(0, 1000);
-            const host = document.querySelector(tag);
-            const box = (name === 'host' ? host : host?.shadowRoot?.querySelector(`[part="${name}"]`))?.getBoundingClientRect();
-            const header = document.querySelector(`${start}-app-shell`)?.shadowRoot?.querySelector('[part="header"]')?.getBoundingClientRect();
-            return box && header ? box.top - header.bottom : Number.NaN;
-          },
-          [prefix, `${prefix}-${region.element}`, region.part] as const,
-        );
-      await expect.poll(readGap).toBeGreaterThan(0);
-      expect((await readEnd(region)).endInView).toBe(true);
-    },
-  );
+  it.each(REGIONS)('keeps $element below a header that stays at the top of the window', async (region) => {
+    const header = `<header class="${prefix}-band ${prefix}-band--sticky" style="block-size: 90px">Header</header>`;
+    await show({ ...region, html: `${header}${region.html}` }, LONG);
+    const readGap = (): Promise<number> =>
+      page.evaluate((tag) => {
+        window.scrollTo(0, 1000);
+        const menu = document.querySelector(tag)?.getBoundingClientRect();
+        const bar = document.querySelector('header')?.getBoundingClientRect();
+        return menu && bar ? menu.top - bar.bottom : Number.NaN;
+      }, `${prefix}-${region.element}`);
+    await expect.poll(readGap).toBeGreaterThan(0);
+    expect((await readEnd(region)).endInView).toBe(true);
+    // A header that comes later, or grows, is measured as well.
+    await page.evaluate(() => document.querySelector('header')?.setAttribute('style', 'block-size: 160px'));
+    await expect.poll(readGap).toBeGreaterThan(0);
+    // On a narrow screen the header moves with the page, and the menu has the whole height.
+    await page.setViewportSize({ width: 400, height: 800 });
+    await expect.poll(() => page.evaluate(() => document.documentElement.style.getPropertyValue(`--_header-size`))).toBe('0px');
+    await page.setViewportSize({ width: 1280, height: 800 });
+  });
 });

@@ -42,7 +42,7 @@ describe.each(ENGINE_NAMES)('the sample app in %s while its files are late', (en
   };
 
   it('shows nothing of the frame as bare text before its code is there', async () => {
-    const { page, release } = await openApp('cf-app-shell');
+    const { page, release } = await openApp('cf-side-navigation');
     await page.waitForFunction(() => customElements.get('cf-button') !== undefined);
     expect(await bareTexts(page)).toEqual([]);
     release();

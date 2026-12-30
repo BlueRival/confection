@@ -1,7 +1,6 @@
 import { createSignal, For, Show } from 'solid-js';
 import { render } from '@solidjs/web';
 import {
-  CfAppShell,
   CfChart,
   CfButton,
   CfCallout,
@@ -54,61 +53,68 @@ function App() {
 
   return (
     <>
-      <CfAppShell>
-        <header slot="header" class="cf-band cf-band--brand cf-band--tight">
-          <div class="cf-container cf-stack cf-stack--tight">
-            <div class="cf-stack cf-stack--tight">
-              <a class="cf-link cf-link--standalone" href="#overview">
-                <strong class="cf-heading cf-heading--title-md">Cloud costs</strong>
-              </a>
-              <span class="cf-caption-text">Records team</span>
-            </div>
-            <CfPrimaryNavigation collapsible variant="on-brand" items={NAVIGATION} />
+      <header class="cf-band cf-band--brand cf-band--tight cf-band--sticky">
+        <div class="cf-container cf-stack cf-stack--tight">
+          <div class="cf-stack cf-stack--tight">
+            <a class="cf-link cf-link--standalone" href="#overview">
+              <strong class="cf-heading cf-heading--title-md">Cloud costs</strong>
+            </a>
+            <span class="cf-caption-text">Records team</span>
           </div>
-        </header>
-        <div class="cf-stack">
-          <h1 class="cf-page-title">Cloud spending, October 2026</h1>
-          <p class="cf-lead-paragraph">A trial app in SolidJS 2. Its components are from a library that one command built from brand.json.</p>
+          <CfPrimaryNavigation collapsible variant="on-brand" items={NAVIGATION} />
         </div>
-        <div class="cf-grid cf-grid--cols-3">
-          <For each={METRICS}>
-            {(metric) => (
-              <CfCard>
-                <CfStatBlock {...metric} />
-              </CfCard>
-            )}
-          </For>
+      </header>
+      <main class="cf-band cf-band--canvas">
+        <div class="cf-container cf-stack cf-stack--loose">
+          <div class="cf-stack">
+            <h1 class="cf-page-title">Cloud spending, October 2026</h1>
+            <p class="cf-lead-paragraph">A trial app in SolidJS 2. Its components are from a library that one command built from brand.json.</p>
+          </div>
+          <div class="cf-grid cf-grid--cols-3">
+            <For each={METRICS}>
+              {(metric) => (
+                <CfCard>
+                  <CfStatBlock {...metric} />
+                </CfCard>
+              )}
+            </For>
+          </div>
+          <div class="cf-grid cf-grid--cols-2">
+            <CfChart {...CHART} />
+            <CfDataTable caption="Largest projects" columns={COLUMNS} rows={PROJECTS} />
+          </div>
+          <CfCard>
+            <form class="cf-stack" onSubmit={save}>
+              <h2 class="cf-section-heading">Add a budget alert</h2>
+              <CfTextInput label="Alert name" name="name" required value={name()} onInput={(event) => setName(event.currentTarget.value)} />
+              <CfSelect
+                label="Team"
+                name="team"
+                placeholder="Select a team"
+                required
+                options={TEAMS}
+                value={team()}
+                onChange={(event) => setTeam(event.currentTarget.value)}
+              />
+              <CfCheckbox
+                label="Email the project owners"
+                name="email"
+                checked={email()}
+                onChange={(event) => setEmail(event.currentTarget.checked)}
+              />
+              <div class="cf-cluster">
+                <CfButton type="submit">Save alert</CfButton>
+                <CfButton variant="secondary" onClick={() => setAsking(true)}>
+                  Delete all alerts
+                </CfButton>
+              </div>
+            </form>
+          </CfCard>
+          <Show when={saved()}>
+            <CfCallout variant="alert-saved">{saved()}</CfCallout>
+          </Show>
         </div>
-        <div class="cf-grid cf-grid--cols-2">
-          <CfChart {...CHART} />
-          <CfDataTable caption="Largest projects" columns={COLUMNS} rows={PROJECTS} />
-        </div>
-        <CfCard>
-          <form class="cf-stack" onSubmit={save}>
-            <h2 class="cf-section-heading">Add a budget alert</h2>
-            <CfTextInput label="Alert name" name="name" required value={name()} onInput={(event) => setName(event.currentTarget.value)} />
-            <CfSelect
-              label="Team"
-              name="team"
-              placeholder="Select a team"
-              required
-              options={TEAMS}
-              value={team()}
-              onChange={(event) => setTeam(event.currentTarget.value)}
-            />
-            <CfCheckbox label="Email the project owners" name="email" checked={email()} onChange={(event) => setEmail(event.currentTarget.checked)} />
-            <div class="cf-cluster">
-              <CfButton type="submit">Save alert</CfButton>
-              <CfButton variant="secondary" onClick={() => setAsking(true)}>
-                Delete all alerts
-              </CfButton>
-            </div>
-          </form>
-        </CfCard>
-        <Show when={saved()}>
-          <CfCallout variant="alert-saved">{saved()}</CfCallout>
-        </Show>
-      </CfAppShell>
+      </main>
       <DeleteDialog open={asking()} onClose={() => setAsking(false)} onDelete={remove} />
     </>
   );

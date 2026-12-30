@@ -31,7 +31,7 @@
 
 ## Related items
 
-- `app-shell`: the frame, and the supporting pane that does not resize.
+- `grid`: a side column that does not resize or close.
 - `list-and-detail`: the list and detail layout that becomes 2 views on narrow screens.
 - `data-table`: the usual `main` content.
 - `splitter`: two panes that the user resizes, without a title or a close button.

@@ -13,9 +13,9 @@ export const samples: readonly Sample[] = [
     ),
   },
   {
-    name: 'A narrow side column at the start, and four columns with a tight gap',
+    name: 'A narrow side column at the start, one as wide as its content, and four columns with a tight gap',
     html: framed(
-      `<div class="cf-stack"><div class="cf-grid cf-grid--side-start cf-grid--side-narrow">${cell('Side column')}${cell('Main column')}</div><div class="cf-grid cf-grid--cols-4 cf-grid--tight">${cells(4)}</div></div>`,
+      `<div class="cf-stack"><div class="cf-grid cf-grid--side-start cf-grid--side-narrow">${cell('Side column')}${cell('Main column')}</div><div class="cf-grid cf-grid--side-start cf-grid--side-fit">${cell('Side column')}${cell('Main column')}</div><div class="cf-grid cf-grid--cols-4 cf-grid--tight">${cells(4)}</div></div>`,
     ),
   },
 ];

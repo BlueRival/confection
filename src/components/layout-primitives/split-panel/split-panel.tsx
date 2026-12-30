@@ -1,15 +1,15 @@
-// Implements layouts/split-panel-screen/spec.md, spec version 0.2.0. Renders the css-elements split panel screen inside its shadow root.
+// Implements layouts/split-panel/spec.md, spec version 0.2.0. Renders the css-elements split panel inside its shadow root.
 import { Component, Element, Event, Prop, State, Watch, h } from '@stencil/core';
 import type { EventEmitter, VNode } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
 import { Icon } from '../../../shared/icon/icon';
 import { SplitHandle } from '../../../shared/split-handle/split-handle';
-import { DEFAULT, MAX, MIN, clamp, openerOf } from './split-panel-screen.helpers';
+import { DEFAULT, MAX, MIN, clamp, openerOf } from './split-panel.helpers';
 import { textOf } from '../../../shared/language/language';
 import { CfInteractive } from '../../../shared/interactive';
 
 /**
- * A split panel screen shows a panel beside the main content, so a reader works in the main content while the panel
+ * A split panel shows a panel beside the main content, so a reader works in the main content while the panel
  * stays in view. The main content is the content between the tags, normally a table. The panel body is the content of
  * the `panel` slot, and the panel title is the `panel-heading` attribute. The reader resizes the panel with the divider,
  * by dragging it or with the keyboard, between 20 and 50 percent of the width. Below the wide range the panel replaces
@@ -32,17 +32,17 @@ import { CfInteractive } from '../../../shared/interactive';
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'cf-split-panel-screen',
+  tag: 'cf-split-panel',
   styleUrls: [
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../../../shared/split-handle/split-handle.css',
-    'split-panel-screen.css',
-    'split-panel-screen.host.css',
+    'split-panel.css',
+    'split-panel.host.css',
   ],
   shadow: true,
 })
-export class CfSplitPanelScreen extends CfInteractive {
+export class CfSplitPanel extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The reader closed the panel, with the close button, the back button, or Escape. */
@@ -119,13 +119,13 @@ export class CfSplitPanelScreen extends CfInteractive {
   }
 
   private body(): HTMLElement | null {
-    const body = this.host.shadowRoot?.querySelector('.cf-split-panel-screen__body');
+    const body = this.host.shadowRoot?.querySelector('.cf-split-panel__body');
     return body instanceof HTMLElement ? body : null;
   }
 
   // The panel replaces the main content below the wide range, so the main content is not displayed.
   private narrow(): boolean {
-    const main = this.host.shadowRoot?.querySelector('.cf-split-panel-screen__main');
+    const main = this.host.shadowRoot?.querySelector('.cf-split-panel__main');
     return main ? getComputedStyle(main).display === 'none' : false;
   }
 
@@ -168,18 +168,18 @@ export class CfSplitPanelScreen extends CfInteractive {
   private renderPanel(): VNode {
     const Title = headingTag(this.headingLevel, 2);
     return (
-      <aside part="panel" class="cf-split-panel-screen__panel" id="panel" aria-labelledby="title" onKeyDown={this.handlePanelKey}>
-        <div part="panel-header" class="cf-split-panel-screen__panel-header">
-          <button part="back" class="cf-split-panel-screen__back" type="button" onClick={this.handleClose}>
-            <Icon name="arrow-left" class="cf-split-panel-screen__back-icon" />
+      <aside part="panel" class="cf-split-panel__panel" id="panel" aria-labelledby="title" onKeyDown={this.handlePanelKey}>
+        <div part="panel-header" class="cf-split-panel__panel-header">
+          <button part="back" class="cf-split-panel__back" type="button" onClick={this.handleClose}>
+            <Icon name="arrow-left" class="cf-split-panel__back-icon" />
             {this.backLabel ?? textOf(this.host, 'back')}
           </button>
-          <Title part="title" class="cf-split-panel-screen__title" id="title" tabindex="-1">
+          <Title part="title" class="cf-split-panel__title" id="title" tabindex="-1">
             {this.panelHeading}
           </Title>
           <cf-button
             part="close-button"
-            class="cf-split-panel-screen__close-button"
+            class="cf-split-panel__close-button"
             variant="tertiary"
             size="sm"
             iconStart="close"
@@ -188,7 +188,7 @@ export class CfSplitPanelScreen extends CfInteractive {
             {this.closeLabel ?? textOf(this.host, 'closePanel')}
           </cf-button>
         </div>
-        <div part="panel-body" class="cf-split-panel-screen__panel-body">
+        <div part="panel-body" class="cf-split-panel__panel-body">
           {this.loading ? (
             <cf-skeleton shape="text" count={5} label={this.loadingLabel ?? textOf(this.host, 'loadingPanel')}></cf-skeleton>
           ) : (
@@ -203,14 +203,14 @@ export class CfSplitPanelScreen extends CfInteractive {
     return (
       <section
         part="base"
-        class="cf-split-panel-screen"
+        class="cf-split-panel"
         data-panel={this.open ? 'open' : 'closed'}
         data-variant={this.variant}
         data-dragging={this.dragging ? '' : undefined}
         aria-label={this.label || undefined}
       >
-        <div part="body" class="cf-split-panel-screen__body">
-          <div part="main" class="cf-split-panel-screen__main" onClick={this.handleRemember}>
+        <div part="body" class="cf-split-panel__body">
+          <div part="main" class="cf-split-panel__main" onClick={this.handleRemember}>
             <slot></slot>
           </div>
           {this.handle.render({ controls: 'panel' })}

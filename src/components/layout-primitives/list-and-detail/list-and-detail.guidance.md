@@ -8,7 +8,7 @@
 
 - A list of many records with sortable columns and filters: use a `data-table` with a `filter-bar`, and link each row to a page of its own.
 - A record that needs the whole screen, such as a long form: give it a page of its own.
-- A detail that the reader opens briefly, such as a preview: use a panel that opens beside the list (`split-panel-screen`).
+- A detail that the reader opens briefly, such as a preview: use a panel that opens beside the list (`split-panel`).
 
 ## Content rules
 
@@ -31,8 +31,7 @@
 
 ## Related items
 
-- `app-shell`: the frame around the layout.
 - `status`, `key-value-list`, `button`: the parts of an item and of the detail.
 - `empty-state`: the empty list.
 - `data-table`, `filter-bar`: the list as a page of its own.
-- `split-panel-screen`: a panel that opens beside the content.
+- `split-panel`: a panel that opens beside the content.

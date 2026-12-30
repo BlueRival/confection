@@ -47,7 +47,7 @@ import { InPageItem } from "./components/navigation/in-page-navigation/in-page-n
 import { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
 import { LegendItem, LegendSymbol, SeriesToggleDetail } from "./components/data-display/legend/legend.types";
 import { LinkListLink } from "./components/content/link-list/link-list.types";
-import { ListAndDetailView } from "./components/screen/list-and-detail/list-and-detail.types";
+import { ListAndDetailView } from "./components/layout-primitives/list-and-detail/list-and-detail.types";
 import { Politeness } from "./shared/live-region-announcer/live-region-announcer.types";
 import { MatrixLine, MatrixStatus } from "./components/data-visualization/matrix-grid/matrix-grid.types";
 import { MediaChapter, MediaItem, MediaKind, MediaPlace, MediaQuality, MediaTrack } from "./components/media/media-player/media-player.types";
@@ -114,7 +114,7 @@ export { InPageItem } from "./components/navigation/in-page-navigation/in-page-n
 export { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
 export { LegendItem, LegendSymbol, SeriesToggleDetail } from "./components/data-display/legend/legend.types";
 export { LinkListLink } from "./components/content/link-list/link-list.types";
-export { ListAndDetailView } from "./components/screen/list-and-detail/list-and-detail.types";
+export { ListAndDetailView } from "./components/layout-primitives/list-and-detail/list-and-detail.types";
 export { Politeness } from "./shared/live-region-announcer/live-region-announcer.types";
 export { MatrixLine, MatrixStatus } from "./components/data-visualization/matrix-grid/matrix-grid.types";
 export { MediaChapter, MediaItem, MediaKind, MediaPlace, MediaQuality, MediaTrack } from "./components/media/media-player/media-player.types";
@@ -302,34 +302,6 @@ export namespace Components {
           * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
          */
         "valueLabel"?: string;
-    }
-    /**
-     * The app shell is the frame of an application screen: the skip link, a banner, the header region, the side
-     * navigation, the main region, a supporting pane, and the footer region. Each region is a named slot. The header and the
-     * footer hold what the application puts there, normally a `header` and a `footer` element with a band and a container. The content
-     * between the tags is the main region, normally the title of the screen and then its content. A region with nothing in it is not drawn.
-     * The header stays at the top of the window while the page moves, unless `header` is `static`.
-     * The shell draws the skip link and sends focus to the main region when it is used.
-     */
-    interface CfAppShell {
-        /**
-          * How much space a row takes.
-          * @default 'default'
-         */
-        "density": 'default' | 'compact';
-        /**
-          * Whether the header stays at the top of the window while the page moves (`fixed`), or moves with the page (`static`).
-          * @default 'fixed'
-         */
-        "header": 'fixed' | 'static';
-        /**
-          * The accessible name of the supporting pane. Without it, the text `supportingInformation` of the language of the page: "Supporting information" in English.
-         */
-        "paneLabel"?: string;
-        /**
-          * The text of the link that skips to the main content. Without it, the text `skipToContent` of the language of the page: "Skip to main content" in English.
-         */
-        "skipLabel"?: string;
     }
     /**
      * A box that keeps its shape at every width, whatever is in it: a map, a frame from another site, a video, or a picture. The page does not move when the
@@ -4334,8 +4306,7 @@ export namespace Components {
      * A link to a `cf-section` of the page can say its number: `section-text="number"` writes "4.2" after the text of the link, and the number follows when
      * sections move.
      * With `variant="skip"` it is the link that takes a keyboard user past the header and the menu. It is hidden until the Tab key reaches it. Place it first
-     * in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page. `cf-app-shell` and
-     * the page layouts with a header bring this link themselves.
+     * in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page.
      */
     interface CfLink {
         /**
@@ -7010,6 +6981,11 @@ export namespace Components {
          */
         "open": boolean;
         /**
+          * Keeps the menu in view while the page scrolls, below a header that stays at the top.
+          * @default false
+         */
+        "sticky": boolean;
+        /**
           * The text of the button that opens the list in the narrow range. Without it, the text `inThisSection` of the language of the page: "In this section" in English.
          */
         "toggleLabel"?: string;
@@ -7241,7 +7217,7 @@ export namespace Components {
         "size": Size;
     }
     /**
-     * A split panel screen shows a panel beside the main content, so a reader works in the main content while the panel
+     * A split panel shows a panel beside the main content, so a reader works in the main content while the panel
      * stays in view. The main content is the content between the tags, normally a table. The panel body is the content of
      * the `panel` slot, and the panel title is the `panel-heading` attribute. The reader resizes the panel with the divider,
      * by dragging it or with the keyboard, between 20 and 50 percent of the width. Below the wide range the panel replaces
@@ -7249,7 +7225,7 @@ export namespace Components {
      * when the reader chooses a record, and puts `aria-expanded` on the control that opened it. When the panel closes,
      * focus returns to the control the reader last used in the main content.
      */
-    interface CfSplitPanelScreen {
+    interface CfSplitPanel {
         /**
           * The text of the link that goes back. Without it, the text `back` of the language of the page: "Back" in English.
          */
@@ -7304,7 +7280,7 @@ export namespace Components {
         "variant": 'side' | 'bottom';
     }
     /**
-     * The control in the main content of a split panel screen that opens the panel, such as a project name in a table. It
+     * The control in the main content of a split panel that opens the panel, such as a project name in a table. It
      * draws a button that looks like a link. Set `expanded` while the panel shows this record: the button then has
      * `aria-expanded="true"`, a bar at its start edge, and a heavier weight. The `action` is spoken after the name, such as
      * "Show details", and is not drawn.
@@ -8769,10 +8745,6 @@ export interface CfAlluvialChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfAlluvialChartElement;
 }
-export interface CfAppShellCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfAppShellElement;
-}
 export interface CfBottomNavigationCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfBottomNavigationElement;
@@ -9109,9 +9081,9 @@ export interface CfSliderCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfSliderElement;
 }
-export interface CfSplitPanelScreenCustomEvent<T> extends CustomEvent<T> {
+export interface CfSplitPanelCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLCfSplitPanelScreenElement;
+    target: HTMLCfSplitPanelElement;
 }
 export interface CfSplitPanelTriggerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -9284,35 +9256,6 @@ declare global {
     var HTMLCfAlluvialChartElement: {
         prototype: HTMLCfAlluvialChartElement;
         new (): HTMLCfAlluvialChartElement;
-    };
-    interface HTMLCfAppShellElementEventMap {
-        "cf-click": HeldKeys;
-        "cf-key-down": KeyDetail;
-        "cf-key-up": KeyDetail;
-        "cf-focus": void;
-        "cf-blur": void;
-    }
-    /**
-     * The app shell is the frame of an application screen: the skip link, a banner, the header region, the side
-     * navigation, the main region, a supporting pane, and the footer region. Each region is a named slot. The header and the
-     * footer hold what the application puts there, normally a `header` and a `footer` element with a band and a container. The content
-     * between the tags is the main region, normally the title of the screen and then its content. A region with nothing in it is not drawn.
-     * The header stays at the top of the window while the page moves, unless `header` is `static`.
-     * The shell draws the skip link and sends focus to the main region when it is used.
-     */
-    interface HTMLCfAppShellElement extends Components.CfAppShell, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfAppShellElementEventMap>(type: K, listener: (this: HTMLCfAppShellElement, ev: CfAppShellCustomEvent<HTMLCfAppShellElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfAppShellElementEventMap>(type: K, listener: (this: HTMLCfAppShellElement, ev: CfAppShellCustomEvent<HTMLCfAppShellElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfAppShellElement: {
-        prototype: HTMLCfAppShellElement;
-        new (): HTMLCfAppShellElement;
     };
     /**
      * A box that keeps its shape at every width, whatever is in it: a map, a frame from another site, a video, or a picture. The page does not move when the
@@ -11020,8 +10963,7 @@ declare global {
      * A link to a `cf-section` of the page can say its number: `section-text="number"` writes "4.2" after the text of the link, and the number follows when
      * sections move.
      * With `variant="skip"` it is the link that takes a keyboard user past the header and the menu. It is hidden until the Tab key reaches it. Place it first
-     * in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page. `cf-app-shell` and
-     * the page layouts with a header bring this link themselves.
+     * in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page.
      */
     interface HTMLCfLinkElement extends Components.CfLink, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfLinkElementEventMap>(type: K, listener: (this: HTMLCfLinkElement, ev: CfLinkCustomEvent<HTMLCfLinkElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -12192,7 +12134,7 @@ declare global {
         prototype: HTMLCfSpinnerElement;
         new (): HTMLCfSpinnerElement;
     };
-    interface HTMLCfSplitPanelScreenElementEventMap {
+    interface HTMLCfSplitPanelElementEventMap {
         "cf-click": HeldKeys;
         "cf-key-down": KeyDetail;
         "cf-key-up": KeyDetail;
@@ -12202,7 +12144,7 @@ declare global {
         "cf-resize": { size: number };
     }
     /**
-     * A split panel screen shows a panel beside the main content, so a reader works in the main content while the panel
+     * A split panel shows a panel beside the main content, so a reader works in the main content while the panel
      * stays in view. The main content is the content between the tags, normally a table. The panel body is the content of
      * the `panel` slot, and the panel title is the `panel-heading` attribute. The reader resizes the panel with the divider,
      * by dragging it or with the keyboard, between 20 and 50 percent of the width. Below the wide range the panel replaces
@@ -12210,19 +12152,19 @@ declare global {
      * when the reader chooses a record, and puts `aria-expanded` on the control that opened it. When the panel closes,
      * focus returns to the control the reader last used in the main content.
      */
-    interface HTMLCfSplitPanelScreenElement extends Components.CfSplitPanelScreen, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfSplitPanelScreenElementEventMap>(type: K, listener: (this: HTMLCfSplitPanelScreenElement, ev: CfSplitPanelScreenCustomEvent<HTMLCfSplitPanelScreenElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLCfSplitPanelElement extends Components.CfSplitPanel, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfSplitPanelElementEventMap>(type: K, listener: (this: HTMLCfSplitPanelElement, ev: CfSplitPanelCustomEvent<HTMLCfSplitPanelElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfSplitPanelScreenElementEventMap>(type: K, listener: (this: HTMLCfSplitPanelScreenElement, ev: CfSplitPanelScreenCustomEvent<HTMLCfSplitPanelScreenElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfSplitPanelElementEventMap>(type: K, listener: (this: HTMLCfSplitPanelElement, ev: CfSplitPanelCustomEvent<HTMLCfSplitPanelElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLCfSplitPanelScreenElement: {
-        prototype: HTMLCfSplitPanelScreenElement;
-        new (): HTMLCfSplitPanelScreenElement;
+    var HTMLCfSplitPanelElement: {
+        prototype: HTMLCfSplitPanelElement;
+        new (): HTMLCfSplitPanelElement;
     };
     interface HTMLCfSplitPanelTriggerElementEventMap {
         "cf-click": HeldKeys;
@@ -12232,7 +12174,7 @@ declare global {
         "cf-blur": void;
     }
     /**
-     * The control in the main content of a split panel screen that opens the panel, such as a project name in a table. It
+     * The control in the main content of a split panel that opens the panel, such as a project name in a table. It
      * draws a button that looks like a link. Set `expanded` while the panel shows this record: the button then has
      * `aria-expanded="true"`, a bar at its start edge, and a heavier weight. The `action` is spoken after the name, such as
      * "Show details", and is not drawn.
@@ -12837,7 +12779,6 @@ declare global {
         "cf-accordion-item": HTMLCfAccordionItemElement;
         "cf-alert-banner": HTMLCfAlertBannerElement;
         "cf-alluvial-chart": HTMLCfAlluvialChartElement;
-        "cf-app-shell": HTMLCfAppShellElement;
         "cf-aspect-ratio": HTMLCfAspectRatioElement;
         "cf-avatar": HTMLCfAvatarElement;
         "cf-avatar-group": HTMLCfAvatarGroupElement;
@@ -12965,7 +12906,7 @@ declare global {
         "cf-skeleton": HTMLCfSkeletonElement;
         "cf-slider": HTMLCfSliderElement;
         "cf-spinner": HTMLCfSpinnerElement;
-        "cf-split-panel-screen": HTMLCfSplitPanelScreenElement;
+        "cf-split-panel": HTMLCfSplitPanelElement;
         "cf-split-panel-trigger": HTMLCfSplitPanelTriggerElement;
         "cf-splitter": HTMLCfSplitterElement;
         "cf-stat-block": HTMLCfStatBlockElement;
@@ -13250,54 +13191,6 @@ declare namespace LocalJSX {
           * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
          */
         "valueLabel"?: string;
-    }
-    /**
-     * The app shell is the frame of an application screen: the skip link, a banner, the header region, the side
-     * navigation, the main region, a supporting pane, and the footer region. Each region is a named slot. The header and the
-     * footer hold what the application puts there, normally a `header` and a `footer` element with a band and a container. The content
-     * between the tags is the main region, normally the title of the screen and then its content. A region with nothing in it is not drawn.
-     * The header stays at the top of the window while the page moves, unless `header` is `static`.
-     * The shell draws the skip link and sends focus to the main region when it is used.
-     */
-    interface CfAppShell {
-        /**
-          * How much space a row takes.
-          * @default 'default'
-         */
-        "density"?: 'default' | 'compact';
-        /**
-          * Whether the header stays at the top of the window while the page moves (`fixed`), or moves with the page (`static`).
-          * @default 'fixed'
-         */
-        "header"?: 'fixed' | 'static';
-        /**
-          * After it loses the focus.
-         */
-        "onCf-blur"?: (event: CfAppShellCustomEvent<void>) => void;
-        /**
-          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
-         */
-        "onCf-click"?: (event: CfAppShellCustomEvent<HeldKeys>) => void;
-        /**
-          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
-         */
-        "onCf-focus"?: (event: CfAppShellCustomEvent<void>) => void;
-        /**
-          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
-         */
-        "onCf-key-down"?: (event: CfAppShellCustomEvent<KeyDetail>) => void;
-        /**
-          * When a key comes up while it has the focus. `detail.key` is the key.
-         */
-        "onCf-key-up"?: (event: CfAppShellCustomEvent<KeyDetail>) => void;
-        /**
-          * The accessible name of the supporting pane. Without it, the text `supportingInformation` of the language of the page: "Supporting information" in English.
-         */
-        "paneLabel"?: string;
-        /**
-          * The text of the link that skips to the main content. Without it, the text `skipToContent` of the language of the page: "Skip to main content" in English.
-         */
-        "skipLabel"?: string;
     }
     /**
      * A box that keeps its shape at every width, whatever is in it: a map, a frame from another site, a video, or a picture. The page does not move when the
@@ -18297,8 +18190,7 @@ declare namespace LocalJSX {
      * A link to a `cf-section` of the page can say its number: `section-text="number"` writes "4.2" after the text of the link, and the number follows when
      * sections move.
      * With `variant="skip"` it is the link that takes a keyboard user past the header and the menu. It is hidden until the Tab key reaches it. Place it first
-     * in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page. `cf-app-shell` and
-     * the page layouts with a header bring this link themselves.
+     * in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page.
      */
     interface CfLink {
         /**
@@ -21768,6 +21660,11 @@ declare namespace LocalJSX {
          */
         "open"?: boolean;
         /**
+          * Keeps the menu in view while the page scrolls, below a header that stays at the top.
+          * @default false
+         */
+        "sticky"?: boolean;
+        /**
           * The text of the button that opens the list in the narrow range. Without it, the text `inThisSection` of the language of the page: "In this section" in English.
          */
         "toggleLabel"?: string;
@@ -22031,7 +21928,7 @@ declare namespace LocalJSX {
         "size"?: Size;
     }
     /**
-     * A split panel screen shows a panel beside the main content, so a reader works in the main content while the panel
+     * A split panel shows a panel beside the main content, so a reader works in the main content while the panel
      * stays in view. The main content is the content between the tags, normally a table. The panel body is the content of
      * the `panel` slot, and the panel title is the `panel-heading` attribute. The reader resizes the panel with the divider,
      * by dragging it or with the keyboard, between 20 and 50 percent of the width. Below the wide range the panel replaces
@@ -22039,7 +21936,7 @@ declare namespace LocalJSX {
      * when the reader chooses a record, and puts `aria-expanded` on the control that opened it. When the panel closes,
      * focus returns to the control the reader last used in the main content.
      */
-    interface CfSplitPanelScreen {
+    interface CfSplitPanel {
         /**
           * The text of the link that goes back. Without it, the text `back` of the language of the page: "Back" in English.
          */
@@ -22070,31 +21967,31 @@ declare namespace LocalJSX {
         /**
           * After it loses the focus.
          */
-        "onCf-blur"?: (event: CfSplitPanelScreenCustomEvent<void>) => void;
+        "onCf-blur"?: (event: CfSplitPanelCustomEvent<void>) => void;
         /**
           * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
          */
-        "onCf-click"?: (event: CfSplitPanelScreenCustomEvent<HeldKeys>) => void;
+        "onCf-click"?: (event: CfSplitPanelCustomEvent<HeldKeys>) => void;
         /**
           * The reader closed the panel, with the close button, the back button, or Escape.
          */
-        "onCf-close"?: (event: CfSplitPanelScreenCustomEvent<void>) => void;
+        "onCf-close"?: (event: CfSplitPanelCustomEvent<void>) => void;
         /**
           * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
          */
-        "onCf-focus"?: (event: CfSplitPanelScreenCustomEvent<void>) => void;
+        "onCf-focus"?: (event: CfSplitPanelCustomEvent<void>) => void;
         /**
           * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
          */
-        "onCf-key-down"?: (event: CfSplitPanelScreenCustomEvent<KeyDetail>) => void;
+        "onCf-key-down"?: (event: CfSplitPanelCustomEvent<KeyDetail>) => void;
         /**
           * When a key comes up while it has the focus. `detail.key` is the key.
          */
-        "onCf-key-up"?: (event: CfSplitPanelScreenCustomEvent<KeyDetail>) => void;
+        "onCf-key-up"?: (event: CfSplitPanelCustomEvent<KeyDetail>) => void;
         /**
           * The panel size changed. The detail holds `size`, in percent.
          */
-        "onCf-resize"?: (event: CfSplitPanelScreenCustomEvent<{ size: number }>) => void;
+        "onCf-resize"?: (event: CfSplitPanelCustomEvent<{ size: number }>) => void;
         /**
           * Whether the panel is shown.
           * @default false
@@ -22122,7 +22019,7 @@ declare namespace LocalJSX {
         "variant"?: 'side' | 'bottom';
     }
     /**
-     * The control in the main content of a split panel screen that opens the panel, such as a project name in a table. It
+     * The control in the main content of a split panel that opens the panel, such as a project name in a table. It
      * draws a button that looks like a link. Set `expanded` while the panel shows this record: the button then has
      * `aria-expanded="true"`, a bar at its start edge, and a heavier weight. The `action` is spoken after the name, such as
      * "Show details", and is not drawn.
@@ -24024,12 +23921,6 @@ declare namespace LocalJSX {
         "hideAxes": boolean;
         "valueLabel": string;
     }
-    interface CfAppShellAttributes {
-        "density": 'default' | 'compact';
-        "header": 'fixed' | 'static';
-        "skipLabel": string;
-        "paneLabel": string;
-    }
     interface CfAspectRatioAttributes {
         "ratio": Ratio;
         "fit": 'cover' | 'contain';
@@ -25266,6 +25157,7 @@ declare namespace LocalJSX {
         "toggleLabel": string;
         "collapsed": boolean;
         "open": boolean;
+        "sticky": boolean;
     }
     interface CfSignatureBlockAttributes {
         "signing": 'hand' | 'typed' | 'online';
@@ -25316,7 +25208,7 @@ declare namespace LocalJSX {
         "size": Size;
         "showLabel": boolean;
     }
-    interface CfSplitPanelScreenAttributes {
+    interface CfSplitPanelAttributes {
         "variant": 'side' | 'bottom';
         "open": boolean;
         "size": number;
@@ -25611,7 +25503,6 @@ declare namespace LocalJSX {
         "cf-accordion-item": Omit<CfAccordionItem, keyof CfAccordionItemAttributes> & { [K in keyof CfAccordionItem & keyof CfAccordionItemAttributes]?: CfAccordionItem[K] } & { [K in keyof CfAccordionItem & keyof CfAccordionItemAttributes as `attr:${K}`]?: CfAccordionItemAttributes[K] } & { [K in keyof CfAccordionItem & keyof CfAccordionItemAttributes as `prop:${K}`]?: CfAccordionItem[K] };
         "cf-alert-banner": Omit<CfAlertBanner, keyof CfAlertBannerAttributes> & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes]?: CfAlertBanner[K] } & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes as `attr:${K}`]?: CfAlertBannerAttributes[K] } & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes as `prop:${K}`]?: CfAlertBanner[K] };
         "cf-alluvial-chart": Omit<CfAlluvialChart, keyof CfAlluvialChartAttributes> & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes]?: CfAlluvialChart[K] } & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes as `attr:${K}`]?: CfAlluvialChartAttributes[K] } & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes as `prop:${K}`]?: CfAlluvialChart[K] };
-        "cf-app-shell": Omit<CfAppShell, keyof CfAppShellAttributes> & { [K in keyof CfAppShell & keyof CfAppShellAttributes]?: CfAppShell[K] } & { [K in keyof CfAppShell & keyof CfAppShellAttributes as `attr:${K}`]?: CfAppShellAttributes[K] } & { [K in keyof CfAppShell & keyof CfAppShellAttributes as `prop:${K}`]?: CfAppShell[K] };
         "cf-aspect-ratio": Omit<CfAspectRatio, keyof CfAspectRatioAttributes> & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes]?: CfAspectRatio[K] } & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes as `attr:${K}`]?: CfAspectRatioAttributes[K] } & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes as `prop:${K}`]?: CfAspectRatio[K] };
         "cf-avatar": Omit<CfAvatar, keyof CfAvatarAttributes> & { [K in keyof CfAvatar & keyof CfAvatarAttributes]?: CfAvatar[K] } & { [K in keyof CfAvatar & keyof CfAvatarAttributes as `attr:${K}`]?: CfAvatarAttributes[K] } & { [K in keyof CfAvatar & keyof CfAvatarAttributes as `prop:${K}`]?: CfAvatar[K] };
         "cf-avatar-group": Omit<CfAvatarGroup, keyof CfAvatarGroupAttributes> & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes]?: CfAvatarGroup[K] } & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes as `attr:${K}`]?: CfAvatarGroupAttributes[K] } & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes as `prop:${K}`]?: CfAvatarGroup[K] };
@@ -25739,7 +25630,7 @@ declare namespace LocalJSX {
         "cf-skeleton": Omit<CfSkeleton, keyof CfSkeletonAttributes> & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes]?: CfSkeleton[K] } & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes as `attr:${K}`]?: CfSkeletonAttributes[K] } & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes as `prop:${K}`]?: CfSkeleton[K] };
         "cf-slider": Omit<CfSlider, keyof CfSliderAttributes> & { [K in keyof CfSlider & keyof CfSliderAttributes]?: CfSlider[K] } & { [K in keyof CfSlider & keyof CfSliderAttributes as `attr:${K}`]?: CfSliderAttributes[K] } & { [K in keyof CfSlider & keyof CfSliderAttributes as `prop:${K}`]?: CfSlider[K] };
         "cf-spinner": Omit<CfSpinner, keyof CfSpinnerAttributes> & { [K in keyof CfSpinner & keyof CfSpinnerAttributes]?: CfSpinner[K] } & { [K in keyof CfSpinner & keyof CfSpinnerAttributes as `attr:${K}`]?: CfSpinnerAttributes[K] } & { [K in keyof CfSpinner & keyof CfSpinnerAttributes as `prop:${K}`]?: CfSpinner[K] };
-        "cf-split-panel-screen": Omit<CfSplitPanelScreen, keyof CfSplitPanelScreenAttributes> & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes]?: CfSplitPanelScreen[K] } & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes as `attr:${K}`]?: CfSplitPanelScreenAttributes[K] } & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes as `prop:${K}`]?: CfSplitPanelScreen[K] };
+        "cf-split-panel": Omit<CfSplitPanel, keyof CfSplitPanelAttributes> & { [K in keyof CfSplitPanel & keyof CfSplitPanelAttributes]?: CfSplitPanel[K] } & { [K in keyof CfSplitPanel & keyof CfSplitPanelAttributes as `attr:${K}`]?: CfSplitPanelAttributes[K] } & { [K in keyof CfSplitPanel & keyof CfSplitPanelAttributes as `prop:${K}`]?: CfSplitPanel[K] };
         "cf-split-panel-trigger": Omit<CfSplitPanelTrigger, keyof CfSplitPanelTriggerAttributes> & { [K in keyof CfSplitPanelTrigger & keyof CfSplitPanelTriggerAttributes]?: CfSplitPanelTrigger[K] } & { [K in keyof CfSplitPanelTrigger & keyof CfSplitPanelTriggerAttributes as `attr:${K}`]?: CfSplitPanelTriggerAttributes[K] } & { [K in keyof CfSplitPanelTrigger & keyof CfSplitPanelTriggerAttributes as `prop:${K}`]?: CfSplitPanelTrigger[K] };
         "cf-splitter": Omit<CfSplitter, keyof CfSplitterAttributes> & { [K in keyof CfSplitter & keyof CfSplitterAttributes]?: CfSplitter[K] } & { [K in keyof CfSplitter & keyof CfSplitterAttributes as `attr:${K}`]?: CfSplitterAttributes[K] } & { [K in keyof CfSplitter & keyof CfSplitterAttributes as `prop:${K}`]?: CfSplitter[K] };
         "cf-stat-block": Omit<CfStatBlock, keyof CfStatBlockAttributes> & { [K in keyof CfStatBlock & keyof CfStatBlockAttributes]?: CfStatBlock[K] } & { [K in keyof CfStatBlock & keyof CfStatBlockAttributes as `attr:${K}`]?: CfStatBlockAttributes[K] } & { [K in keyof CfStatBlock & keyof CfStatBlockAttributes as `prop:${K}`]?: CfStatBlock[K] };
@@ -25791,15 +25682,6 @@ declare module "@stencil/core" {
              * stages, each flow has the number of the `stage` it starts in, from 1.
              */
             "cf-alluvial-chart": LocalJSX.IntrinsicElements["cf-alluvial-chart"] & JSXBase.HTMLAttributes<HTMLCfAlluvialChartElement>;
-            /**
-             * The app shell is the frame of an application screen: the skip link, a banner, the header region, the side
-             * navigation, the main region, a supporting pane, and the footer region. Each region is a named slot. The header and the
-             * footer hold what the application puts there, normally a `header` and a `footer` element with a band and a container. The content
-             * between the tags is the main region, normally the title of the screen and then its content. A region with nothing in it is not drawn.
-             * The header stays at the top of the window while the page moves, unless `header` is `static`.
-             * The shell draws the skip link and sends focus to the main region when it is used.
-             */
-            "cf-app-shell": LocalJSX.IntrinsicElements["cf-app-shell"] & JSXBase.HTMLAttributes<HTMLCfAppShellElement>;
             /**
              * A box that keeps its shape at every width, whatever is in it: a map, a frame from another site, a video, or a picture. The page does not move when the
              * content arrives, because the box has its height from the start. The content fills the box, also when it has a width and a height of its own.
@@ -26330,8 +26212,7 @@ declare module "@stencil/core" {
              * A link to a `cf-section` of the page can say its number: `section-text="number"` writes "4.2" after the text of the link, and the number follows when
              * sections move.
              * With `variant="skip"` it is the link that takes a keyboard user past the header and the menu. It is hidden until the Tab key reaches it. Place it first
-             * in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page. `cf-app-shell` and
-             * the page layouts with a header bring this link themselves.
+             * in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page.
              */
             "cf-link": LocalJSX.IntrinsicElements["cf-link"] & JSXBase.HTMLAttributes<HTMLCfLinkElement>;
             /**
@@ -26665,7 +26546,7 @@ declare module "@stencil/core" {
              */
             "cf-spinner": LocalJSX.IntrinsicElements["cf-spinner"] & JSXBase.HTMLAttributes<HTMLCfSpinnerElement>;
             /**
-             * A split panel screen shows a panel beside the main content, so a reader works in the main content while the panel
+             * A split panel shows a panel beside the main content, so a reader works in the main content while the panel
              * stays in view. The main content is the content between the tags, normally a table. The panel body is the content of
              * the `panel` slot, and the panel title is the `panel-heading` attribute. The reader resizes the panel with the divider,
              * by dragging it or with the keyboard, between 20 and 50 percent of the width. Below the wide range the panel replaces
@@ -26673,9 +26554,9 @@ declare module "@stencil/core" {
              * when the reader chooses a record, and puts `aria-expanded` on the control that opened it. When the panel closes,
              * focus returns to the control the reader last used in the main content.
              */
-            "cf-split-panel-screen": LocalJSX.IntrinsicElements["cf-split-panel-screen"] & JSXBase.HTMLAttributes<HTMLCfSplitPanelScreenElement>;
+            "cf-split-panel": LocalJSX.IntrinsicElements["cf-split-panel"] & JSXBase.HTMLAttributes<HTMLCfSplitPanelElement>;
             /**
-             * The control in the main content of a split panel screen that opens the panel, such as a project name in a table. It
+             * The control in the main content of a split panel that opens the panel, such as a project name in a table. It
              * draws a button that looks like a link. Set `expanded` while the panel shows this record: the button then has
              * `aria-expanded="true"`, a bar at its start edge, and a heavier weight. The `action` is spoken after the name, such as
              * "Show details", and is not drawn.

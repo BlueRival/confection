@@ -519,7 +519,6 @@ export const arabic: Record<TextKey, Text> = {
   submitted: 'تم الإرسال',
   success: 'نجاح',
   summary: 'الملخص',
-  supportingInformation: 'معلومات داعمة',
   tableScrollable: 'جدول، قابل للتمرير',
   target: 'الهدف',
   targetReading: '{label}، الهدف {target}، {status}',

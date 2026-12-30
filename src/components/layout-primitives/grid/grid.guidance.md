@@ -2,7 +2,7 @@
 
 - Lay out cards, stat blocks, or figures of equal importance in columns.
 - Place 2 related panels side by side on wider screens.
-- Put a side column beside the main content of a page, such as a list of the sections or a panel of facts: `cf-grid--side-start` or `cf-grid--side-end`. The side column takes a third, or a quarter with `cf-grid--side-narrow`, and lies under or above the main column in a narrow container.
+- Put a side column beside the main content of a page, such as a list of the sections or a panel of facts: `cf-grid--side-start` or `cf-grid--side-end`. The side column takes a third, a quarter with `cf-grid--side-narrow`, or the width of what is in it with `cf-grid--side-fit`, such as a `side-navigation`. It lies under or above the main column in a narrow container.
 
 ## When not to use
 
@@ -21,4 +21,4 @@ None.
 
 ## Related items
 
-- `stack`, `cluster`, `container`, `card`.
+- `stack`, `cluster`, `container`, `card`, `side-navigation`.

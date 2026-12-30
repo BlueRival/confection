@@ -7,6 +7,7 @@ import { Icon } from '../../../shared/icon/icon';
 import type { SideNavigationItem } from './side-navigation.types';
 import { textOf } from '../../../shared/language/language';
 import { CfInteractive } from '../../../shared/interactive';
+import { StickyRegion } from '../../../shared/sticky-region';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { items: [] as SideNavigationItem[] };
@@ -30,7 +31,13 @@ interface LinkOptions {
  */
 @Component({
   tag: 'cf-side-navigation',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'side-navigation.css', 'side-navigation.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'side-navigation.css',
+    'side-navigation.host.css',
+    '../../../shared/sticky-region.css',
+  ],
   shadow: true,
 })
 export class CfSideNavigation extends CfInteractive {
@@ -47,11 +54,29 @@ export class CfSideNavigation extends CfInteractive {
   /** Whether the list is open in the narrow range. */
   @Prop({ reflect: true, mutable: true }) open = false;
 
+  /** Keeps the menu in view while the page scrolls, below a header that stays at the top. */
+  @Prop({ reflect: true }) sticky = false;
+
   @State() openGroups = new Set<number>();
   /** When a group or the narrow list opens. `detail.label` is the label of the group. */
   @Event({ eventName: 'cf-open', bubbles: true, composed: true, cancelable: false }) cfOpen!: EventEmitter<{ label?: string }>;
   /** When a group or the narrow list closes. `detail.label` is the label of the group. */
   @Event({ eventName: 'cf-close', bubbles: true, composed: true, cancelable: false }) cfClose!: EventEmitter<{ label?: string }>;
+
+  private readonly region = new StickyRegion();
+
+  connectedCallback(): void {
+    this.stickyChanged();
+  }
+
+  disconnectedCallback(): void {
+    this.region.stop();
+  }
+
+  @Watch('sticky')
+  stickyChanged(): void {
+    this.region.watch(this.sticky);
+  }
 
   // The group that holds the current page starts open.
   @Watch('items')

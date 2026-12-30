@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import type { SettingValue } from '../../../../spec-support/sample.ts';
-import './split-panel-screen.tsx';
+import './split-panel.tsx';
 import './split-panel-trigger.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { layOut } from '../../../../spec-support/layout.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, heard, inside, point, press } from '../../../../spec-support/user.ts';
-import { samples } from './split-panel-screen.samples.ts';
+import { samples } from './split-panel.samples.ts';
 
 interface PanelHost extends HTMLElement {
   open: boolean;
@@ -27,14 +27,14 @@ afterEach(() =>
 // A panel of this width in pixels, whose keyboard step is 10 pixels.
 async function panel(settings: Record<string, SettingValue> = {}, html = ''): Promise<{ host: PanelHost; divider: HTMLElement }> {
   restores.push(layOut(0, 'none'));
-  const host = await mountElement<PanelHost>('cf-split-panel-screen', { open: true, panelHeading: 'Details', size: 30, ...settings }, html);
+  const host = await mountElement<PanelHost>('cf-split-panel', { open: true, panelHeading: 'Details', size: 30, ...settings }, html);
   host.style.setProperty('--cf-space-200', '10px');
   return { host, divider: inside(host, '[role="separator"]') };
 }
 
-describe('split-panel-screen', () => {
-  it('renders cf-split-panel-screen with its defaults', async () => {
-    const host = await mount('<cf-split-panel-screen></cf-split-panel-screen>');
+describe('split-panel', () => {
+  it('renders cf-split-panel with its defaults', async () => {
+    const host = await mount('<cf-split-panel></cf-split-panel>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
@@ -107,7 +107,7 @@ describe('split panel behavior', () => {
     const { host } = await panel({ loading: true });
     const closes = heard(host, 'cf-close');
     // The DOM here does not send a click on slotted content through the slot, so the control that was used sits in the main region itself.
-    const used = inside(host, '.cf-split-panel-screen__main');
+    const used = inside(host, '.cf-split-panel__main');
     used.setAttribute('tabindex', '0');
     await click(used);
     await click(inside(host, '[part="close-button"]'));
@@ -146,7 +146,7 @@ describe('split panel behavior', () => {
     const closes = heard(host, 'cf-close');
     await press(inside(host, 'aside'), 'Escape');
     expect([host.open, closes.length]).toEqual([true, 0]);
-    inside(host, '.cf-split-panel-screen__main').style.display = 'none';
+    inside(host, '.cf-split-panel__main').style.display = 'none';
     await press(inside(host, 'aside'), 'Escape');
     expect([host.open, closes.length]).toEqual([false, 1]);
   });
@@ -165,5 +165,5 @@ describe('split panel behavior', () => {
 
 checkContract(import.meta.dirname, samples, {
   settings: ['loadingLabel'],
-  classes: ['cf-split-panel-screen__trigger'],
+  classes: ['cf-split-panel__trigger'],
 });

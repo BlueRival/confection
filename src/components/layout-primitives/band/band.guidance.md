@@ -13,15 +13,19 @@
 ## Content rules
 
 - A band holds the room above and below its content: tight for a bar, loose for a hero.
+- `cf-band--sticky` keeps the bar of a header at the top of the window while the page moves. On a screen narrower than 480 pixels it moves with the page. Put the band directly in the page: it stays only within the element that holds it.
+- `cf-band--canvas` has the background of the page. Use it for the main content between a header and a footer.
 - In a brand band use the secondary or the tertiary button, and the `on-brand` kind of `primary-navigation`.
 - Text in a brand band takes the color of the band, whichever text style it has.
 
 ## Accessibility
 
 - 1.4.3 Contrast: the brand kind takes its text color from the token for text on the brand color.
+- 2.4.11 Focus not obscured: a page with a sticky band stops below it when a link goes to a place in the page.
 - The band has no role. Use it on the element with the meaning: `header`, `footer`, `section`.
 - ARIA pattern: none.
 
 ## Related items
 
-- `container`, `divider`, `cluster`, `app-shell`.
+- `container`, `divider`, `cluster`.
+- `side-navigation`, `in-page-navigation`: menus that stay in view below a sticky band.
