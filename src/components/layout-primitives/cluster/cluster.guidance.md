@@ -2,6 +2,7 @@
 
 - Lay out a group of badges, tags, or buttons.
 - Place a title and an action at opposite ends of a row.
+- Place a title with a line of text under it beside an action: the title and the text are a `stack`, which takes the width the action leaves.
 
 ## When not to use
 

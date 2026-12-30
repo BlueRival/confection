@@ -5,7 +5,7 @@
 
 ## When not to use
 
-- A page that leads with key figures and a few tables: use `dashboard`.
+- A page that leads with key figures and a few tables: use a `metric-strip` over a `grid` of `card`s.
 - A page for one chart that the reader explores in depth: use a single `chart-layout` in a `card` on a detail page.
 - A page with a different filter for each chart. If a chart needs its own range, put it on its own page.
 - A long list that the reader scans and filters: use `list-page`.
@@ -39,5 +39,5 @@
 - `date-range-picker`: the period filter.
 - `filter-bar`: the rules for other filters.
 - `chart-with-table-fallback`: the rules for every chart.
-- `dashboard`: a page that leads with key figures.
+- `metric-strip`: the key figures a page leads with.
 - `app-shell`: the frame around the page.

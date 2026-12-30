@@ -32,5 +32,5 @@
 ## Related items
 
 - `app-header`, `primary-navigation`, `side-navigation`, `app-footer`: the regions.
-- `dashboard`, `list-and-detail`, `settings-screen`, `split-panel-screen`: screens that fill the main region.
+- `list-and-detail`, `split-panel-screen`: screens that fill the main region.
 - `home-page`, `section-landing-page`, `list-page`, `detail-page`, `search-results-page`: pages that fill the main region.

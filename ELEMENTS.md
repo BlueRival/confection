@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (257)
+## Components and layouts (255)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -279,10 +279,8 @@ each spec file.
 | page/section-landing-page                    | [elements/components/page/section-landing-page.md](elements/components/page/section-landing-page.md)                                       |
 | page/sign-in-page                            | [elements/components/page/sign-in-page.md](elements/components/page/sign-in-page.md)                                                       |
 | screen/app-shell                             | [elements/components/screen/app-shell.md](elements/components/screen/app-shell.md)                                                         |
-| screen/dashboard                             | [elements/components/screen/dashboard.md](elements/components/screen/dashboard.md)                                                         |
 | screen/list-and-detail                       | [elements/components/screen/list-and-detail.md](elements/components/screen/list-and-detail.md)                                             |
 | screen/page-header                           | [elements/components/screen/page-header.md](elements/components/screen/page-header.md)                                                     |
-| screen/settings-screen                       | [elements/components/screen/settings-screen.md](elements/components/screen/settings-screen.md)                                             |
 | screen/split-panel-screen                    | [elements/components/screen/split-panel-screen.md](elements/components/screen/split-panel-screen.md)                                       |
 | slides/big-number-block                      | [elements/components/slides/big-number-block.md](elements/components/slides/big-number-block.md)                                           |
 | slides/slide-footer                          | [elements/components/slides/slide-footer.md](elements/components/slides/slide-footer.md)                                                   |

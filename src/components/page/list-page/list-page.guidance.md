@@ -9,7 +9,7 @@
 - Fewer than 10 records that rarely change: show them in a table on the page they belong to.
 - A text search across many kinds of content: use `search-results-page`.
 - A queue where the reader acts on 1 record at a time: use `list-and-detail`.
-- A summary of measures: use `dashboard`.
+- A summary of measures: use a `metric-strip`.
 
 ## Content rules
 

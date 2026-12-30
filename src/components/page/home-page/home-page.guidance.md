@@ -7,7 +7,7 @@
 ## When not to use
 
 - A page that introduces 1 section of a larger service: use `section-landing-page`.
-- A page for signed-in users that shows their data: use `dashboard`.
+- A page for signed-in users that shows their data: use a `metric-strip` over a `grid` of `card`s.
 - A page for 1 task only: start the task and use `form-page` or `multi-step-form`.
 - A campaign or event page: use the company website templates.
 

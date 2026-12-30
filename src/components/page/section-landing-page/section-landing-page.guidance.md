@@ -9,7 +9,7 @@
 - The front page of a whole service: use `home-page`.
 - A section with 1 or 2 child pages: link to them from the parent page.
 - A long list that people search or filter: use `list-page`.
-- A page with live figures for signed-in users: use `dashboard`.
+- A page with live figures for signed-in users: use a `metric-strip` over a `grid` of `card`s.
 
 ## Content rules
 

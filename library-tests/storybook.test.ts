@@ -324,7 +324,7 @@ describe('the menu of the browser', () => {
     await page.close();
   });
 
-  it.each(['cf-detail-panel', 'cf-settings-actions'])('finds a component by a tag: %s', async (tag) => {
+  it.each(['cf-detail-panel', 'cf-tabs-panel'])('finds a component by a tag: %s', async (tag) => {
     const { page } = await newPage(BUTTON);
     await page.goto(`${ORIGIN}/index.html?path=/story/${BUTTON}`);
     await page.locator(CHOSEN).waitFor();

@@ -2578,77 +2578,6 @@ export namespace Components {
         "view": 'list' | 'form';
     }
     /**
-     * A dashboard shows the state of a service in one screen: a page header with its controls, a strip of key figures, and
-     * a grid of cards. The title and the eyebrow are attributes. The cards are `cf-dashboard-card` tags between the tags.
-     * The controls (such as a period filter) are the content of the `controls` slot, and the key figures are the content of
-     * the `metrics` slot, normally a `cf-metric-strip`.
-     */
-    interface CfDashboard {
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-    }
-    /**
-     * One card of a dashboard. It holds a title, a line that says how fresh the data is and where it comes from, the one
-     * message of the card (the conclusion to take from it), the body, and an optional link to the full report. The body is
-     * the content between the tags: a table, bars, stat blocks, or a chart. The `span` says how many of the 12 columns the
-     * card takes from the default range up.
-     */
-    interface CfDashboardCard {
-        /**
-          * How many columns of figures the card holds: 1 or 2.
-          * @default 1
-         */
-        "columns": number;
-        /**
-          * A line under the title that says when the data was updated and where it comes from.
-          * @default ''
-         */
-        "freshness": string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel": number;
-        /**
-          * The address of the link to the full report.
-          * @default '#'
-         */
-        "linkHref": string;
-        /**
-          * The text of the link to the full report. Without it no link is shown.
-          * @default ''
-         */
-        "linkLabel": string;
-        /**
-          * The conclusion of the card in 1 sentence, with a figure.
-          * @default ''
-         */
-        "message": string;
-        /**
-          * How many of the 12 columns of the page the card spans: 4, 6, 8, or 12.
-          * @default '12'
-         */
-        "span": '4' | '6' | '8' | '12';
-    }
-    /**
      * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
      * `columns` is an array of `{ key, label, sortable, align: 'start' | 'end', numeric, width, render }`. `render` is an
      * optional function `(value, row) => markup` for status pills, links, and badges. `rows` is an array of
@@ -8302,114 +8231,6 @@ export namespace Components {
         "label": string;
     }
     /**
-     * The actions row at the end of a settings form: the Save and Cancel buttons, and a status line that says whether the
-     * form has unsaved changes or was saved. The buttons are the content between the tags. The status is an attribute and
-     * is announced politely.
-     */
-    interface CfSettingsActions {
-        /**
-          * Shows that the changes were saved. With `saved`, the status shows the check mark and the success color.
-          * @default false
-         */
-        "saved": boolean;
-        /**
-          * The status line beside the buttons, such as "Unsaved changes".
-          * @default ''
-         */
-        "status": string;
-    }
-    /**
-     * A setting with a title, a description, and an action at its end, such as "Archive this project" with its button. The
-     * title and the description are attributes. The action is the content between the tags.
-     */
-    interface CfSettingsRow {
-        /**
-          * The description of the setting, under its title.
-          * @default ''
-         */
-        "description": string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-    }
-    /**
-     * A settings screen groups the settings of one subject into sections, with a navigation of the sections beside them.
-     * The sections are `cf-settings-section` tags between the tags. The navigation is made from them: each section adds one
-     * link, with its `heading` as the label and its `icon`. Choosing a link scrolls to the section and moves focus to its
-     * heading. `group` names the section that is current.
-     * @fires cf-group-change - The reader chose a section in the navigation. The detail holds `group`.
-     */
-    interface CfSettingsScreen {
-        /**
-          * Makes the section named `name` current, scrolls to it, and moves focus to its heading.
-         */
-        "goTo": (name: string) => Promise<void>;
-        /**
-          * The name of the section that is shown.
-          * @default ''
-         */
-        "group": string;
-        /**
-          * The accessible name of the navigation of sections. Without it, the text `settingsGroups` of the language of the page: "Settings groups" in English.
-         */
-        "navLabel"?: string;
-    }
-    /**
-     * One section of a settings screen: a heading, a description, and the settings. The content between the tags is the
-     * settings: `cf-switch` tags (each saves at once), `cf-settings-row` tags (a setting with an action), or a `form` with
-     * its fields and a `cf-settings-actions` row at the end. The `name` is the id that the navigation links to. The
-     * `status` is a message announced politely, such as the result of a switch. An `irreversible` section marks the actions
-     * that cannot be undone with a warning border and a warning heading.
-     */
-    interface CfSettingsSection {
-        /**
-          * The paragraph under the heading of the section.
-          * @default ''
-         */
-        "description": string;
-        /**
-          * Moves focus to the heading of the section.
-         */
-        "focusHeading": () => Promise<void>;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel": number;
-        /**
-          * The icon of the section in the navigation.
-          * @default ''
-         */
-        "icon": string;
-        /**
-          * Marks a section of actions that cannot be undone.
-          * @default false
-         */
-        "irreversible": boolean;
-        /**
-          * The id of the section, which its link in the navigation points to.
-          * @default ''
-         */
-        "name": string;
-        /**
-          * Shows that the changes of the section were saved. With `saved`, the status shows the check mark and the success color.
-          * @default false
-         */
-        "saved": boolean;
-        /**
-          * The status line of the section, such as "Budget alerts saved.".
-          * @default ''
-         */
-        "status": string;
-    }
-    /**
      * The links for the pages of one section of an application. At the wide range it is a list of fixed width, or a rail
      * of icons when `collapsed` is set. Below the wide range it is one button, "In this section", that opens the list.
      * It responds to the width of the nearest container, so place it in a layout where that container spans the page.
@@ -10524,10 +10345,6 @@ export interface CfSearchResultsPageCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfSearchResultsPageElement;
 }
-export interface CfSettingsScreenCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfSettingsScreenElement;
-}
 export interface CfSideNavigationCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfSideNavigationElement;
@@ -11451,30 +11268,6 @@ declare global {
     var HTMLCfCreateResourceFlowElement: {
         prototype: HTMLCfCreateResourceFlowElement;
         new (): HTMLCfCreateResourceFlowElement;
-    };
-    /**
-     * A dashboard shows the state of a service in one screen: a page header with its controls, a strip of key figures, and
-     * a grid of cards. The title and the eyebrow are attributes. The cards are `cf-dashboard-card` tags between the tags.
-     * The controls (such as a period filter) are the content of the `controls` slot, and the key figures are the content of
-     * the `metrics` slot, normally a `cf-metric-strip`.
-     */
-    interface HTMLCfDashboardElement extends Components.CfDashboard, HTMLStencilElement {
-    }
-    var HTMLCfDashboardElement: {
-        prototype: HTMLCfDashboardElement;
-        new (): HTMLCfDashboardElement;
-    };
-    /**
-     * One card of a dashboard. It holds a title, a line that says how fresh the data is and where it comes from, the one
-     * message of the card (the conclusion to take from it), the body, and an optional link to the full report. The body is
-     * the content between the tags: a table, bars, stat blocks, or a chart. The `span` says how many of the 12 columns the
-     * card takes from the default range up.
-     */
-    interface HTMLCfDashboardCardElement extends Components.CfDashboardCard, HTMLStencilElement {
-    }
-    var HTMLCfDashboardCardElement: {
-        prototype: HTMLCfDashboardCardElement;
-        new (): HTMLCfDashboardCardElement;
     };
     interface HTMLCfDataTableElementEventMap {
         "cf-selection-change": {
@@ -13500,64 +13293,6 @@ declare global {
         prototype: HTMLCfSequenceDiagramElement;
         new (): HTMLCfSequenceDiagramElement;
     };
-    /**
-     * The actions row at the end of a settings form: the Save and Cancel buttons, and a status line that says whether the
-     * form has unsaved changes or was saved. The buttons are the content between the tags. The status is an attribute and
-     * is announced politely.
-     */
-    interface HTMLCfSettingsActionsElement extends Components.CfSettingsActions, HTMLStencilElement {
-    }
-    var HTMLCfSettingsActionsElement: {
-        prototype: HTMLCfSettingsActionsElement;
-        new (): HTMLCfSettingsActionsElement;
-    };
-    /**
-     * A setting with a title, a description, and an action at its end, such as "Archive this project" with its button. The
-     * title and the description are attributes. The action is the content between the tags.
-     */
-    interface HTMLCfSettingsRowElement extends Components.CfSettingsRow, HTMLStencilElement {
-    }
-    var HTMLCfSettingsRowElement: {
-        prototype: HTMLCfSettingsRowElement;
-        new (): HTMLCfSettingsRowElement;
-    };
-    interface HTMLCfSettingsScreenElementEventMap {
-        "cf-group-change": { group: string };
-    }
-    /**
-     * A settings screen groups the settings of one subject into sections, with a navigation of the sections beside them.
-     * The sections are `cf-settings-section` tags between the tags. The navigation is made from them: each section adds one
-     * link, with its `heading` as the label and its `icon`. Choosing a link scrolls to the section and moves focus to its
-     * heading. `group` names the section that is current.
-     * @fires cf-group-change - The reader chose a section in the navigation. The detail holds `group`.
-     */
-    interface HTMLCfSettingsScreenElement extends Components.CfSettingsScreen, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfSettingsScreenElementEventMap>(type: K, listener: (this: HTMLCfSettingsScreenElement, ev: CfSettingsScreenCustomEvent<HTMLCfSettingsScreenElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfSettingsScreenElementEventMap>(type: K, listener: (this: HTMLCfSettingsScreenElement, ev: CfSettingsScreenCustomEvent<HTMLCfSettingsScreenElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfSettingsScreenElement: {
-        prototype: HTMLCfSettingsScreenElement;
-        new (): HTMLCfSettingsScreenElement;
-    };
-    /**
-     * One section of a settings screen: a heading, a description, and the settings. The content between the tags is the
-     * settings: `cf-switch` tags (each saves at once), `cf-settings-row` tags (a setting with an action), or a `form` with
-     * its fields and a `cf-settings-actions` row at the end. The `name` is the id that the navigation links to. The
-     * `status` is a message announced politely, such as the result of a switch. An `irreversible` section marks the actions
-     * that cannot be undone with a warning border and a warning heading.
-     */
-    interface HTMLCfSettingsSectionElement extends Components.CfSettingsSection, HTMLStencilElement {
-    }
-    var HTMLCfSettingsSectionElement: {
-        prototype: HTMLCfSettingsSectionElement;
-        new (): HTMLCfSettingsSectionElement;
-    };
     interface HTMLCfSideNavigationElementEventMap {
         "cf-toggle": { open: boolean; label?: string };
     }
@@ -14204,8 +13939,6 @@ declare global {
         "cf-connector": HTMLCfConnectorElement;
         "cf-context-menu": HTMLCfContextMenuElement;
         "cf-create-resource-flow": HTMLCfCreateResourceFlowElement;
-        "cf-dashboard": HTMLCfDashboardElement;
-        "cf-dashboard-card": HTMLCfDashboardCardElement;
         "cf-data-table": HTMLCfDataTableElement;
         "cf-date-picker": HTMLCfDatePickerElement;
         "cf-date-range-picker": HTMLCfDateRangePickerElement;
@@ -14319,10 +14052,6 @@ declare global {
         "cf-section-landing-page": HTMLCfSectionLandingPageElement;
         "cf-select": HTMLCfSelectElement;
         "cf-sequence-diagram": HTMLCfSequenceDiagramElement;
-        "cf-settings-actions": HTMLCfSettingsActionsElement;
-        "cf-settings-row": HTMLCfSettingsRowElement;
-        "cf-settings-screen": HTMLCfSettingsScreenElement;
-        "cf-settings-section": HTMLCfSettingsSectionElement;
         "cf-side-navigation": HTMLCfSideNavigationElement;
         "cf-sign-in-page": HTMLCfSignInPageElement;
         "cf-signature-block": HTMLCfSignatureBlockElement;
@@ -16842,77 +16571,6 @@ declare namespace LocalJSX {
           * @default 'list'
          */
         "view"?: 'list' | 'form';
-    }
-    /**
-     * A dashboard shows the state of a service in one screen: a page header with its controls, a strip of key figures, and
-     * a grid of cards. The title and the eyebrow are attributes. The cards are `cf-dashboard-card` tags between the tags.
-     * The controls (such as a period filter) are the content of the `controls` slot, and the key figures are the content of
-     * the `metrics` slot, normally a `cf-metric-strip`.
-     */
-    interface CfDashboard {
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-    }
-    /**
-     * One card of a dashboard. It holds a title, a line that says how fresh the data is and where it comes from, the one
-     * message of the card (the conclusion to take from it), the body, and an optional link to the full report. The body is
-     * the content between the tags: a table, bars, stat blocks, or a chart. The `span` says how many of the 12 columns the
-     * card takes from the default range up.
-     */
-    interface CfDashboardCard {
-        /**
-          * How many columns of figures the card holds: 1 or 2.
-          * @default 1
-         */
-        "columns"?: number;
-        /**
-          * A line under the title that says when the data was updated and where it comes from.
-          * @default ''
-         */
-        "freshness"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel"?: number;
-        /**
-          * The address of the link to the full report.
-          * @default '#'
-         */
-        "linkHref"?: string;
-        /**
-          * The text of the link to the full report. Without it no link is shown.
-          * @default ''
-         */
-        "linkLabel"?: string;
-        /**
-          * The conclusion of the card in 1 sentence, with a figure.
-          * @default ''
-         */
-        "message"?: string;
-        /**
-          * How many of the 12 columns of the page the card spans: 4, 6, 8, or 12.
-          * @default '12'
-         */
-        "span"?: '4' | '6' | '8' | '12';
     }
     /**
      * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
@@ -22695,110 +22353,6 @@ declare namespace LocalJSX {
         "label"?: string;
     }
     /**
-     * The actions row at the end of a settings form: the Save and Cancel buttons, and a status line that says whether the
-     * form has unsaved changes or was saved. The buttons are the content between the tags. The status is an attribute and
-     * is announced politely.
-     */
-    interface CfSettingsActions {
-        /**
-          * Shows that the changes were saved. With `saved`, the status shows the check mark and the success color.
-          * @default false
-         */
-        "saved"?: boolean;
-        /**
-          * The status line beside the buttons, such as "Unsaved changes".
-          * @default ''
-         */
-        "status"?: string;
-    }
-    /**
-     * A setting with a title, a description, and an action at its end, such as "Archive this project" with its button. The
-     * title and the description are attributes. The action is the content between the tags.
-     */
-    interface CfSettingsRow {
-        /**
-          * The description of the setting, under its title.
-          * @default ''
-         */
-        "description"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-    }
-    /**
-     * A settings screen groups the settings of one subject into sections, with a navigation of the sections beside them.
-     * The sections are `cf-settings-section` tags between the tags. The navigation is made from them: each section adds one
-     * link, with its `heading` as the label and its `icon`. Choosing a link scrolls to the section and moves focus to its
-     * heading. `group` names the section that is current.
-     * @fires cf-group-change - The reader chose a section in the navigation. The detail holds `group`.
-     */
-    interface CfSettingsScreen {
-        /**
-          * The name of the section that is shown.
-          * @default ''
-         */
-        "group"?: string;
-        /**
-          * The accessible name of the navigation of sections. Without it, the text `settingsGroups` of the language of the page: "Settings groups" in English.
-         */
-        "navLabel"?: string;
-        /**
-          * The reader chose a section in the navigation. The detail holds `group`.
-         */
-        "onCf-group-change"?: (event: CfSettingsScreenCustomEvent<{ group: string }>) => void;
-    }
-    /**
-     * One section of a settings screen: a heading, a description, and the settings. The content between the tags is the
-     * settings: `cf-switch` tags (each saves at once), `cf-settings-row` tags (a setting with an action), or a `form` with
-     * its fields and a `cf-settings-actions` row at the end. The `name` is the id that the navigation links to. The
-     * `status` is a message announced politely, such as the result of a switch. An `irreversible` section marks the actions
-     * that cannot be undone with a warning border and a warning heading.
-     */
-    interface CfSettingsSection {
-        /**
-          * The paragraph under the heading of the section.
-          * @default ''
-         */
-        "description"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel"?: number;
-        /**
-          * The icon of the section in the navigation.
-          * @default ''
-         */
-        "icon"?: string;
-        /**
-          * Marks a section of actions that cannot be undone.
-          * @default false
-         */
-        "irreversible"?: boolean;
-        /**
-          * The id of the section, which its link in the navigation points to.
-          * @default ''
-         */
-        "name"?: string;
-        /**
-          * Shows that the changes of the section were saved. With `saved`, the status shows the check mark and the success color.
-          * @default false
-         */
-        "saved"?: boolean;
-        /**
-          * The status line of the section, such as "Budget alerts saved.".
-          * @default ''
-         */
-        "status"?: string;
-    }
-    /**
      * The links for the pages of one section of an application. At the wide range it is a list of fixed width, or a rail
      * of icons when `collapsed` is set. Below the wide range it is one button, "In this section", that opens the list.
      * It responds to the width of the nearest container, so place it in a layout where that container spans the page.
@@ -25135,21 +24689,6 @@ declare namespace LocalJSX {
         "busy": boolean;
         "status": string;
     }
-    interface CfDashboardAttributes {
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-    }
-    interface CfDashboardCardAttributes {
-        "span": '4' | '6' | '8' | '12';
-        "heading": string;
-        "headingLevel": number;
-        "freshness": string;
-        "message": string;
-        "columns": number;
-        "linkLabel": string;
-        "linkHref": string;
-    }
     interface CfDataTableAttributes {
         "skeletonActive": boolean;
         "caption": string;
@@ -26191,28 +25730,6 @@ declare namespace LocalJSX {
     interface CfSequenceDiagramAttributes {
         "label": string;
     }
-    interface CfSettingsActionsAttributes {
-        "status": string;
-        "saved": boolean;
-    }
-    interface CfSettingsRowAttributes {
-        "heading": string;
-        "description": string;
-    }
-    interface CfSettingsScreenAttributes {
-        "group": string;
-        "navLabel": string;
-    }
-    interface CfSettingsSectionAttributes {
-        "name": string;
-        "heading": string;
-        "headingLevel": number;
-        "description": string;
-        "icon": string;
-        "irreversible": boolean;
-        "status": string;
-        "saved": boolean;
-    }
     interface CfSideNavigationAttributes {
         "label": string;
         "toggleLabel": string;
@@ -26627,8 +26144,6 @@ declare namespace LocalJSX {
         "cf-connector": Omit<CfConnector, keyof CfConnectorAttributes> & { [K in keyof CfConnector & keyof CfConnectorAttributes]?: CfConnector[K] } & { [K in keyof CfConnector & keyof CfConnectorAttributes as `attr:${K}`]?: CfConnectorAttributes[K] } & { [K in keyof CfConnector & keyof CfConnectorAttributes as `prop:${K}`]?: CfConnector[K] };
         "cf-context-menu": Omit<CfContextMenu, keyof CfContextMenuAttributes> & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes]?: CfContextMenu[K] } & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes as `attr:${K}`]?: CfContextMenuAttributes[K] } & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes as `prop:${K}`]?: CfContextMenu[K] };
         "cf-create-resource-flow": Omit<CfCreateResourceFlow, keyof CfCreateResourceFlowAttributes> & { [K in keyof CfCreateResourceFlow & keyof CfCreateResourceFlowAttributes]?: CfCreateResourceFlow[K] } & { [K in keyof CfCreateResourceFlow & keyof CfCreateResourceFlowAttributes as `attr:${K}`]?: CfCreateResourceFlowAttributes[K] } & { [K in keyof CfCreateResourceFlow & keyof CfCreateResourceFlowAttributes as `prop:${K}`]?: CfCreateResourceFlow[K] };
-        "cf-dashboard": Omit<CfDashboard, keyof CfDashboardAttributes> & { [K in keyof CfDashboard & keyof CfDashboardAttributes]?: CfDashboard[K] } & { [K in keyof CfDashboard & keyof CfDashboardAttributes as `attr:${K}`]?: CfDashboardAttributes[K] } & { [K in keyof CfDashboard & keyof CfDashboardAttributes as `prop:${K}`]?: CfDashboard[K] };
-        "cf-dashboard-card": Omit<CfDashboardCard, keyof CfDashboardCardAttributes> & { [K in keyof CfDashboardCard & keyof CfDashboardCardAttributes]?: CfDashboardCard[K] } & { [K in keyof CfDashboardCard & keyof CfDashboardCardAttributes as `attr:${K}`]?: CfDashboardCardAttributes[K] } & { [K in keyof CfDashboardCard & keyof CfDashboardCardAttributes as `prop:${K}`]?: CfDashboardCard[K] };
         "cf-data-table": Omit<CfDataTable, keyof CfDataTableAttributes> & { [K in keyof CfDataTable & keyof CfDataTableAttributes]?: CfDataTable[K] } & { [K in keyof CfDataTable & keyof CfDataTableAttributes as `attr:${K}`]?: CfDataTableAttributes[K] } & { [K in keyof CfDataTable & keyof CfDataTableAttributes as `prop:${K}`]?: CfDataTable[K] };
         "cf-date-picker": Omit<CfDatePicker, keyof CfDatePickerAttributes> & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes]?: CfDatePicker[K] } & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes as `attr:${K}`]?: CfDatePickerAttributes[K] } & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes as `prop:${K}`]?: CfDatePicker[K] };
         "cf-date-range-picker": Omit<CfDateRangePicker, keyof CfDateRangePickerAttributes> & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes]?: CfDateRangePicker[K] } & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes as `attr:${K}`]?: CfDateRangePickerAttributes[K] } & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes as `prop:${K}`]?: CfDateRangePicker[K] };
@@ -26742,10 +26257,6 @@ declare namespace LocalJSX {
         "cf-section-landing-page": Omit<CfSectionLandingPage, keyof CfSectionLandingPageAttributes> & { [K in keyof CfSectionLandingPage & keyof CfSectionLandingPageAttributes]?: CfSectionLandingPage[K] } & { [K in keyof CfSectionLandingPage & keyof CfSectionLandingPageAttributes as `attr:${K}`]?: CfSectionLandingPageAttributes[K] } & { [K in keyof CfSectionLandingPage & keyof CfSectionLandingPageAttributes as `prop:${K}`]?: CfSectionLandingPage[K] };
         "cf-select": Omit<CfSelect, keyof CfSelectAttributes> & { [K in keyof CfSelect & keyof CfSelectAttributes]?: CfSelect[K] } & { [K in keyof CfSelect & keyof CfSelectAttributes as `attr:${K}`]?: CfSelectAttributes[K] } & { [K in keyof CfSelect & keyof CfSelectAttributes as `prop:${K}`]?: CfSelect[K] };
         "cf-sequence-diagram": Omit<CfSequenceDiagram, keyof CfSequenceDiagramAttributes> & { [K in keyof CfSequenceDiagram & keyof CfSequenceDiagramAttributes]?: CfSequenceDiagram[K] } & { [K in keyof CfSequenceDiagram & keyof CfSequenceDiagramAttributes as `attr:${K}`]?: CfSequenceDiagramAttributes[K] } & { [K in keyof CfSequenceDiagram & keyof CfSequenceDiagramAttributes as `prop:${K}`]?: CfSequenceDiagram[K] };
-        "cf-settings-actions": Omit<CfSettingsActions, keyof CfSettingsActionsAttributes> & { [K in keyof CfSettingsActions & keyof CfSettingsActionsAttributes]?: CfSettingsActions[K] } & { [K in keyof CfSettingsActions & keyof CfSettingsActionsAttributes as `attr:${K}`]?: CfSettingsActionsAttributes[K] } & { [K in keyof CfSettingsActions & keyof CfSettingsActionsAttributes as `prop:${K}`]?: CfSettingsActions[K] };
-        "cf-settings-row": Omit<CfSettingsRow, keyof CfSettingsRowAttributes> & { [K in keyof CfSettingsRow & keyof CfSettingsRowAttributes]?: CfSettingsRow[K] } & { [K in keyof CfSettingsRow & keyof CfSettingsRowAttributes as `attr:${K}`]?: CfSettingsRowAttributes[K] } & { [K in keyof CfSettingsRow & keyof CfSettingsRowAttributes as `prop:${K}`]?: CfSettingsRow[K] };
-        "cf-settings-screen": Omit<CfSettingsScreen, keyof CfSettingsScreenAttributes> & { [K in keyof CfSettingsScreen & keyof CfSettingsScreenAttributes]?: CfSettingsScreen[K] } & { [K in keyof CfSettingsScreen & keyof CfSettingsScreenAttributes as `attr:${K}`]?: CfSettingsScreenAttributes[K] } & { [K in keyof CfSettingsScreen & keyof CfSettingsScreenAttributes as `prop:${K}`]?: CfSettingsScreen[K] };
-        "cf-settings-section": Omit<CfSettingsSection, keyof CfSettingsSectionAttributes> & { [K in keyof CfSettingsSection & keyof CfSettingsSectionAttributes]?: CfSettingsSection[K] } & { [K in keyof CfSettingsSection & keyof CfSettingsSectionAttributes as `attr:${K}`]?: CfSettingsSectionAttributes[K] } & { [K in keyof CfSettingsSection & keyof CfSettingsSectionAttributes as `prop:${K}`]?: CfSettingsSection[K] };
         "cf-side-navigation": Omit<CfSideNavigation, keyof CfSideNavigationAttributes> & { [K in keyof CfSideNavigation & keyof CfSideNavigationAttributes]?: CfSideNavigation[K] } & { [K in keyof CfSideNavigation & keyof CfSideNavigationAttributes as `attr:${K}`]?: CfSideNavigationAttributes[K] } & { [K in keyof CfSideNavigation & keyof CfSideNavigationAttributes as `prop:${K}`]?: CfSideNavigation[K] };
         "cf-sign-in-page": Omit<CfSignInPage, keyof CfSignInPageAttributes> & { [K in keyof CfSignInPage & keyof CfSignInPageAttributes]?: CfSignInPage[K] } & { [K in keyof CfSignInPage & keyof CfSignInPageAttributes as `attr:${K}`]?: CfSignInPageAttributes[K] } & { [K in keyof CfSignInPage & keyof CfSignInPageAttributes as `prop:${K}`]?: CfSignInPage[K] };
         "cf-signature-block": Omit<CfSignatureBlock, keyof CfSignatureBlockAttributes> & { [K in keyof CfSignatureBlock & keyof CfSignatureBlockAttributes]?: CfSignatureBlock[K] } & { [K in keyof CfSignatureBlock & keyof CfSignatureBlockAttributes as `attr:${K}`]?: CfSignatureBlockAttributes[K] } & { [K in keyof CfSignatureBlock & keyof CfSignatureBlockAttributes as `prop:${K}`]?: CfSignatureBlock[K] };
@@ -27142,20 +26653,6 @@ declare module "@stencil/core" {
              * @fires cf-submit - The reader pressed the create button or pressed Enter in a field. The page reads its fields.
              */
             "cf-create-resource-flow": LocalJSX.IntrinsicElements["cf-create-resource-flow"] & JSXBase.HTMLAttributes<HTMLCfCreateResourceFlowElement>;
-            /**
-             * A dashboard shows the state of a service in one screen: a page header with its controls, a strip of key figures, and
-             * a grid of cards. The title and the eyebrow are attributes. The cards are `cf-dashboard-card` tags between the tags.
-             * The controls (such as a period filter) are the content of the `controls` slot, and the key figures are the content of
-             * the `metrics` slot, normally a `cf-metric-strip`.
-             */
-            "cf-dashboard": LocalJSX.IntrinsicElements["cf-dashboard"] & JSXBase.HTMLAttributes<HTMLCfDashboardElement>;
-            /**
-             * One card of a dashboard. It holds a title, a line that says how fresh the data is and where it comes from, the one
-             * message of the card (the conclusion to take from it), the body, and an optional link to the full report. The body is
-             * the content between the tags: a table, bars, stat blocks, or a chart. The `span` says how many of the 12 columns the
-             * card takes from the default range up.
-             */
-            "cf-dashboard-card": LocalJSX.IntrinsicElements["cf-dashboard-card"] & JSXBase.HTMLAttributes<HTMLCfDashboardCardElement>;
             /**
              * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
              * `columns` is an array of `{ key, label, sortable, align: 'start' | 'end', numeric, width, render }`. `render` is an
@@ -28013,33 +27510,6 @@ declare module "@stencil/core" {
              * It scrolls sideways where it is wider than the page.
              */
             "cf-sequence-diagram": LocalJSX.IntrinsicElements["cf-sequence-diagram"] & JSXBase.HTMLAttributes<HTMLCfSequenceDiagramElement>;
-            /**
-             * The actions row at the end of a settings form: the Save and Cancel buttons, and a status line that says whether the
-             * form has unsaved changes or was saved. The buttons are the content between the tags. The status is an attribute and
-             * is announced politely.
-             */
-            "cf-settings-actions": LocalJSX.IntrinsicElements["cf-settings-actions"] & JSXBase.HTMLAttributes<HTMLCfSettingsActionsElement>;
-            /**
-             * A setting with a title, a description, and an action at its end, such as "Archive this project" with its button. The
-             * title and the description are attributes. The action is the content between the tags.
-             */
-            "cf-settings-row": LocalJSX.IntrinsicElements["cf-settings-row"] & JSXBase.HTMLAttributes<HTMLCfSettingsRowElement>;
-            /**
-             * A settings screen groups the settings of one subject into sections, with a navigation of the sections beside them.
-             * The sections are `cf-settings-section` tags between the tags. The navigation is made from them: each section adds one
-             * link, with its `heading` as the label and its `icon`. Choosing a link scrolls to the section and moves focus to its
-             * heading. `group` names the section that is current.
-             * @fires cf-group-change - The reader chose a section in the navigation. The detail holds `group`.
-             */
-            "cf-settings-screen": LocalJSX.IntrinsicElements["cf-settings-screen"] & JSXBase.HTMLAttributes<HTMLCfSettingsScreenElement>;
-            /**
-             * One section of a settings screen: a heading, a description, and the settings. The content between the tags is the
-             * settings: `cf-switch` tags (each saves at once), `cf-settings-row` tags (a setting with an action), or a `form` with
-             * its fields and a `cf-settings-actions` row at the end. The `name` is the id that the navigation links to. The
-             * `status` is a message announced politely, such as the result of a switch. An `irreversible` section marks the actions
-             * that cannot be undone with a warning border and a warning heading.
-             */
-            "cf-settings-section": LocalJSX.IntrinsicElements["cf-settings-section"] & JSXBase.HTMLAttributes<HTMLCfSettingsSectionElement>;
             /**
              * The links for the pages of one section of an application. At the wide range it is a list of fixed width, or a rail
              * of icons when `collapsed` is set. Below the wide range it is one button, "In this section", that opens the list.
