@@ -37,30 +37,42 @@ const TEAMS: Record<string, [string, number][]> = {
 };
 const groups = (source: Record<string, [string, number][]>): { label: string; children: { label: string; value: number }[] }[] =>
   Object.entries(source).map(([label, items]) => ({ label, children: leaves(items) }));
-const MORE = {
-  ...TEAMS,
-  Search: [
-    ['Analytics', 5200],
-    ['Object storage', 3100],
-    ['Virtual machines', 2100],
-  ],
-  Mobile: [
-    ['Virtual machines', 4100],
-    ['Databases', 2300],
-  ],
-  Support: [
-    ['Object storage', 3600],
-    ['Analytics', 1800],
-  ],
-  Docs: [
-    ['Containers', 2900],
-    ['Object storage', 1200],
-  ],
-  Labs: [
-    ['Analytics', 1500],
-    ['Virtual machines', 900],
-  ],
-} as Record<string, [string, number][]>;
+
+type Folder = { label: string; value: number } | { label: string; children: Folder[] };
+const file = (label: string, value: number): Folder => ({ label, value });
+const folder = (label: string, ...children: Folder[]): Folder => ({ label, children });
+// Folders in folders, down to the sixth level: Projects, Harbor site, Media, Photos, 2026, October.
+const DISK: Folder[] = [
+  folder(
+    'Projects',
+    folder(
+      'Harbor site',
+      folder(
+        'Media',
+        folder(
+          'Photos',
+          folder(
+            '2026',
+            folder('October', file('Pier at dawn', 2.4), file('Crew', 1.8), file('Cranes', 1.1)),
+            folder('September', file('Launch day', 3.2)),
+          ),
+          folder('2025', file('Winter', 2.9), file('Summer', 2.2)),
+        ),
+        folder('Videos', file('Tour', 9.6), file('Interviews', 6.3)),
+      ),
+      folder('Source', file('Pages', 1.9), file('Styles', 0.8)),
+    ),
+    folder('Route planner', file('Map data', 11.4), file('Source', 2.6)),
+  ),
+  folder('Mail', file('Archive', 8.7), file('Inbox', 3.1)),
+  folder('Music', file('Concerts', 7.4), file('Podcasts', 4.8)),
+  folder('Backups', file('Phone', 10.2), file('Tablet', 5.5)),
+  folder('Applications', file('Editors', 6.1), file('Games', 4.4)),
+  folder('Documents', file('Contracts', 2.7), file('Reports', 2.1)),
+  folder('Downloads', file('Installers', 3.6), file('Books', 0.9)),
+  folder('Fonts', file('Serif', 0.7), file('Sans', 0.6)),
+  folder('Notes', file('Meetings', 0.5), file('Ideas', 0.3)),
+];
 
 export const samples: readonly Sample[] = [
   {
@@ -77,16 +89,16 @@ export const samples: readonly Sample[] = [
     html: '',
   },
   {
-    name: 'Ten teams, the smallest combined as Other',
+    name: 'Folders on a disk, six levels deep',
     tag: 'cf-treemap',
     settings: {
-      label: 'Spend by team and service, October 2026',
-      format: 'currency',
+      label: 'Space on the disk by folder',
+      unit: 'GB',
       size: 'lg',
-      itemLabel: 'Team and service',
-      valueLabel: 'Spend',
-      data: groups(MORE),
-      summary: 'The 7 largest teams are shown by name. The smallest are combined as Other.',
+      itemLabel: 'Folder',
+      valueLabel: 'Size',
+      data: DISK,
+      summary: 'Projects takes 46.2 GB. The smallest folders are combined as Other.',
     },
     html: '',
   },
