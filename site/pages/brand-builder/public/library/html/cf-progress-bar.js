@@ -1,2 +1,2 @@
-import{C as o,d as s}from"./p-Cm5pv811.js";const p=o;const t=s;export{p as CfProgressBar,t as defineCustomElement};
+import{C as o,d as s}from"./p-GZt77CUu.js";const t=o;const p=s;export{t as CfProgressBar,p as defineCustomElement};
 //# sourceMappingURL=cf-progress-bar.js.map

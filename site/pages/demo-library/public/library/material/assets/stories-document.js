@@ -255,251 +255,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...c.parameters?.docs?.source}}}})))()}var d=t({Sample1:()=>p,Sample2:()=>m,Sample3:()=>h,__namedExportsOrder:()=>g,default:()=>f}),f,p,m,h,g;function _(){return(_=e((()=>{n(),f={render:r,id:`components-document-document-control-block`,title:`Components/Document/Document control block`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A document control block states the identifier, version, status, owner, and dates of a document in a ruled grid of facts.
+}`,...c.parameters?.docs?.source}}}})))()}var d=t({Sample1:()=>p,Sample2:()=>m,Sample3:()=>h,__namedExportsOrder:()=>g,default:()=>f}),f,p,m,h,g;function _(){return(_=e((()=>{n(),f={render:r,id:`components-document-document-page`,title:`Components/Document/Document page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A document page is the frame of one sheet of paper, with its size, margins, running header slot, body region, and running footer slot.
 
-\`.cf-document-control-block\``}},confection:{title:`Document control block`,guidance:`## When to use
-
-- Show the control facts of a policy, a standard, or a plan directly under its title.
-- Let a reader see who owns a document, whether it is approved, and when it is reviewed next.
-
-## When not to use
-
-- The date, version, classification, and author on a report cover: the facts of [\`document-title-block\`](?path=/docs/examples-documents-document-title-block--docs) hold them.
-- The history of versions: use [\`revision-history-table\`](?path=/docs/examples-documents-revision-history-table--docs).
-- Facts about a record in an application: use [\`key-value-list\`](?path=/docs/components-content-key-value-list--docs).
-
-## Content rules
-
-1. The facts, in this order: Document ID, Version, Effective date, Owner, Approved by, Next review. A status document adds Status after Version.
-2. The Document ID has the form "EXC-SVC-STD-007": account, team, document type, and a 3-digit number.
-3. Write dates in prose: "November 16, 2026".
-4. Owner and Approved by name a role, such as "Example Company support team lead".
-5. A status is one of Draft, In review, Approved, or Retired.
-6. Fill in every fact. Write "None" for a fact that does not apply.
-
-## Accessibility
-
-- 1.3.1 Info and relationships: a description list with one \`dt\` and one \`dd\` per fact.
-- 1.4.1 Use of color: each status has a shape and a word. The color is a third cue.
-- 1.4.3 Contrast (minimum): [\`color.text.secondary\`](?path=/story/tokens-colors--all) meets 4.5:1 on [\`color.background.surface\`](?path=/story/tokens-colors--all) in both modes. Shapes meet 3:1.
-- 1.4.10 Reflow: the grid keeps 2 columns at 320 CSS pixels and values wrap.
-- ARIA pattern: none.
-
-## Related items
-
-- [\`document-title-block\`](?path=/docs/examples-documents-document-title-block--docs): the title above the control block.
-- [\`revision-history-table\`](?path=/docs/examples-documents-revision-history-table--docs): the full list of versions.
-- [\`key-value-list\`](?path=/docs/components-content-key-value-list--docs): facts in an application.
-- [\`policy-document\`](?path=/docs/examples-documents-policy-document--docs): the layout that places the block.`,components:{},events:[]}}},p={name:`Approved document`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
-  <header class="cf-running-header-and-footer__header">
-    <span class="cf-running-header-and-footer__start">Quarterly cost
-    report</span><span class="cf-running-header-and-footer__end">Policy</span>
-  </header>
-  <div class="cf-running-header-and-footer__body">
-    <div class="cf-document-control-block">
-      <dl class="cf-document-control-block__facts">
-        <div class="cf-document-control-block__fact">
-          <dt class="cf-document-control-block__label">Document ID</dt>
-          <dd class="cf-document-control-block__value cf-document-control-block__value--figure">
-            PLAT-STD-007
-          </dd>
-        </div>
-        <div class="cf-document-control-block__fact">
-          <dt class="cf-document-control-block__label">Version</dt>
-          <dd class="cf-document-control-block__value cf-document-control-block__value--figure">
-            1.2
-          </dd>
-        </div>
-        <div class="cf-document-control-block__fact">
-          <dt class="cf-document-control-block__label">Status</dt>
-          <dd class="cf-document-control-block__value cf-document-control-block__value--approved">
-            Approved
-          </dd>
-        </div>
-        <div class="cf-document-control-block__fact">
-          <dt class="cf-document-control-block__label">Effective date</dt>
-          <dd class="cf-document-control-block__value">November 16, 2026</dd>
-        </div>
-        <div class="cf-document-control-block__fact">
-          <dt class="cf-document-control-block__label">Owner</dt>
-          <dd class="cf-document-control-block__value">
-            Records office platform team lead
-          </dd>
-        </div>
-        <div class="cf-document-control-block__fact">
-          <dt class="cf-document-control-block__label">Approved by</dt>
-          <dd class="cf-document-control-block__value">
-            Chief Information Security Officer
-          </dd>
-        </div>
-        <div class="cf-document-control-block__fact">
-          <dt class="cf-document-control-block__label">Next review</dt>
-          <dd class="cf-document-control-block__value">November 16, 2027</dd>
-        </div>
-      </dl>
-    </div>
-  </div>
-  <footer class="cf-running-header-and-footer__footer">
-    <span class="cf-running-header-and-footer__start">Internal</span><span class="cf-running-header-and-footer__end">Page
-    5 of 24</span>
-  </footer>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},m={name:`Draft document`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
-  <header class="cf-running-header-and-footer__header">
-    <span class="cf-running-header-and-footer__start">Quarterly cost
-    report</span><span class="cf-running-header-and-footer__end">Policy</span>
-  </header>
-  <div class="cf-running-header-and-footer__body">
-    <div class="cf-document-control-block">
-      <dl class="cf-document-control-block__facts">
-        <div class="cf-document-control-block__fact">
-          <dt class="cf-document-control-block__label">Document ID</dt>
-          <dd class="cf-document-control-block__value cf-document-control-block__value--figure">
-            PLAT-STD-007
-          </dd>
-        </div>
-        <div class="cf-document-control-block__fact">
-          <dt class="cf-document-control-block__label">Version</dt>
-          <dd class="cf-document-control-block__value cf-document-control-block__value--figure">
-            0.3
-          </dd>
-        </div>
-        <div class="cf-document-control-block__fact">
-          <dt class="cf-document-control-block__label">Status</dt>
-          <dd class="cf-document-control-block__value cf-document-control-block__value--draft">
-            Draft
-          </dd>
-        </div>
-        <div class="cf-document-control-block__fact">
-          <dt class="cf-document-control-block__label">Effective date</dt>
-          <dd class="cf-document-control-block__value">Not set</dd>
-        </div>
-        <div class="cf-document-control-block__fact">
-          <dt class="cf-document-control-block__label">Owner</dt>
-          <dd class="cf-document-control-block__value">
-            Records office platform team lead
-          </dd>
-        </div>
-        <div class="cf-document-control-block__fact">
-          <dt class="cf-document-control-block__label">Approved by</dt>
-          <dd class="cf-document-control-block__value">Not yet approved</dd>
-        </div>
-        <div class="cf-document-control-block__fact">
-          <dt class="cf-document-control-block__label">Next review</dt>
-          <dd class="cf-document-control-block__value">Not set</dd>
-        </div>
-      </dl>
-    </div>
-  </div>
-  <footer class="cf-running-header-and-footer__footer">
-    <span class="cf-running-header-and-footer__start">Internal</span><span class="cf-running-header-and-footer__end">Page
-    5 of 24</span>
-  </footer>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},h={name:`Retired document in context`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
-  <header class="cf-running-header-and-footer__header">
-    <span class="cf-running-header-and-footer__start">Quarterly cost
-    report</span><span class="cf-running-header-and-footer__end">Policy</span>
-  </header>
-  <div class="cf-running-header-and-footer__body">
-    <div class="cf-stack">
-      <p class="cf-eyebrow-label">Records office</p>
-      <h1 class="cf-heading cf-heading--headline-lg">
-        Project labeling standard
-      </h1>
-      <div class="cf-document-control-block">
-        <dl class="cf-document-control-block__facts">
-          <div class="cf-document-control-block__fact">
-            <dt class="cf-document-control-block__label">Document ID</dt>
-            <dd class="cf-document-control-block__value cf-document-control-block__value--figure">
-              PLAT-STD-007
-            </dd>
-          </div>
-          <div class="cf-document-control-block__fact">
-            <dt class="cf-document-control-block__label">Version</dt>
-            <dd class="cf-document-control-block__value cf-document-control-block__value--figure">
-              1.2
-            </dd>
-          </div>
-          <div class="cf-document-control-block__fact">
-            <dt class="cf-document-control-block__label">Status</dt>
-            <dd class="cf-document-control-block__value cf-document-control-block__value--retired">
-              Retired
-            </dd>
-          </div>
-          <div class="cf-document-control-block__fact">
-            <dt class="cf-document-control-block__label">Effective date</dt>
-            <dd class="cf-document-control-block__value">November 16, 2026</dd>
-          </div>
-          <div class="cf-document-control-block__fact">
-            <dt class="cf-document-control-block__label">Owner</dt>
-            <dd class="cf-document-control-block__value">
-              Records office platform team lead
-            </dd>
-          </div>
-          <div class="cf-document-control-block__fact">
-            <dt class="cf-document-control-block__label">Approved by</dt>
-            <dd class="cf-document-control-block__value">
-              Chief Information Security Officer
-            </dd>
-          </div>
-          <div class="cf-document-control-block__fact">
-            <dt class="cf-document-control-block__label">Next review</dt>
-            <dd class="cf-document-control-block__value">None</dd>
-          </div>
-        </dl>
-      </div>
-      <h2 class="cf-heading cf-heading--headline-sm">1 Purpose</h2>
-      <p class="cf-paragraph">
-        This standard sets the labels that every project must carry so that cost
-        and ownership can be reported by department.
-      </p>
-    </div>
-  </div>
-  <footer class="cf-running-header-and-footer__footer">
-    <span class="cf-running-header-and-footer__start">Internal</span><span class="cf-running-header-and-footer__end">Page
-    5 of 24</span>
-  </footer>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},g=[`Sample1`,`Sample2`,`Sample3`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
-  "name": "Approved document",
-  "args": {
-    "innerHTML": "<div class=\\"cf-running-header-and-footer cf-running-header-and-footer--preview\\">\\n  <header class=\\"cf-running-header-and-footer__header\\">\\n    <span class=\\"cf-running-header-and-footer__start\\">Quarterly cost\\n    report</span><span class=\\"cf-running-header-and-footer__end\\">Policy</span>\\n  </header>\\n  <div class=\\"cf-running-header-and-footer__body\\">\\n    <div class=\\"cf-document-control-block\\">\\n      <dl class=\\"cf-document-control-block__facts\\">\\n        <div class=\\"cf-document-control-block__fact\\">\\n          <dt class=\\"cf-document-control-block__label\\">Document ID</dt>\\n          <dd class=\\"cf-document-control-block__value cf-document-control-block__value--figure\\">\\n            PLAT-STD-007\\n          </dd>\\n        </div>\\n        <div class=\\"cf-document-control-block__fact\\">\\n          <dt class=\\"cf-document-control-block__label\\">Version</dt>\\n          <dd class=\\"cf-document-control-block__value cf-document-control-block__value--figure\\">\\n            1.2\\n          </dd>\\n        </div>\\n        <div class=\\"cf-document-control-block__fact\\">\\n          <dt class=\\"cf-document-control-block__label\\">Status</dt>\\n          <dd class=\\"cf-document-control-block__value cf-document-control-block__value--approved\\">\\n            Approved\\n          </dd>\\n        </div>\\n        <div class=\\"cf-document-control-block__fact\\">\\n          <dt class=\\"cf-document-control-block__label\\">Effective date</dt>\\n          <dd class=\\"cf-document-control-block__value\\">November 16, 2026</dd>\\n        </div>\\n        <div class=\\"cf-document-control-block__fact\\">\\n          <dt class=\\"cf-document-control-block__label\\">Owner</dt>\\n          <dd class=\\"cf-document-control-block__value\\">\\n            Records office platform team lead\\n          </dd>\\n        </div>\\n        <div class=\\"cf-document-control-block__fact\\">\\n          <dt class=\\"cf-document-control-block__label\\">Approved by</dt>\\n          <dd class=\\"cf-document-control-block__value\\">\\n            Chief Information Security Officer\\n          </dd>\\n        </div>\\n        <div class=\\"cf-document-control-block__fact\\">\\n          <dt class=\\"cf-document-control-block__label\\">Next review</dt>\\n          <dd class=\\"cf-document-control-block__value\\">November 16, 2027</dd>\\n        </div>\\n      </dl>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-running-header-and-footer__footer\\">\\n    <span class=\\"cf-running-header-and-footer__start\\">Internal</span><span class=\\"cf-running-header-and-footer__end\\">Page\\n    5 of 24</span>\\n  </footer>\\n</div>"
-  },
-  "parameters": {
-    "controls": {
-      "include": [
-        "HTML",
-        "Data in the HTML"
-      ]
-    }
-  }
-}`,...p.parameters?.docs?.source}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
-  "name": "Draft document",
-  "args": {
-    "innerHTML": "<div class=\\"cf-running-header-and-footer cf-running-header-and-footer--preview\\">\\n  <header class=\\"cf-running-header-and-footer__header\\">\\n    <span class=\\"cf-running-header-and-footer__start\\">Quarterly cost\\n    report</span><span class=\\"cf-running-header-and-footer__end\\">Policy</span>\\n  </header>\\n  <div class=\\"cf-running-header-and-footer__body\\">\\n    <div class=\\"cf-document-control-block\\">\\n      <dl class=\\"cf-document-control-block__facts\\">\\n        <div class=\\"cf-document-control-block__fact\\">\\n          <dt class=\\"cf-document-control-block__label\\">Document ID</dt>\\n          <dd class=\\"cf-document-control-block__value cf-document-control-block__value--figure\\">\\n            PLAT-STD-007\\n          </dd>\\n        </div>\\n        <div class=\\"cf-document-control-block__fact\\">\\n          <dt class=\\"cf-document-control-block__label\\">Version</dt>\\n          <dd class=\\"cf-document-control-block__value cf-document-control-block__value--figure\\">\\n            0.3\\n          </dd>\\n        </div>\\n        <div class=\\"cf-document-control-block__fact\\">\\n          <dt class=\\"cf-document-control-block__label\\">Status</dt>\\n          <dd class=\\"cf-document-control-block__value cf-document-control-block__value--draft\\">\\n            Draft\\n          </dd>\\n        </div>\\n        <div class=\\"cf-document-control-block__fact\\">\\n          <dt class=\\"cf-document-control-block__label\\">Effective date</dt>\\n          <dd class=\\"cf-document-control-block__value\\">Not set</dd>\\n        </div>\\n        <div class=\\"cf-document-control-block__fact\\">\\n          <dt class=\\"cf-document-control-block__label\\">Owner</dt>\\n          <dd class=\\"cf-document-control-block__value\\">\\n            Records office platform team lead\\n          </dd>\\n        </div>\\n        <div class=\\"cf-document-control-block__fact\\">\\n          <dt class=\\"cf-document-control-block__label\\">Approved by</dt>\\n          <dd class=\\"cf-document-control-block__value\\">Not yet approved</dd>\\n        </div>\\n        <div class=\\"cf-document-control-block__fact\\">\\n          <dt class=\\"cf-document-control-block__label\\">Next review</dt>\\n          <dd class=\\"cf-document-control-block__value\\">Not set</dd>\\n        </div>\\n      </dl>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-running-header-and-footer__footer\\">\\n    <span class=\\"cf-running-header-and-footer__start\\">Internal</span><span class=\\"cf-running-header-and-footer__end\\">Page\\n    5 of 24</span>\\n  </footer>\\n</div>"
-  },
-  "parameters": {
-    "controls": {
-      "include": [
-        "HTML",
-        "Data in the HTML"
-      ]
-    }
-  }
-}`,...m.parameters?.docs?.source}}},h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{
-  "name": "Retired document in context",
-  "args": {
-    "innerHTML": "<div class=\\"cf-running-header-and-footer cf-running-header-and-footer--preview\\">\\n  <header class=\\"cf-running-header-and-footer__header\\">\\n    <span class=\\"cf-running-header-and-footer__start\\">Quarterly cost\\n    report</span><span class=\\"cf-running-header-and-footer__end\\">Policy</span>\\n  </header>\\n  <div class=\\"cf-running-header-and-footer__body\\">\\n    <div class=\\"cf-stack\\">\\n      <p class=\\"cf-eyebrow-label\\">Records office</p>\\n      <h1 class=\\"cf-heading cf-heading--headline-lg\\">\\n        Project labeling standard\\n      </h1>\\n      <div class=\\"cf-document-control-block\\">\\n        <dl class=\\"cf-document-control-block__facts\\">\\n          <div class=\\"cf-document-control-block__fact\\">\\n            <dt class=\\"cf-document-control-block__label\\">Document ID</dt>\\n            <dd class=\\"cf-document-control-block__value cf-document-control-block__value--figure\\">\\n              PLAT-STD-007\\n            </dd>\\n          </div>\\n          <div class=\\"cf-document-control-block__fact\\">\\n            <dt class=\\"cf-document-control-block__label\\">Version</dt>\\n            <dd class=\\"cf-document-control-block__value cf-document-control-block__value--figure\\">\\n              1.2\\n            </dd>\\n          </div>\\n          <div class=\\"cf-document-control-block__fact\\">\\n            <dt class=\\"cf-document-control-block__label\\">Status</dt>\\n            <dd class=\\"cf-document-control-block__value cf-document-control-block__value--retired\\">\\n              Retired\\n            </dd>\\n          </div>\\n          <div class=\\"cf-document-control-block__fact\\">\\n            <dt class=\\"cf-document-control-block__label\\">Effective date</dt>\\n            <dd class=\\"cf-document-control-block__value\\">November 16, 2026</dd>\\n          </div>\\n          <div class=\\"cf-document-control-block__fact\\">\\n            <dt class=\\"cf-document-control-block__label\\">Owner</dt>\\n            <dd class=\\"cf-document-control-block__value\\">\\n              Records office platform team lead\\n            </dd>\\n          </div>\\n          <div class=\\"cf-document-control-block__fact\\">\\n            <dt class=\\"cf-document-control-block__label\\">Approved by</dt>\\n            <dd class=\\"cf-document-control-block__value\\">\\n              Chief Information Security Officer\\n            </dd>\\n          </div>\\n          <div class=\\"cf-document-control-block__fact\\">\\n            <dt class=\\"cf-document-control-block__label\\">Next review</dt>\\n            <dd class=\\"cf-document-control-block__value\\">None</dd>\\n          </div>\\n        </dl>\\n      </div>\\n      <h2 class=\\"cf-heading cf-heading--headline-sm\\">1 Purpose</h2>\\n      <p class=\\"cf-paragraph\\">\\n        This standard sets the labels that every project must carry so that cost\\n        and ownership can be reported by department.\\n      </p>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-running-header-and-footer__footer\\">\\n    <span class=\\"cf-running-header-and-footer__start\\">Internal</span><span class=\\"cf-running-header-and-footer__end\\">Page\\n    5 of 24</span>\\n  </footer>\\n</div>"
-  },
-  "parameters": {
-    "controls": {
-      "include": [
-        "HTML",
-        "Data in the HTML"
-      ]
-    }
-  }
-}`,...h.parameters?.docs?.source}}}})))()}var v=t({Sample1:()=>b,Sample2:()=>x,Sample3:()=>S,__namedExportsOrder:()=>C,default:()=>y}),y,b,x,S,C;function w(){return(w=e((()=>{n(),y={render:r,id:`components-document-document-page`,title:`Components/Document/Document page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A document page is the frame of one sheet of paper, with its size, margins, running header slot, body region, and running footer slot.
-
-\`.cf-document-page\``}},confection:{title:`Document page`,guidance:'## When to use\n\n- Every page of a document: the pages of a report, its contents page and its appendices, and the pages of a [`cover-page`](?path=/docs/components-document-cover-page--docs), [`one-pager`](?path=/docs/examples-documents-one-pager--docs), [`letter-document`](?path=/docs/examples-documents-letter-document--docs), [`memo-document`](?path=/docs/examples-documents-memo-document--docs), and [`policy-document`](?path=/docs/examples-documents-policy-document--docs).\n- A page that shows a report component in context, such as an [`executive-summary`](?path=/docs/examples-documents-executive-summary--docs) on a report page.\n- A Tabloid landscape sheet, 17 by 11 inches, for an architecture sheet.\n\n## When not to use\n\n- A web page or a screen: use [`container`](?path=/docs/components-layout-primitives-container--docs) and the page layouts.\n- A slide: use the slide layouts.\n- Text that reflows in Word or Google Docs: those mediums set the page size and margins in the file.\n\n## Content rules\n\n1. A sheet holds one page of one document. Content never continues past the `footer`.\n2. The `header` shows the document title at the start and the section name at the end. The `footer` shows the classification at the start and "Page X of Y" at the end.\n3. A cover page and a one-pager have no `header`.\n4. The `band` holds one [`divider`](?path=/docs/components-content-divider--docs) in the brand look and nothing else.\n5. A `figures` strip shows values short enough for a quarter of the text area, such as "$1.28M" and "212".\n\n## Accessibility\n\n- 1.3.2 Meaningful sequence: the reading order is the `band`, the `header`, the `body`, and the `footer`. The `header`, `footer`, and `band` are artifacts in the tagged PDF.\n- 1.4.3 Contrast (minimum): text is [`color.text.primary`](?path=/story/tokens-colors--all) on [`color.background.surface`](?path=/story/tokens-colors--all) and meets 4.5:1.\n- 1.4.4 Resize text: the sheet grows taller when text wraps and clips nothing.\n- 1.4.11 Non-text contrast: the border of the sheet on screen is decorative. The shadow is decorative.\n- ARIA pattern: none. Each sheet is a [`section`](?path=/docs/components-content-section--docs) with an accessible name such as "Page 2 of 6".\n\n## Related items\n\n- [`running-header-and-footer`](?path=/docs/components-document-running-header-and-footer--docs): the rows in the `header` and `footer`, with the page number as text.\n- [`divider`](?path=/docs/components-content-divider--docs): its brand look is the content of the `band`.\n- [`page-break-rule`](?path=/docs/components-document-page-break-rule--docs): the break rules for blocks inside the `body`.\n- [`cover-page`](?path=/docs/components-document-cover-page--docs), [`one-pager`](?path=/docs/examples-documents-one-pager--docs), [`letter-document`](?path=/docs/examples-documents-letter-document--docs), [`memo-document`](?path=/docs/examples-documents-memo-document--docs), [`policy-document`](?path=/docs/examples-documents-policy-document--docs): the layouts that use the sheet.',components:{},events:[]}}},b={name:`Letter page with header and footer`,args:{innerHTML:`<div class="cf-document-page__canvas">
+\`.cf-document-page\``}},confection:{title:`Document page`,guidance:'## When to use\n\n- Every page of a document: the pages of a report, its contents page and its appendices, and the pages of a [`cover-page`](?path=/docs/components-document-cover-page--docs), [`one-pager`](?path=/docs/examples-documents-one-pager--docs), [`letter-document`](?path=/docs/examples-documents-letter-document--docs), [`memo-document`](?path=/docs/examples-documents-memo-document--docs), and [`policy-document`](?path=/docs/examples-documents-policy-document--docs).\n- A page that shows a report component in context, such as an [`executive-summary`](?path=/docs/examples-documents-executive-summary--docs) on a report page.\n- A Tabloid landscape sheet, 17 by 11 inches, for an architecture sheet.\n\n## When not to use\n\n- A web page or a screen: use [`container`](?path=/docs/components-layout-primitives-container--docs) and the page layouts.\n- A slide: use the slide layouts.\n- Text that reflows in Word or Google Docs: those mediums set the page size and margins in the file.\n\n## Content rules\n\n1. A sheet holds one page of one document. Content never continues past the `footer`.\n2. The `header` shows the document title at the start and the section name at the end. The `footer` shows the classification at the start and "Page X of Y" at the end.\n3. A cover page and a one-pager have no `header`.\n4. The `band` holds one [`divider`](?path=/docs/components-content-divider--docs) in the brand look and nothing else.\n5. A `figures` strip shows values short enough for a quarter of the text area, such as "$1.28M" and "212".\n\n## Accessibility\n\n- 1.3.2 Meaningful sequence: the reading order is the `band`, the `header`, the `body`, and the `footer`. The `header`, `footer`, and `band` are artifacts in the tagged PDF.\n- 1.4.3 Contrast (minimum): text is [`color.text.primary`](?path=/story/tokens-colors--all) on [`color.background.surface`](?path=/story/tokens-colors--all) and meets 4.5:1.\n- 1.4.4 Resize text: the sheet grows taller when text wraps and clips nothing.\n- 1.4.11 Non-text contrast: the border of the sheet on screen is decorative. The shadow is decorative.\n- ARIA pattern: none. Each sheet is a [`section`](?path=/docs/components-content-section--docs) with an accessible name such as "Page 2 of 6".\n\n## Related items\n\n- [`running-header-and-footer`](?path=/docs/components-document-running-header-and-footer--docs): the rows in the `header` and `footer`, with the page number as text.\n- [`divider`](?path=/docs/components-content-divider--docs): its brand look is the content of the `band`.\n- [`page-break-rule`](?path=/docs/components-document-page-break-rule--docs): the break rules for blocks inside the `body`.\n- [`cover-page`](?path=/docs/components-document-cover-page--docs), [`one-pager`](?path=/docs/examples-documents-one-pager--docs), [`letter-document`](?path=/docs/examples-documents-letter-document--docs), [`memo-document`](?path=/docs/examples-documents-memo-document--docs), [`policy-document`](?path=/docs/examples-documents-policy-document--docs): the layouts that use the sheet.',components:{},events:[]}}},p={name:`Letter page with header and footer`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section class="cf-document-page" aria-label="Page 5 of 26">
     <div class="cf-document-page__header">
       <div class="cf-running-header-and-footer__header">
@@ -529,7 +287,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},x={name:`Narrow margins page`,args:{innerHTML:`<div class="cf-document-page__canvas">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},m={name:`Narrow margins page`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section
     class="cf-document-page cf-document-page--narrow-margins"
     aria-label="Page 6 of 26"
@@ -562,7 +320,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},S={name:`Tabloid page with a table`,args:{innerHTML:`<div class="cf-document-page__canvas">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},h={name:`Tabloid page with a table`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section
     class="cf-document-page cf-document-page--tabloid"
     aria-label="Network architecture, tabloid sheet"
@@ -632,7 +390,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},C=[`Sample1`,`Sample2`,`Sample3`],b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},g=[`Sample1`,`Sample2`,`Sample3`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
   "name": "Letter page with header and footer",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section class=\\"cf-document-page\\" aria-label=\\"Page 5 of 26\\">\\n    <div class=\\"cf-document-page__header\\">\\n      <div class=\\"cf-running-header-and-footer__header\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">\\n          Quarterly platform report\\n        </p>\\n        <p class=\\"cf-running-header-and-footer__end\\">Network settings</p>\\n      </div>\\n    </div>\\n    <div class=\\"cf-document-page__body\\">\\n      <h2 class=\\"cf-heading cf-heading--headline-sm\\">Network settings</h2>\\n      <p class=\\"cf-paragraph\\">\\n        Every department workload connects to the shared networking project\\n        through peering. The platform team reviews each peering request and\\n        confirms that the address range does not overlap an existing range.\\n      </p>\\n      <p class=\\"cf-paragraph\\">\\n        On-premises connectivity runs over the VPN in the networking project.\\n        Firewall rules default to deny, and each department owns the rules\\n        inside its own project.\\n      </p>\\n    </div>\\n    <div class=\\"cf-document-page__footer\\">\\n      <div class=\\"cf-running-header-and-footer__footer\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">Internal</p>\\n        <p class=\\"cf-running-header-and-footer__end\\">Page 5 of 26</p>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -645,7 +403,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...b.parameters?.docs?.source}}},x.parameters={...x.parameters,docs:{...x.parameters?.docs,source:{originalSource:`{
+}`,...p.parameters?.docs?.source}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
   "name": "Narrow margins page",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section\\n    class=\\"cf-document-page cf-document-page--narrow-margins\\"\\n    aria-label=\\"Page 6 of 26\\"\\n  >\\n    <div class=\\"cf-document-page__header\\">\\n      <div class=\\"cf-running-header-and-footer__header\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">\\n          Quarterly platform report\\n        </p>\\n        <p class=\\"cf-running-header-and-footer__end\\">Network settings</p>\\n      </div>\\n    </div>\\n    <div class=\\"cf-document-page__body\\">\\n      <h2 class=\\"cf-heading cf-heading--headline-sm\\">Network settings</h2>\\n      <p class=\\"cf-paragraph\\">\\n        Every department workload connects to the shared networking project\\n        through peering. The platform team reviews each peering request and\\n        confirms that the address range does not overlap an existing range.\\n      </p>\\n      <p class=\\"cf-paragraph\\">\\n        On-premises connectivity runs over the VPN in the networking project.\\n        Firewall rules default to deny, and each department owns the rules\\n        inside its own project.\\n      </p>\\n    </div>\\n    <div class=\\"cf-document-page__footer\\">\\n      <div class=\\"cf-running-header-and-footer__footer\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">Internal</p>\\n        <p class=\\"cf-running-header-and-footer__end\\">Page 6 of 26</p>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -658,7 +416,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...x.parameters?.docs?.source}}},S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
+}`,...m.parameters?.docs?.source}}},h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{
   "name": "Tabloid page with a table",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section\\n    class=\\"cf-document-page cf-document-page--tabloid\\"\\n    aria-label=\\"Network architecture, tabloid sheet\\"\\n  >\\n    <div class=\\"cf-document-page__header\\">\\n      <div class=\\"cf-running-header-and-footer__header\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">Network architecture</p>\\n        <p class=\\"cf-running-header-and-footer__end\\">Networking hub</p>\\n      </div>\\n    </div>\\n    <div class=\\"cf-document-page__body\\">\\n      <h1 class=\\"cf-heading cf-heading--headline-md\\">Networking hub</h1>\\n      <div class=\\"cf-table__wrapper\\">\\n        <table class=\\"cf-table cf-table--compact\\">\\n          <caption class=\\"cf-table__caption\\">\\n            Peered networks in the networking project, October 2026\\n          </caption>\\n          <thead class=\\"cf-table__head\\">\\n            <tr class=\\"cf-table__row\\">\\n              <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Network</th>\\n              <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Department</th>\\n              <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Address range</th>\\n              <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Peering state</th>\\n            </tr>\\n          </thead>\\n          <tbody class=\\"cf-table__body\\">\\n            <tr class=\\"cf-table__row\\">\\n              <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n                parks-portal-vpc\\n              </th>\\n              <td class=\\"cf-table__cell\\">Parks department</td>\\n              <td class=\\"cf-table__cell\\">10.40.0.0/20</td>\\n              <td class=\\"cf-table__cell\\">Active</td>\\n            </tr>\\n            <tr class=\\"cf-table__row\\">\\n              <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n                transit-trip-planner-vpc\\n              </th>\\n              <td class=\\"cf-table__cell\\">Transit agency</td>\\n              <td class=\\"cf-table__cell\\">10.41.0.0/20</td>\\n              <td class=\\"cf-table__cell\\">Active</td>\\n            </tr>\\n            <tr class=\\"cf-table__row\\">\\n              <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n                library-catalog-vpc\\n              </th>\\n              <td class=\\"cf-table__cell\\">Library district</td>\\n              <td class=\\"cf-table__cell\\">10.42.0.0/20</td>\\n              <td class=\\"cf-table__cell\\">Active</td>\\n            </tr>\\n            <tr class=\\"cf-table__row\\">\\n              <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n                water-billing-vpc\\n              </th>\\n              <td class=\\"cf-table__cell\\">Water utility</td>\\n              <td class=\\"cf-table__cell\\">10.43.0.0/20</td>\\n              <td class=\\"cf-table__cell\\">Active</td>\\n            </tr>\\n          </tbody>\\n        </table>\\n      </div>\\n    </div>\\n    <div class=\\"cf-document-page__footer\\">\\n      <div class=\\"cf-running-header-and-footer__footer\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">Internal</p>\\n        <p class=\\"cf-running-header-and-footer__end\\">Page 1 of 1</p>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -671,7 +429,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...S.parameters?.docs?.source}}}})))()}var T=t({Sample1:()=>D,Sample2:()=>O,Sample3:()=>k,__namedExportsOrder:()=>A,default:()=>E}),E,D,O,k,A;function j(){return(j=e((()=>{n(),E={render:r,id:`components-document-page-break-rule`,title:`Components/Document/Page break rule`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A page break rule decides where the content of a printed document may and may not break across pages.
+}`,...h.parameters?.docs?.source}}}})))()}var v=t({Sample1:()=>b,Sample2:()=>x,Sample3:()=>S,__namedExportsOrder:()=>C,default:()=>y}),y,b,x,S,C;function w(){return(w=e((()=>{n(),y={render:r,id:`components-document-page-break-rule`,title:`Components/Document/Page break rule`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A page break rule decides where the content of a printed document may and may not break across pages.
 
 \`.cf-page-break-rule\``}},confection:{title:`Page break rule`,guidance:`## When to use
 
@@ -706,7 +464,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - [\`running-header-and-footer\`](?path=/docs/components-document-running-header-and-footer--docs): the page furniture that repeats on every page.
 - [\`figure-and-caption\`](?path=/docs/components-content-figure-and-caption--docs), [\`callout\`](?path=/docs/components-callouts-callout--docs), [\`table\`](?path=/docs/components-data-display-table--docs): blocks that use the keep together rule.
-- [\`document-page\`](?path=/docs/components-document-document-page--docs): the sheet whose content follows these rules.`,components:{},events:[]}}},D={name:`Block kept together`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
+- [\`document-page\`](?path=/docs/components-document-document-page--docs): the sheet whose content follows these rules.`,components:{},events:[]}}},b={name:`Block kept together`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
   <header class="cf-running-header-and-footer__header">
     <span class="cf-running-header-and-footer__start">Quarterly cost
     report</span><span class="cf-running-header-and-footer__end">Labeling</span>
@@ -729,7 +487,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     <span class="cf-running-header-and-footer__start">Internal</span><span class="cf-running-header-and-footer__end">Page
     5 of 24</span>
   </footer>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},O={name:`Heading kept with next block`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},x={name:`Heading kept with next block`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
   <header class="cf-running-header-and-footer__header">
     <span class="cf-running-header-and-footer__start">Quarterly cost
     report</span><span class="cf-running-header-and-footer__end">Labeling</span>
@@ -757,7 +515,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     <span class="cf-running-header-and-footer__start">Internal</span><span class="cf-running-header-and-footer__end">Page
     5 of 24</span>
   </footer>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},k={name:`Blocks that start and end a page`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},S={name:`Blocks that start and end a page`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
   <header class="cf-running-header-and-footer__header">
     <span class="cf-running-header-and-footer__start">Quarterly cost
     report</span><span class="cf-running-header-and-footer__end">Labeling</span>
@@ -790,7 +548,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     <span class="cf-running-header-and-footer__start">Internal</span><span class="cf-running-header-and-footer__end">Page
     5 of 24</span>
   </footer>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},A=[`Sample1`,`Sample2`,`Sample3`],D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},C=[`Sample1`,`Sample2`,`Sample3`],b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{
   "name": "Block kept together",
   "args": {
     "innerHTML": "<div class=\\"cf-running-header-and-footer cf-running-header-and-footer--preview\\">\\n  <header class=\\"cf-running-header-and-footer__header\\">\\n    <span class=\\"cf-running-header-and-footer__start\\">Quarterly cost\\n    report</span><span class=\\"cf-running-header-and-footer__end\\">Labeling</span>\\n  </header>\\n  <div class=\\"cf-running-header-and-footer__body\\">\\n    <div class=\\"cf-page-break-rule cf-page-break-rule--keep-together cf-page-break-rule--annotated\\">\\n      <p class=\\"cf-page-break-rule__marker\\">Kept together on one page</p>\\n      <div class=\\"cf-callout cf-callout--neutral\\">\\n        <div class=\\"cf-callout__content\\">\\n          <p class=\\"cf-callout__title\\">Required labels</p>\\n          <p class=\\"cf-callout__body\\">\\n            Every project must carry the labels department, workload,\\n            environment, cost-center, and owner-group.\\n          </p>\\n        </div>\\n      </div>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-running-header-and-footer__footer\\">\\n    <span class=\\"cf-running-header-and-footer__start\\">Internal</span><span class=\\"cf-running-header-and-footer__end\\">Page\\n    5 of 24</span>\\n  </footer>\\n</div>"
@@ -803,7 +561,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...D.parameters?.docs?.source}}},O.parameters={...O.parameters,docs:{...O.parameters?.docs,source:{originalSource:`{
+}`,...b.parameters?.docs?.source}}},x.parameters={...x.parameters,docs:{...x.parameters?.docs,source:{originalSource:`{
   "name": "Heading kept with next block",
   "args": {
     "innerHTML": "<div class=\\"cf-running-header-and-footer cf-running-header-and-footer--preview\\">\\n  <header class=\\"cf-running-header-and-footer__header\\">\\n    <span class=\\"cf-running-header-and-footer__start\\">Quarterly cost\\n    report</span><span class=\\"cf-running-header-and-footer__end\\">Labeling</span>\\n  </header>\\n  <div class=\\"cf-running-header-and-footer__body\\">\\n    <div class=\\"cf-stack\\">\\n      <h2 class=\\"cf-heading cf-page-break-rule cf-page-break-rule--keep-with-next\\">\\n        Labeling requirements\\n      </h2>\\n      <div class=\\"cf-page-break-rule cf-page-break-rule--keep-with-next cf-page-break-rule--annotated\\">\\n        <p class=\\"cf-page-break-rule__marker\\">Kept with the block after it</p>\\n        <div class=\\"cf-callout cf-callout--neutral\\">\\n          <div class=\\"cf-callout__content\\">\\n            <p class=\\"cf-callout__title\\">Required labels</p>\\n            <p class=\\"cf-callout__body\\">\\n              Every project must carry the labels department, workload,\\n              environment, cost-center, and owner-group.\\n            </p>\\n          </div>\\n        </div>\\n      </div>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-running-header-and-footer__footer\\">\\n    <span class=\\"cf-running-header-and-footer__start\\">Internal</span><span class=\\"cf-running-header-and-footer__end\\">Page\\n    5 of 24</span>\\n  </footer>\\n</div>"
@@ -816,7 +574,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...O.parameters?.docs?.source}}},k.parameters={...k.parameters,docs:{...k.parameters?.docs,source:{originalSource:`{
+}`,...x.parameters?.docs?.source}}},S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
   "name": "Blocks that start and end a page",
   "args": {
     "innerHTML": "<div class=\\"cf-running-header-and-footer cf-running-header-and-footer--preview\\">\\n  <header class=\\"cf-running-header-and-footer__header\\">\\n    <span class=\\"cf-running-header-and-footer__start\\">Quarterly cost\\n    report</span><span class=\\"cf-running-header-and-footer__end\\">Labeling</span>\\n  </header>\\n  <div class=\\"cf-running-header-and-footer__body\\">\\n    <div class=\\"cf-stack\\">\\n      <div class=\\"cf-page-break-rule cf-page-break-rule--start-new-page cf-page-break-rule--annotated\\">\\n        <p class=\\"cf-page-break-rule__marker\\">Starts a new page</p>\\n        <div class=\\"cf-callout cf-callout--neutral\\">\\n          <div class=\\"cf-callout__content\\">\\n            <p class=\\"cf-callout__title\\">Appendix A starts on a new page</p>\\n            <p class=\\"cf-callout__body\\">\\n              Appendix A lists the approved label values for each department.\\n            </p>\\n          </div>\\n        </div>\\n      </div>\\n      <div class=\\"cf-page-break-rule cf-page-break-rule--end-page cf-page-break-rule--annotated\\">\\n        <p class=\\"cf-page-break-rule__marker\\">Ends the page</p>\\n        <div class=\\"cf-callout cf-callout--neutral\\">\\n          <div class=\\"cf-callout__content\\">\\n            <p class=\\"cf-callout__title\\">The page ends here</p>\\n            <p class=\\"cf-callout__body\\">The next block starts on a new page.</p>\\n          </div>\\n        </div>\\n      </div>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-running-header-and-footer__footer\\">\\n    <span class=\\"cf-running-header-and-footer__start\\">Internal</span><span class=\\"cf-running-header-and-footer__end\\">Page\\n    5 of 24</span>\\n  </footer>\\n</div>"
@@ -829,7 +587,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...k.parameters?.docs?.source}}}})))()}var M=t({Sample1:()=>P,Sample2:()=>F,Sample3:()=>I,__namedExportsOrder:()=>L,default:()=>N}),N,P,F,I,L;function R(){return(R=e((()=>{n(),N={render:r,id:`components-document-running-header-and-footer`,title:`Components/Document/Running header and footer`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A running header and footer is the thin row at the top and the thin row at the bottom of a printed page that repeat the document title, the section, the classification, and the page number.
+}`,...S.parameters?.docs?.source}}}})))()}var T=t({Sample1:()=>D,Sample2:()=>O,Sample3:()=>k,__namedExportsOrder:()=>A,default:()=>E}),E,D,O,k,A;function j(){return(j=e((()=>{n(),E={render:r,id:`components-document-running-header-and-footer`,title:`Components/Document/Running header and footer`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A running header and footer is the thin row at the top and the thin row at the bottom of a printed page that repeat the document title, the section, the classification, and the page number.
 
 \`.cf-running-header-and-footer\``}},confection:{title:`Running header and footer`,guidance:`## When to use
 
@@ -859,7 +617,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Related items
 
 - [\`document-title-block\`](?path=/docs/examples-documents-document-title-block--docs): the cover, which has no running rows.
-- [\`page-header-block\`](?path=/docs/components-page-page-header-block--docs), [\`page-footer-block\`](?path=/docs/components-page-page-footer-block--docs): the web equivalents.`,components:{},events:[]}}},P={name:`Page in a letter frame`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
+- [\`page-header-block\`](?path=/docs/components-page-page-header-block--docs), [\`page-footer-block\`](?path=/docs/components-page-page-footer-block--docs): the web equivalents.`,components:{},events:[]}}},D={name:`Page in a letter frame`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
   <header class="cf-running-header-and-footer__header">
     <p class="cf-running-header-and-footer__start">
       Cloud landing zone assessment
@@ -890,7 +648,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     <p class="cf-running-header-and-footer__start">Internal</p>
     <p class="cf-running-header-and-footer__end">Page 3 of 12</p>
   </footer>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},F={name:`Page in the flow`,args:{innerHTML:`<div class="cf-running-header-and-footer">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},O={name:`Page in the flow`,args:{innerHTML:`<div class="cf-running-header-and-footer">
   <header class="cf-running-header-and-footer__header">
     <p class="cf-running-header-and-footer__start">
       Cloud landing zone assessment
@@ -921,7 +679,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     <p class="cf-running-header-and-footer__start">Internal</p>
     <p class="cf-running-header-and-footer__end">Page 3 of 12</p>
   </footer>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},I={name:`Two pages side by side`,args:{innerHTML:`<div class="cf-container">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},k={name:`Two pages side by side`,args:{innerHTML:`<div class="cf-container">
   <div class="cf-grid cf-grid--cols-2">
     <div>
       <div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
@@ -994,7 +752,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},L=[`Sample1`,`Sample2`,`Sample3`],P.parameters={...P.parameters,docs:{...P.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},A=[`Sample1`,`Sample2`,`Sample3`],D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
   "name": "Page in a letter frame",
   "args": {
     "innerHTML": "<div class=\\"cf-running-header-and-footer cf-running-header-and-footer--preview\\">\\n  <header class=\\"cf-running-header-and-footer__header\\">\\n    <p class=\\"cf-running-header-and-footer__start\\">\\n      Cloud landing zone assessment\\n    </p>\\n    <p class=\\"cf-running-header-and-footer__end\\">Network settings</p>\\n  </header>\\n  <div class=\\"cf-running-header-and-footer__body\\">\\n    <div class=\\"cf-stack\\">\\n      <h2 class=\\"cf-section-heading\\">Network settings</h2>\\n      <p class=\\"cf-paragraph cf-body-text\\">\\n        Every department workload connects to the shared networking project\\n        through peering. The platform team reviews each peering request and\\n        confirms that the address range does not overlap an existing range.\\n      </p>\\n      <p class=\\"cf-paragraph cf-body-text\\">\\n        On-premises connectivity runs over the VPN in the networking project.\\n        Firewall rules default to deny, and each department owns the rules\\n        inside its own project.\\n      </p>\\n      <p class=\\"cf-paragraph cf-body-text\\">\\n        Logs from every project flow to the organization log sink. The security\\n        operations team reads the sink and alerts on changes to firewall rules,\\n        peering, and routes.\\n      </p>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-running-header-and-footer__footer\\">\\n    <p class=\\"cf-running-header-and-footer__start\\">Internal</p>\\n    <p class=\\"cf-running-header-and-footer__end\\">Page 3 of 12</p>\\n  </footer>\\n</div>"
@@ -1007,7 +765,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...P.parameters?.docs?.source}}},F.parameters={...F.parameters,docs:{...F.parameters?.docs,source:{originalSource:`{
+}`,...D.parameters?.docs?.source}}},O.parameters={...O.parameters,docs:{...O.parameters?.docs,source:{originalSource:`{
   "name": "Page in the flow",
   "args": {
     "innerHTML": "<div class=\\"cf-running-header-and-footer\\">\\n  <header class=\\"cf-running-header-and-footer__header\\">\\n    <p class=\\"cf-running-header-and-footer__start\\">\\n      Cloud landing zone assessment\\n    </p>\\n    <p class=\\"cf-running-header-and-footer__end\\">Network settings</p>\\n  </header>\\n  <div class=\\"cf-running-header-and-footer__body\\">\\n    <div class=\\"cf-stack\\">\\n      <h2 class=\\"cf-section-heading\\">Network settings</h2>\\n      <p class=\\"cf-paragraph cf-body-text\\">\\n        Every department workload connects to the shared networking project\\n        through peering. The platform team reviews each peering request and\\n        confirms that the address range does not overlap an existing range.\\n      </p>\\n      <p class=\\"cf-paragraph cf-body-text\\">\\n        On-premises connectivity runs over the VPN in the networking project.\\n        Firewall rules default to deny, and each department owns the rules\\n        inside its own project.\\n      </p>\\n      <p class=\\"cf-paragraph cf-body-text\\">\\n        Logs from every project flow to the organization log sink. The security\\n        operations team reads the sink and alerts on changes to firewall rules,\\n        peering, and routes.\\n      </p>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-running-header-and-footer__footer\\">\\n    <p class=\\"cf-running-header-and-footer__start\\">Internal</p>\\n    <p class=\\"cf-running-header-and-footer__end\\">Page 3 of 12</p>\\n  </footer>\\n</div>"
@@ -1020,7 +778,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...F.parameters?.docs?.source}}},I.parameters={...I.parameters,docs:{...I.parameters?.docs,source:{originalSource:`{
+}`,...O.parameters?.docs?.source}}},k.parameters={...k.parameters,docs:{...k.parameters?.docs,source:{originalSource:`{
   "name": "Two pages side by side",
   "args": {
     "innerHTML": "<div class=\\"cf-container\\">\\n  <div class=\\"cf-grid cf-grid--cols-2\\">\\n    <div>\\n      <div class=\\"cf-running-header-and-footer cf-running-header-and-footer--preview\\">\\n        <header class=\\"cf-running-header-and-footer__header\\">\\n          <p class=\\"cf-running-header-and-footer__start\\">\\n            Portal migration review\\n          </p>\\n          <p class=\\"cf-running-header-and-footer__end\\">Results</p>\\n        </header>\\n        <div class=\\"cf-running-header-and-footer__body\\">\\n          <div class=\\"cf-stack\\">\\n            <h2 class=\\"cf-section-heading\\">Results</h2>\\n            <p class=\\"cf-paragraph cf-body-text\\">\\n              Every department workload connects to the shared networking\\n              project through peering. The platform team reviews each peering\\n              request and confirms that the address range does not overlap an\\n              existing range.\\n            </p>\\n            <p class=\\"cf-paragraph cf-body-text\\">\\n              On-premises connectivity runs over the VPN in the networking\\n              project. Firewall rules default to deny, and each department owns\\n              the rules inside its own project.\\n            </p>\\n            <p class=\\"cf-paragraph cf-body-text\\">\\n              Logs from every project flow to the organization log sink. The\\n              security operations team reads the sink and alerts on changes to\\n              firewall rules, peering, and routes.\\n            </p>\\n          </div>\\n        </div>\\n        <footer class=\\"cf-running-header-and-footer__footer\\">\\n          <p class=\\"cf-running-header-and-footer__start\\">Confidential</p>\\n          <p class=\\"cf-running-header-and-footer__end\\">Page 4 of 9</p>\\n        </footer>\\n      </div>\\n    </div>\\n    <div>\\n      <div class=\\"cf-running-header-and-footer cf-running-header-and-footer--preview\\">\\n        <header class=\\"cf-running-header-and-footer__header\\">\\n          <p class=\\"cf-running-header-and-footer__start\\">\\n            Portal migration review\\n          </p>\\n          <p class=\\"cf-running-header-and-footer__end\\">Next steps</p>\\n        </header>\\n        <div class=\\"cf-running-header-and-footer__body\\">\\n          <div class=\\"cf-stack\\">\\n            <h2 class=\\"cf-section-heading\\">Next steps</h2>\\n            <p class=\\"cf-paragraph cf-body-text\\">\\n              Every department workload connects to the shared networking\\n              project through peering. The platform team reviews each peering\\n              request and confirms that the address range does not overlap an\\n              existing range.\\n            </p>\\n            <p class=\\"cf-paragraph cf-body-text\\">\\n              On-premises connectivity runs over the VPN in the networking\\n              project. Firewall rules default to deny, and each department owns\\n              the rules inside its own project.\\n            </p>\\n            <p class=\\"cf-paragraph cf-body-text\\">\\n              Logs from every project flow to the organization log sink. The\\n              security operations team reads the sink and alerts on changes to\\n              firewall rules, peering, and routes.\\n            </p>\\n          </div>\\n        </div>\\n        <footer class=\\"cf-running-header-and-footer__footer\\">\\n          <p class=\\"cf-running-header-and-footer__start\\">Confidential</p>\\n          <p class=\\"cf-running-header-and-footer__end\\">Page 5 of 9</p>\\n        </footer>\\n      </div>\\n    </div>\\n  </div>\\n</div>"
@@ -1033,7 +791,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...I.parameters?.docs?.source}}}})))()}var z=t({Sample1:()=>V,Sample2:()=>H,Sample3:()=>U,__namedExportsOrder:()=>W,default:()=>B}),B,V,H,U,W;function G(){return(G=e((()=>{n(),B={render:r,id:`components-document-signature-block`,title:`Components/Document/Signature block: cf-signature-block cf-signature-block-signer`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},closing:{control:`text`,name:`closing`,description:`The closing words of a letter, such as "Sincerely,".`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},lines:{control:`boolean`,name:`lines`,description:`Draws a line to sign on, and for a signature by hand a second one for the date.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},signing:{control:`select`,options:[`hand`,`typed`,`online`],name:`signing`,description:`How the people sign: by hand on paper, with their typed name, or by an approval online.`,table:{category:`Settings`,type:{summary:`'hand' | 'typed' | 'online'`},defaultValue:{summary:`"hand"`}}},"cf-signature-block-signer date":{control:!1,name:`date`,description:`The day of the signature, as in "2026-10-30", or the day and the time, as in "2026-10-30T14:05". Without it, a typed or online signature is still open.`,table:{category:`Settings of cf-signature-block-signer`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-signature-block-signer jobTitle":{control:!1,name:`jobTitle`,description:`The job of the person, such as "Chief Technology Officer".`,table:{category:`Settings of cf-signature-block-signer`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-signature-block-signer name":{control:!1,name:`name`,description:`The name of the person.`,table:{category:`Settings of cf-signature-block-signer`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-signature-block-signer organization":{control:!1,name:`organization`,description:`The company, the department or the team.`,table:{category:`Settings of cf-signature-block-signer`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-signature-block-signer slot ":{name:`default`,description:`A picture of the signature, for a block that is signed by hand. Give the picture the text "Signature of" and the name.`,control:!1,table:{category:`Slots of cf-signature-block-signer`}}},parameters:{docs:{description:{component:'A signature block is the place where one or more people sign. Put a `cf-signature-block-signer` in it for each person. The people sign by hand on paper, with their typed name, or by an approval online. The block keeps the closing, the signatures and the names together on one printed page. With `signing="typed"` or `signing="online"`, a signer with a `date` has signed, and one without a date has not yet. The block says so in the language of the page.\n\n`<cf-signature-block>` `<cf-signature-block-signer>`'}},confection:{title:`Signature block`,guidance:`## When to use
+}`,...k.parameters?.docs?.source}}}})))()}var M=t({Sample1:()=>P,Sample2:()=>F,Sample3:()=>I,__namedExportsOrder:()=>L,default:()=>N}),N,P,F,I,L;function R(){return(R=e((()=>{n(),N={render:r,id:`components-document-signature-block`,title:`Components/Document/Signature block: cf-signature-block cf-signature-block-signer`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},closing:{control:`text`,name:`closing`,description:`The closing words of a letter, such as "Sincerely,".`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},lines:{control:`boolean`,name:`lines`,description:`Draws a line to sign on, and for a signature by hand a second one for the date.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},signing:{control:`select`,options:[`hand`,`typed`,`online`],name:`signing`,description:`How the people sign: by hand on paper, with their typed name, or by an approval online.`,table:{category:`Settings`,type:{summary:`'hand' | 'typed' | 'online'`},defaultValue:{summary:`"hand"`}}},"cf-signature-block-signer date":{control:!1,name:`date`,description:`The day of the signature, as in "2026-10-30", or the day and the time, as in "2026-10-30T14:05". Without it, a typed or online signature is still open.`,table:{category:`Settings of cf-signature-block-signer`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-signature-block-signer jobTitle":{control:!1,name:`jobTitle`,description:`The job of the person, such as "Chief Technology Officer".`,table:{category:`Settings of cf-signature-block-signer`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-signature-block-signer name":{control:!1,name:`name`,description:`The name of the person.`,table:{category:`Settings of cf-signature-block-signer`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-signature-block-signer organization":{control:!1,name:`organization`,description:`The company, the department or the team.`,table:{category:`Settings of cf-signature-block-signer`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-signature-block-signer slot ":{name:`default`,description:`A picture of the signature, for a block that is signed by hand. Give the picture the text "Signature of" and the name.`,control:!1,table:{category:`Slots of cf-signature-block-signer`}}},parameters:{docs:{description:{component:'A signature block is the place where one or more people sign. Put a `cf-signature-block-signer` in it for each person. The people sign by hand on paper, with their typed name, or by an approval online. The block keeps the closing, the signatures and the names together on one printed page. With `signing="typed"` or `signing="online"`, a signer with a `date` has signed, and one without a date has not yet. The block says so in the language of the page.\n\n`<cf-signature-block>` `<cf-signature-block-signer>`'}},confection:{title:`Signature block`,guidance:`## When to use
 
 - End a letter with the closing, the signature and the name of the sender.
 - End a contract, a plan or a standard with the people who sign or approve it: on paper, with a typed name, or online.
@@ -1043,7 +801,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - The act of approving in an application: use [\`button\`](?path=/docs/components-actions-button--docs) and [\`confirmation-dialog\`](?path=/docs/components-overlays-confirmation-dialog--docs), and show the result here.
 - The state of each step of an approval: use [\`approval-flow\`](?path=/docs/components-page-approval-flow--docs).
-- The owner and approver facts at the top of a policy: use [\`document-control-block\`](?path=/docs/components-document-document-control-block--docs).
+- The owner and approver facts at the top of a policy: use [\`key-value-list\`](?path=/docs/components-content-key-value-list--docs).
 - A list of authors: write them as text.
 
 ## Content rules
@@ -1067,8 +825,8 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Related items
 
 - [\`page-break-rule\`](?path=/docs/components-document-page-break-rule--docs): keeps other blocks on one page. This block does it by itself.
-- [\`document-control-block\`](?path=/docs/components-document-document-control-block--docs): the owner and approver facts.
-- [\`approval-flow\`](?path=/docs/components-page-approval-flow--docs): the steps of an approval.`,components:{"cf-signature-block":{attributes:{closing:`closing`,lines:`lines`,signing:`signing`},defaults:{closing:``,lines:!1,signing:`hand`}},"cf-signature-block-signer":{attributes:{date:`date`,jobTitle:`job-title`,name:`name`,organization:`organization`},defaults:{date:``,jobTitle:``,name:``,organization:``}}},events:[]}}},V={name:`Signed online: two people approved, and one has not yet`,args:{closing:`Approved by`,lines:!0,signing:`online`,innerHTML:`<cf-signature-block-signer
+- [\`key-value-list\`](?path=/docs/components-content-key-value-list--docs): the owner and approver facts.
+- [\`approval-flow\`](?path=/docs/components-page-approval-flow--docs): the steps of an approval.`,components:{"cf-signature-block":{attributes:{closing:`closing`,lines:`lines`,signing:`signing`},defaults:{closing:``,lines:!1,signing:`hand`}},"cf-signature-block-signer":{attributes:{date:`date`,jobTitle:`job-title`,name:`name`,organization:`organization`},defaults:{date:``,jobTitle:``,name:``,organization:``}}},events:[]}}},P={name:`Signed online: two people approved, and one has not yet`,args:{closing:`Approved by`,lines:!0,signing:`online`,innerHTML:`<cf-signature-block-signer
   name="Maria Torres"
   job-title="Chief Technology Officer"
   organization="Records office"
@@ -1084,7 +842,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   name="Priya Raman"
   job-title="Director"
   organization="Parks department"
-></cf-signature-block-signer>`},parameters:{confection:{tag:`cf-signature-block`}}},H={name:`Signed by hand: a letter with a picture of the signature, and lines on paper to sign and date`,args:{innerHTML:`<div class="cf-stack cf-stack--loose">
+></cf-signature-block-signer>`},parameters:{confection:{tag:`cf-signature-block`}}},F={name:`Signed by hand: a letter with a picture of the signature, and lines on paper to sign and date`,args:{innerHTML:`<div class="cf-stack cf-stack--loose">
   <cf-signature-block closing="Sincerely,">
     <cf-signature-block-signer
       name="Maria Torres"
@@ -1118,7 +876,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       organization="Parks department"
     ></cf-signature-block-signer>
   </cf-signature-block>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},U={name:`Signed with a typed name`,args:{innerHTML:`<cf-signature-block signing="typed" lines closing="Agreed by">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},I={name:`Signed with a typed name`,args:{innerHTML:`<cf-signature-block signing="typed" lines closing="Agreed by">
   <cf-signature-block-signer
     name="Maria Torres"
     job-title="Chief Technology Officer"
@@ -1130,7 +888,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     job-title="Director"
     organization="Parks department"
   ></cf-signature-block-signer>
-</cf-signature-block>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},W=[`Sample1`,`Sample2`,`Sample3`],V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
+</cf-signature-block>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},L=[`Sample1`,`Sample2`,`Sample3`],P.parameters={...P.parameters,docs:{...P.parameters?.docs,source:{originalSource:`{
   "name": "Signed online: two people approved, and one has not yet",
   "args": {
     "closing": "Approved by",
@@ -1143,7 +901,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-signature-block"
     }
   }
-}`,...V.parameters?.docs?.source}}},H.parameters={...H.parameters,docs:{...H.parameters?.docs,source:{originalSource:`{
+}`,...P.parameters?.docs?.source}}},F.parameters={...F.parameters,docs:{...F.parameters?.docs,source:{originalSource:`{
   "name": "Signed by hand: a letter with a picture of the signature, and lines on paper to sign and date",
   "args": {
     "innerHTML": "<div class=\\"cf-stack cf-stack--loose\\">\\n  <cf-signature-block closing=\\"Sincerely,\\">\\n    <cf-signature-block-signer\\n      name=\\"Maria Torres\\"\\n      job-title=\\"Chief Technology Officer\\"\\n      organization=\\"Records office\\"\\n    >\\n      <svg\\n        width=\\"150\\"\\n        height=\\"48\\"\\n        viewBox=\\"0 0 150 48\\"\\n        role=\\"img\\"\\n        aria-label=\\"Signature of Maria Torres\\"\\n      >\\n        <path\\n          d=\\"M4 38C14 6 22 4 24 34C32 8 40 6 40 32C46 20 54 20 54 30C60 34 64 20 70 24C74 34 84 30 88 20M84 8C92 4 118 4 128 8M106 6C100 22 98 32 104 40C116 26 132 20 146 28\\"\\n          style=\\"fill: none; stroke: var(--cf-color-text-primary); stroke-width: 2; stroke-linecap: round\\"\\n        ></path>\\n      </svg>\\n    </cf-signature-block-signer>\\n  </cf-signature-block>\\n  <hr class=\\"cf-divider\\">\\n  <cf-signature-block lines>\\n    <cf-signature-block-signer\\n      name=\\"James Whitfield\\"\\n      job-title=\\"Chief Information Security Officer\\"\\n      organization=\\"Records office\\"\\n    ></cf-signature-block-signer>\\n    <cf-signature-block-signer\\n      name=\\"Priya Raman\\"\\n      job-title=\\"Director\\"\\n      organization=\\"Parks department\\"\\n    ></cf-signature-block-signer>\\n  </cf-signature-block>\\n</div>"
@@ -1156,7 +914,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...H.parameters?.docs?.source}}},U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
+}`,...F.parameters?.docs?.source}}},I.parameters={...I.parameters,docs:{...I.parameters?.docs,source:{originalSource:`{
   "name": "Signed with a typed name",
   "args": {
     "innerHTML": "<cf-signature-block signing=\\"typed\\" lines closing=\\"Agreed by\\">\\n  <cf-signature-block-signer\\n    name=\\"Maria Torres\\"\\n    job-title=\\"Chief Technology Officer\\"\\n    organization=\\"Records office\\"\\n    date=\\"2026-10-30\\"\\n  ></cf-signature-block-signer>\\n  <cf-signature-block-signer\\n    name=\\"Priya Raman\\"\\n    job-title=\\"Director\\"\\n    organization=\\"Parks department\\"\\n  ></cf-signature-block-signer>\\n</cf-signature-block>"
@@ -1169,4 +927,4 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...U.parameters?.docs?.source}}}})))()}export{i as cover_page_stories_exports,d as document_control_block_stories_exports,v as document_page_stories_exports,u as init_cover_page_stories,_ as init_document_control_block_stories,w as init_document_page_stories,j as init_page_break_rule_stories,R as init_running_header_and_footer_stories,G as init_signature_block_stories,T as page_break_rule_stories_exports,M as running_header_and_footer_stories_exports,z as signature_block_stories_exports};
+}`,...I.parameters?.docs?.source}}}})))()}export{i as cover_page_stories_exports,d as document_page_stories_exports,u as init_cover_page_stories,_ as init_document_page_stories,w as init_page_break_rule_stories,j as init_running_header_and_footer_stories,R as init_signature_block_stories,v as page_break_rule_stories_exports,T as running_header_and_footer_stories_exports,M as signature_block_stories_exports};

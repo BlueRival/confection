@@ -768,12 +768,15 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},ue
   }
 }`,...D.parameters?.docs?.source}}}})))()}var ln=t({Sample1:()=>O,Sample2:()=>k,Sample3:()=>A,__namedExportsOrder:()=>dn,default:()=>un}),un,O,k,A,dn;function er(){return(er=e((()=>{n(),un={render:r,id:`components-content-key-value-list`,title:`Components/Content/Key-value list: cf-key-value-list cf-key-value-list-row`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},rows:{control:`object`,name:`rows`,description:`The rows to show, as a list.`,table:{category:`Settings`,type:{summary:`KeyValueRow[]`,detail:`export interface KeyValueRow {
   readonly label: string;
-  readonly value: string;
-}`},defaultValue:{summary:`[]`}}},skeletonActive:{control:`boolean`,name:`skeletonActive`,description:`True while this component shows its skeleton, by its own flag or by one above it. The component sets it.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},skeletonRows:{control:`number`,name:`skeletonRows`,description:`The number of rows that the skeleton draws while it is a skeleton. The default is 5.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`5`}}},variant:{control:`select`,options:[`default`,`bordered`,`inline`],name:`variant`,description:`The look of the list: default, bordered, or inline.`,table:{category:`Settings`,type:{summary:`'default' | 'bordered' | 'inline'`},defaultValue:{summary:`"default"`}}},"cf-key-value-list slot ":{name:`default`,description:"The rows: `cf-key-value-list-row` elements.",control:!1,table:{category:`Slots`}},"cf-key-value-list method skeleton":{name:`skeleton`,description:"Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.",control:!1,table:{category:`Methods`,type:{summary:`skeleton(on: boolean, options?: { cascade?: boolean; }) => Promise<void>`}}},"cf-key-value-list-row label":{control:!1,name:`label`,description:`The label of the pair. The content of the tag is the value.`,table:{category:`Settings of cf-key-value-list-row`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-key-value-list-row slot ":{name:`default`,description:`The value. Text, a link, or other inline content.`,control:!1,table:{category:`Slots of cf-key-value-list-row`}}},parameters:{docs:{description:{component:"A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a `cf-key-value-list-row` between the tags, with the label as an attribute and the value as its content. A list of plain text pairs can also be set with the `rows` property. The list is a `dl` element, so assistive technology announces the terms and their descriptions.\n\n`<cf-key-value-list>` `<cf-key-value-list-row>`"}},confection:{title:`Key-value list`,guidance:`## When to use
+  readonly value?: string;
+  /** The rows of a list that is the value of this pair. It is drawn under the label, indented. */
+  readonly rows?: readonly KeyValueRow[];
+}`},defaultValue:{summary:`[]`}}},skeletonActive:{control:`boolean`,name:`skeletonActive`,description:`True while this component shows its skeleton, by its own flag or by one above it. The component sets it.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},skeletonRows:{control:`number`,name:`skeletonRows`,description:`The number of rows that the skeleton draws while it is a skeleton. The default is 5.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`5`}}},variant:{control:`select`,options:[`default`,`bordered`,`inline`],name:`variant`,description:`The look of the list: default, bordered, or inline.`,table:{category:`Settings`,type:{summary:`'default' | 'bordered' | 'inline'`},defaultValue:{summary:`"default"`}}},"cf-key-value-list slot ":{name:`default`,description:"The rows: `cf-key-value-list-row` elements.",control:!1,table:{category:`Slots`}},"cf-key-value-list method skeleton":{name:`skeleton`,description:"Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.",control:!1,table:{category:`Methods`,type:{summary:`skeleton(on: boolean, options?: { cascade?: boolean; }) => Promise<void>`}}},"cf-key-value-list-row label":{control:!1,name:`label`,description:`The label of the pair. The content of the tag is the value.`,table:{category:`Settings of cf-key-value-list-row`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-key-value-list-row slot ":{name:`default`,description:"The value. Text, a link, or other inline content, or a `cf-key-value-list` for a list inside the value.",control:!1,table:{category:`Slots of cf-key-value-list-row`}}},parameters:{docs:{description:{component:"A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a `cf-key-value-list-row` between the tags, with the label as an attribute and the value as its content. A list of plain text pairs can also be set with the `rows` property. The list is a `dl` element, so assistive technology announces the terms and their descriptions. A value can be another `cf-key-value-list`, to any depth: it is drawn under its label, indented, and it is a group that has the label as its name.\n\n`<cf-key-value-list>` `<cf-key-value-list-row>`"}},confection:{title:`Key-value list`,guidance:`## When to use
 
 - Show the facts about one subject, such as a project's owner, billing account, and go-live date.
 - Show the details of a record next to the page that links to it.
-- Show a few short facts in one row, such as the status, owner, and update date under a title.
+- Show a few short facts in one row, such as the status, owner, and update date under a title: use the inline form. Between two [\`divider\`](?path=/docs/components-content-divider--docs) lines it is the block of facts at the top of a policy or a standard.
+- A fact has parts of its own, such as a contact with a name and an email: put a \`cf-key-value-list\` in the value. It is drawn under the label, indented, to any depth.
 
 ## When not to use
 
@@ -789,6 +792,7 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},ue
 3. Values hold 1 line of text where possible. A long value wraps and does not truncate.
 4. Rows are in descending order of importance, with the most important first.
 5. Values with units name the unit: "3.5 hours", "$412K".
+6. A list inside a value holds the parts of that one fact. Keep to 2 levels where possible; a third is hard to scan.
 
 ## Accessibility
 
@@ -796,25 +800,34 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},ue
 - 1.3.2 Meaningful sequence: the key comes before its value in source order and in the visual order.
 - 1.4.3 Contrast (minimum): key and value colors meet 4.5:1 on [\`color.background.canvas\`](?path=/story/tokens-colors--all) and [\`color.background.surface\`](?path=/story/tokens-colors--all) in both modes.
 - 1.4.10 Reflow: the 2 columns collapse to 1 at the \`narrow\` range, so nothing scrolls sideways at 320 CSS pixels.
+- A list inside a value is a group whose name is the label of its row, so a screen reader says which fact the inner pairs belong to.
 - ARIA pattern: none.
 
 ## Related items
 
 - [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs): one important number with its label.
 - [\`table\`](?path=/docs/components-data-display-table--docs): many subjects across the same fields.
-- [\`card\`](?path=/docs/components-cards-card--docs): holds a key-value list in its body.`,components:{"cf-key-value-list":{attributes:{skeletonActive:`skeleton-active`,skeletonRows:`skeleton-rows`,variant:`variant`},defaults:{rows:[],skeletonActive:!1,skeletonRows:5,variant:`default`}},"cf-key-value-list-row":{attributes:{label:`label`},defaults:{label:``}}},events:[]}}},O={name:`Default rows`,args:{rows:[],skeletonActive:!1,skeletonRows:5,variant:`default`,innerHTML:`<cf-key-value-list-row label="Owner">Records team</cf-key-value-list-row>
+- [\`card\`](?path=/docs/components-cards-card--docs): holds a key-value list in its body.`,components:{"cf-key-value-list":{attributes:{skeletonActive:`skeleton-active`,skeletonRows:`skeleton-rows`,variant:`variant`},defaults:{rows:[],skeletonActive:!1,skeletonRows:5,variant:`default`}},"cf-key-value-list-row":{attributes:{label:`label`},defaults:{label:``}}},events:[]}}},O={name:`Default rows, one with a list inside its value`,args:{rows:[],skeletonActive:!1,skeletonRows:5,variant:`default`,innerHTML:`<cf-key-value-list-row label="Owner">Records team</cf-key-value-list-row>
+<cf-key-value-list-row label="Contact">
+  <cf-key-value-list>
+    <cf-key-value-list-row label="Name">Dana Whitfield</cf-key-value-list-row>
+    <cf-key-value-list-row label="Email">
+      <a href="mailto:dana.whitfield@example.com">dana.whitfield@example.com</a>
+    </cf-key-value-list-row>
+  </cf-key-value-list>
+</cf-key-value-list-row>
 <cf-key-value-list-row label="Environment">Production</cf-key-value-list-row>
-<cf-key-value-list-row label="Renewal date">March 1, 2027</cf-key-value-list-row>`},parameters:{confection:{tag:`cf-key-value-list`}}},k={name:`Bordered, rows as a setting`,args:{rows:[{label:`Region`,value:`central-1`},{label:`Instances`,value:`2`}],skeletonActive:!1,skeletonRows:5,variant:`bordered`,innerHTML:``},parameters:{confection:{tag:`cf-key-value-list`}}},A={name:`Inline, with a link`,args:{rows:[],skeletonActive:!1,skeletonRows:5,variant:`inline`,innerHTML:`<cf-key-value-list-row label="Owner">Records team</cf-key-value-list-row>
+<cf-key-value-list-row label="Renewal date">March 1, 2027</cf-key-value-list-row>`},parameters:{confection:{tag:`cf-key-value-list`}}},k={name:`Bordered, rows as a setting, with lists inside lists`,args:{rows:[{label:`Region`,value:`central-1`},{label:`Instances`,value:`2`},{label:`Backups`,rows:[{label:`Schedule`,value:`Every night at 02:00 UTC`},{label:`Kept for`,rows:[{label:`Daily copies`,value:`30 days`},{label:`Monthly copies`,value:`1 year`}]}]}],skeletonActive:!1,skeletonRows:5,variant:`bordered`,innerHTML:``},parameters:{confection:{tag:`cf-key-value-list`}}},A={name:`Inline, with a link`,args:{rows:[],skeletonActive:!1,skeletonRows:5,variant:`inline`,innerHTML:`<cf-key-value-list-row label="Owner">Records team</cf-key-value-list-row>
 <cf-key-value-list-row label="Plan">
   <a href="#plan">Migration plan</a>
 </cf-key-value-list-row>`},parameters:{confection:{tag:`cf-key-value-list`}}},dn=[`Sample1`,`Sample2`,`Sample3`],O.parameters={...O.parameters,docs:{...O.parameters?.docs,source:{originalSource:`{
-  "name": "Default rows",
+  "name": "Default rows, one with a list inside its value",
   "args": {
     "rows": [],
     "skeletonActive": false,
     "skeletonRows": 5,
     "variant": "default",
-    "innerHTML": "<cf-key-value-list-row label=\\"Owner\\">Records team</cf-key-value-list-row>\\n<cf-key-value-list-row label=\\"Environment\\">Production</cf-key-value-list-row>\\n<cf-key-value-list-row label=\\"Renewal date\\">March 1, 2027</cf-key-value-list-row>"
+    "innerHTML": "<cf-key-value-list-row label=\\"Owner\\">Records team</cf-key-value-list-row>\\n<cf-key-value-list-row label=\\"Contact\\">\\n  <cf-key-value-list>\\n    <cf-key-value-list-row label=\\"Name\\">Dana Whitfield</cf-key-value-list-row>\\n    <cf-key-value-list-row label=\\"Email\\">\\n      <a href=\\"mailto:dana.whitfield@example.com\\">dana.whitfield@example.com</a>\\n    </cf-key-value-list-row>\\n  </cf-key-value-list>\\n</cf-key-value-list-row>\\n<cf-key-value-list-row label=\\"Environment\\">Production</cf-key-value-list-row>\\n<cf-key-value-list-row label=\\"Renewal date\\">March 1, 2027</cf-key-value-list-row>"
   },
   "parameters": {
     "confection": {
@@ -822,7 +835,7 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},ue
     }
   }
 }`,...O.parameters?.docs?.source}}},k.parameters={...k.parameters,docs:{...k.parameters?.docs,source:{originalSource:`{
-  "name": "Bordered, rows as a setting",
+  "name": "Bordered, rows as a setting, with lists inside lists",
   "args": {
     "rows": [
       {
@@ -832,6 +845,28 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},ue
       {
         "label": "Instances",
         "value": "2"
+      },
+      {
+        "label": "Backups",
+        "rows": [
+          {
+            "label": "Schedule",
+            "value": "Every night at 02:00 UTC"
+          },
+          {
+            "label": "Kept for",
+            "rows": [
+              {
+                "label": "Daily copies",
+                "value": "30 days"
+              },
+              {
+                "label": "Monthly copies",
+                "value": "1 year"
+              }
+            ]
+          }
+        ]
       }
     ],
     "skeletonActive": false,

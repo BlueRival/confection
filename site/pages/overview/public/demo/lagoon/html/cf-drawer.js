@@ -1,2 +1,2 @@
-import{C as o,d as s}from"./p-BlF6IvO-.js";const t=o;const p=s;export{t as CfDrawer,p as defineCustomElement};
+import{C as s,d as o}from"./p-CNWQs4nx.js";const t=s;const n=o;export{t as CfDrawer,n as defineCustomElement};
 //# sourceMappingURL=cf-drawer.js.map
