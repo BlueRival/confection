@@ -6,6 +6,15 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.45.0 - 2026-12-30
+
+- Added: `cf-side-navigation` draws headings, lines, disabled entries, warnings and entries that are actions; `cf-primary-navigation` draws icons, disabled entries and actions. Both report a choice with `cf-select`.
+- Added: a menu marks the entry of the page that is open, with `current`.
+- Added: components of your own. The config key `components` names their folders, and the build makes each one a component for plain HTML and every framework. CUSTOM-COMPONENTS.md describes the files.
+- Changed: `cf-dropdown-menu`, `cf-context-menu`, `cf-menubar`, `cf-side-navigation` and `cf-primary-navigation` take one kind of entry. Upgrade: in the entries of the three menus, rename the nested `items` to `children`, and rename the setting `menus` of `cf-menubar` to `items`.
+- Fixed: the names inside a group of `cf-side-navigation` start under the name of the group.
+- Fixed: The change of a field inside tabs, a stepper or an opened table row is heard on the component around it and above. The same holds for a dialog, an accordion or another component that opens and closes inside another.
+
 ## 0.44.0 - 2026-12-30
 
 - Added: The status strip has blocks of a year, a month, a week, a day, an hour or a minute (`step`), and a person can open a block down to the step `finest`. The event `cf-open` tells which period is open.
