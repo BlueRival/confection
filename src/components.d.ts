@@ -5577,7 +5577,8 @@ export namespace Components {
      * A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a
      * `cf-key-value-list-row` between the tags, with the label as an attribute and the value as its content. A list of plain
      * text pairs can also be set with the `rows` property. The list is a `dl` element, so assistive technology announces
-     * the terms and their descriptions.
+     * the terms and their descriptions. A value can be another `cf-key-value-list`, to any depth: it is drawn under its label,
+     * indented, and it is a group that has the label as its name.
      */
     interface CfKeyValueList {
         /**
@@ -13358,7 +13359,8 @@ declare global {
      * A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a
      * `cf-key-value-list-row` between the tags, with the label as an attribute and the value as its content. A list of plain
      * text pairs can also be set with the `rows` property. The list is a `dl` element, so assistive technology announces
-     * the terms and their descriptions.
+     * the terms and their descriptions. A value can be another `cf-key-value-list`, to any depth: it is drawn under its label,
+     * indented, and it is a group that has the label as its name.
      */
     interface HTMLCfKeyValueListElement extends Components.CfKeyValueList, HTMLStencilElement {
     }
@@ -21043,7 +21045,8 @@ declare namespace LocalJSX {
      * A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a
      * `cf-key-value-list-row` between the tags, with the label as an attribute and the value as its content. A list of plain
      * text pairs can also be set with the `rows` property. The list is a `dl` element, so assistive technology announces
-     * the terms and their descriptions.
+     * the terms and their descriptions. A value can be another `cf-key-value-list`, to any depth: it is drawn under its label,
+     * indented, and it is a group that has the label as its name.
      */
     interface CfKeyValueList {
         /**
@@ -29703,7 +29706,8 @@ declare module "@stencil/core" {
              * A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a
              * `cf-key-value-list-row` between the tags, with the label as an attribute and the value as its content. A list of plain
              * text pairs can also be set with the `rows` property. The list is a `dl` element, so assistive technology announces
-             * the terms and their descriptions.
+             * the terms and their descriptions. A value can be another `cf-key-value-list`, to any depth: it is drawn under its label,
+             * indented, and it is a group that has the label as its name.
              */
             "cf-key-value-list": LocalJSX.IntrinsicElements["cf-key-value-list"] & JSXBase.HTMLAttributes<HTMLCfKeyValueListElement>;
             /**

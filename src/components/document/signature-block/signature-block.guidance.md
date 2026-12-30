@@ -8,7 +8,7 @@
 
 - The act of approving in an application: use `button` and `confirmation-dialog`, and show the result here.
 - The state of each step of an approval: use `approval-flow`.
-- The owner and approver facts at the top of a policy: use `document-control-block`.
+- The owner and approver facts at the top of a policy: use `key-value-list`.
 - A list of authors: write them as text.
 
 ## Content rules
@@ -32,5 +32,5 @@
 ## Related items
 
 - `page-break-rule`: keeps other blocks on one page. This block does it by itself.
-- `document-control-block`: the owner and approver facts.
+- `key-value-list`: the owner and approver facts.
 - `approval-flow`: the steps of an approval.

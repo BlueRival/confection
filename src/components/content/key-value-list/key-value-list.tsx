@@ -10,15 +10,19 @@ import type { KeyValueRow } from './key-value-list.types';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = {
-  /** Plain text pairs, `[{ label, value }]`, drawn before the rows between the tags. */
+  /** Pairs, `[{ label, value }]`, drawn before the rows between the tags. A pair with `rows` in place of `value` holds a list. */
   rows: [] as KeyValueRow[],
 };
+
+// Whether the value of a row between the tags is a list.
+const holdsList = (row: Element): boolean => [...row.children].some((child) => child.localName === 'cf-key-value-list');
 
 /**
  * A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a
  * `cf-key-value-list-row` between the tags, with the label as an attribute and the value as its content. A list of plain
  * text pairs can also be set with the `rows` property. The list is a `dl` element, so assistive technology announces
- * the terms and their descriptions.
+ * the terms and their descriptions. A value can be another `cf-key-value-list`, to any depth: it is drawn under its label,
+ * indented, and it is a group that has the label as its name.
  *
  * @slot - The rows: `cf-key-value-list-row` elements.
  * @part base - The list, a `dl` element.
@@ -62,6 +66,17 @@ export class CfKeyValueList extends CfSkeletonElement {
 
   componentWillRender(): void {
     applyDefaults<CfKeyValueList>(this, DEFAULTS);
+    this.nameAsGroup();
+  }
+
+  // A list that is the value of a row of another list is a group with the label of that row as its name, unless the page names it.
+  private nameAsGroup(): void {
+    const row = this.host.parentElement;
+    if (row?.localName !== 'cf-key-value-list-row' || this.host.hasAttribute('aria-labelledby')) {
+      return;
+    }
+    this.host.setAttribute('role', 'group');
+    this.host.setAttribute('aria-label', itemText(row, 'label'));
   }
 
   private listClasses(): Record<string, boolean> {
@@ -97,13 +112,38 @@ export class CfKeyValueList extends CfSkeletonElement {
     );
   }
 
+  // A pair whose value is a list: the label stands above the list, and the list is indented.
+  private renderGroup(key: string, list: VNode): VNode {
+    return (
+      <div part="row" class="cf-key-value-list__row cf-key-value-list__row--group">
+        <dt part="key" class="cf-key-value-list__key">
+          {key}
+        </dt>
+        <dd part="value" class="cf-key-value-list__value">
+          {list}
+        </dd>
+      </div>
+    );
+  }
+
+  private renderGiven({ label, value = '', rows }: KeyValueRow): VNode {
+    if (rows === undefined) {
+      return this.renderRow(label, marked(value), value);
+    }
+    return this.renderGroup(label, <cf-key-value-list role="group" aria-label={label} rows={[...rows]}></cf-key-value-list>);
+  }
+
+  private renderItem(item: Element, index: number): VNode {
+    const value = <slot name={this.items.slotName(index)}></slot>;
+    const label = itemText(item, 'label');
+    return holdsList(item) ? this.renderGroup(label, value) : this.renderRow(label, value, (item.textContent ?? '').trim());
+  }
+
   override renderLoaded(): VNode {
     return (
       <dl part="base" class={this.listClasses()}>
-        {this.rows.map(({ label, value }) => this.renderRow(label, marked(value), String(value)))}
-        {this.items.elements.map((item, i) =>
-          this.renderRow(itemText(item, 'label'), <slot name={this.items.slotName(i)}></slot>, (item.textContent ?? '').trim()),
-        )}
+        {this.rows.map((row) => this.renderGiven(row))}
+        {this.items.elements.map((item, index) => this.renderItem(item, index))}
       </dl>
     );
   }
