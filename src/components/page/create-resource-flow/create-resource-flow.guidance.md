@@ -5,7 +5,7 @@
 
 ## When not to use
 
-- Creating a record that needs approval before it exists: use `approval-flow`, which ends in a request and not in a list item.
+- Creating a record that needs approval before it exists: end in a page of the request with a `timeline` of its stages, not in a list item.
 - A long process with dependent steps: use `multi-step-form`.
 - Adding a row to a table by editing in the table: use `inline-edit`.
 
@@ -38,6 +38,6 @@
 - `data-table`: the list.
 - `toast`: the success message.
 - `badge`: the "New" mark.
-- `approval-flow`: creation that needs a decision first.
+- `timeline`: the stages of a creation that needs a decision first.
 - `multi-step-form`: creation that needs several steps.
 - `empty-state`: the list before the first item.

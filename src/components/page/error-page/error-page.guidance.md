@@ -37,6 +37,6 @@
 ## Related items
 
 - `empty-state`: with `kind="error"`, the version for a region.
-- `incident-communication`: the status entry that a 503 links to.
+- `timeline`: the updates of the incident that a 503 links to.
 - `app-header`, `app-footer`: the portal frame.
 - `button`, `link`: the actions.

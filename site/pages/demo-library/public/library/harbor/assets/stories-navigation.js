@@ -1980,15 +1980,15 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - A form or process has 3 to 7 steps in a fixed order, such as "Request a service project" in 4 steps.
 - The user needs to see how far along they are and what is left, on every step.
-- A flow such as [\`multi-step-form\`](?path=/docs/components-page-multi-step-form--docs) or [\`approval-flow\`](?path=/docs/components-page-approval-flow--docs) needs the same step markers on every page.
+- A flow such as [\`multi-step-form\`](?path=/docs/components-page-multi-step-form--docs) needs the same step markers on every page.
 
 ## When not to use
 
-- The steps can be done in any order, or the user returns to them over days: use [\`task-list\`](?path=/docs/components-data-display-task-list--docs).
+- The steps can be done in any order, or the user returns to them over days: use a [\`table\`](?path=/docs/components-data-display-table--docs) of the tasks with a status on each row.
 - A process has 2 steps, or a single long step: show the text "Step 1 of 2" in an [\`eyebrow-label\`](?path=/docs/components-text-styles-eyebrow-label--docs).
 - The user switches between views of the same content: use [\`tabs\`](?path=/docs/components-navigation-tabs--docs).
 - Only a share of work done matters, not the names of the steps: use [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs).
-- The page is a record of what already happened, such as a request history: use [\`approval-flow\`](?path=/docs/components-page-approval-flow--docs).
+- The page is a record of what already happened, such as a request history: use [\`timeline\`](?path=/docs/components-data-display-timeline--docs).
 
 ## Content rules
 
@@ -2012,10 +2012,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- [\`approval-flow\`](?path=/docs/components-page-approval-flow--docs): the same markers on a record of a request.
+- [\`timeline\`](?path=/docs/components-data-display-timeline--docs): a record of what happened, with a status on each event.
 - [\`multi-step-form\`](?path=/docs/components-page-multi-step-form--docs): the layout that shows a stepper at the top of each step.
 - [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs): a share of work done, with no step names.
-- [\`task-list\`](?path=/docs/components-data-display-task-list--docs): steps in any order.
+- [\`table\`](?path=/docs/components-data-display-table--docs): steps in any order, each with its status.
 - [\`tabs\`](?path=/docs/components-navigation-tabs--docs): peer views, not a sequence.`,components:{"cf-stepper":{attributes:{current:`current`,errorStep:`error-step`,label:`label`,noLinks:`no-links`,vertical:`vertical`},defaults:{current:1,errorStep:0,noLinks:!1,steps:[],vertical:!1}},"cf-stepper-step":{attributes:{href:`href`},defaults:{href:``}}},events:[]}}},J={name:`Steps as a setting, second step current`,args:{current:2,errorStep:0,noLinks:!1,steps:[{label:`Details`,href:`#details`},{label:`Documents`,href:`#documents`},{label:`Review`,href:`#review`},{label:`Payment`,href:`#payment`}],vertical:!1,innerHTML:``},parameters:{confection:{tag:`cf-stepper`}}},Y={name:`Vertical steps as items, one with an error`,args:{current:3,errorStep:2,noLinks:!1,steps:[],vertical:!0,label:`Application progress`,innerHTML:`<cf-stepper-step href="#account">Account</cf-stepper-step>
 <cf-stepper-step href="#profile">Profile</cf-stepper-step>
 <cf-stepper-step href="#confirm">Confirm</cf-stepper-step>`},parameters:{confection:{tag:`cf-stepper`}}},X={name:`Steps without links`,args:{current:3,errorStep:0,noLinks:!0,steps:[{label:`Details`,href:`#details`},{label:`Documents`,href:`#documents`},{label:`Review`,href:`#review`},{label:`Payment`,href:`#payment`}],vertical:!1,innerHTML:``},parameters:{confection:{tag:`cf-stepper`}}},li=[`Sample1`,`Sample2`,`Sample3`],J.parameters={...J.parameters,docs:{...J.parameters?.docs,source:{originalSource:`{

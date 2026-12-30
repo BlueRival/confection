@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (281)
+## Components and layouts (255)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -133,7 +133,6 @@ each spec file.
 | data-display/ranked-bar-list                 | [elements/components/data-display/ranked-bar-list.md](elements/components/data-display/ranked-bar-list.md)                                 |
 | data-display/stat-block                      | [elements/components/data-display/stat-block.md](elements/components/data-display/stat-block.md)                                           |
 | data-display/table                           | [elements/components/data-display/table.md](elements/components/data-display/table.md)                                                     |
-| data-display/task-list                       | [elements/components/data-display/task-list.md](elements/components/data-display/task-list.md)                                             |
 | data-display/timeline                        | [elements/components/data-display/timeline.md](elements/components/data-display/timeline.md)                                               |
 | data-display/tree-view                       | [elements/components/data-display/tree-view.md](elements/components/data-display/tree-view.md)                                             |
 | data-visualization/alluvial-chart            | [elements/components/data-visualization/alluvial-chart.md](elements/components/data-visualization/alluvial-chart.md)                       |
@@ -146,7 +145,6 @@ each spec file.
 | data-visualization/chart-layout              | [elements/components/data-visualization/chart-layout.md](elements/components/data-visualization/chart-layout.md)                           |
 | data-visualization/chart-tooltip             | [elements/components/data-visualization/chart-tooltip.md](elements/components/data-visualization/chart-tooltip.md)                         |
 | data-visualization/chart-with-table-fallback | [elements/components/data-visualization/chart-with-table-fallback.md](elements/components/data-visualization/chart-with-table-fallback.md) |
-| data-visualization/choropleth-map            | [elements/components/data-visualization/choropleth-map.md](elements/components/data-visualization/choropleth-map.md)                       |
 | data-visualization/combo-chart               | [elements/components/data-visualization/combo-chart.md](elements/components/data-visualization/combo-chart.md)                             |
 | data-visualization/diverging-bar-chart       | [elements/components/data-visualization/diverging-bar-chart.md](elements/components/data-visualization/diverging-bar-chart.md)             |
 | data-visualization/echart                    | [elements/components/data-visualization/echart.md](elements/components/data-visualization/echart.md)                                       |
@@ -179,14 +177,12 @@ each spec file.
 | diagram/diagram-node                         | [elements/components/diagram/diagram-node.md](elements/components/diagram/diagram-node.md)                                                 |
 | diagram/drawing-title-block                  | [elements/components/diagram/drawing-title-block.md](elements/components/diagram/drawing-title-block.md)                                   |
 | diagram/sequence-diagram                     | [elements/components/diagram/sequence-diagram.md](elements/components/diagram/sequence-diagram.md)                                         |
-| document/cover-page                          | [elements/components/document/cover-page.md](elements/components/document/cover-page.md)                                                   |
 | document/document-page                       | [elements/components/document/document-page.md](elements/components/document/document-page.md)                                             |
 | document/page-break-rule                     | [elements/components/document/page-break-rule.md](elements/components/document/page-break-rule.md)                                         |
 | document/running-header-and-footer           | [elements/components/document/running-header-and-footer.md](elements/components/document/running-header-and-footer.md)                     |
 | document/signature-block                     | [elements/components/document/signature-block.md](elements/components/document/signature-block.md)                                         |
 | feedback/alert-banner                        | [elements/components/feedback/alert-banner.md](elements/components/feedback/alert-banner.md)                                               |
 | feedback/empty-state                         | [elements/components/feedback/empty-state.md](elements/components/feedback/empty-state.md)                                                 |
-| feedback/feedback-widget                     | [elements/components/feedback/feedback-widget.md](elements/components/feedback/feedback-widget.md)                                         |
 | feedback/inline-message                      | [elements/components/feedback/inline-message.md](elements/components/feedback/inline-message.md)                                           |
 | feedback/live-region-announcer               | [elements/components/feedback/live-region-announcer.md](elements/components/feedback/live-region-announcer.md)                             |
 | feedback/loading-overlay                     | [elements/components/feedback/loading-overlay.md](elements/components/feedback/loading-overlay.md)                                         |
@@ -216,7 +212,6 @@ each spec file.
 | inputs/password-strength                     | [elements/components/inputs/password-strength.md](elements/components/inputs/password-strength.md)                                         |
 | inputs/radio-group                           | [elements/components/inputs/radio-group.md](elements/components/inputs/radio-group.md)                                                     |
 | inputs/rating-input                          | [elements/components/inputs/rating-input.md](elements/components/inputs/rating-input.md)                                                   |
-| inputs/review-decision                       | [elements/components/inputs/review-decision.md](elements/components/inputs/review-decision.md)                                             |
 | inputs/search-input                          | [elements/components/inputs/search-input.md](elements/components/inputs/search-input.md)                                                   |
 | inputs/select                                | [elements/components/inputs/select.md](elements/components/inputs/select.md)                                                               |
 | inputs/slider                                | [elements/components/inputs/slider.md](elements/components/inputs/slider.md)                                                               |
@@ -268,12 +263,8 @@ each spec file.
 | overlays/onboarding-tour                     | [elements/components/overlays/onboarding-tour.md](elements/components/overlays/onboarding-tour.md)                                         |
 | overlays/popover                             | [elements/components/overlays/popover.md](elements/components/overlays/popover.md)                                                         |
 | overlays/tooltip                             | [elements/components/overlays/tooltip.md](elements/components/overlays/tooltip.md)                                                         |
-| page/access-explainer-page                   | [elements/components/page/access-explainer-page.md](elements/components/page/access-explainer-page.md)                                     |
 | page/activity-item                           | [elements/components/page/activity-item.md](elements/components/page/activity-item.md)                                                     |
-| page/approval-flow                           | [elements/components/page/approval-flow.md](elements/components/page/approval-flow.md)                                                     |
 | page/chart-page                              | [elements/components/page/chart-page.md](elements/components/page/chart-page.md)                                                           |
-| page/check-your-answers                      | [elements/components/page/check-your-answers.md](elements/components/page/check-your-answers.md)                                           |
-| page/confirmation-page                       | [elements/components/page/confirmation-page.md](elements/components/page/confirmation-page.md)                                             |
 | page/create-resource-flow                    | [elements/components/page/create-resource-flow.md](elements/components/page/create-resource-flow.md)                                       |
 | page/detail-page                             | [elements/components/page/detail-page.md](elements/components/page/detail-page.md)                                                         |
 | page/detail-panel                            | [elements/components/page/detail-panel.md](elements/components/page/detail-panel.md)                                                       |
@@ -287,32 +278,15 @@ each spec file.
 | page/search-results-page                     | [elements/components/page/search-results-page.md](elements/components/page/search-results-page.md)                                         |
 | page/section-landing-page                    | [elements/components/page/section-landing-page.md](elements/components/page/section-landing-page.md)                                       |
 | page/sign-in-page                            | [elements/components/page/sign-in-page.md](elements/components/page/sign-in-page.md)                                                       |
-| page/status-page                             | [elements/components/page/status-page.md](elements/components/page/status-page.md)                                                         |
 | screen/app-shell                             | [elements/components/screen/app-shell.md](elements/components/screen/app-shell.md)                                                         |
-| screen/dashboard                             | [elements/components/screen/dashboard.md](elements/components/screen/dashboard.md)                                                         |
 | screen/list-and-detail                       | [elements/components/screen/list-and-detail.md](elements/components/screen/list-and-detail.md)                                             |
 | screen/page-header                           | [elements/components/screen/page-header.md](elements/components/screen/page-header.md)                                                     |
-| screen/settings-screen                       | [elements/components/screen/settings-screen.md](elements/components/screen/settings-screen.md)                                             |
 | screen/split-panel-screen                    | [elements/components/screen/split-panel-screen.md](elements/components/screen/split-panel-screen.md)                                       |
-| slides/agenda-item                           | [elements/components/slides/agenda-item.md](elements/components/slides/agenda-item.md)                                                     |
 | slides/big-number-block                      | [elements/components/slides/big-number-block.md](elements/components/slides/big-number-block.md)                                           |
-| slides/capability-map-slide                  | [elements/components/slides/capability-map-slide.md](elements/components/slides/capability-map-slide.md)                                   |
-| slides/closing-slide                         | [elements/components/slides/closing-slide.md](elements/components/slides/closing-slide.md)                                                 |
-| slides/comparison-slide                      | [elements/components/slides/comparison-slide.md](elements/components/slides/comparison-slide.md)                                           |
-| slides/image-slide                           | [elements/components/slides/image-slide.md](elements/components/slides/image-slide.md)                                                     |
-| slides/layer-stack-slide                     | [elements/components/slides/layer-stack-slide.md](elements/components/slides/layer-stack-slide.md)                                         |
-| slides/phased-plan-sequence                  | [elements/components/slides/phased-plan-sequence.md](elements/components/slides/phased-plan-sequence.md)                                   |
 | slides/slide-footer                          | [elements/components/slides/slide-footer.md](elements/components/slides/slide-footer.md)                                                   |
 | slides/slide-frame                           | [elements/components/slides/slide-frame.md](elements/components/slides/slide-frame.md)                                                     |
-| slides/slide-title                           | [elements/components/slides/slide-title.md](elements/components/slides/slide-title.md)                                                     |
-| slides/speaker-notes-style                   | [elements/components/slides/speaker-notes-style.md](elements/components/slides/speaker-notes-style.md)                                     |
-| slides/three-column-slide                    | [elements/components/slides/three-column-slide.md](elements/components/slides/three-column-slide.md)                                       |
-| slides/timeline-slide                        | [elements/components/slides/timeline-slide.md](elements/components/slides/timeline-slide.md)                                               |
-| slides/title-slide                           | [elements/components/slides/title-slide.md](elements/components/slides/title-slide.md)                                                     |
-| slides/two-column-slide                      | [elements/components/slides/two-column-slide.md](elements/components/slides/two-column-slide.md)                                           |
 | status/badge                                 | [elements/components/status/badge.md](elements/components/status/badge.md)                                                                 |
 | status/confidence-indicator                  | [elements/components/status/confidence-indicator.md](elements/components/status/confidence-indicator.md)                                   |
-| status/incident-communication                | [elements/components/status/incident-communication.md](elements/components/status/incident-communication.md)                               |
 | status/status                                | [elements/components/status/status.md](elements/components/status/status.md)                                                               |
 | status/tag                                   | [elements/components/status/tag.md](elements/components/status/tag.md)                                                                     |
 | text-styles/body-text                        | [elements/components/text-styles/body-text.md](elements/components/text-styles/body-text.md)                                               |

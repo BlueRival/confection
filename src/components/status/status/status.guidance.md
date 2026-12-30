@@ -30,4 +30,4 @@
 
 - `badge`: a count, or a short word with no state.
 - `tag`: a category.
-- `incident-communication`: what happened in an incident, step by step.
+- `timeline`: what happened in an incident, step by step.

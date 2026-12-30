@@ -8,7 +8,6 @@ import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
 import { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
 import { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
-import { ApprovalEvent, ApprovalState } from "./components/page/approval-flow/approval-flow.types";
 import { ChartRow, RowFocus } from "./shared/chart.helpers";
 import { LineSeries } from "./shared/line-chart/line-chart.types";
 import { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
@@ -34,7 +33,6 @@ import { DropdownMenuItem, MenuChoice } from "./shared/dropdown-menu/dropdown-me
 import { BarLineSeries } from "./shared/combo-chart/combo-chart.types";
 import { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
 import { PaletteCommand } from "./components/navigation/command-palette/command-palette.types";
-import { ConfirmationLink } from "./components/page/confirmation-page/confirmation-page.types";
 import { NamedSide } from "./components/diagram/connector/connector.helpers";
 import { DataColumn, DataRow, RowFilter, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
 import { DateRangePreset } from "./components/inputs/date-range-picker/date-range-picker.presets";
@@ -53,7 +51,6 @@ import { InfoScale } from "./generated/values";
 import { HomeNewsItem, HomeTask } from "./components/page/home-page/home-page.types";
 import { GalleryPicture } from "./components/media/image-gallery/image-gallery.types";
 import { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
-import { AffectedService, IncidentUpdate } from "./components/status/incident-communication/incident-communication.types";
 import { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
 import { LegendItem, LegendSymbol, SeriesToggleDetail } from "./components/data-display/legend/legend.types";
 import { LinkListLink } from "./components/content/link-list/link-list.types";
@@ -80,7 +77,6 @@ import { RadioOption } from "./components/inputs/radio-group/radio-group";
 import { RangePointFocus } from "./components/data-visualization/range-bar-chart/range-bar-chart.types";
 import { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 import { MapFile, OpenedRegion } from "./components/data-visualization/region-map/region-map.types";
-import { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
 import { SearchType } from "./components/page/search-results-page/search-results-page.types";
 import { LandingCard, LandingGroup } from "./components/page/section-landing-page/section-landing-page.types";
 import { SelectItem } from "./components/inputs/select/select.types";
@@ -89,14 +85,12 @@ import { SignInHelpLink } from "./components/page/sign-in-page/sign-in-page.type
 import { SparkValue } from "./components/data-visualization/sparkline/sparkline.types";
 import { StepperStep } from "./components/navigation/stepper/stepper.types";
 import { TableCell, TableColumn } from "./components/data-display/table/table.types";
-import { TaskSection } from "./components/data-display/task-list/task-list.types";
 import { TimelineEvent, TimelineStatus } from "./components/data-display/timeline/timeline.types";
 import { TransferItem } from "./components/inputs/transfer-list/transfer-list.types";
 import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 export { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
 export { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
 export { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
-export { ApprovalEvent, ApprovalState } from "./components/page/approval-flow/approval-flow.types";
 export { ChartRow, RowFocus } from "./shared/chart.helpers";
 export { LineSeries } from "./shared/line-chart/line-chart.types";
 export { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
@@ -122,7 +116,6 @@ export { DropdownMenuItem, MenuChoice } from "./shared/dropdown-menu/dropdown-me
 export { BarLineSeries } from "./shared/combo-chart/combo-chart.types";
 export { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
 export { PaletteCommand } from "./components/navigation/command-palette/command-palette.types";
-export { ConfirmationLink } from "./components/page/confirmation-page/confirmation-page.types";
 export { NamedSide } from "./components/diagram/connector/connector.helpers";
 export { DataColumn, DataRow, RowFilter, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
 export { DateRangePreset } from "./components/inputs/date-range-picker/date-range-picker.presets";
@@ -141,7 +134,6 @@ export { InfoScale } from "./generated/values";
 export { HomeNewsItem, HomeTask } from "./components/page/home-page/home-page.types";
 export { GalleryPicture } from "./components/media/image-gallery/image-gallery.types";
 export { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
-export { AffectedService, IncidentUpdate } from "./components/status/incident-communication/incident-communication.types";
 export { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
 export { LegendItem, LegendSymbol, SeriesToggleDetail } from "./components/data-display/legend/legend.types";
 export { LinkListLink } from "./components/content/link-list/link-list.types";
@@ -168,7 +160,6 @@ export { RadioOption } from "./components/inputs/radio-group/radio-group";
 export { RangePointFocus } from "./components/data-visualization/range-bar-chart/range-bar-chart.types";
 export { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 export { MapFile, OpenedRegion } from "./components/data-visualization/region-map/region-map.types";
-export { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
 export { SearchType } from "./components/page/search-results-page/search-results-page.types";
 export { LandingCard, LandingGroup } from "./components/page/section-landing-page/section-landing-page.types";
 export { SelectItem } from "./components/inputs/select/select.types";
@@ -177,68 +168,10 @@ export { SignInHelpLink } from "./components/page/sign-in-page/sign-in-page.type
 export { SparkValue } from "./components/data-visualization/sparkline/sparkline.types";
 export { StepperStep } from "./components/navigation/stepper/stepper.types";
 export { TableCell, TableColumn } from "./components/data-display/table/table.types";
-export { TaskSection } from "./components/data-display/task-list/task-list.types";
 export { TimelineEvent, TimelineStatus } from "./components/data-display/timeline/timeline.types";
 export { TransferItem } from "./components/inputs/transfer-list/transfer-list.types";
 export { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 export namespace Components {
-    /**
-     * An access explainer page tells a reader who can use a system, what each level allows, and how to ask for access. The
-     * eyebrow, the title, the summary, and the date the rules were last reviewed are attributes. The sections are
-     * `cf-access-explainer-section` tags between the tags: the page draws each one with its heading, and builds the "On this
-     * page" list from their headings when `show-contents` is set. The breadcrumb and the Request access button have their
-     * own slots. The title is the `h1` of the page unless `heading-level` says otherwise, and the section headings are one
-     * level below it. The page does not draw the frame of the portal. Put it in a `cf-app-shell`.
-     */
-    interface CfAccessExplainerPage {
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The date the rules were last reviewed, as the text to show.
-          * @default ''
-         */
-        "reviewed": string;
-        /**
-          * Shows the list of links to the sections of the page.
-          * @default false
-         */
-        "showContents": boolean;
-        /**
-          * One or two sentences under the title that say who can get access.
-          * @default ''
-         */
-        "summary": string;
-    }
-    /**
-     * One section of a `cf-access-explainer-page`. It draws nothing itself: the page draws it with its heading. The
-     * heading is the `heading` attribute, and the body is the content between the tags: a table, a list, notices, or text.
-     * The body keeps to the reading measure. Set `wide` for a body that needs the full width of the column, such as a table.
-     */
-    interface CfAccessExplainerSection {
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * Lets the section take the full width of the column, for a table.
-          * @default false
-         */
-        "wide": boolean;
-    }
     /**
      * An accordion is a stack of `cf-accordion-item` sections that each open to show content.
      * @fires cf-toggle - An item opened or closed. Bubbles from the item. `detail.open` is the new state.
@@ -479,70 +412,6 @@ export namespace Components {
           * The text of the link that skips to the main content. Without it, the text `skipToContent` of the language of the page: "Skip to main content" in English.
          */
         "skipLabel"?: string;
-    }
-    /**
-     * An approval flow shows a request moving from submission through review to a decision, with its status, who acts
-     * next, and by when. The element owns the state of the request: `state` sets the status pill, the marker of each stage,
-     * the next-step panel, and the actions of the requester. The stages are `cf-approval-stage` tags between the tags, with
-     * the stage name and the detail line as attributes. The request number, the next step, and the activity heading are
-     * attributes, and the activity list is the `events` property: [{ date, text }]. The content between the tags is a
-     * summary beside the flow, such as the request details.
-     * The element changes its own state when the requester acts, asks for confirmation before it withdraws a request,
-     * announces the new state in a polite status region, and tells the page what happened with events.
-     * @fires cf-action - The requester selected an action. `detail.action` is `submit`, `delete`, `withdraw`, `resubmit`, or `restart`.
-     * @fires cf-state-change - The element changed its own state after an action. `detail` is `{ state, previous, action }`.
-     */
-    interface CfApprovalFlow {
-        /**
-          * The heading above the list of events. Without it, the text `activity` of the language of the page: "Activity" in English.
-         */
-        "activityHeading"?: string;
-        /**
-          * The events of the request, newest first, each with a date and a text.
-          * @default []
-         */
-        "events": ApprovalEvent[];
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel": number;
-        /**
-          * When the next step happens.
-          * @default ''
-         */
-        "nextWhen": string;
-        /**
-          * Who acts next.
-          * @default ''
-         */
-        "nextWho": string;
-        /**
-          * The number of the request.
-          * @default ''
-         */
-        "number": string;
-        /**
-          * The status of the request: Draft, Submitted, In review, Approved, Returned, or Rejected.
-          * @default 'Draft'
-         */
-        "state": ApprovalState;
-    }
-    /**
-     * One stage of a `cf-approval-flow`. It draws nothing itself: the flow draws it in the tracker, with the marker that
-     * the state of the flow gives it. The flow has 4 stages in this order: Request, Review, Decision, and Notification.
-     */
-    interface CfApprovalStage {
-        /**
-          * A line of detail under the name of the stage.
-          * @default ''
-         */
-        "detail": string;
-        /**
-          * The name of the stage.
-          * @default ''
-         */
-        "name": string;
     }
     /**
      * A chart that shows the size of a measure over time as a filled area. One series is one area from zero. Two or more series are parts of a total: each is a
@@ -1807,138 +1676,6 @@ export namespace Components {
         "time": string;
     }
     /**
-     * Check your answers shows every answer the reader gave, grouped in sections, with a way to change each one before the
-     * reader submits. The sections are `cf-check-your-answers-section` tags between the tags, and each section holds
-     * `cf-check-your-answers-row` tags. The tag draws the heading, the Back button, the declaration with its error, and the
-     * Submit button. It owns the declaration: Submit without the box selected shows the error and fires nothing, and
-     * `cf-submit` fires only when the reader may submit.
-     * @fires cf-back - The reader chose Back.
-     * @fires cf-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
-     * @fires cf-submit - The reader chose Submit with the declaration selected, and the tag is not `busy`.
-     */
-    interface CfCheckYourAnswers {
-        /**
-          * The text of the link that goes back.
-          * @default ''
-         */
-        "backLabel": string;
-        /**
-          * Shows that an action is running and blocks a second one.
-          * @default false
-         */
-        "busy": boolean;
-        /**
-          * The error shown when the request is submitted without the declaration. Without it, the text `confirmRequestError` of the language of the page: "Select the box to confirm your request" in English.
-         */
-        "declarationError"?: string;
-        /**
-          * The label of the declaration checkbox. Without it no declaration is shown.
-          * @default ''
-         */
-        "declarationLabel": string;
-        /**
-          * Whether the declaration is checked.
-          * @default false
-         */
-        "declared": boolean;
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * Moves focus to the heading, for a page that shows this one after another page.
-         */
-        "focusHeading": () => Promise<void>;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * How much of the request is complete, as a percent from 0 to 100. A progress bar shows when it is above 0.
-          * @default 0
-         */
-        "progress": number;
-        /**
-          * The accessible name of the progress indicator. Without it, the text `progress` of the language of the page: "Progress" in English.
-         */
-        "progressLabel"?: string;
-        /**
-          * Shows the error of the declaration.
-          * @default false
-         */
-        "showError": boolean;
-        /**
-          * The text of the button that submits the request. Without it, the text `submitRequest` of the language of the page: "Submit request" in English.
-         */
-        "submitLabel"?: string;
-    }
-    /**
-     * One question and its answer in a `cf-check-your-answers-section`. It draws nothing itself: the section draws it. The
-     * `label` is the question in 1 to 4 words, the `value` is the answer in the words the reader chose, and the `name` names
-     * the field that holds the answer, so the page can open it. An empty `value` shows "Not provided" and an Add link.
-     */
-    interface CfCheckYourAnswersRow {
-        /**
-          * The text of the link shown when the answer is empty.
-          * @default ''
-         */
-        "addLabel": string;
-        /**
-          * The address the link of the row opens.
-          * @default ''
-         */
-        "changeHref": string;
-        /**
-          * The text of the link that changes the answer.
-          * @default ''
-         */
-        "changeLabel": string;
-        /**
-          * The text shown when there is nothing to show.
-          * @default ''
-         */
-        "emptyText": string;
-        /**
-          * The question, in 1 to 4 words.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The name of the field that holds the answer.
-          * @default ''
-         */
-        "name": string;
-        /**
-          * The answer, in the reader's words. An empty answer shows "Not provided".
-          * @default ''
-         */
-        "value": string;
-    }
-    /**
-     * One group of answers in `cf-check-your-answers`, such as the answers of one step. It holds a heading and the
-     * `cf-check-your-answers-row` tags between the tags, and draws them as a list of terms and answers.
-     * @fires cf-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
-     */
-    interface CfCheckYourAnswersSection {
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel": number;
-    }
-    /**
      * One option that is turned on or off, with its label to the right and an optional hint under the label. It submits
      * its value when it is checked.
      * @fires input - Native input event, when the checked state changes.
@@ -2080,62 +1817,6 @@ export namespace Components {
           * @default []
          */
         "value": string[];
-    }
-    /**
-     * A tile map of the 50 US states: one equal square tile for each state, placed on a grid that approximates its
-     * position, and colored by value on a sequential scale. `data` is [{ state, value }] with the state's full name. A
-     * state with no entry or a `null` value shows as "No data". It is not a boundary map.
-     * @fires cf-point-focus - When a state becomes the active reading, by pointer or keyboard. detail: { index, state, value }.
-     */
-    interface CfChoroplethMap {
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data": ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable": boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary": string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
-        /**
-          * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
-         */
-        "valueLabel"?: string;
     }
     /**
      * A clock for choosing a time of day. The person chooses the hour on the dial, then the minute. The numbers are a
@@ -2726,49 +2407,6 @@ export namespace Components {
         "variant": ConfirmationVariant;
     }
     /**
-     * A confirmation page tells the user that a task is done, gives the reference number, and says what happens next. The
-     * title, the reference, and the email address are attributes. The steps that follow are the content between the tags,
-     * normally a `cf-ordered-list`. The links onward are the `links` property: [{ label, href }]. The title is the `h1` of
-     * the page unless `heading-level` says otherwise. The page is a whole page: it draws its own `main` landmark and a skip
-     * link, and the frame is the content of the `banner`, `header`, and `footer` slots. A region with no content is not
-     * drawn.
-     */
-    interface CfConfirmationPage {
-        /**
-          * The address the confirmation was sent to. Without it the line is left out.
-          * @default ''
-         */
-        "email": string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The links onward: [{ label, href }].
-          * @default []
-         */
-        "links": ConfirmationLink[];
-        /**
-          * The heading above the next steps. Without it, the text `whatHappensNext` of the language of the page: "What happens next" in English.
-         */
-        "nextHeading"?: string;
-        /**
-          * A reference the reader can quote, such as a request number.
-          * @default ''
-         */
-        "reference": string;
-        /**
-          * The word before the reference number. Without it, the text `request` of the language of the page: "Request" in English.
-         */
-        "referenceLabel"?: string;
-    }
-    /**
      * A connector joins two elements of a drawing by their ids: `from` and `to`. An end can be any element, such as a node, a card or a group. The connector finds its
      * path by itself. It bends around every other element that a connector beside it joins, and it is drawn again when an end moves or changes its size.
      * Put the connectors beside the elements they join, in one parent. The nearest box around them that has a `position` is the area they are drawn in.
@@ -2938,77 +2576,6 @@ export namespace Components {
           * @default 'list'
          */
         "view": 'list' | 'form';
-    }
-    /**
-     * A dashboard shows the state of a service in one screen: a page header with its controls, a strip of key figures, and
-     * a grid of cards. The title and the eyebrow are attributes. The cards are `cf-dashboard-card` tags between the tags.
-     * The controls (such as a period filter) are the content of the `controls` slot, and the key figures are the content of
-     * the `metrics` slot, normally a `cf-metric-strip`.
-     */
-    interface CfDashboard {
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-    }
-    /**
-     * One card of a dashboard. It holds a title, a line that says how fresh the data is and where it comes from, the one
-     * message of the card (the conclusion to take from it), the body, and an optional link to the full report. The body is
-     * the content between the tags: a table, bars, stat blocks, or a chart. The `span` says how many of the 12 columns the
-     * card takes from the default range up.
-     */
-    interface CfDashboardCard {
-        /**
-          * How many columns of figures the card holds: 1 or 2.
-          * @default 1
-         */
-        "columns": number;
-        /**
-          * A line under the title that says when the data was updated and where it comes from.
-          * @default ''
-         */
-        "freshness": string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel": number;
-        /**
-          * The address of the link to the full report.
-          * @default '#'
-         */
-        "linkHref": string;
-        /**
-          * The text of the link to the full report. Without it no link is shown.
-          * @default ''
-         */
-        "linkLabel": string;
-        /**
-          * The conclusion of the card in 1 sentence, with a figure.
-          * @default ''
-         */
-        "message": string;
-        /**
-          * How many of the 12 columns of the page the card spans: 4, 6, 8, or 12.
-          * @default '12'
-         */
-        "span": '4' | '6' | '8' | '12';
     }
     /**
      * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
@@ -4222,41 +3789,6 @@ export namespace Components {
         "iconName": string;
     }
     /**
-     * Asks "Was this page helpful?" with Yes and No buttons, then collects an optional comment. It fires `cf-feedback` and
-     * shows a thank-you message. It does not send anything itself.
-     * @fires cf-feedback - When the user sends feedback. `detail` is `{ helpful: boolean, comment: string }`.
-     */
-    interface CfFeedbackWidget {
-        /**
-          * The answer that was chosen: yes or no.
-          * @default ''
-         */
-        "answer": '' | 'yes' | 'no';
-        /**
-          * Which answers lead to a comment field: no, both, or none.
-          * @default 'no'
-         */
-        "commentOn": 'no' | 'both' | 'none';
-        /**
-          * The most characters the comment accepts.
-          * @default 500
-         */
-        "maxlength": number;
-        /**
-          * The question the widget asks. Without it, the text `pageHelpful` of the language of the page: "Was this page helpful?" in English.
-         */
-        "question"?: string;
-        /**
-          * Returns the widget to its first state, for a new page.
-         */
-        "reset": () => Promise<void>;
-        /**
-          * The step of the widget: initial, comment, or sent.
-          * @default 'initial'
-         */
-        "state": 'initial' | 'comment' | 'sent';
-    }
-    /**
      * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
      * error are attributes. The fields are the content between the tags. A native `fieldset` in a shadow root does not
      * group the controls that a page puts between the tags, so this element is a group named by the legend, and the
@@ -5333,62 +4865,6 @@ export namespace Components {
           * @default false
          */
         "sticky": boolean;
-    }
-    /**
-     * Incident communication tells users about an incident from first notice to resolution: what is affected, what they
-     * should do now, and when the next update comes. The title, the eyebrow, the stage word, the action text, and the
-     * next update time are attributes. The `stage` attribute is `Investigating`, `Identified`, `Monitoring`, or
-     * `Resolved`, and the element picks the pill tone. The updates are the `updates` property, an array of
-     * `{ stage, at, datetime, text }` with the newest first. The affected services are the `affected` property, an array
-     * of `{ name, status }` where status is `Operational`, `Degraded`, `Outage`, or `Maintenance`. Links, such as the
-     * link to the service status, go between the tags. The banner that every affected page shows is a separate `alert-banner`.
-     */
-    interface CfIncidentCommunication {
-        /**
-          * What users should do now. Shown only when set.
-          * @default ''
-         */
-        "action": string;
-        /**
-          * The services affected, each with a name and a status.
-          * @default []
-         */
-        "affected": AffectedService[];
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel": number;
-        /**
-          * The time of the next update, as the text to show.
-          * @default ''
-         */
-        "nextUpdate": string;
-        /**
-          * The time of the next update in a form a program can read.
-          * @default ''
-         */
-        "nextUpdateDatetime": string;
-        /**
-          * The stage of the incident: Investigating, Identified, Monitoring, or Resolved.
-          * @default ''
-         */
-        "stage": '' | 'Investigating' | 'Identified' | 'Monitoring' | 'Resolved';
-        /**
-          * The updates, newest first, each with a stage, a time, and a text.
-          * @default []
-         */
-        "updates": IncidentUpdate[];
     }
     /**
      * Inline edit shows one value and lets a user change it where it is shown. The value, the field name, and the row name
@@ -6565,8 +6041,9 @@ export namespace Components {
      * shows the current step with its Back button, the step indicator, the progress bar, and the Continue button, and it
      * moves between the steps, the review page, and the saved page. The page keeps the answers and checks them: it listens
      * for `cf-continue`, shows errors with the `errors` property, and cancels the event to stay on the step. The review page
-     * is a `cf-check-your-answers` in the `review` slot. The `view` says which page shows: `step`, `review`, `saved`, or
-     * `done`.
+     * is the content of the `review` slot: the answers with a link to change each, and the button that submits. To open the
+     * step of an answer from there, the page sets `step`, `returning` and `view`. The `view` says which page shows: `step`,
+     * `review`, `saved`, or `done`.
      * @fires cf-continue - The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.
      * @fires cf-save - The reader chose the save button. Cancelable. The detail holds `step`.
      * @fires cf-step-change - The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
@@ -8105,7 +7582,7 @@ export namespace Components {
         "words": string[];
     }
     /**
-     * A map with true outlines, colored by value: the world by country, a country by state or province, with its largest cities. A click on a region opens the
+     * A map with true outlines, colored by value: the world by country, a country by state or province with its largest cities, or any other place that the page has a map of, such as a state by county. A click on a region opens the
      * map of that region, and a button leads back. The page loads the maps and gives them to the component in `maps`. Map files for every country are at
      * https://github.com/BlueRival/confection-geography: copy those you need into your own project.
      * @fires cf-point-focus - When a region becomes the active reading, by pointer or keyboard. detail: { index, id, name, value }.
@@ -8175,51 +7652,6 @@ export namespace Components {
           * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
          */
         "valueLabel"?: string;
-    }
-    /**
-     * A review decision is the screen where a reviewer reads a request and its evidence, records one decision with a reason,
-     * and submits it. The element lays the three parts out and draws the evidence list and the recorded result. The summary
-     * and the decision panel are content between the tags, and the page owns the flow: the choice, the reason, the checks,
-     * and the confirmation.
-     */
-    interface CfReviewDecision {
-        /**
-          * The heading above the decision. Without it, the text `decision` of the language of the page: "Decision" in English.
-         */
-        "decisionHeading"?: string;
-        /**
-          * The checks and documents the reviewer needs, each with a name, a detail, and a result (Passed, Needs attention, Failed, Attached, or Missing). Set as a property, not an attribute.
-          * @default []
-         */
-        "evidence": ReviewCheck[];
-        /**
-          * The heading above the evidence. Without it, the text `evidence` of the language of the page: "Evidence" in English.
-         */
-        "evidenceHeading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel": number;
-        /**
-          * The decision that was recorded: approved, returned, or rejected. When set, it replaces the decision panel.
-          * @default ''
-         */
-        "result": '' | 'approved' | 'returned' | 'rejected';
-        /**
-          * The heading of the recorded decision.
-          * @default ''
-         */
-        "resultHeading": string;
-        /**
-          * The paragraph under the heading of the recorded decision.
-          * @default ''
-         */
-        "resultText": string;
-        /**
-          * The heading above the summary of the request. Without it, the text `summary` of the language of the page: "Summary" in English.
-         */
-        "summaryHeading"?: string;
     }
     /**
      * One value of a whole as a ring that fills clockwise from the top, with the percent in the center and the name of
@@ -8797,114 +8229,6 @@ export namespace Components {
           * @default ''
          */
         "label": string;
-    }
-    /**
-     * The actions row at the end of a settings form: the Save and Cancel buttons, and a status line that says whether the
-     * form has unsaved changes or was saved. The buttons are the content between the tags. The status is an attribute and
-     * is announced politely.
-     */
-    interface CfSettingsActions {
-        /**
-          * Shows that the changes were saved. With `saved`, the status shows the check mark and the success color.
-          * @default false
-         */
-        "saved": boolean;
-        /**
-          * The status line beside the buttons, such as "Unsaved changes".
-          * @default ''
-         */
-        "status": string;
-    }
-    /**
-     * A setting with a title, a description, and an action at its end, such as "Archive this project" with its button. The
-     * title and the description are attributes. The action is the content between the tags.
-     */
-    interface CfSettingsRow {
-        /**
-          * The description of the setting, under its title.
-          * @default ''
-         */
-        "description": string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-    }
-    /**
-     * A settings screen groups the settings of one subject into sections, with a navigation of the sections beside them.
-     * The sections are `cf-settings-section` tags between the tags. The navigation is made from them: each section adds one
-     * link, with its `heading` as the label and its `icon`. Choosing a link scrolls to the section and moves focus to its
-     * heading. `group` names the section that is current.
-     * @fires cf-group-change - The reader chose a section in the navigation. The detail holds `group`.
-     */
-    interface CfSettingsScreen {
-        /**
-          * Makes the section named `name` current, scrolls to it, and moves focus to its heading.
-         */
-        "goTo": (name: string) => Promise<void>;
-        /**
-          * The name of the section that is shown.
-          * @default ''
-         */
-        "group": string;
-        /**
-          * The accessible name of the navigation of sections. Without it, the text `settingsGroups` of the language of the page: "Settings groups" in English.
-         */
-        "navLabel"?: string;
-    }
-    /**
-     * One section of a settings screen: a heading, a description, and the settings. The content between the tags is the
-     * settings: `cf-switch` tags (each saves at once), `cf-settings-row` tags (a setting with an action), or a `form` with
-     * its fields and a `cf-settings-actions` row at the end. The `name` is the id that the navigation links to. The
-     * `status` is a message announced politely, such as the result of a switch. An `irreversible` section marks the actions
-     * that cannot be undone with a warning border and a warning heading.
-     */
-    interface CfSettingsSection {
-        /**
-          * The paragraph under the heading of the section.
-          * @default ''
-         */
-        "description": string;
-        /**
-          * Moves focus to the heading of the section.
-         */
-        "focusHeading": () => Promise<void>;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel": number;
-        /**
-          * The icon of the section in the navigation.
-          * @default ''
-         */
-        "icon": string;
-        /**
-          * Marks a section of actions that cannot be undone.
-          * @default false
-         */
-        "irreversible": boolean;
-        /**
-          * The id of the section, which its link in the navigation points to.
-          * @default ''
-         */
-        "name": string;
-        /**
-          * Shows that the changes of the section were saved. With `saved`, the status shows the check mark and the success color.
-          * @default false
-         */
-        "saved": boolean;
-        /**
-          * The status line of the section, such as "Budget alerts saved.".
-          * @default ''
-         */
-        "status": string;
     }
     /**
      * The links for the pages of one section of an application. At the wide range it is a list of fixed width, or a rail
@@ -9486,95 +8810,6 @@ export namespace Components {
         "tone"?: StatusTone;
     }
     /**
-     * One notice of a `cf-status-page`: an active incident or a planned maintenance. It draws nothing itself: the page draws
-     * it in the section that its `kind` names. The `stage` is the word in the status pill, such as `Monitoring`. The `when`
-     * is the start time of an incident, or the time window of a maintenance, and `datetime` is its machine readable form.
-     */
-    interface CfStatusNotice {
-        /**
-          * The date and time in a form a program can read.
-          * @default ''
-         */
-        "datetime": string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The address the link opens.
-          * @default ''
-         */
-        "href": string;
-        /**
-          * The kind of notice: incident or maintenance.
-          * @default ''
-         */
-        "kind": '' | 'incident' | 'maintenance';
-        /**
-          * The word in the status of the notice, such as "Monitoring".
-          * @default ''
-         */
-        "stage": string;
-        /**
-          * The start of an incident or the window of a maintenance, as the text to show.
-          * @default ''
-         */
-        "when": string;
-    }
-    /**
-     * A status page is a public page for a service. It shows the overall status, the active incidents, the planned
-     * maintenance, the status of each service, and a history of the past 90 days. The overall status is computed from the
-     * `cf-status-service` tags: the most severe state of any service wins. The services are `cf-status-service` tags
-     * between the tags, and the incidents and the maintenance are `cf-status-notice` tags. The page sorts the notices
-     * into the two sections. The title is the `h1` of the page unless `heading-level` says otherwise. The sections are one
-     * level below it, and the notices two levels below it. The page does not draw the frame of the portal. Put it in a
-     * `cf-app-shell`.
-     */
-    interface CfStatusPage {
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * A line under the overall status.
-          * @default ''
-         */
-        "summary": string;
-    }
-    /**
-     * One service of a `cf-status-page`. It draws nothing itself: the page draws it as a list item with a status pill, and
-     * uses its state to compute the overall status. The state is `Operational`, `Degraded`, `Outage`, or `Maintenance`.
-     */
-    interface CfStatusService {
-        /**
-          * A short description of the service.
-          * @default ''
-         */
-        "description": string;
-        /**
-          * The name of the service.
-          * @default ''
-         */
-        "name": string;
-        /**
-          * The state of the service: Operational, Degraded, Outage, or Maintenance.
-          * @default ''
-         */
-        "state": '' | 'Operational' | 'Degraded' | 'Outage' | 'Maintenance';
-    }
-    /**
      * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
      * `data` is [{ date: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
      * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
@@ -9969,42 +9204,6 @@ export namespace Components {
           * @default 'neutral'
          */
         "variant": 'neutral' | 'brand';
-    }
-    /**
-     * A task list shows the tasks of one piece of work in numbered sections, with a status for each task, a count of the
-     * completed tasks, and a submit section that opens when every task is complete. A task that waits on other tasks is
-     * shown as Cannot start yet, with no link, until those tasks are completed.
-     * `sections` is [{ heading, tasks: [{ id, name, hint, status, needs, needsText }] }]. `status` is `Not started`,
-     * `In progress`, or `Completed`. `needs` lists the ids of the tasks that must be completed first, and `needsText` is the
-     * hint to show while they are not. The section headings and the submit heading are headings at `heading-level`.
-     * @fires cf-task-open - The user selected a task link. detail: { id }. The page shows the task.
-     * @fires cf-task-submit - The user selected the submit button, which is enabled when every task is complete.
-     */
-    interface CfTaskList {
-        /**
-          * Moves focus to the link of a task, for a page that returns to the list from the task.
-         */
-        "focusTask": (id: string) => Promise<void>;
-        /**
-          * The level of the headings, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel": number;
-        /**
-          * The numbered sections, each with a heading and its tasks.
-          * @default []
-         */
-        "sections": TaskSection[];
-        /**
-          * The heading of the submit section.
-          * @default ''
-         */
-        "submitHeading": string;
-        /**
-          * The text of the submit button. The submit section is drawn only when this is set.
-          * @default ''
-         */
-        "submitLabel": string;
     }
     /**
      * A single-line field for typed text, with its label, hint, and error message.
@@ -10894,10 +10093,6 @@ export interface CfAppHeaderCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfAppHeaderElement;
 }
-export interface CfApprovalFlowCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfApprovalFlowElement;
-}
 export interface CfAreaChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfAreaChartElement;
@@ -10933,18 +10128,6 @@ export interface CfCarouselCustomEvent<T> extends CustomEvent<T> {
 export interface CfChatMessageCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfChatMessageElement;
-}
-export interface CfCheckYourAnswersCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfCheckYourAnswersElement;
-}
-export interface CfCheckYourAnswersSectionCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfCheckYourAnswersSectionElement;
-}
-export interface CfChoroplethMapCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfChoroplethMapElement;
 }
 export interface CfClockFaceCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -11009,10 +10192,6 @@ export interface CfDropdownMenuCustomEvent<T> extends CustomEvent<T> {
 export interface CfEmptyStateCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfEmptyStateElement;
-}
-export interface CfFeedbackWidgetCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfFeedbackWidgetElement;
 }
 export interface CfFilterBarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -11166,10 +10345,6 @@ export interface CfSearchResultsPageCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfSearchResultsPageElement;
 }
-export interface CfSettingsScreenCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfSettingsScreenElement;
-}
 export interface CfSideNavigationCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfSideNavigationElement;
@@ -11198,10 +10373,6 @@ export interface CfTagCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfTagElement;
 }
-export interface CfTaskListCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfTaskListElement;
-}
 export interface CfTimePickerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfTimePickerElement;
@@ -11223,31 +10394,6 @@ export interface CfWaterfallChartCustomEvent<T> extends CustomEvent<T> {
     target: HTMLCfWaterfallChartElement;
 }
 declare global {
-    /**
-     * An access explainer page tells a reader who can use a system, what each level allows, and how to ask for access. The
-     * eyebrow, the title, the summary, and the date the rules were last reviewed are attributes. The sections are
-     * `cf-access-explainer-section` tags between the tags: the page draws each one with its heading, and builds the "On this
-     * page" list from their headings when `show-contents` is set. The breadcrumb and the Request access button have their
-     * own slots. The title is the `h1` of the page unless `heading-level` says otherwise, and the section headings are one
-     * level below it. The page does not draw the frame of the portal. Put it in a `cf-app-shell`.
-     */
-    interface HTMLCfAccessExplainerPageElement extends Components.CfAccessExplainerPage, HTMLStencilElement {
-    }
-    var HTMLCfAccessExplainerPageElement: {
-        prototype: HTMLCfAccessExplainerPageElement;
-        new (): HTMLCfAccessExplainerPageElement;
-    };
-    /**
-     * One section of a `cf-access-explainer-page`. It draws nothing itself: the page draws it with its heading. The
-     * heading is the `heading` attribute, and the body is the content between the tags: a table, a list, notices, or text.
-     * The body keeps to the reading measure. Set `wide` for a body that needs the full width of the column, such as a table.
-     */
-    interface HTMLCfAccessExplainerSectionElement extends Components.CfAccessExplainerSection, HTMLStencilElement {
-    }
-    var HTMLCfAccessExplainerSectionElement: {
-        prototype: HTMLCfAccessExplainerSectionElement;
-        new (): HTMLCfAccessExplainerSectionElement;
-    };
     /**
      * An accordion is a stack of `cf-accordion-item` sections that each open to show content.
      * @fires cf-toggle - An item opened or closed. Bubbles from the item. `detail.open` is the new state.
@@ -11383,50 +10529,6 @@ declare global {
     var HTMLCfAppShellElement: {
         prototype: HTMLCfAppShellElement;
         new (): HTMLCfAppShellElement;
-    };
-    interface HTMLCfApprovalFlowElementEventMap {
-        "cf-action": { action: string };
-        "cf-state-change": {
-    state: ApprovalState;
-    previous: ApprovalState;
-    action: string;
-  };
-    }
-    /**
-     * An approval flow shows a request moving from submission through review to a decision, with its status, who acts
-     * next, and by when. The element owns the state of the request: `state` sets the status pill, the marker of each stage,
-     * the next-step panel, and the actions of the requester. The stages are `cf-approval-stage` tags between the tags, with
-     * the stage name and the detail line as attributes. The request number, the next step, and the activity heading are
-     * attributes, and the activity list is the `events` property: [{ date, text }]. The content between the tags is a
-     * summary beside the flow, such as the request details.
-     * The element changes its own state when the requester acts, asks for confirmation before it withdraws a request,
-     * announces the new state in a polite status region, and tells the page what happened with events.
-     * @fires cf-action - The requester selected an action. `detail.action` is `submit`, `delete`, `withdraw`, `resubmit`, or `restart`.
-     * @fires cf-state-change - The element changed its own state after an action. `detail` is `{ state, previous, action }`.
-     */
-    interface HTMLCfApprovalFlowElement extends Components.CfApprovalFlow, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfApprovalFlowElementEventMap>(type: K, listener: (this: HTMLCfApprovalFlowElement, ev: CfApprovalFlowCustomEvent<HTMLCfApprovalFlowElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfApprovalFlowElementEventMap>(type: K, listener: (this: HTMLCfApprovalFlowElement, ev: CfApprovalFlowCustomEvent<HTMLCfApprovalFlowElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfApprovalFlowElement: {
-        prototype: HTMLCfApprovalFlowElement;
-        new (): HTMLCfApprovalFlowElement;
-    };
-    /**
-     * One stage of a `cf-approval-flow`. It draws nothing itself: the flow draws it in the tracker, with the marker that
-     * the state of the flow gives it. The flow has 4 stages in this order: Request, Review, Decision, and Notification.
-     */
-    interface HTMLCfApprovalStageElement extends Components.CfApprovalStage, HTMLStencilElement {
-    }
-    var HTMLCfApprovalStageElement: {
-        prototype: HTMLCfApprovalStageElement;
-        new (): HTMLCfApprovalStageElement;
     };
     interface HTMLCfAreaChartElementEventMap {
         "cf-point-focus": {
@@ -11846,67 +10948,6 @@ declare global {
         prototype: HTMLCfChatMessageElement;
         new (): HTMLCfChatMessageElement;
     };
-    interface HTMLCfCheckYourAnswersElementEventMap {
-        "cf-back": void;
-        "cf-submit": void;
-    }
-    /**
-     * Check your answers shows every answer the reader gave, grouped in sections, with a way to change each one before the
-     * reader submits. The sections are `cf-check-your-answers-section` tags between the tags, and each section holds
-     * `cf-check-your-answers-row` tags. The tag draws the heading, the Back button, the declaration with its error, and the
-     * Submit button. It owns the declaration: Submit without the box selected shows the error and fires nothing, and
-     * `cf-submit` fires only when the reader may submit.
-     * @fires cf-back - The reader chose Back.
-     * @fires cf-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
-     * @fires cf-submit - The reader chose Submit with the declaration selected, and the tag is not `busy`.
-     */
-    interface HTMLCfCheckYourAnswersElement extends Components.CfCheckYourAnswers, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfCheckYourAnswersElementEventMap>(type: K, listener: (this: HTMLCfCheckYourAnswersElement, ev: CfCheckYourAnswersCustomEvent<HTMLCfCheckYourAnswersElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfCheckYourAnswersElementEventMap>(type: K, listener: (this: HTMLCfCheckYourAnswersElement, ev: CfCheckYourAnswersCustomEvent<HTMLCfCheckYourAnswersElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfCheckYourAnswersElement: {
-        prototype: HTMLCfCheckYourAnswersElement;
-        new (): HTMLCfCheckYourAnswersElement;
-    };
-    /**
-     * One question and its answer in a `cf-check-your-answers-section`. It draws nothing itself: the section draws it. The
-     * `label` is the question in 1 to 4 words, the `value` is the answer in the words the reader chose, and the `name` names
-     * the field that holds the answer, so the page can open it. An empty `value` shows "Not provided" and an Add link.
-     */
-    interface HTMLCfCheckYourAnswersRowElement extends Components.CfCheckYourAnswersRow, HTMLStencilElement {
-    }
-    var HTMLCfCheckYourAnswersRowElement: {
-        prototype: HTMLCfCheckYourAnswersRowElement;
-        new (): HTMLCfCheckYourAnswersRowElement;
-    };
-    interface HTMLCfCheckYourAnswersSectionElementEventMap {
-        "cf-change": { name: string; href: string };
-    }
-    /**
-     * One group of answers in `cf-check-your-answers`, such as the answers of one step. It holds a heading and the
-     * `cf-check-your-answers-row` tags between the tags, and draws them as a list of terms and answers.
-     * @fires cf-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
-     */
-    interface HTMLCfCheckYourAnswersSectionElement extends Components.CfCheckYourAnswersSection, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfCheckYourAnswersSectionElementEventMap>(type: K, listener: (this: HTMLCfCheckYourAnswersSectionElement, ev: CfCheckYourAnswersSectionCustomEvent<HTMLCfCheckYourAnswersSectionElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfCheckYourAnswersSectionElementEventMap>(type: K, listener: (this: HTMLCfCheckYourAnswersSectionElement, ev: CfCheckYourAnswersSectionCustomEvent<HTMLCfCheckYourAnswersSectionElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfCheckYourAnswersSectionElement: {
-        prototype: HTMLCfCheckYourAnswersSectionElement;
-        new (): HTMLCfCheckYourAnswersSectionElement;
-    };
     /**
      * One option that is turned on or off, with its label to the right and an optional hint under the label. It submits
      * its value when it is checked.
@@ -11930,33 +10971,6 @@ declare global {
     var HTMLCfCheckboxGroupElement: {
         prototype: HTMLCfCheckboxGroupElement;
         new (): HTMLCfCheckboxGroupElement;
-    };
-    interface HTMLCfChoroplethMapElementEventMap {
-        "cf-point-focus": {
-    index: number;
-    state: string;
-    value: number | null | undefined;
-  };
-    }
-    /**
-     * A tile map of the 50 US states: one equal square tile for each state, placed on a grid that approximates its
-     * position, and colored by value on a sequential scale. `data` is [{ state, value }] with the state's full name. A
-     * state with no entry or a `null` value shows as "No data". It is not a boundary map.
-     * @fires cf-point-focus - When a state becomes the active reading, by pointer or keyboard. detail: { index, state, value }.
-     */
-    interface HTMLCfChoroplethMapElement extends Components.CfChoroplethMap, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfChoroplethMapElementEventMap>(type: K, listener: (this: HTMLCfChoroplethMapElement, ev: CfChoroplethMapCustomEvent<HTMLCfChoroplethMapElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfChoroplethMapElementEventMap>(type: K, listener: (this: HTMLCfChoroplethMapElement, ev: CfChoroplethMapCustomEvent<HTMLCfChoroplethMapElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfChoroplethMapElement: {
-        prototype: HTMLCfChoroplethMapElement;
-        new (): HTMLCfChoroplethMapElement;
     };
     interface HTMLCfClockFaceElementEventMap {
         "cf-select": ClockFaceSelectDetail;
@@ -12181,20 +11195,6 @@ declare global {
         new (): HTMLCfConfirmationDialogElement;
     };
     /**
-     * A confirmation page tells the user that a task is done, gives the reference number, and says what happens next. The
-     * title, the reference, and the email address are attributes. The steps that follow are the content between the tags,
-     * normally a `cf-ordered-list`. The links onward are the `links` property: [{ label, href }]. The title is the `h1` of
-     * the page unless `heading-level` says otherwise. The page is a whole page: it draws its own `main` landmark and a skip
-     * link, and the frame is the content of the `banner`, `header`, and `footer` slots. A region with no content is not
-     * drawn.
-     */
-    interface HTMLCfConfirmationPageElement extends Components.CfConfirmationPage, HTMLStencilElement {
-    }
-    var HTMLCfConfirmationPageElement: {
-        prototype: HTMLCfConfirmationPageElement;
-        new (): HTMLCfConfirmationPageElement;
-    };
-    /**
      * A connector joins two elements of a drawing by their ids: `from` and `to`. An end can be any element, such as a node, a card or a group. The connector finds its
      * path by itself. It bends around every other element that a connector beside it joins, and it is drawn again when an end moves or changes its size.
      * Put the connectors beside the elements they join, in one parent. The nearest box around them that has a `position` is the area they are drawn in.
@@ -12268,30 +11268,6 @@ declare global {
     var HTMLCfCreateResourceFlowElement: {
         prototype: HTMLCfCreateResourceFlowElement;
         new (): HTMLCfCreateResourceFlowElement;
-    };
-    /**
-     * A dashboard shows the state of a service in one screen: a page header with its controls, a strip of key figures, and
-     * a grid of cards. The title and the eyebrow are attributes. The cards are `cf-dashboard-card` tags between the tags.
-     * The controls (such as a period filter) are the content of the `controls` slot, and the key figures are the content of
-     * the `metrics` slot, normally a `cf-metric-strip`.
-     */
-    interface HTMLCfDashboardElement extends Components.CfDashboard, HTMLStencilElement {
-    }
-    var HTMLCfDashboardElement: {
-        prototype: HTMLCfDashboardElement;
-        new (): HTMLCfDashboardElement;
-    };
-    /**
-     * One card of a dashboard. It holds a title, a line that says how fresh the data is and where it comes from, the one
-     * message of the card (the conclusion to take from it), the body, and an optional link to the full report. The body is
-     * the content between the tags: a table, bars, stat blocks, or a chart. The `span` says how many of the 12 columns the
-     * card takes from the default range up.
-     */
-    interface HTMLCfDashboardCardElement extends Components.CfDashboardCard, HTMLStencilElement {
-    }
-    var HTMLCfDashboardCardElement: {
-        prototype: HTMLCfDashboardCardElement;
-        new (): HTMLCfDashboardCardElement;
     };
     interface HTMLCfDataTableElementEventMap {
         "cf-selection-change": {
@@ -12650,31 +11626,6 @@ declare global {
     var HTMLCfErrorPageHelpItemElement: {
         prototype: HTMLCfErrorPageHelpItemElement;
         new (): HTMLCfErrorPageHelpItemElement;
-    };
-    interface HTMLCfFeedbackWidgetElementEventMap {
-        "cf-feedback": {
-    helpful: boolean;
-    comment: string;
-  };
-    }
-    /**
-     * Asks "Was this page helpful?" with Yes and No buttons, then collects an optional comment. It fires `cf-feedback` and
-     * shows a thank-you message. It does not send anything itself.
-     * @fires cf-feedback - When the user sends feedback. `detail` is `{ helpful: boolean, comment: string }`.
-     */
-    interface HTMLCfFeedbackWidgetElement extends Components.CfFeedbackWidget, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfFeedbackWidgetElementEventMap>(type: K, listener: (this: HTMLCfFeedbackWidgetElement, ev: CfFeedbackWidgetCustomEvent<HTMLCfFeedbackWidgetElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfFeedbackWidgetElementEventMap>(type: K, listener: (this: HTMLCfFeedbackWidgetElement, ev: CfFeedbackWidgetCustomEvent<HTMLCfFeedbackWidgetElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfFeedbackWidgetElement: {
-        prototype: HTMLCfFeedbackWidgetElement;
-        new (): HTMLCfFeedbackWidgetElement;
     };
     /**
      * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
@@ -13127,21 +12078,6 @@ declare global {
     var HTMLCfInPageNavigationElement: {
         prototype: HTMLCfInPageNavigationElement;
         new (): HTMLCfInPageNavigationElement;
-    };
-    /**
-     * Incident communication tells users about an incident from first notice to resolution: what is affected, what they
-     * should do now, and when the next update comes. The title, the eyebrow, the stage word, the action text, and the
-     * next update time are attributes. The `stage` attribute is `Investigating`, `Identified`, `Monitoring`, or
-     * `Resolved`, and the element picks the pill tone. The updates are the `updates` property, an array of
-     * `{ stage, at, datetime, text }` with the newest first. The affected services are the `affected` property, an array
-     * of `{ name, status }` where status is `Operational`, `Degraded`, `Outage`, or `Maintenance`. Links, such as the
-     * link to the service status, go between the tags. The banner that every affected page shows is a separate `alert-banner`.
-     */
-    interface HTMLCfIncidentCommunicationElement extends Components.CfIncidentCommunication, HTMLStencilElement {
-    }
-    var HTMLCfIncidentCommunicationElement: {
-        prototype: HTMLCfIncidentCommunicationElement;
-        new (): HTMLCfIncidentCommunicationElement;
     };
     interface HTMLCfInlineEditElementEventMap {
         "cf-save": { value: string };
@@ -13625,8 +12561,9 @@ declare global {
      * shows the current step with its Back button, the step indicator, the progress bar, and the Continue button, and it
      * moves between the steps, the review page, and the saved page. The page keeps the answers and checks them: it listens
      * for `cf-continue`, shows errors with the `errors` property, and cancels the event to stay on the step. The review page
-     * is a `cf-check-your-answers` in the `review` slot. The `view` says which page shows: `step`, `review`, `saved`, or
-     * `done`.
+     * is the content of the `review` slot: the answers with a link to change each, and the button that submits. To open the
+     * step of an answer from there, the page sets `step`, `returning` and `view`. The `view` says which page shows: `step`,
+     * `review`, `saved`, or `done`.
      * @fires cf-continue - The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.
      * @fires cf-save - The reader chose the save button. Cancelable. The detail holds `step`.
      * @fires cf-step-change - The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
@@ -14147,7 +13084,7 @@ declare global {
         "cf-region-open": OpenedRegion;
     }
     /**
-     * A map with true outlines, colored by value: the world by country, a country by state or province, with its largest cities. A click on a region opens the
+     * A map with true outlines, colored by value: the world by country, a country by state or province with its largest cities, or any other place that the page has a map of, such as a state by county. A click on a region opens the
      * map of that region, and a button leads back. The page loads the maps and gives them to the component in `maps`. Map files for every country are at
      * https://github.com/BlueRival/confection-geography: copy those you need into your own project.
      * @fires cf-point-focus - When a region becomes the active reading, by pointer or keyboard. detail: { index, id, name, value }.
@@ -14166,18 +13103,6 @@ declare global {
     var HTMLCfRegionMapElement: {
         prototype: HTMLCfRegionMapElement;
         new (): HTMLCfRegionMapElement;
-    };
-    /**
-     * A review decision is the screen where a reviewer reads a request and its evidence, records one decision with a reason,
-     * and submits it. The element lays the three parts out and draws the evidence list and the recorded result. The summary
-     * and the decision panel are content between the tags, and the page owns the flow: the choice, the reason, the checks,
-     * and the confirmation.
-     */
-    interface HTMLCfReviewDecisionElement extends Components.CfReviewDecision, HTMLStencilElement {
-    }
-    var HTMLCfReviewDecisionElement: {
-        prototype: HTMLCfReviewDecisionElement;
-        new (): HTMLCfReviewDecisionElement;
     };
     /**
      * One value of a whole as a ring that fills clockwise from the top, with the percent in the center and the name of
@@ -14367,64 +13292,6 @@ declare global {
     var HTMLCfSequenceDiagramElement: {
         prototype: HTMLCfSequenceDiagramElement;
         new (): HTMLCfSequenceDiagramElement;
-    };
-    /**
-     * The actions row at the end of a settings form: the Save and Cancel buttons, and a status line that says whether the
-     * form has unsaved changes or was saved. The buttons are the content between the tags. The status is an attribute and
-     * is announced politely.
-     */
-    interface HTMLCfSettingsActionsElement extends Components.CfSettingsActions, HTMLStencilElement {
-    }
-    var HTMLCfSettingsActionsElement: {
-        prototype: HTMLCfSettingsActionsElement;
-        new (): HTMLCfSettingsActionsElement;
-    };
-    /**
-     * A setting with a title, a description, and an action at its end, such as "Archive this project" with its button. The
-     * title and the description are attributes. The action is the content between the tags.
-     */
-    interface HTMLCfSettingsRowElement extends Components.CfSettingsRow, HTMLStencilElement {
-    }
-    var HTMLCfSettingsRowElement: {
-        prototype: HTMLCfSettingsRowElement;
-        new (): HTMLCfSettingsRowElement;
-    };
-    interface HTMLCfSettingsScreenElementEventMap {
-        "cf-group-change": { group: string };
-    }
-    /**
-     * A settings screen groups the settings of one subject into sections, with a navigation of the sections beside them.
-     * The sections are `cf-settings-section` tags between the tags. The navigation is made from them: each section adds one
-     * link, with its `heading` as the label and its `icon`. Choosing a link scrolls to the section and moves focus to its
-     * heading. `group` names the section that is current.
-     * @fires cf-group-change - The reader chose a section in the navigation. The detail holds `group`.
-     */
-    interface HTMLCfSettingsScreenElement extends Components.CfSettingsScreen, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfSettingsScreenElementEventMap>(type: K, listener: (this: HTMLCfSettingsScreenElement, ev: CfSettingsScreenCustomEvent<HTMLCfSettingsScreenElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfSettingsScreenElementEventMap>(type: K, listener: (this: HTMLCfSettingsScreenElement, ev: CfSettingsScreenCustomEvent<HTMLCfSettingsScreenElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfSettingsScreenElement: {
-        prototype: HTMLCfSettingsScreenElement;
-        new (): HTMLCfSettingsScreenElement;
-    };
-    /**
-     * One section of a settings screen: a heading, a description, and the settings. The content between the tags is the
-     * settings: `cf-switch` tags (each saves at once), `cf-settings-row` tags (a setting with an action), or a `form` with
-     * its fields and a `cf-settings-actions` row at the end. The `name` is the id that the navigation links to. The
-     * `status` is a message announced politely, such as the result of a switch. An `irreversible` section marks the actions
-     * that cannot be undone with a warning border and a warning heading.
-     */
-    interface HTMLCfSettingsSectionElement extends Components.CfSettingsSection, HTMLStencilElement {
-    }
-    var HTMLCfSettingsSectionElement: {
-        prototype: HTMLCfSettingsSectionElement;
-        new (): HTMLCfSettingsSectionElement;
     };
     interface HTMLCfSideNavigationElementEventMap {
         "cf-toggle": { open: boolean; label?: string };
@@ -14631,42 +13498,6 @@ declare global {
         prototype: HTMLCfStatusElement;
         new (): HTMLCfStatusElement;
     };
-    /**
-     * One notice of a `cf-status-page`: an active incident or a planned maintenance. It draws nothing itself: the page draws
-     * it in the section that its `kind` names. The `stage` is the word in the status pill, such as `Monitoring`. The `when`
-     * is the start time of an incident, or the time window of a maintenance, and `datetime` is its machine readable form.
-     */
-    interface HTMLCfStatusNoticeElement extends Components.CfStatusNotice, HTMLStencilElement {
-    }
-    var HTMLCfStatusNoticeElement: {
-        prototype: HTMLCfStatusNoticeElement;
-        new (): HTMLCfStatusNoticeElement;
-    };
-    /**
-     * A status page is a public page for a service. It shows the overall status, the active incidents, the planned
-     * maintenance, the status of each service, and a history of the past 90 days. The overall status is computed from the
-     * `cf-status-service` tags: the most severe state of any service wins. The services are `cf-status-service` tags
-     * between the tags, and the incidents and the maintenance are `cf-status-notice` tags. The page sorts the notices
-     * into the two sections. The title is the `h1` of the page unless `heading-level` says otherwise. The sections are one
-     * level below it, and the notices two levels below it. The page does not draw the frame of the portal. Put it in a
-     * `cf-app-shell`.
-     */
-    interface HTMLCfStatusPageElement extends Components.CfStatusPage, HTMLStencilElement {
-    }
-    var HTMLCfStatusPageElement: {
-        prototype: HTMLCfStatusPageElement;
-        new (): HTMLCfStatusPageElement;
-    };
-    /**
-     * One service of a `cf-status-page`. It draws nothing itself: the page draws it as a list item with a status pill, and
-     * uses its state to compute the overall status. The state is `Operational`, `Degraded`, `Outage`, or `Maintenance`.
-     */
-    interface HTMLCfStatusServiceElement extends Components.CfStatusService, HTMLStencilElement {
-    }
-    var HTMLCfStatusServiceElement: {
-        prototype: HTMLCfStatusServiceElement;
-        new (): HTMLCfStatusServiceElement;
-    };
     interface HTMLCfStatusStripElementEventMap {
         "cf-point-focus": RowFocus;
     }
@@ -14808,34 +13639,6 @@ declare global {
     var HTMLCfTagElement: {
         prototype: HTMLCfTagElement;
         new (): HTMLCfTagElement;
-    };
-    interface HTMLCfTaskListElementEventMap {
-        "cf-task-open": { id: string };
-        "cf-task-submit": void;
-    }
-    /**
-     * A task list shows the tasks of one piece of work in numbered sections, with a status for each task, a count of the
-     * completed tasks, and a submit section that opens when every task is complete. A task that waits on other tasks is
-     * shown as Cannot start yet, with no link, until those tasks are completed.
-     * `sections` is [{ heading, tasks: [{ id, name, hint, status, needs, needsText }] }]. `status` is `Not started`,
-     * `In progress`, or `Completed`. `needs` lists the ids of the tasks that must be completed first, and `needsText` is the
-     * hint to show while they are not. The section headings and the submit heading are headings at `heading-level`.
-     * @fires cf-task-open - The user selected a task link. detail: { id }. The page shows the task.
-     * @fires cf-task-submit - The user selected the submit button, which is enabled when every task is complete.
-     */
-    interface HTMLCfTaskListElement extends Components.CfTaskList, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfTaskListElementEventMap>(type: K, listener: (this: HTMLCfTaskListElement, ev: CfTaskListCustomEvent<HTMLCfTaskListElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfTaskListElementEventMap>(type: K, listener: (this: HTMLCfTaskListElement, ev: CfTaskListCustomEvent<HTMLCfTaskListElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfTaskListElement: {
-        prototype: HTMLCfTaskListElement;
-        new (): HTMLCfTaskListElement;
     };
     /**
      * A single-line field for typed text, with its label, hint, and error message.
@@ -15087,8 +13890,6 @@ declare global {
         new (): HTMLCfWaterfallChartElement;
     };
     interface HTMLElementTagNameMap {
-        "cf-access-explainer-page": HTMLCfAccessExplainerPageElement;
-        "cf-access-explainer-section": HTMLCfAccessExplainerSectionElement;
         "cf-accordion": HTMLCfAccordionElement;
         "cf-accordion-item": HTMLCfAccordionItemElement;
         "cf-activity-item": HTMLCfActivityItemElement;
@@ -15097,8 +13898,6 @@ declare global {
         "cf-app-footer": HTMLCfAppFooterElement;
         "cf-app-header": HTMLCfAppHeaderElement;
         "cf-app-shell": HTMLCfAppShellElement;
-        "cf-approval-flow": HTMLCfApprovalFlowElement;
-        "cf-approval-stage": HTMLCfApprovalStageElement;
         "cf-area-chart": HTMLCfAreaChartElement;
         "cf-aspect-ratio": HTMLCfAspectRatioElement;
         "cf-avatar": HTMLCfAvatarElement;
@@ -15125,12 +13924,8 @@ declare global {
         "cf-chart-page-item": HTMLCfChartPageItemElement;
         "cf-chat": HTMLCfChatElement;
         "cf-chat-message": HTMLCfChatMessageElement;
-        "cf-check-your-answers": HTMLCfCheckYourAnswersElement;
-        "cf-check-your-answers-row": HTMLCfCheckYourAnswersRowElement;
-        "cf-check-your-answers-section": HTMLCfCheckYourAnswersSectionElement;
         "cf-checkbox": HTMLCfCheckboxElement;
         "cf-checkbox-group": HTMLCfCheckboxGroupElement;
-        "cf-choropleth-map": HTMLCfChoroplethMapElement;
         "cf-clock-face": HTMLCfClockFaceElement;
         "cf-code-block": HTMLCfCodeBlockElement;
         "cf-color-picker": HTMLCfColorPickerElement;
@@ -15141,12 +13936,9 @@ declare global {
         "cf-command-palette": HTMLCfCommandPaletteElement;
         "cf-confidence-indicator": HTMLCfConfidenceIndicatorElement;
         "cf-confirmation-dialog": HTMLCfConfirmationDialogElement;
-        "cf-confirmation-page": HTMLCfConfirmationPageElement;
         "cf-connector": HTMLCfConnectorElement;
         "cf-context-menu": HTMLCfContextMenuElement;
         "cf-create-resource-flow": HTMLCfCreateResourceFlowElement;
-        "cf-dashboard": HTMLCfDashboardElement;
-        "cf-dashboard-card": HTMLCfDashboardCardElement;
         "cf-data-table": HTMLCfDataTableElement;
         "cf-date-picker": HTMLCfDatePickerElement;
         "cf-date-range-picker": HTMLCfDateRangePickerElement;
@@ -15167,7 +13959,6 @@ declare global {
         "cf-empty-state": HTMLCfEmptyStateElement;
         "cf-error-page": HTMLCfErrorPageElement;
         "cf-error-page-help-item": HTMLCfErrorPageHelpItemElement;
-        "cf-feedback-widget": HTMLCfFeedbackWidgetElement;
         "cf-fieldset": HTMLCfFieldsetElement;
         "cf-figure-and-caption": HTMLCfFigureAndCaptionElement;
         "cf-file-upload": HTMLCfFileUploadElement;
@@ -15192,7 +13983,6 @@ declare global {
         "cf-image": HTMLCfImageElement;
         "cf-image-gallery": HTMLCfImageGalleryElement;
         "cf-in-page-navigation": HTMLCfInPageNavigationElement;
-        "cf-incident-communication": HTMLCfIncidentCommunicationElement;
         "cf-inline-edit": HTMLCfInlineEditElement;
         "cf-inline-message": HTMLCfInlineMessageElement;
         "cf-key-value-list": HTMLCfKeyValueListElement;
@@ -15250,7 +14040,6 @@ declare global {
         "cf-ranked-bar-list": HTMLCfRankedBarListElement;
         "cf-rating-input": HTMLCfRatingInputElement;
         "cf-region-map": HTMLCfRegionMapElement;
-        "cf-review-decision": HTMLCfReviewDecisionElement;
         "cf-ring-progress": HTMLCfRingProgressElement;
         "cf-scatter-plot": HTMLCfScatterPlotElement;
         "cf-scroll-wrapper": HTMLCfScrollWrapperElement;
@@ -15263,10 +14052,6 @@ declare global {
         "cf-section-landing-page": HTMLCfSectionLandingPageElement;
         "cf-select": HTMLCfSelectElement;
         "cf-sequence-diagram": HTMLCfSequenceDiagramElement;
-        "cf-settings-actions": HTMLCfSettingsActionsElement;
-        "cf-settings-row": HTMLCfSettingsRowElement;
-        "cf-settings-screen": HTMLCfSettingsScreenElement;
-        "cf-settings-section": HTMLCfSettingsSectionElement;
         "cf-side-navigation": HTMLCfSideNavigationElement;
         "cf-sign-in-page": HTMLCfSignInPageElement;
         "cf-signature-block": HTMLCfSignatureBlockElement;
@@ -15280,9 +14065,6 @@ declare global {
         "cf-splitter": HTMLCfSplitterElement;
         "cf-stat-block": HTMLCfStatBlockElement;
         "cf-status": HTMLCfStatusElement;
-        "cf-status-notice": HTMLCfStatusNoticeElement;
-        "cf-status-page": HTMLCfStatusPageElement;
-        "cf-status-service": HTMLCfStatusServiceElement;
         "cf-status-strip": HTMLCfStatusStripElement;
         "cf-stepper": HTMLCfStepperElement;
         "cf-stepper-step": HTMLCfStepperStepElement;
@@ -15292,7 +14074,6 @@ declare global {
         "cf-tabs": HTMLCfTabsElement;
         "cf-tabs-panel": HTMLCfTabsPanelElement;
         "cf-tag": HTMLCfTagElement;
-        "cf-task-list": HTMLCfTaskListElement;
         "cf-text-input": HTMLCfTextInputElement;
         "cf-textarea": HTMLCfTextareaElement;
         "cf-time-picker": HTMLCfTimePickerElement;
@@ -15311,63 +14092,6 @@ declare global {
     }
 }
 declare namespace LocalJSX {
-    /**
-     * An access explainer page tells a reader who can use a system, what each level allows, and how to ask for access. The
-     * eyebrow, the title, the summary, and the date the rules were last reviewed are attributes. The sections are
-     * `cf-access-explainer-section` tags between the tags: the page draws each one with its heading, and builds the "On this
-     * page" list from their headings when `show-contents` is set. The breadcrumb and the Request access button have their
-     * own slots. The title is the `h1` of the page unless `heading-level` says otherwise, and the section headings are one
-     * level below it. The page does not draw the frame of the portal. Put it in a `cf-app-shell`.
-     */
-    interface CfAccessExplainerPage {
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The date the rules were last reviewed, as the text to show.
-          * @default ''
-         */
-        "reviewed"?: string;
-        /**
-          * Shows the list of links to the sections of the page.
-          * @default false
-         */
-        "showContents"?: boolean;
-        /**
-          * One or two sentences under the title that say who can get access.
-          * @default ''
-         */
-        "summary"?: string;
-    }
-    /**
-     * One section of a `cf-access-explainer-page`. It draws nothing itself: the page draws it with its heading. The
-     * heading is the `heading` attribute, and the body is the content between the tags: a table, a list, notices, or text.
-     * The body keeps to the reading measure. Set `wide` for a body that needs the full width of the column, such as a table.
-     */
-    interface CfAccessExplainerSection {
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * Lets the section take the full width of the column, for a table.
-          * @default false
-         */
-        "wide"?: boolean;
-    }
     /**
      * An accordion is a stack of `cf-accordion-item` sections that each open to show content.
      * @fires cf-toggle - An item opened or closed. Bubbles from the item. `detail.open` is the new state.
@@ -15622,82 +14346,6 @@ declare namespace LocalJSX {
           * The text of the link that skips to the main content. Without it, the text `skipToContent` of the language of the page: "Skip to main content" in English.
          */
         "skipLabel"?: string;
-    }
-    /**
-     * An approval flow shows a request moving from submission through review to a decision, with its status, who acts
-     * next, and by when. The element owns the state of the request: `state` sets the status pill, the marker of each stage,
-     * the next-step panel, and the actions of the requester. The stages are `cf-approval-stage` tags between the tags, with
-     * the stage name and the detail line as attributes. The request number, the next step, and the activity heading are
-     * attributes, and the activity list is the `events` property: [{ date, text }]. The content between the tags is a
-     * summary beside the flow, such as the request details.
-     * The element changes its own state when the requester acts, asks for confirmation before it withdraws a request,
-     * announces the new state in a polite status region, and tells the page what happened with events.
-     * @fires cf-action - The requester selected an action. `detail.action` is `submit`, `delete`, `withdraw`, `resubmit`, or `restart`.
-     * @fires cf-state-change - The element changed its own state after an action. `detail` is `{ state, previous, action }`.
-     */
-    interface CfApprovalFlow {
-        /**
-          * The heading above the list of events. Without it, the text `activity` of the language of the page: "Activity" in English.
-         */
-        "activityHeading"?: string;
-        /**
-          * The events of the request, newest first, each with a date and a text.
-          * @default []
-         */
-        "events"?: ApprovalEvent[];
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel"?: number;
-        /**
-          * When the next step happens.
-          * @default ''
-         */
-        "nextWhen"?: string;
-        /**
-          * Who acts next.
-          * @default ''
-         */
-        "nextWho"?: string;
-        /**
-          * The number of the request.
-          * @default ''
-         */
-        "number"?: string;
-        /**
-          * The requester selected an action. `detail.action` is `submit`, `delete`, `withdraw`, `resubmit`, or `restart`.
-         */
-        "onCf-action"?: (event: CfApprovalFlowCustomEvent<{ action: string }>) => void;
-        /**
-          * The element changed its own state after an action. `detail` is `{ state, previous, action }`.
-         */
-        "onCf-state-change"?: (event: CfApprovalFlowCustomEvent<{
-    state: ApprovalState;
-    previous: ApprovalState;
-    action: string;
-  }>) => void;
-        /**
-          * The status of the request: Draft, Submitted, In review, Approved, Returned, or Rejected.
-          * @default 'Draft'
-         */
-        "state"?: ApprovalState;
-    }
-    /**
-     * One stage of a `cf-approval-flow`. It draws nothing itself: the flow draws it in the tracker, with the marker that
-     * the state of the flow gives it. The flow has 4 stages in this order: Request, Review, Decision, and Notification.
-     */
-    interface CfApprovalStage {
-        /**
-          * A line of detail under the name of the stage.
-          * @default ''
-         */
-        "detail"?: string;
-        /**
-          * The name of the stage.
-          * @default ''
-         */
-        "name"?: string;
     }
     /**
      * A chart that shows the size of a measure over time as a filled area. One series is one area from zero. Two or more series are parts of a total: each is a
@@ -16993,146 +15641,6 @@ declare namespace LocalJSX {
         "time"?: string;
     }
     /**
-     * Check your answers shows every answer the reader gave, grouped in sections, with a way to change each one before the
-     * reader submits. The sections are `cf-check-your-answers-section` tags between the tags, and each section holds
-     * `cf-check-your-answers-row` tags. The tag draws the heading, the Back button, the declaration with its error, and the
-     * Submit button. It owns the declaration: Submit without the box selected shows the error and fires nothing, and
-     * `cf-submit` fires only when the reader may submit.
-     * @fires cf-back - The reader chose Back.
-     * @fires cf-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
-     * @fires cf-submit - The reader chose Submit with the declaration selected, and the tag is not `busy`.
-     */
-    interface CfCheckYourAnswers {
-        /**
-          * The text of the link that goes back.
-          * @default ''
-         */
-        "backLabel"?: string;
-        /**
-          * Shows that an action is running and blocks a second one.
-          * @default false
-         */
-        "busy"?: boolean;
-        /**
-          * The error shown when the request is submitted without the declaration. Without it, the text `confirmRequestError` of the language of the page: "Select the box to confirm your request" in English.
-         */
-        "declarationError"?: string;
-        /**
-          * The label of the declaration checkbox. Without it no declaration is shown.
-          * @default ''
-         */
-        "declarationLabel"?: string;
-        /**
-          * Whether the declaration is checked.
-          * @default false
-         */
-        "declared"?: boolean;
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The reader chose Back.
-         */
-        "onCf-back"?: (event: CfCheckYourAnswersCustomEvent<void>) => void;
-        /**
-          * The reader chose Submit with the declaration selected, and the tag is not `busy`.
-         */
-        "onCf-submit"?: (event: CfCheckYourAnswersCustomEvent<void>) => void;
-        /**
-          * How much of the request is complete, as a percent from 0 to 100. A progress bar shows when it is above 0.
-          * @default 0
-         */
-        "progress"?: number;
-        /**
-          * The accessible name of the progress indicator. Without it, the text `progress` of the language of the page: "Progress" in English.
-         */
-        "progressLabel"?: string;
-        /**
-          * Shows the error of the declaration.
-          * @default false
-         */
-        "showError"?: boolean;
-        /**
-          * The text of the button that submits the request. Without it, the text `submitRequest` of the language of the page: "Submit request" in English.
-         */
-        "submitLabel"?: string;
-    }
-    /**
-     * One question and its answer in a `cf-check-your-answers-section`. It draws nothing itself: the section draws it. The
-     * `label` is the question in 1 to 4 words, the `value` is the answer in the words the reader chose, and the `name` names
-     * the field that holds the answer, so the page can open it. An empty `value` shows "Not provided" and an Add link.
-     */
-    interface CfCheckYourAnswersRow {
-        /**
-          * The text of the link shown when the answer is empty.
-          * @default ''
-         */
-        "addLabel"?: string;
-        /**
-          * The address the link of the row opens.
-          * @default ''
-         */
-        "changeHref"?: string;
-        /**
-          * The text of the link that changes the answer.
-          * @default ''
-         */
-        "changeLabel"?: string;
-        /**
-          * The text shown when there is nothing to show.
-          * @default ''
-         */
-        "emptyText"?: string;
-        /**
-          * The question, in 1 to 4 words.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The name of the field that holds the answer.
-          * @default ''
-         */
-        "name"?: string;
-        /**
-          * The answer, in the reader's words. An empty answer shows "Not provided".
-          * @default ''
-         */
-        "value"?: string;
-    }
-    /**
-     * One group of answers in `cf-check-your-answers`, such as the answers of one step. It holds a heading and the
-     * `cf-check-your-answers-row` tags between the tags, and draws them as a list of terms and answers.
-     * @fires cf-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
-     */
-    interface CfCheckYourAnswersSection {
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel"?: number;
-        /**
-          * The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
-         */
-        "onCf-change"?: (event: CfCheckYourAnswersSectionCustomEvent<{ name: string; href: string }>) => void;
-    }
-    /**
      * One option that is turned on or off, with its label to the right and an optional hint under the label. It submits
      * its value when it is checked.
      * @fires input - Native input event, when the checked state changes.
@@ -17274,66 +15782,6 @@ declare namespace LocalJSX {
           * @default []
          */
         "value"?: string[];
-    }
-    /**
-     * A tile map of the 50 US states: one equal square tile for each state, placed on a grid that approximates its
-     * position, and colored by value on a sequential scale. `data` is [{ state, value }] with the state's full name. A
-     * state with no entry or a `null` value shows as "No data". It is not a boundary map.
-     * @fires cf-point-focus - When a state becomes the active reading, by pointer or keyboard. detail: { index, state, value }.
-     */
-    interface CfChoroplethMap {
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data"?: ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable"?: boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * When a state becomes the active reading, by pointer or keyboard. detail: { index, state, value }.
-         */
-        "onCf-point-focus"?: (event: CfChoroplethMapCustomEvent<{
-    index: number;
-    state: string;
-    value: number | null | undefined;
-  }>) => void;
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary"?: string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
-        /**
-          * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
-         */
-        "valueLabel"?: string;
     }
     /**
      * A clock for choosing a time of day. The person chooses the hour on the dial, then the minute. The numbers are a
@@ -17938,49 +16386,6 @@ declare namespace LocalJSX {
         "variant"?: ConfirmationVariant;
     }
     /**
-     * A confirmation page tells the user that a task is done, gives the reference number, and says what happens next. The
-     * title, the reference, and the email address are attributes. The steps that follow are the content between the tags,
-     * normally a `cf-ordered-list`. The links onward are the `links` property: [{ label, href }]. The title is the `h1` of
-     * the page unless `heading-level` says otherwise. The page is a whole page: it draws its own `main` landmark and a skip
-     * link, and the frame is the content of the `banner`, `header`, and `footer` slots. A region with no content is not
-     * drawn.
-     */
-    interface CfConfirmationPage {
-        /**
-          * The address the confirmation was sent to. Without it the line is left out.
-          * @default ''
-         */
-        "email"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The links onward: [{ label, href }].
-          * @default []
-         */
-        "links"?: ConfirmationLink[];
-        /**
-          * The heading above the next steps. Without it, the text `whatHappensNext` of the language of the page: "What happens next" in English.
-         */
-        "nextHeading"?: string;
-        /**
-          * A reference the reader can quote, such as a request number.
-          * @default ''
-         */
-        "reference"?: string;
-        /**
-          * The word before the reference number. Without it, the text `request` of the language of the page: "Request" in English.
-         */
-        "referenceLabel"?: string;
-    }
-    /**
      * A connector joins two elements of a drawing by their ids: `from` and `to`. An end can be any element, such as a node, a card or a group. The connector finds its
      * path by itself. It bends around every other element that a connector beside it joins, and it is drawn again when an end moves or changes its size.
      * Put the connectors beside the elements they join, in one parent. The nearest box around them that has a `position` is the area they are drawn in.
@@ -18166,77 +16571,6 @@ declare namespace LocalJSX {
           * @default 'list'
          */
         "view"?: 'list' | 'form';
-    }
-    /**
-     * A dashboard shows the state of a service in one screen: a page header with its controls, a strip of key figures, and
-     * a grid of cards. The title and the eyebrow are attributes. The cards are `cf-dashboard-card` tags between the tags.
-     * The controls (such as a period filter) are the content of the `controls` slot, and the key figures are the content of
-     * the `metrics` slot, normally a `cf-metric-strip`.
-     */
-    interface CfDashboard {
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-    }
-    /**
-     * One card of a dashboard. It holds a title, a line that says how fresh the data is and where it comes from, the one
-     * message of the card (the conclusion to take from it), the body, and an optional link to the full report. The body is
-     * the content between the tags: a table, bars, stat blocks, or a chart. The `span` says how many of the 12 columns the
-     * card takes from the default range up.
-     */
-    interface CfDashboardCard {
-        /**
-          * How many columns of figures the card holds: 1 or 2.
-          * @default 1
-         */
-        "columns"?: number;
-        /**
-          * A line under the title that says when the data was updated and where it comes from.
-          * @default ''
-         */
-        "freshness"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel"?: number;
-        /**
-          * The address of the link to the full report.
-          * @default '#'
-         */
-        "linkHref"?: string;
-        /**
-          * The text of the link to the full report. Without it no link is shown.
-          * @default ''
-         */
-        "linkLabel"?: string;
-        /**
-          * The conclusion of the card in 1 sentence, with a figure.
-          * @default ''
-         */
-        "message"?: string;
-        /**
-          * How many of the 12 columns of the page the card spans: 4, 6, 8, or 12.
-          * @default '12'
-         */
-        "span"?: '4' | '6' | '8' | '12';
     }
     /**
      * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
@@ -19459,44 +17793,6 @@ declare namespace LocalJSX {
         "iconName"?: string;
     }
     /**
-     * Asks "Was this page helpful?" with Yes and No buttons, then collects an optional comment. It fires `cf-feedback` and
-     * shows a thank-you message. It does not send anything itself.
-     * @fires cf-feedback - When the user sends feedback. `detail` is `{ helpful: boolean, comment: string }`.
-     */
-    interface CfFeedbackWidget {
-        /**
-          * The answer that was chosen: yes or no.
-          * @default ''
-         */
-        "answer"?: '' | 'yes' | 'no';
-        /**
-          * Which answers lead to a comment field: no, both, or none.
-          * @default 'no'
-         */
-        "commentOn"?: 'no' | 'both' | 'none';
-        /**
-          * The most characters the comment accepts.
-          * @default 500
-         */
-        "maxlength"?: number;
-        /**
-          * When the user sends feedback. `detail` is `{ helpful: boolean, comment: string }`.
-         */
-        "onCf-feedback"?: (event: CfFeedbackWidgetCustomEvent<{
-    helpful: boolean;
-    comment: string;
-  }>) => void;
-        /**
-          * The question the widget asks. Without it, the text `pageHelpful` of the language of the page: "Was this page helpful?" in English.
-         */
-        "question"?: string;
-        /**
-          * The step of the widget: initial, comment, or sent.
-          * @default 'initial'
-         */
-        "state"?: 'initial' | 'comment' | 'sent';
-    }
-    /**
      * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
      * error are attributes. The fields are the content between the tags. A native `fieldset` in a shadow root does not
      * group the controls that a page puts between the tags, so this element is a group named by the legend, and the
@@ -20607,62 +18903,6 @@ declare namespace LocalJSX {
           * @default false
          */
         "sticky"?: boolean;
-    }
-    /**
-     * Incident communication tells users about an incident from first notice to resolution: what is affected, what they
-     * should do now, and when the next update comes. The title, the eyebrow, the stage word, the action text, and the
-     * next update time are attributes. The `stage` attribute is `Investigating`, `Identified`, `Monitoring`, or
-     * `Resolved`, and the element picks the pill tone. The updates are the `updates` property, an array of
-     * `{ stage, at, datetime, text }` with the newest first. The affected services are the `affected` property, an array
-     * of `{ name, status }` where status is `Operational`, `Degraded`, `Outage`, or `Maintenance`. Links, such as the
-     * link to the service status, go between the tags. The banner that every affected page shows is a separate `alert-banner`.
-     */
-    interface CfIncidentCommunication {
-        /**
-          * What users should do now. Shown only when set.
-          * @default ''
-         */
-        "action"?: string;
-        /**
-          * The services affected, each with a name and a status.
-          * @default []
-         */
-        "affected"?: AffectedService[];
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel"?: number;
-        /**
-          * The time of the next update, as the text to show.
-          * @default ''
-         */
-        "nextUpdate"?: string;
-        /**
-          * The time of the next update in a form a program can read.
-          * @default ''
-         */
-        "nextUpdateDatetime"?: string;
-        /**
-          * The stage of the incident: Investigating, Identified, Monitoring, or Resolved.
-          * @default ''
-         */
-        "stage"?: '' | 'Investigating' | 'Identified' | 'Monitoring' | 'Resolved';
-        /**
-          * The updates, newest first, each with a stage, a time, and a text.
-          * @default []
-         */
-        "updates"?: IncidentUpdate[];
     }
     /**
      * Inline edit shows one value and lets a user change it where it is shown. The value, the field name, and the row name
@@ -21861,8 +20101,9 @@ declare namespace LocalJSX {
      * shows the current step with its Back button, the step indicator, the progress bar, and the Continue button, and it
      * moves between the steps, the review page, and the saved page. The page keeps the answers and checks them: it listens
      * for `cf-continue`, shows errors with the `errors` property, and cancels the event to stay on the step. The review page
-     * is a `cf-check-your-answers` in the `review` slot. The `view` says which page shows: `step`, `review`, `saved`, or
-     * `done`.
+     * is the content of the `review` slot: the answers with a link to change each, and the button that submits. To open the
+     * step of an answer from there, the page sets `step`, `returning` and `view`. The `view` says which page shows: `step`,
+     * `review`, `saved`, or `done`.
      * @fires cf-continue - The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.
      * @fires cf-save - The reader chose the save button. Cancelable. The detail holds `step`.
      * @fires cf-step-change - The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
@@ -23438,7 +21679,7 @@ declare namespace LocalJSX {
         "words"?: string[];
     }
     /**
-     * A map with true outlines, colored by value: the world by country, a country by state or province, with its largest cities. A click on a region opens the
+     * A map with true outlines, colored by value: the world by country, a country by state or province with its largest cities, or any other place that the page has a map of, such as a state by county. A click on a region opens the
      * map of that region, and a button leads back. The page loads the maps and gives them to the component in `maps`. Map files for every country are at
      * https://github.com/BlueRival/confection-geography: copy those you need into your own project.
      * @fires cf-point-focus - When a region becomes the active reading, by pointer or keyboard. detail: { index, id, name, value }.
@@ -23517,51 +21758,6 @@ declare namespace LocalJSX {
           * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
          */
         "valueLabel"?: string;
-    }
-    /**
-     * A review decision is the screen where a reviewer reads a request and its evidence, records one decision with a reason,
-     * and submits it. The element lays the three parts out and draws the evidence list and the recorded result. The summary
-     * and the decision panel are content between the tags, and the page owns the flow: the choice, the reason, the checks,
-     * and the confirmation.
-     */
-    interface CfReviewDecision {
-        /**
-          * The heading above the decision. Without it, the text `decision` of the language of the page: "Decision" in English.
-         */
-        "decisionHeading"?: string;
-        /**
-          * The checks and documents the reviewer needs, each with a name, a detail, and a result (Passed, Needs attention, Failed, Attached, or Missing). Set as a property, not an attribute.
-          * @default []
-         */
-        "evidence"?: ReviewCheck[];
-        /**
-          * The heading above the evidence. Without it, the text `evidence` of the language of the page: "Evidence" in English.
-         */
-        "evidenceHeading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel"?: number;
-        /**
-          * The decision that was recorded: approved, returned, or rejected. When set, it replaces the decision panel.
-          * @default ''
-         */
-        "result"?: '' | 'approved' | 'returned' | 'rejected';
-        /**
-          * The heading of the recorded decision.
-          * @default ''
-         */
-        "resultHeading"?: string;
-        /**
-          * The paragraph under the heading of the recorded decision.
-          * @default ''
-         */
-        "resultText"?: string;
-        /**
-          * The heading above the summary of the request. Without it, the text `summary` of the language of the page: "Summary" in English.
-         */
-        "summaryHeading"?: string;
     }
     /**
      * One value of a whole as a ring that fills clockwise from the top, with the percent in the center and the name of
@@ -24155,110 +22351,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "label"?: string;
-    }
-    /**
-     * The actions row at the end of a settings form: the Save and Cancel buttons, and a status line that says whether the
-     * form has unsaved changes or was saved. The buttons are the content between the tags. The status is an attribute and
-     * is announced politely.
-     */
-    interface CfSettingsActions {
-        /**
-          * Shows that the changes were saved. With `saved`, the status shows the check mark and the success color.
-          * @default false
-         */
-        "saved"?: boolean;
-        /**
-          * The status line beside the buttons, such as "Unsaved changes".
-          * @default ''
-         */
-        "status"?: string;
-    }
-    /**
-     * A setting with a title, a description, and an action at its end, such as "Archive this project" with its button. The
-     * title and the description are attributes. The action is the content between the tags.
-     */
-    interface CfSettingsRow {
-        /**
-          * The description of the setting, under its title.
-          * @default ''
-         */
-        "description"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-    }
-    /**
-     * A settings screen groups the settings of one subject into sections, with a navigation of the sections beside them.
-     * The sections are `cf-settings-section` tags between the tags. The navigation is made from them: each section adds one
-     * link, with its `heading` as the label and its `icon`. Choosing a link scrolls to the section and moves focus to its
-     * heading. `group` names the section that is current.
-     * @fires cf-group-change - The reader chose a section in the navigation. The detail holds `group`.
-     */
-    interface CfSettingsScreen {
-        /**
-          * The name of the section that is shown.
-          * @default ''
-         */
-        "group"?: string;
-        /**
-          * The accessible name of the navigation of sections. Without it, the text `settingsGroups` of the language of the page: "Settings groups" in English.
-         */
-        "navLabel"?: string;
-        /**
-          * The reader chose a section in the navigation. The detail holds `group`.
-         */
-        "onCf-group-change"?: (event: CfSettingsScreenCustomEvent<{ group: string }>) => void;
-    }
-    /**
-     * One section of a settings screen: a heading, a description, and the settings. The content between the tags is the
-     * settings: `cf-switch` tags (each saves at once), `cf-settings-row` tags (a setting with an action), or a `form` with
-     * its fields and a `cf-settings-actions` row at the end. The `name` is the id that the navigation links to. The
-     * `status` is a message announced politely, such as the result of a switch. An `irreversible` section marks the actions
-     * that cannot be undone with a warning border and a warning heading.
-     */
-    interface CfSettingsSection {
-        /**
-          * The paragraph under the heading of the section.
-          * @default ''
-         */
-        "description"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel"?: number;
-        /**
-          * The icon of the section in the navigation.
-          * @default ''
-         */
-        "icon"?: string;
-        /**
-          * Marks a section of actions that cannot be undone.
-          * @default false
-         */
-        "irreversible"?: boolean;
-        /**
-          * The id of the section, which its link in the navigation points to.
-          * @default ''
-         */
-        "name"?: string;
-        /**
-          * Shows that the changes of the section were saved. With `saved`, the status shows the check mark and the success color.
-          * @default false
-         */
-        "saved"?: boolean;
-        /**
-          * The status line of the section, such as "Budget alerts saved.".
-          * @default ''
-         */
-        "status"?: string;
     }
     /**
      * The links for the pages of one section of an application. At the wide range it is a list of fixed width, or a rail
@@ -24856,95 +22948,6 @@ declare namespace LocalJSX {
         "tone"?: StatusTone;
     }
     /**
-     * One notice of a `cf-status-page`: an active incident or a planned maintenance. It draws nothing itself: the page draws
-     * it in the section that its `kind` names. The `stage` is the word in the status pill, such as `Monitoring`. The `when`
-     * is the start time of an incident, or the time window of a maintenance, and `datetime` is its machine readable form.
-     */
-    interface CfStatusNotice {
-        /**
-          * The date and time in a form a program can read.
-          * @default ''
-         */
-        "datetime"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The address the link opens.
-          * @default ''
-         */
-        "href"?: string;
-        /**
-          * The kind of notice: incident or maintenance.
-          * @default ''
-         */
-        "kind"?: '' | 'incident' | 'maintenance';
-        /**
-          * The word in the status of the notice, such as "Monitoring".
-          * @default ''
-         */
-        "stage"?: string;
-        /**
-          * The start of an incident or the window of a maintenance, as the text to show.
-          * @default ''
-         */
-        "when"?: string;
-    }
-    /**
-     * A status page is a public page for a service. It shows the overall status, the active incidents, the planned
-     * maintenance, the status of each service, and a history of the past 90 days. The overall status is computed from the
-     * `cf-status-service` tags: the most severe state of any service wins. The services are `cf-status-service` tags
-     * between the tags, and the incidents and the maintenance are `cf-status-notice` tags. The page sorts the notices
-     * into the two sections. The title is the `h1` of the page unless `heading-level` says otherwise. The sections are one
-     * level below it, and the notices two levels below it. The page does not draw the frame of the portal. Put it in a
-     * `cf-app-shell`.
-     */
-    interface CfStatusPage {
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * A line under the overall status.
-          * @default ''
-         */
-        "summary"?: string;
-    }
-    /**
-     * One service of a `cf-status-page`. It draws nothing itself: the page draws it as a list item with a status pill, and
-     * uses its state to compute the overall status. The state is `Operational`, `Degraded`, `Outage`, or `Maintenance`.
-     */
-    interface CfStatusService {
-        /**
-          * A short description of the service.
-          * @default ''
-         */
-        "description"?: string;
-        /**
-          * The name of the service.
-          * @default ''
-         */
-        "name"?: string;
-        /**
-          * The state of the service: Operational, Degraded, Outage, or Maintenance.
-          * @default ''
-         */
-        "state"?: '' | 'Operational' | 'Degraded' | 'Outage' | 'Maintenance';
-    }
-    /**
      * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
      * `data` is [{ date: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
      * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
@@ -25343,46 +23346,6 @@ declare namespace LocalJSX {
           * @default 'neutral'
          */
         "variant"?: 'neutral' | 'brand';
-    }
-    /**
-     * A task list shows the tasks of one piece of work in numbered sections, with a status for each task, a count of the
-     * completed tasks, and a submit section that opens when every task is complete. A task that waits on other tasks is
-     * shown as Cannot start yet, with no link, until those tasks are completed.
-     * `sections` is [{ heading, tasks: [{ id, name, hint, status, needs, needsText }] }]. `status` is `Not started`,
-     * `In progress`, or `Completed`. `needs` lists the ids of the tasks that must be completed first, and `needsText` is the
-     * hint to show while they are not. The section headings and the submit heading are headings at `heading-level`.
-     * @fires cf-task-open - The user selected a task link. detail: { id }. The page shows the task.
-     * @fires cf-task-submit - The user selected the submit button, which is enabled when every task is complete.
-     */
-    interface CfTaskList {
-        /**
-          * The level of the headings, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel"?: number;
-        /**
-          * The user selected a task link. detail: { id }. The page shows the task.
-         */
-        "onCf-task-open"?: (event: CfTaskListCustomEvent<{ id: string }>) => void;
-        /**
-          * The user selected the submit button, which is enabled when every task is complete.
-         */
-        "onCf-task-submit"?: (event: CfTaskListCustomEvent<void>) => void;
-        /**
-          * The numbered sections, each with a heading and its tasks.
-          * @default []
-         */
-        "sections"?: TaskSection[];
-        /**
-          * The heading of the submit section.
-          * @default ''
-         */
-        "submitHeading"?: string;
-        /**
-          * The text of the submit button. The submit section is drawn only when this is set.
-          * @default ''
-         */
-        "submitLabel"?: string;
     }
     /**
      * A single-line field for typed text, with its label, hint, and error message.
@@ -26274,18 +24237,6 @@ declare namespace LocalJSX {
         "unit"?: string;
     }
 
-    interface CfAccessExplainerPageAttributes {
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "summary": string;
-        "reviewed": string;
-        "showContents": boolean;
-    }
-    interface CfAccessExplainerSectionAttributes {
-        "heading": string;
-        "wide": boolean;
-    }
     interface CfAccordionAttributes {
         "headingLevel": number;
         "showAll": boolean;
@@ -26334,18 +24285,6 @@ declare namespace LocalJSX {
         "density": 'default' | 'compact';
         "skipLabel": string;
         "paneLabel": string;
-    }
-    interface CfApprovalFlowAttributes {
-        "state": ApprovalState;
-        "number": string;
-        "nextWho": string;
-        "nextWhen": string;
-        "activityHeading": string;
-        "headingLevel": number;
-    }
-    interface CfApprovalStageAttributes {
-        "name": string;
-        "detail": string;
     }
     interface CfAreaChartAttributes {
         "skeletonActive": boolean;
@@ -26590,33 +24529,6 @@ declare namespace LocalJSX {
         "state": 'sent' | 'sending' | 'failed' | 'writing';
         "continued": boolean;
     }
-    interface CfCheckYourAnswersAttributes {
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "progress": number;
-        "progressLabel": string;
-        "backLabel": string;
-        "declarationLabel": string;
-        "declarationError": string;
-        "submitLabel": string;
-        "showError": boolean;
-        "declared": boolean;
-        "busy": boolean;
-    }
-    interface CfCheckYourAnswersRowAttributes {
-        "label": string;
-        "value": string;
-        "name": string;
-        "changeHref": string;
-        "changeLabel": string;
-        "addLabel": string;
-        "emptyText": string;
-    }
-    interface CfCheckYourAnswersSectionAttributes {
-        "heading": string;
-        "headingLevel": number;
-    }
     interface CfCheckboxAttributes {
         "label": string;
         "hint": string;
@@ -26643,16 +24555,6 @@ declare namespace LocalJSX {
         "inline": boolean;
         "selectAll": boolean;
         "selectAllLabel": string;
-    }
-    interface CfChoroplethMapAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "summary": string;
-        "format": NumberFormat;
-        "unit": string;
-        "size": Size;
-        "hideTable": boolean;
-        "valueLabel": string;
     }
     interface CfClockFaceAttributes {
         "value": string;
@@ -26757,14 +24659,6 @@ declare namespace LocalJSX {
         "variant": ConfirmationVariant;
         "requireText": string;
     }
-    interface CfConfirmationPageAttributes {
-        "heading": string;
-        "headingLevel": number;
-        "reference": string;
-        "referenceLabel": string;
-        "email": string;
-        "nextHeading": string;
-    }
     interface CfConnectorAttributes {
         "from": string;
         "to": string;
@@ -26794,21 +24688,6 @@ declare namespace LocalJSX {
         "view": 'list' | 'form';
         "busy": boolean;
         "status": string;
-    }
-    interface CfDashboardAttributes {
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-    }
-    interface CfDashboardCardAttributes {
-        "span": '4' | '6' | '8' | '12';
-        "heading": string;
-        "headingLevel": number;
-        "freshness": string;
-        "message": string;
-        "columns": number;
-        "linkLabel": string;
-        "linkHref": string;
     }
     interface CfDataTableAttributes {
         "skeletonActive": boolean;
@@ -27029,13 +24908,6 @@ declare namespace LocalJSX {
     interface CfErrorPageHelpItemAttributes {
         "iconName": string;
     }
-    interface CfFeedbackWidgetAttributes {
-        "question": string;
-        "commentOn": 'no' | 'both' | 'none';
-        "maxlength": number;
-        "state": 'initial' | 'comment' | 'sent';
-        "answer": '' | 'yes' | 'no';
-    }
     interface CfFieldsetAttributes {
         "legend": string;
         "size": 'normal' | 'page-heading';
@@ -27235,15 +25107,6 @@ declare namespace LocalJSX {
         "label": string;
         "sticky": boolean;
         "current": string;
-    }
-    interface CfIncidentCommunicationAttributes {
-        "heading": string;
-        "headingLevel": number;
-        "eyebrow": string;
-        "stage": '' | 'Investigating' | 'Identified' | 'Monitoring' | 'Resolved';
-        "action": string;
-        "nextUpdate": string;
-        "nextUpdateDatetime": string;
     }
     interface CfInlineEditAttributes {
         "variant": 'table-cell' | 'key-value-row' | 'heading';
@@ -27757,15 +25620,6 @@ declare namespace LocalJSX {
         "cities": number;
         "valueLabel": string;
     }
-    interface CfReviewDecisionAttributes {
-        "summaryHeading": string;
-        "evidenceHeading": string;
-        "decisionHeading": string;
-        "headingLevel": number;
-        "result": '' | 'approved' | 'returned' | 'rejected';
-        "resultHeading": string;
-        "resultText": string;
-    }
     interface CfRingProgressAttributes {
         "value": number;
         "max": number;
@@ -27875,28 +25729,6 @@ declare namespace LocalJSX {
     }
     interface CfSequenceDiagramAttributes {
         "label": string;
-    }
-    interface CfSettingsActionsAttributes {
-        "status": string;
-        "saved": boolean;
-    }
-    interface CfSettingsRowAttributes {
-        "heading": string;
-        "description": string;
-    }
-    interface CfSettingsScreenAttributes {
-        "group": string;
-        "navLabel": string;
-    }
-    interface CfSettingsSectionAttributes {
-        "name": string;
-        "heading": string;
-        "headingLevel": number;
-        "description": string;
-        "icon": string;
-        "irreversible": boolean;
-        "status": string;
-        "saved": boolean;
     }
     interface CfSideNavigationAttributes {
         "label": string;
@@ -28018,25 +25850,6 @@ declare namespace LocalJSX {
         "name": string;
         "detail": string;
     }
-    interface CfStatusNoticeAttributes {
-        "kind": '' | 'incident' | 'maintenance';
-        "heading": string;
-        "stage": string;
-        "when": string;
-        "datetime": string;
-        "href": string;
-    }
-    interface CfStatusPageAttributes {
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "summary": string;
-    }
-    interface CfStatusServiceAttributes {
-        "name": string;
-        "description": string;
-        "state": '' | 'Operational' | 'Degraded' | 'Outage' | 'Maintenance';
-    }
     interface CfStatusStripAttributes {
         "skeletonActive": boolean;
         "label": string;
@@ -28113,11 +25926,6 @@ declare namespace LocalJSX {
         "clickable": boolean;
         "href": string;
         "removable": boolean;
-    }
-    interface CfTaskListAttributes {
-        "headingLevel": number;
-        "submitHeading": string;
-        "submitLabel": string;
     }
     interface CfTextInputAttributes {
         "label": string;
@@ -28287,8 +26095,6 @@ declare namespace LocalJSX {
     }
 
     interface IntrinsicElements {
-        "cf-access-explainer-page": Omit<CfAccessExplainerPage, keyof CfAccessExplainerPageAttributes> & { [K in keyof CfAccessExplainerPage & keyof CfAccessExplainerPageAttributes]?: CfAccessExplainerPage[K] } & { [K in keyof CfAccessExplainerPage & keyof CfAccessExplainerPageAttributes as `attr:${K}`]?: CfAccessExplainerPageAttributes[K] } & { [K in keyof CfAccessExplainerPage & keyof CfAccessExplainerPageAttributes as `prop:${K}`]?: CfAccessExplainerPage[K] };
-        "cf-access-explainer-section": Omit<CfAccessExplainerSection, keyof CfAccessExplainerSectionAttributes> & { [K in keyof CfAccessExplainerSection & keyof CfAccessExplainerSectionAttributes]?: CfAccessExplainerSection[K] } & { [K in keyof CfAccessExplainerSection & keyof CfAccessExplainerSectionAttributes as `attr:${K}`]?: CfAccessExplainerSectionAttributes[K] } & { [K in keyof CfAccessExplainerSection & keyof CfAccessExplainerSectionAttributes as `prop:${K}`]?: CfAccessExplainerSection[K] };
         "cf-accordion": Omit<CfAccordion, keyof CfAccordionAttributes> & { [K in keyof CfAccordion & keyof CfAccordionAttributes]?: CfAccordion[K] } & { [K in keyof CfAccordion & keyof CfAccordionAttributes as `attr:${K}`]?: CfAccordionAttributes[K] } & { [K in keyof CfAccordion & keyof CfAccordionAttributes as `prop:${K}`]?: CfAccordion[K] };
         "cf-accordion-item": Omit<CfAccordionItem, keyof CfAccordionItemAttributes> & { [K in keyof CfAccordionItem & keyof CfAccordionItemAttributes]?: CfAccordionItem[K] } & { [K in keyof CfAccordionItem & keyof CfAccordionItemAttributes as `attr:${K}`]?: CfAccordionItemAttributes[K] } & { [K in keyof CfAccordionItem & keyof CfAccordionItemAttributes as `prop:${K}`]?: CfAccordionItem[K] };
         "cf-activity-item": Omit<CfActivityItem, keyof CfActivityItemAttributes> & { [K in keyof CfActivityItem & keyof CfActivityItemAttributes]?: CfActivityItem[K] } & { [K in keyof CfActivityItem & keyof CfActivityItemAttributes as `attr:${K}`]?: CfActivityItemAttributes[K] } & { [K in keyof CfActivityItem & keyof CfActivityItemAttributes as `prop:${K}`]?: CfActivityItem[K] };
@@ -28297,8 +26103,6 @@ declare namespace LocalJSX {
         "cf-app-footer": Omit<CfAppFooter, keyof CfAppFooterAttributes> & { [K in keyof CfAppFooter & keyof CfAppFooterAttributes]?: CfAppFooter[K] } & { [K in keyof CfAppFooter & keyof CfAppFooterAttributes as `attr:${K}`]?: CfAppFooterAttributes[K] } & { [K in keyof CfAppFooter & keyof CfAppFooterAttributes as `prop:${K}`]?: CfAppFooter[K] };
         "cf-app-header": Omit<CfAppHeader, keyof CfAppHeaderAttributes> & { [K in keyof CfAppHeader & keyof CfAppHeaderAttributes]?: CfAppHeader[K] } & { [K in keyof CfAppHeader & keyof CfAppHeaderAttributes as `attr:${K}`]?: CfAppHeaderAttributes[K] } & { [K in keyof CfAppHeader & keyof CfAppHeaderAttributes as `prop:${K}`]?: CfAppHeader[K] };
         "cf-app-shell": Omit<CfAppShell, keyof CfAppShellAttributes> & { [K in keyof CfAppShell & keyof CfAppShellAttributes]?: CfAppShell[K] } & { [K in keyof CfAppShell & keyof CfAppShellAttributes as `attr:${K}`]?: CfAppShellAttributes[K] } & { [K in keyof CfAppShell & keyof CfAppShellAttributes as `prop:${K}`]?: CfAppShell[K] };
-        "cf-approval-flow": Omit<CfApprovalFlow, keyof CfApprovalFlowAttributes> & { [K in keyof CfApprovalFlow & keyof CfApprovalFlowAttributes]?: CfApprovalFlow[K] } & { [K in keyof CfApprovalFlow & keyof CfApprovalFlowAttributes as `attr:${K}`]?: CfApprovalFlowAttributes[K] } & { [K in keyof CfApprovalFlow & keyof CfApprovalFlowAttributes as `prop:${K}`]?: CfApprovalFlow[K] };
-        "cf-approval-stage": Omit<CfApprovalStage, keyof CfApprovalStageAttributes> & { [K in keyof CfApprovalStage & keyof CfApprovalStageAttributes]?: CfApprovalStage[K] } & { [K in keyof CfApprovalStage & keyof CfApprovalStageAttributes as `attr:${K}`]?: CfApprovalStageAttributes[K] } & { [K in keyof CfApprovalStage & keyof CfApprovalStageAttributes as `prop:${K}`]?: CfApprovalStage[K] };
         "cf-area-chart": Omit<CfAreaChart, keyof CfAreaChartAttributes> & { [K in keyof CfAreaChart & keyof CfAreaChartAttributes]?: CfAreaChart[K] } & { [K in keyof CfAreaChart & keyof CfAreaChartAttributes as `attr:${K}`]?: CfAreaChartAttributes[K] } & { [K in keyof CfAreaChart & keyof CfAreaChartAttributes as `prop:${K}`]?: CfAreaChart[K] };
         "cf-aspect-ratio": Omit<CfAspectRatio, keyof CfAspectRatioAttributes> & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes]?: CfAspectRatio[K] } & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes as `attr:${K}`]?: CfAspectRatioAttributes[K] } & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes as `prop:${K}`]?: CfAspectRatio[K] };
         "cf-avatar": Omit<CfAvatar, keyof CfAvatarAttributes> & { [K in keyof CfAvatar & keyof CfAvatarAttributes]?: CfAvatar[K] } & { [K in keyof CfAvatar & keyof CfAvatarAttributes as `attr:${K}`]?: CfAvatarAttributes[K] } & { [K in keyof CfAvatar & keyof CfAvatarAttributes as `prop:${K}`]?: CfAvatar[K] };
@@ -28325,12 +26129,8 @@ declare namespace LocalJSX {
         "cf-chart-page-item": Omit<CfChartPageItem, keyof CfChartPageItemAttributes> & { [K in keyof CfChartPageItem & keyof CfChartPageItemAttributes]?: CfChartPageItem[K] } & { [K in keyof CfChartPageItem & keyof CfChartPageItemAttributes as `attr:${K}`]?: CfChartPageItemAttributes[K] } & { [K in keyof CfChartPageItem & keyof CfChartPageItemAttributes as `prop:${K}`]?: CfChartPageItem[K] };
         "cf-chat": Omit<CfChat, keyof CfChatAttributes> & { [K in keyof CfChat & keyof CfChatAttributes]?: CfChat[K] } & { [K in keyof CfChat & keyof CfChatAttributes as `attr:${K}`]?: CfChatAttributes[K] } & { [K in keyof CfChat & keyof CfChatAttributes as `prop:${K}`]?: CfChat[K] };
         "cf-chat-message": Omit<CfChatMessage, keyof CfChatMessageAttributes> & { [K in keyof CfChatMessage & keyof CfChatMessageAttributes]?: CfChatMessage[K] } & { [K in keyof CfChatMessage & keyof CfChatMessageAttributes as `attr:${K}`]?: CfChatMessageAttributes[K] } & { [K in keyof CfChatMessage & keyof CfChatMessageAttributes as `prop:${K}`]?: CfChatMessage[K] };
-        "cf-check-your-answers": Omit<CfCheckYourAnswers, keyof CfCheckYourAnswersAttributes> & { [K in keyof CfCheckYourAnswers & keyof CfCheckYourAnswersAttributes]?: CfCheckYourAnswers[K] } & { [K in keyof CfCheckYourAnswers & keyof CfCheckYourAnswersAttributes as `attr:${K}`]?: CfCheckYourAnswersAttributes[K] } & { [K in keyof CfCheckYourAnswers & keyof CfCheckYourAnswersAttributes as `prop:${K}`]?: CfCheckYourAnswers[K] };
-        "cf-check-your-answers-row": Omit<CfCheckYourAnswersRow, keyof CfCheckYourAnswersRowAttributes> & { [K in keyof CfCheckYourAnswersRow & keyof CfCheckYourAnswersRowAttributes]?: CfCheckYourAnswersRow[K] } & { [K in keyof CfCheckYourAnswersRow & keyof CfCheckYourAnswersRowAttributes as `attr:${K}`]?: CfCheckYourAnswersRowAttributes[K] } & { [K in keyof CfCheckYourAnswersRow & keyof CfCheckYourAnswersRowAttributes as `prop:${K}`]?: CfCheckYourAnswersRow[K] };
-        "cf-check-your-answers-section": Omit<CfCheckYourAnswersSection, keyof CfCheckYourAnswersSectionAttributes> & { [K in keyof CfCheckYourAnswersSection & keyof CfCheckYourAnswersSectionAttributes]?: CfCheckYourAnswersSection[K] } & { [K in keyof CfCheckYourAnswersSection & keyof CfCheckYourAnswersSectionAttributes as `attr:${K}`]?: CfCheckYourAnswersSectionAttributes[K] } & { [K in keyof CfCheckYourAnswersSection & keyof CfCheckYourAnswersSectionAttributes as `prop:${K}`]?: CfCheckYourAnswersSection[K] };
         "cf-checkbox": Omit<CfCheckbox, keyof CfCheckboxAttributes> & { [K in keyof CfCheckbox & keyof CfCheckboxAttributes]?: CfCheckbox[K] } & { [K in keyof CfCheckbox & keyof CfCheckboxAttributes as `attr:${K}`]?: CfCheckboxAttributes[K] } & { [K in keyof CfCheckbox & keyof CfCheckboxAttributes as `prop:${K}`]?: CfCheckbox[K] };
         "cf-checkbox-group": Omit<CfCheckboxGroup, keyof CfCheckboxGroupAttributes> & { [K in keyof CfCheckboxGroup & keyof CfCheckboxGroupAttributes]?: CfCheckboxGroup[K] } & { [K in keyof CfCheckboxGroup & keyof CfCheckboxGroupAttributes as `attr:${K}`]?: CfCheckboxGroupAttributes[K] } & { [K in keyof CfCheckboxGroup & keyof CfCheckboxGroupAttributes as `prop:${K}`]?: CfCheckboxGroup[K] };
-        "cf-choropleth-map": Omit<CfChoroplethMap, keyof CfChoroplethMapAttributes> & { [K in keyof CfChoroplethMap & keyof CfChoroplethMapAttributes]?: CfChoroplethMap[K] } & { [K in keyof CfChoroplethMap & keyof CfChoroplethMapAttributes as `attr:${K}`]?: CfChoroplethMapAttributes[K] } & { [K in keyof CfChoroplethMap & keyof CfChoroplethMapAttributes as `prop:${K}`]?: CfChoroplethMap[K] };
         "cf-clock-face": Omit<CfClockFace, keyof CfClockFaceAttributes> & { [K in keyof CfClockFace & keyof CfClockFaceAttributes]?: CfClockFace[K] } & { [K in keyof CfClockFace & keyof CfClockFaceAttributes as `attr:${K}`]?: CfClockFaceAttributes[K] } & { [K in keyof CfClockFace & keyof CfClockFaceAttributes as `prop:${K}`]?: CfClockFace[K] };
         "cf-code-block": Omit<CfCodeBlock, keyof CfCodeBlockAttributes> & { [K in keyof CfCodeBlock & keyof CfCodeBlockAttributes]?: CfCodeBlock[K] } & { [K in keyof CfCodeBlock & keyof CfCodeBlockAttributes as `attr:${K}`]?: CfCodeBlockAttributes[K] } & { [K in keyof CfCodeBlock & keyof CfCodeBlockAttributes as `prop:${K}`]?: CfCodeBlock[K] };
         "cf-color-picker": Omit<CfColorPicker, keyof CfColorPickerAttributes> & { [K in keyof CfColorPicker & keyof CfColorPickerAttributes]?: CfColorPicker[K] } & { [K in keyof CfColorPicker & keyof CfColorPickerAttributes as `attr:${K}`]?: CfColorPickerAttributes[K] } & { [K in keyof CfColorPicker & keyof CfColorPickerAttributes as `prop:${K}`]?: CfColorPicker[K] };
@@ -28341,12 +26141,9 @@ declare namespace LocalJSX {
         "cf-command-palette": Omit<CfCommandPalette, keyof CfCommandPaletteAttributes> & { [K in keyof CfCommandPalette & keyof CfCommandPaletteAttributes]?: CfCommandPalette[K] } & { [K in keyof CfCommandPalette & keyof CfCommandPaletteAttributes as `attr:${K}`]?: CfCommandPaletteAttributes[K] } & { [K in keyof CfCommandPalette & keyof CfCommandPaletteAttributes as `prop:${K}`]?: CfCommandPalette[K] };
         "cf-confidence-indicator": Omit<CfConfidenceIndicator, keyof CfConfidenceIndicatorAttributes> & { [K in keyof CfConfidenceIndicator & keyof CfConfidenceIndicatorAttributes]?: CfConfidenceIndicator[K] } & { [K in keyof CfConfidenceIndicator & keyof CfConfidenceIndicatorAttributes as `attr:${K}`]?: CfConfidenceIndicatorAttributes[K] } & { [K in keyof CfConfidenceIndicator & keyof CfConfidenceIndicatorAttributes as `prop:${K}`]?: CfConfidenceIndicator[K] };
         "cf-confirmation-dialog": Omit<CfConfirmationDialog, keyof CfConfirmationDialogAttributes> & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes]?: CfConfirmationDialog[K] } & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes as `attr:${K}`]?: CfConfirmationDialogAttributes[K] } & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes as `prop:${K}`]?: CfConfirmationDialog[K] };
-        "cf-confirmation-page": Omit<CfConfirmationPage, keyof CfConfirmationPageAttributes> & { [K in keyof CfConfirmationPage & keyof CfConfirmationPageAttributes]?: CfConfirmationPage[K] } & { [K in keyof CfConfirmationPage & keyof CfConfirmationPageAttributes as `attr:${K}`]?: CfConfirmationPageAttributes[K] } & { [K in keyof CfConfirmationPage & keyof CfConfirmationPageAttributes as `prop:${K}`]?: CfConfirmationPage[K] };
         "cf-connector": Omit<CfConnector, keyof CfConnectorAttributes> & { [K in keyof CfConnector & keyof CfConnectorAttributes]?: CfConnector[K] } & { [K in keyof CfConnector & keyof CfConnectorAttributes as `attr:${K}`]?: CfConnectorAttributes[K] } & { [K in keyof CfConnector & keyof CfConnectorAttributes as `prop:${K}`]?: CfConnector[K] };
         "cf-context-menu": Omit<CfContextMenu, keyof CfContextMenuAttributes> & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes]?: CfContextMenu[K] } & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes as `attr:${K}`]?: CfContextMenuAttributes[K] } & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes as `prop:${K}`]?: CfContextMenu[K] };
         "cf-create-resource-flow": Omit<CfCreateResourceFlow, keyof CfCreateResourceFlowAttributes> & { [K in keyof CfCreateResourceFlow & keyof CfCreateResourceFlowAttributes]?: CfCreateResourceFlow[K] } & { [K in keyof CfCreateResourceFlow & keyof CfCreateResourceFlowAttributes as `attr:${K}`]?: CfCreateResourceFlowAttributes[K] } & { [K in keyof CfCreateResourceFlow & keyof CfCreateResourceFlowAttributes as `prop:${K}`]?: CfCreateResourceFlow[K] };
-        "cf-dashboard": Omit<CfDashboard, keyof CfDashboardAttributes> & { [K in keyof CfDashboard & keyof CfDashboardAttributes]?: CfDashboard[K] } & { [K in keyof CfDashboard & keyof CfDashboardAttributes as `attr:${K}`]?: CfDashboardAttributes[K] } & { [K in keyof CfDashboard & keyof CfDashboardAttributes as `prop:${K}`]?: CfDashboard[K] };
-        "cf-dashboard-card": Omit<CfDashboardCard, keyof CfDashboardCardAttributes> & { [K in keyof CfDashboardCard & keyof CfDashboardCardAttributes]?: CfDashboardCard[K] } & { [K in keyof CfDashboardCard & keyof CfDashboardCardAttributes as `attr:${K}`]?: CfDashboardCardAttributes[K] } & { [K in keyof CfDashboardCard & keyof CfDashboardCardAttributes as `prop:${K}`]?: CfDashboardCard[K] };
         "cf-data-table": Omit<CfDataTable, keyof CfDataTableAttributes> & { [K in keyof CfDataTable & keyof CfDataTableAttributes]?: CfDataTable[K] } & { [K in keyof CfDataTable & keyof CfDataTableAttributes as `attr:${K}`]?: CfDataTableAttributes[K] } & { [K in keyof CfDataTable & keyof CfDataTableAttributes as `prop:${K}`]?: CfDataTable[K] };
         "cf-date-picker": Omit<CfDatePicker, keyof CfDatePickerAttributes> & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes]?: CfDatePicker[K] } & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes as `attr:${K}`]?: CfDatePickerAttributes[K] } & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes as `prop:${K}`]?: CfDatePicker[K] };
         "cf-date-range-picker": Omit<CfDateRangePicker, keyof CfDateRangePickerAttributes> & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes]?: CfDateRangePicker[K] } & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes as `attr:${K}`]?: CfDateRangePickerAttributes[K] } & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes as `prop:${K}`]?: CfDateRangePicker[K] };
@@ -28367,7 +26164,6 @@ declare namespace LocalJSX {
         "cf-empty-state": Omit<CfEmptyState, keyof CfEmptyStateAttributes> & { [K in keyof CfEmptyState & keyof CfEmptyStateAttributes]?: CfEmptyState[K] } & { [K in keyof CfEmptyState & keyof CfEmptyStateAttributes as `attr:${K}`]?: CfEmptyStateAttributes[K] } & { [K in keyof CfEmptyState & keyof CfEmptyStateAttributes as `prop:${K}`]?: CfEmptyState[K] };
         "cf-error-page": Omit<CfErrorPage, keyof CfErrorPageAttributes> & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes]?: CfErrorPage[K] } & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes as `attr:${K}`]?: CfErrorPageAttributes[K] } & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes as `prop:${K}`]?: CfErrorPage[K] };
         "cf-error-page-help-item": Omit<CfErrorPageHelpItem, keyof CfErrorPageHelpItemAttributes> & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes]?: CfErrorPageHelpItem[K] } & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes as `attr:${K}`]?: CfErrorPageHelpItemAttributes[K] } & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes as `prop:${K}`]?: CfErrorPageHelpItem[K] };
-        "cf-feedback-widget": Omit<CfFeedbackWidget, keyof CfFeedbackWidgetAttributes> & { [K in keyof CfFeedbackWidget & keyof CfFeedbackWidgetAttributes]?: CfFeedbackWidget[K] } & { [K in keyof CfFeedbackWidget & keyof CfFeedbackWidgetAttributes as `attr:${K}`]?: CfFeedbackWidgetAttributes[K] } & { [K in keyof CfFeedbackWidget & keyof CfFeedbackWidgetAttributes as `prop:${K}`]?: CfFeedbackWidget[K] };
         "cf-fieldset": Omit<CfFieldset, keyof CfFieldsetAttributes> & { [K in keyof CfFieldset & keyof CfFieldsetAttributes]?: CfFieldset[K] } & { [K in keyof CfFieldset & keyof CfFieldsetAttributes as `attr:${K}`]?: CfFieldsetAttributes[K] } & { [K in keyof CfFieldset & keyof CfFieldsetAttributes as `prop:${K}`]?: CfFieldset[K] };
         "cf-figure-and-caption": Omit<CfFigureAndCaption, keyof CfFigureAndCaptionAttributes> & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes]?: CfFigureAndCaption[K] } & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes as `attr:${K}`]?: CfFigureAndCaptionAttributes[K] } & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes as `prop:${K}`]?: CfFigureAndCaption[K] };
         "cf-file-upload": Omit<CfFileUpload, keyof CfFileUploadAttributes> & { [K in keyof CfFileUpload & keyof CfFileUploadAttributes]?: CfFileUpload[K] } & { [K in keyof CfFileUpload & keyof CfFileUploadAttributes as `attr:${K}`]?: CfFileUploadAttributes[K] } & { [K in keyof CfFileUpload & keyof CfFileUploadAttributes as `prop:${K}`]?: CfFileUpload[K] };
@@ -28392,7 +26188,6 @@ declare namespace LocalJSX {
         "cf-image": Omit<CfImage, keyof CfImageAttributes> & { [K in keyof CfImage & keyof CfImageAttributes]?: CfImage[K] } & { [K in keyof CfImage & keyof CfImageAttributes as `attr:${K}`]?: CfImageAttributes[K] } & { [K in keyof CfImage & keyof CfImageAttributes as `prop:${K}`]?: CfImage[K] };
         "cf-image-gallery": Omit<CfImageGallery, keyof CfImageGalleryAttributes> & { [K in keyof CfImageGallery & keyof CfImageGalleryAttributes]?: CfImageGallery[K] } & { [K in keyof CfImageGallery & keyof CfImageGalleryAttributes as `attr:${K}`]?: CfImageGalleryAttributes[K] } & { [K in keyof CfImageGallery & keyof CfImageGalleryAttributes as `prop:${K}`]?: CfImageGallery[K] };
         "cf-in-page-navigation": Omit<CfInPageNavigation, keyof CfInPageNavigationAttributes> & { [K in keyof CfInPageNavigation & keyof CfInPageNavigationAttributes]?: CfInPageNavigation[K] } & { [K in keyof CfInPageNavigation & keyof CfInPageNavigationAttributes as `attr:${K}`]?: CfInPageNavigationAttributes[K] } & { [K in keyof CfInPageNavigation & keyof CfInPageNavigationAttributes as `prop:${K}`]?: CfInPageNavigation[K] };
-        "cf-incident-communication": Omit<CfIncidentCommunication, keyof CfIncidentCommunicationAttributes> & { [K in keyof CfIncidentCommunication & keyof CfIncidentCommunicationAttributes]?: CfIncidentCommunication[K] } & { [K in keyof CfIncidentCommunication & keyof CfIncidentCommunicationAttributes as `attr:${K}`]?: CfIncidentCommunicationAttributes[K] } & { [K in keyof CfIncidentCommunication & keyof CfIncidentCommunicationAttributes as `prop:${K}`]?: CfIncidentCommunication[K] };
         "cf-inline-edit": Omit<CfInlineEdit, keyof CfInlineEditAttributes> & { [K in keyof CfInlineEdit & keyof CfInlineEditAttributes]?: CfInlineEdit[K] } & { [K in keyof CfInlineEdit & keyof CfInlineEditAttributes as `attr:${K}`]?: CfInlineEditAttributes[K] } & { [K in keyof CfInlineEdit & keyof CfInlineEditAttributes as `prop:${K}`]?: CfInlineEdit[K] };
         "cf-inline-message": Omit<CfInlineMessage, keyof CfInlineMessageAttributes> & { [K in keyof CfInlineMessage & keyof CfInlineMessageAttributes]?: CfInlineMessage[K] } & { [K in keyof CfInlineMessage & keyof CfInlineMessageAttributes as `attr:${K}`]?: CfInlineMessageAttributes[K] } & { [K in keyof CfInlineMessage & keyof CfInlineMessageAttributes as `prop:${K}`]?: CfInlineMessage[K] };
         "cf-key-value-list": Omit<CfKeyValueList, keyof CfKeyValueListAttributes> & { [K in keyof CfKeyValueList & keyof CfKeyValueListAttributes]?: CfKeyValueList[K] } & { [K in keyof CfKeyValueList & keyof CfKeyValueListAttributes as `attr:${K}`]?: CfKeyValueListAttributes[K] } & { [K in keyof CfKeyValueList & keyof CfKeyValueListAttributes as `prop:${K}`]?: CfKeyValueList[K] };
@@ -28450,7 +26245,6 @@ declare namespace LocalJSX {
         "cf-ranked-bar-list": Omit<CfRankedBarList, keyof CfRankedBarListAttributes> & { [K in keyof CfRankedBarList & keyof CfRankedBarListAttributes]?: CfRankedBarList[K] } & { [K in keyof CfRankedBarList & keyof CfRankedBarListAttributes as `attr:${K}`]?: CfRankedBarListAttributes[K] } & { [K in keyof CfRankedBarList & keyof CfRankedBarListAttributes as `prop:${K}`]?: CfRankedBarList[K] };
         "cf-rating-input": Omit<CfRatingInput, keyof CfRatingInputAttributes> & { [K in keyof CfRatingInput & keyof CfRatingInputAttributes]?: CfRatingInput[K] } & { [K in keyof CfRatingInput & keyof CfRatingInputAttributes as `attr:${K}`]?: CfRatingInputAttributes[K] } & { [K in keyof CfRatingInput & keyof CfRatingInputAttributes as `prop:${K}`]?: CfRatingInput[K] };
         "cf-region-map": Omit<CfRegionMap, keyof CfRegionMapAttributes> & { [K in keyof CfRegionMap & keyof CfRegionMapAttributes]?: CfRegionMap[K] } & { [K in keyof CfRegionMap & keyof CfRegionMapAttributes as `attr:${K}`]?: CfRegionMapAttributes[K] } & { [K in keyof CfRegionMap & keyof CfRegionMapAttributes as `prop:${K}`]?: CfRegionMap[K] };
-        "cf-review-decision": Omit<CfReviewDecision, keyof CfReviewDecisionAttributes> & { [K in keyof CfReviewDecision & keyof CfReviewDecisionAttributes]?: CfReviewDecision[K] } & { [K in keyof CfReviewDecision & keyof CfReviewDecisionAttributes as `attr:${K}`]?: CfReviewDecisionAttributes[K] } & { [K in keyof CfReviewDecision & keyof CfReviewDecisionAttributes as `prop:${K}`]?: CfReviewDecision[K] };
         "cf-ring-progress": Omit<CfRingProgress, keyof CfRingProgressAttributes> & { [K in keyof CfRingProgress & keyof CfRingProgressAttributes]?: CfRingProgress[K] } & { [K in keyof CfRingProgress & keyof CfRingProgressAttributes as `attr:${K}`]?: CfRingProgressAttributes[K] } & { [K in keyof CfRingProgress & keyof CfRingProgressAttributes as `prop:${K}`]?: CfRingProgress[K] };
         "cf-scatter-plot": Omit<CfScatterPlot, keyof CfScatterPlotAttributes> & { [K in keyof CfScatterPlot & keyof CfScatterPlotAttributes]?: CfScatterPlot[K] } & { [K in keyof CfScatterPlot & keyof CfScatterPlotAttributes as `attr:${K}`]?: CfScatterPlotAttributes[K] } & { [K in keyof CfScatterPlot & keyof CfScatterPlotAttributes as `prop:${K}`]?: CfScatterPlot[K] };
         "cf-scroll-wrapper": Omit<CfScrollWrapper, keyof CfScrollWrapperAttributes> & { [K in keyof CfScrollWrapper & keyof CfScrollWrapperAttributes]?: CfScrollWrapper[K] } & { [K in keyof CfScrollWrapper & keyof CfScrollWrapperAttributes as `attr:${K}`]?: CfScrollWrapperAttributes[K] } & { [K in keyof CfScrollWrapper & keyof CfScrollWrapperAttributes as `prop:${K}`]?: CfScrollWrapper[K] };
@@ -28463,10 +26257,6 @@ declare namespace LocalJSX {
         "cf-section-landing-page": Omit<CfSectionLandingPage, keyof CfSectionLandingPageAttributes> & { [K in keyof CfSectionLandingPage & keyof CfSectionLandingPageAttributes]?: CfSectionLandingPage[K] } & { [K in keyof CfSectionLandingPage & keyof CfSectionLandingPageAttributes as `attr:${K}`]?: CfSectionLandingPageAttributes[K] } & { [K in keyof CfSectionLandingPage & keyof CfSectionLandingPageAttributes as `prop:${K}`]?: CfSectionLandingPage[K] };
         "cf-select": Omit<CfSelect, keyof CfSelectAttributes> & { [K in keyof CfSelect & keyof CfSelectAttributes]?: CfSelect[K] } & { [K in keyof CfSelect & keyof CfSelectAttributes as `attr:${K}`]?: CfSelectAttributes[K] } & { [K in keyof CfSelect & keyof CfSelectAttributes as `prop:${K}`]?: CfSelect[K] };
         "cf-sequence-diagram": Omit<CfSequenceDiagram, keyof CfSequenceDiagramAttributes> & { [K in keyof CfSequenceDiagram & keyof CfSequenceDiagramAttributes]?: CfSequenceDiagram[K] } & { [K in keyof CfSequenceDiagram & keyof CfSequenceDiagramAttributes as `attr:${K}`]?: CfSequenceDiagramAttributes[K] } & { [K in keyof CfSequenceDiagram & keyof CfSequenceDiagramAttributes as `prop:${K}`]?: CfSequenceDiagram[K] };
-        "cf-settings-actions": Omit<CfSettingsActions, keyof CfSettingsActionsAttributes> & { [K in keyof CfSettingsActions & keyof CfSettingsActionsAttributes]?: CfSettingsActions[K] } & { [K in keyof CfSettingsActions & keyof CfSettingsActionsAttributes as `attr:${K}`]?: CfSettingsActionsAttributes[K] } & { [K in keyof CfSettingsActions & keyof CfSettingsActionsAttributes as `prop:${K}`]?: CfSettingsActions[K] };
-        "cf-settings-row": Omit<CfSettingsRow, keyof CfSettingsRowAttributes> & { [K in keyof CfSettingsRow & keyof CfSettingsRowAttributes]?: CfSettingsRow[K] } & { [K in keyof CfSettingsRow & keyof CfSettingsRowAttributes as `attr:${K}`]?: CfSettingsRowAttributes[K] } & { [K in keyof CfSettingsRow & keyof CfSettingsRowAttributes as `prop:${K}`]?: CfSettingsRow[K] };
-        "cf-settings-screen": Omit<CfSettingsScreen, keyof CfSettingsScreenAttributes> & { [K in keyof CfSettingsScreen & keyof CfSettingsScreenAttributes]?: CfSettingsScreen[K] } & { [K in keyof CfSettingsScreen & keyof CfSettingsScreenAttributes as `attr:${K}`]?: CfSettingsScreenAttributes[K] } & { [K in keyof CfSettingsScreen & keyof CfSettingsScreenAttributes as `prop:${K}`]?: CfSettingsScreen[K] };
-        "cf-settings-section": Omit<CfSettingsSection, keyof CfSettingsSectionAttributes> & { [K in keyof CfSettingsSection & keyof CfSettingsSectionAttributes]?: CfSettingsSection[K] } & { [K in keyof CfSettingsSection & keyof CfSettingsSectionAttributes as `attr:${K}`]?: CfSettingsSectionAttributes[K] } & { [K in keyof CfSettingsSection & keyof CfSettingsSectionAttributes as `prop:${K}`]?: CfSettingsSection[K] };
         "cf-side-navigation": Omit<CfSideNavigation, keyof CfSideNavigationAttributes> & { [K in keyof CfSideNavigation & keyof CfSideNavigationAttributes]?: CfSideNavigation[K] } & { [K in keyof CfSideNavigation & keyof CfSideNavigationAttributes as `attr:${K}`]?: CfSideNavigationAttributes[K] } & { [K in keyof CfSideNavigation & keyof CfSideNavigationAttributes as `prop:${K}`]?: CfSideNavigation[K] };
         "cf-sign-in-page": Omit<CfSignInPage, keyof CfSignInPageAttributes> & { [K in keyof CfSignInPage & keyof CfSignInPageAttributes]?: CfSignInPage[K] } & { [K in keyof CfSignInPage & keyof CfSignInPageAttributes as `attr:${K}`]?: CfSignInPageAttributes[K] } & { [K in keyof CfSignInPage & keyof CfSignInPageAttributes as `prop:${K}`]?: CfSignInPage[K] };
         "cf-signature-block": Omit<CfSignatureBlock, keyof CfSignatureBlockAttributes> & { [K in keyof CfSignatureBlock & keyof CfSignatureBlockAttributes]?: CfSignatureBlock[K] } & { [K in keyof CfSignatureBlock & keyof CfSignatureBlockAttributes as `attr:${K}`]?: CfSignatureBlockAttributes[K] } & { [K in keyof CfSignatureBlock & keyof CfSignatureBlockAttributes as `prop:${K}`]?: CfSignatureBlock[K] };
@@ -28480,9 +26270,6 @@ declare namespace LocalJSX {
         "cf-splitter": Omit<CfSplitter, keyof CfSplitterAttributes> & { [K in keyof CfSplitter & keyof CfSplitterAttributes]?: CfSplitter[K] } & { [K in keyof CfSplitter & keyof CfSplitterAttributes as `attr:${K}`]?: CfSplitterAttributes[K] } & { [K in keyof CfSplitter & keyof CfSplitterAttributes as `prop:${K}`]?: CfSplitter[K] };
         "cf-stat-block": Omit<CfStatBlock, keyof CfStatBlockAttributes> & { [K in keyof CfStatBlock & keyof CfStatBlockAttributes]?: CfStatBlock[K] } & { [K in keyof CfStatBlock & keyof CfStatBlockAttributes as `attr:${K}`]?: CfStatBlockAttributes[K] } & { [K in keyof CfStatBlock & keyof CfStatBlockAttributes as `prop:${K}`]?: CfStatBlock[K] };
         "cf-status": Omit<CfStatus, keyof CfStatusAttributes> & { [K in keyof CfStatus & keyof CfStatusAttributes]?: CfStatus[K] } & { [K in keyof CfStatus & keyof CfStatusAttributes as `attr:${K}`]?: CfStatusAttributes[K] } & { [K in keyof CfStatus & keyof CfStatusAttributes as `prop:${K}`]?: CfStatus[K] };
-        "cf-status-notice": Omit<CfStatusNotice, keyof CfStatusNoticeAttributes> & { [K in keyof CfStatusNotice & keyof CfStatusNoticeAttributes]?: CfStatusNotice[K] } & { [K in keyof CfStatusNotice & keyof CfStatusNoticeAttributes as `attr:${K}`]?: CfStatusNoticeAttributes[K] } & { [K in keyof CfStatusNotice & keyof CfStatusNoticeAttributes as `prop:${K}`]?: CfStatusNotice[K] };
-        "cf-status-page": Omit<CfStatusPage, keyof CfStatusPageAttributes> & { [K in keyof CfStatusPage & keyof CfStatusPageAttributes]?: CfStatusPage[K] } & { [K in keyof CfStatusPage & keyof CfStatusPageAttributes as `attr:${K}`]?: CfStatusPageAttributes[K] } & { [K in keyof CfStatusPage & keyof CfStatusPageAttributes as `prop:${K}`]?: CfStatusPage[K] };
-        "cf-status-service": Omit<CfStatusService, keyof CfStatusServiceAttributes> & { [K in keyof CfStatusService & keyof CfStatusServiceAttributes]?: CfStatusService[K] } & { [K in keyof CfStatusService & keyof CfStatusServiceAttributes as `attr:${K}`]?: CfStatusServiceAttributes[K] } & { [K in keyof CfStatusService & keyof CfStatusServiceAttributes as `prop:${K}`]?: CfStatusService[K] };
         "cf-status-strip": Omit<CfStatusStrip, keyof CfStatusStripAttributes> & { [K in keyof CfStatusStrip & keyof CfStatusStripAttributes]?: CfStatusStrip[K] } & { [K in keyof CfStatusStrip & keyof CfStatusStripAttributes as `attr:${K}`]?: CfStatusStripAttributes[K] } & { [K in keyof CfStatusStrip & keyof CfStatusStripAttributes as `prop:${K}`]?: CfStatusStrip[K] };
         "cf-stepper": Omit<CfStepper, keyof CfStepperAttributes> & { [K in keyof CfStepper & keyof CfStepperAttributes]?: CfStepper[K] } & { [K in keyof CfStepper & keyof CfStepperAttributes as `attr:${K}`]?: CfStepperAttributes[K] } & { [K in keyof CfStepper & keyof CfStepperAttributes as `prop:${K}`]?: CfStepper[K] };
         "cf-stepper-step": Omit<CfStepperStep, keyof CfStepperStepAttributes> & { [K in keyof CfStepperStep & keyof CfStepperStepAttributes]?: CfStepperStep[K] } & { [K in keyof CfStepperStep & keyof CfStepperStepAttributes as `attr:${K}`]?: CfStepperStepAttributes[K] } & { [K in keyof CfStepperStep & keyof CfStepperStepAttributes as `prop:${K}`]?: CfStepperStep[K] };
@@ -28492,7 +26279,6 @@ declare namespace LocalJSX {
         "cf-tabs": Omit<CfTabs, keyof CfTabsAttributes> & { [K in keyof CfTabs & keyof CfTabsAttributes]?: CfTabs[K] } & { [K in keyof CfTabs & keyof CfTabsAttributes as `attr:${K}`]?: CfTabsAttributes[K] } & { [K in keyof CfTabs & keyof CfTabsAttributes as `prop:${K}`]?: CfTabs[K] };
         "cf-tabs-panel": Omit<CfTabsPanel, keyof CfTabsPanelAttributes> & { [K in keyof CfTabsPanel & keyof CfTabsPanelAttributes]?: CfTabsPanel[K] } & { [K in keyof CfTabsPanel & keyof CfTabsPanelAttributes as `attr:${K}`]?: CfTabsPanelAttributes[K] } & { [K in keyof CfTabsPanel & keyof CfTabsPanelAttributes as `prop:${K}`]?: CfTabsPanel[K] };
         "cf-tag": Omit<CfTag, keyof CfTagAttributes> & { [K in keyof CfTag & keyof CfTagAttributes]?: CfTag[K] } & { [K in keyof CfTag & keyof CfTagAttributes as `attr:${K}`]?: CfTagAttributes[K] } & { [K in keyof CfTag & keyof CfTagAttributes as `prop:${K}`]?: CfTag[K] };
-        "cf-task-list": Omit<CfTaskList, keyof CfTaskListAttributes> & { [K in keyof CfTaskList & keyof CfTaskListAttributes]?: CfTaskList[K] } & { [K in keyof CfTaskList & keyof CfTaskListAttributes as `attr:${K}`]?: CfTaskListAttributes[K] } & { [K in keyof CfTaskList & keyof CfTaskListAttributes as `prop:${K}`]?: CfTaskList[K] };
         "cf-text-input": Omit<CfTextInput, keyof CfTextInputAttributes> & { [K in keyof CfTextInput & keyof CfTextInputAttributes]?: CfTextInput[K] } & { [K in keyof CfTextInput & keyof CfTextInputAttributes as `attr:${K}`]?: CfTextInputAttributes[K] } & { [K in keyof CfTextInput & keyof CfTextInputAttributes as `prop:${K}`]?: CfTextInput[K] };
         "cf-textarea": Omit<CfTextarea, keyof CfTextareaAttributes> & { [K in keyof CfTextarea & keyof CfTextareaAttributes]?: CfTextarea[K] } & { [K in keyof CfTextarea & keyof CfTextareaAttributes as `attr:${K}`]?: CfTextareaAttributes[K] } & { [K in keyof CfTextarea & keyof CfTextareaAttributes as `prop:${K}`]?: CfTextarea[K] };
         "cf-time-picker": Omit<CfTimePicker, keyof CfTimePickerAttributes> & { [K in keyof CfTimePicker & keyof CfTimePickerAttributes]?: CfTimePicker[K] } & { [K in keyof CfTimePicker & keyof CfTimePickerAttributes as `attr:${K}`]?: CfTimePickerAttributes[K] } & { [K in keyof CfTimePicker & keyof CfTimePickerAttributes as `prop:${K}`]?: CfTimePicker[K] };
@@ -28514,21 +26300,6 @@ export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
-            /**
-             * An access explainer page tells a reader who can use a system, what each level allows, and how to ask for access. The
-             * eyebrow, the title, the summary, and the date the rules were last reviewed are attributes. The sections are
-             * `cf-access-explainer-section` tags between the tags: the page draws each one with its heading, and builds the "On this
-             * page" list from their headings when `show-contents` is set. The breadcrumb and the Request access button have their
-             * own slots. The title is the `h1` of the page unless `heading-level` says otherwise, and the section headings are one
-             * level below it. The page does not draw the frame of the portal. Put it in a `cf-app-shell`.
-             */
-            "cf-access-explainer-page": LocalJSX.IntrinsicElements["cf-access-explainer-page"] & JSXBase.HTMLAttributes<HTMLCfAccessExplainerPageElement>;
-            /**
-             * One section of a `cf-access-explainer-page`. It draws nothing itself: the page draws it with its heading. The
-             * heading is the `heading` attribute, and the body is the content between the tags: a table, a list, notices, or text.
-             * The body keeps to the reading measure. Set `wide` for a body that needs the full width of the column, such as a table.
-             */
-            "cf-access-explainer-section": LocalJSX.IntrinsicElements["cf-access-explainer-section"] & JSXBase.HTMLAttributes<HTMLCfAccessExplainerSectionElement>;
             /**
              * An accordion is a stack of `cf-accordion-item` sections that each open to show content.
              * @fires cf-toggle - An item opened or closed. Bubbles from the item. `detail.open` is the new state.
@@ -28575,24 +26346,6 @@ declare module "@stencil/core" {
              * The shell draws the skip link and sends focus to the main region when it is used.
              */
             "cf-app-shell": LocalJSX.IntrinsicElements["cf-app-shell"] & JSXBase.HTMLAttributes<HTMLCfAppShellElement>;
-            /**
-             * An approval flow shows a request moving from submission through review to a decision, with its status, who acts
-             * next, and by when. The element owns the state of the request: `state` sets the status pill, the marker of each stage,
-             * the next-step panel, and the actions of the requester. The stages are `cf-approval-stage` tags between the tags, with
-             * the stage name and the detail line as attributes. The request number, the next step, and the activity heading are
-             * attributes, and the activity list is the `events` property: [{ date, text }]. The content between the tags is a
-             * summary beside the flow, such as the request details.
-             * The element changes its own state when the requester acts, asks for confirmation before it withdraws a request,
-             * announces the new state in a polite status region, and tells the page what happened with events.
-             * @fires cf-action - The requester selected an action. `detail.action` is `submit`, `delete`, `withdraw`, `resubmit`, or `restart`.
-             * @fires cf-state-change - The element changed its own state after an action. `detail` is `{ state, previous, action }`.
-             */
-            "cf-approval-flow": LocalJSX.IntrinsicElements["cf-approval-flow"] & JSXBase.HTMLAttributes<HTMLCfApprovalFlowElement>;
-            /**
-             * One stage of a `cf-approval-flow`. It draws nothing itself: the flow draws it in the tracker, with the marker that
-             * the state of the flow gives it. The flow has 4 stages in this order: Request, Review, Decision, and Notification.
-             */
-            "cf-approval-stage": LocalJSX.IntrinsicElements["cf-approval-stage"] & JSXBase.HTMLAttributes<HTMLCfApprovalStageElement>;
             /**
              * A chart that shows the size of a measure over time as a filled area. One series is one area from zero. Two or more series are parts of a total: each is a
              * band on the one before it, the first series at the bottom, and a missing value counts as 0. `series` is [{ key, label, slot? }]. `data` is
@@ -28770,29 +26523,6 @@ declare module "@stencil/core" {
              */
             "cf-chat-message": LocalJSX.IntrinsicElements["cf-chat-message"] & JSXBase.HTMLAttributes<HTMLCfChatMessageElement>;
             /**
-             * Check your answers shows every answer the reader gave, grouped in sections, with a way to change each one before the
-             * reader submits. The sections are `cf-check-your-answers-section` tags between the tags, and each section holds
-             * `cf-check-your-answers-row` tags. The tag draws the heading, the Back button, the declaration with its error, and the
-             * Submit button. It owns the declaration: Submit without the box selected shows the error and fires nothing, and
-             * `cf-submit` fires only when the reader may submit.
-             * @fires cf-back - The reader chose Back.
-             * @fires cf-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
-             * @fires cf-submit - The reader chose Submit with the declaration selected, and the tag is not `busy`.
-             */
-            "cf-check-your-answers": LocalJSX.IntrinsicElements["cf-check-your-answers"] & JSXBase.HTMLAttributes<HTMLCfCheckYourAnswersElement>;
-            /**
-             * One question and its answer in a `cf-check-your-answers-section`. It draws nothing itself: the section draws it. The
-             * `label` is the question in 1 to 4 words, the `value` is the answer in the words the reader chose, and the `name` names
-             * the field that holds the answer, so the page can open it. An empty `value` shows "Not provided" and an Add link.
-             */
-            "cf-check-your-answers-row": LocalJSX.IntrinsicElements["cf-check-your-answers-row"] & JSXBase.HTMLAttributes<HTMLCfCheckYourAnswersRowElement>;
-            /**
-             * One group of answers in `cf-check-your-answers`, such as the answers of one step. It holds a heading and the
-             * `cf-check-your-answers-row` tags between the tags, and draws them as a list of terms and answers.
-             * @fires cf-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
-             */
-            "cf-check-your-answers-section": LocalJSX.IntrinsicElements["cf-check-your-answers-section"] & JSXBase.HTMLAttributes<HTMLCfCheckYourAnswersSectionElement>;
-            /**
              * One option that is turned on or off, with its label to the right and an optional hint under the label. It submits
              * its value when it is checked.
              * @fires input - Native input event, when the checked state changes.
@@ -28806,13 +26536,6 @@ declare module "@stencil/core" {
              * @fires change - When the user checks or unchecks an option.
              */
             "cf-checkbox-group": LocalJSX.IntrinsicElements["cf-checkbox-group"] & JSXBase.HTMLAttributes<HTMLCfCheckboxGroupElement>;
-            /**
-             * A tile map of the 50 US states: one equal square tile for each state, placed on a grid that approximates its
-             * position, and colored by value on a sequential scale. `data` is [{ state, value }] with the state's full name. A
-             * state with no entry or a `null` value shows as "No data". It is not a boundary map.
-             * @fires cf-point-focus - When a state becomes the active reading, by pointer or keyboard. detail: { index, state, value }.
-             */
-            "cf-choropleth-map": LocalJSX.IntrinsicElements["cf-choropleth-map"] & JSXBase.HTMLAttributes<HTMLCfChoroplethMapElement>;
             /**
              * A clock for choosing a time of day. The person chooses the hour on the dial, then the minute. The numbers are a
              * `role="listbox"` with one tab stop, and the arrow keys move around the dial.
@@ -28897,15 +26620,6 @@ declare module "@stencil/core" {
              */
             "cf-confirmation-dialog": LocalJSX.IntrinsicElements["cf-confirmation-dialog"] & JSXBase.HTMLAttributes<HTMLCfConfirmationDialogElement>;
             /**
-             * A confirmation page tells the user that a task is done, gives the reference number, and says what happens next. The
-             * title, the reference, and the email address are attributes. The steps that follow are the content between the tags,
-             * normally a `cf-ordered-list`. The links onward are the `links` property: [{ label, href }]. The title is the `h1` of
-             * the page unless `heading-level` says otherwise. The page is a whole page: it draws its own `main` landmark and a skip
-             * link, and the frame is the content of the `banner`, `header`, and `footer` slots. A region with no content is not
-             * drawn.
-             */
-            "cf-confirmation-page": LocalJSX.IntrinsicElements["cf-confirmation-page"] & JSXBase.HTMLAttributes<HTMLCfConfirmationPageElement>;
-            /**
              * A connector joins two elements of a drawing by their ids: `from` and `to`. An end can be any element, such as a node, a card or a group. The connector finds its
              * path by itself. It bends around every other element that a connector beside it joins, and it is drawn again when an end moves or changes its size.
              * Put the connectors beside the elements they join, in one parent. The nearest box around them that has a `position` is the area they are drawn in.
@@ -28939,20 +26653,6 @@ declare module "@stencil/core" {
              * @fires cf-submit - The reader pressed the create button or pressed Enter in a field. The page reads its fields.
              */
             "cf-create-resource-flow": LocalJSX.IntrinsicElements["cf-create-resource-flow"] & JSXBase.HTMLAttributes<HTMLCfCreateResourceFlowElement>;
-            /**
-             * A dashboard shows the state of a service in one screen: a page header with its controls, a strip of key figures, and
-             * a grid of cards. The title and the eyebrow are attributes. The cards are `cf-dashboard-card` tags between the tags.
-             * The controls (such as a period filter) are the content of the `controls` slot, and the key figures are the content of
-             * the `metrics` slot, normally a `cf-metric-strip`.
-             */
-            "cf-dashboard": LocalJSX.IntrinsicElements["cf-dashboard"] & JSXBase.HTMLAttributes<HTMLCfDashboardElement>;
-            /**
-             * One card of a dashboard. It holds a title, a line that says how fresh the data is and where it comes from, the one
-             * message of the card (the conclusion to take from it), the body, and an optional link to the full report. The body is
-             * the content between the tags: a table, bars, stat blocks, or a chart. The `span` says how many of the 12 columns the
-             * card takes from the default range up.
-             */
-            "cf-dashboard-card": LocalJSX.IntrinsicElements["cf-dashboard-card"] & JSXBase.HTMLAttributes<HTMLCfDashboardCardElement>;
             /**
              * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
              * `columns` is an array of `{ key, label, sortable, align: 'start' | 'end', numeric, width, render }`. `render` is an
@@ -29119,12 +26819,6 @@ declare module "@stencil/core" {
              * and its content. The content is text or a link.
              */
             "cf-error-page-help-item": LocalJSX.IntrinsicElements["cf-error-page-help-item"] & JSXBase.HTMLAttributes<HTMLCfErrorPageHelpItemElement>;
-            /**
-             * Asks "Was this page helpful?" with Yes and No buttons, then collects an optional comment. It fires `cf-feedback` and
-             * shows a thank-you message. It does not send anything itself.
-             * @fires cf-feedback - When the user sends feedback. `detail` is `{ helpful: boolean, comment: string }`.
-             */
-            "cf-feedback-widget": LocalJSX.IntrinsicElements["cf-feedback-widget"] & JSXBase.HTMLAttributes<HTMLCfFeedbackWidgetElement>;
             /**
              * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
              * error are attributes. The fields are the content between the tags. A native `fieldset` in a shadow root does not
@@ -29311,16 +27005,6 @@ declare module "@stencil/core" {
              * @fires cf-section-change - The section in view changed. `detail.id` is the id of the section, or empty before the first one.
              */
             "cf-in-page-navigation": LocalJSX.IntrinsicElements["cf-in-page-navigation"] & JSXBase.HTMLAttributes<HTMLCfInPageNavigationElement>;
-            /**
-             * Incident communication tells users about an incident from first notice to resolution: what is affected, what they
-             * should do now, and when the next update comes. The title, the eyebrow, the stage word, the action text, and the
-             * next update time are attributes. The `stage` attribute is `Investigating`, `Identified`, `Monitoring`, or
-             * `Resolved`, and the element picks the pill tone. The updates are the `updates` property, an array of
-             * `{ stage, at, datetime, text }` with the newest first. The affected services are the `affected` property, an array
-             * of `{ name, status }` where status is `Operational`, `Degraded`, `Outage`, or `Maintenance`. Links, such as the
-             * link to the service status, go between the tags. The banner that every affected page shows is a separate `alert-banner`.
-             */
-            "cf-incident-communication": LocalJSX.IntrinsicElements["cf-incident-communication"] & JSXBase.HTMLAttributes<HTMLCfIncidentCommunicationElement>;
             /**
              * Inline edit shows one value and lets a user change it where it is shown. The value, the field name, and the row name
              * are attributes. The control that changes the value is the content of the `editor` slot. The element opens and closes
@@ -29519,8 +27203,9 @@ declare module "@stencil/core" {
              * shows the current step with its Back button, the step indicator, the progress bar, and the Continue button, and it
              * moves between the steps, the review page, and the saved page. The page keeps the answers and checks them: it listens
              * for `cf-continue`, shows errors with the `errors` property, and cancels the event to stay on the step. The review page
-             * is a `cf-check-your-answers` in the `review` slot. The `view` says which page shows: `step`, `review`, `saved`, or
-             * `done`.
+             * is the content of the `review` slot: the answers with a link to change each, and the button that submits. To open the
+             * step of an answer from there, the page sets `step`, `returning` and `view`. The `view` says which page shows: `step`,
+             * `review`, `saved`, or `done`.
              * @fires cf-continue - The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.
              * @fires cf-save - The reader chose the save button. Cancelable. The detail holds `step`.
              * @fires cf-step-change - The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
@@ -29724,20 +27409,13 @@ declare module "@stencil/core" {
              */
             "cf-rating-input": LocalJSX.IntrinsicElements["cf-rating-input"] & JSXBase.HTMLAttributes<HTMLCfRatingInputElement>;
             /**
-             * A map with true outlines, colored by value: the world by country, a country by state or province, with its largest cities. A click on a region opens the
+             * A map with true outlines, colored by value: the world by country, a country by state or province with its largest cities, or any other place that the page has a map of, such as a state by county. A click on a region opens the
              * map of that region, and a button leads back. The page loads the maps and gives them to the component in `maps`. Map files for every country are at
              * https://github.com/BlueRival/confection-geography: copy those you need into your own project.
              * @fires cf-point-focus - When a region becomes the active reading, by pointer or keyboard. detail: { index, id, name, value }.
              * @fires cf-region-open - When a person chooses a region, by a click or the Enter key. detail: { id, name }.
              */
             "cf-region-map": LocalJSX.IntrinsicElements["cf-region-map"] & JSXBase.HTMLAttributes<HTMLCfRegionMapElement>;
-            /**
-             * A review decision is the screen where a reviewer reads a request and its evidence, records one decision with a reason,
-             * and submits it. The element lays the three parts out and draws the evidence list and the recorded result. The summary
-             * and the decision panel are content between the tags, and the page owns the flow: the choice, the reason, the checks,
-             * and the confirmation.
-             */
-            "cf-review-decision": LocalJSX.IntrinsicElements["cf-review-decision"] & JSXBase.HTMLAttributes<HTMLCfReviewDecisionElement>;
             /**
              * One value of a whole as a ring that fills clockwise from the top, with the percent in the center and the name of
              * the measure under it.
@@ -29832,33 +27510,6 @@ declare module "@stencil/core" {
              * It scrolls sideways where it is wider than the page.
              */
             "cf-sequence-diagram": LocalJSX.IntrinsicElements["cf-sequence-diagram"] & JSXBase.HTMLAttributes<HTMLCfSequenceDiagramElement>;
-            /**
-             * The actions row at the end of a settings form: the Save and Cancel buttons, and a status line that says whether the
-             * form has unsaved changes or was saved. The buttons are the content between the tags. The status is an attribute and
-             * is announced politely.
-             */
-            "cf-settings-actions": LocalJSX.IntrinsicElements["cf-settings-actions"] & JSXBase.HTMLAttributes<HTMLCfSettingsActionsElement>;
-            /**
-             * A setting with a title, a description, and an action at its end, such as "Archive this project" with its button. The
-             * title and the description are attributes. The action is the content between the tags.
-             */
-            "cf-settings-row": LocalJSX.IntrinsicElements["cf-settings-row"] & JSXBase.HTMLAttributes<HTMLCfSettingsRowElement>;
-            /**
-             * A settings screen groups the settings of one subject into sections, with a navigation of the sections beside them.
-             * The sections are `cf-settings-section` tags between the tags. The navigation is made from them: each section adds one
-             * link, with its `heading` as the label and its `icon`. Choosing a link scrolls to the section and moves focus to its
-             * heading. `group` names the section that is current.
-             * @fires cf-group-change - The reader chose a section in the navigation. The detail holds `group`.
-             */
-            "cf-settings-screen": LocalJSX.IntrinsicElements["cf-settings-screen"] & JSXBase.HTMLAttributes<HTMLCfSettingsScreenElement>;
-            /**
-             * One section of a settings screen: a heading, a description, and the settings. The content between the tags is the
-             * settings: `cf-switch` tags (each saves at once), `cf-settings-row` tags (a setting with an action), or a `form` with
-             * its fields and a `cf-settings-actions` row at the end. The `name` is the id that the navigation links to. The
-             * `status` is a message announced politely, such as the result of a switch. An `irreversible` section marks the actions
-             * that cannot be undone with a warning border and a warning heading.
-             */
-            "cf-settings-section": LocalJSX.IntrinsicElements["cf-settings-section"] & JSXBase.HTMLAttributes<HTMLCfSettingsSectionElement>;
             /**
              * The links for the pages of one section of an application. At the wide range it is a list of fixed width, or a rail
              * of icons when `collapsed` is set. Below the wide range it is one button, "In this section", that opens the list.
@@ -29955,27 +27606,6 @@ declare module "@stencil/core" {
              */
             "cf-status": LocalJSX.IntrinsicElements["cf-status"] & JSXBase.HTMLAttributes<HTMLCfStatusElement>;
             /**
-             * One notice of a `cf-status-page`: an active incident or a planned maintenance. It draws nothing itself: the page draws
-             * it in the section that its `kind` names. The `stage` is the word in the status pill, such as `Monitoring`. The `when`
-             * is the start time of an incident, or the time window of a maintenance, and `datetime` is its machine readable form.
-             */
-            "cf-status-notice": LocalJSX.IntrinsicElements["cf-status-notice"] & JSXBase.HTMLAttributes<HTMLCfStatusNoticeElement>;
-            /**
-             * A status page is a public page for a service. It shows the overall status, the active incidents, the planned
-             * maintenance, the status of each service, and a history of the past 90 days. The overall status is computed from the
-             * `cf-status-service` tags: the most severe state of any service wins. The services are `cf-status-service` tags
-             * between the tags, and the incidents and the maintenance are `cf-status-notice` tags. The page sorts the notices
-             * into the two sections. The title is the `h1` of the page unless `heading-level` says otherwise. The sections are one
-             * level below it, and the notices two levels below it. The page does not draw the frame of the portal. Put it in a
-             * `cf-app-shell`.
-             */
-            "cf-status-page": LocalJSX.IntrinsicElements["cf-status-page"] & JSXBase.HTMLAttributes<HTMLCfStatusPageElement>;
-            /**
-             * One service of a `cf-status-page`. It draws nothing itself: the page draws it as a list item with a status pill, and
-             * uses its state to compute the overall status. The state is `Operational`, `Degraded`, `Outage`, or `Maintenance`.
-             */
-            "cf-status-service": LocalJSX.IntrinsicElements["cf-status-service"] & JSXBase.HTMLAttributes<HTMLCfStatusServiceElement>;
-            /**
              * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
              * `data` is [{ date: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
              * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
@@ -30039,17 +27669,6 @@ declare module "@stencil/core" {
              * @fires cf-remove - When the user presses the remove button. `detail.label` is the label of the tag.
              */
             "cf-tag": LocalJSX.IntrinsicElements["cf-tag"] & JSXBase.HTMLAttributes<HTMLCfTagElement>;
-            /**
-             * A task list shows the tasks of one piece of work in numbered sections, with a status for each task, a count of the
-             * completed tasks, and a submit section that opens when every task is complete. A task that waits on other tasks is
-             * shown as Cannot start yet, with no link, until those tasks are completed.
-             * `sections` is [{ heading, tasks: [{ id, name, hint, status, needs, needsText }] }]. `status` is `Not started`,
-             * `In progress`, or `Completed`. `needs` lists the ids of the tasks that must be completed first, and `needsText` is the
-             * hint to show while they are not. The section headings and the submit heading are headings at `heading-level`.
-             * @fires cf-task-open - The user selected a task link. detail: { id }. The page shows the task.
-             * @fires cf-task-submit - The user selected the submit button, which is enabled when every task is complete.
-             */
-            "cf-task-list": LocalJSX.IntrinsicElements["cf-task-list"] & JSXBase.HTMLAttributes<HTMLCfTaskListElement>;
             /**
              * A single-line field for typed text, with its label, hint, and error message.
              */

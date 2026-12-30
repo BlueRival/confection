@@ -1,4 +1,4 @@
-/* Implements components/stepper/spec.md, spec version 0.1.0. The markers match approval-flow. */
+/* Implements components/stepper/spec.md, spec version 0.1.0. */
 @layer cf.elements {
   .cf-stepper {
     --_marker-size: var(--cf-space-400);

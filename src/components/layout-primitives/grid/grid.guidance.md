@@ -2,6 +2,7 @@
 
 - Lay out cards, stat blocks, or figures of equal importance in columns.
 - Place 2 related panels side by side on wider screens.
+- Put a side column beside the main content of a page, such as a list of the sections or a panel of facts: `cf-grid--side-start` or `cf-grid--side-end`. The side column takes a third, or a quarter with `cf-grid--side-narrow`, and lies under or above the main column in a narrow container.
 
 ## When not to use
 
@@ -15,7 +16,7 @@ None.
 ## Accessibility
 
 - 1.3.2 Meaningful sequence: cells fill rows in source order. The grid never reorders cells.
-- 1.4.10 Reflow: the grid is 1 column at the narrow range.
+- 1.4.10 Reflow: the grid is 1 column at the narrow range. A side column follows the order of the page: put it first in the page when a reader needs it first.
 - ARIA pattern: none. The grid is a layout. Use `table` for data in rows and columns.
 
 ## Related items

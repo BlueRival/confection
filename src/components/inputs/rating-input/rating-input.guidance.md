@@ -5,7 +5,7 @@
 
 ## When not to use
 
-- The answer is yes or no. Use `feedback-widget`.
+- The answer is yes or no. Use a `button-group` that keeps one choice.
 - The choices are not steps of one scale. Use `radio-group`.
 - The scale has more than 10 steps, or the exact number matters. Use `number-input` or `slider`.
 - The survey needs a scale with a middle that means "neither". Use `radio-group` with the words written out.
@@ -31,5 +31,5 @@
 ## Related items
 
 - `radio-group`: one choice from options that are not steps of a scale.
-- `feedback-widget`: a yes or no answer about a page, with a comment.
+- `button-group`: a yes or no answer about a page.
 - `slider`: a number on a longer scale.

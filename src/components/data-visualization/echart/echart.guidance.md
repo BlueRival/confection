@@ -13,7 +13,7 @@
 - Parts of a whole: use `pie-chart`, `treemap`, or `bar-chart` with `stacked`.
 - Values by weekday and hour or by two categories: use `heatmap`.
 - A relationship between two measures: use `scatter-plot` or `bubble-chart`.
-- Regions shaded by value: use `region-map`, or `choropleth-map` for the US states as equal tiles.
+- Regions shaded by value: use `region-map`.
 
 ## Content rules
 

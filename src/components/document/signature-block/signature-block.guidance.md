@@ -7,7 +7,7 @@
 ## When not to use
 
 - The act of approving in an application: use `button` and `confirmation-dialog`, and show the result here.
-- The state of each step of an approval: use `approval-flow`.
+- The state of each step of an approval: use a `timeline` with a status on each event.
 - The owner and approver facts at the top of a policy: use `key-value-list`.
 - A list of authors: write them as text.
 
@@ -33,4 +33,4 @@
 
 - `page-break-rule`: keeps other blocks on one page. This block does it by itself.
 - `key-value-list`: the owner and approver facts.
-- `approval-flow`: the steps of an approval.
+- `timeline`: the steps of an approval.

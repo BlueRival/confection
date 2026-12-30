@@ -1,5 +1,5 @@
 /* Implements components/grid/spec.md, spec version 0.1.0. */
-/** A grid places its children in equal columns, and reduces the number of columns as its container narrows. */
+/** A grid places its children in equal columns, or in a main column with a side column, and reduces the number of columns as its container narrows. */
 @layer cf.elements {
   .cf-grid {
     display: grid;
@@ -36,6 +36,29 @@
 
     .cf-grid--cols-4 {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    /* A main column with a side column: the side takes a third, or a quarter when it is narrow. Under this width the two lie one under the other. */
+    /* Each column is as tall as its content, so a short side column does not stretch to the height of the main one. */
+    .cf-grid--side-end,
+    .cf-grid--side-start {
+      align-items: start;
+    }
+
+    .cf-grid--side-end {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+
+    .cf-grid--side-start {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+
+    .cf-grid--side-end.cf-grid--side-narrow {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    }
+
+    .cf-grid--side-start.cf-grid--side-narrow {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
     }
   }
 }

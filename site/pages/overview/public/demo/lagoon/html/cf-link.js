@@ -1,2 +1,2 @@
-import{C as o,d as s}from"./p-B2oXcrtK.js";const t=o;const r=s;export{t as CfLink,r as defineCustomElement};
+import{C as s,d as o}from"./p-CmRvLstO.js";const t=s;const m=o;export{t as CfLink,m as defineCustomElement};
 //# sourceMappingURL=cf-link.js.map

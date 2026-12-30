@@ -1,6 +1,6 @@
 // The live screen: numbers that move, the state of each hub, and the open incident.
 import { TODAY, between, day, hubs, next } from './data.js';
-import { chartCard, el, grid, stack, stateCard } from './dom.js';
+import { chartCard, cluster, el, grid, pill, stack, stateCard, text } from './dom.js';
 
 const PACE = 2000;
 const POINTS = 40;
@@ -41,33 +41,60 @@ const hubCard = (hub) =>
     el('p', { class: 'cf-caption-text' }, 'Checked ', el('time', { dateTime: `${TODAY}T14:40:00Z` }, '1 minute ago')),
   );
 
+const UPDATES = [
+  {
+    heading: 'Identified',
+    status: 'warning',
+    time: '9:31 a.m.',
+    datetime: `${TODAY}T14:31:00Z`,
+    words: 'Interstate 70 is closed. 42 trucks take the southern route.',
+  },
+  {
+    heading: 'Investigating',
+    status: 'error',
+    time: '9:05 a.m.',
+    datetime: `${TODAY}T14:05:00Z`,
+    words: 'Trucks from the west arrive late. Traffic control looks for the cause.',
+  },
+];
+const AFFECTED = [
+  ['Denver hub', 'degraded'],
+  ['Chicago hub', 'degraded'],
+  ['Dallas hub', 'operational'],
+];
+
+// The notice of an incident, made of general parts: a card, a callout, a timeline of the updates, and the state of each hub.
 const incident = () =>
   el(
-    'cf-incident-communication',
-    {
-      eyebrow: 'Incident today',
-      heading: 'Snow slows the Denver hub',
-      headingLevel: 2,
-      stage: 'Identified',
-      action: 'Send new parcels for Utah and Wyoming through Dallas until noon.',
-      nextUpdate: '10:30 a.m.',
-      nextUpdateDatetime: `${TODAY}T15:30:00Z`,
-      updates: [
-        { stage: 'Identified', at: '9:31 a.m.', datetime: `${TODAY}T14:31:00Z`, text: 'Interstate 70 is closed. 42 trucks take the southern route.' },
-        {
-          stage: 'Investigating',
-          at: '9:05 a.m.',
-          datetime: `${TODAY}T14:05:00Z`,
-          text: 'Trucks from the west arrive late. Traffic control looks for the cause.',
-        },
-      ],
-      affected: [
-        { name: 'Denver hub', status: 'Degraded' },
-        { name: 'Chicago hub', status: 'Degraded' },
-        { name: 'Dallas hub', status: 'Operational' },
-      ],
-    },
-    'Parcels to Colorado, Utah and Wyoming arrive up to one day late.',
+    'cf-card',
+    { eyebrow: 'Incident today', heading: 'Snow slows the Denver hub', headingLevel: 2 },
+    stack(
+      cluster(pill('Identified', 'warning'), text('Parcels to Colorado, Utah and Wyoming arrive up to one day late.')),
+      el(
+        'div',
+        { class: 'cf-grid cf-grid--side-end cf-grid--loose' },
+        stack(
+          el(
+            'cf-callout',
+            { variant: 'neutral', heading: 'What to do now' },
+            text('Send new parcels for Utah and Wyoming through Dallas until noon.'),
+          ),
+          el(
+            'cf-timeline',
+            { headingLevel: 3, label: 'Updates, newest first' },
+            UPDATES.map(({ words, ...settings }) => el('cf-timeline-event', settings, words)),
+          ),
+        ),
+        stack(
+          el(
+            'cf-key-value-list',
+            {},
+            AFFECTED.map(([label, state]) => el('cf-key-value-list-row', { label }, el('cf-status', { form: 'pill', state }))),
+          ),
+          el('p', { class: 'cf-body-text' }, el('strong', {}, 'Next update by ', el('time', { dateTime: `${TODAY}T15:30:00Z` }, '10:30 a.m.'))),
+        ),
+      ),
+    ),
   );
 
 const HOURS = Array.from({ length: 12 }, (_, index) => ({ key: `h${String(index)}`, label: `${String(index * 2)}:00`, short: String(index * 2) }));

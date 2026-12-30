@@ -32,8 +32,8 @@
 
 ## Related items
 
-- `check-your-answers`: the page after the last step.
+- `key-value-list`: the answers on the page after the last step.
 - `form-page`: the layout of each step.
 - `form`: checks the answers of a step.
 - `progress-bar`, `button`, `eyebrow-label`: the parts.
-- `confirmation-page`: the page after the user submits the review.
+- `callout`: the result on the page after the user submits the review.

@@ -25,4 +25,4 @@
 
 ## Related items
 
-- `slide-title`: the title area at the top.
+- `slide-frame`: the slide that the footer closes.

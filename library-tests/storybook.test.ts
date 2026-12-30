@@ -324,7 +324,7 @@ describe('the menu of the browser', () => {
     await page.close();
   });
 
-  it.each(['cf-detail-panel', 'cf-settings-actions'])('finds a component by a tag: %s', async (tag) => {
+  it.each(['cf-detail-panel', 'cf-tabs-panel'])('finds a component by a tag: %s', async (tag) => {
     const { page } = await newPage(BUTTON);
     await page.goto(`${ORIGIN}/index.html?path=/story/${BUTTON}`);
     await page.locator(CHOSEN).waitFor();
@@ -383,7 +383,7 @@ describe('the links to other items', () => {
 
   // The guidance and the table of the settings are drawn by two parts of Storybook, and only the first one follows a link by itself.
   it.each([
-    ['the guidance', 'li', 'components-status-incident-communication--docs', 'components-feedback-empty-state--docs', 'Empty state'],
+    ['the guidance', 'li', 'components-feedback-skeleton--docs', 'components-feedback-empty-state--docs', 'Empty state'],
     ['the settings', '.docblock-argstable', 'components-data-display-metric-strip--docs', 'components-data-display-stat-block--docs', 'Stat block'],
   ])('open in the browser with its menu, from %s', async (_, part, from, to, heading) => {
     const { page, faults } = await newPage(from);

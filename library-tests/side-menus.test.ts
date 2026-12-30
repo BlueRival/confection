@@ -14,10 +14,6 @@ const TALL = '<div style="block-size: 4000px">Content</div>';
 const entries = (count: number): { id: string; label: string }[] =>
   Array.from({ length: count }, (_, index) => ({ id: `to-${index}`, label: `Link ${index}` }));
 const links = (count: number): string => Array.from({ length: count }, (_, index) => `<p><a href="#to-${index}">Link ${index}</a></p>`).join('');
-const sections = (element: string, count: number): string =>
-  Array.from({ length: count }, (_, index) => `<${prefix}-${element} name="s${index}" heading="Section ${index}">Text</${prefix}-${element}>`).join(
-    '',
-  );
 
 // Each region: the element that has it, the part that stays in view (`host` is the element itself), and the element with so many entries.
 const REGIONS = [
@@ -30,17 +26,6 @@ const REGIONS = [
     element: 'form-page',
     part: 'aside',
     draw: (count: number) => `<${prefix}-form-page heading="Form"><div slot="aside">${links(count)}</div>${TALL}</${prefix}-form-page>`,
-  },
-  {
-    element: 'settings-screen',
-    part: 'nav',
-    draw: (count: number) => `<${prefix}-settings-screen>${sections('settings-section', count)}</${prefix}-settings-screen>`,
-  },
-  {
-    element: 'access-explainer-page',
-    part: 'contents',
-    draw: (count: number) =>
-      `<${prefix}-access-explainer-page heading="Access" show-contents>${sections('access-explainer-section', count)}</${prefix}-access-explainer-page>`,
   },
   {
     element: 'in-page-navigation',

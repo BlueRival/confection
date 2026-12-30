@@ -11,16 +11,12 @@ const PARTS = [
 const agenda = (id: string, page: number, current = 0): string => {
   const rows = PARTS.map(([title, time], index) => {
     const isCurrent = index + 1 === current;
-    const label = isCurrent ? '<span class="cf-agenda-item__current-label">Current section</span>' : '';
-    return `<li class="cf-agenda-item"${isCurrent ? ' aria-current="step"' : ''}>
-    <span class="cf-agenda-item__number">${index + 1}</span>
-    <div class="cf-agenda-item__body"><span class="cf-agenda-item__title">${title}</span>${label}</div>
-    <span class="cf-agenda-item__duration">${time}</span>
-  </li>`;
+    const mark = isCurrent ? ' <cf-status form="pill" tone="info" label="Current section"></cf-status>' : '';
+    return `<li${isCurrent ? ' aria-current="step"' : ''}><div class="cf-cluster cf-cluster--between"><span>${isCurrent ? `<strong>${title}</strong>` : title}${mark}</span><span class="cf-caption-text">${time}</span></div></li>`;
   });
-  const body = `<ol class="cf-ordered-list cf-ordered-list--plain">
+  const body = `<cf-ordered-list variant="spaced">
   ${rows.join('\n  ')}
-</ol>
+</cf-ordered-list>
 <cf-callout variant="neutral" plain>Decision needed: approve the migration budget for 2027, $1,250,000.</cf-callout>`;
   return slide({ id, title: 'Agenda', page, body });
 };
@@ -29,7 +25,7 @@ export const example: Example = {
   title: 'Agenda slide',
   group: 'Slides',
   description:
-    'The parts of a talk in order, each with its time, and what the talk is for. It is a `slide-frame` with an `ordered-list` of `agenda-item` rows and a plain `callout` with the decision. Show it again between two parts with the current row marked.',
+    'The parts of a talk in order, each with its time, and what the talk is for. It is a `slide-frame` with an `ordered-list`, where each row is a `cluster` of the title and its time, and a plain `callout` with the decision. The current part carries a `status` pill. Show it again between two parts with the current row marked.',
   samples: [
     { name: 'Before the first part', html: agenda('agenda-start', 2) },
     { name: 'Between two parts, with the current one marked', html: agenda('agenda-second', 6, 2) },

@@ -10,7 +10,6 @@ const MENU = '<a href="#one">One</a> <a href="#two">Two</a>';
 const slotted = `<nav slot="header">${MENU}</nav><p>Content <button id="next">Next</button></p>`;
 const LAYOUTS = {
   'the app shell': [`${X}-app-shell`, `<${X}-app-shell>${slotted}</${X}-app-shell>`],
-  'the confirmation page': [`${X}-confirmation-page`, `<${X}-confirmation-page heading="Done">${slotted}</${X}-confirmation-page>`],
   'the sign-in page': [`${X}-sign-in-page`, `<${X}-sign-in-page heading="Sign in">${slotted}</${X}-sign-in-page>`],
   'a page of your own': [`${X}-link`, `<${X}-link variant="skip"></${X}-link><nav>${MENU}</nav><main>Content <button id="next">Next</button></main>`],
 } as const;

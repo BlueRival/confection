@@ -6,7 +6,7 @@
 
 ## When not to use
 
-- Public services: the user changes values on a form page with `check-your-answers`.
+- Public services: the user changes values on a form page, from a page that lists every answer with a link to change it.
 - A value whose change needs approval, starts a process, costs money, or cannot be undone, such as production billing or a firewall rule: open a form or a `confirmation-dialog`.
 - A value with a rule that depends on other fields: open a form so the user sees all fields together.
 - A value longer than 1 line, a file, or a choice of more than 7 options: open a form.

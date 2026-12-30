@@ -32,4 +32,4 @@
 - `stack`: spaces blocks without a line.
 - `cluster`: the row that a vertical line stands in.
 - `section-heading`: opens a new section.
-- `page-header-block`, `document-title-block`, `slide-title`: each has the brand line at its top edge.
+- `page-header-block`, `document-title-block`: each has the brand line at its top edge.

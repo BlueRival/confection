@@ -1,6 +1,10 @@
 // The map of the country: one measure at a time, and the details of the state that the reader points at.
 import { count, states } from './data.js';
 import { chartCard, el, facts, grid, pill } from './dom.js';
+import { UNITED_STATES } from './us-map.js';
+
+// The map names each state by its code, such as US-CO; the data names it by its name.
+const ID_OF = Object.fromEntries(UNITED_STATES.features.map(({ properties }) => [properties.name, properties.id]));
 
 const MEASURES = {
   parcels: {
@@ -62,19 +66,20 @@ const ranking = (measure) => {
 
 const mapCard = (measure, show) => {
   const { label, unit, format, title, takeaway } = MEASURES[measure];
-  const data = states.map((row) => ({ state: row.state, value: row[measure] }));
+  const data = states.map((row) => ({ id: ID_OF[row.state], value: row[measure] }));
   return chartCard(
     { eyebrow: 'Today', heading: title, takeaway, asOf: '9:40 a.m. on November 20, 2026', source: 'Hub scanners' },
-    el('cf-choropleth-map', {
+    el('cf-region-map', {
       label: title,
+      place: 'US',
+      maps: { US: UNITED_STATES },
       valueLabel: label,
       format,
       ...(unit ? { unit } : {}),
       size: 'lg',
       data,
       on: {
-        'cf-point-focus': ({ detail }) =>
-          show(states.find(({ state }) => state === detail?.state || state === detail?.label) ?? states[detail?.index]),
+        'cf-point-focus': ({ detail }) => show(states.find(({ state }) => state === detail?.name)),
       },
     }),
   );

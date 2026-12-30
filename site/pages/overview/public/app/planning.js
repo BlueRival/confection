@@ -73,19 +73,32 @@ const tasks = () =>
   el(
     'cf-card',
     { heading: 'Before December 1', headingLevel: 2 },
-    el('cf-task-list', {
-      headingLevel: 3,
-      sections: [
-        {
-          heading: 'This week',
-          tasks: [
-            { id: 'a', name: 'Sign the van contract', status: 'Completed' },
-            { id: 'b', name: 'Check the snow plan for Denver', status: 'In progress' },
-            { id: 'c', name: 'Tell customers the last order dates', status: 'Not started' },
-          ],
-        },
+    el('cf-table', {
+      caption: 'This week',
+      stacked: true,
+      columns: [{ label: 'Task' }, { label: 'Status' }],
+      rows: [
+        [
+          { text: 'Sign the van contract', href: '#planning' },
+          { text: 'Completed', tone: 'success' },
+        ],
+        [
+          { text: 'Check the snow plan for Denver', href: '#planning' },
+          { text: 'In progress', tone: 'info' },
+        ],
+        [
+          { text: 'Tell customers the last order dates', href: '#planning' },
+          { text: 'Not started', tone: 'neutral' },
+        ],
       ],
-      on: { 'cf-task-open': () => say('A real app opens the task here.', { variant: 'info' }) },
+      on: {
+        click: (event) => {
+          if (event.composedPath().some(({ localName }) => localName === 'a')) {
+            event.preventDefault();
+            say('A real app opens the task here.', { variant: 'info' });
+          }
+        },
+      },
     }),
   );
 

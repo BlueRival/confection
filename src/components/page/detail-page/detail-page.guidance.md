@@ -8,7 +8,7 @@
 
 - A queue the reader works through, comparing records: use `list-and-detail`.
 - A page that creates or edits the record in steps: use `multi-step-form` or `form-page`.
-- A page for a person's own settings: use `settings-screen`.
+- A page for a person's own settings: use `tabs` with the tabs down the side.
 - A record with 4 or fewer facts and no related items: show it in a panel on the page that links to it.
 
 ## Content rules

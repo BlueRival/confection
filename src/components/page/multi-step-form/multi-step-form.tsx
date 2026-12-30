@@ -15,11 +15,12 @@ import { textOf } from '../../../shared/language/language';
  * shows the current step with its Back button, the step indicator, the progress bar, and the Continue button, and it
  * moves between the steps, the review page, and the saved page. The page keeps the answers and checks them: it listens
  * for `cf-continue`, shows errors with the `errors` property, and cancels the event to stay on the step. The review page
- * is a `cf-check-your-answers` in the `review` slot. The `view` says which page shows: `step`, `review`, `saved`, or
- * `done`.
+ * is the content of the `review` slot: the answers with a link to change each, and the button that submits. To open the
+ * step of an answer from there, the page sets `step`, `returning` and `view`. The `view` says which page shows: `step`,
+ * `review`, `saved`, or `done`.
  *
  * @slot - The steps, as `cf-form-step` tags. Only the current one shows, and the others keep their answers.
- * @slot review - The review page, a `cf-check-your-answers`, shown when `view` is `review`.
+ * @slot review - The review page, shown when `view` is `review`: the answers, each with a link to change it, and the button that submits.
  * @slot saved - The text of the saved page: where the request is saved and who can open it.
  * @slot done - The page shown after the reader submits, such as a confirmation, when `view` is `done`.
  * @fires cf-continue - The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.

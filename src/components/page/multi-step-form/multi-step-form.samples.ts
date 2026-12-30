@@ -15,8 +15,16 @@ const STEPS = [
     '<cf-text-input name="contactName" label="Technical contact name"></cf-text-input><cf-text-input name="contactEmail" label="Technical contact email address" type="email"></cf-text-input>',
   ),
 ].join('');
-const REVIEW =
-  '<cf-check-your-answers slot="review" eyebrow="Request a cloud project" progress="100" progress-label="Request progress" heading="Check your answers before you submit" back-label="Back" declaration-label="I confirm that the information in this request is correct."><cf-check-your-answers-section heading="Workload"><cf-check-your-answers-row name="workload" label="Workload name" value="Storefront portal" change-href="#step-1"></cf-check-your-answers-row></cf-check-your-answers-section><cf-check-your-answers-section heading="Budget and billing"><cf-check-your-answers-row name="budget" label="Monthly budget" value="$12,000.00" change-href="#step-2"></cf-check-your-answers-row></cf-check-your-answers-section></cf-check-your-answers>';
+const answer = (label: string, value: string, href: string): string =>
+  `<cf-key-value-list-row label="${label}"><div class="cf-cluster cf-cluster--between cf-cluster--nowrap"><span>${value}</span><a class="cf-link" href="${href}">Change<span class="cf-visually-hidden-text"> ${label.toLowerCase()}</span></a></div></cf-key-value-list-row>`;
+const REVIEW = `<div slot="review" class="cf-stack cf-stack--loose">
+  <h1 class="cf-page-title">Check your answers before you submit</h1>
+  <cf-key-value-list variant="bordered">${answer('Workload name', 'Storefront portal', '#step-1')}${answer('Monthly budget', '$12,000.00', '#step-2')}</cf-key-value-list>
+  <cf-form><form novalidate class="cf-stack">
+    <cf-checkbox name="declared" label="I confirm that the information in this request is correct." required></cf-checkbox>
+    <div class="cf-cluster"><cf-button type="submit">Submit request</cf-button></div>
+  </form></cf-form>
+</div>`;
 
 export const samples: readonly Sample[] = [
   {
