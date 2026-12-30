@@ -95,10 +95,35 @@ describe('a masonry on the page', () => {
     expect(allInside(host, 'slot').map((slot) => (slot as HTMLSlotElement).assignedElements()[0]?.textContent)).toEqual(['Two', 'Three', 'Four']);
   });
 
+  it('goes in rows of one height when the page asks for that, and then puts no item in a column', async () => {
+    const resized = mockResizes();
+    columns(2);
+    const layout = placeBoxes({ '.cf-masonry': [0, 0, 600, 500], '.cf-masonry__item': [0, 0, 280, 100] });
+    restore = layout.restore;
+    const host = await mountElement('cf-masonry', { direction: 'rows', rowHeight: 'lg' }, '<p>One</p><p>Two</p><p>Three</p>');
+    await resized();
+    expect(inside(host, '[part=grid]').className).toBe('cf-masonry cf-masonry--rows cf-masonry--row-lg');
+    expect(placesOf(host)).toEqual([' at ', ' at ', ' at ']);
+    expect(allInside(host, 'slot').map((slot) => (slot as HTMLSlotElement).assignedElements()[0]?.textContent)).toEqual(['One', 'Two', 'Three']);
+  });
+
+  it('takes the places of the columns away when the direction changes to rows', async () => {
+    const { host } = await laidOut(2);
+    host.setAttribute('direction', 'rows');
+    await rendered();
+    expect(inside(host, '[part=grid]').className).toBe('cf-masonry cf-masonry--rows');
+    expect(placesOf(host)).toEqual([' at ', ' at ', ' at ']);
+  });
+
   it('stays a plain grid while it is hidden', async () => {
     const host = await mountElement('cf-masonry', {}, '<p>One</p>');
     expect(inside(host, '[part=grid]').className).toBe('cf-masonry');
   });
 });
 
-checkContract(import.meta.dirname, samples, { classes: ['cf-masonry--placed'], slots: [''] });
+// The height of a row shows in rows only, and the first sample goes in columns.
+checkContract(import.meta.dirname, samples, {
+  classes: ['cf-masonry--placed', 'cf-masonry--row-lg'],
+  settings: ['rowHeight'],
+  slots: [''],
+});

@@ -6086,7 +6086,8 @@ export namespace Components {
     /**
      * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
      * that is the shortest so far, so items are read, and reached with Tab, in the order of the page. The number of columns
-     * follows the width of the element.
+     * follows the width of the element. With `direction="rows"` the items go in rows of one height, each as wide as it is at that height, as a wall of pictures;
+     * the rows are filled from the start to the end, in the order of the page.
      */
     interface CfMasonry {
         /**
@@ -6095,10 +6096,20 @@ export namespace Components {
          */
         "columnWidth": 'sm' | 'md' | 'lg';
         /**
+          * The direction: `columns` of one width where each item keeps its height, or `rows` of one height where each item keeps its width.
+          * @default 'columns'
+         */
+        "direction": 'columns' | 'rows';
+        /**
           * The space between the items: tight, default, or loose.
           * @default 'default'
          */
         "gap": 'tight' | 'default' | 'loose';
+        /**
+          * The height of a row, when the direction is rows: sm (128 px), md (200 px), or lg (280 px).
+          * @default 'md'
+         */
+        "rowHeight": 'sm' | 'md' | 'lg';
     }
     /**
      * A grid of rows and columns with a symbol and a status name in each cell, such as the state of each compliance control
@@ -13687,7 +13698,8 @@ declare global {
     /**
      * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
      * that is the shortest so far, so items are read, and reached with Tab, in the order of the page. The number of columns
-     * follows the width of the element.
+     * follows the width of the element. With `direction="rows"` the items go in rows of one height, each as wide as it is at that height, as a wall of pictures;
+     * the rows are filled from the start to the end, in the order of the page.
      */
     interface HTMLCfMasonryElement extends Components.CfMasonry, HTMLStencilElement {
     }
@@ -21704,7 +21716,8 @@ declare namespace LocalJSX {
     /**
      * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
      * that is the shortest so far, so items are read, and reached with Tab, in the order of the page. The number of columns
-     * follows the width of the element.
+     * follows the width of the element. With `direction="rows"` the items go in rows of one height, each as wide as it is at that height, as a wall of pictures;
+     * the rows are filled from the start to the end, in the order of the page.
      */
     interface CfMasonry {
         /**
@@ -21713,10 +21726,20 @@ declare namespace LocalJSX {
          */
         "columnWidth"?: 'sm' | 'md' | 'lg';
         /**
+          * The direction: `columns` of one width where each item keeps its height, or `rows` of one height where each item keeps its width.
+          * @default 'columns'
+         */
+        "direction"?: 'columns' | 'rows';
+        /**
           * The space between the items: tight, default, or loose.
           * @default 'default'
          */
         "gap"?: 'tight' | 'default' | 'loose';
+        /**
+          * The height of a row, when the direction is rows: sm (128 px), md (200 px), or lg (280 px).
+          * @default 'md'
+         */
+        "rowHeight"?: 'sm' | 'md' | 'lg';
     }
     /**
      * A grid of rows and columns with a symbol and a status name in each cell, such as the state of each compliance control
@@ -27926,6 +27949,8 @@ declare namespace LocalJSX {
     }
     interface CfMasonryAttributes {
         "columnWidth": 'sm' | 'md' | 'lg';
+        "direction": 'columns' | 'rows';
+        "rowHeight": 'sm' | 'md' | 'lg';
         "gap": 'tight' | 'default' | 'loose';
     }
     interface CfMatrixGridAttributes {
@@ -30054,7 +30079,8 @@ declare module "@stencil/core" {
             /**
              * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
              * that is the shortest so far, so items are read, and reached with Tab, in the order of the page. The number of columns
-             * follows the width of the element.
+             * follows the width of the element. With `direction="rows"` the items go in rows of one height, each as wide as it is at that height, as a wall of pictures;
+             * the rows are filled from the start to the end, in the order of the page.
              */
             "cf-masonry": LocalJSX.IntrinsicElements["cf-masonry"] & JSXBase.HTMLAttributes<HTMLCfMasonryElement>;
             /**

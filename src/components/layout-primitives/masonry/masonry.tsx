@@ -1,4 +1,4 @@
-// Lays its children out in columns of equal width, where each one keeps its own height.
+// Lays its children out in columns of equal width, where each one keeps its own height, or in rows of equal height, where each one keeps its own width.
 import { Component, Element, Prop, forceUpdate, h } from '@stencil/core';
 import { mutationObserver, resizeObserver } from '../../../shared/observers';
 import { nameSlots } from '../../../shared/slots';
@@ -7,7 +7,8 @@ import { placeItems } from './masonry.helpers';
 /**
  * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
  * that is the shortest so far, so items are read, and reached with Tab, in the order of the page. The number of columns
- * follows the width of the element.
+ * follows the width of the element. With `direction="rows"` the items go in rows of one height, each as wide as it is at that height, as a wall of pictures;
+ * the rows are filled from the start to the end, in the order of the page.
  *
  * @slot - The items, one element for each.
  * @part grid - The area that holds the columns.
@@ -23,6 +24,10 @@ export class CfMasonry {
 
   /** The least width of a column: sm (200 px), md (280 px), or lg (384 px). As many columns as fit are used. */
   @Prop({ reflect: true }) columnWidth: 'sm' | 'md' | 'lg' = 'md';
+  /** The direction: `columns` of one width where each item keeps its height, or `rows` of one height where each item keeps its width. */
+  @Prop({ reflect: true }) direction: 'columns' | 'rows' = 'columns';
+  /** The height of a row, when the direction is rows: sm (128 px), md (200 px), or lg (280 px). */
+  @Prop({ reflect: true }) rowHeight: 'sm' | 'md' | 'lg' = 'md';
   /** The space between the items: tight, default, or loose. */
   @Prop({ reflect: true }) gap: 'tight' | 'default' | 'loose' = 'default';
 
@@ -44,6 +49,10 @@ export class CfMasonry {
   // not watched: it changes its height when its items are placed, and that would be reported as a change again.
   componentDidRender(): void {
     this.sizes.disconnect();
+    if (this.direction === 'rows') {
+      this.unplace();
+      return;
+    }
     for (const item of this.items()) {
       this.sizes.observe(item);
     }
@@ -52,6 +61,15 @@ export class CfMasonry {
 
   private items(): readonly HTMLElement[] {
     return [...(this.grid?.querySelectorAll<HTMLElement>('.cf-masonry__item') ?? [])];
+  }
+
+  // Rows need no measuring: the stylesheet alone fills them. What the columns left on the items is taken away.
+  private unplace(): void {
+    this.grid?.classList.remove('cf-masonry--placed');
+    for (const item of this.items()) {
+      item.style.removeProperty('--_column');
+      item.style.removeProperty('--_top');
+    }
   }
 
   // The number of columns and the gap come from the stylesheet, so the width of a column is stated in one place. They are read from the plain grid, because the
@@ -79,6 +97,8 @@ export class CfMasonry {
 
   render() {
     const children = [...this.host.children];
+    // In rows an item is as wide as what is in it, so what is in it is no container there.
+    const rows = this.direction === 'rows';
     nameSlots(children, (index) => `item-${index}`);
     return (
       <div
@@ -88,12 +108,14 @@ export class CfMasonry {
         }}
         class={{
           'cf-masonry': true,
-          [`cf-masonry--column-${this.columnWidth}`]: this.columnWidth !== 'md',
+          'cf-masonry--rows': rows,
+          [`cf-masonry--column-${this.columnWidth}`]: !rows && this.columnWidth !== 'md',
+          [`cf-masonry--row-${this.rowHeight}`]: rows && this.rowHeight !== 'md',
           [`cf-masonry--gap-${this.gap}`]: this.gap !== 'default',
         }}
       >
         {children.map((_, index) => (
-          <div part="item" class="cf-masonry__item cf-slotted-container">
+          <div part="item" class={{ 'cf-masonry__item': true, 'cf-slotted-container': !rows }}>
             <slot name={`item-${index}`}></slot>
           </div>
         ))}
