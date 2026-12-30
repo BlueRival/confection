@@ -1,6 +1,7 @@
 // What the scatter plot and the bubble chart share. It is in a file of its own because Stencil reads the settings of a base class only
 // through an import. Renders the css-elements chart axis, tooltip, data table, legend, reference line, chart annotation, and scatter plot
 // classes inside the shadow root.
+import { ChartEmpty } from '../chart-parts/chart-parts.empty';
 import { Fragment, Prop, h, Event, getElement } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
@@ -187,12 +188,7 @@ export abstract class CfScatterPlotBase extends CfChart {
   override renderLoaded(): VNode {
     if (!this.hasData) {
       return (
-        <cf-chart-empty-state
-          size={this.size}
-          heading={this.emptyHeading ?? textOf(getElement(this), 'noDataForPeriod')}
-          text={this.emptyText}
-          icon="chart"
-        ></cf-chart-empty-state>
+        <ChartEmpty size={this.size} heading={this.emptyHeading ?? textOf(getElement(this), 'noDataForPeriod')} text={this.emptyText} icon="chart" />
       );
     }
     return super.renderLoaded();

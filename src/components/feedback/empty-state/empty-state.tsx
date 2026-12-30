@@ -57,6 +57,8 @@ export class CfEmptyState {
   @Prop() iconName?: IconName;
   /** Draws a border around it. */
   @Prop({ reflect: true }) bordered = false;
+  /** For a small region such as a chart or a card: a smaller icon and heading, less room around them, and the content in the middle of the height it is given. */
+  @Prop({ reflect: true }) compact = false;
   /** It stands for the whole page and not for a region of it: there is more room around it, the heading is of level 1, and an error is no alert. */
   @Prop({ reflect: true }) page = false;
   /** No results: the name of the things that were not found, such as orders. Without it, the text `results` of the language of the page: "results" in English. */
@@ -143,6 +145,7 @@ export class CfEmptyState {
     const classes = {
       'cf-empty-state': true,
       'cf-empty-state--bordered': this.bordered,
+      'cf-empty-state--compact': this.compact,
       'cf-empty-state--page': this.page,
       'cf-empty-state--error': isError,
     };

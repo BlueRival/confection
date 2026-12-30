@@ -1,5 +1,6 @@
 // Implements components/matrix-grid/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, and matrix grid classes inside its shadow root.
+import { ChartEmpty } from '../../../shared/chart-parts/chart-parts.empty';
 import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
@@ -41,6 +42,7 @@ const DEFAULT_LIST: MatrixStatus[] = [...DEFAULT_STATUSES];
     '../../../shared/chart-data-table.css',
     'matrix-grid.css',
     '../../../shared/skeleton-shape.css',
+    '../../../shared/chart-empty.css',
     'matrix-grid.host.css',
   ],
   shadow: true,
@@ -209,14 +211,7 @@ export class CfMatrixGrid extends CfChart {
 
   override renderLoaded(): VNode {
     if (!this.hasData) {
-      return (
-        <cf-chart-empty-state
-          size={this.size}
-          heading={this.emptyHeading ?? textOf(this.host, 'nothingToCompare')}
-          text={this.emptyText}
-          icon="shield"
-        ></cf-chart-empty-state>
-      );
+      return <ChartEmpty size={this.size} heading={this.emptyHeading ?? textOf(this.host, 'nothingToCompare')} text={this.emptyText} icon="shield" />;
     }
     return super.renderLoaded();
   }

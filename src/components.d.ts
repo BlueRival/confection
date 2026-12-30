@@ -1741,36 +1741,6 @@ export namespace Components {
         "row"?: number;
     }
     /**
-     * The message a chart shows in its own place when it has no data. It states the fact, says why the chart is empty, and
-     * may offer one action.
-     */
-    interface CfChartEmptyState {
-        /**
-          * The sentence that states the fact, shown as the heading. Without it, the text `noDataForPeriod` of the language of the page: "No data for this period" in English.
-         */
-        "heading"?: string;
-        /**
-          * The name of the icon in the circle.
-          * @default 'chart'
-         */
-        "icon": IconName;
-        /**
-          * The level of the heading, from 2 to 6.
-          * @default 3
-         */
-        "level": number;
-        /**
-          * The size of the message: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * The explanation of why the chart is empty.
-          * @default ''
-         */
-        "text": string;
-    }
-    /**
      * The arrangement around one chart: its title, a one-sentence takeaway, a legend, the date of the data, and actions. It has no frame of its
      * own. Put it in a `cf-card`, on a slide, in a report, or on the page.
      */
@@ -4258,6 +4228,11 @@ export namespace Components {
           * @default false
          */
         "bordered": boolean;
+        /**
+          * For a small region such as a chart or a card: a smaller icon and heading, less room around them, and the content in the middle of the height it is given.
+          * @default false
+         */
+        "compact": boolean;
         /**
           * No results: the filters that are set, as a list of names.
           * @default []
@@ -12206,16 +12181,6 @@ declare global {
         new (): HTMLCfCellGridCellElement;
     };
     /**
-     * The message a chart shows in its own place when it has no data. It states the fact, says why the chart is empty, and
-     * may offer one action.
-     */
-    interface HTMLCfChartEmptyStateElement extends Components.CfChartEmptyState, HTMLStencilElement {
-    }
-    var HTMLCfChartEmptyStateElement: {
-        prototype: HTMLCfChartEmptyStateElement;
-        new (): HTMLCfChartEmptyStateElement;
-    };
-    /**
      * The arrangement around one chart: its title, a one-sentence takeaway, a legend, the date of the data, and actions. It has no frame of its
      * own. Put it in a `cf-card`, on a slide, in a report, or on the page.
      */
@@ -15697,7 +15662,6 @@ declare global {
         "cf-carousel": HTMLCfCarouselElement;
         "cf-cell-grid": HTMLCfCellGridElement;
         "cf-cell-grid-cell": HTMLCfCellGridCellElement;
-        "cf-chart-empty-state": HTMLCfChartEmptyStateElement;
         "cf-chart-layout": HTMLCfChartLayoutElement;
         "cf-chart-page": HTMLCfChartPageElement;
         "cf-chart-page-item": HTMLCfChartPageItemElement;
@@ -17500,36 +17464,6 @@ declare namespace LocalJSX {
           * The row of the cell, counted from 1.
          */
         "row"?: number;
-    }
-    /**
-     * The message a chart shows in its own place when it has no data. It states the fact, says why the chart is empty, and
-     * may offer one action.
-     */
-    interface CfChartEmptyState {
-        /**
-          * The sentence that states the fact, shown as the heading. Without it, the text `noDataForPeriod` of the language of the page: "No data for this period" in English.
-         */
-        "heading"?: string;
-        /**
-          * The name of the icon in the circle.
-          * @default 'chart'
-         */
-        "icon"?: IconName;
-        /**
-          * The level of the heading, from 2 to 6.
-          * @default 3
-         */
-        "level"?: number;
-        /**
-          * The size of the message: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * The explanation of why the chart is empty.
-          * @default ''
-         */
-        "text"?: string;
     }
     /**
      * The arrangement around one chart: its title, a one-sentence takeaway, a legend, the date of the data, and actions. It has no frame of its
@@ -20066,6 +20000,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "bordered"?: boolean;
+        /**
+          * For a small region such as a chart or a card: a smaller icon and heading, less room around them, and the content in the middle of the height it is given.
+          * @default false
+         */
+        "compact"?: boolean;
         /**
           * No results: the filters that are set, as a list of names.
           * @default []
@@ -27533,13 +27472,6 @@ declare namespace LocalJSX {
         "emphasis": boolean;
         "participant": number;
     }
-    interface CfChartEmptyStateAttributes {
-        "heading": string;
-        "text": string;
-        "icon": IconName;
-        "size": Size;
-        "level": number;
-    }
     interface CfChartLayoutAttributes {
         "eyebrow": string;
         "heading": string;
@@ -28003,6 +27935,7 @@ declare namespace LocalJSX {
         "headingLevel": number;
         "iconName": IconName;
         "bordered": boolean;
+        "compact": boolean;
         "page": boolean;
         "noun": string;
         "query": string;
@@ -29354,7 +29287,6 @@ declare namespace LocalJSX {
         "cf-carousel": Omit<CfCarousel, keyof CfCarouselAttributes> & { [K in keyof CfCarousel & keyof CfCarouselAttributes]?: CfCarousel[K] } & { [K in keyof CfCarousel & keyof CfCarouselAttributes as `attr:${K}`]?: CfCarouselAttributes[K] } & { [K in keyof CfCarousel & keyof CfCarouselAttributes as `prop:${K}`]?: CfCarousel[K] };
         "cf-cell-grid": Omit<CfCellGrid, keyof CfCellGridAttributes> & { [K in keyof CfCellGrid & keyof CfCellGridAttributes]?: CfCellGrid[K] } & { [K in keyof CfCellGrid & keyof CfCellGridAttributes as `attr:${K}`]?: CfCellGridAttributes[K] } & { [K in keyof CfCellGrid & keyof CfCellGridAttributes as `prop:${K}`]?: CfCellGrid[K] };
         "cf-cell-grid-cell": Omit<CfCellGridCell, keyof CfCellGridCellAttributes> & { [K in keyof CfCellGridCell & keyof CfCellGridCellAttributes]?: CfCellGridCell[K] } & { [K in keyof CfCellGridCell & keyof CfCellGridCellAttributes as `attr:${K}`]?: CfCellGridCellAttributes[K] } & { [K in keyof CfCellGridCell & keyof CfCellGridCellAttributes as `prop:${K}`]?: CfCellGridCell[K] };
-        "cf-chart-empty-state": Omit<CfChartEmptyState, keyof CfChartEmptyStateAttributes> & { [K in keyof CfChartEmptyState & keyof CfChartEmptyStateAttributes]?: CfChartEmptyState[K] } & { [K in keyof CfChartEmptyState & keyof CfChartEmptyStateAttributes as `attr:${K}`]?: CfChartEmptyStateAttributes[K] } & { [K in keyof CfChartEmptyState & keyof CfChartEmptyStateAttributes as `prop:${K}`]?: CfChartEmptyState[K] };
         "cf-chart-layout": Omit<CfChartLayout, keyof CfChartLayoutAttributes> & { [K in keyof CfChartLayout & keyof CfChartLayoutAttributes]?: CfChartLayout[K] } & { [K in keyof CfChartLayout & keyof CfChartLayoutAttributes as `attr:${K}`]?: CfChartLayoutAttributes[K] } & { [K in keyof CfChartLayout & keyof CfChartLayoutAttributes as `prop:${K}`]?: CfChartLayout[K] };
         "cf-chart-page": Omit<CfChartPage, keyof CfChartPageAttributes> & { [K in keyof CfChartPage & keyof CfChartPageAttributes]?: CfChartPage[K] } & { [K in keyof CfChartPage & keyof CfChartPageAttributes as `attr:${K}`]?: CfChartPageAttributes[K] } & { [K in keyof CfChartPage & keyof CfChartPageAttributes as `prop:${K}`]?: CfChartPage[K] };
         "cf-chart-page-item": Omit<CfChartPageItem, keyof CfChartPageItemAttributes> & { [K in keyof CfChartPageItem & keyof CfChartPageItemAttributes]?: CfChartPageItem[K] } & { [K in keyof CfChartPageItem & keyof CfChartPageItemAttributes as `attr:${K}`]?: CfChartPageItemAttributes[K] } & { [K in keyof CfChartPageItem & keyof CfChartPageItemAttributes as `prop:${K}`]?: CfChartPageItem[K] };
@@ -29797,11 +29729,6 @@ declare module "@stencil/core" {
              * with `row` and `column`, or with `number`, counted from 1.
              */
             "cf-cell-grid-cell": LocalJSX.IntrinsicElements["cf-cell-grid-cell"] & JSXBase.HTMLAttributes<HTMLCfCellGridCellElement>;
-            /**
-             * The message a chart shows in its own place when it has no data. It states the fact, says why the chart is empty, and
-             * may offer one action.
-             */
-            "cf-chart-empty-state": LocalJSX.IntrinsicElements["cf-chart-empty-state"] & JSXBase.HTMLAttributes<HTMLCfChartEmptyStateElement>;
             /**
              * The arrangement around one chart: its title, a one-sentence takeaway, a legend, the date of the data, and actions. It has no frame of its
              * own. Put it in a `cf-card`, on a slide, in a report, or on the page.

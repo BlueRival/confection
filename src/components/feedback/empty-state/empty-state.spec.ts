@@ -25,6 +25,12 @@ describe('empty-state', () => {
     expect(seen).toEqual(['h2', 'h1', 'h4']);
   });
 
+  it('is compact for a small region such as a chart, when the page asks for that', async () => {
+    const compact = await mount('<cf-empty-state compact heading="No data"></cf-empty-state>');
+    const usual = await mount('<cf-empty-state heading="No data"></cf-empty-state>');
+    expect([compact, usual].map((host) => inside(host, '[part="base"]').classList.contains('cf-empty-state--compact'))).toEqual([true, false]);
+  });
+
   it('shows the suggestions of the page in every kind', async () => {
     const host = await mountElement('cf-empty-state', { suggestions: ['Ask the owner'] });
     expect(textsOf(host, 'li')).toEqual(['Ask the owner']);

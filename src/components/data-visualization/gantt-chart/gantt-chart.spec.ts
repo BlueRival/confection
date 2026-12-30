@@ -44,7 +44,7 @@ describe('gantt-chart by a person', () => {
     const host = await mountElement('cf-gantt-chart', { tasks: TASKS, phases: PHASES });
     expect(textsOf(host, 'tbody tr')).toEqual(['Task oneP1October 1, 2026October 11, 202650%None', 'ShipP1October 20, 2026MilestoneNoneNone']);
     const empty = await mountElement('cf-gantt-chart', { tasks: [], emptyHeading: 'No plan' });
-    expect(Reflect.get(empty.shadowRoot?.querySelector('cf-chart-empty-state') as object, 'heading')).toBe('No plan');
+    expect(Reflect.get(empty.shadowRoot?.querySelector('cf-empty-state') as object, 'heading')).toBe('No plan');
   });
 });
 

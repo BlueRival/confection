@@ -1,5 +1,6 @@
 // Implements components/status-strip/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, and status strip classes inside its shadow root.
+import { ChartEmpty } from '../../../shared/chart-parts/chart-parts.empty';
 import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
@@ -37,6 +38,7 @@ import type { TextKey } from '../../../shared/language/english';
     '../../../shared/chart-data-table.css',
     'status-strip.css',
     '../../../shared/skeleton-shape.css',
+    '../../../shared/chart-empty.css',
     'status-strip.host.css',
   ],
   shadow: true,
@@ -167,14 +169,7 @@ export class CfStatusStrip extends CfChart {
 
   override renderLoaded(): VNode {
     if (!this.days.length) {
-      return (
-        <cf-chart-empty-state
-          size="sm"
-          heading={this.emptyHeading ?? textOf(this.host, 'noStatusHistory')}
-          text={this.emptyText}
-          icon="clock"
-        ></cf-chart-empty-state>
-      );
+      return <ChartEmpty size="sm" heading={this.emptyHeading ?? textOf(this.host, 'noStatusHistory')} text={this.emptyText} icon="clock" />;
     }
     return super.renderLoaded();
   }

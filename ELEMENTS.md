@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (300)
+## Components and layouts (299)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -148,7 +148,6 @@ each spec file.
 | data-visualization/chart-annotation          | [elements/components/data-visualization/chart-annotation.md](elements/components/data-visualization/chart-annotation.md)                   |
 | data-visualization/chart-axis                | [elements/components/data-visualization/chart-axis.md](elements/components/data-visualization/chart-axis.md)                               |
 | data-visualization/chart-layout              | [elements/components/data-visualization/chart-layout.md](elements/components/data-visualization/chart-layout.md)                           |
-| data-visualization/chart-empty-state         | [elements/components/data-visualization/chart-empty-state.md](elements/components/data-visualization/chart-empty-state.md)                 |
 | data-visualization/chart-tooltip             | [elements/components/data-visualization/chart-tooltip.md](elements/components/data-visualization/chart-tooltip.md)                         |
 | data-visualization/chart-with-table-fallback | [elements/components/data-visualization/chart-with-table-fallback.md](elements/components/data-visualization/chart-with-table-fallback.md) |
 | data-visualization/choropleth-map            | [elements/components/data-visualization/choropleth-map.md](elements/components/data-visualization/choropleth-map.md)                       |

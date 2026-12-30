@@ -1,0 +1,14 @@
+/* The empty state that a chart draws when it has no data: as high as a chart of that size. */
+@layer cf.elements {
+  .cf-chart-empty {
+    min-block-size: calc(var(--cf-space-1200) * 3);
+  }
+
+  .cf-chart-empty--sm {
+    min-block-size: calc(var(--cf-space-1200) * 2);
+  }
+
+  .cf-chart-empty--lg {
+    min-block-size: calc(var(--cf-space-1200) * 4);
+  }
+}

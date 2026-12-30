@@ -35,6 +35,6 @@
 ## Related items
 
 - `matrix-grid`: a grid with a named status in each cell.
-- `chart-empty-state`: the display when there is no data.
+- `empty-state`: the display when there is no data.
 - `chart-axis`, `chart-tooltip`: the parts it reuses.
 - `chart-with-table-fallback`: the rules for the summary and the data table.
