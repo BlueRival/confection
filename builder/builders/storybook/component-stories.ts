@@ -132,7 +132,9 @@ function storyOf(sample: Sample, components: readonly Component[], controlled?: 
       ...(sample.inner && { [INNER]: sample.inner }),
     },
     parameters: {
-      ...(component && { confection: { tag: component.tag } }),
+      ...((sample.tag ?? sample.actions) && {
+        confection: { ...(sample.tag && { tag: sample.tag }), ...(sample.actions && { actions: sample.actions }) },
+      }),
       ...(!first && { controls: { include: ['HTML', 'Data in the HTML'] } }),
     },
   };
@@ -193,17 +195,9 @@ export const componentStories = (item: Item, surroundings: Surroundings): StoryF
   ),
 });
 
-// The components whose tags stand for whole samples of an example. A tag with no component would leave an empty page.
-function usedIn({ title, samples }: Example, components: readonly Component[]): readonly Component[] {
-  const tags = [...new Set(samples.flatMap(({ tag }) => (tag === undefined ? [] : [tag])))];
-  return tags.map((tag) => {
-    const component = components.find((one) => one.tag === tag);
-    if (component === undefined) {
-      throw new Error(`The example ${title} uses the tag ${tag}, which no component has`);
-    }
-    return component;
-  });
-}
+// The components whose tags stand for whole samples of an example.
+const usedIn = ({ samples }: Example, components: readonly Component[]): readonly Component[] =>
+  components.filter((component) => samples.some(({ tag }) => tag === component.tag));
 
 /** The file of stories of an example. Its page has the text of the example, and its HTML to copy and to change. */
 export const exampleStories = (example: Example, { components, link }: Surroundings): StoryFile => ({

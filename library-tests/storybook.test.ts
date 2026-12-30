@@ -134,6 +134,13 @@ describe('the browser of the library', () => {
     expect(pages.toSorted()).toEqual(library.examples.map(({ group, title }) => `Examples/${group}/${title}`).toSorted());
   });
 
+  it('has a component for every tag that an example uses', () => {
+    const tags = new Set(library.items.flatMap(({ components }) => components.map(({ tag }) => tag)));
+    const used = library.examples.flatMap(({ title, samples }) => samples.flatMap(({ tag }) => (tag === undefined ? [] : [{ title, tag }])));
+    expect(used.length).toBeGreaterThan(10);
+    expect(used.filter(({ tag }) => !tags.has(tag))).toEqual([]);
+  });
+
   it('draws the first page, every page of tokens, and an item of each category with no fault', async () => {
     const places = new Map(
       entries.filter(({ type }) => type === 'story').map(({ id, title }) => [title.startsWith('Components/') ? title.split('/')[1] : title, id]),
@@ -417,6 +424,43 @@ describe('a page whose samples are in frames', () => {
     await page.getByRole('option', { name: 'Light' }).click();
     await expect.poll(themes).toEqual(['light', 'light']);
     expect(await docs.locator('.sbdocs-wrapper').evaluate((one) => getComputedStyle(one).backgroundColor)).not.toBe(color);
+    await page.close();
+  });
+});
+
+describe('an example with parts that open', () => {
+  it('opens its menu', async () => {
+    const { page, faults } = await open('examples-navigation-user-menu--sample-1');
+    await page.locator('cf-dropdown-menu').click();
+    await page.getByRole('menuitem', { name: 'Sign out' }).waitFor();
+    expect(faults).toEqual([]);
+    await page.close();
+  });
+
+  it('draws the menu of settings', async () => {
+    const { page } = await open('examples-navigation-settings-menu--sample-1');
+    await page.getByRole('button', { name: 'View settings' }).click();
+    await page.getByRole('menuitemcheckbox', { name: 'Compact rows' }).waitFor();
+    await page.close();
+  });
+
+  it('opens its dialog each time, and closes it when the form is sent', async () => {
+    const { page, faults } = await open('examples-pages-create-a-record--sample-1');
+    const [add, content, dialog] = [page.locator('#create-record-open'), page.locator('#create-record-dialog'), page.getByRole('dialog')];
+    await add.click();
+    await dialog.waitFor();
+    await content.getByRole('button', { name: 'Cancel' }).click();
+    await dialog.waitFor({ state: 'hidden' });
+    await add.click();
+    await dialog.waitFor();
+    await content.getByRole('textbox', { name: 'Alert name' }).fill('spend-75');
+    await content.getByRole('textbox', { name: 'Threshold' }).fill('75');
+    await content.getByRole('button', { name: 'Create budget alert' }).click();
+    await content.getByRole('link', { name: 'Who gets the email?' }).waitFor();
+    await content.locator('cf-select').evaluate((one) => Reflect.set(one, 'value', 'owners'));
+    await content.getByRole('button', { name: 'Create budget alert' }).click();
+    await dialog.waitFor({ state: 'hidden' });
+    expect(faults).toEqual([]);
     await page.close();
   });
 });

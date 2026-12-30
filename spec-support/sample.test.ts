@@ -13,4 +13,14 @@ describe('the samples of an element', () => {
     ]);
     expect(problemsOf('<p id="a">1</p><i id="a"></i>', '<p>2</p>', '<p>3</p>')).toEqual(['more than one element of the samples has the id "a"']);
   });
+
+  it('have the parts that their actions name', () => {
+    const [first, ...others] = samplesOf('<p id="a">1</p>', '<p>2</p>', '<p>3</p>');
+    const messages = (to: string) =>
+      samplesSchema
+        .safeParse([{ ...first, actions: [{ from: 'a', on: 'click', does: 'show', to }] }, ...others])
+        .error?.issues.map(({ message }) => message);
+    expect(messages('a')).toBeUndefined();
+    expect(messages('gone')).toEqual(['an action names the id "gone", which no element of the samples has']);
+  });
 });

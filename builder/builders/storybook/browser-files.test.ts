@@ -206,9 +206,8 @@ describe('an example that is one component with its settings', () => {
     expect(text).toContain('"x-sort"');
   });
 
-  it('stops the build when no component has its tag', () => {
-    expect(() => storyFiles({ ...LIBRARY, examples: [exampleOf('x-gone')] })).toThrow(
-      'The example Orders uses the tag x-gone, which no component has',
-    );
+  it('keeps its tag in a library that lacks the component', () => {
+    const text = storyFiles({ ...LIBRARY, examples: [exampleOf('x-gone')] }).at(-1)?.text;
+    expect(text).toContain('"tag": "x-gone"');
   });
 });

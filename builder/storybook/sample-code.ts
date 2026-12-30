@@ -1,6 +1,6 @@
 // The code of a sample as a person would write it in a page of HTML: the element with its settings as attributes, its content, and a script for the settings
 // that an attribute cannot hold. Decided here, without a page.
-import type { SampleValue } from '../../spec-support/sample.ts';
+import type { SampleAction, SampleValue } from '../../spec-support/sample.ts';
 import { formatHtml } from './format-html.ts';
 
 /** The settings of an element by name. */
@@ -19,6 +19,8 @@ export interface ShownSample {
   readonly html: string;
   /** The settings of components in the HTML, by the value of their attribute data-inner. */
   readonly inner: Readonly<Record<string, Settings>>;
+  /** What its parts do to each other. */
+  readonly actions?: readonly SampleAction[] | undefined;
 }
 
 const same = (a: SampleValue | undefined, b: SampleValue | undefined): boolean => JSON.stringify(a) === JSON.stringify(b);
@@ -31,8 +33,15 @@ function attributeText(name: string, value: SampleValue): string {
 const assignments = (element: string, settings: readonly (readonly [string, SampleValue | undefined])[]): readonly string[] =>
   settings.map(([name, value]) => `${element}.${name} = ${JSON.stringify(value, null, 2)};`);
 
+// A form that is sent would load another page, so the script keeps the page.
+function listener({ from, on, does, to }: SampleAction): string {
+  const call = `document.querySelector('#${to}').${does}();`;
+  const body = on === 'submit' ? `(event) => {\n  event.preventDefault();\n  ${call}\n}` : `() => {\n  ${call}\n}`;
+  return `document.querySelector('#${from}').addEventListener('${on}', ${body});`;
+}
+
 /** The code of a sample. A setting that has its default is left out. */
-export function sampleCode({ tag, settings, html, inner }: ShownSample, { attributes, defaults }: KnownComponent): string {
+export function sampleCode({ tag, settings, html, inner, actions = [] }: ShownSample, { attributes, defaults }: KnownComponent): string {
   const set = Object.entries(settings).filter(([name, value]) => value !== undefined && !same(value, defaults[name]));
   const inTag = set.flatMap(([name, value]) => {
     const attribute = attributes[name];
@@ -42,6 +51,7 @@ export function sampleCode({ tag, settings, html, inner }: ShownSample, { attrib
   const script = [
     ...(tag === undefined ? [] : assignments(`document.querySelector('${tag}')`, inScript)),
     ...Object.entries(inner).flatMap(([name, values]) => assignments(`document.querySelector('[data-inner="${name}"]')`, Object.entries(values))),
+    ...actions.map(listener),
   ];
   return [
     formatHtml(tag === undefined ? html : `<${tag}${inTag.join('')}>${html}</${tag}>`),

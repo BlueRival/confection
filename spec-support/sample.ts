@@ -7,6 +7,13 @@ export const SAMPLES_END = '.samples.ts';
 /** How many samples each element has. */
 export const SAMPLES_OF_AN_ELEMENT = 3;
 
+/** What a part of a sample does to another part: a click or a sent form shows or closes something, such as the button that opens a dialog. */
+const actionSchema = z
+  .object({ from: z.string().min(1), on: z.enum(['click', 'submit']), does: z.enum(['show', 'close']), to: z.string().min(1) })
+  .strict()
+  .readonly();
+export type SampleAction = z.infer<typeof actionSchema>;
+
 const valueSchema = z.json();
 /** A value of a setting: anything that is data. */
 export type SampleValue = z.infer<typeof valueSchema>;
@@ -26,6 +33,8 @@ export const sampleSchema = z
     html: z.string(),
     /** The settings of components inside the HTML that are lists or objects, which an attribute cannot hold: by the value of the attribute data-inner of the component. */
     inner: z.record(z.string(), z.record(z.string(), valueSchema)).optional(),
+    /** What the parts of the HTML do to each other, by the ids of the parts. */
+    actions: z.array(actionSchema).readonly().optional(),
   })
   .strict()
   .readonly();
@@ -49,6 +58,10 @@ function checkIds(samples: readonly Sample[], context: z.RefinementCtx): void {
   const repeated = new Set(ids.filter((id, index) => ids.indexOf(id) !== index));
   for (const id of repeated) {
     context.addIssue({ code: 'custom', message: `more than one element of the samples has the id "${id}"` });
+  }
+  const named = samples.flatMap(({ actions = [] }) => actions.flatMap(({ from, to }) => [from, to]));
+  for (const id of new Set(named.filter((one) => !ids.includes(one)))) {
+    context.addIssue({ code: 'custom', message: `an action names the id "${id}", which no element of the samples has` });
   }
 }
 
