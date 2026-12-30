@@ -5265,58 +5265,6 @@ export namespace Components {
         "value": string;
     }
     /**
-     * A metric card shows one figure with its change, an optional trend chart, and an optional link to the report the
-     * figure comes from. The label, value, change, and link text are attributes. The chart is the content of the `chart`
-     * slot.
-     */
-    interface CfMetricCard {
-        /**
-          * What the change is compared with, such as last month.
-          * @default ''
-         */
-        "context": string;
-        /**
-          * The size of the change, such as +4%.
-          * @default ''
-         */
-        "delta": string;
-        /**
-          * The direction of the change: increase, decrease, or none.
-          * @default 'none'
-         */
-        "direction": ChangeDirection;
-        /**
-          * The address the link opens.
-          * @default ''
-         */
-        "href": string;
-        /**
-          * What the figure measures.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The text of the link to the report. Without it no link is shown.
-          * @default ''
-         */
-        "linkText": string;
-        /**
-          * Whether the change is good or bad: positive, negative, or neutral.
-          * @default 'neutral'
-         */
-        "sentiment": ChangeSentiment;
-        /**
-          * The figure.
-          * @default ''
-         */
-        "value": string;
-        /**
-          * The look of the surface.
-          * @default 'outlined'
-         */
-        "variant": CardVariant;
-    }
-    /**
      * A metric strip shows 2 to 4 stat blocks in one bordered strip, with the period they share. The stat blocks are
      * `cf-stat-block` tags between the tags, or the `items` property: [{ label, value, direction, sentiment, delta,
      * context, href }]. An entry with an `href` has its label as a link that covers the whole item, as in a drill-down.
@@ -7723,9 +7671,11 @@ export namespace Components {
         "size": number;
     }
     /**
-     * A stat block shows one number with its label, and optionally its change and what the change is compared with. The
-     * label, value, unit, change, and context are attributes. The direction says where the figure went. The sentiment says
-     * whether that is good or bad. With `href`, the label is a link that covers the whole block.
+     * A stat block shows one number with its label, and optionally its change, what the change is compared with, a trend
+     * chart and a link. The label, value, unit, change, and context are attributes. The direction says where the figure
+     * went. The sentiment says whether that is good or bad. With `href`, the label is a link that covers the whole block;
+     * with `link-text` as well, the link is a line of its own under the figure. Inside a `cf-card` it is a card of one
+     * figure. The display size is for the one figure of a slide.
      */
     interface CfStatBlock {
         /**
@@ -7759,15 +7709,20 @@ export namespace Components {
          */
         "label": string;
         /**
+          * The text of a link under the figure, such as "View the cost report". Without it, the label is the link.
+          * @default ''
+         */
+        "linkText": string;
+        /**
           * Whether the change is good or bad: positive, negative, or neutral.
           * @default 'neutral'
          */
         "sentiment": ChangeSentiment;
         /**
-          * The size of the block: medium or large.
+          * The size of the number: medium, large, or display. Display is for the one figure of a slide.
           * @default 'medium'
          */
-        "size": 'medium' | 'large';
+        "size": 'medium' | 'large' | 'display';
         /**
           * The unit after the number.
           * @default ''
@@ -7778,6 +7733,11 @@ export namespace Components {
           * @default ''
          */
         "value": string;
+        /**
+          * The look: default, or on-brand for a block that stands on the brand color.
+          * @default 'default'
+         */
+        "variant": 'default' | 'on-brand';
     }
     /**
      * Names the state of one thing, such as a service or a request, in a word with a mark in the color of the state. `form` draws it as text with an icon,
@@ -11260,17 +11220,6 @@ declare global {
         new (): HTMLCfMeterBarElement;
     };
     /**
-     * A metric card shows one figure with its change, an optional trend chart, and an optional link to the report the
-     * figure comes from. The label, value, change, and link text are attributes. The chart is the content of the `chart`
-     * slot.
-     */
-    interface HTMLCfMetricCardElement extends Components.CfMetricCard, HTMLStencilElement {
-    }
-    var HTMLCfMetricCardElement: {
-        prototype: HTMLCfMetricCardElement;
-        new (): HTMLCfMetricCardElement;
-    };
-    /**
      * A metric strip shows 2 to 4 stat blocks in one bordered strip, with the period they share. The stat blocks are
      * `cf-stat-block` tags between the tags, or the `items` property: [{ label, value, direction, sentiment, delta,
      * context, href }]. An entry with an `href` has its label as a link that covers the whole item, as in a drill-down.
@@ -12081,9 +12030,11 @@ declare global {
         new (): HTMLCfSplitterElement;
     };
     /**
-     * A stat block shows one number with its label, and optionally its change and what the change is compared with. The
-     * label, value, unit, change, and context are attributes. The direction says where the figure went. The sentiment says
-     * whether that is good or bad. With `href`, the label is a link that covers the whole block.
+     * A stat block shows one number with its label, and optionally its change, what the change is compared with, a trend
+     * chart and a link. The label, value, unit, change, and context are attributes. The direction says where the figure
+     * went. The sentiment says whether that is good or bad. With `href`, the label is a link that covers the whole block;
+     * with `link-text` as well, the link is a line of its own under the figure. Inside a `cf-card` it is a card of one
+     * figure. The display size is for the one figure of a slide.
      */
     interface HTMLCfStatBlockElement extends Components.CfStatBlock, HTMLStencilElement {
     }
@@ -12619,7 +12570,6 @@ declare global {
         "cf-menubar": HTMLCfMenubarElement;
         "cf-meter-and-progress-chart": HTMLCfMeterAndProgressChartElement;
         "cf-meter-bar": HTMLCfMeterBarElement;
-        "cf-metric-card": HTMLCfMetricCardElement;
         "cf-metric-strip": HTMLCfMetricStripElement;
         "cf-mini-bars": HTMLCfMiniBarsElement;
         "cf-modal-dialog": HTMLCfModalDialogElement;
@@ -17929,58 +17879,6 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
-     * A metric card shows one figure with its change, an optional trend chart, and an optional link to the report the
-     * figure comes from. The label, value, change, and link text are attributes. The chart is the content of the `chart`
-     * slot.
-     */
-    interface CfMetricCard {
-        /**
-          * What the change is compared with, such as last month.
-          * @default ''
-         */
-        "context"?: string;
-        /**
-          * The size of the change, such as +4%.
-          * @default ''
-         */
-        "delta"?: string;
-        /**
-          * The direction of the change: increase, decrease, or none.
-          * @default 'none'
-         */
-        "direction"?: ChangeDirection;
-        /**
-          * The address the link opens.
-          * @default ''
-         */
-        "href"?: string;
-        /**
-          * What the figure measures.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The text of the link to the report. Without it no link is shown.
-          * @default ''
-         */
-        "linkText"?: string;
-        /**
-          * Whether the change is good or bad: positive, negative, or neutral.
-          * @default 'neutral'
-         */
-        "sentiment"?: ChangeSentiment;
-        /**
-          * The figure.
-          * @default ''
-         */
-        "value"?: string;
-        /**
-          * The look of the surface.
-          * @default 'outlined'
-         */
-        "variant"?: CardVariant;
-    }
-    /**
      * A metric strip shows 2 to 4 stat blocks in one bordered strip, with the period they share. The stat blocks are
      * `cf-stat-block` tags between the tags, or the `items` property: [{ label, value, direction, sentiment, delta,
      * context, href }]. An entry with an `href` has its label as a link that covers the whole item, as in a drill-down.
@@ -20437,9 +20335,11 @@ declare namespace LocalJSX {
         "size"?: number;
     }
     /**
-     * A stat block shows one number with its label, and optionally its change and what the change is compared with. The
-     * label, value, unit, change, and context are attributes. The direction says where the figure went. The sentiment says
-     * whether that is good or bad. With `href`, the label is a link that covers the whole block.
+     * A stat block shows one number with its label, and optionally its change, what the change is compared with, a trend
+     * chart and a link. The label, value, unit, change, and context are attributes. The direction says where the figure
+     * went. The sentiment says whether that is good or bad. With `href`, the label is a link that covers the whole block;
+     * with `link-text` as well, the link is a line of its own under the figure. Inside a `cf-card` it is a card of one
+     * figure. The display size is for the one figure of a slide.
      */
     interface CfStatBlock {
         /**
@@ -20473,15 +20373,20 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * The text of a link under the figure, such as "View the cost report". Without it, the label is the link.
+          * @default ''
+         */
+        "linkText"?: string;
+        /**
           * Whether the change is good or bad: positive, negative, or neutral.
           * @default 'neutral'
          */
         "sentiment"?: ChangeSentiment;
         /**
-          * The size of the block: medium or large.
+          * The size of the number: medium, large, or display. Display is for the one figure of a slide.
           * @default 'medium'
          */
-        "size"?: 'medium' | 'large';
+        "size"?: 'medium' | 'large' | 'display';
         /**
           * The unit after the number.
           * @default ''
@@ -20492,6 +20397,11 @@ declare namespace LocalJSX {
           * @default ''
          */
         "value"?: string;
+        /**
+          * The look: default, or on-brand for a block that stands on the brand color.
+          * @default 'default'
+         */
+        "variant"?: 'default' | 'on-brand';
     }
     /**
      * Names the state of one thing, such as a service or a request, in a word with a mark in the color of the state. `form` draws it as text with an icon,
@@ -22801,17 +22711,6 @@ declare namespace LocalJSX {
         "size": 'medium' | 'small';
         "status": string;
     }
-    interface CfMetricCardAttributes {
-        "variant": CardVariant;
-        "label": string;
-        "value": string;
-        "direction": ChangeDirection;
-        "sentiment": ChangeSentiment;
-        "delta": string;
-        "context": string;
-        "linkText": string;
-        "href": string;
-    }
     interface CfMetricStripAttributes {
         "period": string;
     }
@@ -23275,13 +23174,15 @@ declare namespace LocalJSX {
         "label": string;
         "value": string;
         "unit": string;
-        "size": 'medium' | 'large';
+        "size": 'medium' | 'large' | 'display';
+        "variant": 'default' | 'on-brand';
         "centered": boolean;
         "direction": ChangeDirection;
         "sentiment": ChangeSentiment;
         "delta": string;
         "context": string;
         "href": string;
+        "linkText": string;
     }
     interface CfStatusAttributes {
         "form": StatusForm;
@@ -23640,7 +23541,6 @@ declare namespace LocalJSX {
         "cf-menubar": Omit<CfMenubar, keyof CfMenubarAttributes> & { [K in keyof CfMenubar & keyof CfMenubarAttributes]?: CfMenubar[K] } & { [K in keyof CfMenubar & keyof CfMenubarAttributes as `attr:${K}`]?: CfMenubarAttributes[K] } & { [K in keyof CfMenubar & keyof CfMenubarAttributes as `prop:${K}`]?: CfMenubar[K] };
         "cf-meter-and-progress-chart": Omit<CfMeterAndProgressChart, keyof CfMeterAndProgressChartAttributes> & { [K in keyof CfMeterAndProgressChart & keyof CfMeterAndProgressChartAttributes]?: CfMeterAndProgressChart[K] } & { [K in keyof CfMeterAndProgressChart & keyof CfMeterAndProgressChartAttributes as `attr:${K}`]?: CfMeterAndProgressChartAttributes[K] } & { [K in keyof CfMeterAndProgressChart & keyof CfMeterAndProgressChartAttributes as `prop:${K}`]?: CfMeterAndProgressChart[K] };
         "cf-meter-bar": Omit<CfMeterBar, keyof CfMeterBarAttributes> & { [K in keyof CfMeterBar & keyof CfMeterBarAttributes]?: CfMeterBar[K] } & { [K in keyof CfMeterBar & keyof CfMeterBarAttributes as `attr:${K}`]?: CfMeterBarAttributes[K] } & { [K in keyof CfMeterBar & keyof CfMeterBarAttributes as `prop:${K}`]?: CfMeterBar[K] };
-        "cf-metric-card": Omit<CfMetricCard, keyof CfMetricCardAttributes> & { [K in keyof CfMetricCard & keyof CfMetricCardAttributes]?: CfMetricCard[K] } & { [K in keyof CfMetricCard & keyof CfMetricCardAttributes as `attr:${K}`]?: CfMetricCardAttributes[K] } & { [K in keyof CfMetricCard & keyof CfMetricCardAttributes as `prop:${K}`]?: CfMetricCard[K] };
         "cf-metric-strip": Omit<CfMetricStrip, keyof CfMetricStripAttributes> & { [K in keyof CfMetricStrip & keyof CfMetricStripAttributes]?: CfMetricStrip[K] } & { [K in keyof CfMetricStrip & keyof CfMetricStripAttributes as `attr:${K}`]?: CfMetricStripAttributes[K] } & { [K in keyof CfMetricStrip & keyof CfMetricStripAttributes as `prop:${K}`]?: CfMetricStrip[K] };
         "cf-mini-bars": Omit<CfMiniBars, keyof CfMiniBarsAttributes> & { [K in keyof CfMiniBars & keyof CfMiniBarsAttributes]?: CfMiniBars[K] } & { [K in keyof CfMiniBars & keyof CfMiniBarsAttributes as `attr:${K}`]?: CfMiniBarsAttributes[K] } & { [K in keyof CfMiniBars & keyof CfMiniBarsAttributes as `prop:${K}`]?: CfMiniBars[K] };
         "cf-modal-dialog": Omit<CfModalDialog, keyof CfModalDialogAttributes> & { [K in keyof CfModalDialog & keyof CfModalDialogAttributes]?: CfModalDialog[K] } & { [K in keyof CfModalDialog & keyof CfModalDialogAttributes as `attr:${K}`]?: CfModalDialogAttributes[K] } & { [K in keyof CfModalDialog & keyof CfModalDialogAttributes as `prop:${K}`]?: CfModalDialog[K] };
@@ -24476,12 +24376,6 @@ declare module "@stencil/core" {
              */
             "cf-meter-bar": LocalJSX.IntrinsicElements["cf-meter-bar"] & JSXBase.HTMLAttributes<HTMLCfMeterBarElement>;
             /**
-             * A metric card shows one figure with its change, an optional trend chart, and an optional link to the report the
-             * figure comes from. The label, value, change, and link text are attributes. The chart is the content of the `chart`
-             * slot.
-             */
-            "cf-metric-card": LocalJSX.IntrinsicElements["cf-metric-card"] & JSXBase.HTMLAttributes<HTMLCfMetricCardElement>;
-            /**
              * A metric strip shows 2 to 4 stat blocks in one bordered strip, with the period they share. The stat blocks are
              * `cf-stat-block` tags between the tags, or the `items` property: [{ label, value, direction, sentiment, delta,
              * context, href }]. An entry with an `href` has its label as a link that covers the whole item, as in a drill-down.
@@ -24810,9 +24704,11 @@ declare module "@stencil/core" {
              */
             "cf-splitter": LocalJSX.IntrinsicElements["cf-splitter"] & JSXBase.HTMLAttributes<HTMLCfSplitterElement>;
             /**
-             * A stat block shows one number with its label, and optionally its change and what the change is compared with. The
-             * label, value, unit, change, and context are attributes. The direction says where the figure went. The sentiment says
-             * whether that is good or bad. With `href`, the label is a link that covers the whole block.
+             * A stat block shows one number with its label, and optionally its change, what the change is compared with, a trend
+             * chart and a link. The label, value, unit, change, and context are attributes. The direction says where the figure
+             * went. The sentiment says whether that is good or bad. With `href`, the label is a link that covers the whole block;
+             * with `link-text` as well, the link is a line of its own under the figure. Inside a `cf-card` it is a card of one
+             * figure. The display size is for the one figure of a slide.
              */
             "cf-stat-block": LocalJSX.IntrinsicElements["cf-stat-block"] & JSXBase.HTMLAttributes<HTMLCfStatBlockElement>;
             /**

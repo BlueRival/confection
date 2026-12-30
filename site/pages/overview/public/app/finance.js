@@ -88,16 +88,28 @@ export const finance = () => [
   el(
     'div',
     { class: 'app-grid app-grid--thirds' },
-    el('cf-metric-card', { label: 'Revenue', value: '$374M', delta: '6.3%', direction: 'increase', sentiment: 'positive', context: 'vs September' }),
-    el('cf-metric-card', {
-      label: 'Cost of a parcel',
-      value: '$11.70',
-      delta: '$0.22',
-      direction: 'decrease',
-      sentiment: 'positive',
-      context: 'vs September',
-    }),
-    el('cf-metric-card', { label: 'Claims', value: '$25M', delta: '2.1%', direction: 'increase', sentiment: 'negative', context: 'vs September' }),
+    el(
+      'cf-card',
+      {},
+      el('cf-stat-block', { label: 'Revenue', value: '$374M', delta: '6.3%', direction: 'increase', sentiment: 'positive', context: 'vs September' }),
+    ),
+    el(
+      'cf-card',
+      {},
+      el('cf-stat-block', {
+        label: 'Cost of a parcel',
+        value: '$11.70',
+        delta: '$0.22',
+        direction: 'decrease',
+        sentiment: 'positive',
+        context: 'vs September',
+      }),
+    ),
+    el(
+      'cf-card',
+      {},
+      el('cf-stat-block', { label: 'Claims', value: '$25M', delta: '2.1%', direction: 'increase', sentiment: 'negative', context: 'vs September' }),
+    ),
   ),
   grid('halves', monthly(), bridge()),
   grid('halves', costs(), hubScores()),
