@@ -6,8 +6,8 @@
 
 ## When not to use
 
-- Values for categories with one measure: use `bar-chart`.
-- Values over time: use `line-chart`.
+- Values for categories with one measure: use `chart`.
+- Values over time: use `chart` with `type="line"`.
 - A third measure that sets the size of each item: use `bubble-chart`.
 - More than 3 groups that need to be told apart: filter to 3 groups, or show one scatter plot for each group.
 

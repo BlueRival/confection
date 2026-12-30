@@ -1,6 +1,6 @@
 import { Component, Element, Event, Fragment, Prop, State, Watch, h } from '@stencil/core';
 import type { EventEmitter, VNode } from '@stencil/core';
-import { CfChart } from '../../../shared/chart';
+import { CfRowChart } from '../../../shared/chart';
 import { formatValue } from '../../../shared/chart.helpers';
 import type { ChartPoint } from '../../../shared/chart.helpers';
 import { textOf } from '../../../shared/language/language';
@@ -44,7 +44,7 @@ const NOTHING: DrawnMap = { height: 0, frames: [], regions: [], cities: [] };
   ],
   shadow: true,
 })
-export class CfRegionMap extends CfChart {
+export class CfRegionMap extends CfRowChart {
   @Element() host!: HTMLElement;
 
   /** The maps by id: `world`, and the code of each country, such as `US`. Each one is the content of a map file. */

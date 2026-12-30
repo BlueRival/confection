@@ -3,7 +3,7 @@ import type { SubmitEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   CfAppShell,
-  CfBarChart,
+  CfChart,
   CfButton,
   CfCallout,
   CfCard,
@@ -82,7 +82,7 @@ function App() {
           </CfCard>
         </div>
         <div className="cf-grid cf-grid--cols-2">
-          <CfBarChart
+          <CfChart
             label="Spend by team"
             format="currency"
             data={SPEND}

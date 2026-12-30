@@ -12,7 +12,7 @@ import type { ChangeDirection, ChangeSentiment } from '../../../shared/setting-t
  * with `link-text` as well, the link is a line of its own under the figure. Inside a `cf-card` it is a card of one
  * figure. The display size is for the one figure of a slide.
  *
- * @slot chart - A trend chart under the figure, such as a `cf-sparkline` or an inline svg with a text alternative. It
+ * @slot chart - A trend chart under the figure, such as a `cf-chart` with `display="spark"` or an inline svg with a text alternative. It
  * takes the full width of the block.
  * @part base - The stat block.
  * @part label - What the number counts or measures. It holds the link when there is an `href`.

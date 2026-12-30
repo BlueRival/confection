@@ -1,6 +1,6 @@
 import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { CfChart } from '../../../shared/chart';
+import { CfRowChart } from '../../../shared/chart';
 import { bandScale, formatValue } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
 import { SIDE_GAP, shareText, sideColumns, sideName, sideValue } from '../../../shared/chart-parts/chart-parts';
@@ -36,7 +36,7 @@ const shareCell = (stage: FunnelStage, i: number, part: 'ofFirst' | 'ofBefore'):
   ],
   shadow: true,
 })
-export class CfFunnelChart extends CfChart {
+export class CfFunnelChart extends CfRowChart {
   @Element() host!: HTMLElement;
 
   /** The categorical color of the bars, from 1 to 8. */

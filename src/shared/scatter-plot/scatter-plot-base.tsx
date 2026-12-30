@@ -4,7 +4,7 @@
 import { ChartEmpty } from '../chart-parts/chart-parts.empty';
 import { Fragment, Prop, h, getElement } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { CfChart } from '../chart';
+import { CfRowChart } from '../chart';
 import { formatValue, linearScale, niceTicks, tickFormat } from '../chart.helpers';
 import type { ChartPoint, ChartReading, FormatOptions } from '../chart.helpers';
 import { applyDefaults } from '../defaults';
@@ -24,7 +24,7 @@ const DEFAULTS = {
   hidden: [] as string[],
 };
 
-export abstract class CfScatterPlotBase extends CfChart {
+export abstract class CfScatterPlotBase extends CfRowChart {
   /** The groups of marks, each with a key, a label, and a categorical color. At most 3 are drawn apart. */
   @Prop({ mutable: true }) series: ScatterGroupInput[] = [];
   /** The keys of the groups that are switched off. */

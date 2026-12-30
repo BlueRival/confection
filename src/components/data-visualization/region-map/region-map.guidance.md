@@ -26,7 +26,7 @@ Parts of a country that lie far from the rest, such as Alaska and Hawaii, stand 
 
 ## When not to use
 
-- Comparing exact values or ranking places: use `bar-chart` with horizontal bars.
+- Comparing exact values or ranking places: use `chart` with horizontal bars.
 - Counts that only follow how many people live in a place. Show a rate, such as orders for each 1,000 people.
 - Finding a way, measuring a distance, or a map with streets. The outlines are simplified.
 - A statement about a border. The map files follow ISO 3166, and carry no warranty.
@@ -50,5 +50,5 @@ Parts of a country that lie far from the rest, such as Alaska and Hawaii, stand 
 
 ## Related items
 
-- `bar-chart`: ranking places.
+- `chart`: ranking places.
 - `legend`: the key that it draws.

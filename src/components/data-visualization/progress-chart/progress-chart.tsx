@@ -2,7 +2,7 @@
 // tooltip, data table, and progress chart classes inside its shadow root.
 import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { CfChart } from '../../../shared/chart';
+import { CfRowChart } from '../../../shared/chart';
 import { niceTicks, wrapLabel, formatValue, barPath, GLYPH } from '../../../shared/chart.helpers';
 import type { ChartReading } from '../../../shared/chart.helpers';
 import { nth } from '../../../shared/chart-parts/chart-parts.labels';
@@ -36,7 +36,7 @@ import type { TextKey } from '../../../shared/language/english';
   ],
   shadow: true,
 })
-export class CfProgressChart extends CfChart {
+export class CfProgressChart extends CfRowChart {
   @Element() host!: HTMLElement;
 
   /** The highest value, the end of the track. 0 lets the chart choose. */

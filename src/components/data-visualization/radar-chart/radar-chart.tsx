@@ -2,7 +2,7 @@
 // table, legend, and radar chart classes inside its shadow root.
 import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { CfChart } from '../../../shared/chart';
+import { CfRowChart } from '../../../shared/chart';
 import { niceTicks, formatValue, tickFormat } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading, ChartRow } from '../../../shared/chart.helpers';
 import { applyDefaults } from '../../../shared/defaults';
@@ -48,7 +48,7 @@ const RING_VALUE_START = 10;
   ],
   shadow: true,
 })
-export class CfRadarChart extends CfChart {
+export class CfRadarChart extends CfRowChart {
   @Element() host!: HTMLElement;
 
   /** The series to draw, each with its name and the key of its values in each row. */

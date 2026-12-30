@@ -1,6 +1,6 @@
 import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { CfChart } from '../../../shared/chart';
+import { CfRowChart } from '../../../shared/chart';
 import { GLYPH, bandScale, formatValue, linearScale, tickFormat, wrapLabel } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
 import { fitTicks } from '../../../shared/chart-parts/chart-parts';
@@ -34,7 +34,7 @@ import type { TextKey } from '../../../shared/language/english';
   ],
   shadow: true,
 })
-export class CfRangeBarChart extends CfChart {
+export class CfRangeBarChart extends CfRowChart {
   @Element() host!: HTMLElement;
 
   /** The categorical color of the bars, from 1 to 8. */

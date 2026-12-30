@@ -5,6 +5,7 @@
 import { Event, Prop, State, h } from '@stencil/core';
 import type { EventEmitter, VNode } from '@stencil/core';
 import { CfSkeletonElement } from './skeleton';
+import type { SkeletonKind } from './skeleton';
 import { marked } from './text-kinds';
 import { placeTooltip } from './place-tooltip';
 import type { TooltipAnchor } from './place-tooltip';
@@ -25,7 +26,7 @@ import type { Reader } from './language/reader';
  * in reading order, as { label, value, series }), `tableColumns` and `tableRows`, and `renderPlot(width, height)`.
  */
 export abstract class CfChartFrame extends CfSkeletonElement {
-  protected override skeletonKind = 'area' as const;
+  protected override skeletonKind: SkeletonKind = 'area';
 
   /** The accessible name of the item, read by a screen reader. */
   @Prop() label = '';
@@ -77,10 +78,15 @@ export abstract class CfChartFrame extends CfSkeletonElement {
     this.width = this.width || this.host.clientWidth;
     this.resizeObserver = resizeObserver(([entry]) => {
       if (entry) {
-        this.width = Math.floor(entry.contentRect.width);
+        this.measured(entry.contentRect);
       }
     });
     this.resizeObserver.observe(this.host);
+  }
+
+  // Takes the size of the host from the resize report.
+  protected measured({ width }: DOMRectReadOnly): void {
+    this.width = Math.floor(width);
   }
 
   override disconnectedCallback(): void {
@@ -134,7 +140,7 @@ export abstract class CfChartFrame extends CfSkeletonElement {
     );
   }
 
-  // Arrow keys move through the values in reading order; Home and End jump; Escape hides the reading.
+  // Arrow keys move through the values in reading order; Home and End jump; Escape hides the reading, and without one it is left for the dialog around the chart.
   protected handleKey(event: KeyboardEvent): void {
     const n = this.points.length;
     if (!n) {
@@ -153,7 +159,7 @@ export abstract class CfChartFrame extends CfSkeletonElement {
       this.active = 0;
     } else if (event.key === 'End') {
       this.active = n - 1;
-    } else if (event.key === 'Escape') {
+    } else if (event.key === 'Escape' && this.active >= 0) {
       this.active = -1;
     } else {
       return;

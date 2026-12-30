@@ -11,7 +11,7 @@ export const example: Example = {
   samples: [
     {
       name: 'A goal in a bar chart',
-      tag: 'cf-bar-chart',
+      tag: 'cf-chart',
       settings: {
         label: 'Orders each day',
         categoryLabel: 'Day',
@@ -23,8 +23,9 @@ export const example: Example = {
     },
     {
       name: 'A limit and an average in a line chart',
-      tag: 'cf-line-chart',
+      tag: 'cf-chart',
       settings: {
+        type: 'line',
         label: 'Response time each day',
         unit: 'ms',
         categoryLabel: 'Day',

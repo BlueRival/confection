@@ -2,7 +2,7 @@
 // shadow root.
 import { Component, Element, Fragment, Prop, getElement, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { CfChart } from '../../../shared/chart';
+import { CfRowChart } from '../../../shared/chart';
 import { GLYPH, formatValue } from '../../../shared/chart.helpers';
 import type { ChartReading } from '../../../shared/chart.helpers';
 import type { TextKey } from '../../../shared/language/english';
@@ -53,7 +53,7 @@ import type { PiePart, Span } from './pie-chart.types';
   ],
   shadow: true,
 })
-export class CfPieChart extends CfChart {
+export class CfPieChart extends CfRowChart {
   @Element() host!: HTMLElement;
 
   /** Draws a ring with the total in the middle in place of a full circle. */

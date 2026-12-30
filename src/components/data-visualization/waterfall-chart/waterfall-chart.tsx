@@ -2,7 +2,7 @@
 // table, legend, and waterfall chart classes inside its shadow root.
 import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { CfChart } from '../../../shared/chart';
+import { CfRowChart } from '../../../shared/chart';
 import { niceTicks, linearScale, tickFormat, formatValue, barBox, barPath } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
 import { holdOfBar } from '../../../shared/chart-notes';
@@ -54,7 +54,7 @@ import type { TextKey } from '../../../shared/language/english';
   ],
   shadow: true,
 })
-export class CfWaterfallChart extends CfChart {
+export class CfWaterfallChart extends CfRowChart {
   @Element() host!: HTMLElement;
 
   /** The name of the category column in the table of the data. Without it, the text `step` of the language of the page: "Step" in English. */

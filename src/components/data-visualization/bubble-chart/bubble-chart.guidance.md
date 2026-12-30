@@ -7,8 +7,8 @@
 ## When not to use
 
 - Two measures: use `scatter-plot`.
-- A third measure that can be zero or negative, or that readers must compare exactly: use a table or a `bar-chart`. People judge area less precisely than length.
-- Values over time: use `line-chart`.
+- A third measure that can be zero or negative, or that readers must compare exactly: use a table or a `chart`. People judge area less precisely than length.
+- Values over time: use `chart` with `type="line"`.
 - More than 3 groups that need to be told apart: filter to 3 groups, or show one bubble chart for each group.
 
 ## Content rules

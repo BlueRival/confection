@@ -2,7 +2,7 @@ import { Component, provideZonelessChangeDetection, signal } from '@angular/core
 import { bootstrapApplication } from '@angular/platform-browser';
 import {
   CfAppShell,
-  CfBarChart,
+  CfChart,
   CfButton,
   CfCallout,
   CfCard,
@@ -21,7 +21,7 @@ import { BUDGET, COLUMNS, NAVIGATION, PROJECTS, SPEND, TEAMS } from './data';
   selector: 'app-root',
   imports: [
     CfAppShell,
-    CfBarChart,
+    CfChart,
     CfButton,
     CfCallout,
     CfCard,
@@ -71,7 +71,7 @@ import { BUDGET, COLUMNS, NAVIGATION, PROJECTS, SPEND, TEAMS } from './data';
         /></cf-card>
       </div>
       <div class="cf-grid cf-grid--cols-2">
-        <cf-bar-chart
+        <cf-chart
           label="Spend by team"
           format="currency"
           [data]="spend"

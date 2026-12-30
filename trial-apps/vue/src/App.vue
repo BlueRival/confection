@@ -2,7 +2,7 @@
 import { ref } from 'vue';
 import {
   CfAppShell,
-  CfBarChart,
+  CfChart,
   CfButton,
   CfCallout,
   CfCard,
@@ -69,7 +69,7 @@ const remove = () => {
       /></cf-card>
     </div>
     <div class="cf-grid cf-grid--cols-2">
-      <cf-bar-chart
+      <cf-chart
         label="Spend by team"
         format="currency"
         :data="SPEND"

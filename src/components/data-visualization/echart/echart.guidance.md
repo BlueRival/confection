@@ -8,9 +8,9 @@
 
 ## When not to use
 
-- A trend of up to 5 series over dates with few points: use `line-chart` or `area-chart`.
-- Values for categories: use `bar-chart`.
-- Parts of a whole: use `pie-chart`, `treemap`, or `bar-chart` with `stacked`.
+- A trend of up to 5 series over dates with few points: use `chart` with lines or areas.
+- Values for categories: use `chart`.
+- Parts of a whole: use `pie-chart`, `treemap`, or `chart` with `stacked`.
 - Values by weekday and hour or by two categories: use `heatmap`.
 - A relationship between two measures: use `scatter-plot` or `bubble-chart`.
 - Regions shaded by value: use `region-map`.
@@ -36,4 +36,4 @@
 ## Related items
 
 - `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
-- `line-chart`, `bar-chart`, `heatmap`, `treemap`: the charts to use for the cases they cover.
+- `chart`, `heatmap`, `treemap`: the charts to use for the cases they cover.

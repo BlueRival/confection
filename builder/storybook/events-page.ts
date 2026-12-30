@@ -11,7 +11,7 @@ const sendersOf = (senders: readonly Sender[]): Content =>
 
 const eventTable = (rows: readonly EventRow[]): HTMLElement =>
   table(
-    ['Event', 'When it is sent', 'Can be prevented', 'Sent by'],
+    ['Event', 'When it is sent', 'Can a listener cancel the default action?', 'Sent by'],
     rows.map(({ name, description, cancelable, senders }) => [[code(name)], marked(description), [cancelable ? 'Yes' : 'No'], sendersOf(senders)]),
   );
 
@@ -55,7 +55,11 @@ const listening = (prefix: string): readonly HTMLElement[] => {
   const pascal = `${prefix.charAt(0).toUpperCase()}${prefix.slice(1)}`;
   return [
     make('h2', '', 'Listen to an event'),
-    make('p', '', 'A component sends an event when a person does something with it. Your page adds a listener to the component:'),
+    make(
+      'p',
+      '',
+      'A listener is a function that runs when an element receives an event. This example logs the new field value. Run it after the text input is on the page.',
+    ),
     block(
       `const field = document.querySelector('${prefix}-text-input');`,
       `field.addEventListener('${prefix}-change', (event) => {`,
@@ -83,7 +87,7 @@ const carried = (): readonly HTMLElement[] => [
       ['event.target', 'The component that sent the event.'],
       [
         'event.source',
-        'The smallest component that the person used. When a person picks a day in a date picker, the target is the date picker and the source is the calendar inside it. When a script caused the event, the source is the target.',
+        'The component that the person used directly. When a person picks a day in a date picker, the target is the date picker and the source is the calendar inside it. When a script caused the event, the source is the target.',
       ],
       ['event.detail', 'What happened, such as the new value. The page of each component lists what each of its events holds.'],
       ['event.currentTarget', 'The element that your listener is on.'],
@@ -96,7 +100,7 @@ const travels = ({ prefix, stops }: EventPage): readonly HTMLElement[] => [
   make(
     'ul',
     '',
-    make('li', '', 'An event starts at the component that sends it and goes up through every component around it.'),
+    make('li', '', 'A Confection event starts at the component that sends it. It can reach listeners on components that contain the sender.'),
     make(
       'li',
       '',
@@ -111,9 +115,13 @@ const travels = ({ prefix, stops }: EventPage): readonly HTMLElement[] => [
     make(
       'li',
       '',
-      'A component that is made of smaller ones speaks for them. When it sends an event itself, the event of the same name from a part of it does not come out as well.',
+      'A component can send its own event for an action in one of its parts. If the two events have the same name, the component stops the event from that part.',
     ),
-    make('li', '', "The browser's own events, such as click and input, are not changed. They go through the whole page as always."),
+    make(
+      'li',
+      '',
+      'Browser events follow their usual rules. A click or input event can reach a listener outside the outermost Confection component.',
+    ),
   ),
   make('h2', '', 'Events of the same name from inside'),
   make(

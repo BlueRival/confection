@@ -6,11 +6,11 @@
 
 ## When not to use
 
-- The reader compares the sizes of the parts with each other: use `bar-chart` with horizontal bars, which ranks them on one axis.
+- The reader compares the sizes of the parts with each other: use `chart` with horizontal bars, which ranks them on one axis.
 - The reader needs the exact values of the parts: use `pie-chart` with `donut` and its legend, or `data-table`.
 - There is 1 value against a limit: use `progress-chart`.
-- The whole changes over time: use `area-chart` with several series, or `bar-chart` with `stacked`.
-- There are several wholes to compare on one axis: use `bar-chart` with `stacked`.
+- The whole changes over time: use `chart` with `stacked`.
+- There are several wholes to compare on one axis: use `chart` with `stacked`.
 
 ## Content rules
 
@@ -40,6 +40,6 @@
 ## Related items
 
 - `pie-chart`: the same split as a circle or a ring, with values and shares in the legend.
-- `bar-chart`: ranks the parts on one axis, and with `stacked` shows several wholes.
+- `chart`: ranks the parts on one axis, and with `stacked` shows several wholes.
 - `progress-chart`: one value against a limit.
 - `legend`: names the parts.

@@ -3,7 +3,7 @@
 import { ChartEmpty } from '../../../shared/chart-parts/chart-parts.empty';
 import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { CfChart } from '../../../shared/chart';
+import { CfRowChart } from '../../../shared/chart';
 import type { ChartPoint, ChartReading, ChartRow } from '../../../shared/chart.helpers';
 import { time } from '../../../shared/chart-parts/chart-parts';
 import { dateFormat } from '../../../shared/language/formats';
@@ -41,7 +41,7 @@ import type { TextKey } from '../../../shared/language/english';
   ],
   shadow: true,
 })
-export class CfStatusStrip extends CfChart {
+export class CfStatusStrip extends CfRowChart {
   @Element() host!: HTMLElement;
 
   /** The heading shown when there is nothing to show. Without it, the text `noStatusHistory` of the language of the page: "No status history yet" in English. */
@@ -113,7 +113,7 @@ export class CfStatusStrip extends CfChart {
       this.active = 0;
     } else if (event.key === 'End') {
       this.active = n - 1;
-    } else if (event.key === 'Escape') {
+    } else if (event.key === 'Escape' && this.active >= 0) {
       this.active = -1;
     } else {
       return;

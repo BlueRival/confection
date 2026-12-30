@@ -33,4 +33,4 @@
 - `caption-text`: the text style of the caption.
 - `image`: the image on its own.
 - `table`: it has a caption of its own.
-- `bar-chart`, `line-chart`: a chart that has its own summary and a table of its data.
+- `chart`: a chart that has its own summary and a table of its data.

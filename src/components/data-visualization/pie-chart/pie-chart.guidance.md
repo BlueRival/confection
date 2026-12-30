@@ -6,10 +6,10 @@
 
 ## When not to use
 
-- There are more parts: use `bar-chart` with horizontal bars. The smallest parts here fold into "Other", which hides them.
-- The reader compares similar shares, such as 24% and 27%, or ranks the parts: use `bar-chart` with horizontal bars, because people read length better than angle.
+- There are more parts: use `chart` with horizontal bars. The smallest parts here fold into "Other", which hides them.
+- The reader compares similar shares, such as 24% and 27%, or ranks the parts: use `chart` with horizontal bars, because people read length better than angle.
 - There are 2 parts, or 1 value against a limit: use a number, or `progress-chart`.
-- The whole changes over time: use `area-chart` with several series, or `bar-chart` with `stacked`.
+- The whole changes over time: use `chart` with `stacked`.
 - The page needs a thin split beside a figure: use `proportion-bar`.
 
 ## Content rules
@@ -39,7 +39,7 @@
 
 ## Related items
 
-- `bar-chart`: ranks the parts, and holds many parts or similar shares.
+- `chart`: ranks the parts, and holds many parts or similar shares.
 - `proportion-bar`: the same split as one bar.
 - `treemap`: a whole with 20 or more parts.
 - `legend`: names the parts.

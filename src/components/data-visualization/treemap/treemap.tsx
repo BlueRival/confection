@@ -2,7 +2,7 @@
 // table, legend, and treemap classes inside its shadow root.
 import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { CfChart } from '../../../shared/chart';
+import { CfRowChart } from '../../../shared/chart';
 import { formatValue, GLYPH } from '../../../shared/chart.helpers';
 import type { ChartReading } from '../../../shared/chart.helpers';
 import { fitLines } from '../../../shared/chart-parts/chart-parts';
@@ -40,7 +40,7 @@ const roomFor = (n: number): number => n * LINE + 2 * PAD - 4;
   ],
   shadow: true,
 })
-export class CfTreemap extends CfChart {
+export class CfTreemap extends CfRowChart {
   @Element() host!: HTMLElement;
 
   /** The name of the item column in the table of the data. Without it, the text `item` of the language of the page: "Item" in English. */

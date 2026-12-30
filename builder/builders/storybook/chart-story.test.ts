@@ -39,7 +39,7 @@ const libraryOf = (...items: readonly Item[]): LibraryDescription => ({
 });
 
 const LIBRARY = libraryOf(
-  itemOf('bar-chart', ['data', 'series', 'label', 'stacked']),
+  itemOf('chart', ['data', 'series', 'label', 'stacked']),
   itemOf('scatter-plot', ['data', 'series', 'label', 'xLabel']),
   itemOf('legend', ['items'], 'x-toggle'),
 );
@@ -51,11 +51,15 @@ describe('the page of what all charts share', () => {
 
   it('lists the formats that the library has charts for, each chart with its page', () => {
     expect(chartPageOf(LIBRARY)?.formats.map(({ name, charts }) => [name, charts.map(({ tag }) => tag)])).toEqual([
-      ['One value for each label', ['x-bar-chart']],
-      ['Several values for each label', ['x-bar-chart']],
+      ['One value for each label', ['x-chart']],
+      ['Several values for each label', ['x-chart']],
       ['Points', ['x-scatter-plot']],
     ]);
-    expect(chartPageOf(LIBRARY)?.sample).toEqual([{ tag: 'x-bar-chart', title: 'The bar-chart' }]);
+    expect(chartPageOf(LIBRARY)?.sample).toEqual([
+      { tag: 'x-chart', title: 'Bars', type: 'bar' },
+      { tag: 'x-chart', title: 'Lines', type: 'line' },
+      { tag: 'x-chart', title: 'Areas', type: 'area' },
+    ]);
   });
 
   it('is the first file of the charts, and absent from a library without charts', () => {

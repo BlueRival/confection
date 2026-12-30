@@ -8,8 +8,8 @@
 
 - The levels are steps that people go through and leave: use `funnel-chart`.
 - The parts have no order: use `pie-chart` or `proportion-bar`.
-- The reader must compare close values: use `bar-chart` with horizontal bars. Areas show large differences only.
-- A level in the middle is larger than the one under it: use `bar-chart` with horizontal bars.
+- The reader must compare close values: use `chart` with horizontal bars. Areas show large differences only.
+- A level in the middle is larger than the one under it: use `chart` with horizontal bars.
 - The order has no numbers: use a list.
 
 ## Content rules
