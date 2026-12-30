@@ -52,8 +52,6 @@ const NOT_TEXT = new Set([
 ]);
 // The tables of texts, English and the languages the library comes with, are the words themselves, not code that writes words.
 const TABLE = /language[\\/](english|spanish|chinese|hindi|arabic)\.ts$/;
-// Names written in their own language in every language: the states of the United States, as a map names them.
-const OWN_NAME_FILES = /choropleth-map\.helpers\.tsx?$/;
 // Comments are not written on a page.
 const COMMENT = /\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm;
 
@@ -92,7 +90,7 @@ describe('the English texts', () => {
 
   it('leave no capitalized phrase in the code but the state words a setting takes as its value', () => {
     const stray = files()
-      .filter((file) => !OWN_NAME_FILES.test(file) && !file.endsWith(`language${path.sep}state-words.ts`))
+      .filter((file) => !file.endsWith(`language${path.sep}state-words.ts`))
       .flatMap((file) =>
         [...fs.readFileSync(path.join(SOURCE, file), 'utf8').replace(COMMENT, '').replace(THROWN, '').matchAll(PHRASE)]
           .map((found) => found[1] ?? found[2] ?? '')

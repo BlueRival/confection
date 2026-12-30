@@ -51,7 +51,7 @@ describe.each(ENGINE_NAMES)('the sample app in %s while its files are late', (en
   });
 
   it('says that a screen is loading, then shows it complete', async () => {
-    const { page, release } = await openApp('cf-choropleth-map');
+    const { page, release } = await openApp('cf-region-map');
     await page.getByRole('heading', { level: 1 }).waitFor();
     await page.getByRole('link', { name: 'Delivery map' }).click();
     await page.getByRole('status').filter({ hasText: LOADING }).waitFor();
@@ -65,13 +65,13 @@ describe.each(ENGINE_NAMES)('the sample app in %s while its files are late', (en
   });
 
   it('shows the last screen that was asked for, when an earlier one arrives after it', async () => {
-    const { page, release } = await openApp('cf-choropleth-map');
+    const { page, release } = await openApp('cf-region-map');
     await page.getByRole('heading', { level: 1 }).waitFor();
     await page.getByRole('link', { name: 'Delivery map' }).click();
     await page.getByRole('link', { name: 'Finance' }).click();
     release();
     await page.getByRole('heading', { level: 1, name: 'Finance' }).waitFor();
-    await page.waitForFunction(() => customElements.get('cf-choropleth-map') !== undefined);
+    await page.waitForFunction(() => customElements.get('cf-region-map') !== undefined);
     expect(await page.getByRole('heading', { level: 1 }).allTextContents()).toEqual(['Finance']);
     await page.close();
   });

@@ -1,5 +1,5 @@
 import type { Sample, SampleValue } from '../../../../spec-support/sample.ts';
-import { ITALY, KENYA, UNITED_STATES, WORLD } from '../../../shared/sample-maps.ts';
+import { ARIZONA, ITALY, KENYA, UNITED_STATES, WORLD } from '../../../shared/sample-maps.ts';
 
 // Made-up values that are always the same.
 const made = (ids: readonly string[], from: number, to: number): SampleValue[] =>
@@ -20,6 +20,13 @@ const ORDERS_BY_STATE = made(
   900,
 );
 
+// The counties of Arizona have the numbers 001 to 027, odd ones only. The last 3 have no value.
+const ON_TIME_BY_COUNTY = made(
+  Array.from({ length: 12 }, (_, i) => `US-AZ-${String(i * 2 + 1).padStart(3, '0')}`),
+  61,
+  99,
+);
+
 export const samples: readonly Sample[] = [
   {
     name: 'The world, with a map inside some countries',
@@ -28,9 +35,15 @@ export const samples: readonly Sample[] = [
       label: 'Orders by country, 2026',
       valueLabel: 'Orders',
       cities: 6,
-      maps: { world: WORLD, US: UNITED_STATES, KE: KENYA, IT: ITALY },
-      data: [...made(COUNTRIES, 200, 9800), ...ORDERS_BY_STATE, ...made(numbered('KE', 47), 2, 60), ...made(REGIONS_OF_ITALY, 20, 400)],
-      summary: 'Orders came from 40 countries. Open the United States, Kenya or Italy to see their regions.',
+      maps: { world: WORLD, US: UNITED_STATES, 'US-AZ': ARIZONA, KE: KENYA, IT: ITALY },
+      data: [
+        ...made(COUNTRIES, 200, 9800),
+        ...ORDERS_BY_STATE,
+        ...ON_TIME_BY_COUNTY,
+        ...made(numbered('KE', 47), 2, 60),
+        ...made(REGIONS_OF_ITALY, 20, 400),
+      ],
+      summary: 'Orders came from 40 countries. Open the United States, Kenya or Italy to see their regions, and Arizona to see its counties.',
     },
     html: '',
   },
@@ -49,17 +62,17 @@ export const samples: readonly Sample[] = [
     html: '',
   },
   {
-    name: 'A country where some regions have no value, small',
+    name: 'One region: a state by county, where some counties have no value, small',
     tag: 'cf-region-map',
     settings: {
-      label: 'Deliveries on time by county, Kenya',
+      label: 'Deliveries on time by county, Arizona',
       format: 'percent',
       size: 'sm',
       valueLabel: 'On time',
-      place: 'KE',
-      maps: { KE: KENYA },
-      data: made(numbered('KE', 38), 61, 99),
-      summary: '9 of 47 counties have no deliveries yet.',
+      place: 'US-AZ',
+      maps: { 'US-AZ': ARIZONA },
+      data: ON_TIME_BY_COUNTY,
+      summary: '3 of 15 counties have no deliveries yet.',
     },
     html: '',
   },

@@ -2082,62 +2082,6 @@ export namespace Components {
         "value": string[];
     }
     /**
-     * A tile map of the 50 US states: one equal square tile for each state, placed on a grid that approximates its
-     * position, and colored by value on a sequential scale. `data` is [{ state, value }] with the state's full name. A
-     * state with no entry or a `null` value shows as "No data". It is not a boundary map.
-     * @fires cf-point-focus - When a state becomes the active reading, by pointer or keyboard. detail: { index, state, value }.
-     */
-    interface CfChoroplethMap {
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data": ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable": boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary": string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
-        /**
-          * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
-         */
-        "valueLabel"?: string;
-    }
-    /**
      * A clock for choosing a time of day. The person chooses the hour on the dial, then the minute. The numbers are a
      * `role="listbox"` with one tab stop, and the arrow keys move around the dial.
      * `value` holds the time as hh:mm in 24 hours, such as `14:30`. It stays empty until both the hour and the minute are
@@ -8105,7 +8049,7 @@ export namespace Components {
         "words": string[];
     }
     /**
-     * A map with true outlines, colored by value: the world by country, a country by state or province, with its largest cities. A click on a region opens the
+     * A map with true outlines, colored by value: the world by country, a country by state or province with its largest cities, or any other place that the page has a map of, such as a state by county. A click on a region opens the
      * map of that region, and a button leads back. The page loads the maps and gives them to the component in `maps`. Map files for every country are at
      * https://github.com/BlueRival/confection-geography: copy those you need into your own project.
      * @fires cf-point-focus - When a region becomes the active reading, by pointer or keyboard. detail: { index, id, name, value }.
@@ -10942,10 +10886,6 @@ export interface CfCheckYourAnswersSectionCustomEvent<T> extends CustomEvent<T> 
     detail: T;
     target: HTMLCfCheckYourAnswersSectionElement;
 }
-export interface CfChoroplethMapCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfChoroplethMapElement;
-}
 export interface CfClockFaceCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfClockFaceElement;
@@ -11930,33 +11870,6 @@ declare global {
     var HTMLCfCheckboxGroupElement: {
         prototype: HTMLCfCheckboxGroupElement;
         new (): HTMLCfCheckboxGroupElement;
-    };
-    interface HTMLCfChoroplethMapElementEventMap {
-        "cf-point-focus": {
-    index: number;
-    state: string;
-    value: number | null | undefined;
-  };
-    }
-    /**
-     * A tile map of the 50 US states: one equal square tile for each state, placed on a grid that approximates its
-     * position, and colored by value on a sequential scale. `data` is [{ state, value }] with the state's full name. A
-     * state with no entry or a `null` value shows as "No data". It is not a boundary map.
-     * @fires cf-point-focus - When a state becomes the active reading, by pointer or keyboard. detail: { index, state, value }.
-     */
-    interface HTMLCfChoroplethMapElement extends Components.CfChoroplethMap, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfChoroplethMapElementEventMap>(type: K, listener: (this: HTMLCfChoroplethMapElement, ev: CfChoroplethMapCustomEvent<HTMLCfChoroplethMapElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfChoroplethMapElementEventMap>(type: K, listener: (this: HTMLCfChoroplethMapElement, ev: CfChoroplethMapCustomEvent<HTMLCfChoroplethMapElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfChoroplethMapElement: {
-        prototype: HTMLCfChoroplethMapElement;
-        new (): HTMLCfChoroplethMapElement;
     };
     interface HTMLCfClockFaceElementEventMap {
         "cf-select": ClockFaceSelectDetail;
@@ -14147,7 +14060,7 @@ declare global {
         "cf-region-open": OpenedRegion;
     }
     /**
-     * A map with true outlines, colored by value: the world by country, a country by state or province, with its largest cities. A click on a region opens the
+     * A map with true outlines, colored by value: the world by country, a country by state or province with its largest cities, or any other place that the page has a map of, such as a state by county. A click on a region opens the
      * map of that region, and a button leads back. The page loads the maps and gives them to the component in `maps`. Map files for every country are at
      * https://github.com/BlueRival/confection-geography: copy those you need into your own project.
      * @fires cf-point-focus - When a region becomes the active reading, by pointer or keyboard. detail: { index, id, name, value }.
@@ -15130,7 +15043,6 @@ declare global {
         "cf-check-your-answers-section": HTMLCfCheckYourAnswersSectionElement;
         "cf-checkbox": HTMLCfCheckboxElement;
         "cf-checkbox-group": HTMLCfCheckboxGroupElement;
-        "cf-choropleth-map": HTMLCfChoroplethMapElement;
         "cf-clock-face": HTMLCfClockFaceElement;
         "cf-code-block": HTMLCfCodeBlockElement;
         "cf-color-picker": HTMLCfColorPickerElement;
@@ -17274,66 +17186,6 @@ declare namespace LocalJSX {
           * @default []
          */
         "value"?: string[];
-    }
-    /**
-     * A tile map of the 50 US states: one equal square tile for each state, placed on a grid that approximates its
-     * position, and colored by value on a sequential scale. `data` is [{ state, value }] with the state's full name. A
-     * state with no entry or a `null` value shows as "No data". It is not a boundary map.
-     * @fires cf-point-focus - When a state becomes the active reading, by pointer or keyboard. detail: { index, state, value }.
-     */
-    interface CfChoroplethMap {
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data"?: ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable"?: boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * When a state becomes the active reading, by pointer or keyboard. detail: { index, state, value }.
-         */
-        "onCf-point-focus"?: (event: CfChoroplethMapCustomEvent<{
-    index: number;
-    state: string;
-    value: number | null | undefined;
-  }>) => void;
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary"?: string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
-        /**
-          * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
-         */
-        "valueLabel"?: string;
     }
     /**
      * A clock for choosing a time of day. The person chooses the hour on the dial, then the minute. The numbers are a
@@ -23438,7 +23290,7 @@ declare namespace LocalJSX {
         "words"?: string[];
     }
     /**
-     * A map with true outlines, colored by value: the world by country, a country by state or province, with its largest cities. A click on a region opens the
+     * A map with true outlines, colored by value: the world by country, a country by state or province with its largest cities, or any other place that the page has a map of, such as a state by county. A click on a region opens the
      * map of that region, and a button leads back. The page loads the maps and gives them to the component in `maps`. Map files for every country are at
      * https://github.com/BlueRival/confection-geography: copy those you need into your own project.
      * @fires cf-point-focus - When a region becomes the active reading, by pointer or keyboard. detail: { index, id, name, value }.
@@ -26644,16 +26496,6 @@ declare namespace LocalJSX {
         "selectAll": boolean;
         "selectAllLabel": string;
     }
-    interface CfChoroplethMapAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "summary": string;
-        "format": NumberFormat;
-        "unit": string;
-        "size": Size;
-        "hideTable": boolean;
-        "valueLabel": string;
-    }
     interface CfClockFaceAttributes {
         "value": string;
         "label": string;
@@ -28330,7 +28172,6 @@ declare namespace LocalJSX {
         "cf-check-your-answers-section": Omit<CfCheckYourAnswersSection, keyof CfCheckYourAnswersSectionAttributes> & { [K in keyof CfCheckYourAnswersSection & keyof CfCheckYourAnswersSectionAttributes]?: CfCheckYourAnswersSection[K] } & { [K in keyof CfCheckYourAnswersSection & keyof CfCheckYourAnswersSectionAttributes as `attr:${K}`]?: CfCheckYourAnswersSectionAttributes[K] } & { [K in keyof CfCheckYourAnswersSection & keyof CfCheckYourAnswersSectionAttributes as `prop:${K}`]?: CfCheckYourAnswersSection[K] };
         "cf-checkbox": Omit<CfCheckbox, keyof CfCheckboxAttributes> & { [K in keyof CfCheckbox & keyof CfCheckboxAttributes]?: CfCheckbox[K] } & { [K in keyof CfCheckbox & keyof CfCheckboxAttributes as `attr:${K}`]?: CfCheckboxAttributes[K] } & { [K in keyof CfCheckbox & keyof CfCheckboxAttributes as `prop:${K}`]?: CfCheckbox[K] };
         "cf-checkbox-group": Omit<CfCheckboxGroup, keyof CfCheckboxGroupAttributes> & { [K in keyof CfCheckboxGroup & keyof CfCheckboxGroupAttributes]?: CfCheckboxGroup[K] } & { [K in keyof CfCheckboxGroup & keyof CfCheckboxGroupAttributes as `attr:${K}`]?: CfCheckboxGroupAttributes[K] } & { [K in keyof CfCheckboxGroup & keyof CfCheckboxGroupAttributes as `prop:${K}`]?: CfCheckboxGroup[K] };
-        "cf-choropleth-map": Omit<CfChoroplethMap, keyof CfChoroplethMapAttributes> & { [K in keyof CfChoroplethMap & keyof CfChoroplethMapAttributes]?: CfChoroplethMap[K] } & { [K in keyof CfChoroplethMap & keyof CfChoroplethMapAttributes as `attr:${K}`]?: CfChoroplethMapAttributes[K] } & { [K in keyof CfChoroplethMap & keyof CfChoroplethMapAttributes as `prop:${K}`]?: CfChoroplethMap[K] };
         "cf-clock-face": Omit<CfClockFace, keyof CfClockFaceAttributes> & { [K in keyof CfClockFace & keyof CfClockFaceAttributes]?: CfClockFace[K] } & { [K in keyof CfClockFace & keyof CfClockFaceAttributes as `attr:${K}`]?: CfClockFaceAttributes[K] } & { [K in keyof CfClockFace & keyof CfClockFaceAttributes as `prop:${K}`]?: CfClockFace[K] };
         "cf-code-block": Omit<CfCodeBlock, keyof CfCodeBlockAttributes> & { [K in keyof CfCodeBlock & keyof CfCodeBlockAttributes]?: CfCodeBlock[K] } & { [K in keyof CfCodeBlock & keyof CfCodeBlockAttributes as `attr:${K}`]?: CfCodeBlockAttributes[K] } & { [K in keyof CfCodeBlock & keyof CfCodeBlockAttributes as `prop:${K}`]?: CfCodeBlock[K] };
         "cf-color-picker": Omit<CfColorPicker, keyof CfColorPickerAttributes> & { [K in keyof CfColorPicker & keyof CfColorPickerAttributes]?: CfColorPicker[K] } & { [K in keyof CfColorPicker & keyof CfColorPickerAttributes as `attr:${K}`]?: CfColorPickerAttributes[K] } & { [K in keyof CfColorPicker & keyof CfColorPickerAttributes as `prop:${K}`]?: CfColorPicker[K] };
@@ -28806,13 +28647,6 @@ declare module "@stencil/core" {
              * @fires change - When the user checks or unchecks an option.
              */
             "cf-checkbox-group": LocalJSX.IntrinsicElements["cf-checkbox-group"] & JSXBase.HTMLAttributes<HTMLCfCheckboxGroupElement>;
-            /**
-             * A tile map of the 50 US states: one equal square tile for each state, placed on a grid that approximates its
-             * position, and colored by value on a sequential scale. `data` is [{ state, value }] with the state's full name. A
-             * state with no entry or a `null` value shows as "No data". It is not a boundary map.
-             * @fires cf-point-focus - When a state becomes the active reading, by pointer or keyboard. detail: { index, state, value }.
-             */
-            "cf-choropleth-map": LocalJSX.IntrinsicElements["cf-choropleth-map"] & JSXBase.HTMLAttributes<HTMLCfChoroplethMapElement>;
             /**
              * A clock for choosing a time of day. The person chooses the hour on the dial, then the minute. The numbers are a
              * `role="listbox"` with one tab stop, and the arrow keys move around the dial.
@@ -29724,7 +29558,7 @@ declare module "@stencil/core" {
              */
             "cf-rating-input": LocalJSX.IntrinsicElements["cf-rating-input"] & JSXBase.HTMLAttributes<HTMLCfRatingInputElement>;
             /**
-             * A map with true outlines, colored by value: the world by country, a country by state or province, with its largest cities. A click on a region opens the
+             * A map with true outlines, colored by value: the world by country, a country by state or province with its largest cities, or any other place that the page has a map of, such as a state by county. A click on a region opens the
              * map of that region, and a button leads back. The page loads the maps and gives them to the component in `maps`. Map files for every country are at
              * https://github.com/BlueRival/confection-geography: copy those you need into your own project.
              * @fires cf-point-focus - When a region becomes the active reading, by pointer or keyboard. detail: { index, id, name, value }.

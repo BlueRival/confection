@@ -47,12 +47,83 @@
   }
 
   /* A map has many borders close together, so they are half as thick as other lines. They set the palest color apart from the page. */
-  .cf-region-map__region,
-  .cf-region-map__region.cf-choropleth-map__tile--empty {
+  .cf-region-map__region {
+    fill: var(--cf-color-status-neutral-background);
     stroke: var(--cf-color-border-strong);
     stroke-width: calc(var(--cf-border-width-thin) / 2);
     stroke-linejoin: round;
-    stroke-dasharray: none;
+    transition: opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
+  }
+
+  /* Steps of the sequential blue ramp. The ramp reverses in dark mode, so the same step is light in one mode and dark in the other. */
+  .cf-region-map__region--b1 {
+    fill: var(--cf-color-dataviz-sequential-blue-1);
+  }
+  .cf-region-map__region--b2 {
+    fill: var(--cf-color-dataviz-sequential-blue-2);
+  }
+  .cf-region-map__region--b3 {
+    fill: var(--cf-color-dataviz-sequential-blue-3);
+  }
+  .cf-region-map__region--b4 {
+    fill: var(--cf-color-dataviz-sequential-blue-4);
+  }
+  .cf-region-map__region--b5 {
+    fill: var(--cf-color-dataviz-sequential-blue-5);
+  }
+  .cf-region-map__region--b6 {
+    fill: var(--cf-color-dataviz-sequential-blue-6);
+  }
+  .cf-region-map__region--b7 {
+    fill: var(--cf-color-dataviz-sequential-blue-7);
+  }
+  .cf-region-map__region--b8 {
+    fill: var(--cf-color-dataviz-sequential-blue-8);
+  }
+  .cf-region-map__region--b9 {
+    fill: var(--cf-color-dataviz-sequential-blue-9);
+  }
+
+  /* The outline of the region that is read, above every other region. */
+  .cf-region-map__outline {
+    fill: none;
+    stroke: var(--cf-color-text-primary);
+    stroke-width: var(--cf-border-width-thick);
+    pointer-events: none;
+  }
+
+  /* The swatches of the legend. */
+  .cf-region-map__key--b1 {
+    color: var(--cf-color-dataviz-sequential-blue-1);
+  }
+  .cf-region-map__key--b2 {
+    color: var(--cf-color-dataviz-sequential-blue-2);
+  }
+  .cf-region-map__key--b3 {
+    color: var(--cf-color-dataviz-sequential-blue-3);
+  }
+  .cf-region-map__key--b4 {
+    color: var(--cf-color-dataviz-sequential-blue-4);
+  }
+  .cf-region-map__key--b5 {
+    color: var(--cf-color-dataviz-sequential-blue-5);
+  }
+  .cf-region-map__key--b6 {
+    color: var(--cf-color-dataviz-sequential-blue-6);
+  }
+  .cf-region-map__key--b7 {
+    color: var(--cf-color-dataviz-sequential-blue-7);
+  }
+  .cf-region-map__key--b8 {
+    color: var(--cf-color-dataviz-sequential-blue-8);
+  }
+  .cf-region-map__key--b9 {
+    color: var(--cf-color-dataviz-sequential-blue-9);
+  }
+  .cf-region-map__key--empty {
+    color: var(--cf-color-status-neutral-background);
+    outline: var(--cf-border-width-thin) dashed var(--cf-color-border-strong);
+    outline-offset: calc(-1 * var(--cf-border-width-thin));
   }
 
   /* A part of the country that lies far from the rest. */
@@ -83,8 +154,15 @@
     font-size: var(--cf-type-label-sm-font-size);
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .cf-region-map__region {
+      transition: none;
+    }
+  }
+
   @media (forced-colors: active) {
     .cf-region-map__region {
+      fill: Canvas;
       stroke: CanvasText;
     }
 

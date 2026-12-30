@@ -195,7 +195,7 @@ describe('region-map', () => {
 
   it('colors a region by its value, and gives a region without one a look and an entry of the legend', async () => {
     const host = await mountElement('cf-region-map', SETTINGS);
-    expect(allInside(host, '[part~="region"]').map((one) => one.classList.contains('cf-choropleth-map__tile--empty'))).toEqual([false, true]);
+    expect(allInside(host, '[part~="region"]').map((one) => one.classList.contains('cf-region-map__region--empty'))).toEqual([false, true]);
     expect(textsOf(host, '.cf-legend__label').at(-1)).toBe('No data');
   });
 
@@ -213,4 +213,10 @@ describe('region-map', () => {
   checkReading(samples, { keepsPlaces: true });
 });
 
-checkContract(import.meta.dirname, samples, { parts: ['tooltip', 'back'], settings: ['cities'] });
+// The samples have 5 or 3 classes of values. The even steps of the ramp color maps with 2, 4 or 6 classes, and the outline marks the region that is read.
+const NOT_IN_SAMPLES = [2, 4, 6, 8].flatMap((step) => [`cf-region-map__key--b${step}`, `cf-region-map__region--b${step}`]);
+checkContract(import.meta.dirname, samples, {
+  parts: ['tooltip', 'back'],
+  settings: ['cities'],
+  classes: [...NOT_IN_SAMPLES, 'cf-region-map__outline'].toSorted(),
+});

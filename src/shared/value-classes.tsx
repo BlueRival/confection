@@ -28,7 +28,7 @@ export function stepOf(value: number | null | undefined, classes: ValueClasses):
 
 const entry = (key: string, text: string): VNode => (
   <li class="cf-legend__item">
-    <span class={`cf-legend__swatch cf-choropleth-map__key--${key}`} aria-hidden="true"></span>
+    <span class={`cf-legend__swatch cf-region-map__key--${key}`} aria-hidden="true"></span>
     <span class="cf-legend__label">{text}</span>
   </li>
 );

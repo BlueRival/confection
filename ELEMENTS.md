@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (281)
+## Components and layouts (280)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -146,7 +146,6 @@ each spec file.
 | data-visualization/chart-layout              | [elements/components/data-visualization/chart-layout.md](elements/components/data-visualization/chart-layout.md)                           |
 | data-visualization/chart-tooltip             | [elements/components/data-visualization/chart-tooltip.md](elements/components/data-visualization/chart-tooltip.md)                         |
 | data-visualization/chart-with-table-fallback | [elements/components/data-visualization/chart-with-table-fallback.md](elements/components/data-visualization/chart-with-table-fallback.md) |
-| data-visualization/choropleth-map            | [elements/components/data-visualization/choropleth-map.md](elements/components/data-visualization/choropleth-map.md)                       |
 | data-visualization/combo-chart               | [elements/components/data-visualization/combo-chart.md](elements/components/data-visualization/combo-chart.md)                             |
 | data-visualization/diverging-bar-chart       | [elements/components/data-visualization/diverging-bar-chart.md](elements/components/data-visualization/diverging-bar-chart.md)             |
 | data-visualization/echart                    | [elements/components/data-visualization/echart.md](elements/components/data-visualization/echart.md)                                       |

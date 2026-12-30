@@ -15,7 +15,7 @@ const TALLEST = { sm: 280, md: 440, lg: 640 } as const;
 const NOTHING: DrawnMap = { height: 0, frames: [], regions: [], cities: [] };
 
 /**
- * A map with true outlines, colored by value: the world by country, a country by state or province, with its largest cities. A click on a region opens the
+ * A map with true outlines, colored by value: the world by country, a country by state or province with its largest cities, or any other place that the page has a map of, such as a state by county. A click on a region opens the
  * map of that region, and a button leads back. The page loads the maps and gives them to the component in `maps`. Map files for every country are at
  * https://github.com/BlueRival/confection-geography: copy those you need into your own project.
  *
@@ -40,7 +40,6 @@ const NOTHING: DrawnMap = { height: 0, frames: [], regions: [], cities: [] };
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
-    '../choropleth-map/choropleth-map.css',
     'region-map.css',
     '../../../shared/skeleton-shape.css',
     'region-map.host.css',
@@ -202,19 +201,18 @@ export class CfRegionMap extends CfChart {
           <rect class="cf-region-map__frame" {...frame}></rect>
         ))}
         {regions.map((region, i) => this.renderRegion(region, i, stepOf(values.get(region.id), classes)))}
-        {active ? <path class="cf-choropleth-map__outline" d={active.path} fill-rule="evenodd"></path> : null}
+        {active ? <path class="cf-region-map__outline" d={active.path} fill-rule="evenodd"></path> : null}
         <g pointer-events="none">{cities.map((city) => this.renderCity(city))}</g>
       </Fragment>
     );
   }
 
   private renderRegion(region: DrawnRegion, i: number, step: number | null): VNode {
-    const color = step === null ? 'cf-choropleth-map__tile--empty' : `cf-choropleth-map__tile--b${step}`;
+    const color = step === null ? 'cf-region-map__region--empty' : `cf-region-map__region--b${step}`;
     return (
       <path
         key={region.id}
         class={{
-          'cf-choropleth-map__tile': true,
           [color]: true,
           'cf-region-map__region': true,
           'cf-region-map__region--opens': Boolean(this.maps?.[region.id]),

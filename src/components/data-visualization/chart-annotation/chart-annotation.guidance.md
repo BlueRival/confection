@@ -16,7 +16,7 @@ In a chart with several series, `series` holds the key of the one that the note 
 
 ### Charts without notes
 
-- Their marks lie close together, so a note would cover the ones beside it: `choropleth-map`, `diverging-bar-chart`, `gantt-chart`, `heatmap`, `matrix-grid`, `pyramid-chart`, `range-bar-chart`, `region-map`, `status-strip`, `treemap`.
+- Their marks lie close together, so a note would cover the ones beside it: `diverging-bar-chart`, `gantt-chart`, `heatmap`, `matrix-grid`, `pyramid-chart`, `range-bar-chart`, `region-map`, `status-strip`, `treemap`.
 - The room around the circle belongs to the names of the parts: `pie-chart`, `radar-chart`, `radial-bar-chart`, `radial-line-chart`.
 - Every part already has its name and its value beside it: `alluvial-chart`, `funnel-chart`, `gauge`, `meter-and-progress-chart`, `proportion-bar`.
 - A bar is a range of values and not one thing: `histogram`.
