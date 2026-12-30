@@ -1400,6 +1400,11 @@ export namespace Components {
          */
         "live": boolean;
         /**
+          * Draws only the line at the side, with no fill, no frame and no icon: for an aside in running text. It wins over `strong`.
+          * @default false
+         */
+        "plain": boolean;
+        /**
           * Fills the callout with its color, for the one message a page leads with.
           * @default false
          */
@@ -16960,6 +16965,11 @@ declare namespace LocalJSX {
          */
         "live"?: boolean;
         /**
+          * Draws only the line at the side, with no fill, no frame and no icon: for an aside in running text. It wins over `strong`.
+          * @default false
+         */
+        "plain"?: boolean;
+        /**
           * Fills the callout with its color, for the one message a page leads with.
           * @default false
          */
@@ -27137,6 +27147,7 @@ declare namespace LocalJSX {
         "color": string;
         "icon": IconName;
         "strong": boolean;
+        "plain": boolean;
         "live": boolean;
     }
     interface CfCandlestickChartAttributes {

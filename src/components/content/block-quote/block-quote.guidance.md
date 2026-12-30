@@ -6,7 +6,7 @@
 ## When not to use
 
 - The excerpt repeats text already in the page and is set large to draw the eye: use `pull-quote`.
-- The text is the company's own aside to the reader: use `inset-text`.
+- The text is the company's own aside to the reader: use a `callout` with `plain`.
 - The text is a single phrase inside a sentence: use quotation marks in the sentence.
 
 ## Content rules
@@ -27,5 +27,5 @@
 ## Related items
 
 - `pull-quote`: a short excerpt set large.
-- `inset-text`: an aside from the author.
+- `callout`: an aside from the author, with `plain`.
 - `paragraph`: the text style of the page around the quote.

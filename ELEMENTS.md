@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (296)
+## Components and layouts (294)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -93,7 +93,6 @@ each spec file.
 | actions/link                                 | [elements/components/actions/link.md](elements/components/actions/link.md)                                                                 |
 | actions/toolbar                              | [elements/components/actions/toolbar.md](elements/components/actions/toolbar.md)                                                           |
 | callouts/callout                             | [elements/components/callouts/callout.md](elements/components/callouts/callout.md)                                                         |
-| callouts/recommendation-block                | [elements/components/callouts/recommendation-block.md](elements/components/callouts/recommendation-block.md)                               |
 | callouts/source-reference-line               | [elements/components/callouts/source-reference-line.md](elements/components/callouts/source-reference-line.md)                             |
 | canvases/diagram-canvas                      | [elements/components/canvases/diagram-canvas.md](elements/components/canvases/diagram-canvas.md)                                           |
 | canvases/document-canvas                     | [elements/components/canvases/document-canvas.md](elements/components/canvases/document-canvas.md)                                         |
@@ -107,7 +106,6 @@ each spec file.
 | content/footnote                             | [elements/components/content/footnote.md](elements/components/content/footnote.md)                                                         |
 | content/heading                              | [elements/components/content/heading.md](elements/components/content/heading.md)                                                           |
 | content/inline-code                          | [elements/components/content/inline-code.md](elements/components/content/inline-code.md)                                                   |
-| content/inset-text                           | [elements/components/content/inset-text.md](elements/components/content/inset-text.md)                                                     |
 | content/key-value-list                       | [elements/components/content/key-value-list.md](elements/components/content/key-value-list.md)                                             |
 | content/keyboard-key                         | [elements/components/content/keyboard-key.md](elements/components/content/keyboard-key.md)                                                 |
 | content/link-list                            | [elements/components/content/link-list.md](elements/components/content/link-list.md)                                                       |

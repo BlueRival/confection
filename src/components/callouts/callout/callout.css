@@ -92,6 +92,17 @@
     --cf-color-text-link-visited: var(--_on-solid);
   }
 
+  /* Plain: the line at the side only, for an aside in running text. No fill, no frame and no icon. */
+  .cf-callout--plain {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: var(--cf-space-150);
+    padding-inline: var(--cf-space-250) 0;
+    background: none;
+    border-block-width: 0;
+    border-inline-end-width: 0;
+    border-radius: 0;
+  }
+
   .cf-callout__icon {
     flex: none;
     inline-size: 1.5em;

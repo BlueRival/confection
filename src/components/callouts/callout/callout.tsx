@@ -46,6 +46,8 @@ export class CfCallout {
   @Prop({ reflect: true }) icon?: IconName;
   /** Fills the callout with its color, for the one message a page leads with. */
   @Prop({ reflect: true }) strong = false;
+  /** Draws only the line at the side, with no fill, no frame and no icon: for an aside in running text. It wins over `strong`. */
+  @Prop({ reflect: true }) plain = false;
   /** Has a screen reader say the callout when it appears. Set it on a callout that a user action brings up. An error interrupts, any other waits. */
   @Prop({ reflect: true }) live = false;
 
@@ -94,7 +96,8 @@ export class CfCallout {
     const classes = {
       'cf-callout': true,
       [`cf-callout--${isNumber ? 'palette' : color}`]: color !== 'info',
-      'cf-callout--strong': this.strong || type.strong === true,
+      'cf-callout--strong': !this.plain && (this.strong || type.strong === true),
+      'cf-callout--plain': this.plain,
     };
     return (
       <div
@@ -104,7 +107,7 @@ export class CfCallout {
         role={roleOf(this.live, color)}
         aria-labelledby={title ? 'title' : undefined}
       >
-        <Icon name={this.icon ?? type.icon ?? 'info'} class="cf-callout__icon" />
+        {this.plain ? null : <Icon name={this.icon ?? type.icon ?? 'info'} class="cf-callout__icon" />}
         {this.renderContent(title)}
       </div>
     );

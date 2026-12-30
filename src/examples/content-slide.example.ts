@@ -5,7 +5,7 @@ export const example: Example = {
   title: 'Content slide',
   group: 'Slides',
   description:
-    'One message, and the few facts that support it. It is a `slide-frame` whose title states the message, with a lead line, an `unordered-list`, and an `inset-text` for what the audience should do.',
+    'One message, and the few facts that support it. It is a `slide-frame` whose title states the message, with a lead line, an `unordered-list`, and a plain `callout` for what the audience should do.',
   samples: [
     {
       name: 'A list, and what to do',
@@ -20,7 +20,7 @@ export const example: Example = {
   <li>7 findings closed when public storage was turned off for all teams.</li>
   <li>The 4 that are open belong to 2 projects, and each has an owner.</li>
 </cf-unordered-list>
-<p class="cf-inset-text">Close the last 4 findings before the cutover on December 8.</p>`,
+<cf-callout variant="neutral" plain>Close the last 4 findings before the cutover on December 8.</cf-callout>`,
         source: 'Security scan of October 30, 2026',
       }),
     },
