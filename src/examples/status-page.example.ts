@@ -16,17 +16,12 @@ const top = (lead: string): string => `<div class="cf-stack">
     <h1 class="cf-page-title">Service status</h1>
     <p class="cf-body-text">${lead}</p>
   </div>`;
-// 90 days that end on October 30, 2026, with the status of each day.
-const START = Date.UTC(2026, 7, 2);
-const INCIDENTS: Readonly<Record<number, readonly [string, string]>> = {
-  16: ['degraded', 'Slow starts for new projects, 09:40 to 11:05 UTC.'],
-  37: ['outage', 'Regional network fault, 02:10 to 04:25 UTC.'],
-  73: ['degraded', 'Elevated error rate, 14:05 to 15:20 UTC.'],
-};
-const DAYS = Array.from({ length: 90 }, (_, index) => {
-  const [status, note] = INCIDENTS[index] ?? ['operational', ''];
-  return { label: new Date(START + index * 86400000).toISOString().slice(0, 10), status, note };
-});
+// What went wrong in the 90 days that end on October 30, 2026. Every other minute was operational.
+const INCIDENTS = [
+  { start: '2026-08-18T09:40Z', end: '2026-08-18T11:05Z', status: 'degraded', note: 'Slow starts for new projects.' },
+  { start: '2026-09-08T02:10Z', end: '2026-09-08T04:25Z', status: 'outage', note: 'Regional network fault.' },
+  { start: '2026-10-14T14:05Z', end: '2026-10-14T15:20Z', status: 'degraded', note: 'Elevated error rate.' },
+];
 
 export const example: Example = {
   title: 'Status page',
@@ -58,7 +53,7 @@ export const example: Example = {
   </section>
 </div></div>`,
       inner: {
-        days: { data: DAYS },
+        days: { start: '2026-08-02', end: '2026-10-30', finest: 'hour', data: INCIDENTS },
         history: {
           columns: [{ label: 'Service' }, { label: 'Uptime', numeric: true }, { label: 'Incidents', numeric: true }],
           rows: [

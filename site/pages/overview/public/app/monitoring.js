@@ -120,14 +120,13 @@ const history = () =>
     { eyebrow: 'Last 90 days', heading: 'Tracking service', takeaway: 'Customers could follow their parcels on 88 of 90 days.' },
     el('cf-status-strip', {
       label: 'Tracking service, status for the last 90 days',
-      data: Array.from({ length: 90 }, (_, index) => {
-        const status = index === 31 ? 'outage' : index === 74 ? 'degraded' : 'operational';
-        return {
-          label: day(index - 89),
-          status,
-          note: status === 'outage' ? 'No tracking for 2 hours' : status === 'degraded' ? 'Slow pages in the morning' : '',
-        };
-      }),
+      start: day(-89),
+      end: day(0),
+      finest: 'hour',
+      data: [
+        { start: `${day(-58)}T14:20Z`, end: `${day(-58)}T16:20Z`, status: 'outage', note: 'No tracking for 2 hours' },
+        { start: `${day(-15)}T08:00Z`, end: `${day(-15)}T10:45Z`, status: 'degraded', note: 'Slow pages in the morning' },
+      ],
     }),
   );
 

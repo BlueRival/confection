@@ -1,61 +1,63 @@
 import type { Sample } from '../../../../spec-support/sample.ts';
 
-// 90 days of service status ending on October 31, 2026.
-const START = Date.UTC(2026, 7, 3);
-const dayOf = (i: number): string => new Date(START + i * 86400000).toISOString().slice(0, 10);
-const build = (incidents: Record<string, [string, string]>, gaps: string[] = []): { label: string; status: string; note: string }[] =>
-  Array.from({ length: 90 }, (_, i) => {
-    const date = dayOf(i);
-    const hit = incidents[date];
-    if (hit) {
-      return { label: date, status: hit[0], note: hit[1] };
-    }
-    if (gaps.includes(date)) {
-      return { label: date, status: 'nodata', note: 'The health check did not report.' };
-    }
-    return { label: date, status: 'operational', note: '' };
-  });
-const PLATFORM = build({
-  '2026-08-19': ['degraded', 'Slow starts for new instances, 09:40 to 11:05 UTC.'],
-  '2026-09-08': ['outage', 'Regional network fault, 02:10 to 04:25 UTC.'],
-  '2026-09-09': ['degraded', 'Residual errors for 2 teams, 13:00 to 13:40 UTC.'],
-  '2026-10-14': ['degraded', 'Elevated error rate, 14:05 to 15:20 UTC.'],
-});
-const LOGIN = build(
-  {
-    '2026-08-26': ['degraded', 'Sign-in codes delayed, 16:00 to 17:30 UTC.'],
-    '2026-09-23': ['outage', 'Identity provider certificate expired, 08:15 to 09:05 UTC.'],
-    '2026-10-06': ['degraded', 'Slow sign-in for some users, 12:20 to 12:50 UTC.'],
-    '2026-10-22': ['outage', 'Sign-in failed for all users, 19:35 to 20:10 UTC.'],
-  },
-  ['2026-08-03', '2026-08-04', '2026-08-05'],
-);
+// What went wrong with one service in a year. The strip gets only these ranges: every other minute was operational.
+const PLATFORM = [
+  { start: '2026-01-17T22:00Z', end: '2026-01-18T03:00Z', status: 'maintenance', note: 'Database upgrade.' },
+  { start: '2026-02-24T09:40Z', end: '2026-02-24T11:05Z', status: 'degraded', note: 'Slow starts for new instances.' },
+  { start: '2026-04-11T22:00Z', end: '2026-04-12T01:30Z', status: 'maintenance', note: 'Network upgrade.' },
+  { start: '2026-05-06T13:20Z', end: '2026-05-06T15:10Z', status: 'partial', note: 'Two of six regions did not answer.' },
+  { start: '2026-07-19T06:15Z', end: '2026-07-21T10:00Z', status: 'degraded', note: 'Slow file uploads after a storage fault.' },
+  { start: '2026-09-08T01:48Z', end: '2026-09-08T02:10Z', status: 'degraded', note: 'Rising error rate.' },
+  { start: '2026-09-08T02:10Z', end: '2026-09-08T04:25Z', status: 'outage', note: 'Regional network fault.' },
+  { start: '2026-09-08T04:25Z', end: '2026-09-08T06:00Z', status: 'partial', note: 'Regions came back one by one.' },
+  { start: '2026-09-08T13:00Z', end: '2026-09-08T13:40Z', status: 'degraded', note: 'Errors for 2 teams.' },
+  { start: '2026-10-14T14:05Z', end: '2026-10-14T15:20Z', status: 'degraded', note: 'Elevated error rate.' },
+  { start: '2026-11-28T22:00Z', end: '2026-11-29T02:00Z', status: 'maintenance', note: 'Certificate renewal.' },
+];
 
 export const samples: readonly Sample[] = [
   {
-    name: 'Platform with one outage',
+    name: 'A year by day, where a day opens into its hours and minutes',
     tag: 'cf-status-strip',
     settings: {
-      label: 'Application platform, status for the last 90 days',
+      label: 'Application platform, status in 2026',
+      start: '2026-01-01',
+      end: '2026-12-31',
+      finest: 'minute',
       data: PLATFORM,
-      summary: 'The platform was operational on 86 of 90 days. The only outage was September 8, 2026.',
+      summary: 'The platform had one outage in 2026, for 2 hours and 15 minutes on September 8.',
     },
     html: '',
   },
   {
-    name: 'Login service with gaps in the data',
+    name: 'One day by minute, from the same data',
+    tag: 'cf-status-strip',
+    settings: {
+      label: 'Application platform, status on September 8, 2026',
+      start: '2026-09-08',
+      end: '2026-09-08',
+      step: 'minute',
+      data: PLATFORM,
+      summary: 'The platform was down from 02:10 to 04:25 UTC, and all regions worked again at 06:00 UTC.',
+    },
+    html: '',
+  },
+  {
+    name: 'Three statuses, days without data, and an incident that goes on',
     tag: 'cf-status-strip',
     settings: {
       label: 'Login service, status for the last 90 days',
-      data: LOGIN,
-      summary: 'The login service had 2 outages in 90 days, on September 23 and October 22, 2026.',
+      start: '2026-08-03',
+      end: '2026-10-31',
+      statuses: ['operational', 'degraded', 'outage'],
+      data: [
+        { start: '2026-08-03', end: '2026-08-05', status: 'nodata', note: 'The health check did not report.' },
+        { start: '2026-08-26T16:00Z', end: '2026-08-26T17:30Z', status: 'degraded', note: 'Sign-in codes delayed.' },
+        { start: '2026-09-23T08:15Z', end: '2026-09-23T09:05Z', status: 'outage', note: 'Identity provider certificate expired.' },
+        { start: '2026-10-31T19:35Z', status: 'degraded', note: 'Slow sign-in for some users.' },
+      ],
+      summary: 'The login service had one outage in 90 days, on September 23, 2026. Sign-in is slow since October 31.',
     },
-    html: '',
-  },
-  {
-    name: 'No incidents',
-    tag: 'cf-status-strip',
-    settings: { label: 'Search service, status for the last 90 days', data: build({}), summary: 'The service was operational on all 90 days.' },
     html: '',
   },
 ];

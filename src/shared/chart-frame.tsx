@@ -215,10 +215,15 @@ export abstract class CfChartFrame extends CfSkeletonElement {
     return note ? <span class="cf-chart-tooltip__label">{note}</span> : null;
   }
 
+  // The note of each row of the table. A chart whose rows are not its points returns none, and shows the notes under the drawing only.
+  protected get rowNotes(): string[] {
+    return this.notes;
+  }
+
   // The rows of the table, with a column for the notes when there is one.
   private notedTable(): { columns: string[]; rows: string[][]; numeric: boolean[] } {
     const [columns, rows, numeric] = [this.tableColumns, this.tableRows, this.tableNumeric];
-    const { notes } = this;
+    const notes = this.rowNotes;
     if (notes.every((note) => note === '')) {
       return { columns, rows, numeric };
     }

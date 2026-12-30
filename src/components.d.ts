@@ -6,7 +6,7 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { HeldKeys, KeyDetail } from "./shared/interactive.types";
-import { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ChartPalette, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
+import { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ChartPalette, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, StripStatus, StripStep, ToastVariant } from "./shared/setting-types";
 import { ChartNote } from "./shared/chart-notes";
 import { ChartReference } from "./shared/reference-line.types";
 import { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
@@ -64,6 +64,7 @@ import { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-
 import { MapFile, OpenedRegion } from "./components/data-visualization/region-map/region-map.types";
 import { SelectItem } from "./components/inputs/select/select.types";
 import { SideNavigationItem } from "./components/navigation/side-navigation/side-navigation.types";
+import { StripPeriod } from "./components/data-visualization/status-strip/status-strip.types";
 import { StepperStep } from "./components/navigation/stepper/stepper.types";
 import { TableCell, TableColumn } from "./components/data-display/table/table.types";
 import { TimelineEvent, TimelineStatus } from "./components/data-display/timeline/timeline.types";
@@ -71,7 +72,7 @@ import { TransferItem } from "./components/inputs/transfer-list/transfer-list.ty
 import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 import { TreemapPath } from "./components/data-visualization/treemap/treemap.types";
 export { HeldKeys, KeyDetail } from "./shared/interactive.types";
-export { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ChartPalette, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
+export { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ChartPalette, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, StripStatus, StripStep, ToastVariant } from "./shared/setting-types";
 export { ChartNote } from "./shared/chart-notes";
 export { ChartReference } from "./shared/reference-line.types";
 export { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
@@ -129,6 +130,7 @@ export { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-
 export { MapFile, OpenedRegion } from "./components/data-visualization/region-map/region-map.types";
 export { SelectItem } from "./components/inputs/select/select.types";
 export { SideNavigationItem } from "./components/navigation/side-navigation/side-navigation.types";
+export { StripPeriod } from "./components/data-visualization/status-strip/status-strip.types";
 export { StepperStep } from "./components/navigation/stepper/stepper.types";
 export { TableCell, TableColumn } from "./components/data-display/table/table.types";
 export { TimelineEvent, TimelineStatus } from "./components/data-display/timeline/timeline.types";
@@ -7436,9 +7438,10 @@ export namespace Components {
         "tone"?: StatusTone;
     }
     /**
-     * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
-     * `data` is [{ label: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
-     * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
+     * A row of small blocks that shows the status of a service over time: 90 days of uptime, a year by day, or one day by minute. The page gives the period and only the
+     * ranges that were not operational, exact to the minute: `data` is [{ start: '2026-09-08T02:10Z', end: '2026-09-08T04:25Z', status: 'outage', note }]. `step` says
+     * how much time a block stands for, and `finest` how far a person can open a block. A block shows the worst status inside it, by a height and a color. A narrow
+     * container wraps the blocks into rows.
      */
     interface CfStatusStrip {
         /**
@@ -7460,6 +7463,15 @@ export namespace Components {
           * @default ''
          */
         "emptyText": string;
+        /**
+          * The end of the strip: a day, which is part of it, or a time. Without it, the strip ends with its last range.
+          * @default ''
+         */
+        "end": string;
+        /**
+          * The shortest step that a person can open: with `minute`, a day opens into its hours, and an hour into its minutes. Without it, blocks do not open.
+         */
+        "finest"?: StripStep;
         /**
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
@@ -7495,6 +7507,11 @@ export namespace Components {
          */
         "palette"?: ChartPalette;
         /**
+          * The period that is open, as the starts of the blocks that lead to it: `['2026-09-08', '2026-09-08T02:00Z']`. An empty list shows the whole strip.
+          * @default []
+         */
+        "path": string[];
+        /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
@@ -7513,6 +7530,20 @@ export namespace Components {
           * @default false
          */
         "skeletonActive": boolean;
+        /**
+          * The first moment of the strip: a day, `2026-08-03`, or a time, `2026-08-03T14:00Z`. Without it, the strip starts with its first range.
+          * @default ''
+         */
+        "start": string;
+        /**
+          * The statuses that the page uses, in the order of the legend. A range with another status is left out. Without a list, all five are used.
+         */
+        "statuses"?: StripStatus[];
+        /**
+          * How much time one block stands for. A step that would give more than 1,500 blocks becomes the next longer one.
+          * @default 'day'
+         */
+        "step": StripStep;
         /**
           * One sentence that says what the content shows.
           * @default ''
@@ -12251,11 +12282,13 @@ declare global {
         "cf-focus": void;
         "cf-blur": void;
         "cf-point-focus": ChartFocus;
+        "cf-open": StripPeriod;
     }
     /**
-     * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
-     * `data` is [{ label: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
-     * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
+     * A row of small blocks that shows the status of a service over time: 90 days of uptime, a year by day, or one day by minute. The page gives the period and only the
+     * ranges that were not operational, exact to the minute: `data` is [{ start: '2026-09-08T02:10Z', end: '2026-09-08T04:25Z', status: 'outage', note }]. `step` says
+     * how much time a block stands for, and `finest` how far a person can open a block. A block shows the worst status inside it, by a height and a color. A narrow
+     * container wraps the blocks into rows.
      */
     interface HTMLCfStatusStripElement extends Components.CfStatusStrip, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfStatusStripElementEventMap>(type: K, listener: (this: HTMLCfStatusStripElement, ev: CfStatusStripCustomEvent<HTMLCfStatusStripElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -22226,9 +22259,10 @@ declare namespace LocalJSX {
         "tone"?: StatusTone;
     }
     /**
-     * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
-     * `data` is [{ label: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
-     * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
+     * A row of small blocks that shows the status of a service over time: 90 days of uptime, a year by day, or one day by minute. The page gives the period and only the
+     * ranges that were not operational, exact to the minute: `data` is [{ start: '2026-09-08T02:10Z', end: '2026-09-08T04:25Z', status: 'outage', note }]. `step` says
+     * how much time a block stands for, and `finest` how far a person can open a block. A block shows the worst status inside it, by a height and a color. A narrow
+     * container wraps the blocks into rows.
      */
     interface CfStatusStrip {
         /**
@@ -22250,6 +22284,15 @@ declare namespace LocalJSX {
           * @default ''
          */
         "emptyText"?: string;
+        /**
+          * The end of the strip: a day, which is part of it, or a time. Without it, the strip ends with its last range.
+          * @default ''
+         */
+        "end"?: string;
+        /**
+          * The shortest step that a person can open: with `minute`, a day opens into its hours, and an hour into its minutes. Without it, blocks do not open.
+         */
+        "finest"?: StripStep;
         /**
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
@@ -22301,6 +22344,10 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfStatusStripCustomEvent<KeyDetail>) => void;
         /**
+          * When a person opens a block, or goes back to a longer period. detail: { path, start, end, step }.
+         */
+        "onCf-open"?: (event: CfStatusStripCustomEvent<StripPeriod>) => void;
+        /**
           * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
         "onCf-point-focus"?: (event: CfStatusStripCustomEvent<ChartFocus>) => void;
@@ -22308,6 +22355,11 @@ declare namespace LocalJSX {
           * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
          */
         "palette"?: ChartPalette;
+        /**
+          * The period that is open, as the starts of the blocks that lead to it: `['2026-09-08', '2026-09-08T02:00Z']`. An empty list shows the whole strip.
+          * @default []
+         */
+        "path"?: string[];
         /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
@@ -22323,6 +22375,20 @@ declare namespace LocalJSX {
           * @default false
          */
         "skeletonActive"?: boolean;
+        /**
+          * The first moment of the strip: a day, `2026-08-03`, or a time, `2026-08-03T14:00Z`. Without it, the strip starts with its first range.
+          * @default ''
+         */
+        "start"?: string;
+        /**
+          * The statuses that the page uses, in the order of the legend. A range with another status is left out. Without a list, all five are used.
+         */
+        "statuses"?: StripStatus[];
+        /**
+          * How much time one block stands for. A step that would give more than 1,500 blocks becomes the next longer one.
+          * @default 'day'
+         */
+        "step"?: StripStep;
         /**
           * One sentence that says what the content shows.
           * @default ''
@@ -25266,6 +25332,10 @@ declare namespace LocalJSX {
         "hideTooltip": boolean;
         "hideLegend": boolean;
         "hideAxes": boolean;
+        "start": string;
+        "end": string;
+        "step": StripStep;
+        "finest": StripStep;
         "emptyHeading": string;
         "emptyText": string;
     }
@@ -26588,9 +26658,10 @@ declare module "@stencil/core" {
              */
             "cf-status": LocalJSX.IntrinsicElements["cf-status"] & JSXBase.HTMLAttributes<HTMLCfStatusElement>;
             /**
-             * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
-             * `data` is [{ label: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
-             * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
+             * A row of small blocks that shows the status of a service over time: 90 days of uptime, a year by day, or one day by minute. The page gives the period and only the
+             * ranges that were not operational, exact to the minute: `data` is [{ start: '2026-09-08T02:10Z', end: '2026-09-08T04:25Z', status: 'outage', note }]. `step` says
+             * how much time a block stands for, and `finest` how far a person can open a block. A block shows the worst status inside it, by a height and a color. A narrow
+             * container wraps the blocks into rows.
              */
             "cf-status-strip": LocalJSX.IntrinsicElements["cf-status-strip"] & JSXBase.HTMLAttributes<HTMLCfStatusStripElement>;
             /**

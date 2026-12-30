@@ -1,32 +1,58 @@
 ## When to use
 
-- Daily uptime of a service on a status page, such as the Cloud Run platform or the login service.
-- Any series of 30 to 120 periods where each period has one of a few statuses.
+- The history of a service on a status page: the last 90 days, a year, or one day in detail.
+- Any period in which something was in one of a few states, and was fine most of the time.
+
+### Give it the period and only what went wrong
+
+Set `start` and `end`, and give `data` one entry for each range that was not operational. Every minute that no range names is operational.
+
+```js
+strip.start = '2026-01-01';
+strip.end = '2026-12-31';
+strip.data = [{ start: '2026-09-08T02:10Z', end: '2026-09-08T04:25Z', status: 'outage', note: 'Regional network fault.' }];
+```
+
+- A time is exact to the minute. A day without a time is the whole day, also as an end.
+- A range without an `end` still goes on.
+- A time without a zone is in UTC, and the strip shows every time in UTC.
+
+### Choose how much time a block stands for
+
+`step` is `year`, `month`, `week`, `day`, `hour` or `minute`. The data stays the same. `finest` lets a person open a block: with `minute`, a day opens into its
+hours, and an hour into its minutes. The event `cf-open` tells the page which period is open.
+
+### Choose the statuses
+
+There are five: `operational`, `degraded`, `partial` for a partial outage, `outage` and `maintenance`. List the ones that you use in `statuses`. The legend shows
+these, and a range with another status is left out. `nodata` marks a time without a measurement, and can always be used. A block that several ranges touch
+shows the worst of them. `palette` changes the colors.
 
 ## When not to use
 
 - A measured value for each day: use `chart`.
 - The status of the service right now: use `status`.
 - Parts of a whole: use `proportion-bar`.
-- Several services in one chart: use one status strip for each service, each with its own heading.
+- Several services in one strip: use one status strip for each service, each with its own heading.
 
 ## Content rules
 
-1. The `label` names the service and the period: "Cloud Run platform, status for the last 90 days".
-2. The `summary` counts the days: "The platform was operational on 86 of 90 days. The only outage was September 8, 2026."
-3. A `note` states what happened and when, with times in UTC: "Regional network fault, 02:10 to 04:25 UTC." Notes for operational days are empty.
-4. Status names are Operational, Degraded, Outage, and No data. Do not rename them in one place only.
+1. The `label` names the service and the period: "Application platform, status for the last 90 days".
+2. The `summary` says what the reader should know: "The platform had one outage in 2026, for 2 hours and 15 minutes on September 8."
+3. A `note` says what happened, in a few words: "Regional network fault." It does not repeat the time, which the strip writes.
+4. Do not leave out an outage by leaving its status out of `statuses`. Leave out only a status that the service never has.
 
 ## Accessibility
 
-- 1.1.1 Non-text content: the strip is `aria-hidden`. The `summary` states the finding, and the data table holds every day with its status and note.
+- 1.1.1 Non-text content: the strip is `aria-hidden`. The `summary` states the finding, and the data table holds every range with its start, end, status and note.
 - 1.3.1 Info and relationships: the chart is a `figure`. The strip is a labelled group that is described by the summary.
-- 1.4.1 Use of color: block height and the legend text carry the status as well as the color.
+- 1.4.1 Use of color: the height and the place of a block and the legend text carry the status as well as the color.
 - 1.4.11 Non-text contrast: each status color has at least 3:1 contrast with the surface in both modes.
-- 2.1.1 Keyboard: every day can be read with the arrow keys.
+- 2.1.1 Keyboard: the arrow keys read every block, and Enter opens it.
+- 2.4.3 Focus order: when a period opens, the focus goes to the strip.
 - 2.4.7 Focus visible: the strip shows the focus ring.
-- 2.5.8 Target size (minimum): the line that opens the data table is at least 24 px tall. The blocks are not activation targets.
-- 4.1.3 Status messages: the live region announces each reading, such as "September 8, 2026: Outage. Regional network fault, 02:10 to 04:25 UTC."
+- 2.5.8 Target size (minimum): a block can be smaller than 24 px. The keyboard opens the same blocks, and the table holds all their ranges.
+- 4.1.3 Status messages: the live region announces each reading, such as "September 8, 2026: Outage. 2:10 a.m. to 4:25 a.m. UTC. Regional network fault".
 - ARIA pattern: None. The strip is a `group` with a name, and the live region announces readings.
 
 ## Related items

@@ -21,6 +21,12 @@ export type NumberFormat = 'number' | 'percent' | 'currency';
 /** A set of colors for charts and status displays. */
 export type ChartPalette = 'standard' | 'brand' | 'vivid' | 'muted' | 'contrast' | 'monochrome' | 'grayscale';
 
+/** How much time one block of a status strip stands for. */
+export type StripStep = 'year' | 'month' | 'week' | 'day' | 'hour' | 'minute';
+
+/** A status that a service can have in a status strip. */
+export type StripStatus = 'operational' | 'degraded' | 'partial' | 'outage' | 'maintenance';
+
 /** The edge of the trigger that a menu lines up with. */
 export type MenuAlign = 'start' | 'end';
 

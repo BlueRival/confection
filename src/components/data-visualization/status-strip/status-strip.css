@@ -7,7 +7,32 @@
     min-inline-size: 0;
   }
 
-  /* Status is shown by height and color: full height is operational, shorter is degraded, shortest is an outage. */
+  .cf-status-strip__way {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--cf-space-050) var(--cf-space-200);
+    min-block-size: var(--cf-size-control-md);
+  }
+
+  .cf-status-strip__way cf-breadcrumb {
+    flex: 1 1 20rem;
+  }
+
+  .cf-status-strip__hint {
+    margin: 0;
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-lg-font-family);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
+  }
+
+  .cf-status-strip__hit--opens {
+    cursor: pointer;
+  }
+
+  /* Status is shown by shape and color: the shorter a block, the worse its status. Maintenance is a short block in the middle of the row. */
   .cf-status-strip__block {
     stroke: none;
     pointer-events: none;
@@ -19,8 +44,19 @@
   .cf-status-strip__block--degraded {
     fill: var(--cf-color-dataviz-status-caution);
   }
+  .cf-status-strip__block--partial {
+    fill: var(--cf-color-dataviz-status-serious);
+  }
   .cf-status-strip__block--outage {
     fill: var(--cf-color-dataviz-status-bad);
+  }
+  .cf-status-strip__block--maintenance {
+    fill: var(--cf-color-dataviz-status-info);
+  }
+
+  /* The rest of the room of a short block. */
+  .cf-status-strip__block--room {
+    fill-opacity: 0.3;
   }
 
   .cf-status-strip__block--nodata {
@@ -41,13 +77,12 @@
   }
 
   @media (forced-colors: active) {
-    .cf-status-strip__block--operational,
-    .cf-status-strip__block--degraded,
-    .cf-status-strip__block--outage {
+    .cf-status-strip__block {
       fill: CanvasText;
     }
 
     .cf-status-strip__block--nodata {
+      fill: none;
       stroke: CanvasText;
     }
   }
