@@ -115,7 +115,6 @@ export const hindi: Record<TextKey, Text> = {
   completeAllTasks: 'जमा करने के लिए सभी {count} कार्य पूरे करें।',
   completed: 'पूरा हुआ',
   completeTheTask: 'जमा करने के लिए कार्य पूरा करें।',
-  confidential: 'गोपनीय',
   confirm: 'पुष्टि करें',
   confirmRequestError: 'अपने अनुरोध की पुष्टि के लिए बॉक्स चुनें',
   connectorBothWays: '{from} से {to} और वापस',

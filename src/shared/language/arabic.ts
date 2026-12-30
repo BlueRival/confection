@@ -144,7 +144,6 @@ export const arabic: Record<TextKey, Text> = {
   completeAllTasks: 'أكمل جميع المهام ({count}) لتتمكن من الإرسال.',
   completed: 'مكتمل',
   completeTheTask: 'أكمل المهمة لتتمكن من الإرسال.',
-  confidential: 'سري',
   confirm: 'تأكيد',
   confirmRequestError: 'حدد المربع لتأكيد طلبك',
   connectorBothWays: 'من {from} إلى {to} وبالعكس',

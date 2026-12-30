@@ -10,7 +10,7 @@
 - The message closes by itself: use `toast`.
 - A single field has an error: use the error message of `form-field`.
 - The message asks the reader to confirm an action: use `modal-dialog`.
-- Only the handling level of a document must be shown, in a line or in a list: use `confidential-label`.
+- Only the handling level of a document must be shown, in a line or in a list: use a `tag` with the icon `lock`.
 - The message is a long explanation: write it as body text under a heading.
 
 ## Content rules
@@ -38,4 +38,4 @@
 - `toast`: a message that closes by itself.
 - `form`: checks the answers and lists the problems at the top of a form.
 - `stat-block`, `source-reference-line`: the figure and the source of an `insight`.
-- `confidential-label`: the handling level in one line.
+- `tag`: with the icon `lock`, the handling level in one line.

@@ -2923,28 +2923,6 @@ export namespace Components {
         "level": 'high' | 'medium' | 'low';
     }
     /**
-     * A confidential label states the handling level of a page, a report, or an export, in words and with a lock icon.
-     * The `level` attribute is `confidential` or `restricted`, and the element writes the word. The handling instruction
-     * is the `note` attribute. The `block` attribute spans the width of the page or the section.
-     */
-    interface CfConfidentialLabel {
-        /**
-          * Spans the width of the page or the section.
-          * @default false
-         */
-        "block": boolean;
-        /**
-          * The handling level: confidential or restricted.
-          * @default 'confidential'
-         */
-        "level": 'confidential' | 'restricted';
-        /**
-          * The handling instruction.
-          * @default ''
-         */
-        "note": string;
-    }
-    /**
      * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true
      * or false.
      * @fires cf-confirm - When the user presses the confirm button.
@@ -12904,17 +12882,6 @@ declare global {
         prototype: HTMLCfConfidenceIndicatorElement;
         new (): HTMLCfConfidenceIndicatorElement;
     };
-    /**
-     * A confidential label states the handling level of a page, a report, or an export, in words and with a lock icon.
-     * The `level` attribute is `confidential` or `restricted`, and the element writes the word. The handling instruction
-     * is the `note` attribute. The `block` attribute spans the width of the page or the section.
-     */
-    interface HTMLCfConfidentialLabelElement extends Components.CfConfidentialLabel, HTMLStencilElement {
-    }
-    var HTMLCfConfidentialLabelElement: {
-        prototype: HTMLCfConfidentialLabelElement;
-        new (): HTMLCfConfidentialLabelElement;
-    };
     interface HTMLCfConfirmationDialogElementEventMap {
         "cf-confirm": void;
         "cf-cancel": void;
@@ -16069,7 +16036,6 @@ declare global {
         "cf-combobox": HTMLCfComboboxElement;
         "cf-command-palette": HTMLCfCommandPaletteElement;
         "cf-confidence-indicator": HTMLCfConfidenceIndicatorElement;
-        "cf-confidential-label": HTMLCfConfidentialLabelElement;
         "cf-confirmation-dialog": HTMLCfConfirmationDialogElement;
         "cf-confirmation-page": HTMLCfConfirmationPageElement;
         "cf-connector": HTMLCfConnectorElement;
@@ -19074,28 +19040,6 @@ declare namespace LocalJSX {
           * @default 'medium'
          */
         "level"?: 'high' | 'medium' | 'low';
-    }
-    /**
-     * A confidential label states the handling level of a page, a report, or an export, in words and with a lock icon.
-     * The `level` attribute is `confidential` or `restricted`, and the element writes the word. The handling instruction
-     * is the `note` attribute. The `block` attribute spans the width of the page or the section.
-     */
-    interface CfConfidentialLabel {
-        /**
-          * Spans the width of the page or the section.
-          * @default false
-         */
-        "block"?: boolean;
-        /**
-          * The handling level: confidential or restricted.
-          * @default 'confidential'
-         */
-        "level"?: 'confidential' | 'restricted';
-        /**
-          * The handling instruction.
-          * @default ''
-         */
-        "note"?: string;
     }
     /**
      * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true
@@ -28359,11 +28303,6 @@ declare namespace LocalJSX {
         "level": 'high' | 'medium' | 'low';
         "detail": string;
     }
-    interface CfConfidentialLabelAttributes {
-        "level": 'confidential' | 'restricted';
-        "note": string;
-        "block": boolean;
-    }
     interface CfConfirmationDialogAttributes {
         "open": boolean;
         "heading": string;
@@ -30029,7 +29968,6 @@ declare namespace LocalJSX {
         "cf-combobox": Omit<CfCombobox, keyof CfComboboxAttributes> & { [K in keyof CfCombobox & keyof CfComboboxAttributes]?: CfCombobox[K] } & { [K in keyof CfCombobox & keyof CfComboboxAttributes as `attr:${K}`]?: CfComboboxAttributes[K] } & { [K in keyof CfCombobox & keyof CfComboboxAttributes as `prop:${K}`]?: CfCombobox[K] };
         "cf-command-palette": Omit<CfCommandPalette, keyof CfCommandPaletteAttributes> & { [K in keyof CfCommandPalette & keyof CfCommandPaletteAttributes]?: CfCommandPalette[K] } & { [K in keyof CfCommandPalette & keyof CfCommandPaletteAttributes as `attr:${K}`]?: CfCommandPaletteAttributes[K] } & { [K in keyof CfCommandPalette & keyof CfCommandPaletteAttributes as `prop:${K}`]?: CfCommandPalette[K] };
         "cf-confidence-indicator": Omit<CfConfidenceIndicator, keyof CfConfidenceIndicatorAttributes> & { [K in keyof CfConfidenceIndicator & keyof CfConfidenceIndicatorAttributes]?: CfConfidenceIndicator[K] } & { [K in keyof CfConfidenceIndicator & keyof CfConfidenceIndicatorAttributes as `attr:${K}`]?: CfConfidenceIndicatorAttributes[K] } & { [K in keyof CfConfidenceIndicator & keyof CfConfidenceIndicatorAttributes as `prop:${K}`]?: CfConfidenceIndicator[K] };
-        "cf-confidential-label": Omit<CfConfidentialLabel, keyof CfConfidentialLabelAttributes> & { [K in keyof CfConfidentialLabel & keyof CfConfidentialLabelAttributes]?: CfConfidentialLabel[K] } & { [K in keyof CfConfidentialLabel & keyof CfConfidentialLabelAttributes as `attr:${K}`]?: CfConfidentialLabelAttributes[K] } & { [K in keyof CfConfidentialLabel & keyof CfConfidentialLabelAttributes as `prop:${K}`]?: CfConfidentialLabel[K] };
         "cf-confirmation-dialog": Omit<CfConfirmationDialog, keyof CfConfirmationDialogAttributes> & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes]?: CfConfirmationDialog[K] } & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes as `attr:${K}`]?: CfConfirmationDialogAttributes[K] } & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes as `prop:${K}`]?: CfConfirmationDialog[K] };
         "cf-confirmation-page": Omit<CfConfirmationPage, keyof CfConfirmationPageAttributes> & { [K in keyof CfConfirmationPage & keyof CfConfirmationPageAttributes]?: CfConfirmationPage[K] } & { [K in keyof CfConfirmationPage & keyof CfConfirmationPageAttributes as `attr:${K}`]?: CfConfirmationPageAttributes[K] } & { [K in keyof CfConfirmationPage & keyof CfConfirmationPageAttributes as `prop:${K}`]?: CfConfirmationPage[K] };
         "cf-connector": Omit<CfConnector, keyof CfConnectorAttributes> & { [K in keyof CfConnector & keyof CfConnectorAttributes]?: CfConnector[K] } & { [K in keyof CfConnector & keyof CfConnectorAttributes as `attr:${K}`]?: CfConnectorAttributes[K] } & { [K in keyof CfConnector & keyof CfConnectorAttributes as `prop:${K}`]?: CfConnector[K] };
@@ -30627,12 +30565,6 @@ declare module "@stencil/core" {
              * basis of the estimate is the `detail` attribute.
              */
             "cf-confidence-indicator": LocalJSX.IntrinsicElements["cf-confidence-indicator"] & JSXBase.HTMLAttributes<HTMLCfConfidenceIndicatorElement>;
-            /**
-             * A confidential label states the handling level of a page, a report, or an export, in words and with a lock icon.
-             * The `level` attribute is `confidential` or `restricted`, and the element writes the word. The handling instruction
-             * is the `note` attribute. The `block` attribute spans the width of the page or the section.
-             */
-            "cf-confidential-label": LocalJSX.IntrinsicElements["cf-confidential-label"] & JSXBase.HTMLAttributes<HTMLCfConfidentialLabelElement>;
             /**
              * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true
              * or false.

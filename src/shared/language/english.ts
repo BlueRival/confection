@@ -115,7 +115,6 @@ export const english = {
   completeAllTasks: 'Complete all {count} tasks to submit.',
   completed: 'Completed',
   completeTheTask: 'Complete the task to submit.',
-  confidential: 'Confidential',
   confirm: 'Confirm',
   confirmRequestError: 'Select the box to confirm your request',
   connectorBothWays: '{from} to {to} and back',

@@ -116,7 +116,6 @@ export const chinese: Record<TextKey, Text> = {
   completeAllTasks: '完成全部 {count} 项任务后才能提交。',
   completed: '已完成',
   completeTheTask: '完成该任务后才能提交。',
-  confidential: '机密',
   confirm: '确认',
   confirmRequestError: '请勾选复选框以确认您的申请',
   connectorBothWays: '{from} 至 {to}，双向',

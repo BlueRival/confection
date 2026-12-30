@@ -115,7 +115,6 @@ export const spanish: Record<TextKey, Text> = {
   completeAllTasks: 'Complete las {count} tareas para enviar.',
   completed: 'Completado',
   completeTheTask: 'Complete la tarea para enviar.',
-  confidential: 'Confidencial',
   confirm: 'Confirmar',
   confirmRequestError: 'Marque la casilla para confirmar su solicitud',
   connectorBothWays: '{from} a {to} y de vuelta',
