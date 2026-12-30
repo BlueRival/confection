@@ -37,6 +37,8 @@
   .cf-color-picker--inline .cf-date-picker__popup {
     position: static;
     display: block;
+    max-block-size: none;
+    overflow: visible;
     inline-size: auto;
     min-inline-size: 0;
     margin-block-start: var(--cf-space-100);

@@ -1,7 +1,7 @@
 // Places a surface that the browser draws in the top layer of the page (a popover) at its anchor. A surface in the top layer is cut off by nothing: not by
 // a dialog, and not by a part of the page that scrolls. It has its place on the page, so the browser itself moves it with the anchor when the page scrolls.
 // Its place changes only when the anchor scrolls inside a part of the page, or what is above it grows.
-import { inWindow, leftInWindow, opensAbove } from './popup';
+import { inWindow, leftInWindow, opensAbove, topInWindow } from './popup';
 import type { PopupPlacement } from './popup';
 
 /** The room around the surface, in pixels: between the anchor and the surface, and between the surface and the edge of the window. */
@@ -53,7 +53,7 @@ export function placeBeside(surface: HTMLElement, anchor: Element, room: PageRoo
 
 /**
  * Puts a surface that has a width of its own at the side of the anchor that was decided for it: above or under it, and at the edge where the anchor
- * starts or where it ends. A surface that would run past a side of the window moves into it. The surface learns the width of the anchor in
+ * starts or where it ends. A surface that would run past an edge of the window moves into it, over the anchor if it must. The surface learns the width of the anchor in
  * `--_anchor-size`, for styles that make it at least that wide.
  */
 export function putBeside(surface: HTMLElement, anchor: Element, { above, end, gap, edge }: PopupPlacement & PageRoom): void {
@@ -62,7 +62,8 @@ export function putBeside(surface: HTMLElement, anchor: Element, { above, end, g
   const [width, height] = [surface.offsetWidth, surface.offsetHeight];
   const atLeft = end === (getComputedStyle(anchor).direction === 'rtl');
   const left = leftInWindow(atLeft ? box.left : box.right - width, width, edge);
-  const top = above ? box.top - gap - height : box.bottom + gap;
+  const beside = above ? box.top - gap - height : box.bottom + gap;
+  const top = inWindow(box) ? topInWindow(beside, height, edge) : beside;
   Object.assign(surface.style, { left: `${left + window.scrollX}px`, top: `${top + window.scrollY}px` });
 }
 
