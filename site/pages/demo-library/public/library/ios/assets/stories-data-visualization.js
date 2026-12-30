@@ -1056,7 +1056,7 @@ from.
   key: string;
   label: string;
   color?: number | string;
-}`},defaultValue:{summary:`[]`}}},size:{control:`select`,options:[`sm`,`md`,`lg`],name:`size`,description:`The height of the chart: sm, md, or lg.`,table:{category:`Settings`,type:{summary:`Size`,detail:`export type Size = 'sm' | 'md' | 'lg';`},defaultValue:{summary:`"md"`}}},skeletonActive:{control:`boolean`,name:`skeletonActive`,description:`True while this component shows its skeleton, by its own flag or by one above it. The component sets it.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},sort:{control:`select`,options:[`none`,`value`],name:`sort`,description:`The order of the categories: none (the order of the data) or value (the largest first).`,table:{category:`Settings`,type:{summary:`'none' | 'value'`},defaultValue:{summary:`"none"`}}},stacked:{control:`boolean`,name:`stacked`,description:`Puts the series of a category in one bar, one on the other, and shows their total.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},summary:{control:`text`,name:`summary`,description:`One sentence that says what the content shows.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},unit:{control:`text`,name:`unit`,description:`The unit written after a value.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},valueLabel:{control:`text`,name:`valueLabel`,description:'The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.',table:{category:`Settings`,type:{summary:`string`}}},"cf-bar-chart event cf-point-focus":{name:`cf-point-focus`,description:`When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value, values }.`,control:!1,table:{category:`Events`,type:{summary:`BarFocus`}}},"cf-bar-chart method skeleton":{name:`skeleton`,description:"Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.",control:!1,table:{category:`Methods`,type:{summary:`skeleton(on: boolean, options?: { cascade?: boolean; }) => Promise<void>`}}}},parameters:{docs:{description:{component:"A chart that compares values across categories as bars. `data` is \\[{ label, value }]. With `series`, \\[{ key, label, color }], a row is \\[{ label, values: { \\[key]: number } }], and its bars are side by side, or in one stack with `stacked`. A label that is a day, such as 2026-10-01, is written as a date.\n\n`<cf-bar-chart>`"}},confection:{title:`Bar chart`,guidance:'## When to use\n\n- Compare one measure across categories, such as October 2026 spend for each team. Bars stand by default.\n- Rank categories with long names, or more than 12 of them: set `orientation` to `horizontal` and `sort` to `value`.\n- Show a value for each day or month, such as daily spend. A label that is a day, such as 2026-10-01, is written as a date.\n- Compare 2 to 4 measures in each category, such as budget and actual spend: give `series`. The bars of a category stand side by side.\n- Show how each category splits into parts, such as findings by severity for each team: give `series` and set `stacked`.\n- Show change above and below zero, such as the change in budget from September for each team.\n\n## When not to use\n\n- The path of a value over many dates is the message: use [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs).\n- The categories are parts of one whole: use [`pie-chart`](?path=/docs/components-data-visualization-pie-chart--docs) for up to 6 parts, or this chart with horizontal bars to rank them.\n- The values can be below zero and split into parts: use this chart with `series` and without `stacked`. A stack counts a value below zero as 0.\n- Each bar has a start and an end: use [`range-bar-chart`](?path=/docs/components-data-visualization-range-bar-chart--docs).\n- One number is the story: use [`metric-card`](?path=/docs/components-cards-metric-card--docs).\n\n## Content rules\n\n1. Name the chart for what it measures and for which period: "Service spend by team, October 2026".\n2. Write the summary as one sentence that states the finding: "Storefront spent the most in October 2026, $73,910."\n3. Name the unit once, in the title or the value label of the table, and let ticks and labels carry the number.\n4. Write category names as people say them. When they do not fit under the bars, use horizontal bars before you shorten the names.\n5. Put the largest or the most important part first in a stack. Only the first part of every bar starts at the same line.\n6. Use sentence case and no final period on titles. The summary ends in a period.\n\n## Accessibility\n\n- 1.1.1 Non-text content: the plot has a name, and the summary states the main finding in text. The data table holds the same values.\n- 1.3.1 Info and relationships: the data table uses a caption, column headers, and a row header for each category.\n- 1.4.1 Use of color: the values are written as text (tooltip, reading, and table), and every series is named in text.\n- 1.4.3 Contrast (minimum): axis text, labels, and the summary meet 4.5:1. They use text tokens, never a series color.\n- 1.4.4 Resize text and 1.4.10 Reflow: the plot redraws to the width of its container, and text keeps its size.\n- 1.4.11 Non-text contrast: marks meet 3:1 against the surface in both modes.\n- 1.4.13 Content on hover or focus: Escape dismisses the tooltip, and it stays until the pointer leaves or focus moves. The tooltip repeats values that the arrow-key reading and the data table also give, and it does not take the pointer.\n- 2.1.1 Keyboard: every value is reachable with the arrow keys, and the data table opens with Enter or Space.\n- 2.3.3 Animation from interactions: the chart does not animate on load, and under reduced motion the hover change is not animated.\n- 2.4.7 Focus visible: the plot shows the focus ring.\n- 4.1.2 Name, role, value: the plot has role `group` and a name with the chart title, its type, and how to read it.\n- 4.1.3 Status messages: the active reading is announced through a polite live region.\n- ARIA pattern: no APG pattern covers a chart. The plot is one focusable group, and arrow keys step through its values.\n\n## Related items\n\n- [`range-bar-chart`](?path=/docs/components-data-visualization-range-bar-chart--docs), [`diverging-bar-chart`](?path=/docs/components-data-visualization-diverging-bar-chart--docs), [`waterfall-chart`](?path=/docs/components-data-visualization-waterfall-chart--docs): bars that do not start at one line.\n- [`combo-chart`](?path=/docs/components-data-visualization-combo-chart--docs): bars with a line over them.\n- [`mini-bars`](?path=/docs/components-data-visualization-mini-bars--docs): tiny bars beside a number, with no axes.\n- [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs): a trend over dates.\n- [`chart-axis`](?path=/docs/components-data-visualization-chart-axis--docs), [`chart-tooltip`](?path=/docs/components-data-visualization-chart-tooltip--docs), [`reference-line`](?path=/docs/components-data-visualization-reference-line--docs), [`chart-annotation`](?path=/docs/components-data-visualization-chart-annotation--docs): the parts every chart shares.\n- [`legend`](?path=/docs/components-data-display-legend--docs): names the series.',components:{"cf-bar-chart":{attributes:{categoryLabel:`category-label`,color:`color`,format:`format`,hideTable:`hide-table`,label:`label`,labels:`labels`,orientation:`orientation`,size:`size`,skeletonActive:`skeleton-active`,sort:`sort`,stacked:`stacked`,summary:`summary`,unit:`unit`,valueLabel:`value-label`},defaults:{annotations:[],color:1,data:[],format:`number`,hideTable:!1,label:``,labels:`auto`,orientation:`vertical`,references:[],series:[],size:`md`,skeletonActive:!1,sort:`none`,stacked:!1,summary:``,unit:``}}},events:[`cf-point-focus`]}}},l={name:`Column chart: daily spend with a budget line and a note`,args:{annotations:[{label:`2026-10-14`,text:`Data backfill`}],color:1,data:[{label:`2026-10-01`,value:2840},{label:`2026-10-02`,value:2910},{label:`2026-10-03`,value:1620},{label:`2026-10-04`,value:1580},{label:`2026-10-05`,value:2980},{label:`2026-10-06`,value:3040},{label:`2026-10-07`,value:3010},{label:`2026-10-08`,value:3120},{label:`2026-10-09`,value:3090},{label:`2026-10-10`,value:1710},{label:`2026-10-11`,value:1650},{label:`2026-10-12`,value:3180},{label:`2026-10-13`,value:3260},{label:`2026-10-14`,value:4860}],format:`currency`,hideTable:!1,label:`Daily cloud spend, October 2026`,labels:`auto`,orientation:`vertical`,references:[{value:4e3,label:`Daily budget`}],series:[],size:`md`,skeletonActive:!1,sort:`none`,stacked:!1,summary:`Spend dips on weekends and passed the budget of $4,000 once, on October 14.`,unit:``,valueLabel:`Spend`,innerHTML:``},parameters:{confection:{tag:`cf-bar-chart`}}},u={name:`Grouped bar chart: budget and actual spend`,args:{annotations:[{label:`Storefront`,series:`actual`,text:`Extra machines for the sale`}],color:1,data:[{label:`Records team`,values:{budget:62e3,actual:58280}},{label:`Orders`,values:{budget:48e3,actual:43490}},{label:`Storefront`,values:{budget:7e4,actual:73910}},{label:`Booking`,values:{budget:34e3,actual:29890}},{label:`Platform`,values:{budget:26e3,actual:24010}}],format:`currency`,hideTable:!1,label:`Budget and actual spend by team, October 2026`,labels:`auto`,orientation:`vertical`,references:[],series:[{key:`budget`,label:`Budget`},{key:`actual`,label:`Actual`}],size:`lg`,skeletonActive:!1,sort:`none`,stacked:!1,summary:`Storefront spent $3,910 over budget. The other 4 teams stayed under budget.`,unit:``,categoryLabel:`Team`,innerHTML:``},parameters:{confection:{tag:`cf-bar-chart`}}},d={name:`Stacked bar chart, horizontal: findings by severity, largest first`,args:{annotations:[],color:1,data:[{label:`Records team`,values:{critical:9,high:31,medium:58,low:72}},{label:`Orders`,values:{critical:6,high:25,medium:53,low:72}},{label:`Storefront`,values:{critical:12,high:38,medium:61,low:80}},{label:`Booking`,values:{critical:3,high:15,medium:42,low:67}}],format:`number`,hideTable:!1,label:`Open findings by team and severity`,labels:`auto`,orientation:`horizontal`,references:[],series:[{key:`critical`,label:`Critical`,color:`severity-critical`},{key:`high`,label:`High`,color:`severity-high`},{key:`medium`,label:`Medium`,color:`severity-medium`},{key:`low`,label:`Low`,color:`severity-low`}],size:`sm`,skeletonActive:!1,sort:`value`,stacked:!0,summary:`Storefront has the most open findings, 191, and the most critical ones, 12.`,unit:``,categoryLabel:`Team`,innerHTML:``},parameters:{confection:{tag:`cf-bar-chart`}}},de=[`Sample1`,`Sample2`,`Sample3`],l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{
+}`},defaultValue:{summary:`[]`}}},size:{control:`select`,options:[`sm`,`md`,`lg`],name:`size`,description:`The height of the chart: sm, md, or lg.`,table:{category:`Settings`,type:{summary:`Size`,detail:`export type Size = 'sm' | 'md' | 'lg';`},defaultValue:{summary:`"md"`}}},skeletonActive:{control:`boolean`,name:`skeletonActive`,description:`True while this component shows its skeleton, by its own flag or by one above it. The component sets it.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},sort:{control:`select`,options:[`none`,`value`],name:`sort`,description:`The order of the categories: none (the order of the data) or value (the largest first).`,table:{category:`Settings`,type:{summary:`'none' | 'value'`},defaultValue:{summary:`"none"`}}},stacked:{control:`boolean`,name:`stacked`,description:`Puts the series of a category in one bar, one on the other, and shows their total.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},summary:{control:`text`,name:`summary`,description:`One sentence that says what the content shows.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},unit:{control:`text`,name:`unit`,description:`The unit written after a value.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},valueLabel:{control:`text`,name:`valueLabel`,description:'The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.',table:{category:`Settings`,type:{summary:`string`}}},"cf-bar-chart event cf-point-focus":{name:`cf-point-focus`,description:`When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value, values }.`,control:!1,table:{category:`Events`,type:{summary:`BarFocus`}}},"cf-bar-chart method skeleton":{name:`skeleton`,description:"Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.",control:!1,table:{category:`Methods`,type:{summary:`skeleton(on: boolean, options?: { cascade?: boolean; }) => Promise<void>`}}}},parameters:{docs:{description:{component:"A chart that compares values across categories as bars. `data` is \\[{ label, value }]. With `series`, \\[{ key, label, color }], a row is \\[{ label, values: { \\[key]: number } }], and its bars are side by side, or in one stack with `stacked`. A label that is a day, such as 2026-10-01, is written as a date.\n\n`<cf-bar-chart>`"}},confection:{title:`Bar chart`,guidance:'## When to use\n\n- Compare one measure across categories, such as October 2026 spend for each team. Bars stand by default.\n- Rank categories with long names, or more than 12 of them: set `orientation` to `horizontal` and `sort` to `value`.\n- Show a value for each day or month, such as daily spend. A label that is a day, such as 2026-10-01, is written as a date.\n- Compare 2 to 4 measures in each category, such as budget and actual spend: give `series`. The bars of a category stand side by side.\n- Show how each category splits into parts, such as findings by severity for each team: give `series` and set `stacked`.\n- Show change above and below zero, such as the change in budget from September for each team.\n\n## When not to use\n\n- The path of a value over many dates is the message: use [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs).\n- The categories are parts of one whole: use [`pie-chart`](?path=/docs/components-data-visualization-pie-chart--docs) for up to 6 parts, or this chart with horizontal bars to rank them.\n- The values can be below zero and split into parts: use this chart with `series` and without `stacked`. A stack counts a value below zero as 0.\n- Each bar has a start and an end: use [`range-bar-chart`](?path=/docs/components-data-visualization-range-bar-chart--docs).\n- One number is the story: use [`stat-block`](?path=/docs/components-data-display-stat-block--docs).\n\n## Content rules\n\n1. Name the chart for what it measures and for which period: "Service spend by team, October 2026".\n2. Write the summary as one sentence that states the finding: "Storefront spent the most in October 2026, $73,910."\n3. Name the unit once, in the title or the value label of the table, and let ticks and labels carry the number.\n4. Write category names as people say them. When they do not fit under the bars, use horizontal bars before you shorten the names.\n5. Put the largest or the most important part first in a stack. Only the first part of every bar starts at the same line.\n6. Use sentence case and no final period on titles. The summary ends in a period.\n\n## Accessibility\n\n- 1.1.1 Non-text content: the plot has a name, and the summary states the main finding in text. The data table holds the same values.\n- 1.3.1 Info and relationships: the data table uses a caption, column headers, and a row header for each category.\n- 1.4.1 Use of color: the values are written as text (tooltip, reading, and table), and every series is named in text.\n- 1.4.3 Contrast (minimum): axis text, labels, and the summary meet 4.5:1. They use text tokens, never a series color.\n- 1.4.4 Resize text and 1.4.10 Reflow: the plot redraws to the width of its container, and text keeps its size.\n- 1.4.11 Non-text contrast: marks meet 3:1 against the surface in both modes.\n- 1.4.13 Content on hover or focus: Escape dismisses the tooltip, and it stays until the pointer leaves or focus moves. The tooltip repeats values that the arrow-key reading and the data table also give, and it does not take the pointer.\n- 2.1.1 Keyboard: every value is reachable with the arrow keys, and the data table opens with Enter or Space.\n- 2.3.3 Animation from interactions: the chart does not animate on load, and under reduced motion the hover change is not animated.\n- 2.4.7 Focus visible: the plot shows the focus ring.\n- 4.1.2 Name, role, value: the plot has role `group` and a name with the chart title, its type, and how to read it.\n- 4.1.3 Status messages: the active reading is announced through a polite live region.\n- ARIA pattern: no APG pattern covers a chart. The plot is one focusable group, and arrow keys step through its values.\n\n## Related items\n\n- [`range-bar-chart`](?path=/docs/components-data-visualization-range-bar-chart--docs), [`diverging-bar-chart`](?path=/docs/components-data-visualization-diverging-bar-chart--docs), [`waterfall-chart`](?path=/docs/components-data-visualization-waterfall-chart--docs): bars that do not start at one line.\n- [`combo-chart`](?path=/docs/components-data-visualization-combo-chart--docs): bars with a line over them.\n- [`mini-bars`](?path=/docs/components-data-visualization-mini-bars--docs): tiny bars beside a number, with no axes.\n- [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs): a trend over dates.\n- [`chart-axis`](?path=/docs/components-data-visualization-chart-axis--docs), [`chart-tooltip`](?path=/docs/components-data-visualization-chart-tooltip--docs), [`reference-line`](?path=/docs/components-data-visualization-reference-line--docs), [`chart-annotation`](?path=/docs/components-data-visualization-chart-annotation--docs): the parts every chart shares.\n- [`legend`](?path=/docs/components-data-display-legend--docs): names the series.',components:{"cf-bar-chart":{attributes:{categoryLabel:`category-label`,color:`color`,format:`format`,hideTable:`hide-table`,label:`label`,labels:`labels`,orientation:`orientation`,size:`size`,skeletonActive:`skeleton-active`,sort:`sort`,stacked:`stacked`,summary:`summary`,unit:`unit`,valueLabel:`value-label`},defaults:{annotations:[],color:1,data:[],format:`number`,hideTable:!1,label:``,labels:`auto`,orientation:`vertical`,references:[],series:[],size:`md`,skeletonActive:!1,sort:`none`,stacked:!1,summary:``,unit:``}}},events:[`cf-point-focus`]}}},l={name:`Column chart: daily spend with a budget line and a note`,args:{annotations:[{label:`2026-10-14`,text:`Data backfill`}],color:1,data:[{label:`2026-10-01`,value:2840},{label:`2026-10-02`,value:2910},{label:`2026-10-03`,value:1620},{label:`2026-10-04`,value:1580},{label:`2026-10-05`,value:2980},{label:`2026-10-06`,value:3040},{label:`2026-10-07`,value:3010},{label:`2026-10-08`,value:3120},{label:`2026-10-09`,value:3090},{label:`2026-10-10`,value:1710},{label:`2026-10-11`,value:1650},{label:`2026-10-12`,value:3180},{label:`2026-10-13`,value:3260},{label:`2026-10-14`,value:4860}],format:`currency`,hideTable:!1,label:`Daily cloud spend, October 2026`,labels:`auto`,orientation:`vertical`,references:[{value:4e3,label:`Daily budget`}],series:[],size:`md`,skeletonActive:!1,sort:`none`,stacked:!1,summary:`Spend dips on weekends and passed the budget of $4,000 once, on October 14.`,unit:``,valueLabel:`Spend`,innerHTML:``},parameters:{confection:{tag:`cf-bar-chart`}}},u={name:`Grouped bar chart: budget and actual spend`,args:{annotations:[{label:`Storefront`,series:`actual`,text:`Extra machines for the sale`}],color:1,data:[{label:`Records team`,values:{budget:62e3,actual:58280}},{label:`Orders`,values:{budget:48e3,actual:43490}},{label:`Storefront`,values:{budget:7e4,actual:73910}},{label:`Booking`,values:{budget:34e3,actual:29890}},{label:`Platform`,values:{budget:26e3,actual:24010}}],format:`currency`,hideTable:!1,label:`Budget and actual spend by team, October 2026`,labels:`auto`,orientation:`vertical`,references:[],series:[{key:`budget`,label:`Budget`},{key:`actual`,label:`Actual`}],size:`lg`,skeletonActive:!1,sort:`none`,stacked:!1,summary:`Storefront spent $3,910 over budget. The other 4 teams stayed under budget.`,unit:``,categoryLabel:`Team`,innerHTML:``},parameters:{confection:{tag:`cf-bar-chart`}}},d={name:`Stacked bar chart, horizontal: findings by severity, largest first`,args:{annotations:[],color:1,data:[{label:`Records team`,values:{critical:9,high:31,medium:58,low:72}},{label:`Orders`,values:{critical:6,high:25,medium:53,low:72}},{label:`Storefront`,values:{critical:12,high:38,medium:61,low:80}},{label:`Booking`,values:{critical:3,high:15,medium:42,low:67}}],format:`number`,hideTable:!1,label:`Open findings by team and severity`,labels:`auto`,orientation:`horizontal`,references:[],series:[{key:`critical`,label:`Critical`,color:`severity-critical`},{key:`high`,label:`High`,color:`severity-high`},{key:`medium`,label:`Medium`,color:`severity-medium`},{key:`low`,label:`Low`,color:`severity-low`}],size:`sm`,skeletonActive:!1,sort:`value`,stacked:!0,summary:`Storefront has the most open findings, 191, and the most critical ones, 12.`,unit:``,categoryLabel:`Team`,innerHTML:``},parameters:{confection:{tag:`cf-bar-chart`}}},de=[`Sample1`,`Sample2`,`Sample3`],l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{
   "name": "Column chart: daily spend with a budget line and a note",
   "args": {
     "annotations": [
@@ -2037,7 +2037,7 @@ from.
       "tag": "cf-candlestick-chart"
     }
   }
-}`,..._.parameters?.docs?.source}}}})))()}var lt=e({Sample1:()=>v,Sample2:()=>y,Sample3:()=>b,__namedExportsOrder:()=>dt,default:()=>ut}),ut,v,y,b,dt;function en(){return(en=t((()=>{i(),ut={render:c,id:`components-data-visualization-chart-annotation`,title:`Components/Data visualization/Chart annotation`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A chart annotation is a short note at one mark of a chart, so that a reader sees what is unusual about it without searching. Give the note to the chart in its `annotations` setting: the chart draws it, finds a clear place for it, and repeats it in the tooltip and in the table. Use these classes only for a chart that you draw yourself."}},confection:{title:`Chart annotation`,guidance:'## When to use\n\n- One point that needs an explanation, such as a project with far more findings than its spend predicts.\n- An event that explains a change in the data, such as a launch.\n- At most 3 annotations in one chart.\n\n### Charts that take notes\n\nSet `annotations` to a list. Each note has a `text`, and it names its mark in one of three ways.\n\n- By category, `{ label, text }`: [`bar-chart`](?path=/docs/components-data-visualization-bar-chart--docs), [`candlestick-chart`](?path=/docs/components-data-visualization-candlestick-chart--docs), [`combo-chart`](?path=/docs/components-data-visualization-combo-chart--docs), [`waterfall-chart`](?path=/docs/components-data-visualization-waterfall-chart--docs).\n- By date, `{ date, text }`: [`area-chart`](?path=/docs/components-data-visualization-area-chart--docs), [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs).\n- By point, `{ id, text }`: [`bubble-chart`](?path=/docs/components-data-visualization-bubble-chart--docs), [`scatter-plot`](?path=/docs/components-data-visualization-scatter-plot--docs).\n\nIn a chart with several series, `series` holds the key of the one that the note belongs to.\n\n### Charts without notes\n\n- Their marks lie close together, so a note would cover the ones beside it: [`diverging-bar-chart`](?path=/docs/components-data-visualization-diverging-bar-chart--docs), [`gantt-chart`](?path=/docs/components-data-visualization-gantt-chart--docs), [`heatmap`](?path=/docs/components-data-visualization-heatmap--docs), [`matrix-grid`](?path=/docs/components-data-visualization-matrix-grid--docs), [`pyramid-chart`](?path=/docs/components-data-visualization-pyramid-chart--docs), [`range-bar-chart`](?path=/docs/components-data-visualization-range-bar-chart--docs), [`region-map`](?path=/docs/components-data-visualization-region-map--docs), [`status-strip`](?path=/docs/components-data-visualization-status-strip--docs), [`treemap`](?path=/docs/components-data-visualization-treemap--docs).\n- The room around the circle belongs to the names of the parts: [`pie-chart`](?path=/docs/components-data-visualization-pie-chart--docs), [`radar-chart`](?path=/docs/components-data-visualization-radar-chart--docs), [`radial-bar-chart`](?path=/docs/components-data-visualization-radial-bar-chart--docs), [`radial-line-chart`](?path=/docs/components-data-visualization-radial-line-chart--docs).\n- Every part already has its name and its value beside it: [`alluvial-chart`](?path=/docs/components-data-visualization-alluvial-chart--docs), [`funnel-chart`](?path=/docs/components-data-visualization-funnel-chart--docs), [`gauge`](?path=/docs/components-data-visualization-gauge--docs), [`meter-and-progress-chart`](?path=/docs/components-data-visualization-meter-and-progress-chart--docs), [`proportion-bar`](?path=/docs/components-data-visualization-proportion-bar--docs).\n- A bar is a range of values and not one thing: [`histogram`](?path=/docs/components-data-visualization-histogram--docs).\n- The chart is a small picture beside a number: [`mini-bars`](?path=/docs/components-data-visualization-mini-bars--docs), [`ring-progress`](?path=/docs/components-data-visualization-ring-progress--docs), [`sparkline`](?path=/docs/components-data-visualization-sparkline--docs).\n- Another component draws it: [`echart`](?path=/docs/components-data-visualization-echarts-chart--docs) takes the marks of ECharts in its `option`.\n\nFor these, write the note in the `summary` of the chart.\n\n## When not to use\n\n- A label for every point: use direct labels or the tooltip.\n- A long explanation: put it in the `summary` of the chart.\n- A value to compare against: use [`reference-line`](?path=/docs/components-data-visualization-reference-line--docs).\n- A range of dates or values: describe the range in the `summary`.\n\n## Content rules\n\n1. State the point and its reason in a fact: "Most findings: 31, after the Q3 launch". Do not write "Look here".\n2. Use the same number format as the chart.\n3. Name the point the way the data names it: "storefront-prod".\n4. No exclamation marks, no humor, and no blame.\n\n## Accessibility\n\n- 1.1.1 Non-text content: the annotation is inside the `aria-hidden` plot, so the chart also reads its text with the point, shows it in the tooltip, and lists it in the data table.\n- 1.4.1 Use of color: the annotation uses a ring and a line, not a color.\n- 1.4.3 Contrast (minimum): the text is [`color.text.primary`](?path=/story/tokens-colors--all) on [`color.background.surface`](?path=/story/tokens-colors--all).\n- 1.4.11 Non-text contrast: the ring, the leader, and the box outline have at least 3:1 contrast with the surface.\n- ARIA pattern: None. The annotation is part of a drawing that is `aria-hidden`.\n\n## Related items\n\n- [`bar-chart`](?path=/docs/components-data-visualization-bar-chart--docs), [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs), [`scatter-plot`](?path=/docs/components-data-visualization-scatter-plot--docs): a chart of each kind that takes notes.\n- [`reference-line`](?path=/docs/components-data-visualization-reference-line--docs): a line at a value or a date.\n- [`chart-tooltip`](?path=/docs/components-data-visualization-chart-tooltip--docs): the hover reading that also shows the note.',components:{},events:[]}}},v={name:`On a category`,args:{innerHTML:`<cf-bar-chart
+}`,..._.parameters?.docs?.source}}}})))()}var lt=e({Sample1:()=>v,Sample2:()=>y,Sample3:()=>b,__namedExportsOrder:()=>dt,default:()=>ut}),ut,v,y,b,dt;function en(){return(en=t((()=>{i(),ut={render:c,id:`components-data-visualization-chart-annotation`,title:`Components/Data visualization/Chart annotation`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A chart annotation is a short note at one mark of a chart, so that a reader sees what is unusual about it without searching. Give the note to the chart in its `annotations` setting: the chart draws it, finds a clear place for it, and repeats it in the tooltip and in the table. Use these classes only for a chart that you draw yourself."}},confection:{title:`Chart annotation`,guidance:'## When to use\n\n- One point that needs an explanation, such as a project with far more findings than its spend predicts.\n- An event that explains a change in the data, such as a launch.\n- At most 3 annotations in one chart.\n\n### Charts that take notes\n\nSet `annotations` to a list. Each note has a `text`, and it names its mark in one of three ways.\n\n- By category, `{ label, text }`: [`bar-chart`](?path=/docs/components-data-visualization-bar-chart--docs), [`candlestick-chart`](?path=/docs/components-data-visualization-candlestick-chart--docs), [`combo-chart`](?path=/docs/components-data-visualization-combo-chart--docs), [`waterfall-chart`](?path=/docs/components-data-visualization-waterfall-chart--docs).\n- By date, `{ date, text }`: [`area-chart`](?path=/docs/components-data-visualization-area-chart--docs), [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs).\n- By point, `{ id, text }`: [`bubble-chart`](?path=/docs/components-data-visualization-bubble-chart--docs), [`scatter-plot`](?path=/docs/components-data-visualization-scatter-plot--docs).\n\nIn a chart with several series, `series` holds the key of the one that the note belongs to.\n\n### Charts without notes\n\n- Their marks lie close together, so a note would cover the ones beside it: [`diverging-bar-chart`](?path=/docs/components-data-visualization-diverging-bar-chart--docs), [`gantt-chart`](?path=/docs/components-data-visualization-gantt-chart--docs), [`heatmap`](?path=/docs/components-data-visualization-heatmap--docs), [`matrix-grid`](?path=/docs/components-data-visualization-matrix-grid--docs), [`pyramid-chart`](?path=/docs/components-data-visualization-pyramid-chart--docs), [`range-bar-chart`](?path=/docs/components-data-visualization-range-bar-chart--docs), [`region-map`](?path=/docs/components-data-visualization-region-map--docs), [`status-strip`](?path=/docs/components-data-visualization-status-strip--docs), [`treemap`](?path=/docs/components-data-visualization-treemap--docs).\n- The room around the circle belongs to the names of the parts: [`pie-chart`](?path=/docs/components-data-visualization-pie-chart--docs), [`radar-chart`](?path=/docs/components-data-visualization-radar-chart--docs), [`radial-bar-chart`](?path=/docs/components-data-visualization-radial-bar-chart--docs), [`radial-line-chart`](?path=/docs/components-data-visualization-radial-line-chart--docs).\n- Every part already has its name and its value beside it: [`alluvial-chart`](?path=/docs/components-data-visualization-alluvial-chart--docs), [`funnel-chart`](?path=/docs/components-data-visualization-funnel-chart--docs), [`gauge`](?path=/docs/components-data-visualization-gauge--docs), [`progress-chart`](?path=/docs/components-data-visualization-progress-chart--docs), [`proportion-bar`](?path=/docs/components-data-visualization-proportion-bar--docs).\n- A bar is a range of values and not one thing: [`histogram`](?path=/docs/components-data-visualization-histogram--docs).\n- The chart is a small picture beside a number: [`mini-bars`](?path=/docs/components-data-visualization-mini-bars--docs), [`ring-progress`](?path=/docs/components-data-visualization-ring-progress--docs), [`sparkline`](?path=/docs/components-data-visualization-sparkline--docs).\n- Another component draws it: [`echart`](?path=/docs/components-data-visualization-echarts-chart--docs) takes the marks of ECharts in its `option`.\n\nFor these, write the note in the `summary` of the chart.\n\n## When not to use\n\n- A label for every point: use direct labels or the tooltip.\n- A long explanation: put it in the `summary` of the chart.\n- A value to compare against: use [`reference-line`](?path=/docs/components-data-visualization-reference-line--docs).\n- A range of dates or values: describe the range in the `summary`.\n\n## Content rules\n\n1. State the point and its reason in a fact: "Most findings: 31, after the Q3 launch". Do not write "Look here".\n2. Use the same number format as the chart.\n3. Name the point the way the data names it: "storefront-prod".\n4. No exclamation marks, no humor, and no blame.\n\n## Accessibility\n\n- 1.1.1 Non-text content: the annotation is inside the `aria-hidden` plot, so the chart also reads its text with the point, shows it in the tooltip, and lists it in the data table.\n- 1.4.1 Use of color: the annotation uses a ring and a line, not a color.\n- 1.4.3 Contrast (minimum): the text is [`color.text.primary`](?path=/story/tokens-colors--all) on [`color.background.surface`](?path=/story/tokens-colors--all).\n- 1.4.11 Non-text contrast: the ring, the leader, and the box outline have at least 3:1 contrast with the surface.\n- ARIA pattern: None. The annotation is part of a drawing that is `aria-hidden`.\n\n## Related items\n\n- [`bar-chart`](?path=/docs/components-data-visualization-bar-chart--docs), [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs), [`scatter-plot`](?path=/docs/components-data-visualization-scatter-plot--docs): a chart of each kind that takes notes.\n- [`reference-line`](?path=/docs/components-data-visualization-reference-line--docs): a line at a value or a date.\n- [`chart-tooltip`](?path=/docs/components-data-visualization-chart-tooltip--docs): the hover reading that also shows the note.',components:{},events:[]}}},v={name:`On a category`,args:{innerHTML:`<cf-bar-chart
   data-inner="spend"
   label="Spend by team, October 2026"
   format="currency"
@@ -2544,7 +2544,7 @@ from.
 ## When not to use
 
 - A chart inside the body text of a report: use a \`figure\` with a caption.
-- A single number: use [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs) or [\`metric-card\`](?path=/docs/components-cards-metric-card--docs).
+- A single number: use [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs).
 - A table or a list: use [\`card\`](?path=/docs/components-cards-card--docs).
 
 ## Content rules
@@ -6330,12 +6330,12 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
 
 ## When not to use
 
-- Progress toward a target: use [\`meter-and-progress-chart\`](?path=/docs/components-data-visualization-meter-and-progress-chart--docs), which shows the same fact in a bar that is easier to read.
+- Progress toward a target: use [\`progress-chart\`](?path=/docs/components-data-visualization-progress-chart--docs), which shows the same fact in a bar that is easier to read.
 - A single headline number, with or without a change: use [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs), with a [\`delta-indicator\`](?path=/docs/components-data-display-delta-indicator--docs) for the change.
 - Several values: use [\`bar-chart\`](?path=/docs/components-data-visualization-bar-chart--docs) with horizontal bars. A gauge never has more than 1 value or needle.
 - A value with no bands that matter: use [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs).
 - A value over time: use [\`line-chart\`](?path=/docs/components-data-visualization-line-chart--docs) or [\`sparkline\`](?path=/docs/components-data-visualization-sparkline--docs).
-- A value in a table row or a small space: use [\`meter-bar\`](?path=/docs/components-data-display-meter-bar--docs) or [\`sparkline\`](?path=/docs/components-data-visualization-sparkline--docs) with \`min\` 0 and \`max\` 100.
+- A value in a table row or a small space: use [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs) with \`measure\`, or [\`sparkline\`](?path=/docs/components-data-visualization-sparkline--docs) with \`min\` 0 and \`max\` 100.
 
 ## Content rules
 
@@ -6363,7 +6363,7 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
 
 ## Related items
 
-- [\`meter-and-progress-chart\`](?path=/docs/components-data-visualization-meter-and-progress-chart--docs): progress toward a target.
+- [\`progress-chart\`](?path=/docs/components-data-visualization-progress-chart--docs): progress toward a target.
 - [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs): a single headline number.
 - [\`delta-indicator\`](?path=/docs/components-data-display-delta-indicator--docs): the change shown beside a headline number.
 - [\`chart-layout\`](?path=/docs/components-data-visualization-chart-layout--docs): the title, takeaway, legend, and freshness line around the chart.
@@ -9998,176 +9998,7 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
       "tag": "cf-matrix-grid"
     }
   }
-}`,...as.parameters?.docs?.source}}}})))()}var cs=e({Sample1:()=>us,Sample2:()=>ds,Sample3:()=>ec,__namedExportsOrder:()=>tc,default:()=>ls}),ls,us,ds,ec,tc;function nc(){return(nc=t((()=>{i(),ls={render:c,id:`components-data-visualization-meter-and-progress-chart`,title:`Components/Data visualization/Meter and progress chart: cf-meter-and-progress-chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},categoryLabel:{control:`text`,name:`categoryLabel`,description:'The name of the category column in the table of the data. Without it, the text `measure` of the language of the page: "Measure" in English.',table:{category:`Settings`,type:{summary:`string`}}},color:{control:`number`,name:`color`,description:`The categorical color of the fills, from 1 to 8. A row may set its own.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`1`}}},data:{control:`object`,name:`data`,description:`The data to draw, as a list of rows.`,table:{category:`Settings`,type:{summary:`ChartRow[]`,detail:`export interface ChartRow {
-  label?: string;
-  value?: number | null;
-  date?: string;
-  values?: Readonly<Record<string, number | null | undefined>>;
-  [field: string]: FieldValue;
-}`},defaultValue:{summary:`[]`}}},format:{control:`select`,options:[`number`,`percent`,`currency`],name:`format`,description:`How a value is written: as a number, a percent, or an amount of money.`,table:{category:`Settings`,type:{summary:`NumberFormat`,detail:`export type NumberFormat = 'number' | 'percent' | 'currency';`},defaultValue:{summary:`"number"`}}},hideTable:{control:`boolean`,name:`hideTable`,description:`Leaves out the table of the data under the chart.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},label:{control:`text`,name:`label`,description:`The accessible name of the item, read by a screen reader.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},max:{control:`number`,name:`max`,description:`The highest value, the end of the track. 0 lets the chart choose.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`0`}}},size:{control:`select`,options:[`sm`,`md`,`lg`],name:`size`,description:`The height of the chart: sm, md, or lg.`,table:{category:`Settings`,type:{summary:`Size`,detail:`export type Size = 'sm' | 'md' | 'lg';`},defaultValue:{summary:`"md"`}}},skeletonActive:{control:`boolean`,name:`skeletonActive`,description:`True while this component shows its skeleton, by its own flag or by one above it. The component sets it.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},summary:{control:`text`,name:`summary`,description:`One sentence that says what the content shows.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},unit:{control:`text`,name:`unit`,description:`The unit written after a value.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},valueLabel:{control:`text`,name:`valueLabel`,description:'The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.',table:{category:`Settings`,type:{summary:`string`}}},"cf-meter-and-progress-chart event cf-point-focus":{name:`cf-point-focus`,description:`When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.`,control:!1,table:{category:`Events`,type:{summary:`{ index: number; label: string; value: number; target: number; }`}}},"cf-meter-and-progress-chart method skeleton":{name:`skeleton`,description:"Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.",control:!1,table:{category:`Methods`,type:{summary:`skeleton(on: boolean, options?: { cascade?: boolean; }) => Promise<void>`}}}},parameters:{docs:{description:{component:"A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at the target. `data` is \\[{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).\n\n`<cf-meter-and-progress-chart>`"}},confection:{title:`Meter and progress chart`,guidance:`## When to use
-
-- Show spend to date against a budget for each account.
-- Show the share of controls in place against the required share for each control family.
-- Show 1 measure against its goal, such as applications moved to service against the target for the year.
-
-## When not to use
-
-- The task is running and the reader waits for it: use [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs).
-- The value is a share of a natural whole with no target: use [\`ring-progress\`](?path=/docs/components-data-visualization-ring-progress--docs).
-- There is a limit on 1 value in a small element: use [\`meter-bar\`](?path=/docs/components-data-display-meter-bar--docs).
-- The reader compares values with no target: use [\`bar-chart\`](?path=/docs/components-data-visualization-bar-chart--docs) with horizontal bars.
-- The value splits into parts: use [\`proportion-bar\`](?path=/docs/components-data-visualization-proportion-bar--docs).
-
-## Content rules
-
-1. Name the chart for what it measures and for which period: "Spend against budget by account, 2026".
-2. Name each measure with a noun phrase, in full: "Ridgeline Outfitters".
-3. Write the target as a value in the same format as the value: "Target $620,000".
-4. Write the summary as one sentence that states the finding, with the gap in numbers.
-5. Use sentence case and no final period on titles. The summary ends in a period.
-
-## Accessibility
-
-- 1.1.1 Non-text content: the plot has a name, and the summary states the main finding in text. The data table holds the same values.
-- 1.3.1 Info and relationships: the data table uses a caption, column headers, and a row header for each row.
-- 1.4.1 Use of color: the value and the target are written as text (value labels, tooltip, reading, and table), and the target is a tick with a shape and a position, not a color.
-- 1.4.3 Contrast (minimum): axis text, labels, and the summary meet 4.5:1. They use text tokens, never a series color.
-- 1.4.4 Resize text and 1.4.10 Reflow: the plot redraws to the width of its container, and text keeps its size.
-- 1.4.11 Non-text contrast: marks meet 3:1 against the surface in both modes.
-- 1.4.13 Content on hover or focus: Escape dismisses the tooltip, and it stays until the pointer leaves or focus moves. The tooltip repeats values that the arrow-key reading and the data table also give, and it does not take the pointer.
-- 2.1.1 Keyboard: every value is reachable with the arrow keys, and the data table opens with Enter or Space.
-- 2.3.3 Animation from interactions: the chart does not animate on load, and under reduced motion the hover change is not animated.
-- 2.4.7 Focus visible: the plot shows the focus ring.
-- 4.1.2 Name, role, value: the plot has role \`group\` and a name with the chart title, its type, and how to read it.
-- 4.1.3 Status messages: the active reading is announced through a polite live region.
-- ARIA pattern: no APG pattern covers a chart. The plot is one focusable group, and arrow keys step through its values.
-
-## Related items
-
-- [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs): the same task as a bar for work that is running.
-- [\`meter-bar\`](?path=/docs/components-data-display-meter-bar--docs): a limit on 1 value, in a small element.
-- [\`ring-progress\`](?path=/docs/components-data-visualization-ring-progress--docs): one value as a share of a whole.
-- [\`bar-chart\`](?path=/docs/components-data-visualization-bar-chart--docs): values compared with no target.
-- [\`chart-tooltip\`](?path=/docs/components-data-visualization-chart-tooltip--docs): the part every chart shares.`,components:{"cf-meter-and-progress-chart":{attributes:{categoryLabel:`category-label`,color:`color`,format:`format`,hideTable:`hide-table`,label:`label`,max:`max`,size:`size`,skeletonActive:`skeleton-active`,summary:`summary`,unit:`unit`,valueLabel:`value-label`},defaults:{color:1,data:[],format:`number`,hideTable:!1,label:``,max:0,size:`md`,skeletonActive:!1,summary:``,unit:``}}},events:[`cf-point-focus`]}}},us={name:`Spend against budget`,args:{color:1,data:[{label:`Records team`,value:574e3,target:62e4},{label:`Orders`,value:431e3,target:48e4},{label:`Storefront`,value:698e3,target:7e5},{label:`Booking`,value:318e3,target:34e4},{label:`Platform`,value:281e3,target:26e4}],format:`currency`,hideTable:!1,label:`Spend against budget`,max:0,size:`md`,skeletonActive:!1,summary:`Platform is over its budget. Storefront is within $2,000 of its budget.`,unit:``,categoryLabel:`Project`,valueLabel:`Spend to date, 2026`,innerHTML:``},parameters:{confection:{tag:`cf-meter-and-progress-chart`}}},ds={name:`Controls in place, color 3`,args:{color:3,data:[{label:`Access control`,value:94,target:95},{label:`Audit and logging`,value:88,target:95},{label:`Configuration management`,value:71,target:90},{label:`Incident response`,value:100,target:100}],format:`percent`,hideTable:!1,label:`Controls in place`,max:100,size:`md`,skeletonActive:!1,summary:`Configuration management is 19 points below its target.`,unit:``,categoryLabel:`Control family`,valueLabel:`Controls in place`,innerHTML:``},parameters:{confection:{tag:`cf-meter-and-progress-chart`}}},ec={name:`One measure, small`,args:{color:1,data:[{label:`Applications moved to the cloud`,value:62,target:75}],format:`percent`,hideTable:!1,label:`Migration progress`,max:100,size:`sm`,skeletonActive:!1,summary:`62% of applications are moved. The target is 75%.`,unit:``,categoryLabel:`Measure`,valueLabel:`Migrated`,innerHTML:``},parameters:{confection:{tag:`cf-meter-and-progress-chart`}}},tc=[`Sample1`,`Sample2`,`Sample3`],us.parameters={...us.parameters,docs:{...us.parameters?.docs,source:{originalSource:`{
-  "name": "Spend against budget",
-  "args": {
-    "color": 1,
-    "data": [
-      {
-        "label": "Records team",
-        "value": 574000,
-        "target": 620000
-      },
-      {
-        "label": "Orders",
-        "value": 431000,
-        "target": 480000
-      },
-      {
-        "label": "Storefront",
-        "value": 698000,
-        "target": 700000
-      },
-      {
-        "label": "Booking",
-        "value": 318000,
-        "target": 340000
-      },
-      {
-        "label": "Platform",
-        "value": 281000,
-        "target": 260000
-      }
-    ],
-    "format": "currency",
-    "hideTable": false,
-    "label": "Spend against budget",
-    "max": 0,
-    "size": "md",
-    "skeletonActive": false,
-    "summary": "Platform is over its budget. Storefront is within $2,000 of its budget.",
-    "unit": "",
-    "categoryLabel": "Project",
-    "valueLabel": "Spend to date, 2026",
-    "innerHTML": ""
-  },
-  "parameters": {
-    "confection": {
-      "tag": "cf-meter-and-progress-chart"
-    }
-  }
-}`,...us.parameters?.docs?.source}}},ds.parameters={...ds.parameters,docs:{...ds.parameters?.docs,source:{originalSource:`{
-  "name": "Controls in place, color 3",
-  "args": {
-    "color": 3,
-    "data": [
-      {
-        "label": "Access control",
-        "value": 94,
-        "target": 95
-      },
-      {
-        "label": "Audit and logging",
-        "value": 88,
-        "target": 95
-      },
-      {
-        "label": "Configuration management",
-        "value": 71,
-        "target": 90
-      },
-      {
-        "label": "Incident response",
-        "value": 100,
-        "target": 100
-      }
-    ],
-    "format": "percent",
-    "hideTable": false,
-    "label": "Controls in place",
-    "max": 100,
-    "size": "md",
-    "skeletonActive": false,
-    "summary": "Configuration management is 19 points below its target.",
-    "unit": "",
-    "categoryLabel": "Control family",
-    "valueLabel": "Controls in place",
-    "innerHTML": ""
-  },
-  "parameters": {
-    "confection": {
-      "tag": "cf-meter-and-progress-chart"
-    }
-  }
-}`,...ds.parameters?.docs?.source}}},ec.parameters={...ec.parameters,docs:{...ec.parameters?.docs,source:{originalSource:`{
-  "name": "One measure, small",
-  "args": {
-    "color": 1,
-    "data": [
-      {
-        "label": "Applications moved to the cloud",
-        "value": 62,
-        "target": 75
-      }
-    ],
-    "format": "percent",
-    "hideTable": false,
-    "label": "Migration progress",
-    "max": 100,
-    "size": "sm",
-    "skeletonActive": false,
-    "summary": "62% of applications are moved. The target is 75%.",
-    "unit": "",
-    "categoryLabel": "Measure",
-    "valueLabel": "Migrated",
-    "innerHTML": ""
-  },
-  "parameters": {
-    "confection": {
-      "tag": "cf-meter-and-progress-chart"
-    }
-  }
-}`,...ec.parameters?.docs?.source}}}})))()}var rc=e({Sample1:()=>ac,Sample2:()=>oc,Sample3:()=>sc,__namedExportsOrder:()=>cc,default:()=>ic}),ic,ac,oc,sc,cc;function lc(){return(lc=t((()=>{i(),ic={render:c,id:`components-data-visualization-mini-bars`,title:`Components/Data visualization/Mini bars: cf-mini-bars`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},color:{control:`number`,name:`color`,description:`The categorical color of the bars, from 1 to 8.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`1`}}},data:{control:`object`,name:`data`,description:`The data to draw: a list of numbers, or of { label, value }.`,table:{category:`Settings`,type:{summary:`MiniBarInput[]`,detail:`export type MiniBarInput = number | null | { label?: string; value?: number | null };`},defaultValue:{summary:`[]`}}},decorative:{control:`boolean`,name:`decorative`,description:`Hides the drawing from assistive technology, for bars that sit beside a number that says the same.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},emphasizeLast:{control:`boolean`,name:`emphasizeLast`,description:`Draws every bar but the last one in a muted color.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},format:{control:`select`,options:[`number`,`percent`,`currency`],name:`format`,description:`How a value is written: as a number, a percent, or an amount of money.`,table:{category:`Settings`,type:{summary:`NumberFormat`,detail:`export type NumberFormat = 'number' | 'percent' | 'currency';`},defaultValue:{summary:`"number"`}}},label:{control:`text`,name:`label`,description:`The accessible name of the item, read by a screen reader.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},skeletonActive:{control:`boolean`,name:`skeletonActive`,description:`True while this component shows its skeleton, by its own flag or by one above it. The component sets it.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},unit:{control:`text`,name:`unit`,description:`The unit written after a value.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-mini-bars method skeleton":{name:`skeleton`,description:"Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.",control:!1,table:{category:`Methods`,type:{summary:`skeleton(on: boolean, options?: { cascade?: boolean; }) => Promise<void>`}}}},parameters:{docs:{description:{component:"A tiny bar series with no axes, for a table cell or a tile. Its size comes from its container: the height is 1.5em of the text around it, and the width is 6em unless the container sets it. `data` is an array of numbers or of { label, value }.\n\n`<cf-mini-bars>`"}},confection:{title:`Mini bars`,guidance:`## When to use
+}`,...as.parameters?.docs?.source}}}})))()}var cs=e({Sample1:()=>us,Sample2:()=>ds,Sample3:()=>ec,__namedExportsOrder:()=>tc,default:()=>ls}),ls,us,ds,ec,tc;function nc(){return(nc=t((()=>{i(),ls={render:c,id:`components-data-visualization-mini-bars`,title:`Components/Data visualization/Mini bars: cf-mini-bars`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},color:{control:`number`,name:`color`,description:`The categorical color of the bars, from 1 to 8.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`1`}}},data:{control:`object`,name:`data`,description:`The data to draw: a list of numbers, or of { label, value }.`,table:{category:`Settings`,type:{summary:`MiniBarInput[]`,detail:`export type MiniBarInput = number | null | { label?: string; value?: number | null };`},defaultValue:{summary:`[]`}}},decorative:{control:`boolean`,name:`decorative`,description:`Hides the drawing from assistive technology, for bars that sit beside a number that says the same.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},emphasizeLast:{control:`boolean`,name:`emphasizeLast`,description:`Draws every bar but the last one in a muted color.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},format:{control:`select`,options:[`number`,`percent`,`currency`],name:`format`,description:`How a value is written: as a number, a percent, or an amount of money.`,table:{category:`Settings`,type:{summary:`NumberFormat`,detail:`export type NumberFormat = 'number' | 'percent' | 'currency';`},defaultValue:{summary:`"number"`}}},label:{control:`text`,name:`label`,description:`The accessible name of the item, read by a screen reader.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},skeletonActive:{control:`boolean`,name:`skeletonActive`,description:`True while this component shows its skeleton, by its own flag or by one above it. The component sets it.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},unit:{control:`text`,name:`unit`,description:`The unit written after a value.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-mini-bars method skeleton":{name:`skeleton`,description:"Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.",control:!1,table:{category:`Methods`,type:{summary:`skeleton(on: boolean, options?: { cascade?: boolean; }) => Promise<void>`}}}},parameters:{docs:{description:{component:"A tiny bar series with no axes, for a table cell or a tile. Its size comes from its container: the height is 1.5em of the text around it, and the width is 6em unless the container sets it. `data` is an array of numbers or of { label, value }.\n\n`<cf-mini-bars>`"}},confection:{title:`Mini bars`,guidance:`## When to use
 
 - Show the last 7 days of a count in a table cell, such as failed sign-ins.
 - Show a short series in a tile beside its current value.
@@ -10201,7 +10032,7 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
 
 - [\`sparkline\`](?path=/docs/components-data-visualization-sparkline--docs): a tiny line, also on a fixed scale for a percentage.
 - [\`bar-chart\`](?path=/docs/components-data-visualization-bar-chart--docs): the same columns with axes and labels.
-- [\`table\`](?path=/docs/components-data-display-table--docs): holds mini bars in a cell.`,components:{"cf-mini-bars":{attributes:{color:`color`,decorative:`decorative`,emphasizeLast:`emphasize-last`,format:`format`,label:`label`,skeletonActive:`skeleton-active`,unit:`unit`},defaults:{color:1,data:[],decorative:!1,emphasizeLast:!1,format:`number`,label:``,skeletonActive:!1,unit:``}}},events:[]}}},ac={name:`Failed sign-ins, last 7 days`,args:{color:1,data:[{label:`Mon`,value:12},{label:`Tue`,value:9},{label:`Wed`,value:14},{label:`Thu`,value:7},{label:`Fri`,value:11},{label:`Sat`,value:3},{label:`Sun`,value:4}],decorative:!1,emphasizeLast:!1,format:`number`,label:`Failed sign-ins, last 7 days`,skeletonActive:!1,unit:``,innerHTML:``},parameters:{confection:{tag:`cf-mini-bars`}}},oc={name:`Spend, last bar emphasized`,args:{color:2,data:[{label:`Mon`,value:2210},{label:`Tue`,value:2290},{label:`Wed`,value:2340},{label:`Thu`,value:2260},{label:`Fri`,value:2410},{label:`Sat`,value:1480},{label:`Sun`,value:1390}],decorative:!1,emphasizeLast:!0,format:`currency`,label:`Spend, last 7 days`,skeletonActive:!1,unit:``,innerHTML:``},parameters:{confection:{tag:`cf-mini-bars`}}},sc={name:`Budget change by month, with a gap`,args:{color:4,data:[{label:`May`,value:3.1},{label:`Jun`,value:5.4},{label:`Jul`,value:-2.2},{label:`Aug`,value:null},{label:`Sep`,value:-4.6},{label:`Oct`,value:2.7}],decorative:!1,emphasizeLast:!1,format:`percent`,label:`Budget change by month`,skeletonActive:!1,unit:``,innerHTML:``},parameters:{confection:{tag:`cf-mini-bars`}}},cc=[`Sample1`,`Sample2`,`Sample3`],ac.parameters={...ac.parameters,docs:{...ac.parameters?.docs,source:{originalSource:`{
+- [\`table\`](?path=/docs/components-data-display-table--docs): holds mini bars in a cell.`,components:{"cf-mini-bars":{attributes:{color:`color`,decorative:`decorative`,emphasizeLast:`emphasize-last`,format:`format`,label:`label`,skeletonActive:`skeleton-active`,unit:`unit`},defaults:{color:1,data:[],decorative:!1,emphasizeLast:!1,format:`number`,label:``,skeletonActive:!1,unit:``}}},events:[]}}},us={name:`Failed sign-ins, last 7 days`,args:{color:1,data:[{label:`Mon`,value:12},{label:`Tue`,value:9},{label:`Wed`,value:14},{label:`Thu`,value:7},{label:`Fri`,value:11},{label:`Sat`,value:3},{label:`Sun`,value:4}],decorative:!1,emphasizeLast:!1,format:`number`,label:`Failed sign-ins, last 7 days`,skeletonActive:!1,unit:``,innerHTML:``},parameters:{confection:{tag:`cf-mini-bars`}}},ds={name:`Spend, last bar emphasized`,args:{color:2,data:[{label:`Mon`,value:2210},{label:`Tue`,value:2290},{label:`Wed`,value:2340},{label:`Thu`,value:2260},{label:`Fri`,value:2410},{label:`Sat`,value:1480},{label:`Sun`,value:1390}],decorative:!1,emphasizeLast:!0,format:`currency`,label:`Spend, last 7 days`,skeletonActive:!1,unit:``,innerHTML:``},parameters:{confection:{tag:`cf-mini-bars`}}},ec={name:`Budget change by month, with a gap`,args:{color:4,data:[{label:`May`,value:3.1},{label:`Jun`,value:5.4},{label:`Jul`,value:-2.2},{label:`Aug`,value:null},{label:`Sep`,value:-4.6},{label:`Oct`,value:2.7}],decorative:!1,emphasizeLast:!1,format:`percent`,label:`Budget change by month`,skeletonActive:!1,unit:``,innerHTML:``},parameters:{confection:{tag:`cf-mini-bars`}}},tc=[`Sample1`,`Sample2`,`Sample3`],us.parameters={...us.parameters,docs:{...us.parameters?.docs,source:{originalSource:`{
   "name": "Failed sign-ins, last 7 days",
   "args": {
     "color": 1,
@@ -10248,7 +10079,7 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
       "tag": "cf-mini-bars"
     }
   }
-}`,...ac.parameters?.docs?.source}}},oc.parameters={...oc.parameters,docs:{...oc.parameters?.docs,source:{originalSource:`{
+}`,...us.parameters?.docs?.source}}},ds.parameters={...ds.parameters,docs:{...ds.parameters?.docs,source:{originalSource:`{
   "name": "Spend, last bar emphasized",
   "args": {
     "color": 2,
@@ -10295,7 +10126,7 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
       "tag": "cf-mini-bars"
     }
   }
-}`,...oc.parameters?.docs?.source}}},sc.parameters={...sc.parameters,docs:{...sc.parameters?.docs,source:{originalSource:`{
+}`,...ds.parameters?.docs?.source}}},ec.parameters={...ec.parameters,docs:{...ec.parameters?.docs,source:{originalSource:`{
   "name": "Budget change by month, with a gap",
   "args": {
     "color": 4,
@@ -10338,7 +10169,7 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
       "tag": "cf-mini-bars"
     }
   }
-}`,...sc.parameters?.docs?.source}}}})))()}var uc=e({Sample1:()=>el,Sample2:()=>tl,Sample3:()=>nl,__namedExportsOrder:()=>rl,default:()=>dc}),dc,el,tl,nl,rl;function il(){return(il=t((()=>{i(),dc={render:c,id:`components-data-visualization-pie-chart`,title:`Components/Data visualization/Pie chart: cf-pie-chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},categoryLabel:{control:`text`,name:`categoryLabel`,description:'The name of the category column in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.',table:{category:`Settings`,type:{summary:`string`}}},centerLabel:{control:`text`,name:`centerLabel`,description:'The text in the middle, when the chart is drawn as a ring. Without it, the text `total` of the language of the page: "Total" in English.',table:{category:`Settings`,type:{summary:`string`}}},data:{control:`object`,name:`data`,description:`The data to draw, as a list of rows.`,table:{category:`Settings`,type:{summary:`ChartRow[]`,detail:`export interface ChartRow {
+}`,...ec.parameters?.docs?.source}}}})))()}var rc=e({Sample1:()=>ac,Sample2:()=>oc,Sample3:()=>sc,__namedExportsOrder:()=>cc,default:()=>ic}),ic,ac,oc,sc,cc;function lc(){return(lc=t((()=>{i(),ic={render:c,id:`components-data-visualization-pie-chart`,title:`Components/Data visualization/Pie chart: cf-pie-chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},categoryLabel:{control:`text`,name:`categoryLabel`,description:'The name of the category column in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.',table:{category:`Settings`,type:{summary:`string`}}},centerLabel:{control:`text`,name:`centerLabel`,description:'The text in the middle, when the chart is drawn as a ring. Without it, the text `total` of the language of the page: "Total" in English.',table:{category:`Settings`,type:{summary:`string`}}},data:{control:`object`,name:`data`,description:`The data to draw, as a list of rows.`,table:{category:`Settings`,type:{summary:`ChartRow[]`,detail:`export interface ChartRow {
   label?: string;
   value?: number | null;
   date?: string;
@@ -10354,7 +10185,7 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
 
 - There are more parts: use [\`bar-chart\`](?path=/docs/components-data-visualization-bar-chart--docs) with horizontal bars. The smallest parts here fold into "Other", which hides them.
 - The reader compares similar shares, such as 24% and 27%, or ranks the parts: use [\`bar-chart\`](?path=/docs/components-data-visualization-bar-chart--docs) with horizontal bars, because people read length better than angle.
-- There are 2 parts, or 1 value against a limit: use a number, or [\`meter-and-progress-chart\`](?path=/docs/components-data-visualization-meter-and-progress-chart--docs).
+- There are 2 parts, or 1 value against a limit: use a number, or [\`progress-chart\`](?path=/docs/components-data-visualization-progress-chart--docs).
 - The whole changes over time: use [\`area-chart\`](?path=/docs/components-data-visualization-area-chart--docs) with several series, or [\`bar-chart\`](?path=/docs/components-data-visualization-bar-chart--docs) with \`stacked\`.
 - The page needs a thin split beside a figure: use [\`proportion-bar\`](?path=/docs/components-data-visualization-proportion-bar--docs).
 
@@ -10389,7 +10220,7 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
 - [\`proportion-bar\`](?path=/docs/components-data-visualization-proportion-bar--docs): the same split as one bar.
 - [\`treemap\`](?path=/docs/components-data-visualization-treemap--docs): a whole with 20 or more parts.
 - [\`legend\`](?path=/docs/components-data-display-legend--docs): names the parts.
-- [\`chart-tooltip\`](?path=/docs/components-data-visualization-chart-tooltip--docs): the part every chart shares.`,components:{"cf-pie-chart":{attributes:{categoryLabel:`category-label`,centerLabel:`center-label`,donut:`donut`,format:`format`,hideTable:`hide-table`,label:`label`,size:`size`,skeletonActive:`skeleton-active`,summary:`summary`,unit:`unit`,valueLabel:`value-label`},defaults:{data:[],donut:!1,format:`number`,hideTable:!1,label:``,size:`md`,skeletonActive:!1,summary:``,unit:``}}},events:[`cf-point-focus`]}}},el={name:`Findings by status`,args:{data:[{label:`Open`,value:197},{label:`In progress`,value:64},{label:`Waiting for the team`,value:41},{label:`Accepted risk`,value:18}],donut:!1,format:`number`,hideTable:!1,label:`Findings by status`,size:`md`,skeletonActive:!1,summary:`Open findings are the largest group, 197 of 320.`,unit:``,categoryLabel:`Status`,valueLabel:`Findings`,innerHTML:``},parameters:{confection:{tag:`cf-pie-chart`}}},tl={name:`Donut chart: open findings by 8 projects, the 2 smallest drawn as Other`,args:{data:[{label:`Records team`,value:128},{label:`Orders`,value:96},{label:`Storefront`,value:74},{label:`Booking`,value:61},{label:`Platform`,value:33},{label:`Analytics`,value:22},{label:`Archive`,value:14},{label:`Search`,value:9}],donut:!0,format:`number`,hideTable:!1,label:`Open findings by project`,size:`md`,skeletonActive:!1,summary:`Records team and Orders hold 51% of the 437 open findings.`,unit:``,centerLabel:`Open findings`,categoryLabel:`Project`,valueLabel:`Findings`,innerHTML:``},parameters:{confection:{tag:`cf-pie-chart`}}},nl={name:`Seven teams, large`,args:{data:[{label:`Storefront`,value:128},{label:`Records team`,value:96},{label:`Booking`,value:74},{label:`Billing`,value:61},{label:`Platform`,value:33},{label:`Support`,value:22},{label:`Search`,value:14}],donut:!1,format:`number`,hideTable:!1,label:`Seven teams`,size:`lg`,skeletonActive:!1,summary:`Storefront has the most open findings, 128 of 428.`,unit:``,categoryLabel:`Team`,valueLabel:`Open findings`,innerHTML:``},parameters:{confection:{tag:`cf-pie-chart`}}},rl=[`Sample1`,`Sample2`,`Sample3`],el.parameters={...el.parameters,docs:{...el.parameters?.docs,source:{originalSource:`{
+- [\`chart-tooltip\`](?path=/docs/components-data-visualization-chart-tooltip--docs): the part every chart shares.`,components:{"cf-pie-chart":{attributes:{categoryLabel:`category-label`,centerLabel:`center-label`,donut:`donut`,format:`format`,hideTable:`hide-table`,label:`label`,size:`size`,skeletonActive:`skeleton-active`,summary:`summary`,unit:`unit`,valueLabel:`value-label`},defaults:{data:[],donut:!1,format:`number`,hideTable:!1,label:``,size:`md`,skeletonActive:!1,summary:``,unit:``}}},events:[`cf-point-focus`]}}},ac={name:`Findings by status`,args:{data:[{label:`Open`,value:197},{label:`In progress`,value:64},{label:`Waiting for the team`,value:41},{label:`Accepted risk`,value:18}],donut:!1,format:`number`,hideTable:!1,label:`Findings by status`,size:`md`,skeletonActive:!1,summary:`Open findings are the largest group, 197 of 320.`,unit:``,categoryLabel:`Status`,valueLabel:`Findings`,innerHTML:``},parameters:{confection:{tag:`cf-pie-chart`}}},oc={name:`Donut chart: open findings by 8 projects, the 2 smallest drawn as Other`,args:{data:[{label:`Records team`,value:128},{label:`Orders`,value:96},{label:`Storefront`,value:74},{label:`Booking`,value:61},{label:`Platform`,value:33},{label:`Analytics`,value:22},{label:`Archive`,value:14},{label:`Search`,value:9}],donut:!0,format:`number`,hideTable:!1,label:`Open findings by project`,size:`md`,skeletonActive:!1,summary:`Records team and Orders hold 51% of the 437 open findings.`,unit:``,centerLabel:`Open findings`,categoryLabel:`Project`,valueLabel:`Findings`,innerHTML:``},parameters:{confection:{tag:`cf-pie-chart`}}},sc={name:`Seven teams, large`,args:{data:[{label:`Storefront`,value:128},{label:`Records team`,value:96},{label:`Booking`,value:74},{label:`Billing`,value:61},{label:`Platform`,value:33},{label:`Support`,value:22},{label:`Search`,value:14}],donut:!1,format:`number`,hideTable:!1,label:`Seven teams`,size:`lg`,skeletonActive:!1,summary:`Storefront has the most open findings, 128 of 428.`,unit:``,categoryLabel:`Team`,valueLabel:`Open findings`,innerHTML:``},parameters:{confection:{tag:`cf-pie-chart`}}},cc=[`Sample1`,`Sample2`,`Sample3`],ac.parameters={...ac.parameters,docs:{...ac.parameters?.docs,source:{originalSource:`{
   "name": "Findings by status",
   "args": {
     "data": [
@@ -10427,7 +10258,7 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
       "tag": "cf-pie-chart"
     }
   }
-}`,...el.parameters?.docs?.source}}},tl.parameters={...tl.parameters,docs:{...tl.parameters?.docs,source:{originalSource:`{
+}`,...ac.parameters?.docs?.source}}},oc.parameters={...oc.parameters,docs:{...oc.parameters?.docs,source:{originalSource:`{
   "name": "Donut chart: open findings by 8 projects, the 2 smallest drawn as Other",
   "args": {
     "data": [
@@ -10482,7 +10313,7 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
       "tag": "cf-pie-chart"
     }
   }
-}`,...tl.parameters?.docs?.source}}},nl.parameters={...nl.parameters,docs:{...nl.parameters?.docs,source:{originalSource:`{
+}`,...oc.parameters?.docs?.source}}},sc.parameters={...sc.parameters,docs:{...sc.parameters?.docs,source:{originalSource:`{
   "name": "Seven teams, large",
   "args": {
     "data": [
@@ -10532,6 +10363,175 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
       "tag": "cf-pie-chart"
     }
   }
+}`,...sc.parameters?.docs?.source}}}})))()}var uc=e({Sample1:()=>el,Sample2:()=>tl,Sample3:()=>nl,__namedExportsOrder:()=>rl,default:()=>dc}),dc,el,tl,nl,rl;function il(){return(il=t((()=>{i(),dc={render:c,id:`components-data-visualization-progress-chart`,title:`Components/Data visualization/Progress chart: cf-progress-chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},categoryLabel:{control:`text`,name:`categoryLabel`,description:'The name of the category column in the table of the data. Without it, the text `measure` of the language of the page: "Measure" in English.',table:{category:`Settings`,type:{summary:`string`}}},color:{control:`number`,name:`color`,description:`The categorical color of the fills, from 1 to 8. A row may set its own.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`1`}}},data:{control:`object`,name:`data`,description:`The data to draw, as a list of rows.`,table:{category:`Settings`,type:{summary:`ChartRow[]`,detail:`export interface ChartRow {
+  label?: string;
+  value?: number | null;
+  date?: string;
+  values?: Readonly<Record<string, number | null | undefined>>;
+  [field: string]: FieldValue;
+}`},defaultValue:{summary:`[]`}}},format:{control:`select`,options:[`number`,`percent`,`currency`],name:`format`,description:`How a value is written: as a number, a percent, or an amount of money.`,table:{category:`Settings`,type:{summary:`NumberFormat`,detail:`export type NumberFormat = 'number' | 'percent' | 'currency';`},defaultValue:{summary:`"number"`}}},hideTable:{control:`boolean`,name:`hideTable`,description:`Leaves out the table of the data under the chart.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},label:{control:`text`,name:`label`,description:`The accessible name of the item, read by a screen reader.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},max:{control:`number`,name:`max`,description:`The highest value, the end of the track. 0 lets the chart choose.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`0`}}},size:{control:`select`,options:[`sm`,`md`,`lg`],name:`size`,description:`The height of the chart: sm, md, or lg.`,table:{category:`Settings`,type:{summary:`Size`,detail:`export type Size = 'sm' | 'md' | 'lg';`},defaultValue:{summary:`"md"`}}},skeletonActive:{control:`boolean`,name:`skeletonActive`,description:`True while this component shows its skeleton, by its own flag or by one above it. The component sets it.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},summary:{control:`text`,name:`summary`,description:`One sentence that says what the content shows.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},unit:{control:`text`,name:`unit`,description:`The unit written after a value.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},valueLabel:{control:`text`,name:`valueLabel`,description:'The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.',table:{category:`Settings`,type:{summary:`string`}}},"cf-progress-chart event cf-point-focus":{name:`cf-point-focus`,description:`When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.`,control:!1,table:{category:`Events`,type:{summary:`{ index: number; label: string; value: number; target: number; }`}}},"cf-progress-chart method skeleton":{name:`skeleton`,description:"Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.",control:!1,table:{category:`Methods`,type:{summary:`skeleton(on: boolean, options?: { cascade?: boolean; }) => Promise<void>`}}}},parameters:{docs:{description:{component:"A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at the target. `data` is \\[{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).\n\n`<cf-progress-chart>`"}},confection:{title:`Progress chart`,guidance:`## When to use
+
+- Show spend to date against a budget for each account.
+- Show the share of controls in place against the required share for each control family.
+- Show 1 measure against its goal, such as applications moved to service against the target for the year.
+
+## When not to use
+
+- The task is running and the reader waits for it: use [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs).
+- The value is a share of a natural whole with no target: use [\`ring-progress\`](?path=/docs/components-data-visualization-ring-progress--docs).
+- There is a limit on 1 value in a small element: use [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs) with \`measure\`.
+- The reader compares values with no target: use [\`bar-chart\`](?path=/docs/components-data-visualization-bar-chart--docs) with horizontal bars.
+- The value splits into parts: use [\`proportion-bar\`](?path=/docs/components-data-visualization-proportion-bar--docs).
+
+## Content rules
+
+1. Name the chart for what it measures and for which period: "Spend against budget by account, 2026".
+2. Name each measure with a noun phrase, in full: "Ridgeline Outfitters".
+3. Write the target as a value in the same format as the value: "Target $620,000".
+4. Write the summary as one sentence that states the finding, with the gap in numbers.
+5. Use sentence case and no final period on titles. The summary ends in a period.
+
+## Accessibility
+
+- 1.1.1 Non-text content: the plot has a name, and the summary states the main finding in text. The data table holds the same values.
+- 1.3.1 Info and relationships: the data table uses a caption, column headers, and a row header for each row.
+- 1.4.1 Use of color: the value and the target are written as text (value labels, tooltip, reading, and table), and the target is a tick with a shape and a position, not a color.
+- 1.4.3 Contrast (minimum): axis text, labels, and the summary meet 4.5:1. They use text tokens, never a series color.
+- 1.4.4 Resize text and 1.4.10 Reflow: the plot redraws to the width of its container, and text keeps its size.
+- 1.4.11 Non-text contrast: marks meet 3:1 against the surface in both modes.
+- 1.4.13 Content on hover or focus: Escape dismisses the tooltip, and it stays until the pointer leaves or focus moves. The tooltip repeats values that the arrow-key reading and the data table also give, and it does not take the pointer.
+- 2.1.1 Keyboard: every value is reachable with the arrow keys, and the data table opens with Enter or Space.
+- 2.3.3 Animation from interactions: the chart does not animate on load, and under reduced motion the hover change is not animated.
+- 2.4.7 Focus visible: the plot shows the focus ring.
+- 4.1.2 Name, role, value: the plot has role \`group\` and a name with the chart title, its type, and how to read it.
+- 4.1.3 Status messages: the active reading is announced through a polite live region.
+- ARIA pattern: no APG pattern covers a chart. The plot is one focusable group, and arrow keys step through its values.
+
+## Related items
+
+- [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs): the same task as a bar for work that is running.
+- [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs): a limit on 1 value, or the progress of 1 task, in a small element.
+- [\`ring-progress\`](?path=/docs/components-data-visualization-ring-progress--docs): one value as a share of a whole.
+- [\`bar-chart\`](?path=/docs/components-data-visualization-bar-chart--docs): values compared with no target.
+- [\`chart-tooltip\`](?path=/docs/components-data-visualization-chart-tooltip--docs): the part every chart shares.`,components:{"cf-progress-chart":{attributes:{categoryLabel:`category-label`,color:`color`,format:`format`,hideTable:`hide-table`,label:`label`,max:`max`,size:`size`,skeletonActive:`skeleton-active`,summary:`summary`,unit:`unit`,valueLabel:`value-label`},defaults:{color:1,data:[],format:`number`,hideTable:!1,label:``,max:0,size:`md`,skeletonActive:!1,summary:``,unit:``}}},events:[`cf-point-focus`]}}},el={name:`Spend against budget`,args:{color:1,data:[{label:`Records team`,value:574e3,target:62e4},{label:`Orders`,value:431e3,target:48e4},{label:`Storefront`,value:698e3,target:7e5},{label:`Booking`,value:318e3,target:34e4},{label:`Platform`,value:281e3,target:26e4}],format:`currency`,hideTable:!1,label:`Spend against budget`,max:0,size:`md`,skeletonActive:!1,summary:`Platform is over its budget. Storefront is within $2,000 of its budget.`,unit:``,categoryLabel:`Project`,valueLabel:`Spend to date, 2026`,innerHTML:``},parameters:{confection:{tag:`cf-progress-chart`}}},tl={name:`Controls in place, color 3`,args:{color:3,data:[{label:`Access control`,value:94,target:95},{label:`Audit and logging`,value:88,target:95},{label:`Configuration management`,value:71,target:90},{label:`Incident response`,value:100,target:100}],format:`percent`,hideTable:!1,label:`Controls in place`,max:100,size:`md`,skeletonActive:!1,summary:`Configuration management is 19 points below its target.`,unit:``,categoryLabel:`Control family`,valueLabel:`Controls in place`,innerHTML:``},parameters:{confection:{tag:`cf-progress-chart`}}},nl={name:`One measure, small`,args:{color:1,data:[{label:`Applications moved to the cloud`,value:62,target:75}],format:`percent`,hideTable:!1,label:`Migration progress`,max:100,size:`sm`,skeletonActive:!1,summary:`62% of applications are moved. The target is 75%.`,unit:``,categoryLabel:`Measure`,valueLabel:`Migrated`,innerHTML:``},parameters:{confection:{tag:`cf-progress-chart`}}},rl=[`Sample1`,`Sample2`,`Sample3`],el.parameters={...el.parameters,docs:{...el.parameters?.docs,source:{originalSource:`{
+  "name": "Spend against budget",
+  "args": {
+    "color": 1,
+    "data": [
+      {
+        "label": "Records team",
+        "value": 574000,
+        "target": 620000
+      },
+      {
+        "label": "Orders",
+        "value": 431000,
+        "target": 480000
+      },
+      {
+        "label": "Storefront",
+        "value": 698000,
+        "target": 700000
+      },
+      {
+        "label": "Booking",
+        "value": 318000,
+        "target": 340000
+      },
+      {
+        "label": "Platform",
+        "value": 281000,
+        "target": 260000
+      }
+    ],
+    "format": "currency",
+    "hideTable": false,
+    "label": "Spend against budget",
+    "max": 0,
+    "size": "md",
+    "skeletonActive": false,
+    "summary": "Platform is over its budget. Storefront is within $2,000 of its budget.",
+    "unit": "",
+    "categoryLabel": "Project",
+    "valueLabel": "Spend to date, 2026",
+    "innerHTML": ""
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-progress-chart"
+    }
+  }
+}`,...el.parameters?.docs?.source}}},tl.parameters={...tl.parameters,docs:{...tl.parameters?.docs,source:{originalSource:`{
+  "name": "Controls in place, color 3",
+  "args": {
+    "color": 3,
+    "data": [
+      {
+        "label": "Access control",
+        "value": 94,
+        "target": 95
+      },
+      {
+        "label": "Audit and logging",
+        "value": 88,
+        "target": 95
+      },
+      {
+        "label": "Configuration management",
+        "value": 71,
+        "target": 90
+      },
+      {
+        "label": "Incident response",
+        "value": 100,
+        "target": 100
+      }
+    ],
+    "format": "percent",
+    "hideTable": false,
+    "label": "Controls in place",
+    "max": 100,
+    "size": "md",
+    "skeletonActive": false,
+    "summary": "Configuration management is 19 points below its target.",
+    "unit": "",
+    "categoryLabel": "Control family",
+    "valueLabel": "Controls in place",
+    "innerHTML": ""
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-progress-chart"
+    }
+  }
+}`,...tl.parameters?.docs?.source}}},nl.parameters={...nl.parameters,docs:{...nl.parameters?.docs,source:{originalSource:`{
+  "name": "One measure, small",
+  "args": {
+    "color": 1,
+    "data": [
+      {
+        "label": "Applications moved to the cloud",
+        "value": 62,
+        "target": 75
+      }
+    ],
+    "format": "percent",
+    "hideTable": false,
+    "label": "Migration progress",
+    "max": 100,
+    "size": "sm",
+    "skeletonActive": false,
+    "summary": "62% of applications are moved. The target is 75%.",
+    "unit": "",
+    "categoryLabel": "Measure",
+    "valueLabel": "Migrated",
+    "innerHTML": ""
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-progress-chart"
+    }
+  }
 }`,...nl.parameters?.docs?.source}}}})))()}var al=e({Sample1:()=>sl,Sample2:()=>cl,Sample3:()=>ll,__namedExportsOrder:()=>ul,default:()=>ol}),ol,sl,cl,ll,ul;function dl(){return(dl=t((()=>{i(),ol={render:c,id:`components-data-visualization-proportion-bar`,title:`Components/Data visualization/Proportion bar: cf-proportion-bar`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},categoryLabel:{control:`text`,name:`categoryLabel`,description:'The name of the category column in the table of the data. Without it, the text `part` of the language of the page: "Part" in English.',table:{category:`Settings`,type:{summary:`string`}}},data:{control:`object`,name:`data`,description:`The data to draw, as a list of rows.`,table:{category:`Settings`,type:{summary:`ChartRow[]`,detail:`export interface ChartRow {
   label?: string;
   value?: number | null;
@@ -10550,7 +10550,7 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
 
 - The reader compares the sizes of the parts with each other: use [\`bar-chart\`](?path=/docs/components-data-visualization-bar-chart--docs) with horizontal bars, which ranks them on one axis.
 - The reader needs the exact values of the parts: use [\`pie-chart\`](?path=/docs/components-data-visualization-pie-chart--docs) with \`donut\` and its legend, or [\`data-table\`](?path=/docs/components-data-display-data-table--docs).
-- There is 1 value against a limit: use [\`meter-and-progress-chart\`](?path=/docs/components-data-visualization-meter-and-progress-chart--docs).
+- There is 1 value against a limit: use [\`progress-chart\`](?path=/docs/components-data-visualization-progress-chart--docs).
 - The whole changes over time: use [\`area-chart\`](?path=/docs/components-data-visualization-area-chart--docs) with several series, or [\`bar-chart\`](?path=/docs/components-data-visualization-bar-chart--docs) with \`stacked\`.
 - There are several wholes to compare on one axis: use [\`bar-chart\`](?path=/docs/components-data-visualization-bar-chart--docs) with \`stacked\`.
 
@@ -10583,7 +10583,7 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
 
 - [\`pie-chart\`](?path=/docs/components-data-visualization-pie-chart--docs): the same split as a circle or a ring, with values and shares in the legend.
 - [\`bar-chart\`](?path=/docs/components-data-visualization-bar-chart--docs): ranks the parts on one axis, and with \`stacked\` shows several wholes.
-- [\`meter-and-progress-chart\`](?path=/docs/components-data-visualization-meter-and-progress-chart--docs): one value against a limit.
+- [\`progress-chart\`](?path=/docs/components-data-visualization-progress-chart--docs): one value against a limit.
 - [\`legend\`](?path=/docs/components-data-display-legend--docs): names the parts.
 - [\`chart-tooltip\`](?path=/docs/components-data-visualization-chart-tooltip--docs): the part every chart shares.`,components:{"cf-proportion-bar":{attributes:{categoryLabel:`category-label`,dense:`dense`,form:`form`,format:`format`,hideLegend:`hide-legend`,hideTable:`hide-table`,label:`label`,size:`size`,skeletonActive:`skeleton-active`,summary:`summary`,unit:`unit`,valueLabel:`value-label`},defaults:{data:[],dense:!1,form:`tall`,format:`number`,hideLegend:!1,hideTable:!1,label:``,size:`md`,skeletonActive:!1,summary:``,unit:``}}},events:[`cf-point-focus`]}}},sl={name:`Spend by service, tall bar`,args:{data:[{label:`Compute`,value:31200},{label:`Analytics`,value:12180},{label:`Storage`,value:9800},{label:`Networking`,value:5100},{label:`Logging`,value:1630}],dense:!1,form:`tall`,format:`currency`,hideLegend:!1,hideTable:!1,label:`Spend by service`,size:`md`,skeletonActive:!1,summary:`Compute was 52% of the $59,910 spent in October 2026.`,unit:``,categoryLabel:`Service`,valueLabel:`Spend, October 2026`,innerHTML:``},parameters:{confection:{tag:`cf-proportion-bar`}}},cl={name:`Findings by severity, thin bar`,args:{data:[{label:`Critical`,value:3,color:`severity-critical`},{label:`High`,value:14,color:`severity-high`},{label:`Medium`,value:41,color:`severity-medium`},{label:`Low`,value:67,color:`severity-low`}],dense:!1,form:`thin`,format:`number`,hideLegend:!1,hideTable:!1,label:`Open findings by severity`,size:`md`,skeletonActive:!1,summary:`Low findings are 54% of the 125 open findings.`,unit:``,categoryLabel:`Severity`,valueLabel:`Open findings`,innerHTML:``},parameters:{confection:{tag:`cf-proportion-bar`}}},ll={name:`Seven teams, dense thin bar without legend`,args:{data:[{label:`Storefront`,value:128},{label:`Records team`,value:96},{label:`Booking`,value:74},{label:`Billing`,value:61},{label:`Platform`,value:33},{label:`Support`,value:22},{label:`Search`,value:14}],dense:!0,form:`thin`,format:`number`,hideLegend:!0,hideTable:!1,label:`Open findings by team`,size:`md`,skeletonActive:!1,summary:`Storefront has 30% of the open findings.`,unit:``,categoryLabel:`Team`,valueLabel:`Open findings`,innerHTML:``},parameters:{confection:{tag:`cf-proportion-bar`}}},ul=[`Sample1`,`Sample2`,`Sample3`],sl.parameters={...sl.parameters,docs:{...sl.parameters?.docs,source:{originalSource:`{
   "name": "Spend by service, tall bar",
@@ -74712,7 +74712,7 @@ Parts of a country that lie far from the rest, such as Alaska and Hawaii, stand 
 ## When not to use
 
 - The task is running and the reader waits for it: use [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs), or [\`spinner\`](?path=/docs/components-feedback-spinner--docs) when the length is not known.
-- The value is measured against a target or a limit that is not the whole: use [\`meter-and-progress-chart\`](?path=/docs/components-data-visualization-meter-and-progress-chart--docs).
+- The value is measured against a target or a limit that is not the whole: use [\`progress-chart\`](?path=/docs/components-data-visualization-progress-chart--docs).
 - There are several values to compare with each other: use [\`bar-chart\`](?path=/docs/components-data-visualization-bar-chart--docs) with horizontal bars, because bars compare better than rings.
 - The value splits into parts: use [\`proportion-bar\`](?path=/docs/components-data-visualization-proportion-bar--docs) or [\`pie-chart\`](?path=/docs/components-data-visualization-pie-chart--docs).
 - The number alone says everything and needs no picture: use [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs).
@@ -74739,7 +74739,7 @@ Parts of a country that lie far from the rest, such as Alaska and Hawaii, stand 
 ## Related items
 
 - [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs): the same task as a bar, for work that is running.
-- [\`meter-and-progress-chart\`](?path=/docs/components-data-visualization-meter-and-progress-chart--docs): progress toward a target, with the target marked.
+- [\`progress-chart\`](?path=/docs/components-data-visualization-progress-chart--docs): progress toward a target, with the target marked.
 - [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs): the number alone.
 - [\`proportion-bar\`](?path=/docs/components-data-visualization-proportion-bar--docs): one whole split into parts.`,components:{"cf-ring-progress":{attributes:{caption:`caption`,color:`color`,label:`label`,max:`max`,size:`size`,value:`value`},defaults:{caption:``,color:1,label:``,max:100,size:`md`,value:0}}},events:[]}}},im={name:`Backups tested, medium`,args:{caption:`41 of 50 systems`,color:1,label:`Systems with a tested backup`,max:50,size:`md`,value:41,innerHTML:``},parameters:{confection:{tag:`cf-ring-progress`}}},am={name:`Servers patched, large`,args:{caption:`1,180 of 1,342 servers`,color:2,label:`Servers patched`,max:1342,size:`lg`,value:1180,innerHTML:``},parameters:{confection:{tag:`cf-ring-progress`}}},om={name:`Not started, small`,args:{caption:`0 of 12 projects`,color:3,label:`Not started`,max:12,size:`sm`,value:0,innerHTML:``},parameters:{confection:{tag:`cf-ring-progress`}}},sm=[`Sample1`,`Sample2`,`Sample3`],im.parameters={...im.parameters,docs:{...im.parameters?.docs,source:{originalSource:`{
   "name": "Backups tested, medium",
@@ -75666,7 +75666,7 @@ Parts of a country that lie far from the rest, such as Alaska and Hawaii, stand 
 - [\`line-chart\`](?path=/docs/components-data-visualization-line-chart--docs): the full chart with axes, tooltip, and table.
 - [\`mini-bars\`](?path=/docs/components-data-visualization-mini-bars--docs): a tiny series of bars.
 - [\`ring-progress\`](?path=/docs/components-data-visualization-ring-progress--docs): one percent as a ring.
-- [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs), [\`metric-card\`](?path=/docs/components-cards-metric-card--docs): tiles that hold a number and a sparkline.
+- [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs): a number with a sparkline in its \`chart\` slot.
 - [\`data-table\`](?path=/docs/components-data-display-data-table--docs): a sparkline may sit in a table cell.`,components:{"cf-sparkline":{attributes:{area:`area`,color:`color`,decorative:`decorative`,format:`format`,label:`label`,max:`max`,min:`min`,size:`size`,skeletonActive:`skeleton-active`,target:`target`,unit:`unit`},defaults:{area:!1,color:1,data:[],decorative:!1,format:`number`,label:``,size:`md`,skeletonActive:!1,unit:``}}},events:[]}}},oh={name:`Spend as a line`,args:{area:!1,color:1,data:[1210,1274,1240,1349,1328,1293,1395,1384,1470,1413,1487,1540,1503,1554,1574,1638,1604,1713,1692,1657,1759,1748,1834,1777,1851,1904,1867,1918,1938,2002],decorative:!1,format:`currency`,label:`Spend, last 30 days`,size:`md`,skeletonActive:!1,unit:``,innerHTML:``},parameters:{confection:{tag:`cf-sparkline`}}},sh={name:`Open findings as an area`,args:{area:!0,color:2,data:[98,89,78,89,81,90,75,82,85,73,76,74,79,67,80,71,59,71,63,72,57,64,67,55,58,56,61,49,62,53],decorative:!1,format:`number`,label:`Open findings, last 30 days`,size:`md`,skeletonActive:!1,unit:``,innerHTML:``},parameters:{confection:{tag:`cf-sparkline`}}},ch={name:`Percent sparkline: backup success on a scale from 0 to 100, with a target and a gap, large`,args:{area:!1,color:3,data:[69.2,77,74.1,69.9,77.2,75.1,81,75.1,80,83.2,78.9,82,null,null,null,90.3,87.4,83.2,90.5,88.4,94.3,88.4,93.3,96.5,92.2,95.3,95.7,99.5,95.8,99.5],decorative:!1,format:`percent`,label:`Backup success, last 30 days`,size:`lg`,skeletonActive:!1,unit:``,min:0,max:100,target:90,innerHTML:``},parameters:{confection:{tag:`cf-sparkline`}}},lh=[`Sample1`,`Sample2`,`Sample3`],oh.parameters={...oh.parameters,docs:{...oh.parameters?.docs,source:{originalSource:`{
   "name": "Spend as a line",
   "args": {
@@ -77864,4 +77864,4 @@ Parts of a country that lie far from the rest, such as Alaska and Hawaii, stand 
       "tag": "cf-waterfall-chart"
     }
   }
-}`,...a_.parameters?.docs?.source}}}})))()}export{ee as alluvial_chart_stories_exports,te as area_chart_stories_exports,ne as bar_chart_stories_exports,tt as bubble_chart_stories_exports,at as candlestick_chart_stories_exports,lt as chart_annotation_stories_exports,tn as chart_axis_stories_exports,on as chart_layout_stories_exports,un as chart_tooltip_stories_exports,nr as chart_with_table_fallback_stories_exports,or as combo_chart_stories_exports,ur as diverging_bar_chart_stories_exports,ni as echart_stories_exports,oi as funnel_chart_stories_exports,ui as gantt_chart_stories_exports,na as gauge_stories_exports,oa as heatmap_stories_exports,ua as histogram_stories_exports,oe as init_alluvial_chart_stories,le as init_area_chart_stories,et as init_bar_chart_stories,it as init_bubble_chart_stories,ct as init_candlestick_chart_stories,en as init_chart_annotation_stories,an as init_chart_axis_stories,ln as init_chart_layout_stories,tr as init_chart_tooltip_stories,ar as init_chart_with_table_fallback_stories,lr as init_combo_chart_stories,ti as init_diverging_bar_chart_stories,ai as init_echart_stories,li as init_funnel_chart_stories,ta as init_gantt_chart_stories,aa as init_gauge_stories,la as init_heatmap_stories,io as init_histogram_stories,es as init_line_chart_stories,ss as init_matrix_grid_stories,nc as init_meter_and_progress_chart_stories,lc as init_mini_bars_stories,il as init_pie_chart_stories,dl as init_proportion_bar_stories,ou as init_pyramid_chart_stories,td as init_radar_chart_stories,cd as init_radial_bar_chart_stories,rf as init_radial_line_chart_stories,df as init_range_bar_chart_stories,op as init_reference_line_stories,tm as init_region_map_stories,cm as init_ring_progress_stories,rh as init_scatter_plot_stories,uh as init_sparkline_stories,ag as init_status_strip_stories,e_ as init_treemap_stories,s_ as init_waterfall_chart_stories,ao as line_chart_stories_exports,ts as matrix_grid_stories_exports,cs as meter_and_progress_chart_stories_exports,rc as mini_bars_stories_exports,uc as pie_chart_stories_exports,al as proportion_bar_stories_exports,eu as pyramid_chart_stories_exports,su as radar_chart_stories_exports,nd as radial_bar_chart_stories_exports,ld as radial_line_chart_stories_exports,af as range_bar_chart_stories_exports,ep as reference_line_stories_exports,sp as region_map_stories_exports,nm as ring_progress_stories_exports,lm as scatter_plot_stories_exports,ih as sparkline_stories_exports,dh as status_strip_stories_exports,og as treemap_stories_exports,t_ as waterfall_chart_stories_exports};
+}`,...a_.parameters?.docs?.source}}}})))()}export{ee as alluvial_chart_stories_exports,te as area_chart_stories_exports,ne as bar_chart_stories_exports,tt as bubble_chart_stories_exports,at as candlestick_chart_stories_exports,lt as chart_annotation_stories_exports,tn as chart_axis_stories_exports,on as chart_layout_stories_exports,un as chart_tooltip_stories_exports,nr as chart_with_table_fallback_stories_exports,or as combo_chart_stories_exports,ur as diverging_bar_chart_stories_exports,ni as echart_stories_exports,oi as funnel_chart_stories_exports,ui as gantt_chart_stories_exports,na as gauge_stories_exports,oa as heatmap_stories_exports,ua as histogram_stories_exports,oe as init_alluvial_chart_stories,le as init_area_chart_stories,et as init_bar_chart_stories,it as init_bubble_chart_stories,ct as init_candlestick_chart_stories,en as init_chart_annotation_stories,an as init_chart_axis_stories,ln as init_chart_layout_stories,tr as init_chart_tooltip_stories,ar as init_chart_with_table_fallback_stories,lr as init_combo_chart_stories,ti as init_diverging_bar_chart_stories,ai as init_echart_stories,li as init_funnel_chart_stories,ta as init_gantt_chart_stories,aa as init_gauge_stories,la as init_heatmap_stories,io as init_histogram_stories,es as init_line_chart_stories,ss as init_matrix_grid_stories,nc as init_mini_bars_stories,lc as init_pie_chart_stories,il as init_progress_chart_stories,dl as init_proportion_bar_stories,ou as init_pyramid_chart_stories,td as init_radar_chart_stories,cd as init_radial_bar_chart_stories,rf as init_radial_line_chart_stories,df as init_range_bar_chart_stories,op as init_reference_line_stories,tm as init_region_map_stories,cm as init_ring_progress_stories,rh as init_scatter_plot_stories,uh as init_sparkline_stories,ag as init_status_strip_stories,e_ as init_treemap_stories,s_ as init_waterfall_chart_stories,ao as line_chart_stories_exports,ts as matrix_grid_stories_exports,cs as mini_bars_stories_exports,rc as pie_chart_stories_exports,uc as progress_chart_stories_exports,al as proportion_bar_stories_exports,eu as pyramid_chart_stories_exports,su as radar_chart_stories_exports,nd as radial_bar_chart_stories_exports,ld as radial_line_chart_stories_exports,af as range_bar_chart_stories_exports,ep as reference_line_stories_exports,sp as region_map_stories_exports,nm as ring_progress_stories_exports,lm as scatter_plot_stories_exports,ih as sparkline_stories_exports,dh as status_strip_stories_exports,og as treemap_stories_exports,t_ as waterfall_chart_stories_exports};
