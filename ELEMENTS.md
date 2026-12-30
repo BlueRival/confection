@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (271)
+## Components and layouts (257)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -177,7 +177,6 @@ each spec file.
 | diagram/diagram-node                         | [elements/components/diagram/diagram-node.md](elements/components/diagram/diagram-node.md)                                                 |
 | diagram/drawing-title-block                  | [elements/components/diagram/drawing-title-block.md](elements/components/diagram/drawing-title-block.md)                                   |
 | diagram/sequence-diagram                     | [elements/components/diagram/sequence-diagram.md](elements/components/diagram/sequence-diagram.md)                                         |
-| document/cover-page                          | [elements/components/document/cover-page.md](elements/components/document/cover-page.md)                                                   |
 | document/document-page                       | [elements/components/document/document-page.md](elements/components/document/document-page.md)                                             |
 | document/page-break-rule                     | [elements/components/document/page-break-rule.md](elements/components/document/page-break-rule.md)                                         |
 | document/running-header-and-footer           | [elements/components/document/running-header-and-footer.md](elements/components/document/running-header-and-footer.md)                     |
@@ -285,22 +284,9 @@ each spec file.
 | screen/page-header                           | [elements/components/screen/page-header.md](elements/components/screen/page-header.md)                                                     |
 | screen/settings-screen                       | [elements/components/screen/settings-screen.md](elements/components/screen/settings-screen.md)                                             |
 | screen/split-panel-screen                    | [elements/components/screen/split-panel-screen.md](elements/components/screen/split-panel-screen.md)                                       |
-| slides/agenda-item                           | [elements/components/slides/agenda-item.md](elements/components/slides/agenda-item.md)                                                     |
 | slides/big-number-block                      | [elements/components/slides/big-number-block.md](elements/components/slides/big-number-block.md)                                           |
-| slides/capability-map-slide                  | [elements/components/slides/capability-map-slide.md](elements/components/slides/capability-map-slide.md)                                   |
-| slides/closing-slide                         | [elements/components/slides/closing-slide.md](elements/components/slides/closing-slide.md)                                                 |
-| slides/comparison-slide                      | [elements/components/slides/comparison-slide.md](elements/components/slides/comparison-slide.md)                                           |
-| slides/image-slide                           | [elements/components/slides/image-slide.md](elements/components/slides/image-slide.md)                                                     |
-| slides/layer-stack-slide                     | [elements/components/slides/layer-stack-slide.md](elements/components/slides/layer-stack-slide.md)                                         |
-| slides/phased-plan-sequence                  | [elements/components/slides/phased-plan-sequence.md](elements/components/slides/phased-plan-sequence.md)                                   |
 | slides/slide-footer                          | [elements/components/slides/slide-footer.md](elements/components/slides/slide-footer.md)                                                   |
 | slides/slide-frame                           | [elements/components/slides/slide-frame.md](elements/components/slides/slide-frame.md)                                                     |
-| slides/slide-title                           | [elements/components/slides/slide-title.md](elements/components/slides/slide-title.md)                                                     |
-| slides/speaker-notes-style                   | [elements/components/slides/speaker-notes-style.md](elements/components/slides/speaker-notes-style.md)                                     |
-| slides/three-column-slide                    | [elements/components/slides/three-column-slide.md](elements/components/slides/three-column-slide.md)                                       |
-| slides/timeline-slide                        | [elements/components/slides/timeline-slide.md](elements/components/slides/timeline-slide.md)                                               |
-| slides/title-slide                           | [elements/components/slides/title-slide.md](elements/components/slides/title-slide.md)                                                     |
-| slides/two-column-slide                      | [elements/components/slides/two-column-slide.md](elements/components/slides/two-column-slide.md)                                           |
 | status/badge                                 | [elements/components/status/badge.md](elements/components/status/badge.md)                                                                 |
 | status/confidence-indicator                  | [elements/components/status/confidence-indicator.md](elements/components/status/confidence-indicator.md)                                   |
 | status/status                                | [elements/components/status/status.md](elements/components/status/status.md)                                                               |

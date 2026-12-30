@@ -26,7 +26,7 @@ describe('titleOf', () => {
   it.each([
     ['modal-dialog', 'Modal dialog'],
     ['one-pager', 'One-pager'],
-    ['two-column-slide', 'Two-column slide'],
+    ['key-value-list', 'Key-value list'],
     ['sign-in-page', 'Sign-in page'],
   ])('writes %s as %s', (id, title) => {
     expect(titleOf(id)).toBe(title);

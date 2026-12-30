@@ -7,7 +7,7 @@
 
 ## When not to use
 
-- A short list of dated events: use `timeline-slide` or an ordered list.
+- A short list of dated events: use `timeline` or an ordered list.
 - Work remaining over time: use `line-chart` with a plan series.
 - More than 40 tasks: show one gantt chart for each phase.
 
@@ -37,5 +37,5 @@
 - `reference-line`: the today line.
 - `empty-state`: the display when there are no tasks.
 - `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
-- `phased-plan-sequence`: the layout that places a plan next to its phases.
+- `timeline`: a short list of dated events.
 - `chart-with-table-fallback`: the rules for the summary and the data table.

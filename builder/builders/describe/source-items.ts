@@ -14,8 +14,6 @@ const TITLES: Readonly<Record<string, string>> = {
   'multi-step-form': 'Multi-step form',
   'one-pager': 'One-pager',
   'sign-in-page': 'Sign-in page',
-  'three-column-slide': 'Three-column slide',
-  'two-column-slide': 'Two-column slide',
 };
 
 /** The title of an item, from its id. */

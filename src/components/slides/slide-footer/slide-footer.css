@@ -1,7 +1,7 @@
 /* Implements components/slide-footer/spec.md, spec version 0.1.0. */
 /** A slide footer is the line at the bottom of a slide that holds the logo slot, the deck name, and the slide number. */
 @layer cf.elements {
-  /* The footer is a row at the bottom edge of the slide. Its side padding matches the heading of slide-title. */
+  /* The footer is a row at the bottom edge of the slide. Its side padding matches the header of the slide frame. */
   .cf-slide-footer {
     display: flex;
     align-items: center;

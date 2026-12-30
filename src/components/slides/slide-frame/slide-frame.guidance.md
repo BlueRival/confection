@@ -6,7 +6,6 @@
 ## When not to use
 
 - A web page or a report page: use the page layouts and `document-title-block`.
-- A single title area with no canvas: use `slide-title`.
 - A footer alone: use `slide-footer`.
 
 ## Content rules
@@ -27,7 +26,6 @@
 
 ## Related items
 
-- `slide-title`: the title area, shown on its own.
 - `slide-footer`: the footer row of the frame.
 - `eyebrow-label`, `caption-text`: the line above the title, and the source line.
 - `divider`: its brand look is the band at the top edge.
