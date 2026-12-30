@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (219)
+## Components and layouts (218)
 
 | Element                              | Entry                                                                                                                      |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
@@ -149,8 +149,7 @@ each spec file.
 | data-visualization/proportion-bar    | [elements/components/data-visualization/proportion-bar.md](elements/components/data-visualization/proportion-bar.md)       |
 | data-visualization/pyramid-chart     | [elements/components/data-visualization/pyramid-chart.md](elements/components/data-visualization/pyramid-chart.md)         |
 | data-visualization/radar-chart       | [elements/components/data-visualization/radar-chart.md](elements/components/data-visualization/radar-chart.md)             |
-| data-visualization/radial-bar-chart  | [elements/components/data-visualization/radial-bar-chart.md](elements/components/data-visualization/radial-bar-chart.md)   |
-| data-visualization/radial-line-chart | [elements/components/data-visualization/radial-line-chart.md](elements/components/data-visualization/radial-line-chart.md) |
+| data-visualization/radial-chart      | [elements/components/data-visualization/radial-chart.md](elements/components/data-visualization/radial-chart.md)           |
 | data-visualization/range-bar-chart   | [elements/components/data-visualization/range-bar-chart.md](elements/components/data-visualization/range-bar-chart.md)     |
 | data-visualization/region-map        | [elements/components/data-visualization/region-map.md](elements/components/data-visualization/region-map.md)               |
 | data-visualization/ring-progress     | [elements/components/data-visualization/ring-progress.md](elements/components/data-visualization/ring-progress.md)         |

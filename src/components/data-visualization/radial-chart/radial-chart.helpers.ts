@@ -1,4 +1,11 @@
+import type { ChartRow } from '../../../shared/chart.helpers';
 import type { Circle } from '../../../shared/chart-parts/chart-parts.circle';
+import type { RadialPart, RadialSeries, RadialType } from './radial-chart.types';
+
+const COLORS = 8;
+const WIDEST = 24;
+// The space between two bars at the inner circle, where they are closest.
+const GAP = 2;
 
 const PATTERNS = ['solid', 'dashed', 'dotted'] as const;
 // A line between two categories is drawn in steps of at most this many degrees, so equal values follow the ring and do not cut inside it.
@@ -6,7 +13,31 @@ const STEP_DEGREES = 5;
 
 type Values = readonly (number | null)[];
 
-/** The pattern of a line, by its place in the list of series. */
+const colorOf = (color: number): number => Math.min(COLORS, Math.max(1, color));
+
+/** The series as they are drawn. A chart without series draws the value of each row. */
+export function partsOf(series: readonly RadialSeries[], type: RadialType, color: number): RadialPart[] {
+  if (series.length === 0) {
+    return [{ key: '', label: '', type, color: colorOf(color), place: 0 }];
+  }
+  const typed = series.map((one, i) => ({ ...one, type: one.type ?? type, color: colorOf(one.color ?? (i % COLORS) + 1) }));
+  return typed.map((one, i) => ({ ...one, place: typed.slice(0, i).filter((other) => other.type === one.type).length }));
+}
+
+/** The value of a series in a row. What is not a number is no data. */
+export function valueIn(row: ChartRow, key: string): number | null {
+  const value = key === '' ? row.value : row.values?.[key];
+  return typeof value === 'number' && Number.isFinite(value) ? value : null;
+}
+
+/** The width of one bar of a category: the inner circle has room for all of them, so bars never touch, and none is wider than a column of a `chart`. */
+export const barWidth = (hole: number, categories: number, bars: number): number =>
+  Math.max(1, Math.min(WIDEST, (2 * hole * Math.sin(Math.PI / Math.max(2, categories)) - GAP) / Math.max(1, bars)));
+
+/** How a bar that is drawn straight up from the center turns to its category, in degrees. */
+export const turnOf = ({ cx, cy, labels }: Circle, category: number): string => `rotate(${(360 * category) / labels.length} ${cx} ${cy})`;
+
+/** The pattern of a line, by its place among the lines. */
 export const patternOf = (place: number): string => PATTERNS[place % PATTERNS.length] ?? 'solid';
 
 // The points from one category to the next one. The radius changes evenly with the angle.
