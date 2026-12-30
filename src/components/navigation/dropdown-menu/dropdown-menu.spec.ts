@@ -493,6 +493,48 @@ describe('the button of a dropdown menu', () => {
   });
 });
 
+describe('what opens a dropdown menu, when the page gives it', () => {
+  const GIVEN = '<span slot="trigger">Jordan Rivera</span><p slot="header">Records team</p>';
+  const given = async (settings: Record<string, SettingValue> = {}): Promise<{ host: HTMLElement; trigger: HTMLElement }> => {
+    const host = await mount(`<cf-dropdown-menu>${GIVEN}</cf-dropdown-menu>`);
+    Object.assign(host, { items: ITEMS, ...settings });
+    await rendered();
+    return { host, trigger: inside(host, '[part="trigger"]') };
+  };
+
+  it('puts what the page gives in the button, in place of the label, the icon and the chevron', async () => {
+    const { trigger } = await given();
+    expect([...trigger.children].map((child) => `${child.localName} ${child.getAttribute('name')}`)).toEqual(['slot trigger']);
+  });
+
+  it('names the button by the label when there is one, and by what it holds when there is none', async () => {
+    const { host, trigger } = await given();
+    const names = [trigger.getAttribute('aria-label')];
+    Object.assign(host, { label: 'Account' });
+    await rendered();
+    expect([...names, trigger.getAttribute('aria-label')]).toEqual([null, 'Account']);
+  });
+
+  it('draws a plain button without the frame, the fill and the padding of a button', async () => {
+    const { trigger } = await given({ variant: 'plain' });
+    expect([...trigger.classList]).toEqual(['cf-button', 'cf-dropdown-menu__trigger--plain']);
+  });
+
+  it('shows what the page gives above the list, and nothing there without it', async () => {
+    const { host, trigger } = await given({ open: true });
+    const header = inside(host, '[part="header"]');
+    const list = inside(host, '[role="menu"]');
+    expect([header.firstElementChild?.getAttribute('name'), header.nextElementSibling === list, list.id]).toEqual([
+      'header',
+      true,
+      trigger.getAttribute('aria-controls'),
+    ]);
+    host.querySelector('[slot="header"]')?.remove();
+    await rendered();
+    expect(allInside(host, '[part="header"]')).toEqual([]);
+  });
+});
+
 checkContract(import.meta.dirname, samples, {
   classes: [
     'cf-dropdown-menu--above',

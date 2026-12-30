@@ -1,16 +1,16 @@
-// The menus in each engine: the button with its icon, the menu of a narrow header, the user menu and the menu of a right click.
+// The menus in each engine: the button with its icon, the menu of a narrow header, a menu that a name opens and the menu of a right click.
 import type { Browser, Page } from 'playwright';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { ENGINE_NAMES, launch } from './engines.ts';
 import { openLibraryPage, readPrefix, registerLibrary } from './open-library.ts';
 
 const prefix = readPrefix();
-const [MENU, USER, CONTEXT] = ['dropdown-menu', 'user-menu', 'context-menu'].map((name) => `${prefix}-${name}`);
+const [MENU, CONTEXT] = ['dropdown-menu', 'context-menu'].map((name) => `${prefix}-${name}`);
 const BODY = `<div style="padding:200px">
   <${MENU} id="plain" label="Export" icon-start="download"></${MENU}>
   <${MENU} id="narrow" icon-start="menu" align="end"></${MENU}>
   <${MENU} id="dots" show="icon" label="Actions for the project"></${MENU}>
-  <${USER} id="user" name="Jordan Rivera"></${USER}>
+  <${MENU} id="user" variant="plain" align="end"><span slot="trigger">Jordan Rivera</span><p slot="header">Records team</p></${MENU}>
   <${CONTEXT} id="context"><p id="row" data-context="row-1">A row</p></${CONTEXT}>
 </div>`;
 
@@ -25,7 +25,7 @@ describe.each(ENGINE_NAMES)('the menus in %s', (engine) => {
   beforeEach(async () => {
     page = await openLibraryPage(browser, BODY);
     await page.evaluate(() => {
-      for (const menu of document.querySelectorAll('[id]:not(p, #user)')) {
+      for (const menu of document.querySelectorAll('[id]:not(p)')) {
         Object.assign(menu, {
           items: [
             { label: 'First', value: 'first' },
@@ -37,7 +37,7 @@ describe.each(ENGINE_NAMES)('the menus in %s', (engine) => {
         document.body.dataset['chosen'] = `${(event.target as Element).id}: ${(event as CustomEvent<{ value: string }>).detail.value}`;
       });
     });
-    await registerLibrary(page, [MENU, USER, CONTEXT].map(String));
+    await registerLibrary(page, [MENU, CONTEXT].map(String));
     return () => page.close();
   });
   afterAll(() => browser.close());
@@ -50,7 +50,7 @@ describe.each(ENGINE_NAMES)('the menus in %s', (engine) => {
     await expect.poll(() => page.locator(`#${id} [role="menuitem"]:focus`).count()).toBe(1);
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
-    await expect.poll(() => said(page)).toBe(`${id}: ${id === 'user' ? 'sign-out' : 'second'}`);
+    await expect.poll(() => said(page)).toBe(`${id}: second`);
     await expect.poll(() => menu.isVisible()).toBe(false);
     expect(await page.locator(`#${id} [part="trigger"]:focus`).count()).toBe(1);
   });

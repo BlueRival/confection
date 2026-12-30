@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (282)
+## Components and layouts (281)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -261,7 +261,6 @@ each spec file.
 | navigation/side-navigation                   | [elements/components/navigation/side-navigation.md](elements/components/navigation/side-navigation.md)                                     |
 | navigation/stepper                           | [elements/components/navigation/stepper.md](elements/components/navigation/stepper.md)                                                     |
 | navigation/tabs                              | [elements/components/navigation/tabs.md](elements/components/navigation/tabs.md)                                                           |
-| navigation/user-menu                         | [elements/components/navigation/user-menu.md](elements/components/navigation/user-menu.md)                                                 |
 | overlays/confirmation-dialog                 | [elements/components/overlays/confirmation-dialog.md](elements/components/overlays/confirmation-dialog.md)                                 |
 | overlays/drawer                              | [elements/components/overlays/drawer.md](elements/components/overlays/drawer.md)                                                           |
 | overlays/hover-card                          | [elements/components/overlays/hover-card.md](elements/components/overlays/hover-card.md)                                                   |

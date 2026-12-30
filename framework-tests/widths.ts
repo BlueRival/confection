@@ -19,6 +19,7 @@ const HAD_A_FAULT: Readonly<Record<string, string>> = {
   'card-collection': 'the cards and the search field ran off the window at 320',
   'column-chooser': 'the open panel ran off the side of the window at 320',
   'cover-page': 'a long word of the title ran off the page at 320 in most fonts',
+  'dropdown-menu': 'a menu open at load ran off the start side of the window at every width',
   'date-picker': 'the open calendar ran off the window at 320',
   'date-range-picker': 'the open calendar ran off the window at 320',
   'detail-page': 'the cards of the sections touched at every width',
@@ -26,7 +27,6 @@ const HAD_A_FAULT: Readonly<Record<string, string>> = {
   'hover-card': 'a card with a stack in it was a few pixels wide and its text ran off it at every width',
   'keyboard-key': 'the keys of two lines touched at every width in a wide font',
   tooltip: 'a bubble open at load kept the place it was given for another font or another width',
-  'user-menu': 'a menu open at load ran off the start side of the window at every width',
 };
 
 /** The samples of the elements that have had a fault. An element on the list that has no sample is an error, so a renamed element is noticed. */

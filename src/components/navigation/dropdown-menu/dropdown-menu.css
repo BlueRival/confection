@@ -16,6 +16,37 @@
     block-size: 2em;
   }
 
+  /* A plain trigger: the content that the page gives is all that shows. It keeps the focus ring and the corners of a button. */
+  .cf-button.cf-dropdown-menu__trigger--plain {
+    --_button-background: transparent;
+    --_button-background-end: transparent;
+    --_button-background-hover: var(--cf-color-state-hover);
+    --_button-background-pressed: var(--cf-color-state-pressed);
+    --_button-border: transparent;
+    --_button-text: inherit;
+
+    min-inline-size: 0;
+    min-block-size: 0;
+    padding: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: start;
+  }
+
+  /* The menu with content of the page above its items. */
+  .cf-dropdown-menu__panel {
+    max-inline-size: 100%;
+    padding-block-start: 0;
+  }
+
+  .cf-dropdown-menu__header {
+    margin-block-end: var(--cf-space-050);
+    padding: var(--cf-space-200);
+    border-block-end: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+    color: var(--cf-color-text-primary);
+    text-align: start;
+  }
+
   .cf-dropdown-menu--open .cf-dropdown-menu__chevron {
     transform: rotate(0.5turn);
   }

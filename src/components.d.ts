@@ -3984,6 +3984,9 @@ export namespace Components {
      * submenu. `divider: true` draws a line above the item.
      * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
      * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
+     * What opens the menu can be anything: an element with `slot="trigger"` takes the place of the label, the icon and the chevron inside the button, such as an
+     * avatar and a name. `variant="plain"` then takes the frame, the fill and the padding of a button away, so the element is all that shows. An element with
+     * `slot="header"` shows above the items, such as the name and the account of the person who is signed in.
      * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has
      * no value.
      */
@@ -4027,10 +4030,10 @@ export namespace Components {
          */
         "size": Size;
         /**
-          * The look of the button that opens the menu: primary, secondary, or tertiary.
+          * The look of the button that opens the menu: primary, secondary, tertiary, or plain. Plain has no frame, fill or padding: for content of the `trigger` slot that brings its own look.
           * @default 'secondary'
          */
-        "variant": MenuButtonVariant;
+        "variant": MenuButtonVariant | 'plain';
     }
     /**
      * A chart drawn with Apache ECharts for large zoomable data, flows (Sankey), calendar heatmaps, and graphs. The
@@ -10814,62 +10817,6 @@ export namespace Components {
         "variant": 'default' | 'plain' | 'spaced';
     }
     /**
-     * The account button of the app header. It opens a menu with the name and account of the signed-in person and their
-     * account actions. It extends `cf-dropdown-menu` and follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
-     * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`. "Sign out" is `sign-out`.
-     */
-    interface CfUserMenu {
-        /**
-          * The account of the signed-in person, shown under the name in the menu.
-          * @default ''
-         */
-        "account": string;
-        /**
-          * The edge of the trigger that the menu lines up with: start or end.
-          * @default 'end'
-         */
-        "align": MenuAlign;
-        /**
-          * Hides the name beside the avatar. The name stays as the accessible name.
-          * @default false
-         */
-        "avatarOnly": boolean;
-        /**
-          * Turns the menu off: it cannot be used and the keyboard skips it.
-          * @default false
-         */
-        "disabled": boolean;
-        /**
-          * The entries to show, as a list.
-          * @default [   { label: 'settings', value: 'settings' },   { label: 'signOut', value: 'sign-out', divider: true }, ]
-         */
-        "items": DropdownMenuItem[];
-        /**
-          * The text of the button that opens the menu. Without it, the text `actions` of the language of the page: "Actions" in English.
-         */
-        "label"?: string;
-        /**
-          * The name of the signed-in person. The initials and the identity block come from it.
-          * @default ''
-         */
-        "name": string;
-        /**
-          * Whether the menu is open.
-          * @default false
-         */
-        "open": boolean;
-        /**
-          * The size of the button that opens the menu: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * The look of the button that opens the menu: primary, secondary, or tertiary.
-          * @default 'tertiary'
-         */
-        "variant": MenuButtonVariant;
-    }
-    /**
      * A chart that shows how a starting value changes to an ending value through increases and decreases. `data` is
      * [{ label, value, total }]. An item with `total: true` is a total drawn from zero (its `value` is the level, and when
      * it is left out the running total is used). Every other item is a change that is added to the running total.
@@ -11270,10 +11217,6 @@ export interface CfTreeViewCustomEvent<T> extends CustomEvent<T> {
 export interface CfTreemapCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfTreemapElement;
-}
-export interface CfUserMenuCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfUserMenuElement;
 }
 export interface CfWaterfallChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -12625,6 +12568,9 @@ declare global {
      * submenu. `divider: true` draws a line above the item.
      * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
      * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
+     * What opens the menu can be anything: an element with `slot="trigger"` takes the place of the label, the icon and the chevron inside the button, such as an
+     * avatar and a name. `variant="plain"` then takes the frame, the fill and the padding of a button away, so the element is all that shows. An element with
+     * `slot="header"` shows above the items, such as the name and the account of the person who is signed in.
      * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has
      * no value.
      */
@@ -15112,28 +15058,6 @@ declare global {
         prototype: HTMLCfUnorderedListElement;
         new (): HTMLCfUnorderedListElement;
     };
-    interface HTMLCfUserMenuElementEventMap {
-        "cf-select": MenuChoice;
-    }
-    /**
-     * The account button of the app header. It opens a menu with the name and account of the signed-in person and their
-     * account actions. It extends `cf-dropdown-menu` and follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
-     * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`. "Sign out" is `sign-out`.
-     */
-    interface HTMLCfUserMenuElement extends Components.CfUserMenu, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfUserMenuElementEventMap>(type: K, listener: (this: HTMLCfUserMenuElement, ev: CfUserMenuCustomEvent<HTMLCfUserMenuElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfUserMenuElementEventMap>(type: K, listener: (this: HTMLCfUserMenuElement, ev: CfUserMenuCustomEvent<HTMLCfUserMenuElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfUserMenuElement: {
-        prototype: HTMLCfUserMenuElement;
-        new (): HTMLCfUserMenuElement;
-    };
     interface HTMLCfWaterfallChartElementEventMap {
         "cf-point-focus": {
     index: number;
@@ -15383,7 +15307,6 @@ declare global {
         "cf-tree-view": HTMLCfTreeViewElement;
         "cf-treemap": HTMLCfTreemapElement;
         "cf-unordered-list": HTMLCfUnorderedListElement;
-        "cf-user-menu": HTMLCfUserMenuElement;
         "cf-waterfall-chart": HTMLCfWaterfallChartElement;
     }
 }
@@ -19286,6 +19209,9 @@ declare namespace LocalJSX {
      * submenu. `divider: true` draws a line above the item.
      * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
      * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
+     * What opens the menu can be anything: an element with `slot="trigger"` takes the place of the label, the icon and the chevron inside the button, such as an
+     * avatar and a name. `variant="plain"` then takes the frame, the fill and the padding of a button away, so the element is all that shows. An element with
+     * `slot="header"` shows above the items, such as the name and the account of the person who is signed in.
      * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has
      * no value.
      */
@@ -19333,10 +19259,10 @@ declare namespace LocalJSX {
          */
         "size"?: Size;
         /**
-          * The look of the button that opens the menu: primary, secondary, or tertiary.
+          * The look of the button that opens the menu: primary, secondary, tertiary, or plain. Plain has no frame, fill or padding: for content of the `trigger` slot that brings its own look.
           * @default 'secondary'
          */
-        "variant"?: MenuButtonVariant;
+        "variant"?: MenuButtonVariant | 'plain';
     }
     /**
      * A chart drawn with Apache ECharts for large zoomable data, flows (Sankey), calendar heatmaps, and graphs. The
@@ -26282,66 +26208,6 @@ declare namespace LocalJSX {
         "variant"?: 'default' | 'plain' | 'spaced';
     }
     /**
-     * The account button of the app header. It opens a menu with the name and account of the signed-in person and their
-     * account actions. It extends `cf-dropdown-menu` and follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
-     * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`. "Sign out" is `sign-out`.
-     */
-    interface CfUserMenu {
-        /**
-          * The account of the signed-in person, shown under the name in the menu.
-          * @default ''
-         */
-        "account"?: string;
-        /**
-          * The edge of the trigger that the menu lines up with: start or end.
-          * @default 'end'
-         */
-        "align"?: MenuAlign;
-        /**
-          * Hides the name beside the avatar. The name stays as the accessible name.
-          * @default false
-         */
-        "avatarOnly"?: boolean;
-        /**
-          * Turns the menu off: it cannot be used and the keyboard skips it.
-          * @default false
-         */
-        "disabled"?: boolean;
-        /**
-          * The entries to show, as a list.
-          * @default [   { label: 'settings', value: 'settings' },   { label: 'signOut', value: 'sign-out', divider: true }, ]
-         */
-        "items"?: DropdownMenuItem[];
-        /**
-          * The text of the button that opens the menu. Without it, the text `actions` of the language of the page: "Actions" in English.
-         */
-        "label"?: string;
-        /**
-          * The name of the signed-in person. The initials and the identity block come from it.
-          * @default ''
-         */
-        "name"?: string;
-        /**
-          * When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. `detail.checked` says whether an item with a `type` is now checked.
-         */
-        "onCf-select"?: (event: CfUserMenuCustomEvent<MenuChoice>) => void;
-        /**
-          * Whether the menu is open.
-          * @default false
-         */
-        "open"?: boolean;
-        /**
-          * The size of the button that opens the menu: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * The look of the button that opens the menu: primary, secondary, or tertiary.
-          * @default 'tertiary'
-         */
-        "variant"?: MenuButtonVariant;
-    }
-    /**
      * A chart that shows how a starting value changes to an ending value through increases and decreases. `data` is
      * [{ label, value, total }]. An item with `total: true` is a total drawn from zero (its `value` is the level, and when
      * it is left out the running total is used). Every other item is a change that is added to the running total.
@@ -27121,7 +26987,7 @@ declare namespace LocalJSX {
     interface CfDropdownMenuAttributes {
         "label": string;
         "open": boolean;
-        "variant": MenuButtonVariant;
+        "variant": MenuButtonVariant | 'plain';
         "size": Size;
         "align": MenuAlign;
         "disabled": boolean;
@@ -28409,17 +28275,6 @@ declare namespace LocalJSX {
         "nested": boolean;
         "markers": string;
     }
-    interface CfUserMenuAttributes {
-        "label": string;
-        "open": boolean;
-        "size": Size;
-        "disabled": boolean;
-        "align": MenuAlign;
-        "variant": MenuButtonVariant;
-        "name": string;
-        "account": string;
-        "avatarOnly": boolean;
-    }
     interface CfWaterfallChartAttributes {
         "skeletonActive": boolean;
         "label": string;
@@ -28652,7 +28507,6 @@ declare namespace LocalJSX {
         "cf-tree-view": Omit<CfTreeView, keyof CfTreeViewAttributes> & { [K in keyof CfTreeView & keyof CfTreeViewAttributes]?: CfTreeView[K] } & { [K in keyof CfTreeView & keyof CfTreeViewAttributes as `attr:${K}`]?: CfTreeViewAttributes[K] } & { [K in keyof CfTreeView & keyof CfTreeViewAttributes as `prop:${K}`]?: CfTreeView[K] };
         "cf-treemap": Omit<CfTreemap, keyof CfTreemapAttributes> & { [K in keyof CfTreemap & keyof CfTreemapAttributes]?: CfTreemap[K] } & { [K in keyof CfTreemap & keyof CfTreemapAttributes as `attr:${K}`]?: CfTreemapAttributes[K] } & { [K in keyof CfTreemap & keyof CfTreemapAttributes as `prop:${K}`]?: CfTreemap[K] };
         "cf-unordered-list": Omit<CfUnorderedList, keyof CfUnorderedListAttributes> & { [K in keyof CfUnorderedList & keyof CfUnorderedListAttributes]?: CfUnorderedList[K] } & { [K in keyof CfUnorderedList & keyof CfUnorderedListAttributes as `attr:${K}`]?: CfUnorderedListAttributes[K] } & { [K in keyof CfUnorderedList & keyof CfUnorderedListAttributes as `prop:${K}`]?: CfUnorderedList[K] };
-        "cf-user-menu": Omit<CfUserMenu, keyof CfUserMenuAttributes> & { [K in keyof CfUserMenu & keyof CfUserMenuAttributes]?: CfUserMenu[K] } & { [K in keyof CfUserMenu & keyof CfUserMenuAttributes as `attr:${K}`]?: CfUserMenuAttributes[K] } & { [K in keyof CfUserMenu & keyof CfUserMenuAttributes as `prop:${K}`]?: CfUserMenu[K] };
         "cf-waterfall-chart": Omit<CfWaterfallChart, keyof CfWaterfallChartAttributes> & { [K in keyof CfWaterfallChart & keyof CfWaterfallChartAttributes]?: CfWaterfallChart[K] } & { [K in keyof CfWaterfallChart & keyof CfWaterfallChartAttributes as `attr:${K}`]?: CfWaterfallChartAttributes[K] } & { [K in keyof CfWaterfallChart & keyof CfWaterfallChartAttributes as `prop:${K}`]?: CfWaterfallChart[K] };
     }
 }
@@ -29227,6 +29081,9 @@ declare module "@stencil/core" {
              * submenu. `divider: true` draws a line above the item.
              * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
              * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
+             * What opens the menu can be anything: an element with `slot="trigger"` takes the place of the label, the icon and the chevron inside the button, such as an
+             * avatar and a name. `variant="plain"` then takes the frame, the fill and the padding of a button away, so the element is all that shows. An element with
+             * `slot="header"` shows above the items, such as the name and the account of the person who is signed in.
              * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has
              * no value.
              */
@@ -30289,12 +30146,6 @@ declare module "@stencil/core" {
              * element that is not a list.
              */
             "cf-unordered-list": LocalJSX.IntrinsicElements["cf-unordered-list"] & JSXBase.HTMLAttributes<HTMLCfUnorderedListElement>;
-            /**
-             * The account button of the app header. It opens a menu with the name and account of the signed-in person and their
-             * account actions. It extends `cf-dropdown-menu` and follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
-             * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`. "Sign out" is `sign-out`.
-             */
-            "cf-user-menu": LocalJSX.IntrinsicElements["cf-user-menu"] & JSXBase.HTMLAttributes<HTMLCfUserMenuElement>;
             /**
              * A chart that shows how a starting value changes to an ending value through increases and decreases. `data` is
              * [{ label, value, total }]. An item with `total: true` is a total drawn from zero (its `value` is the level, and when

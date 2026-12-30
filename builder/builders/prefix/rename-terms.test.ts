@@ -6,7 +6,7 @@ const TERMS = { tenant: 'service area' };
 describe('renameTerms', () => {
   it.each([
     ['the element of a class', '.cf-app-header__account {', '.cf-app-header__service_area {'],
-    ['the class of the user menu', 'cf-user-menu__identity-account', 'cf-user-menu__identity-service-area'],
+    ['a class with the word after a hyphen', 'cf-menu__identity-account', 'cf-menu__identity-service-area'],
     ['the class of the email header', 'class="account-name"', 'class="service-area-name"'],
     ['a setting with a longer name', "@Prop() accountName = '';", "@Prop() serviceAreaName = '';"],
     ['a setting where it is declared', "@Prop() account = '';", "@Prop() serviceArea = '';"],
