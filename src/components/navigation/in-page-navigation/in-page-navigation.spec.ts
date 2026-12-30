@@ -101,7 +101,7 @@ describe('in-page-navigation', () => {
   it('goes to the section of a clicked link, puts the focus on it, sets the address, and tells the page once', async () => {
     const { host, headings } = await page();
     const scrolled = vi.spyOn(present(headings[2]), 'scrollIntoView').mockImplementation(() => {});
-    const changes = heard(host, 'cf-section-change');
+    const changes = heard(host, 'cf-change');
     const link = present(allInside(host, 'a')[2]);
     const first = await click(link);
     expect(first.defaultPrevented).toBe(true);
@@ -122,14 +122,14 @@ describe('in-page-navigation', () => {
 
   it('leaves a link alone when the page has no such section', async () => {
     const host = await mountElement<NavHost>('cf-in-page-navigation', { items: [{ id: 'nowhere', label: 'Nowhere' }] });
-    const changes = heard(host, 'cf-section-change');
+    const changes = heard(host, 'cf-change');
     const clicked = await click(inside(host, 'a'));
     expect([clicked.defaultPrevented, host.current, changes.length]).toEqual([false, '', 0]);
   });
 
   it('marks the first listed section that is in view, and tells the page once for each change', async () => {
     const { host } = await page();
-    const changes = heard(host, 'cf-section-change');
+    const changes = heard(host, 'cf-change');
     latest().see(['three', 'two']);
     await send(host, new Event('x'));
     expect(host.current).toBe('two');

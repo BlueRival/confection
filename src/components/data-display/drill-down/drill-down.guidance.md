@@ -13,7 +13,7 @@
 
 ## Content rules
 
-1. Each level is a block between the tags with its id in `data-level` and its title in `data-title`. A level that is loaded later has no block: the page adds it when it hears `cf-drill-open`.
+1. Each level is a block between the tags with its id in `data-level` and its title in `data-title`. A level that is loaded later has no block: the page adds it when it hears `cf-open`.
 2. A row link names the entity: "Harbor Supply Company". It never says "View" or "Details".
 3. A stat block link is the stat block label: "Projects over budget". The figure is read with the label.
 4. The destination title is the name of the entity or the condition: "Harbor Supply Company", "Projects over budget".

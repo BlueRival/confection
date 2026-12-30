@@ -185,12 +185,12 @@ export const shipmentList = () => {
       change({ ...asked, page: 1 });
     }
   };
-  ['input', 'change', 'cf-filters-change'].forEach((name) => filters.addEventListener(name, () => queueMicrotask(read)));
+  ['cf-input', 'cf-change'].forEach((name) => filters.addEventListener(name, () => queueMicrotask(read)));
   table.addEventListener('cf-sort', ({ detail }) =>
     change({ key: detail.key ?? detail.sortKey, direction: detail.direction ?? detail.sortDirection, page: 1 }),
   );
-  table.addEventListener('cf-selection-change', ({ detail }) => (table.selectedIds = detail.ids));
-  pages.addEventListener('cf-page-change', ({ detail }) => change({ page: detail.page ?? detail }));
+  table.addEventListener('cf-change', ({ target, detail }) => target === table && (table.selectedIds = detail.ids));
+  pages.addEventListener('cf-change', ({ detail }) => change({ page: detail.page }));
   const bulk = bulkActions(table);
   bulk.slot = 'bulk-actions';
   table.append(bulk);

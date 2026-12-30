@@ -1,9 +1,10 @@
 // The main sections of an application as a bar at the bottom edge of a narrow window, within reach of the thumb.
-import { Component, Prop, h, getElement } from '@stencil/core';
+import { Component, Element, Prop, h, getElement } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon/icon';
 import type { BottomNavigationItem } from './bottom-navigation.types';
 import { textOf } from '../../../shared/language/language';
+import { CfInteractive } from '../../../shared/interactive';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { items: [] as BottomNavigationItem[] };
@@ -24,7 +25,9 @@ const DEFAULTS = { items: [] as BottomNavigationItem[] };
   styleUrls: ['../../../shared/shadow-base.css', 'bottom-navigation.css', 'bottom-navigation.host.css'],
   shadow: true,
 })
-export class CfBottomNavigation {
+export class CfBottomNavigation extends CfInteractive {
+  @Element() host!: HTMLElement;
+
   /** The sections to show, as a list. */
   @Prop({ mutable: true }) items: BottomNavigationItem[] = [];
   /** The accessible name of the navigation. Without it, the text `main` of the language of the page: "Main" in English. */

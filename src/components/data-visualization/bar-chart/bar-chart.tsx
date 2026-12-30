@@ -18,7 +18,6 @@ import type { BarDrawing, BarFocus, BarGroup, BarPart, BarPlot, BarSeries } from
  * [{ label, values: { [key]: number } }], and its bars are side by side, or in one stack with `stacked`. A label that is a day, such as 2026-10-01, is written
  * as a date.
  *
- * @fires cf-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value, values }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The list of series.
  * @part plot - The focusable plot area.

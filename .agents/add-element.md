@@ -18,8 +18,15 @@ The groups are `EXAMPLE_GROUPS` in `spec-support/sample.ts`; the menu of the com
 3. Write the tests first and see them fail: about ten, in the order of `ELEMENTS.md`. What every element has in common is checked by
    `spec-support/contract.ts` and is not written again.
 4. Take every font, color, corner and line from tokens. A component never holds such a value itself, and fits every brand without its own styling.
-5. Add the entry, `elements/components/<group>/<name>.md` for a component (copy the form of an entry beside it),
+5. Give it the events that a page needs, and no event of its own for what a shared one says:
+   - A component that a person can press or move the focus to extends `CfInteractive` (`src/shared/interactive.tsx`), and a field extends `CfField`.
+     They send the common events.
+   - `cf-change` says that something changed, `cf-open` and `cf-close` that it opened and closed. Another name is for something that these do not say.
+   - The comment above each `@Event` says when it is sent and what `detail` holds. The component library shows it.
+   - `src/shared/event-delivery.ts` decides where an event ends. A component at which the events from inside it end has `get stopsEvents()` and the
+     line `@stopsEvents` in its comment.
+6. Add the entry, `elements/components/<group>/<name>.md` for a component (copy the form of an entry beside it),
    and its line in the table of `ELEMENTS.md`, in the same commit as the folder.
    `spec-support/elements.test.ts` fails when an element has no entry or no spec file.
-6. Run `npm run test:elements -- <folder>` while you work, then `npm run -s check` and `npm test`.
-7. Run `npm run -s sizes:write`, commit, and open the pull request with `change_scope: minor` and a change log entry that names the element.
+7. Run `npm run test:elements -- <folder>` while you work, then `npm run -s check` and `npm test`.
+8. Run `npm run -s sizes:write`, commit, and open the pull request with `change_scope: minor` and a change log entry that names the element.

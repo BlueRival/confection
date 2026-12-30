@@ -17,7 +17,6 @@ import type { TextKey } from '../../../shared/language/english';
  * oldest period first. A period that ended higher has a hollow body, and one that ended lower has a filled body. A period
  * without all four values has no candle and reads "No data".
  *
- * @fires cf-point-focus - When a candle becomes the active reading, by pointer or keyboard. detail: { index, label, open, high, low, close }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The key to the bodies of the candles.
  * @part plot - The focusable plot area.

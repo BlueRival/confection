@@ -163,7 +163,7 @@ function areaOf(path: string): number {
 describe('region-map', () => {
   it('opens the map of a region with Enter, tells the page, and leads back with the focus on the map', async () => {
     const host = await mountElement('cf-region-map', SETTINGS);
-    const opened = heard(host, 'cf-region-open');
+    const opened = heard(host, 'cf-open');
     const plot = inside(host, '[part="plot"]');
     await press(plot, 'ArrowRight');
     expect(live(host)).toBe('Alpha: 10');
@@ -179,7 +179,7 @@ describe('region-map', () => {
 
   it('opens a region with a click, and stays when the page has no map of it', async () => {
     const host = await mountElement('cf-region-map', SETTINGS);
-    const opened = heard(host, 'cf-region-open');
+    const opened = heard(host, 'cf-open');
     allInside(host, '[part~="region"]')[1]?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     await rendered();
     expect([names(host), opened]).toEqual([['Alpha', 'Beta'], [{ id: 'B', name: 'Beta' }]]);

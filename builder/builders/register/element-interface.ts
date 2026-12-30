@@ -11,7 +11,15 @@ export function elementInterface(source: string): string {
   return source.replace(ELEMENT, 'interface $1 extends Omit<Components.$2, keyof HTMLElement>, HTMLElement {}');
 }
 
+// The type of the events of one component, up to its first member, with the space before that member.
+const EVENT_TYPE = /(export interface \w+CustomEvent<T> extends CustomEvent<T> \{)(\s+)detail: T;/g;
+
 /** The types of all tags, with elements that are HTML elements. */
 export function globalElementInterfaces(source: string): string {
-  return source.replace(GLOBAL_ELEMENT, '$1Omit<Components.$2, keyof HTMLStencilElement>, HTMLStencilElement {');
+  return source
+    .replace(GLOBAL_ELEMENT, '$1Omit<Components.$2, keyof HTMLStencilElement>, HTMLStencilElement {')
+    .replace(
+      EVENT_TYPE,
+      '$1$2/** The smallest component that the person used, which can be deep inside `target`. */$2readonly source: HTMLElement;$2detail: T;',
+    );
 }

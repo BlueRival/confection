@@ -16,9 +16,7 @@ const stopClick = (event: Event): void => event.stopPropagation();
  * Each entry of `items` is an entry of the dropdown menu: `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`.
  *
  * @slot - The text of the main part. It takes the place of `label`.
- * @fires click - Native click on the main part. Not fired while disabled or loading, or with `menuOnly`. Clicks on the arrow and in the menu do not
  *   reach the host.
- * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
  * @part container - The wrapper that the menu is positioned against.
  * @part main - The main part. With `menuOnly` it opens the menu.
  * @part toggle - The arrow that opens the menu. Not drawn with `menuOnly`.

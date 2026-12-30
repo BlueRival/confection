@@ -23,7 +23,6 @@ const DEFAULT_LIST: MatrixStatus[] = [...DEFAULT_STATUSES];
  * `statuses` is [{ key, label, short, tone, shape }]; the default is Implemented, Partly implemented, Not implemented,
  * and Not applicable. Each status has a color and its own shape, and the cell shows its name when the column is wide enough.
  *
- * @fires cf-point-focus - When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, status, note }.
  * @part figure - The figure that holds the key, the plot, the summary, and the data table.
  * @part legend - The key of the statuses.
  * @part plot - The focusable grid.

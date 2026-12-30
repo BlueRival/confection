@@ -26,6 +26,7 @@
 import { Method, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { mutationObserver } from './observers';
+import { CfInteractive } from './interactive';
 
 const CAPABLE = Symbol.for('design-system.skeleton');
 const SHADOW_ROOT = 11;
@@ -141,8 +142,7 @@ function refresh(): void {
 // keeps the frame of its loaded form (its title, its header, the padding and the borders of its rows) draws it in
 // renderSkeleton(rows), with the shapes of its content inside that frame. The root element of that drawing has
 // `part="skeleton"`, `aria-hidden="true"`, and `inert`, and each row of shapes has the attribute `data-skeleton-row`.
-export abstract class CfSkeletonElement {
-  abstract host: HTMLElement;
+export abstract class CfSkeletonElement extends CfInteractive {
   // What a subclass may declare as a setting: the rows of its list.
   declare skeletonRows?: number;
 

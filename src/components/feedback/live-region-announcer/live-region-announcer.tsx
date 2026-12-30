@@ -24,7 +24,6 @@ const sleep = (ms: number): Promise<void> =>
  * Announces short messages to screen readers through two visually hidden live regions. Place one on the page, near the
  * end of the body, or call the `announce` function of `live-region-announcer.helpers` and the first call places it.
  *
- * @fires cf-announce - When a message is written to a region. `detail.message` and `detail.politeness`.
  * @part polite - The region with `role="status"` and `aria-live="polite"`.
  * @part assertive - The region with `role="alert"` and `aria-live="assertive"`.
  */

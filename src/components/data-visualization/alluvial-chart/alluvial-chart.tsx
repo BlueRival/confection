@@ -40,7 +40,6 @@ const colorOf = ({ slot }: AlluvialNode): string => `cf-alluvial-chart__mark--${
  * known as a Sankey diagram. `data` is a list of flows, [{ from, to, value }]. The stage of each item follows from the flows. For items that are in several
  * stages, each flow has the number of the `stage` it starts in, from 1.
  *
- * @fires cf-point-focus - When a flow becomes the active reading, by pointer or keyboard. detail: { index, from, to, value, share }.
  * @part figure - The figure that holds the plot, the summary, and the data table.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.

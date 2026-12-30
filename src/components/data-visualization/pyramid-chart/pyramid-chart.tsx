@@ -13,7 +13,6 @@ import type { TextKey } from '../../../shared/language/english';
  * A chart that shows the levels of an order as a pyramid, with the top level first. The area of each level follows its value. `data` is
  * [{ label, value }]. A level without a value has no shape and reads "No data".
  *
- * @fires cf-point-focus - When a level becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
  * @part figure - The figure that holds the plot, the summary, and the data table.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.

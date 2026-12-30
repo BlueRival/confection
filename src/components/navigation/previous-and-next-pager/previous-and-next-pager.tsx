@@ -3,6 +3,7 @@
 import { Component, Element, Prop, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import { textOf } from '../../../shared/language/language';
+import { CfInteractive } from '../../../shared/interactive';
 
 const ICONS = 'cf-previous-and-next-pager__icon';
 
@@ -28,7 +29,7 @@ const ICONS = 'cf-previous-and-next-pager__icon';
   ],
   shadow: true,
 })
-export class CfPreviousAndNextPager {
+export class CfPreviousAndNextPager extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The title of the previous page. With no title the previous link is not drawn. */

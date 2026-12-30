@@ -7,6 +7,8 @@
 // The class takes the place of HTMLElement in the code of the components. So it says of every element of the page that it is an instance, as HTMLElement
 // does. The classes of the components inherit the function and answer for themselves.
 
+import { replaceOnce } from './runtime-edit.ts';
+
 const BASE = 'var H = win.HTMLElement || class {\n};';
 const KEEPING_BASE = `var earlyValues = new WeakMap();
 var NativeElement = win.HTMLElement || class {};
@@ -26,13 +28,6 @@ const CONNECTED = 'registerHost(this, cmpMeta);\n      },\n      connectedCallba
 const GIVE_BACK = `
         for (const [name, value] of earlyValues.get(this) ?? []) if (cmpMeta.$members$?.[name]?.[0] & 31) this[name] = value;
         earlyValues.delete(this);`;
-
-function replaceOnce(text: string, part: string, by: string): string {
-  if (text.split(part).length !== 2) {
-    throw new Error(`The runtime of Stencil has changed. This part is expected in it once:\n${part}`);
-  }
-  return text.replace(part, () => by);
-}
 
 /** The runtime of Stencil, with the values kept that an element had before it became a component. */
 export const keepEarlyValues = (runtime: string): string => replaceOnce(replaceOnce(runtime, BASE, KEEPING_BASE), CONNECTED, CONNECTED + GIVE_BACK);

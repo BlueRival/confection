@@ -16,7 +16,7 @@ map.maps = { world: await load('world') };
 map.data = [{ id: 'US', value: 9800 }];
 
 // Load the map of a country when a person chooses it.
-map.addEventListener('cf-region-open', async ({ detail }) => {
+map.addEventListener('cf-open', async ({ detail }) => {
   map.maps = { ...map.maps, [detail.id]: await load(detail.id.toLowerCase()) };
   map.place = detail.id;
 });

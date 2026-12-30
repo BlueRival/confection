@@ -10,7 +10,6 @@ import { SplitHandle } from '../../../shared/split-handle/split-handle';
  *
  * @slot start - The first pane: at the left in a left to right language, or at the top.
  * @slot end - The second pane.
- * @fires cf-resize - The user moved the handle. The detail holds `size`, in percent.
  * @part base - The space that the panes share.
  * @part start - The first pane.
  * @part divider - The handle.

@@ -67,7 +67,7 @@ describe('column-chooser', () => {
 
   it('hides and shows a column, and tells the page the hidden and the shown keys once', async () => {
     const { host, boxes } = await chooser({ open: true, hidden: ['cost'] });
-    const changes = heard(host, 'cf-columns-change');
+    const changes = heard(host, 'cf-change');
     expect(boxes().map((box) => box.checked)).toEqual([true, true, true, false]);
     await click(present(boxes()[1]));
     expect(hiddenOf(host)).toEqual(['cost', 'owner']);
@@ -102,7 +102,7 @@ describe('column-chooser', () => {
 
   it('says how many columns are shown, and resets to the default only when it differs', async () => {
     const { host, boxes } = await chooser({ open: true, hidden: ['cost'], defaultHidden: ['region'] });
-    const changes = heard(host, 'cf-columns-change');
+    const changes = heard(host, 'cf-change');
     expect(textsOf(host, '[role="status"]')).toEqual(['3 of 4 columns shown']);
     await click(present(boxes()[1]));
     expect(textsOf(host, '[role="status"]')).toEqual(['2 of 4 columns shown']);

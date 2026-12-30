@@ -51,7 +51,6 @@ import type { TextKey } from '../../../shared/language/english';
  * is a bar with its name inside, from the period of its start to the period of its end. Bars that do not overlap share a row of their
  * lane. Each bar shows the `status` of its task (`planned`, `in-progress` or `done`) as a shape, the bar style, and a word.
  *
- * @fires cf-point-focus - When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The legend of the phases.
  * @part plot - The focusable plot area.

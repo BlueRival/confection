@@ -54,6 +54,12 @@ function connect(sample: Element, { from, on, does, to }: SampleAction): void {
   });
 }
 
+// The components in a sample that stand in no other one. The events of a sample end at them (src/shared/event-delivery.ts).
+function outermost(sample: Element): readonly Element[] {
+  const tags = [sample, ...sample.querySelectorAll('*')].filter(({ localName }) => localName.includes('-'));
+  return tags.filter((one) => !tags.some((other) => other !== one && other.contains(one)));
+}
+
 /** The element of a story. */
 export function showSample(args: Args, context: StoryContext): Element {
   const { tag, settings, html, inner, actions = [] } = readSample({ ...context, args });
@@ -66,7 +72,7 @@ export function showSample(args: Args, context: StoryContext): Element {
     set(element, settings);
   }
   for (const event of context.parameters.confection?.events ?? []) {
-    element.addEventListener(event, action(event));
+    outermost(element).forEach((one) => one.addEventListener(event, action(event)));
   }
   actions.forEach((one) => connect(element, one));
   keepPage(element);

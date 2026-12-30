@@ -79,7 +79,7 @@ describe('what the lightbox works out', () => {
 describe('a lightbox', () => {
   it('is closed at first, and opens the item it is told to', async () => {
     const { host, dialog } = await lightbox();
-    const changes = heard(host, 'cf-item-change');
+    const changes = heard(host, 'cf-change');
     expect(dialog.open).toBe(false);
     await host.show(3);
     await rendered();
@@ -94,7 +94,7 @@ describe('a lightbox', () => {
 
   it('goes to the item before and after, and stops at both ends without an event', async () => {
     const { host, button } = await lightbox({ current: 2 });
-    const changes = heard(host, 'cf-item-change');
+    const changes = heard(host, 'cf-change');
     await click(button('next'));
     await click(button('next'));
     expect([button('next').getAttribute('aria-disabled'), button('previous').getAttribute('aria-disabled')]).toEqual(['true', null]);
@@ -128,7 +128,7 @@ describe('a lightbox', () => {
 
   it('closes with one event of its own, whoever closes it', async () => {
     const { host, dialog } = await lightbox({ current: 1 });
-    const changes = heard(host, 'cf-item-change');
+    const changes = heard(host, 'cf-change');
     const closes = heard(host, 'cf-close');
     await dialog.close('escape');
     await rendered();

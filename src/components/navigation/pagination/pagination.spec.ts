@@ -28,13 +28,17 @@ describe('pagination', () => {
 
   it('moves with the page buttons, tells the page once for each move, and does nothing at the ends or on the current page', async () => {
     const host = await pager({ page: 1 });
-    const changes = heard(host, 'cf-page-change');
+    const changes = heard(host, 'cf-change');
     await click(control(host, 'Previous page'));
     await click(control(host, 'Page 1, current page'));
     expect([changes.length, control(host, 'Previous page').getAttribute('aria-disabled')]).toEqual([0, 'true']);
     await click(control(host, 'Next page'));
     await click(control(host, 'Page 12'));
-    expect([host.page, changes, control(host, 'Next page').getAttribute('aria-disabled')]).toEqual([12, [{ page: 2 }, { page: 12 }], 'true']);
+    expect([host.page, changes, control(host, 'Next page').getAttribute('aria-disabled')]).toEqual([
+      12,
+      [expect.objectContaining({ page: 2 }), expect.objectContaining({ page: 12 })],
+      'true',
+    ]);
     await click(control(host, 'Next page'));
     expect(changes).toHaveLength(2);
   });
@@ -79,7 +83,7 @@ describe('pagination', () => {
 
   it('keeps the first item in view when the page size changes, and tells the page the size and the page once', async () => {
     const host = await pager({ pageSizeOptions: '10, 20, 50' });
-    const sizes = heard(host, 'cf-page-size-change');
+    const sizes = heard(host, 'cf-change');
     const select = inside<HTMLSelectElement>(host, 'select');
     expect(allInside(select, 'option').map((one) => one.textContent)).toEqual(['10', '20', '50']);
     select.value = '10';
@@ -99,7 +103,7 @@ describe('pagination', () => {
 
   it('is made of links with the address of each page, and tells the page nothing, when it has an address template', async () => {
     const host = await pager({ hrefTemplate: '/list?p={page}', page: 1 });
-    const changes = heard(host, 'cf-page-change');
+    const changes = heard(host, 'cf-change');
     expect(control(host, 'Page 2').getAttribute('href')).toBe('/list?p=2');
     expect(control(host, 'Next page').getAttribute('href')).toBe('/list?p=2');
     expect(control(host, 'Previous page').hasAttribute('href')).toBe(false);

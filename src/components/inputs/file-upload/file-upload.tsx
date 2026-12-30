@@ -9,6 +9,7 @@ import { readerOf, textOf } from '../../../shared/language/language';
 import type { FormValue } from '../../../shared/form-state';
 import type { NativeControl } from '../../../shared/field';
 import { targetOf } from '../../../shared/event-target';
+import type { FieldAnswer } from '../../../shared/field.types';
 
 /**
  * A control that attaches one or more files. A drop zone holds the native file button. Each chosen file is listed with
@@ -157,6 +158,10 @@ export class CfFileUpload extends CfFormControl {
   }
 
   // Every file with no error submits under the control's name.
+  protected override get answer(): FieldAnswer {
+    return { value: this.files.map(({ name }) => name) };
+  }
+
   override get formValue(): FormData | null {
     if (!this.name) {
       return null;

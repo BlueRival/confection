@@ -177,7 +177,7 @@ export abstract class CfScatterPlotBase extends CfChart {
             label={`${this.groupLabel ?? textOf(getElement(this), 'group')}s`}
             items={legendItemsOf(groups)}
             {...hiddenGroups}
-            onCf-series-toggle={this.onToggleGroup}
+            onCf-change={this.onToggleGroup}
           ></cf-legend>
           {key}
         </div>

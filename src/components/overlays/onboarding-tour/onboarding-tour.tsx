@@ -7,6 +7,7 @@ import { deepActiveElement, toPixels, within } from './onboarding-tour.helpers';
 import type { Box } from './onboarding-tour.helpers';
 import type { TourStep } from './onboarding-tour.types';
 import { textOf } from '../../../shared/language/language';
+import { CfInteractive } from '../../../shared/interactive';
 
 let nextId = 0;
 
@@ -29,11 +30,6 @@ interface Metrics {
  * `{ target, heading, body, placement }`. `target` is a CSS selector or an element and is optional: a step without a
  * target is centered. `placement` is `bottom` (default), `top`, `start`, or `end`.
  *
- * @fires cf-step-change - When a step is shown. `detail` has `index`, `previousIndex` (-1 for the first step), `count`,
- *   and `step`.
- * @fires cf-complete - When the user chooses Done on the last step.
- * @fires cf-skip - When the user ends the tour early. `detail.reason` is `button` or `escape`, and `detail.index` is the
- *   step shown.
  * @part ring - The outline drawn around the target.
  * @part panel - The floating step panel.
  * @part count - The text "Step 2 of 5".
@@ -55,7 +51,7 @@ interface Metrics {
   ],
   shadow: true,
 })
-export class CfOnboardingTour {
+export class CfOnboardingTour extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** Whether the tour is showing. */
@@ -67,7 +63,7 @@ export class CfOnboardingTour {
 
   @State() _centered = false;
   /** When a step is shown. `detail` has `index`, `previousIndex` (-1 for the first step), `count`, and `step`. */
-  @Event({ eventName: 'cf-step-change', bubbles: true, composed: true, cancelable: false }) cfStepChange!: EventEmitter<{
+  @Event({ eventName: 'cf-change', bubbles: true, composed: true, cancelable: false }) cfChange!: EventEmitter<{
     index: number;
     previousIndex: number;
     count: number;
@@ -254,7 +250,7 @@ export class CfOnboardingTour {
     this.targetElement?.scrollIntoView({ block: 'center', inline: 'nearest' });
     this.place();
     this.panel()?.focus({ preventScroll: true });
-    this.cfStepChange.emit({ index: this.index, previousIndex: this.previous, count: this.steps.length, step: this.step() });
+    this.cfChange.emit({ index: this.index, previousIndex: this.previous, count: this.steps.length, step: this.step() });
   }
 
   private hideTour(): void {

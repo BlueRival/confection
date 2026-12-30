@@ -17,7 +17,6 @@ import type { TextKey } from '../../../shared/language/english';
  * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
  * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
  *
- * @fires cf-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
  * @part figure - The figure that holds the rows, the summary, and the data table.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.

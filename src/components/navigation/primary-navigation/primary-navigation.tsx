@@ -12,6 +12,7 @@ import type { PrimaryNavigationItem, PrimaryNavigationLink } from './primary-nav
 import { textOf } from '../../../shared/language/language';
 import { watchPresses } from '../../../shared/outside-press';
 import type { PressPath } from '../../../shared/outside-press';
+import { CfInteractive } from '../../../shared/interactive';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { items: [] as PrimaryNavigationItem[] };
@@ -41,7 +42,6 @@ function layPanel(panel: HTMLElement, button: HTMLElement): void {
  * that do not fit in the row move into a group of their own at its end. With `collapsible` the list below the wide range
  * waits behind a menu button: Escape, a press outside, focus that leaves, and a chosen link close it again.
  *
- * @fires cf-toggle - When the list behind the menu button opens or closes. The detail holds `open`.
  * @part toggle - The menu button of a collapsible navigation.
  * @part navigation - The native nav element.
  * @part list - The list of links.
@@ -56,7 +56,7 @@ function layPanel(panel: HTMLElement, button: HTMLElement): void {
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'primary-navigation.css', 'primary-navigation.host.css'],
   shadow: true,
 })
-export class CfPrimaryNavigation {
+export class CfPrimaryNavigation extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The entries to show, as a list. An entry with `children` is a group that opens a panel of links. */
@@ -76,8 +76,10 @@ export class CfPrimaryNavigation {
   @Prop({ reflect: true, mutable: true }) open = false;
   /** The text of the menu button. Without it, the text `menu` of the language of the page: "Menu" in English. */
   @Prop() toggleLabel?: string;
-  /** When the list behind the menu button opens or closes. The detail holds `open`. */
-  @Event({ eventName: 'cf-toggle', bubbles: true, composed: true, cancelable: false }) cfToggle!: EventEmitter<{ open: boolean }>;
+  /** When the list behind the menu button opens. */
+  @Event({ eventName: 'cf-open', bubbles: true, composed: true, cancelable: false }) cfOpen!: EventEmitter<void>;
+  /** When the list behind the menu button closes. */
+  @Event({ eventName: 'cf-close', bubbles: true, composed: true, cancelable: false }) cfClose!: EventEmitter<void>;
   /** The place of the open group in the list, or null. One group is open at a time. The group of the entries that do not fit comes after the last entry. */
   @State() openGroup: number | null = null;
   /** How many entries the row shows, or null before the first measure, when it shows all of them. */
@@ -217,7 +219,7 @@ export class CfPrimaryNavigation {
   // Every caller asks for the state the list is not in.
   private setOpen(open: boolean): void {
     this.open = open;
-    this.cfToggle.emit({ open });
+    (open ? this.cfOpen : this.cfClose).emit();
   }
 
   // The focus that goes to another part of the page closes the list. With no next element the window lost the focus.

@@ -28,8 +28,6 @@ const guard = (event: BeforeUnloadEvent): void => {
  *
  * @slot editor - One `cf-text-input` or `cf-select`. The element sets its label, error, and read-only state. Its own
  *   `value` is the text the editor starts with.
- * @fires cf-save - The user chose Save or pressed Enter in the editor. `detail.value` is the text in the editor.
- * @fires cf-cancel - The user chose Cancel or pressed Escape. The element has closed the editor and restored the text.
  * @part base - The row that holds the value and the edit action.
  * @part value - The value in read mode.
  * @part edit-action - The button that opens the editor.

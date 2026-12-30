@@ -20,6 +20,7 @@ import { fieldText } from '../../../shared/event-target';
 import type { Reader } from '../../../shared/language/reader';
 import { watchPresses } from '../../../shared/outside-press';
 import type { PressPath } from '../../../shared/outside-press';
+import type { FieldAnswer } from '../../../shared/field.types';
 
 interface Problems {
   start: string;
@@ -234,6 +235,10 @@ export class CfDateRangePicker extends CfField {
   }
 
   // Both dates as the form submits them: 2 entries, or none when the control has no name.
+  protected override get answer(): FieldAnswer {
+    return { value: [this.start, this.end] };
+  }
+
   override get formValue(): FormData | null {
     const startName = this.startName || (this.name ? `${this.name}-start` : '');
     const endName = this.endName || (this.name ? `${this.name}-end` : '');
@@ -684,7 +689,7 @@ export class CfDateRangePicker extends CfField {
           min={this.min || undefined}
           max={this.max || undefined}
           isDateDisabled={this.isDateDisabled}
-          onCf-select={this.handleSelect}
+          onCf-change={this.handleSelect}
         ></cf-calendar>
         <div class="cf-date-picker__footer">
           <span class="cf-date-range-picker__status" role="status">

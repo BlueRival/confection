@@ -31,6 +31,7 @@ import type { CalendarSelectDetail, DateDisabled } from './calendar.types';
 import { dateText, firstDayOfWeek } from '../../../shared/language/formats';
 import { readerOf, textOf } from '../../../shared/language/language';
 import { targetOf } from '../../../shared/event-target';
+import { CfInteractive } from '../../../shared/interactive';
 
 // The days of one week from its first day (Sunday is 0), taken from January 4 to 10, 2026, which start on a Sunday. They name the columns
 // in the language of the page.
@@ -44,8 +45,6 @@ const weekFrom = (firstDay: number): string[] => Array.from({ length: 7 }, (_, i
  * strings such as `2026-10-30`. The title of a month opens a choice of months and years, so a date many years away is a few clicks. `isDateDisabled` is a function that takes an ISO date and returns true when the date
  * cannot be chosen.
  *
- * @fires cf-select - When the user chooses a date. `detail.value` in single mode. `detail.start` and `detail.end` in
- *   range mode, where `end` is empty after the first click of a range.
  * @part calendar - The surface around the months.
  * @part month - One month with its heading and grid.
  * @part header - The month heading row.
@@ -65,7 +64,7 @@ const weekFrom = (firstDay: number): string[] => Array.from({ length: 7 }, (_, i
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'calendar.css', 'calendar.host.css'],
   shadow: true,
 })
-export class CfCalendar {
+export class CfCalendar extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The chosen date in single mode, as an ISO date such as 2026-10-30. */
@@ -99,7 +98,7 @@ export class CfCalendar {
   /** Which of the months on view shows the choice of a month and a year, or -1 for none. */
   @State() _choosing = -1;
   /** When the user chooses a date. `detail.value` in single mode. `detail.start` and `detail.end` in range mode, where `end` is empty after the first click of a range. */
-  @Event({ eventName: 'cf-select', bubbles: true, composed: true, cancelable: false }) cfSelect!: EventEmitter<CalendarSelectDetail>;
+  @Event({ eventName: 'cf-change', bubbles: true, composed: true, cancelable: false }) cfChange!: EventEmitter<CalendarSelectDetail>;
 
   private readonly uid = nextUid('cf-calendar');
   private pendingFocus = '';
@@ -293,7 +292,7 @@ export class CfCalendar {
   }
 
   private emit(detail: CalendarSelectDetail): void {
-    this.cfSelect.emit(detail);
+    this.cfChange.emit(detail);
   }
 
   private dateOf(event: Event): string | undefined {

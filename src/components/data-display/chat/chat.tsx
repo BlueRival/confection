@@ -4,6 +4,7 @@ import type { VNode } from '@stencil/core';
 import { textOf } from '../../../shared/language/language';
 import { mutationObserver, resizeObserver } from '../../../shared/observers';
 import { isAtEnd, markRuns } from './chat.helpers';
+import { CfInteractive } from '../../../shared/interactive';
 
 /**
  * The messages of a conversation, oldest first: `cf-chat-message` elements between the tags. It stays at the newest message as
@@ -22,7 +23,7 @@ import { isAtEnd, markRuns } from './chat.helpers';
   styleUrls: ['../../../shared/shadow-base.css', 'chat.css', 'chat.host.css'],
   shadow: true,
 })
-export class CfChat {
+export class CfChat extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** Who or what the conversation is with, for screen readers, such as "Conversation with Mara Lind". Without it, the text `conversation` of the language of the page: "Conversation" in English. */

@@ -6,12 +6,12 @@ import type { TabsPanelElement } from './tabs.types';
 import { Icon } from '../../../shared/icon/icon';
 import { resizeObserver } from '../../../shared/observers';
 import { targetOf } from '../../../shared/event-target';
+import { CfInteractive } from '../../../shared/interactive';
 
 /**
  * A set of tabs that switch between panels of related content. Put one `cf-tabs-panel` for each tab inside it.
  *
  * @slot - The `cf-tabs-panel` elements.
- * @fires cf-tab-change - When the user selects a tab. `detail.index` is the zero-based index of the new tab.
  * @part container - The wrapper around the tab bar and the panels.
  * @part header - The tab bar with its bottom hairline.
  * @part tablist - The scrolling list of tabs.
@@ -25,7 +25,7 @@ import { targetOf } from '../../../shared/event-target';
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'tabs.css', 'tabs.host.css'],
   shadow: true,
 })
-export class CfTabs {
+export class CfTabs extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The position of the selected tab, counted from 0. */
@@ -41,7 +41,7 @@ export class CfTabs {
   @State() _fadeStart = false;
   @State() _fadeEnd = false;
   /** When the user selects a tab. `detail.index` is the zero-based index of the new tab. */
-  @Event({ eventName: 'cf-tab-change', bubbles: true, composed: true, cancelable: false }) cfTabChange!: EventEmitter<{ index: number }>;
+  @Event({ eventName: 'cf-change', bubbles: true, composed: true, cancelable: false }) cfChange!: EventEmitter<{ index: number }>;
 
   private readonly resize = resizeObserver(() => this.updateFades());
   // What the last drawing saw, to find what changed since then.
@@ -155,7 +155,7 @@ export class CfTabs {
       }
     }
     if (changed) {
-      this.cfTabChange.emit({ index });
+      this.cfChange.emit({ index });
     }
   }
 

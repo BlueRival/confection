@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
+import { deliverEvents } from '../builder/builders/register/event-delivery.ts';
 import { SOURCE, SPEC_COMPILED, SPEC_END, SPEC_GENERATED } from './spec-root.ts';
 
 // The tag that a component file gives its component.
@@ -28,6 +29,18 @@ export function stencilSource(): Plugin {
       const file = path.resolve(path.dirname(importer), source);
       return file.startsWith(SOURCE + path.sep) ? compiledOf(file) : null;
     },
+  };
+}
+
+/** The part of Stencil that runs with the components, which Vitest must read through its plugins for `deliveredEvents`. */
+export const RUNTIME = /@stencil\/core\/internal\/client\//;
+
+/** The Vite plugin that sends the events of the components as the built library does. */
+export function deliveredEvents(): Plugin {
+  return {
+    name: 'delivered-events',
+    enforce: 'pre',
+    transform: (text, id) => (RUNTIME.test(id) && id.includes('/index.js') ? { code: deliverEvents(text), map: null } : null),
   };
 }
 

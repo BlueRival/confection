@@ -28,7 +28,7 @@ const chooseHalf = (host: HTMLElement, text: 'a.m.' | 'p.m.'): Promise<MouseEven
 describe('clock-face', () => {
   it('takes the hour, then the minute, and gives a time only when it has both', async () => {
     const host = await clock();
-    const heardTimes = heard(host, 'cf-select');
+    const heardTimes = heard(host, 'cf-change');
     expect([shown(host), dial(host)]).toEqual(['--:--', 'Hours']);
     await click(number(host, '9 a.m.'));
     expect([host.value, shown(host), dial(host), heardTimes.length]).toEqual(['', '9:--', 'Minutes', 0]);
@@ -149,7 +149,7 @@ describe('clock-face', () => {
   it('names the group with the chosen time, and keeps the events of the a.m. and p.m. control inside', async () => {
     const host = await clock({ label: 'Start', value: '09:00' });
     const inputs = heard(host, 'input');
-    const times = heard(host, 'cf-select');
+    const times = heard(host, 'cf-change');
     await chooseHalf(host, 'p.m.');
     expect([inputs, times]).toEqual([[], [{ value: '21:00' }]]);
     expect(inside(host, '[role="group"]').getAttribute('aria-label')).toBe('Start, 9:00 p.m.');

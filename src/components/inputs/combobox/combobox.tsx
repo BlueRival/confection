@@ -26,7 +26,6 @@ import { textOf } from '../../../shared/language/language';
  *
  * @fires input - When the chosen option changes.
  * @fires change - When the user chooses an option, or clears the field.
- * @fires cf-filter-error - When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
  * @part field - The form field around the label, hint, error, and input.
  * @part control - The box that holds the input and the button.
  * @part input - The native text input.

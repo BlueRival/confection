@@ -5,16 +5,18 @@
 // the id "control" and uses this class for everything that is shared. The subclass is the component: it sets
 // `formAssociated: true` and `shadow: { delegatesFocus: true }`, and declares the host element and the internals
 // (`@Element() host` and `@AttachInternals() internals`), which this class reads.
-import { Method, Prop, h } from '@stencil/core';
-import type { VNode } from '@stencil/core';
+import { Event as StencilEvent, Listen, Method, Prop, h } from '@stencil/core';
+import type { EventEmitter, VNode } from '@stencil/core';
+import type { FieldAnswer, FieldProblem } from './field.types';
 import { FIELD_DRAWN } from './drawn';
+import { fieldValue } from './event-target';
 import { Icon } from './icon/icon';
+import { CfInteractive } from './interactive';
 import { textOf } from './language/language';
 
 export type NativeControl = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 
-export abstract class CfField {
-  abstract host: HTMLElement;
+export abstract class CfField extends CfInteractive {
   abstract internals: ElementInternals;
 
   /** The text of the label. */
@@ -33,6 +35,39 @@ export abstract class CfField {
   @Prop({ reflect: true }) optional = false;
   /** Hides the label visually. It stays available to screen readers. */
   @Prop() hideLabel = false;
+
+  /** At every step of a change, such as each letter. `detail.value` is the answer so far. */
+  @StencilEvent({ eventName: 'cf-input', bubbles: true, composed: true, cancelable: false }) cfInput!: EventEmitter<FieldAnswer>;
+  /** When a change is finished: the user leaves a text field, or makes a choice. `detail.value` is the answer. */
+  @StencilEvent({ eventName: 'cf-change', bubbles: true, composed: true, cancelable: false }) cfChange!: EventEmitter<FieldAnswer>;
+  /** When a check finds the answer wrong or missing. `detail.message` says what is wrong. */
+  @StencilEvent({ eventName: 'cf-invalid', bubbles: true, composed: true, cancelable: false }) cfInvalid!: EventEmitter<FieldProblem>;
+
+  // The answer that the events carry. A field that is on or off, or whose answer has parts, overrides this.
+  protected get answer(): FieldAnswer {
+    return { value: fieldValue(this.host) };
+  }
+
+  @Listen('input')
+  handleAnswering(event: Event): void {
+    if (this.answers(event)) {
+      this.cfInput.emit(this.answer);
+    }
+  }
+
+  @Listen('change')
+  handleAnswered(event: Event): void {
+    if (this.answers(event)) {
+      this.cfChange.emit(this.answer);
+    }
+  }
+
+  @Listen('invalid')
+  handleInvalid(event: Event): void {
+    if (this.answers(event)) {
+      this.cfInvalid.emit({ message: this.internals.validationMessage });
+    }
+  }
 
   // The native control inside the shadow root.
   get control(): NativeControl | null {

@@ -16,7 +16,6 @@ import { MAX_SINGLE, notesOf, sharedRange } from './line-chart.helpers';
  * is [{ date, series, text }] and labels the point of a series at a date. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
  * With more than 4 series, or with `layout` set to `multiples`, each series gets a small chart of its own, with its name as a heading, and all of them share one scale.
  *
- * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The legend of 2 or more series.
  * @part plot - The focusable plot area.

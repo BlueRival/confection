@@ -35,7 +35,6 @@ interface Plot {
  * edges, or uses `bin-width` or `bin-count`. `format` and `unit` describe the measured values, and the vertical axis
  * counts them.
  *
- * @fires cf-point-focus - When a bin becomes the active reading, by pointer or keyboard. detail: { index, from, to, count }.
  * @part figure - The figure that holds the plot, the summary, and the data table.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.

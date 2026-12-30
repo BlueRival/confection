@@ -1,5 +1,6 @@
 // A field for a code that a person receives and types once. It renders the form field and one native input inside its shadow root.
-import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, Prop, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { CfFormControl } from '../../../shared/form-control';
 import { liveValue } from '../../../shared/live';
 import { codeIn, codeLength } from './one-time-code-input.helpers';
@@ -14,7 +15,6 @@ import { targetOf } from '../../../shared/event-target';
  *
  * @fires input - Native input event, on each change to the code.
  * @fires change - When the user commits a change.
- * @fires cf-complete - When the last character of the code is filled in. `detail.value` is the code.
  * @part field - The form field around the label, hint, error, and input.
  * @part control - The box around the input and the boxes.
  * @part input - The native input.
@@ -43,6 +43,9 @@ export class CfOneTimeCodeInput extends CfFormControl {
   /** Which characters the code can have. */
   @Prop() characters: CodeCharacters = 'digits';
 
+  /** When the last character of the code is filled in. `detail.value` is the code. */
+  @Event({ eventName: 'cf-complete', bubbles: true, composed: true, cancelable: false }) cfComplete!: EventEmitter<{ value: string }>;
+
   private get boxes(): number {
     return codeLength(this.length);
   }
@@ -68,7 +71,7 @@ export class CfOneTimeCodeInput extends CfFormControl {
   // The validity is brought up to date first, not at the next render, so a page can submit its form on this event.
   private sayComplete(code: string): void {
     this.syncValidity();
-    this.host.dispatchEvent(new CustomEvent('cf-complete', { detail: { value: code }, bubbles: true, composed: true }));
+    this.cfComplete.emit({ value: code });
   }
 
   override get problem(): string {

@@ -6,7 +6,7 @@ import './accordion.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { ready, rendered } from '../../../../spec-support/mount.ts';
-import { allInside, click, heard, inside, send } from '../../../../spec-support/user.ts';
+import { allInside, click, heardToggles, inside, send } from '../../../../spec-support/user.ts';
 import { present } from '../../../../spec-support/present.ts';
 import { samples } from './accordion.samples.ts';
 
@@ -27,7 +27,7 @@ describe('accordion', () => {
   it('opens and closes an item on a click, says it in aria-expanded, and tells the page once each time', async () => {
     const host = await mountElement('cf-accordion', {}, FOUR);
     const [first] = itemsOf(host);
-    const toggles = heard(host, 'cf-toggle');
+    const toggles = heardToggles(host);
     const trigger = inside(present(first), 'button');
     await click(trigger);
     expect([present(first).open, trigger.getAttribute('aria-expanded'), toggles]).toEqual([true, 'true', [{ open: true }]]);
@@ -38,7 +38,7 @@ describe('accordion', () => {
   it('tells the page only when setOpen is asked to emit and the state changes', async () => {
     const host = await mountElement('cf-accordion', {}, FOUR);
     const [first] = itemsOf(host);
-    const toggles = heard(host, 'cf-toggle');
+    const toggles = heardToggles(host);
     await present(first).setOpen(true);
     expect([present(first).open, toggles.length]).toEqual([true, 0]);
     await present(first).setOpen(true, true);

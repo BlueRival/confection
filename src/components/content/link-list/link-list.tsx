@@ -7,6 +7,7 @@ import { Icon } from '../../../shared/icon/icon';
 import { NEW_TAB_ICON, NEW_TAB_REL, NEW_TAB_TARGET, NEW_TAB_TEXT } from '../../../shared/new-tab';
 import { ChildItems, itemText } from '../../../shared/slots';
 import type { LinkListLink } from './link-list.types';
+import { CfInteractive } from '../../../shared/interactive';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { links: [] as LinkListLink[] };
@@ -38,7 +39,7 @@ interface DrawnLink {
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'link-list.css', 'link-list.host.css'],
   shadow: true,
 })
-export class CfLinkList {
+export class CfLinkList extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The text of the heading. */

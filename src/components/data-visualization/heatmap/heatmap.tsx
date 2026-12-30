@@ -23,7 +23,6 @@ const axisWidth = (text: string): number => textWidth(text, FONT, AXIS_GLYPH);
  * comes from a 9-step sequential scale (`scale`: blue, the scale of the info color, or red). The value shows in a cell when it fits, in the
  * tooltip, in the keyboard reading, and in the data table.
  *
- * @fires cf-point-focus - When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, value }.
  * @part figure - The figure that holds the scale, the plot, the summary, and the data table.
  * @part legend - The color scale with its lowest and highest value.
  * @part plot - The focusable grid.

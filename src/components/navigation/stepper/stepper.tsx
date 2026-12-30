@@ -6,6 +6,7 @@ import { Icon } from '../../../shared/icon/icon';
 import type { StepState, StepperStep } from './stepper.types';
 import { ChildItems } from '../../../shared/slots';
 import { textOf } from '../../../shared/language/language';
+import { CfInteractive } from '../../../shared/interactive';
 
 const STATUS: Readonly<Record<StepState, TextKey>> = { done: 'completed', current: 'currentStep', upcoming: 'notStarted', error: 'hasErrors' };
 
@@ -20,7 +21,7 @@ const holdsContent = (step: Element): boolean => step.childElementCount > 0 || (
  * A step may hold content: the fields of a form, text, a table, anything. Then the stepper is a workflow. It shows the
  * content of the current step, under the steps when they run across and inside the step when they run down, with a
  * Continue and a Back button. Continue sends `cf-continue`, which the page cancels to stay on the step. A step that holds
- * a `cf-form` goes on only when that form finds nothing wrong. After the last step the stepper sends `cf-finish` and shows
+ * a `cf-form` goes on only when that form finds nothing wrong. After the last step the stepper sends `cf-complete` and shows
  * the `done` slot. A completed step is a way back to it, until the steps are finished. Focus moves to the content of the new step. With `no-actions` the stepper draws no buttons, and the page
  * moves through the steps by setting `current`.
  *
@@ -30,9 +31,6 @@ const holdsContent = (step: Element): boolean => step.childElementCount > 0 || (
  * @slot - The steps, as `cf-stepper-step` tags, in order.
  * @slot actions - More buttons beside Continue and Back, such as one that saves for later.
  * @slot done - What shows after the last step, such as a confirmation.
- * @fires cf-continue - The user chose Continue. Cancelable: the page checks the step and cancels the event to stay. The detail holds `step`, counted from 1.
- * @fires cf-step-change - The stepper moved to another step. The detail holds `step`, counted from 1.
- * @fires cf-finish - The user went on from the last step.
  * @part base - The ordered list, and the container that the narrow range responds to.
  * @part step - One step.
  * @part marker - The circle that shows the state of the step.
@@ -47,15 +45,15 @@ const holdsContent = (step: Element): boolean => step.childElementCount > 0 || (
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'stepper.css', 'stepper.host.css'],
   shadow: true,
 })
-export class CfStepper {
+export class CfStepper extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The user chose Continue. Cancelable: the page checks the step and cancels the event to stay. The detail holds `step`, counted from 1. */
   @Event({ eventName: 'cf-continue', bubbles: true, composed: true, cancelable: true }) cfContinue!: EventEmitter<{ step: number }>;
   /** The stepper moved to another step. The detail holds `step`, counted from 1. */
-  @Event({ eventName: 'cf-step-change', bubbles: true, composed: true, cancelable: false }) cfStepChange!: EventEmitter<{ step: number }>;
+  @Event({ eventName: 'cf-change', bubbles: true, composed: true, cancelable: false }) cfChange!: EventEmitter<{ step: number }>;
   /** The user went on from the last step. */
-  @Event({ eventName: 'cf-finish', bubbles: true, composed: true, cancelable: false }) cfFinish!: EventEmitter<void>;
+  @Event({ eventName: 'cf-complete', bubbles: true, composed: true, cancelable: false }) cfComplete!: EventEmitter<void>;
 
   /** The accessible name of the stepper. Without it, the text `progress` of the language of the page: "Progress" in English. */
   @Prop() label?: string;
@@ -122,7 +120,7 @@ export class CfStepper {
   private show(step: number): void {
     this.moved = true;
     this.current = step;
-    this.cfStepChange.emit({ step });
+    this.cfChange.emit({ step });
   }
 
   // A step with a `form` of the library goes on only when that form finds nothing wrong.
@@ -146,7 +144,7 @@ export class CfStepper {
     const isLast = this.current >= this.items.elements.length;
     this.show(this.current + 1);
     if (isLast) {
-      this.cfFinish.emit();
+      this.cfComplete.emit();
     }
   };
 

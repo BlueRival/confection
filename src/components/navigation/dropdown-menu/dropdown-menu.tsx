@@ -27,8 +27,6 @@ import { SlotWatcher } from '../../../shared/slots';
  *
  * @slot trigger - What the button holds, in place of its label, icon and chevron. Give the button a `label` when this content has no text.
  * @slot header - Content above the items of the open menu.
- * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has
- *   no value.
  * @part trigger - The button that opens the menu.
  * @part menu - The raised list of items.
  * @part header - What holds the content above the items.

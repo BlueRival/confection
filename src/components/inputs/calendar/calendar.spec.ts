@@ -97,7 +97,7 @@ describe('calendar', () => {
 
   it('chooses a date by click, Enter and Space, tells the page each time, and marks it selected', async () => {
     const host = await october();
-    const chosen = heard(host, 'cf-select');
+    const chosen = heard(host, 'cf-change');
     await click(cell(host, '2026-10-20'));
     await press(cell(host, '2026-10-21'), 'Enter');
     await press(cell(host, '2026-10-22'), ' ');
@@ -111,7 +111,7 @@ describe('calendar', () => {
 
   it('does not choose a date before the minimum, after the maximum, or that is disabled, and stops the focus at the limits', async () => {
     const host = await october({ min: '2026-10-10', max: '2026-10-20', isDateDisabled: (iso: string) => iso === '2026-10-15' });
-    const chosen = heard(host, 'cf-select');
+    const chosen = heard(host, 'cf-change');
     for (const date of ['2026-10-09', '2026-10-15', '2026-10-21']) {
       await click(cell(host, date));
     }
@@ -127,7 +127,7 @@ describe('calendar', () => {
 
   it('chooses a range: the first click starts it, the second ends it, an earlier click restarts it', async () => {
     const host = await october({ range: true });
-    const chosen = heard(host, 'cf-select');
+    const chosen = heard(host, 'cf-change');
     await click(cell(host, '2026-10-10'));
     await click(cell(host, '2026-10-14'));
     await click(cell(host, '2026-10-05'));
@@ -213,7 +213,7 @@ const focused = (host: HTMLElement): string => {
 describe('calendar, the choice of a month and a year', () => {
   it('reaches a date 30 years back in four clicks', async () => {
     const host = await october();
-    const chosen = heard(host, 'cf-select');
+    const chosen = heard(host, 'cf-change');
     await click(openTitle(host));
     await click(option(host, '1996-10-01', 'year'));
     expect(title(host)).toBe('October 1996');
@@ -272,7 +272,7 @@ describe('calendar, the choice of a month and a year', () => {
 describe('calendar outside the days', () => {
   it('chooses nothing when a weekday heading is clicked or a key is pressed on it', async () => {
     const host = await october();
-    const picks = heard(host, 'cf-select');
+    const picks = heard(host, 'cf-change');
     const heading = inside(host, '[part="weekday"]');
     await click(heading);
     await press(heading, 'ArrowRight');

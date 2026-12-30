@@ -6,7 +6,9 @@ const STORIES = path.join(import.meta.dirname, 'stories');
 /** The files of stories: those of the application, then those of the library. */
 export const stories = (existing: readonly string[] = []): readonly string[] => [
   ...existing,
-  ...['start', 'tokens', 'components/**', 'examples/**'].map((folder) => path.posix.join(STORIES.replaceAll('\\', '/'), folder, '*.stories.js')),
+  ...['start', 'events', 'tokens', 'components/**', 'examples/**'].map((folder) =>
+    path.posix.join(STORIES.replaceAll('\\', '/'), folder, '*.stories.js'),
+  ),
 ];
 
 // The icon that Storybook shows when an application has none of its own.

@@ -7,6 +7,7 @@ import { textOf } from '../../../shared/language/language';
 import { mutationObserver } from '../../../shared/observers';
 import { nameSlots } from '../../../shared/slots';
 import { ZOOMS, isPicture, keepMiddle, nameOf, placeOf, pressedOf, quiet, swipeOf, zoomFrom } from './lightbox.helpers';
+import { CfInteractive } from '../../../shared/interactive';
 
 /** A button of the bar under the item. */
 interface BarButton {
@@ -22,7 +23,6 @@ interface BarButton {
  * until the lightbox opens. With more than one item, buttons, the arrow keys and a swipe go to the one before and after. A picture can be made larger.
  *
  * @slot - The items, one element for each. `data-caption` on an item is the line under it.
- * @fires cf-item-change - When another item shows, and when the lightbox closes. `detail.current` is the position of the item, counted from 1, or 0 when it is closed.
  * @part dialog - The modal dialog.
  * @part base - The region with the item and the bar. It fills the screen in full screen.
  * @part stage - The box around the item. It scrolls when the item is larger.
@@ -46,7 +46,7 @@ interface BarButton {
   ],
   shadow: true,
 })
-export class CfLightbox {
+export class CfLightbox extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The position of the item that shows, counted from 1. 0 closes the lightbox. */
@@ -61,7 +61,7 @@ export class CfLightbox {
   /** What a screen reader says after a move to another item. Empty until then, because opening the dialog reads its heading. */
   @State() said = '';
   /** When another item shows, and when the lightbox closes. */
-  @Event({ eventName: 'cf-item-change', bubbles: true, composed: true, cancelable: false }) cfItemChange!: EventEmitter<{ current: number }>;
+  @Event({ eventName: 'cf-change', bubbles: true, composed: true, cancelable: false }) cfChange!: EventEmitter<{ current: number }>;
 
   private base: HTMLElement | undefined;
   private stage: HTMLElement | undefined;
@@ -124,7 +124,7 @@ export class CfLightbox {
       return;
     }
     this.current = current;
-    this.cfItemChange.emit({ current });
+    this.cfChange.emit({ current });
   }
 
   private goTo(wanted: number): void {
@@ -169,7 +169,7 @@ export class CfLightbox {
     }
   };
 
-  // The events of the dialog stay inside: the page hears of both from cf-item-change.
+  // The events of the dialog stay inside: the page hears of both from cf-change.
   private readonly handleOpen = (event: Event): void => event.stopPropagation();
 
   private readonly handleClose = (event: Event): void => {

@@ -1,7 +1,7 @@
 ## When to use
 
 - A list or `data-table` holds more than 20 records, such as service projects, budgets, security findings, or approvals.
-- Users share a filtered view: the page writes the filters of `cf-filters-change` into its address.
+- Users share a filtered view: the page writes the filters of `cf-change` into its address.
 - Users narrow the list by name and by properties such as an account, an environment, or a status.
 - The page shows `empty-state` with `kind="no-results"` when no record matches the search or the filters.
 
@@ -17,7 +17,7 @@ The bar adds the rest:
 - A tag for each filter in use. Its button takes the filter away.
 - The "Clear all" button and the number of results, such as "12 of 36 projects".
 - With little room, a "Filters" button that opens the fields in a drawer.
-- One event, `cf-filters-change`, for every change of any field.
+- One event, `cf-change`, for every change of any field.
 
 ### Connect it to a table
 
@@ -36,7 +36,7 @@ Give the bar the `id` of the table. It is the same for every build target, and n
 When a server holds the records, leave `table` out, and load the results when the filters change. In plain JavaScript:
 
 ```js
-bar.addEventListener('cf-filters-change', async ({ detail }) => {
+bar.addEventListener('cf-change', async ({ detail }) => {
   const query = new URLSearchParams(detail.filters.map(({ name, value }) => [name, value]));
   const found = await (await fetch(`/projects?${query}`)).json();
   table.rows = found.rows;
@@ -47,9 +47,9 @@ bar.addEventListener('cf-filters-change', async ({ detail }) => {
 
 In the other frameworks only the way to listen differs:
 
-- React: `<CfFilterBar onCfFiltersChange={load}>`
-- Vue: `<CfFilterBar @cf-filters-change="load">`
-- Angular: `<cf-filter-bar (cf-filters-change)="load($event)">`
+- React: `<CfFilterBar onCfChange={load}>`
+- Vue: `<CfFilterBar @cf-change="load">`
+- Angular: `<cf-filter-bar (cf-change)="load($event)">`
 
 ## When not to use
 

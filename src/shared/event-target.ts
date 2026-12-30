@@ -29,3 +29,12 @@ export function fieldChecked(event: Event): boolean {
   }
   throw new TypeError(`The event ${event.type} did not come from a checkbox.`);
 }
+
+/** The value that an element of this library holds now: a text, or a list of texts. It is empty for one that holds none. */
+export function fieldValue(element: Element): string | readonly string[] {
+  const value: FieldValue = Reflect.get(element, 'value');
+  if (Array.isArray(value)) {
+    return value.map(String);
+  }
+  return typeof value === 'string' ? value : '';
+}

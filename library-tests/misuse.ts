@@ -43,7 +43,7 @@ combobox.addEventListener('cf-filter-error', (event) => event.detail.error.messa
 combobox.addEventListener('cf-filter-error', (event) => event.detail.error.status); // does not compile: the error is an Error
 
 const filters = document.createElement('cf-filter-bar');
-filters.addEventListener('cf-filters-change', (event) => event.detail.filters.map(({ value }) => value.trim())); // does not compile: a value may be no text
+filters.addEventListener('cf-change', (event) => event.detail.filters.map(({ value }) => value.trim())); // does not compile: a value may be no text
 
 CfButtonOfAstro({ variant: 'secondary', id: 'save', 'data-from': 'page', 'class:list': ['wide'] });
 CfButtonOfAstro({ variant: 'secnodary' }); // does not compile: the variant is not one of the button

@@ -123,7 +123,7 @@ describe('cf-carousel', () => {
 
   it('follows a swipe: the text, the buttons and one event for each change', async () => {
     const host = await withItems(8);
-    const changes = heard(host, 'cf-items-change');
+    const changes = heard(host, 'cf-change');
     expect(stopped(host)).toEqual(['true', null]);
     await scrolledTo(host, 110);
     await scrolledTo(host, 111);

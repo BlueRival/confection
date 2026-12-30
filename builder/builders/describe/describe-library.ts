@@ -93,6 +93,7 @@ const componentOf = (component: DocsComponent, library: TypeLibrary, files: Decl
   parts: component.parts.map(named),
   types: typesOf(component, library, files),
   uses: component.dependencies,
+  ...(component.docsTags.some(({ name }) => name === 'stopsEvents') && { stopsEvents: true as const }),
 });
 
 /** The description of a library with these items, these components and the types of these types files. Stops when one of them has no place or no description. */

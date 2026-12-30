@@ -1,7 +1,8 @@
 // Implements components/inline-message/spec.md, spec version 0.2.0. Renders the css-elements inline message inside its shadow root.
-import { Component, Prop, h } from '@stencil/core';
+import { Component, Element, Prop, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
+import { CfInteractive } from '../../../shared/interactive';
 
 // Each variant has a hidden prefix word and an icon of the same name.
 const PREFIXES: Readonly<Record<string, string>> = { info: 'Information: ', success: 'Success: ', warning: 'Warning: ', error: 'Error: ' };
@@ -26,7 +27,9 @@ const LIVE = ['status', 'alert'];
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'inline-message.css', 'inline-message.host.css'],
   shadow: true,
 })
-export class CfInlineMessage {
+export class CfInlineMessage extends CfInteractive {
+  @Element() host!: HTMLElement;
+
   /** The kind of message: info, success, warning, or error. */
   @Prop({ reflect: true }) variant: 'info' | 'success' | 'warning' | 'error' = 'info';
   /** The text of the action link. */

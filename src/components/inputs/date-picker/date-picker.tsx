@@ -395,7 +395,7 @@ export class CfDatePicker extends CfTextControl {
           min={this.min || undefined}
           max={this.max || undefined}
           isDateDisabled={this.isDateDisabled}
-          onCf-select={this.handleSelect}
+          onCf-change={this.handleSelect}
         ></cf-calendar>
         <div class="cf-date-picker__footer">
           <button

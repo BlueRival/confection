@@ -11,6 +11,7 @@ import { textOf } from '../../../shared/language/language';
 import { targetOf } from '../../../shared/event-target';
 import { watchPresses } from '../../../shared/outside-press';
 import type { PressPath } from '../../../shared/outside-press';
+import { CfInteractive } from '../../../shared/interactive';
 
 const MIN_BLOCK = 120;
 
@@ -23,9 +24,6 @@ let nextId = 0;
  * @slot trigger - The button that opens the popover. When empty, a secondary button labelled `trigger-label` is used.
  * @slot - The popover content.
  * @slot footer - Actions aligned to the inline end.
- * @fires cf-open - When the popover has opened and focus has moved inside.
- * @fires cf-close - When the popover has closed. `detail.reason` is `escape`, `close-button`, `outside`, `focus-out`,
- *   `trigger`, or `method`.
  * @part trigger - The default trigger button.
  * @part panel - The floating surface.
  * @part header - The header with the heading and the close button.
@@ -46,7 +44,7 @@ let nextId = 0;
   ],
   shadow: true,
 })
-export class CfPopover {
+export class CfPopover extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** Whether the popover is open. */
@@ -66,6 +64,8 @@ export class CfPopover {
   @State() _hasFooter = false;
   /** When the popover has opened and focus has moved inside. */
   @Event({ eventName: 'cf-open', bubbles: true, composed: true, cancelable: false }) cfOpen!: EventEmitter<void>;
+  /** When the user is about to close it. `detail.reason` is the reason of `cf-close`. `preventDefault()` keeps it open, for example while there is unsaved work. The method `close` does not ask. */
+  @Event({ eventName: 'cf-before-close', bubbles: true, composed: true, cancelable: true }) cfBeforeClose!: EventEmitter<{ reason: string }>;
   /** When the popover has closed. `detail.reason` is `escape`, `close-button`, `outside`, `focus-out`, `trigger`, or `method`. */
   @Event({ eventName: 'cf-close', bubbles: true, composed: true, cancelable: false }) cfClose!: EventEmitter<{ reason: string }>;
 
@@ -128,7 +128,7 @@ export class CfPopover {
   }
 
   private closeFor(reason: string): void {
-    if (!this.open) {
+    if (!this.open || (reason !== 'method' && this.cfBeforeClose.emit({ reason }).defaultPrevented)) {
       return;
     }
     this.reason = reason;

@@ -56,7 +56,7 @@ const pressed = (host: HTMLElement): (string | null)[] => allInside(host, '[part
 describe('how a person switches series in a legend with entries to press', () => {
   it('switches a series off and on, tells the page, and says how many show', async () => {
     const host = await mountElement('cf-legend', { items: ITEMS, interactive: true });
-    const toggles = heard(host, 'cf-series-toggle');
+    const toggles = heard(host, 'cf-change');
     const south = present(allInside(host, '[part="button"]')[1]);
     await click(south);
     expect([pressed(host), textsOf(host, '[role="status"]')]).toEqual([['true', 'false', 'true'], ['South hidden. 2 of 3 series showing.']]);
@@ -70,7 +70,7 @@ describe('how a person switches series in a legend with entries to press', () =>
 
   it('keeps the last series on and says why', async () => {
     const host = await mountElement('cf-legend', { items: ITEMS, interactive: true, hidden: ['b', 'c'] });
-    const toggles = heard(host, 'cf-series-toggle');
+    const toggles = heard(host, 'cf-change');
     const north = present(allInside(host, '[part="button"]')[0]);
     expect(north.getAttribute('aria-disabled')).toBe('true');
     await click(north);
@@ -83,7 +83,7 @@ describe('how a person switches series in a legend with entries to press', () =>
 
   it('shows every series again, and offers that only while one is off', async () => {
     const host = await mountElement('cf-legend', { items: ITEMS, interactive: true, hidden: ['a'] });
-    const toggles = heard(host, 'cf-series-toggle');
+    const toggles = heard(host, 'cf-change');
     await click(inside(host, '[part="reset"]'));
     expect([pressed(host), toggles]).toEqual([['true', 'true', 'true'], [{ key: null, visible: true, hidden: [] }]]);
     expect([textsOf(host, '[role="status"]'), allInside(host, '[part="reset"]')]).toEqual([['All 3 series showing.'], []]);
@@ -92,7 +92,7 @@ describe('how a person switches series in a legend with entries to press', () =>
   it('has no button and no status line without the setting, and uses the label of an entry that has no key', async () => {
     expect(allInside(await mountElement('cf-legend', { items: ITEMS, hidden: ['a'] }), 'button, [role="status"]')).toEqual([]);
     const host = await mountElement('cf-legend', { items: [{ label: 'North' }, { label: 'South' }], interactive: true });
-    const toggles = heard(host, 'cf-series-toggle');
+    const toggles = heard(host, 'cf-change');
     await click(present(allInside(host, '[part="button"]')[0]));
     expect(toggles).toEqual([{ key: 'North', visible: false, hidden: ['North'] }]);
   });

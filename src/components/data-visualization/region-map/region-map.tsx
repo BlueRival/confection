@@ -19,8 +19,6 @@ const NOTHING: DrawnMap = { height: 0, frames: [], regions: [], cities: [] };
  * map of that region, and a button leads back. The page loads the maps and gives them to the component in `maps`. Map files for every country are at
  * https://github.com/BlueRival/confection-geography: copy those you need into your own project.
  *
- * @fires cf-point-focus - When a region becomes the active reading, by pointer or keyboard. detail: { index, id, name, value }.
- * @fires cf-region-open - When a person chooses a region, by a click or the Enter key. detail: { id, name }.
  * @part figure - The figure that holds everything.
  * @part legend - The color classes and their ranges.
  * @part back - The button that leads back to the map before this one.
@@ -66,7 +64,7 @@ export class CfRegionMap extends CfChart {
     value: number | null;
   }>;
   /** When a person chooses a region, by a click or the Enter key. An application can load the map of that region then. detail: { id, name }. */
-  @Event({ eventName: 'cf-region-open', bubbles: true, composed: true, cancelable: false }) cfRegionOpen!: EventEmitter<OpenedRegion>;
+  @Event({ eventName: 'cf-open', bubbles: true, composed: true, cancelable: false }) cfOpen!: EventEmitter<OpenedRegion>;
 
   // The maps that lead to this one, the first one first.
   @State() trail: readonly string[] = [];
@@ -133,7 +131,7 @@ export class CfRegionMap extends CfChart {
     if (this.maps?.[id]) {
       this.place = id;
     }
-    this.cfRegionOpen.emit({ id, name });
+    this.cfOpen.emit({ id, name });
   }
 
   // The button is gone after the way back to the first map, so the focus moves to the map.

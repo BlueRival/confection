@@ -51,7 +51,6 @@ interface Stack {
  * band on the one before it, the first series at the bottom, and a missing value counts as 0. `series` is [{ key, label, slot? }]. `data` is
  * [{ date: '2026-10-01', values: { [key]: number } }], in date order.
  *
- * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The legend of 2 or more series.
  * @part plot - The focusable plot area.

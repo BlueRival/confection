@@ -8,6 +8,7 @@ import { ChildItems } from '../../../shared/slots';
 import { entryOf, markOf, sectionsOf } from './legend.marks';
 import type { LegendSection } from './legend.marks';
 import type { LegendEntry, LegendItem, SeriesToggleDetail } from './legend.types';
+import { CfInteractive } from '../../../shared/interactive';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { items: [] as LegendItem[], hidden: [] as string[] };
@@ -25,7 +26,6 @@ const keyOf = (entry: LegendEntry): string => entry.key ?? entry.label;
  * off and on: `hidden` holds the keys that are off, and a series keeps its color while it is hidden.
  *
  * @slot - The entries: `cf-legend-item` elements. They come after the entries of `items`.
- * @fires cf-series-toggle - When an entry is switched or Show all is chosen. detail: { key, visible, hidden }.
  * @part frame - What holds the heading and the sections. Drawn with a heading, a frame or a section.
  * @part heading - The heading of the legend.
  * @part section - One section: its title and its list.
@@ -55,7 +55,7 @@ const keyOf = (entry: LegendEntry): string => entry.key ?? entry.label;
   ],
   shadow: true,
 })
-export class CfLegend {
+export class CfLegend extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** How the entries lie: in a row that wraps, one below the other, or in columns of one width. */
@@ -82,7 +82,7 @@ export class CfLegend {
   // The sentence that a screen reader announces after a change.
   @State() note = '';
   /** When an entry is switched or Show all is chosen. detail: { key, visible, hidden }. */
-  @Event({ eventName: 'cf-series-toggle', bubbles: true, composed: true, cancelable: false }) cfSeriesToggle!: EventEmitter<SeriesToggleDetail>;
+  @Event({ eventName: 'cf-change', bubbles: true, composed: true, cancelable: false }) cfChange!: EventEmitter<SeriesToggleDetail>;
 
   private readonly tags = new ChildItems(() => this.host, 'cf-legend-item');
 
@@ -123,13 +123,13 @@ export class CfLegend {
       visible: this.visibleCount,
       total: this.entries.length,
     });
-    this.cfSeriesToggle.emit({ key: keyOf(entry), visible: wasOff, hidden: [...this.hidden] });
+    this.cfChange.emit({ key: keyOf(entry), visible: wasOff, hidden: [...this.hidden] });
   }
 
   private readonly showAll = (): void => {
     this.hidden = [];
     this.note = textOf(this.host, 'allSeriesShowing', { count: this.entries.length });
-    this.cfSeriesToggle.emit({ key: null, visible: true, hidden: [] });
+    this.cfChange.emit({ key: null, visible: true, hidden: [] });
   };
 
   // The mark, the label and the value of an entry.

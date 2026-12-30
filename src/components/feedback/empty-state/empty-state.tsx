@@ -21,8 +21,6 @@ const ICONS: Readonly<Record<EmptyKind, IconName>> = { empty: 'folder', 'no-resu
  * With `kind="no-results"` it writes the title, the text, up to 3 suggestions and the Clear button itself, from `noun`, `query` and `filters`. With
  * `kind="error"` it draws the Try again button, a link to the status of the service, and a line with a reference code, and a screen reader hears it at once.
  *
- * @fires clear - The user pressed Clear search or Clear filters. The page resets the search and the filters.
- * @fires retry - The user pressed Try again. The page repeats the request and sets `retrying` while it runs.
  * @slot - The text: why there is nothing and what happens next, in 1 or 2 sentences.
  * @slot actions - The buttons, after the ones that a kind draws itself.
  * @part base - The empty state.
@@ -80,9 +78,9 @@ export class CfEmptyState {
   /** Error: shows that the retry is running, and blocks the Try again button. */
   @Prop({ reflect: true }) retrying = false;
   /** The user pressed Clear search or Clear filters. The page resets the search and the filters. */
-  @Event({ eventName: 'clear', bubbles: true, composed: true, cancelable: false }) clear!: EventEmitter<void>;
+  @Event({ eventName: 'cf-clear', bubbles: true, composed: true, cancelable: false }) cfClear!: EventEmitter<void>;
   /** The user pressed Try again. The page repeats the request and sets `retrying` while it runs. */
-  @Event({ eventName: 'retry', bubbles: true, composed: true, cancelable: false }) retry!: EventEmitter<void>;
+  @Event({ eventName: 'cf-retry', bubbles: true, composed: true, cancelable: false }) cfRetry!: EventEmitter<void>;
 
   private readonly slots = new SlotWatcher(() => this.host);
 
@@ -133,8 +131,8 @@ export class CfEmptyState {
     const isSearch = this.kind === 'no-results';
     return isError || isSearch || this.slots.has('actions') ? (
       <div part="actions" class="cf-empty-state__actions">
-        {isError ? renderRetry(this, () => this.retry.emit()) : null}
-        {isSearch ? renderClear(this, () => this.clear.emit()) : null}
+        {isError ? renderRetry(this, () => this.cfRetry.emit()) : null}
+        {isSearch ? renderClear(this, () => this.cfClear.emit()) : null}
         <slot name="actions"></slot>
       </div>
     ) : null;

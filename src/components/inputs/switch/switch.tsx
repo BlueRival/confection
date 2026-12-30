@@ -4,6 +4,7 @@ import { CfFormControl } from '../../../shared/form-control';
 import { Icon } from '../../../shared/icon/icon';
 import { textOf } from '../../../shared/language/language';
 import { fieldChecked } from '../../../shared/event-target';
+import type { FieldAnswer } from '../../../shared/field.types';
 
 /**
  * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
@@ -55,6 +56,10 @@ export class CfSwitch extends CfFormControl {
   }
 
   // A switch submits its value only while it is on.
+  protected override get answer(): FieldAnswer {
+    return { value: this.value, checked: this.checked };
+  }
+
   override get formValue(): string | null {
     return this.checked ? this.value : null;
   }

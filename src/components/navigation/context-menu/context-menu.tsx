@@ -31,8 +31,6 @@ type DomElement = NonNullable<ReturnType<Document['elementFromPoint']>>;
  * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
  *
  * @slot - The content whose rows or items open the menu.
- * @fires cf-context-open - Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target.
- * @fires cf-select - The user chose an item. `detail.value` is the item's value and `detail.context` is the context.
  * @part menu - The raised list of items.
  * @part item - One menu item.
  * @part divider - A line between groups of items.
@@ -63,7 +61,7 @@ export class CfContextMenu {
   @Prop({ reflect: true, mutable: true }) open = false;
   @State() _submenu: OpenSubmenu = NO_SUBMENU;
   /** Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target. */
-  @Event({ eventName: 'cf-context-open', bubbles: true, composed: true, cancelable: true }) cfContextOpen!: EventEmitter<{ context: string }>;
+  @Event({ eventName: 'cf-open', bubbles: true, composed: true, cancelable: true }) cfOpen!: EventEmitter<{ context: string }>;
   /** The user chose an item. `detail.value` is the item's value and `detail.context` is the context. */
   @Event({ eventName: 'cf-select', bubbles: true, composed: true, cancelable: false }) cfSelect!: EventEmitter<MenuChoice & { context: string }>;
 
@@ -186,7 +184,7 @@ export class CfContextMenu {
   private show(target: DomElement, clientX: number, clientY: number): void {
     this.origin = target;
     this.context = this.contextOf(target);
-    if (this.cfContextOpen.emit({ context: this.context }).defaultPrevented) {
+    if (this.cfOpen.emit({ context: this.context }).defaultPrevented) {
       return;
     }
     this.pending = { clientX, clientY };

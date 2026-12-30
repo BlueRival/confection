@@ -31,7 +31,7 @@ describe('scatter-plot', () => {
     await press(inside(host, '[part="plot"]'), 'ArrowRight');
     const names = (): string[] => textsOf(host, 'tbody th');
     expect(names()).toEqual(['One', 'Two', 'Three']);
-    await send(inside(host, 'cf-legend'), new CustomEvent('cf-series-toggle', { detail: { hidden: ['a'] } }));
+    await send(inside(host, 'cf-legend'), new CustomEvent('cf-change', { detail: { hidden: ['a'] } }));
     expect([names(), textsOf(host, '[aria-live="polite"]').join('')]).toEqual([['Two'], '']);
     await press(inside(host, '[part="plot"]'), 'End');
     expect(textsOf(host, '[part="tooltip"] .cf-chart-tooltip__value')).toEqual(['Two']);
@@ -96,7 +96,7 @@ describe('a scatter plot whose groups are all hidden', () => {
       ],
       interactiveLegend: true,
     });
-    await send(inside(host, 'cf-legend'), new CustomEvent('cf-series-toggle', { detail: { hidden: ['a', 'b'] } }));
+    await send(inside(host, 'cf-legend'), new CustomEvent('cf-change', { detail: { hidden: ['a', 'b'] } }));
     await press(inside(host, '[part="plot"]'), 'ArrowRight');
     expect([allInside(host, '.cf-chart-axis__svg circle').length, textsOf(host, '[aria-live="polite"]').join('')]).toEqual([0, '']);
   });

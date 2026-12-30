@@ -28,7 +28,6 @@ import type { TextKey } from '../../../shared/language/english';
  * [{ label, value, total }]. An item with `total: true` is a total drawn from zero (its `value` is the level, and when
  * it is left out the running total is used). Every other item is a change that is added to the running total.
  *
- * @fires cf-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value, total }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The key to total, increase, and decrease.
  * @part plot - The focusable plot area.

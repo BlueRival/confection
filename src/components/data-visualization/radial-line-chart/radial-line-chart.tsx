@@ -21,7 +21,6 @@ const COLORS = 8;
  * is at the top, and the others follow clockwise. `series` is [{ key, label }], and `data` is [{ label, values: { [key]: number } }], one row for each
  * category. A line is broken where a value is missing.
  *
- * @fires cf-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The names of the lines, when there are two or more.
  * @part plot - The focusable plot area.
