@@ -32,7 +32,7 @@ async function range(settings: Record<string, SettingValue> = {}): Promise<{ hos
 const day = (host: HTMLElement, date: string): HTMLElement => inside(inside(host, 'cf-calendar'), `[data-date="${date}"]`);
 // Chooses a date in the calendar with Enter, as the keyboard does.
 const choose = (host: HTMLElement, date: string): Promise<KeyboardEvent> => press(day(host, date), 'Enter');
-const errorsOf = (host: HTMLElement): string[] => textsOf(host, '.cf-inline-validation-message');
+const errorsOf = (host: HTMLElement): string[] => textsOf(host, '.cf-inline-message');
 const presetButton = (host: HTMLElement, label: string): HTMLElement =>
   present(allInside(host, '.cf-date-range-picker__presets button').find((button) => button.textContent === label));
 const hint = (host: HTMLElement): string => (textsOf(host, '#hint')[0] ?? '').replace(/\s+/g, ' ');

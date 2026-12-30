@@ -2,6 +2,7 @@ import type { Example } from '../../spec-support/sample.ts';
 
 export const example: Example = {
   title: 'Revision history table',
+  group: 'Documents',
   description: 'The approved versions of a document, the newest first, with a `tag` on the current one. It is a `heading` and a `table`.',
   samples: [
     {
@@ -87,9 +88,7 @@ export const example: Example = {
     </section>
   </div>
   <footer class="cf-running-header-and-footer__footer">
-    <span class="cf-running-header-and-footer__start">Internal</span><span class="cf-running-header-and-footer__end"><span class="cf-page-number"><span>Page
-    </span><span class="cf-page-number__current">5</span><span> of
-    </span><span class="cf-page-number__total">24</span></span></span>
+    <span class="cf-running-header-and-footer__start">Internal</span><span class="cf-running-header-and-footer__end">Page 5 of 24</span>
   </footer>
 </div>`,
     },
@@ -177,9 +176,7 @@ export const example: Example = {
     </section>
   </div>
   <footer class="cf-running-header-and-footer__footer">
-    <span class="cf-running-header-and-footer__start">Internal</span><span class="cf-running-header-and-footer__end"><span class="cf-page-number"><span>Page
-    </span><span class="cf-page-number__current">5</span><span> of
-    </span><span class="cf-page-number__total">24</span></span></span>
+    <span class="cf-running-header-and-footer__start">Internal</span><span class="cf-running-header-and-footer__end">Page 5 of 24</span>
   </footer>
 </div>`,
     },

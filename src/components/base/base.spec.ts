@@ -10,6 +10,10 @@ describe('the base stylesheet', () => {
     expect(sheet).toMatch(/@layer cf\.base \{/);
   });
 
+  it('draws an address upright, in the type of its place', () => {
+    expect(sheet).toMatch(/:where\(address\) \{\s*font-style: normal;/);
+  });
+
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });

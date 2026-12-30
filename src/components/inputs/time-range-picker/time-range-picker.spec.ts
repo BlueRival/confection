@@ -31,7 +31,7 @@ async function range(settings: Record<string, SettingValue> = {}) {
     sent,
     problem: () => internalsOf(host).validationMessage,
     group: inside(host, '.cf-field-pair__fields'),
-    errors: () => textsOf(host, '.cf-inline-validation-message'),
+    errors: () => textsOf(host, '.cf-inline-message'),
   };
 }
 

@@ -7,7 +7,6 @@ import { openLibraryPage, readPrefix, registerLibrary } from './open-library.ts'
 
 const prefix = readPrefix();
 const NOTICES = ['callout', 'alert-banner'];
-const DOCUMENT_BOXES = ['recommendation-block'];
 
 describe('a box with a message', () => {
   let browser: Browser;
@@ -16,9 +15,8 @@ describe('a box with a message', () => {
   beforeAll(async () => {
     browser = await launch('chromium');
     const tags = NOTICES.map((name) => `<${prefix}-${name} heading="Title">Text</${prefix}-${name}>`);
-    const boxes = DOCUMENT_BOXES.map((name) => `<section class="${prefix}-${name} ${prefix}-${name}--single">Text</section>`);
     const banner = `<${prefix}-alert-banner id="edge" edge-to-edge heading="Title">Text</${prefix}-alert-banner>`;
-    page = await openLibraryPage(browser, `<div style="--${prefix}-radius-container: 24px">${[...tags, ...boxes].join('')}${banner}</div>`);
+    page = await openLibraryPage(browser, `<div style="--${prefix}-radius-container: 24px">${tags.join('')}${banner}</div>`);
     await registerLibrary(
       page,
       NOTICES.map((name) => `${prefix}-${name}`),
@@ -37,10 +35,6 @@ describe('a box with a message', () => {
 
   it.each(NOTICES)('has every corner and every line: %s', async (name) => {
     expect(await boxOf(`${prefix}-${name}:not(#edge)`, `${prefix}-${name}`)).toEqual({ corners: '24px', lines: [true, true, true, true] });
-  });
-
-  it.each(DOCUMENT_BOXES)('has every corner in a document: %s', async (name) => {
-    expect((await boxOf(`.${prefix}-${name}`, `${prefix}-${name}`)).corners).toBe('24px');
   });
 
   it('is square and open at the end when it runs from edge to edge of the window', async () => {

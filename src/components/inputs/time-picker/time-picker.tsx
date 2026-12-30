@@ -34,7 +34,7 @@ import type { Reader } from '../../../shared/language/reader';
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css',
+    '../../feedback/inline-message/inline-message.css',
     '../text-input/text-input.css',
     '../combobox/combobox.css',
     'time-picker.css',

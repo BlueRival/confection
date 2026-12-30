@@ -34,4 +34,4 @@
 - `text-input`: the field that this item is based on, and the item for number-like identifiers.
 - `form-field`: the label, hint, and error structure.
 - `slider`: picks an approximate number on a track.
-- `inline-validation-message`: the error message.
+- `inline-message`: the error message.

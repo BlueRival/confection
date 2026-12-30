@@ -16,7 +16,7 @@ confection is a command line tool that builds a component library in your brand:
 parts that developers put together to make web apps, sites and emails. You describe the brand once, with its colors, fonts, corners and line
 thickness, and every part follows it.
 
-- **Over 250 elements:** buttons and form fields up to data tables, charts, emails and slides.
+- **Over 200 elements:** buttons and form fields up to data tables, charts, emails and slides.
 - **Seven targets:** custom elements for plain HTML, typed wrappers for React, Vue and Angular, components for Ember and SolidJS, and components for Astro that
   render on the server.
 - **Light and dark:** every other color is worked out from the brand colors, for a light and a dark theme.

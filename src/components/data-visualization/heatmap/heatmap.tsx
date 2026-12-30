@@ -1,5 +1,6 @@
 // Implements components/heatmap/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data table,
 // and heatmap classes inside its shadow root.
+import { ChartEmpty } from '../../../shared/chart-parts/chart-parts.empty';
 import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
@@ -41,6 +42,7 @@ const axisWidth = (text: string): number => textWidth(text, FONT, AXIS_GLYPH);
     'heatmap.css',
     '../../../generated/heatmap-info-scale.css',
     '../../../shared/skeleton-shape.css',
+    '../../../shared/chart-empty.css',
     'heatmap.host.css',
   ],
   shadow: true,
@@ -184,14 +186,7 @@ export class CfHeatmap extends CfChart {
 
   override renderLoaded(): VNode {
     if (!this.hasData) {
-      return (
-        <cf-chart-empty-state
-          size={this.size}
-          heading={this.emptyHeading ?? textOf(this.host, 'noDataForPeriod')}
-          text={this.emptyText}
-          icon="chart"
-        ></cf-chart-empty-state>
-      );
+      return <ChartEmpty size={this.size} heading={this.emptyHeading ?? textOf(this.host, 'noDataForPeriod')} text={this.emptyText} icon="chart" />;
     }
     return super.renderLoaded();
   }

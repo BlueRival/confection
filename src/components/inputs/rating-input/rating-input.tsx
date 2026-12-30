@@ -29,7 +29,7 @@ const DEFAULTS = { words: [] as string[] };
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css',
+    '../../feedback/inline-message/inline-message.css',
     '../../actions/button/button.css',
     'rating-input.css',
     'rating-input.host.css',

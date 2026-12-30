@@ -5,7 +5,7 @@
 
 ## When not to use
 
-- The identification of the account alone, with no link columns: use `site-identifier`.
+- The identification of the account alone, with no link columns: use `app-footer`.
 - The footer row of a printed page: use `running-header-and-footer`.
 - Page-to-page navigation inside content, such as next and previous: use a pagination component.
 
@@ -27,6 +27,5 @@
 
 ## Related items
 
-- `site-identifier`: the identification inside this item.
 - `container`: the page margins.
 - `page-header-block`: the top of the page.

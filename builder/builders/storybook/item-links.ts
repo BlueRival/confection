@@ -16,8 +16,8 @@ export const titleOf = ({ category, title }: Item): string => `Components/${labe
  */
 export const titleWithTags = (item: Item): string => `${titleOf(item)}: ${item.components.map(({ tag }) => tag).join(' ')}`.replace(/: $/, '');
 
-/** The title of the page of an example. */
-export const titleOfExample = ({ title }: Pick<Example, 'title'>): string => `Examples/${title}`;
+/** The title of the page of an example: its place in the menu is under its group. */
+export const titleOfExample = ({ title, group }: Pick<Example, 'title' | 'group'>): string => `Examples/${group}/${title}`;
 
 /**
  * How a text names items. A text on the use of an item means an item by its bare name. A text of rules or of accessibility also names elements of HTML

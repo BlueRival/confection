@@ -1,4 +1,4 @@
-// What the combo chart and the throughput chart share: bars and lines on one value scale. It is in a file of its own because Stencil reads the
+// What the combo chart draws: bars and lines on one value scale. It is in a file of its own because Stencil reads the
 // settings of a base class only through an import. A subclass sets `prefix` (its CSS class prefix), `kind`, and may replace `seriesList`, `rows`,
 // `axisText`, and `longText`. Renders the css-elements chart axis, tooltip, data table, legend, and combo chart classes inside the shadow root.
 import { Fragment, Prop, h, Event, getElement } from '@stencil/core';

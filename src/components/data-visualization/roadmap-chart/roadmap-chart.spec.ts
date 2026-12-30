@@ -36,7 +36,7 @@ describe('roadmap-chart by a person', () => {
     const host = await mountElement('cf-roadmap-chart', { lanes: LANES, initiatives: ITEMS });
     expect(textsOf(host, 'tbody tr')).toEqual(['FirstLaneQ3 2026Q4 2026Done', 'SecondLaneQ1 2027Q1 2027Planned']);
     const empty = await mountElement('cf-roadmap-chart', { lanes: LANES, initiatives: [], emptyHeading: 'Nothing planned' });
-    expect(Reflect.get(empty.shadowRoot?.querySelector('cf-chart-empty-state') as object, 'heading')).toBe('Nothing planned');
+    expect(Reflect.get(empty.shadowRoot?.querySelector('cf-empty-state') as object, 'heading')).toBe('Nothing planned');
   });
 });
 

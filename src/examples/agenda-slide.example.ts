@@ -21,14 +21,15 @@ const agenda = (id: string, page: number, current = 0): string => {
   const body = `<ol class="cf-ordered-list cf-ordered-list--plain">
   ${rows.join('\n  ')}
 </ol>
-<p class="cf-inset-text">Decision needed: approve the migration budget for 2027, $1,250,000.</p>`;
+<cf-callout variant="neutral" plain>Decision needed: approve the migration budget for 2027, $1,250,000.</cf-callout>`;
   return slide({ id, title: 'Agenda', page, body });
 };
 
 export const example: Example = {
   title: 'Agenda slide',
+  group: 'Slides',
   description:
-    'The parts of a talk in order, each with its time, and what the talk is for. It is a `slide-frame` with an `ordered-list` of `agenda-item` rows and an `inset-text` with the decision. Show it again between two parts with the current row marked.',
+    'The parts of a talk in order, each with its time, and what the talk is for. It is a `slide-frame` with an `ordered-list` of `agenda-item` rows and a plain `callout` with the decision. Show it again between two parts with the current row marked.',
   samples: [
     { name: 'Before the first part', html: agenda('agenda-start', 2) },
     { name: 'Between two parts, with the current one marked', html: agenda('agenda-second', 6, 2) },

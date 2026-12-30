@@ -86,7 +86,9 @@ describe('heatmap', () => {
     ];
     for (const state of states) {
       const host = await mountElement('cf-heatmap', { ...state, emptyHeading: 'Nothing yet', emptyText: 'Try later.' });
-      expect(Reflect.get(inside(host, 'cf-chart-empty-state'), 'heading')).toBe('Nothing yet');
+      expect(Reflect.get(inside(host, 'cf-empty-state'), 'heading')).toBe('Nothing yet');
+      const empty = inside(host, 'cf-empty-state');
+      expect([empty.classList.contains('cf-chart-empty--md'), empty.textContent]).toEqual([true, 'Try later.']);
       expect(allInside(host, '[part="plot"], [part="legend"], [part="table"]')).toHaveLength(0);
     }
   });

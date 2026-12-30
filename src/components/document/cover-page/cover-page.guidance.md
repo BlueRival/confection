@@ -18,7 +18,7 @@
 3. The `subtitle` states the scope in one sentence: "Spend by account and project for July 1 to September 30, 2026, with a recommendation on committed use discounts."
 4. The Date fact is the publication date in prose: "October 9, 2026".
 5. The Version fact is a number with a status when the document is not final: "1.0" or "0.3 draft".
-6. The Classification fact is one of the company's classification words: "Public", "Internal", "Confidential", or "Restricted", the same words `confidential-label` uses.
+6. The Classification fact is one of the company's classification words: "Public", "Internal", "Confidential", or "Restricted".
 7. The Prepared by fact names the team: "Example Company support team".
 8. The cover has no tagline, no slogan, no photograph, and no illustration.
 9. The cover has one logo and one brand band.
@@ -39,4 +39,3 @@
 - `divider`: its brand look is the band.
 - `document-page`, `table-of-contents`: the pages after the cover.
 - `executive-summary`: the usual page 2 or page 3.
-- `site-identifier`: the text identifier when no lockup is supplied.

@@ -21,7 +21,7 @@ async function field(settings: Record<string, SettingValue> = {}): Promise<{ hos
   return { host, input: inside<HTMLInputElement>(host, '#control') };
 }
 const blur = (input: HTMLElement): Promise<FocusEvent> => send(input, new FocusEvent('blur'));
-const shown = (host: HTMLElement): string => textsOf(host, '.cf-inline-validation-message')[0] ?? '';
+const shown = (host: HTMLElement): string => textsOf(host, '.cf-inline-message')[0] ?? '';
 
 describe('number-input', () => {
   it('renders cf-number-input with its defaults', async () => {

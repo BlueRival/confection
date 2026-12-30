@@ -33,7 +33,7 @@ const isDisableable = (element: Element): element is Disableable => 'disabled' i
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     'fieldset.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css',
+    '../../feedback/inline-message/inline-message.css',
     'fieldset.host.css',
   ],
   shadow: true,
@@ -110,8 +110,8 @@ export class CfFieldset {
 
   private renderError() {
     return this.error ? (
-      <p part="error" role="paragraph" class="cf-inline-validation-message" id="error">
-        <Icon name="error" class="cf-inline-validation-message__icon" />
+      <p part="error" role="paragraph" class="cf-inline-message cf-inline-message--error cf-inline-message--plain" id="error">
+        <Icon name="error" class="cf-inline-message__icon" />
         <span class="cf-visually-hidden-text">{textOf(this.host, 'errorBefore')}</span>
         {this.error}
       </p>

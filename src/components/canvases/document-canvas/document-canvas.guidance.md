@@ -29,4 +29,4 @@
 - `document-page`: one sheet, with its content placed by hand.
 - `page-break-rule`: the classes that start a sheet or keep blocks together.
 - `cover-page`, `table-of-contents`, `signature-block`: parts of a document.
-- `print-this-page`: the button that prints.
+- `button`: with the icon `printer` and `window.print()`, the button that prints. The example Print control shows it.

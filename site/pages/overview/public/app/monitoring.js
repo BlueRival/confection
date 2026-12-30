@@ -38,7 +38,7 @@ const hubCard = (hub) =>
   stateCard(
     { eyebrow: hub.manager, heading: hub.name, state: hub.status, detail: `${String(hub.load)}% of capacity` },
     gauge(hub),
-    el('cf-freshness-timestamp', { state: 'fresh', label: 'Checked', time: '1 minute ago', datetime: `${TODAY}T14:40:00Z` }),
+    el('p', { class: 'cf-caption-text' }, 'Checked ', el('time', { dateTime: `${TODAY}T14:40:00Z` }, '1 minute ago')),
   );
 
 const incident = () =>

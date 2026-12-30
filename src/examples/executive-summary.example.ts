@@ -2,6 +2,7 @@ import type { Example } from '../../spec-support/sample.ts';
 
 export const example: Example = {
   title: 'Executive summary',
+  group: 'Documents',
   description:
     'The page of a report that a reader with one minute reads: the conclusion, the figures, the main points, and the decision that is asked. It is a `document-page` with a `heading`, `stat-block` figures and an `unordered-list`.',
   samples: [
@@ -128,11 +129,7 @@ export const example: Example = {
       <div class="cf-running-header-and-footer__footer">
         <p class="cf-running-header-and-footer__start">Internal</p>
         <p class="cf-running-header-and-footer__end">
-          <span class="cf-page-number cf-page-number--tabular">
-            <span>Page
-            </span><span class="cf-page-number__current">3</span><span> of
-            </span><span class="cf-page-number__total">26</span>
-          </span>
+          Page 3 of 26
         </p>
       </div>
     </div>
@@ -268,11 +265,7 @@ export const example: Example = {
       <div class="cf-running-header-and-footer__footer">
         <p class="cf-running-header-and-footer__start">Internal</p>
         <p class="cf-running-header-and-footer__end">
-          <span class="cf-page-number cf-page-number--tabular">
-            <span>Page
-            </span><span class="cf-page-number__current">3</span><span> of
-            </span><span class="cf-page-number__total">26</span>
-          </span>
+          Page 3 of 26
         </p>
       </div>
     </div>

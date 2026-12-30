@@ -34,5 +34,5 @@
 
 - `section`: gives the entries, their numbers and their order.
 - `in-page-navigation`: a list beside the text that marks the section in view.
-- `page-number`: the page number as printed in the footer.
+- `running-header-and-footer`: the page number as printed in the footer.
 - `document-page`: the sheet that holds the block on its own page.

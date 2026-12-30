@@ -12,6 +12,26 @@ describe('link', () => {
   });
 });
 
+// The icon of each element inside the link, in order: null for the text.
+const icons = (host: HTMLElement): (string | null)[] => [...inside(host, 'a').children].map((one) => one.getAttribute('data-icon'));
+
+describe('the arrow of a link', () => {
+  it('stands after the text, pointing on, with the setting alone or with "end"', async () => {
+    expect(icons(await mount('<cf-link arrow href="#next">Next</cf-link>'))).toEqual([null, 'arrow-right']);
+    expect(icons(await mount('<cf-link arrow="end" href="#next">Next</cf-link>'))).toEqual([null, 'arrow-right']);
+  });
+
+  it('stands before the text, pointing back, with "start"', async () => {
+    const host = await mount('<cf-link arrow="start" variant="standalone" href="#projects">Back to Projects</cf-link>');
+    expect(icons(host)).toEqual(['arrow-left', null]);
+    expect(inside(host, '[data-icon]').classList.contains('cf-link__icon--start')).toBe(true);
+  });
+
+  it('is left out without the setting', async () => {
+    expect(icons(await mount('<cf-link href="#next">Next</cf-link>'))).toEqual([null]);
+  });
+});
+
 describe('a link past the menu', () => {
   const added: HTMLElement[] = [];
   const region = (html: string): HTMLElement => {

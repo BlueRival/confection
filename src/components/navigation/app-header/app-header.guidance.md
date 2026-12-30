@@ -7,7 +7,7 @@
 
 - A page of an editorial or informational site with only a title and a few links: use `page-header-block`.
 - The navigation links of one section: use `side-navigation`.
-- The identity statement at the foot of a page: use `site-identifier` through `app-footer`.
+- The identity statement at the foot of a page: use `app-footer`.
 - The title of a document: use `document-title-block`.
 
 ## Content rules
@@ -34,5 +34,5 @@
 - `primary-navigation`: fills the navigation slot, with `variant="on-brand"` on the navy bar.
 - `side-navigation`: the navigation for one section, below the header.
 - `app-footer`: the matching bottom of the page.
-- `divider`, `site-identifier`: parts the header and footer reuse.
+- `divider`: a part the header and footer reuse.
 - `button`, `text-input`: fill the actions and search slots.

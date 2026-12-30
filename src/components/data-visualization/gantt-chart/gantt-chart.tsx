@@ -1,5 +1,6 @@
 // Implements components/gantt-chart/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, reference line, and gantt chart classes inside its shadow root.
+import { ChartEmpty } from '../../../shared/chart-parts/chart-parts.empty';
 import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
@@ -54,6 +55,7 @@ import type { TextKey } from '../../../shared/language/english';
     '../reference-line/reference-line.css',
     'gantt-chart.css',
     '../../../shared/skeleton-shape.css',
+    '../../../shared/chart-empty.css',
     'gantt-chart.host.css',
   ],
   shadow: true,
@@ -167,14 +169,7 @@ export class CfGanttChart extends CfChart {
 
   override renderLoaded(): VNode {
     if (!this.hasData) {
-      return (
-        <cf-chart-empty-state
-          size={this.size}
-          heading={this.emptyHeading ?? textOf(this.host, 'noTasks')}
-          text={this.emptyText}
-          icon="calendar"
-        ></cf-chart-empty-state>
-      );
+      return <ChartEmpty size={this.size} heading={this.emptyHeading ?? textOf(this.host, 'noTasks')} text={this.emptyText} icon="calendar" />;
     }
     return super.renderLoaded();
   }

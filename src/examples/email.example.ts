@@ -3,6 +3,7 @@ import type { Example } from '../../spec-support/sample.ts';
 
 export const example: Example = {
   title: 'Emails',
+  group: 'Emails',
   description:
     'Whole emails as plain HTML, each made from one message by `renderEmail(layout, message)` of `confection/email`. Mail programs run no scripts and know no custom properties, so an email holds no components: `renderEmail` writes the colors and sizes of your brand as values, adds the line that an inbox shows beside the subject, and gives a text part too. The layouts are `alert-email`, `announcement-email`, `digest-email` and `single-column-email`.',
   samples: [

@@ -39,12 +39,12 @@ describe('time-picker', () => {
     const problem = async (): Promise<string> => host.getProblem();
     await enter(input, 'noonish');
     expect(await problem()).not.toBe('');
-    expect(textsOf(host, '.cf-inline-validation-message')).toEqual([]);
+    expect(textsOf(host, '.cf-inline-message')).toEqual([]);
     await leave(input);
-    expect(textsOf(host, '.cf-inline-validation-message')).toHaveLength(1);
+    expect(textsOf(host, '.cf-inline-message')).toHaveLength(1);
     host.formResetCallback();
     await rendered();
-    expect([input.value, await problem(), textsOf(host, '.cf-inline-validation-message')]).toEqual(['', '', []]);
+    expect([input.value, await problem(), textsOf(host, '.cf-inline-message')]).toEqual(['', '', []]);
   });
 
   it('lists the times from min to max at each step, and uses 30 minutes for a step that is not 15, 30, or 60', async () => {
@@ -131,7 +131,7 @@ describe('time-picker', () => {
     await enter(input, typed);
     await leave(input);
     expect([host.value, input.value, changes.length, internalsOf(host).validationMessage]).toEqual(['', typed, 1, message]);
-    expect(textsOf(host, '.cf-inline-validation-message')).toEqual([`Error: ${message}`]);
+    expect(textsOf(host, '.cf-inline-message')).toEqual([`Error: ${message}`]);
   });
 
   it('says the time zone in the hint and the field, and is not valid without a time when it is required', async () => {

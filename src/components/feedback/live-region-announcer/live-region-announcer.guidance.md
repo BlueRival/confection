@@ -6,7 +6,7 @@
 ## When not to use
 
 - The message is also shown as text on the page that the user can reach: put `role="status"` on that text.
-- The message is about one form field: use `inline-validation-message`.
+- The message is about one form field: use `inline-message`.
 - The message needs a decision or an action: use `alert-banner` or `modal-dialog`.
 - The message is long, or has links: show it on the page.
 
@@ -31,4 +31,4 @@
 - `button`, when it copies, `combo-button`, when it is busy, `toast`: announce through this component.
 - `toast`: a visible message that also reaches screen readers.
 - `alert-banner`: a message that stays on the page.
-- `inline-validation-message`: a message about one field.
+- `inline-message`: a message about one field.

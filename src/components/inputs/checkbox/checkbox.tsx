@@ -25,7 +25,7 @@ import { fieldChecked } from '../../../shared/event-target';
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css',
+    '../../feedback/inline-message/inline-message.css',
     'checkbox.css',
     'checkbox.host.css',
   ],

@@ -11,13 +11,10 @@ import { press } from '../../../../spec-support/user.ts';
 import '../area-chart/area-chart.tsx';
 import '../bar-chart/bar-chart.tsx';
 import '../bubble-chart/bubble-chart.tsx';
-import '../burn-down-chart/burn-down-chart.tsx';
-import '../burn-up-chart/burn-up-chart.tsx';
 import '../candlestick-chart/candlestick-chart.tsx';
 import '../combo-chart/combo-chart.tsx';
 import '../line-chart/line-chart.tsx';
 import '../scatter-plot/scatter-plot.tsx';
-import '../throughput-chart/throughput-chart.tsx';
 import '../waterfall-chart/waterfall-chart.tsx';
 import { samples } from './chart-annotation.samples.ts';
 
@@ -37,7 +34,7 @@ const docsSchema = z.object({ components: z.array(z.object({ tag: z.string(), pr
 const { components } = docsSchema.parse(JSON.parse(fs.readFileSync(path.join(SPEC_ROOT, 'docs.json'), 'utf8')));
 const noted = new Set(components.filter(({ props }) => props.some(({ name }) => name === 'annotations')).map(({ tag }) => tag));
 const takesNotes = (name: string): boolean => noted.has(`cf-${name}`);
-const NO_CHARTS: ReadonlySet<string> = new Set(['chart-layout', 'chart-empty-state', 'interactive-legend']);
+const NO_CHARTS: ReadonlySet<string> = new Set(['chart-layout', 'interactive-legend']);
 const charts = fs.readdirSync(GROUP).filter((name) => fs.existsSync(path.join(GROUP, name, `${name}.tsx`)) && !NO_CHARTS.has(name));
 
 const markSchema = z.object({ label: z.string().optional(), date: z.string().optional(), id: z.string().optional() });

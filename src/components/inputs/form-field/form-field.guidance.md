@@ -25,5 +25,5 @@
 ## Related items
 
 - `text-input`, `textarea`, `select`, `checkbox`, `radio-group`, `switch`: the controls a form field holds.
-- `inline-validation-message`: the error part.
+- `inline-message`: the error part.
 - `form`: checks the answers and lists every problem at the top.

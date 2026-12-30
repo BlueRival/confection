@@ -49,7 +49,7 @@ async function answer(host: HTMLElement, id: string, value: string, type: 'input
   field(host, id).dispatchEvent(new Event(type, { bubbles: true }));
   await rendered();
 }
-const messages = (host: HTMLElement): string[] => [...host.querySelectorAll('cf-inline-validation-message')].map((line) => line.textContent);
+const messages = (host: HTMLElement): string[] => [...host.querySelectorAll('cf-inline-message')].map((line) => line.textContent);
 const listed = (host: HTMLElement): string[] => textsOf(host, '.cf-error-summary__link');
 
 afterEach(() => vi.restoreAllMocks());

@@ -1,10 +1,9 @@
-import { textOf } from '../../../shared/language/language';
 // Implements components/app-footer/spec.md, spec version 0.1.0. Renders the css-elements app footer, brand band, and
 // site identifier inside its shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { SlotWatcher } from '../../../shared/slots';
-import { identifierLinks, officialStatement } from '../../../shared/identifier-links';
+import { SiteIdentifier } from '../../../shared/site-identifier';
 import type { FooterLink, FooterSection } from './app-footer.types';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
@@ -30,7 +29,7 @@ const DEFAULTS = {
     '../../../shared/visually-hidden-text.css',
     '../../content/divider/divider.css',
     '../../layout-primitives/container/container.css',
-    '../../navigation/site-identifier/site-identifier.css',
+    '../../../shared/site-identifier.css',
     'app-footer.css',
     'app-footer.host.css',
   ],
@@ -99,26 +98,9 @@ export class CfAppFooter {
   private renderIdentifier() {
     return (
       <div part="identifier" class="cf-app-footer__identifier">
-        <section class="cf-site-identifier" aria-label={textOf(this.host, 'siteIdentifier')}>
-          <div class="cf-container">
-            <div class="cf-site-identifier__inner">
-              <div class="cf-site-identifier__identity">
-                {this.slots.has('logo') ? <slot name="logo" {...{ class: 'cf-app-footer__logo' }}></slot> : null}
-                <p class="cf-site-identifier__account">{this.accountName}</p>
-              </div>
-              <ul class="cf-site-identifier__links">
-                {(this.metaLinks ?? identifierLinks(this.host)).map((link) => (
-                  <li>
-                    <a class="cf-site-identifier__link" href={link.href}>
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              {officialStatement(this.host) ? <p class="cf-site-identifier__statement">{officialStatement(this.host)}</p> : null}
-            </div>
-          </div>
-        </section>
+        <SiteIdentifier host={this.host} account={this.accountName} links={this.metaLinks}>
+          {this.slots.has('logo') ? <slot name="logo" {...{ class: 'cf-app-footer__logo' }}></slot> : null}
+        </SiteIdentifier>
       </div>
     );
   }

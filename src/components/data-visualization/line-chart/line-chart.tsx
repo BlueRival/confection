@@ -11,6 +11,7 @@ import { MAX_SINGLE, notesOf, sharedRange } from './line-chart.helpers';
  * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
  * [{ date: '2026-10-01', values: { [key]: number } }], in date order. A series takes the categorical color of its
  * position in `series`, or of its `slot` (1 to 8) when it has one, so a series keeps its color when others are removed.
+ * A series with `plan: true` is a plan, a target or a forecast: its line is dashed, in a neutral color, with no label at its end.
  * `references` is [{ value, label, variant }] and draws a reference line for each; `reference` is one of them. `annotations`
  * is [{ date, series, text }] and labels the point of a series at a date. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
  * With more than 4 series, or with `layout` set to `multiples`, each series gets a small chart of its own, with its name as a heading, and all of them share one scale.

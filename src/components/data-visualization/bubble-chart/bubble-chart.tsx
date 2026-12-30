@@ -40,6 +40,7 @@ import type { TextKey } from '../../../shared/language/english';
     '../scatter-plot/scatter-plot.css',
     'bubble-chart.css',
     '../../../shared/skeleton-shape.css',
+    '../../../shared/chart-empty.css',
     'bubble-chart.host.css',
   ],
   shadow: true,

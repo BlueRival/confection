@@ -17,7 +17,7 @@ interface ColorHost extends HTMLElement {
   formResetCallback(): void;
 }
 
-const ERROR = '.cf-inline-validation-message';
+const ERROR = '.cf-inline-message';
 
 async function picker(settings: Record<string, SettingValue> = {}): Promise<{ host: ColorHost; input: HTMLInputElement }> {
   const host = await mountElement<ColorHost>('cf-color-picker', { label: 'Label color', ...settings });

@@ -2,6 +2,7 @@ import type { Example } from '../../spec-support/sample.ts';
 
 export const example: Example = {
   title: 'Value to copy',
+  group: 'Actions',
   description:
     'A value that a reader needs somewhere else, with a button that copies it. The `button` copies the text of the element that its setting `copy-from` points to, so the value is written once.',
   samples: [

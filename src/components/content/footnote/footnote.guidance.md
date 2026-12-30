@@ -7,7 +7,7 @@
 ## When not to use
 
 - The information is needed to understand the sentence: put it in the sentence.
-- The note is a single source for a whole chart or table: use `source-reference-line`.
+- The note is a single source for a whole chart or table: write one line in `caption-text` under it.
 - The note is a warning: use `callout` with the type `warning`.
 
 ## Content rules
@@ -28,6 +28,6 @@
 
 ## Related items
 
-- `source-reference-line`: one source for a whole block.
+- `caption-text`: one source for a whole block.
 - `caption-text`: the text style of the note.
 - `ordered-list`: the list structure the notes follow.

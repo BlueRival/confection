@@ -3,6 +3,7 @@
 - Show how 1 to 4 series change over dates: daily spend, open findings, request volume, or uptime.
 - Compare the trend of 5 or more series without crossing lines. Each series then gets a small chart of its own, and all of them share one scale. Set `layout` to `multiples` for the same with fewer series.
 - Compare a series with one fixed limit, such as a daily budget (use `reference`).
+- Compare what happened with a plan that changes over the dates, such as the work left in a sprint against its ideal line (give the series of the plan `plan: true`). The example "Burn-down and burn-up" shows both charts.
 
 ## When not to use
 

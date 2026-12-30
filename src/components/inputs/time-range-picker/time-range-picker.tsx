@@ -27,7 +27,7 @@ import { readerOf, textOf } from '../../../shared/language/language';
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css',
+    '../../feedback/inline-message/inline-message.css',
     '../../../shared/field-pair.css',
     'time-range-picker.css',
     'time-range-picker.host.css',

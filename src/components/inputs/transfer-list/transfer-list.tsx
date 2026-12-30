@@ -42,7 +42,7 @@ const DEFAULTS = { value: [] as string[], items: [] as TransferItem[] };
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css',
+    '../../feedback/inline-message/inline-message.css',
     '../checkbox/checkbox.css',
     '../../actions/button/button.css',
     'transfer-list.css',

@@ -31,6 +31,7 @@ import { CfScatterPlotBase } from '../../../shared/scatter-plot/scatter-plot-bas
     '../chart-annotation/chart-annotation.css',
     'scatter-plot.css',
     '../../../shared/skeleton-shape.css',
+    '../../../shared/chart-empty.css',
     'scatter-plot.host.css',
   ],
   shadow: true,

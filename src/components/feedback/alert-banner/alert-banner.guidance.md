@@ -7,7 +7,7 @@
 ## When not to use
 
 - The message is about one section of a page or one form: use `callout`.
-- The message is about one field: use `inline-validation-message`.
+- The message is about one field: use `inline-message`.
 - The message reports an action the user just took and then goes away: use `toast`.
 - The page has several form errors: use `form`, which lists them.
 - The message needs a decision before the user can continue: use `modal-dialog`.

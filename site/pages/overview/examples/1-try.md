@@ -211,7 +211,7 @@ Here are nine sample themes. Each comes from its own brand file, the file that s
 ### Open examples in any theme
 
 <details class="confection-fold confection-explore" open>
-<summary><h4>Explore the component library</h4><span>The component browser is a catalog with a page for each of the library's components and layouts, over 250 of them.</span>
+<summary><h4>Explore the component library</h4><span>The component browser is a catalog with a page for each of the library's components and layouts, over 200 of them.</span>
 </summary>
 <p>Change a component's settings, read its code, look up design tokens (the named colors, sizes and fonts), and copy or download the brand file.</p>
 <div class="confection-browsers">

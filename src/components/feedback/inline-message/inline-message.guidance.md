@@ -3,11 +3,11 @@
 - A card or table row needs a short note about its own content, such as "Budget updated 2 hours ago".
 - A row has a problem that needs one sentence and one link, such as "Billing link failed. Retry".
 - A panel confirms a small result, such as "Settings saved".
+- A control of your own needs an error or a confirmation under it, as the fields of the library have: set `plain`, give the message an `id`, and name it in the `aria-describedby` of the control. A field of the library draws its own error: set its `error`.
 
 ## When not to use
 
 - The message needs a title, several sentences, or a list: use `callout`.
-- The message is about one form field: use `inline-validation-message`.
 - The message applies to the whole page or site: use `alert-banner`.
 - The message reports an action that just finished and then goes away: use `toast`.
 - The message shows the live state of a service: use `status`.
@@ -32,7 +32,7 @@
 ## Related items
 
 - `callout`: larger messages in the flow of a page.
-- `inline-validation-message`: a message for one field.
+- `form-field`: draws the error of its field as a plain inline message.
 - `alert-banner`: a message for a whole page.
 - `toast`: a message that goes away.
 - `status`: a live status.

@@ -27,7 +27,6 @@
 
 ## Related items
 
-- `site-identifier`: the identifier inside the footer.
 - `divider`: its brand look is the band on the top edge.
 - `app-header`: the matching top of the page.
 - `page-footer-block`: the tag for the foot of a page.

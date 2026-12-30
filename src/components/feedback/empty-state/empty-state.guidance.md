@@ -3,6 +3,7 @@
 - `kind="empty"`: nothing exists yet, such as a new account with no projects. The work is done, such as an approval queue with nothing waiting. Or nothing is shared with the person yet.
 - `kind="no-results"`: a search, a filter or a date range matched nothing in a table, a list or a grid of cards.
 - `kind="error"`: the content of a region or a page failed to load because of the network, the server or a time limit, while the rest of the page works.
+- The region is small, such as a chart or a card: set `compact`, and `bordered` when the region has no frame of its own. The charts of the library draw it this way when they have no data.
 
 ## When not to use
 

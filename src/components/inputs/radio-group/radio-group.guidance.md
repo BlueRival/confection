@@ -33,6 +33,6 @@
 ## Related items
 
 - `form-field`: the legend, hint, and error structure.
-- `inline-validation-message`: the error message.
+- `inline-message`: the error message.
 - `form`: checks the answers and lists every problem at the top.
 - `checkbox`: any number of choices. `select`: 7 or more options.

@@ -2,6 +2,7 @@ import type { Example } from '../../spec-support/sample.ts';
 
 export const example: Example = {
   title: 'System with partners',
+  group: 'Diagrams',
   description:
     'A system that hands work to other companies, each with its own logo and color. It is a `diagram-canvas` with a `diagram-group` for our side and one for the partners. The logo of a company goes into the slot `icon` of its `diagram-node`, and the connector to it has the same color. The companies are made up.',
   samples: [

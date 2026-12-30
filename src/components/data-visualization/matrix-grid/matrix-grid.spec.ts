@@ -72,10 +72,10 @@ describe('matrix-grid', () => {
       emptyHeading: 'No controls',
       emptyText: 'Add one.',
     });
-    expect(Reflect.get(inside(none, 'cf-chart-empty-state'), 'heading')).toBe('No controls');
+    expect(Reflect.get(inside(none, 'cf-empty-state'), 'heading')).toBe('No controls');
     expect(allInside(none, '[part="legend"], [part="plot"], [part="table"]')).toHaveLength(0);
     const noColumns = await mountElement('cf-matrix-grid', { rows: LINES.rows, columns: [], data: [] });
-    expect(Reflect.get(inside(noColumns, 'cf-chart-empty-state'), 'heading')).toBe('Nothing to compare yet');
+    expect(Reflect.get(inside(noColumns, 'cf-empty-state'), 'heading')).toBe('Nothing to compare yet');
   });
 
   it('keys and reads the custom statuses, and falls back to the default statuses when the list is empty', async () => {

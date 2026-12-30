@@ -24,13 +24,13 @@ describe('renameTerms', () => {
     ['a sentence', 'The account button opens the account menu.'],
     ['a longer word', 'accounting, accounts, website-identifier'],
     ['another template value', '{{accountant}}'],
-    ['the tag of the site identifier', '<cf-site-identifier>'],
+    ['a tag without the word', '<cf-page-header-block>'],
   ])('leaves %s as it is', (_what, text) => {
     expect(renameTerms(text, TERMS)).toBe(text);
   });
 
   it('gives the text back for the words of the source', () => {
-    expect(renameTerms('this.account <cf-site-identifier>', SOURCE_TERMS)).toBe('this.account <cf-site-identifier>');
+    expect(renameTerms('this.account <cf-page-header-block>', SOURCE_TERMS)).toBe('this.account <cf-page-header-block>');
   });
 });
 

@@ -129,6 +129,11 @@ describe('the browser of the library', () => {
     expect(entries.filter(({ title }) => title.startsWith('Tokens/'))).toHaveLength(10);
   });
 
+  it('has every example in the menu under its group', () => {
+    const pages = entries.filter(({ type, title }) => type === 'docs' && title.startsWith('Examples/')).map(({ title }) => title);
+    expect(pages.toSorted()).toEqual(library.examples.map(({ group, title }) => `Examples/${group}/${title}`).toSorted());
+  });
+
   it('draws the first page, every page of tokens, and an item of each category with no fault', async () => {
     const places = new Map(
       entries.filter(({ type }) => type === 'story').map(({ id, title }) => [title.startsWith('Components/') ? title.split('/')[1] : title, id]),
@@ -284,7 +289,7 @@ describe('the code of a sample', () => {
   });
 
   it.each(['light', 'dark'])('stands under the sample, behind a line and the size of the window: %s', async (theme) => {
-    const { page } = await open('components-document-page-number--docs', `&globals=theme:${theme}`, 'docs');
+    const { page } = await open('components-text-styles-caption-text--docs', `&globals=theme:${theme}`, 'docs');
     await openCode(page);
     const [sample, bar, panel] = await Promise.all(
       ['.docs-story', '.browser-bar', '.browser-bar ~ div'].map((part) => page.locator(`[data-window] ${part}`).first().boundingBox()),

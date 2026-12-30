@@ -23,7 +23,7 @@ import { textOf } from '../../../shared/language/language';
     '../../../shared/visually-hidden-text.css',
     '../form-field/form-field.css',
     '../../actions/button/button.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css',
+    '../../feedback/inline-message/inline-message.css',
     'text-input.css',
     '../../../shared/character-count.css',
     '../../../shared/floating-label.css',

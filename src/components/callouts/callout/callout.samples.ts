@@ -15,8 +15,10 @@ export const samples: readonly Sample[] = [
   <cf-callout variant="warning" heading="Certificate expires in 14 days">Renew it before November 13, 2026 to avoid an outage.</cf-callout>
   <cf-callout variant="neutral">Project viewers can see the cost report but cannot change budgets.</cf-callout>
   <cf-callout variant="brand" heading="How long it takes">Most requests finish within 3 business days.</cf-callout>
+  <cf-callout variant="neutral" plain>Payments are due within 30 days of the invoice date.</cf-callout>
+  <cf-callout variant="brand" plain heading="Decision needed">Approve the migration budget for 2027, $1,250,000.</cf-callout>
   <cf-callout variant="restricted">Only people with a current training record may use this data. Do not send it by email. <a href="#policy">Read the records policy</a></cf-callout>
-  <cf-callout variant="insight" strong><cf-stat-block label="Shorter batch run" value="40" unit="%"></cf-stat-block><p>The nightly batch ran in under 4 hours in October, down from more than 6 hours in September.</p><cf-source-reference-line label="Source" reference="Monitoring report, October 2026"></cf-source-reference-line></cf-callout>
+  <cf-callout variant="insight" strong><cf-stat-block label="Shorter batch run" value="40" unit="%"></cf-stat-block><p>The nightly batch ran in under 4 hours in October, down from more than 6 hours in September.</p><p class="cf-caption-text"><strong>Source:</strong> Monitoring report, October 2026</p></cf-callout>
 </div>`,
   },
   {

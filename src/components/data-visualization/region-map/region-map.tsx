@@ -37,7 +37,6 @@ const NOTHING: DrawnMap = { height: 0, frames: [], regions: [], cities: [] };
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
     '../../data-display/legend/legend.css',
-    '../../navigation/back-link/back-link.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
@@ -171,8 +170,8 @@ export class CfRegionMap extends CfChart {
     return (
       <div class="cf-region-map__way">
         {before ? (
-          <button class="cf-back-link cf-region-map__back" part="back" type="button" onClick={this.goBack}>
-            <span class="cf-back-link__text">{textOf(this.host, 'backTo', { page: before.name })}</span>
+          <button class="cf-region-map__back" part="back" type="button" onClick={this.goBack}>
+            {textOf(this.host, 'backTo', { page: before.name })}
           </button>
         ) : null}
         <p class="cf-region-map__name" role="status">

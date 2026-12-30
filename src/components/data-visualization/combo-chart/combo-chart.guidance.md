@@ -3,6 +3,7 @@
 - Compare a value for each period with a limit or a target in the same unit, such as monthly spend as bars and the budget as a line.
 - Show a count for each period with its average, such as findings closed per month and the 3-month average.
 - Show 1 or 2 bar series with 1 to 3 line series for the same periods and the same unit.
+- Show weekly counts with a rolling average, as the example "Throughput" does.
 
 ## When not to use
 
@@ -10,7 +11,6 @@
 - The reader needs only a trend: use `line-chart`.
 - The reader needs only bars: use `bar-chart`.
 - Each bar splits into parts of a whole: use `bar-chart` with `stacked`.
-- The chart shows weekly counts with a rolling average: use `throughput-chart`.
 
 ## Content rules
 
@@ -38,5 +38,4 @@
 - `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
 - `line-chart`: lines only.
 - `bar-chart`: bars only, also with `stacked` for parts of a whole.
-- `throughput-chart`: weekly counts with a rolling average.
 - `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.

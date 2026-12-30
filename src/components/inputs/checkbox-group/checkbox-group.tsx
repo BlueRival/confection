@@ -38,7 +38,7 @@ const DEFAULTS = { value: [] as string[], options: [] as CheckboxGroupOption[] }
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css',
+    '../../feedback/inline-message/inline-message.css',
     '../checkbox/checkbox.css',
     'checkbox-group.css',
     'checkbox-group.host.css',

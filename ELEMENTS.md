@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (308)
+## Components and layouts (288)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -91,16 +91,12 @@ each spec file.
 | actions/combo-button                         | [elements/components/actions/combo-button.md](elements/components/actions/combo-button.md)                                                 |
 | actions/floating-button-group                | [elements/components/actions/floating-button-group.md](elements/components/actions/floating-button-group.md)                               |
 | actions/link                                 | [elements/components/actions/link.md](elements/components/actions/link.md)                                                                 |
-| actions/print-this-page                      | [elements/components/actions/print-this-page.md](elements/components/actions/print-this-page.md)                                           |
 | actions/toolbar                              | [elements/components/actions/toolbar.md](elements/components/actions/toolbar.md)                                                           |
 | callouts/callout                             | [elements/components/callouts/callout.md](elements/components/callouts/callout.md)                                                         |
-| callouts/recommendation-block                | [elements/components/callouts/recommendation-block.md](elements/components/callouts/recommendation-block.md)                               |
-| callouts/source-reference-line               | [elements/components/callouts/source-reference-line.md](elements/components/callouts/source-reference-line.md)                             |
 | canvases/diagram-canvas                      | [elements/components/canvases/diagram-canvas.md](elements/components/canvases/diagram-canvas.md)                                           |
 | canvases/document-canvas                     | [elements/components/canvases/document-canvas.md](elements/components/canvases/document-canvas.md)                                         |
 | cards/card                                   | [elements/components/cards/card.md](elements/components/cards/card.md)                                                                     |
 | cards/metric-card                            | [elements/components/cards/metric-card.md](elements/components/cards/metric-card.md)                                                       |
-| content/address-block                        | [elements/components/content/address-block.md](elements/components/content/address-block.md)                                               |
 | content/block-quote                          | [elements/components/content/block-quote.md](elements/components/content/block-quote.md)                                                   |
 | content/citation-reference                   | [elements/components/content/citation-reference.md](elements/components/content/citation-reference.md)                                     |
 | content/code-block                           | [elements/components/content/code-block.md](elements/components/content/code-block.md)                                                     |
@@ -109,7 +105,6 @@ each spec file.
 | content/footnote                             | [elements/components/content/footnote.md](elements/components/content/footnote.md)                                                         |
 | content/heading                              | [elements/components/content/heading.md](elements/components/content/heading.md)                                                           |
 | content/inline-code                          | [elements/components/content/inline-code.md](elements/components/content/inline-code.md)                                                   |
-| content/inset-text                           | [elements/components/content/inset-text.md](elements/components/content/inset-text.md)                                                     |
 | content/key-value-list                       | [elements/components/content/key-value-list.md](elements/components/content/key-value-list.md)                                             |
 | content/keyboard-key                         | [elements/components/content/keyboard-key.md](elements/components/content/keyboard-key.md)                                                 |
 | content/link-list                            | [elements/components/content/link-list.md](elements/components/content/link-list.md)                                                       |
@@ -145,13 +140,10 @@ each spec file.
 | data-visualization/area-chart                | [elements/components/data-visualization/area-chart.md](elements/components/data-visualization/area-chart.md)                               |
 | data-visualization/bar-chart                 | [elements/components/data-visualization/bar-chart.md](elements/components/data-visualization/bar-chart.md)                                 |
 | data-visualization/bubble-chart              | [elements/components/data-visualization/bubble-chart.md](elements/components/data-visualization/bubble-chart.md)                           |
-| data-visualization/burn-down-chart           | [elements/components/data-visualization/burn-down-chart.md](elements/components/data-visualization/burn-down-chart.md)                     |
-| data-visualization/burn-up-chart             | [elements/components/data-visualization/burn-up-chart.md](elements/components/data-visualization/burn-up-chart.md)                         |
 | data-visualization/candlestick-chart         | [elements/components/data-visualization/candlestick-chart.md](elements/components/data-visualization/candlestick-chart.md)                 |
 | data-visualization/chart-annotation          | [elements/components/data-visualization/chart-annotation.md](elements/components/data-visualization/chart-annotation.md)                   |
 | data-visualization/chart-axis                | [elements/components/data-visualization/chart-axis.md](elements/components/data-visualization/chart-axis.md)                               |
 | data-visualization/chart-layout              | [elements/components/data-visualization/chart-layout.md](elements/components/data-visualization/chart-layout.md)                           |
-| data-visualization/chart-empty-state         | [elements/components/data-visualization/chart-empty-state.md](elements/components/data-visualization/chart-empty-state.md)                 |
 | data-visualization/chart-tooltip             | [elements/components/data-visualization/chart-tooltip.md](elements/components/data-visualization/chart-tooltip.md)                         |
 | data-visualization/chart-with-table-fallback | [elements/components/data-visualization/chart-with-table-fallback.md](elements/components/data-visualization/chart-with-table-fallback.md) |
 | data-visualization/choropleth-map            | [elements/components/data-visualization/choropleth-map.md](elements/components/data-visualization/choropleth-map.md)                       |
@@ -182,7 +174,6 @@ each spec file.
 | data-visualization/scatter-plot              | [elements/components/data-visualization/scatter-plot.md](elements/components/data-visualization/scatter-plot.md)                           |
 | data-visualization/sparkline                 | [elements/components/data-visualization/sparkline.md](elements/components/data-visualization/sparkline.md)                                 |
 | data-visualization/status-strip              | [elements/components/data-visualization/status-strip.md](elements/components/data-visualization/status-strip.md)                           |
-| data-visualization/throughput-chart          | [elements/components/data-visualization/throughput-chart.md](elements/components/data-visualization/throughput-chart.md)                   |
 | data-visualization/treemap                   | [elements/components/data-visualization/treemap.md](elements/components/data-visualization/treemap.md)                                     |
 | data-visualization/waterfall-chart           | [elements/components/data-visualization/waterfall-chart.md](elements/components/data-visualization/waterfall-chart.md)                     |
 | diagram/connector                            | [elements/components/diagram/connector.md](elements/components/diagram/connector.md)                                                       |
@@ -195,14 +186,12 @@ each spec file.
 | document/document-control-block              | [elements/components/document/document-control-block.md](elements/components/document/document-control-block.md)                           |
 | document/document-page                       | [elements/components/document/document-page.md](elements/components/document/document-page.md)                                             |
 | document/page-break-rule                     | [elements/components/document/page-break-rule.md](elements/components/document/page-break-rule.md)                                         |
-| document/page-number                         | [elements/components/document/page-number.md](elements/components/document/page-number.md)                                                 |
 | document/running-header-and-footer           | [elements/components/document/running-header-and-footer.md](elements/components/document/running-header-and-footer.md)                     |
 | document/signature-block                     | [elements/components/document/signature-block.md](elements/components/document/signature-block.md)                                         |
 | feedback/alert-banner                        | [elements/components/feedback/alert-banner.md](elements/components/feedback/alert-banner.md)                                               |
 | feedback/empty-state                         | [elements/components/feedback/empty-state.md](elements/components/feedback/empty-state.md)                                                 |
 | feedback/feedback-widget                     | [elements/components/feedback/feedback-widget.md](elements/components/feedback/feedback-widget.md)                                         |
 | feedback/inline-message                      | [elements/components/feedback/inline-message.md](elements/components/feedback/inline-message.md)                                           |
-| feedback/inline-validation-message           | [elements/components/feedback/inline-validation-message.md](elements/components/feedback/inline-validation-message.md)                     |
 | feedback/live-region-announcer               | [elements/components/feedback/live-region-announcer.md](elements/components/feedback/live-region-announcer.md)                             |
 | feedback/loading-overlay                     | [elements/components/feedback/loading-overlay.md](elements/components/feedback/loading-overlay.md)                                         |
 | feedback/progress-bar                        | [elements/components/feedback/progress-bar.md](elements/components/feedback/progress-bar.md)                                               |
@@ -263,7 +252,6 @@ each spec file.
 | media/media-player                           | [elements/components/media/media-player.md](elements/components/media/media-player.md)                                                     |
 | navigation/app-footer                        | [elements/components/navigation/app-footer.md](elements/components/navigation/app-footer.md)                                               |
 | navigation/app-header                        | [elements/components/navigation/app-header.md](elements/components/navigation/app-header.md)                                               |
-| navigation/back-link                         | [elements/components/navigation/back-link.md](elements/components/navigation/back-link.md)                                                 |
 | navigation/bottom-navigation                 | [elements/components/navigation/bottom-navigation.md](elements/components/navigation/bottom-navigation.md)                                 |
 | navigation/breadcrumb                        | [elements/components/navigation/breadcrumb.md](elements/components/navigation/breadcrumb.md)                                               |
 | navigation/command-palette                   | [elements/components/navigation/command-palette.md](elements/components/navigation/command-palette.md)                                     |
@@ -276,7 +264,6 @@ each spec file.
 | navigation/previous-and-next-pager           | [elements/components/navigation/previous-and-next-pager.md](elements/components/navigation/previous-and-next-pager.md)                     |
 | navigation/primary-navigation                | [elements/components/navigation/primary-navigation.md](elements/components/navigation/primary-navigation.md)                               |
 | navigation/side-navigation                   | [elements/components/navigation/side-navigation.md](elements/components/navigation/side-navigation.md)                                     |
-| navigation/site-identifier                   | [elements/components/navigation/site-identifier.md](elements/components/navigation/site-identifier.md)                                     |
 | navigation/stepper                           | [elements/components/navigation/stepper.md](elements/components/navigation/stepper.md)                                                     |
 | navigation/tabs                              | [elements/components/navigation/tabs.md](elements/components/navigation/tabs.md)                                                           |
 | navigation/theme-toggle                      | [elements/components/navigation/theme-toggle.md](elements/components/navigation/theme-toggle.md)                                           |
@@ -322,11 +309,8 @@ each spec file.
 | slides/image-slide                           | [elements/components/slides/image-slide.md](elements/components/slides/image-slide.md)                                                     |
 | slides/layer-stack-slide                     | [elements/components/slides/layer-stack-slide.md](elements/components/slides/layer-stack-slide.md)                                         |
 | slides/phased-plan-sequence                  | [elements/components/slides/phased-plan-sequence.md](elements/components/slides/phased-plan-sequence.md)                                   |
-| slides/slide-eyebrow                         | [elements/components/slides/slide-eyebrow.md](elements/components/slides/slide-eyebrow.md)                                                 |
 | slides/slide-footer                          | [elements/components/slides/slide-footer.md](elements/components/slides/slide-footer.md)                                                   |
 | slides/slide-frame                           | [elements/components/slides/slide-frame.md](elements/components/slides/slide-frame.md)                                                     |
-| slides/slide-number                          | [elements/components/slides/slide-number.md](elements/components/slides/slide-number.md)                                                   |
-| slides/slide-source-line                     | [elements/components/slides/slide-source-line.md](elements/components/slides/slide-source-line.md)                                         |
 | slides/slide-title                           | [elements/components/slides/slide-title.md](elements/components/slides/slide-title.md)                                                     |
 | slides/speaker-notes-style                   | [elements/components/slides/speaker-notes-style.md](elements/components/slides/speaker-notes-style.md)                                     |
 | slides/three-column-slide                    | [elements/components/slides/three-column-slide.md](elements/components/slides/three-column-slide.md)                                       |
@@ -335,11 +319,7 @@ each spec file.
 | slides/two-column-slide                      | [elements/components/slides/two-column-slide.md](elements/components/slides/two-column-slide.md)                                           |
 | status/badge                                 | [elements/components/status/badge.md](elements/components/status/badge.md)                                                                 |
 | status/confidence-indicator                  | [elements/components/status/confidence-indicator.md](elements/components/status/confidence-indicator.md)                                   |
-| status/confidential-label                    | [elements/components/status/confidential-label.md](elements/components/status/confidential-label.md)                                       |
-| status/freshness-banner                      | [elements/components/status/freshness-banner.md](elements/components/status/freshness-banner.md)                                           |
-| status/freshness-timestamp                   | [elements/components/status/freshness-timestamp.md](elements/components/status/freshness-timestamp.md)                                     |
 | status/incident-communication                | [elements/components/status/incident-communication.md](elements/components/status/incident-communication.md)                               |
-| status/severity-swatch                       | [elements/components/status/severity-swatch.md](elements/components/status/severity-swatch.md)                                             |
 | status/status                                | [elements/components/status/status.md](elements/components/status/status.md)                                                               |
 | status/tag                                   | [elements/components/status/tag.md](elements/components/status/tag.md)                                                                     |
 | text-styles/body-text                        | [elements/components/text-styles/body-text.md](elements/components/text-styles/body-text.md)                                               |

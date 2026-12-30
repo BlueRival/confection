@@ -740,7 +740,7 @@ Rules for starting a tour:
 - The text is needed to complete the task, such as a format rule or a requirement: use the \`hint\` of [\`form-field\`](?path=/docs/components-inputs-form-field--docs).
 - The text holds a link, a button, or any other interactive content: use [\`popover\`](?path=/docs/components-overlays-popover--docs) or [\`modal-dialog\`](?path=/docs/components-overlays-modal-dialog--docs).
 - The text is longer than 1 or 2 short sentences: show it on the page.
-- The text is an error or a status: use [\`inline-validation-message\`](?path=/docs/components-feedback-inline-validation-message--docs), [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs), or [\`toast\`](?path=/docs/components-feedback-toast--docs).
+- The text is an error or a status: use [\`inline-message\`](?path=/docs/components-feedback-inline-message--docs), [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs), or [\`toast\`](?path=/docs/components-feedback-toast--docs).
 - The trigger is not focusable and has no keyboard action. Make the trigger a button or a link first.
 - The user opens the text by activating a control: use [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs) for actions or [\`popover\`](?path=/docs/components-overlays-popover--docs) for content.
 

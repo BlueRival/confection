@@ -6,7 +6,7 @@
 ## When not to use
 
 - The title slide, which has no footer.
-- The source of a figure: use `slide-source-line`.
+- The source of a figure: write one line in `caption-text` above the footer.
 - The footer of a web page: use `page-footer-block`.
 
 ## Content rules
@@ -25,6 +25,4 @@
 
 ## Related items
 
-- `slide-number`: the number at the end.
-- `slide-source-line`: the line above the footer.
 - `slide-title`: the title area at the top.

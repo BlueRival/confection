@@ -8,7 +8,7 @@
 
 - The message must stay on the page until the user acts on it: use `alert-banner`.
 - The message needs a decision before the user can continue: use `modal-dialog` or `confirmation-dialog`.
-- The message is about one field: use `inline-validation-message`.
+- The message is about one field: use `inline-message`.
 - The message has more than 1 sentence, a list, or several actions: use `alert-banner` or a callout.
 - The user must not miss the message and cannot undo the action: use `alert-banner` with the error variant.
 

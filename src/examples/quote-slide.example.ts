@@ -3,6 +3,7 @@ import { footer } from './slide.ts';
 
 export const example: Example = {
   title: 'Quote slide',
+  group: 'Slides',
   description:
     'One statement in large type: the message of the talk, or the words of a person. It is a `slide-frame` with a centered header that holds a title in the display size, or a `pull-quote`.',
   samples: [

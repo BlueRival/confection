@@ -6,6 +6,33 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.38.0 - 2026-12-30
+
+- Added: a series of `cf-line-chart` takes `plan: true`, for a plan, a target or a forecast: a dashed line in a neutral color.
+- Added: `cf-link` takes `arrow="start"`, an arrow before the text that points back; `arrow` alone or `arrow="end"` is the arrow after the text.
+- Added: `cf-empty-state` takes `compact`, for a small region such as a chart or a card.
+- Added: `cf-callout` takes `plain`, which draws the line at the side only, for an aside in running text.
+- Added: `cf-inline-message` takes `plain`, the form of the error under a field.
+- Added: `cf-masonry` takes `direction="rows"` with `row-height`: rows of one height where each picture keeps its shape.
+- Changed: the examples in the component library are grouped by kind. Upgrade: the address of an example page now holds its group, for example `examples-slides-agenda-slide--docs`.
+- Changed: `cf-print-this-page` is removed. Upgrade: use `<cf-button icon-start="printer" label="Print this page" onclick="window.print()">`; the example Print control shows three forms.
+- Changed: `cf-confidential-label` is removed. Upgrade: use `<cf-tag icon-name="lock" label="Confidential">`, with `solid` for the stricter level; the example Handling level shows it.
+- Changed: the classes `cf-severity-swatch` are removed. Upgrade: use `<cf-status form="dot" tone="error" label="Critical">`, with the tones warning, info and neutral for the lower levels.
+- Changed: `cf-freshness-banner` and `cf-freshness-timestamp` are removed. Upgrade: use `<cf-alert-banner variant="warning">` for the banner, and a line of text with a `<time>` element for the time, with `<cf-status tone="warning">` beside it when the data is old.
+- Changed: `cf-burn-down-chart` and `cf-burn-up-chart` are removed. Upgrade: use `cf-line-chart` with the measured series and an ideal series with `plan: true`; the example Burn-down and burn-up shows the data of both.
+- Changed: `cf-back-link` is removed. Upgrade: use `<cf-link arrow="start" variant="standalone" href="...">Back to Projects</cf-link>`; the text is yours to write.
+- Changed: `cf-chart-empty-state` is removed. Upgrade: use `<cf-empty-state compact bordered heading="..." icon-name="chart">` with the explanation as its content.
+- Changed: `cf-throughput-chart` is removed. Upgrade: use `cf-combo-chart` with a bar series of the counts and a line series of the average; the example Throughput has the lines that compute the average.
+- Changed: the `address-block` styles are removed. Upgrade: write an `<address>` with the class `cf-caption-text` or `cf-body-text` and a line break after each line.
+- Changed: `cf-site-identifier` is removed. Upgrade: use `cf-app-footer`, which draws the same row, or write the row with links and text.
+- Changed: an `<address>` is upright, not in italics.
+- Changed: the `inset-text` styles are removed. Upgrade: use `<cf-callout variant="neutral" plain>`, or `variant="brand"` for the brand line.
+- Changed: the `recommendation-block` styles are removed. Upgrade: use `<cf-callout variant="brand">` with the action as its `heading` and the facts in a `cf-key-value-list`; the example Recommendation shows it.
+- Changed: the `slide-number` and `page-number` styles are removed. Upgrade: write the number as text in the footer; `cf-slide-footer__number` and `cf-running-header-and-footer__end` set the type.
+- Changed: the `slide-source-line` styles and `cf-source-reference-line` are removed. Upgrade: write `<p class="cf-caption-text"><strong>Source:</strong> ...</p>`.
+- Changed: the `slide-eyebrow` styles are removed. Upgrade: use the class `cf-eyebrow-label`.
+- Changed: `cf-inline-validation-message` is removed. Upgrade: use `<cf-inline-message variant="error" plain>`, or `variant="success"`.
+
 ## 0.37.1 - 2026-12-29
 
 - Fixed: the search of the component library finds a component by any of its tags.

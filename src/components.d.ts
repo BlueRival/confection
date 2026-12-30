@@ -89,7 +89,6 @@ import { LandingCard, LandingGroup } from "./components/page/section-landing-pag
 import { SelectItem } from "./components/inputs/select/select.types";
 import { SideNavigationItem } from "./components/navigation/side-navigation/side-navigation.types";
 import { SignInHelpLink } from "./components/page/sign-in-page/sign-in-page.types";
-import { IdentifierLink } from "./components/navigation/site-identifier/site-identifier.types";
 import { SparkValue } from "./components/data-visualization/sparkline/sparkline.types";
 import { StepperStep } from "./components/navigation/stepper/stepper.types";
 import { TableCell, TableColumn } from "./components/data-display/table/table.types";
@@ -182,7 +181,6 @@ export { LandingCard, LandingGroup } from "./components/page/section-landing-pag
 export { SelectItem } from "./components/inputs/select/select.types";
 export { SideNavigationItem } from "./components/navigation/side-navigation/side-navigation.types";
 export { SignInHelpLink } from "./components/page/sign-in-page/sign-in-page.types";
-export { IdentifierLink } from "./components/navigation/site-identifier/site-identifier.types";
 export { SparkValue } from "./components/data-visualization/sparkline/sparkline.types";
 export { StepperStep } from "./components/navigation/stepper/stepper.types";
 export { TableCell, TableColumn } from "./components/data-display/table/table.types";
@@ -785,22 +783,6 @@ export namespace Components {
         "size": Size;
     }
     /**
-     * A back link returns to the parent page. The text is "Back to" and the `parent` attribute, so the link names where
-     * it goes.
-     */
-    interface CfBackLink {
-        /**
-          * The address the link opens.
-          * @default '#'
-         */
-        "href": string;
-        /**
-          * The name of the parent page. The link text is "Back to" and this name.
-          * @default ''
-         */
-        "parent": string;
-    }
-    /**
      * Shows a count or a short word beside another element, such as 47 beside "Findings" or "Beta" beside the name of a feature.
      * A `count` is written with the number marks of the page, and one above `max` is cut to "99+". A screen reader hears the whole count, and what it
      * counts when `counts` says it.
@@ -1127,141 +1109,6 @@ export namespace Components {
         "yLabel"?: string;
     }
     /**
-     * A chart that shows the work remaining each day of a sprint or project against the ideal line. `data` is
-     * [{ date: '2026-10-05', remaining }], one row for every calendar day from the start to the end, with `remaining` left
-     * out (or `null`) for days that have not happened. `total` is the work at the start, and defaults to the first value.
-     * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-     */
-    interface CfBurnDownChart {
-        /**
-          * Notes to place on the chart, each at a data point.
-          * @default []
-         */
-        "annotations": DateNote[];
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data": ChartRow[];
-        /**
-          * The name of the date column in the table of the data. Without it, the text `date` of the language of the page: "Date" in English.
-         */
-        "dateLabel"?: string;
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable": boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The name of the series of remaining work. Without it, the text `remaining` of the language of the page: "Remaining" in English.
-         */
-        "remainingLabel"?: string;
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary": string;
-        /**
-          * The work that remains at the start. The default is the first value.
-         */
-        "total"?: number;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
-    }
-    /**
-     * A chart that shows the work completed each day against the total scope and the ideal line. `data` is
-     * [{ date: '2026-10-05', done, scope }], one row for every calendar day from the start to the end. `done` is left out
-     * (or `null`) for days that have not happened. `scope` is the total work on that date; a date with no `scope` keeps the
-     * scope of the date before it.
-     * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-     */
-    interface CfBurnUpChart {
-        /**
-          * Notes to place on the chart, each at a data point.
-          * @default []
-         */
-        "annotations": DateNote[];
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data": ChartRow[];
-        /**
-          * The name of the date column in the table of the data. Without it, the text `date` of the language of the page: "Date" in English.
-         */
-        "dateLabel"?: string;
-        /**
-          * The name of the completed series. Without it, the text `completed` of the language of the page: "Completed" in English.
-         */
-        "doneLabel"?: string;
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable": boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary": string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
-    }
-    /**
      * A button starts an action. With `href` it renders a link that looks like a button. With `show="icon"` only its icon
      * shows, and its label is the accessible name and the text of a tooltip. With `toggle` it keeps an on and off state in
      * `pressed`. With `copyValue` or `copyFrom` it copies text to the clipboard and shows whether that worked.
@@ -1552,6 +1399,11 @@ export namespace Components {
           * @default false
          */
         "live": boolean;
+        /**
+          * Draws only the line at the side, with no fill, no frame and no icon: for an aside in running text. It wins over `strong`.
+          * @default false
+         */
+        "plain": boolean;
         /**
           * Fills the callout with its color, for the one message a page leads with.
           * @default false
@@ -1890,36 +1742,6 @@ export namespace Components {
           * The row of the cell, counted from 1.
          */
         "row"?: number;
-    }
-    /**
-     * The message a chart shows in its own place when it has no data. It states the fact, says why the chart is empty, and
-     * may offer one action.
-     */
-    interface CfChartEmptyState {
-        /**
-          * The sentence that states the fact, shown as the heading. Without it, the text `noDataForPeriod` of the language of the page: "No data for this period" in English.
-         */
-        "heading"?: string;
-        /**
-          * The name of the icon in the circle.
-          * @default 'chart'
-         */
-        "icon": IconName;
-        /**
-          * The level of the heading, from 2 to 6.
-          * @default 3
-         */
-        "level": number;
-        /**
-          * The size of the message: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * The explanation of why the chart is empty.
-          * @default ''
-         */
-        "text": string;
     }
     /**
      * The arrangement around one chart: its title, a one-sentence takeaway, a legend, the date of the data, and actions. It has no frame of its
@@ -2921,28 +2743,6 @@ export namespace Components {
           * @default 'medium'
          */
         "level": 'high' | 'medium' | 'low';
-    }
-    /**
-     * A confidential label states the handling level of a page, a report, or an export, in words and with a lock icon.
-     * The `level` attribute is `confidential` or `restricted`, and the element writes the word. The handling instruction
-     * is the `note` attribute. The `block` attribute spans the width of the page or the section.
-     */
-    interface CfConfidentialLabel {
-        /**
-          * Spans the width of the page or the section.
-          * @default false
-         */
-        "block": boolean;
-        /**
-          * The handling level: confidential or restricted.
-          * @default 'confidential'
-         */
-        "level": 'confidential' | 'restricted';
-        /**
-          * The handling instruction.
-          * @default ''
-         */
-        "note": string;
     }
     /**
      * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true
@@ -4432,6 +4232,11 @@ export namespace Components {
          */
         "bordered": boolean;
         /**
+          * For a small region such as a chart or a card: a smaller icon and heading, less room around them, and the content in the middle of the height it is given.
+          * @default false
+         */
+        "compact": boolean;
+        /**
           * No results: the filters that are set, as a list of names.
           * @default []
          */
@@ -4983,75 +4788,6 @@ export namespace Components {
           * @default ''
          */
         "heading": string;
-    }
-    /**
-     * A freshness banner states when the data on a page was last updated, and warns the user when the data is later than
-     * expected. The time, the interval, and the detail are attributes. The action, such as a Refresh now button or a link
-     * to the service status, is the content of the `action` slot. A stale banner has the status role, so it is announced.
-     * A fresh banner is a quiet line.
-     */
-    interface CfFreshnessBanner {
-        /**
-          * The date and time in a form a program can read.
-          * @default ''
-         */
-        "datetime": string;
-        /**
-          * What is late and what the user should do. Shown for the stale banner only.
-          * @default ''
-         */
-        "detail": string;
-        /**
-          * The sentence shown after the date when the data is fresh, such as how often it updates.
-          * @default ''
-         */
-        "interval": string;
-        /**
-          * The date and time as the text to show.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The sentence shown after the date when the data is late. Without it, the text `updateLate` of the language of the page: "The update is late." in English.
-         */
-        "late"?: string;
-        /**
-          * Shows the warning form: the data is later than expected.
-          * @default false
-         */
-        "stale": boolean;
-    }
-    /**
-     * A freshness timestamp states when data was last updated, and shows that the data is stale or that a refresh failed.
-     * The label, the time, the machine-readable time, and the note are attributes. The consumer sets `state` from the age
-     * of the data. The note is drawn for `stale` and `failed` only.
-     */
-    interface CfFreshnessTimestamp {
-        /**
-          * The time in a form a program can read.
-          * @default ''
-         */
-        "datetime": string;
-        /**
-          * The word before the time, such as "Updated".
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The state in words, shown for stale and failed.
-          * @default ''
-         */
-        "note": string;
-        /**
-          * How old the data is: fresh, stale, or failed.
-          * @default 'fresh'
-         */
-        "state": 'fresh' | 'stale' | 'failed';
-        /**
-          * The time as the text to show.
-          * @default ''
-         */
-        "time": string;
     }
     /**
      * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
@@ -5843,7 +5579,8 @@ export namespace Components {
     /**
      * An inline message states one short fact or result inside a card, a panel, or a table cell. The sentence is the
      * content between the tags. The optional action is a link: its text is `action` and its target is `action-href`. Set
-     * `live` to `status`, or to `alert` for an error, when the message appears after the page has loaded.
+     * `live` to `status`, or to `alert` for an error, when the message appears after the page has loaded. With `plain` it is a line
+     * with no surface, as the fields draw their errors: give the tag an `id` and name it in the `aria-describedby` of the control.
      */
     interface CfInlineMessage {
         /**
@@ -5862,21 +5599,15 @@ export namespace Components {
          */
         "live": '' | 'status' | 'alert';
         /**
+          * Draws the message as a line in the color of its kind, with no surface and no frame: the form of the error under a field.
+          * @default false
+         */
+        "plain": boolean;
+        /**
           * The kind of message: info, success, warning, or error.
           * @default 'info'
          */
         "variant": 'info' | 'success' | 'warning' | 'error';
-    }
-    /**
-     * An inline validation message states what is wrong with one answer and how to fix it, next to that answer. The
-     * message is the content between the tags. Give the tag an `id` and name it in the `aria-describedby` of the control.
-     */
-    interface CfInlineValidationMessage {
-        /**
-          * The kind of message: error or success.
-          * @default 'error'
-         */
-        "variant": 'error' | 'success';
     }
     /**
      * A legend whose items switch series on and off. Each item is a toggle button with aria-pressed. A series keeps its
@@ -6015,6 +5746,7 @@ export namespace Components {
      * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
      * [{ date: '2026-10-01', values: { [key]: number } }], in date order. A series takes the categorical color of its
      * position in `series`, or of its `slot` (1 to 8) when it has one, so a series keeps its color when others are removed.
+     * A series with `plan: true` is a plan, a target or a forecast: its line is dashed, in a neutral color, with no label at its end.
      * `references` is [{ value, label, variant }] and draws a reference line for each; `reference` is one of them. `annotations`
      * is [{ date, series, text }] and labels the point of a series at a date. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
      * With more than 4 series, or with `layout` set to `multiples`, each series gets a small chart of its own, with its name as a heading, and all of them share one scale.
@@ -6116,7 +5848,7 @@ export namespace Components {
     /**
      * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
      * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
-     * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
+     * An `arrow` adds an arrow after the text; `arrow="start"` puts it before the text and points it back, for the link to the parent page. Without `href`, the native `a` is not a link, so set `href` on every link.
      * A link to a `cf-section` of the page can say its number: `section-text="number"` writes "4.2" after the text of the link, and the number follows when
      * sections move.
      * With `variant="skip"` it is the link that takes a keyboard user past the header and the menu. It is hidden until the Tab key reaches it. Place it first
@@ -6125,10 +5857,9 @@ export namespace Components {
      */
     interface CfLink {
         /**
-          * Adds a trailing arrow.
-          * @default false
+          * Adds an arrow: `end`, or the setting with no value, after the text and pointing on; `start` before the text and pointing back, for a link to the parent page.
          */
-        "arrow": boolean;
+        "arrow"?: 'start' | 'end' | '';
         /**
           * Opens the address in a new tab, shows the external-site icon, and names that in hidden text.
           * @default false
@@ -7747,36 +7478,6 @@ export namespace Components {
           * @default 'default'
          */
         "variant": 'default' | 'on-brand';
-    }
-    /**
-     * A button that opens the browser print dialog. It does not print itself. The page needs a print stylesheet.
-     * @fires cf-print - When the button is pressed, before the print dialog opens. Cancelable.
-     */
-    interface CfPrintThisPage {
-        /**
-          * The icon of the button.
-          * @default 'printer'
-         */
-        "iconStart": IconName;
-        /**
-          * The text of the button. Without it, the text `printPage` of the language of the page: "Print this page" in English.
-         */
-        "label"?: string;
-        /**
-          * What the button shows: both, icon, or label. With `show="icon"` the text is the accessible name and the text of a tooltip.
-          * @default 'both'
-         */
-        "show": ButtonShow;
-        /**
-          * The height of the button.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * How much the button stands out.
-          * @default 'secondary'
-         */
-        "variant": ButtonVariant;
     }
     /**
      * A process list shows the steps of a procedure in order. Each step is a `cf-process-list-step` between the tags, with
@@ -9453,38 +9154,6 @@ export namespace Components {
         "organization": string;
     }
     /**
-     * The site identifier closes a public page with the name of the account, the standard links, and the
-     * statement that the site is official. The account name, the product name, and the statement are attributes. The links are
-     * the `links` property, an array of `{ label, href }`. The logo is an `img` that the consumer puts in the `logo`
-     * slot and uses as supplied.
-     */
-    interface CfSiteIdentifier {
-        /**
-          * The name of the account.
-          * @default ''
-         */
-        "account": string;
-        /**
-          * The name that a screen reader says for the block. Left out, it is "Site identifier" in the language of the page.
-         */
-        "label"?: string;
-        /**
-          * The links to show, as a list.
-          * @default []
-         */
-        "links": IdentifierLink[];
-        /**
-          * The name of the parent or product.
-          * @default ''
-         */
-        "product": string;
-        /**
-          * The statement that the site is official.
-          * @default ''
-         */
-        "statement": string;
-    }
-    /**
      * Holds the place of content that is still loading with gray shapes. Alone it is one shape or a ready layout. Around content it shows the shapes until
      * `loaded` is set, and then the content.
      * With `label`, or with content in it, it tells a screen reader what loads and when it has loaded. Without both it is a decoration that says nothing, so a
@@ -9643,37 +9312,6 @@ export namespace Components {
           * @default ''
          */
         "value": string;
-    }
-    /**
-     * A source reference line names, on one line, the source or the rule behind the statement above it. The label and
-     * the reference are attributes. The reference is a link when `href` is set.
-     */
-    interface CfSourceReferenceLine {
-        /**
-          * The address the reference links to. Without it the reference is plain text.
-          * @default ''
-         */
-        "href": string;
-        /**
-          * Shows the document icon before the label.
-          * @default false
-         */
-        "icon": boolean;
-        /**
-          * The word that says what the reference is, such as "Source".
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The source or the rule that is named.
-          * @default ''
-         */
-        "reference": string;
-        /**
-          * Draws a rule above the line.
-          * @default false
-         */
-        "ruled": boolean;
     }
     /**
      * A tiny line with no axes that shows a trend beside a number. Its size comes from its container: the height is
@@ -10750,82 +10388,6 @@ export namespace Components {
         "value": '' | ThemeChoice;
     }
     /**
-     * A chart that shows the items completed in each week as columns, with a rolling average line on the same scale.
-     * `data` is [{ label, value }], one row for each week, in date order. A label of the form `2026-09-07` is read as the
-     * first day of the week and shown as "Sep 7" on the axis and "Week of September 7, 2026" in the tooltip and table.
-     * `averageWeeks` is the number of weeks in the average. The average starts at the week that has that many weeks of data.
-     * @fires cf-point-focus - When a week becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
-     */
-    interface CfThroughputChart {
-        /**
-          * Notes to place on the chart, each at a data point.
-          * @default []
-         */
-        "annotations": CategoryNote[];
-        /**
-          * How many weeks the rolling average covers.
-          * @default 4
-         */
-        "averageWeeks": number;
-        /**
-          * The name of the category column in the table of the data. Without it, the text `period` of the language of the page: "Period" in English.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data": ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable": boolean;
-        /**
-          * The name of the item column in the table of the data. Without it, the text `itemsCompleted` of the language of the page: "Items completed" in English.
-         */
-        "itemLabel"?: string;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The series to draw, each with its name and values.
-          * @default []
-         */
-        "series": BarLineSeries[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary": string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
-    }
-    /**
      * A text field for a time of day, with a list of times every 15, 30, or 60 minutes. The user types a time such as
      * "9:30 a.m." or picks one from the list. The element has no time zone unless it is given one: `zone` is the short label shown in the
      * field, such as "UTC", and `zone-name` is the long name, such as "Central European Time". The hint says that all times are in the zone
@@ -11559,14 +11121,6 @@ export interface CfBubbleChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfBubbleChartElement;
 }
-export interface CfBurnDownChartCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfBurnDownChartElement;
-}
-export interface CfBurnUpChartCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfBurnUpChartElement;
-}
 export interface CfButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfButtonElement;
@@ -11783,10 +11337,6 @@ export interface CfPopoverCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfPopoverElement;
 }
-export interface CfPrintThisPageCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfPrintThisPageElement;
-}
 export interface CfProportionBarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfProportionBarElement;
@@ -11870,10 +11420,6 @@ export interface CfTaskListCustomEvent<T> extends CustomEvent<T> {
 export interface CfThemeToggleCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfThemeToggleElement;
-}
-export interface CfThroughputChartCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfThroughputChartElement;
 }
 export interface CfTimePickerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -12196,16 +11742,6 @@ declare global {
         new (): HTMLCfAvatarGroupElement;
     };
     /**
-     * A back link returns to the parent page. The text is "Back to" and the `parent` attribute, so the link names where
-     * it goes.
-     */
-    interface HTMLCfBackLinkElement extends Components.CfBackLink, HTMLStencilElement {
-    }
-    var HTMLCfBackLinkElement: {
-        prototype: HTMLCfBackLinkElement;
-        new (): HTMLCfBackLinkElement;
-    };
-    /**
      * Shows a count or a short word beside another element, such as 47 beside "Findings" or "Beta" beside the name of a feature.
      * A `count` is written with the number marks of the page, and one above `max` is cut to "99+". A screen reader hears the whole count, and what it
      * counts when `counts` says it.
@@ -12303,61 +11839,6 @@ declare global {
     var HTMLCfBubbleChartElement: {
         prototype: HTMLCfBubbleChartElement;
         new (): HTMLCfBubbleChartElement;
-    };
-    interface HTMLCfBurnDownChartElementEventMap {
-        "cf-point-focus": {
-    index: number;
-    date: string | undefined;
-    values: Record<string, number | null | undefined>;
-  };
-    }
-    /**
-     * A chart that shows the work remaining each day of a sprint or project against the ideal line. `data` is
-     * [{ date: '2026-10-05', remaining }], one row for every calendar day from the start to the end, with `remaining` left
-     * out (or `null`) for days that have not happened. `total` is the work at the start, and defaults to the first value.
-     * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-     */
-    interface HTMLCfBurnDownChartElement extends Components.CfBurnDownChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfBurnDownChartElementEventMap>(type: K, listener: (this: HTMLCfBurnDownChartElement, ev: CfBurnDownChartCustomEvent<HTMLCfBurnDownChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfBurnDownChartElementEventMap>(type: K, listener: (this: HTMLCfBurnDownChartElement, ev: CfBurnDownChartCustomEvent<HTMLCfBurnDownChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfBurnDownChartElement: {
-        prototype: HTMLCfBurnDownChartElement;
-        new (): HTMLCfBurnDownChartElement;
-    };
-    interface HTMLCfBurnUpChartElementEventMap {
-        "cf-point-focus": {
-    index: number;
-    date: string | undefined;
-    values: Record<string, number | null | undefined>;
-  };
-    }
-    /**
-     * A chart that shows the work completed each day against the total scope and the ideal line. `data` is
-     * [{ date: '2026-10-05', done, scope }], one row for every calendar day from the start to the end. `done` is left out
-     * (or `null`) for days that have not happened. `scope` is the total work on that date; a date with no `scope` keeps the
-     * scope of the date before it.
-     * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-     */
-    interface HTMLCfBurnUpChartElement extends Components.CfBurnUpChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfBurnUpChartElementEventMap>(type: K, listener: (this: HTMLCfBurnUpChartElement, ev: CfBurnUpChartCustomEvent<HTMLCfBurnUpChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfBurnUpChartElementEventMap>(type: K, listener: (this: HTMLCfBurnUpChartElement, ev: CfBurnUpChartCustomEvent<HTMLCfBurnUpChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfBurnUpChartElement: {
-        prototype: HTMLCfBurnUpChartElement;
-        new (): HTMLCfBurnUpChartElement;
     };
     interface HTMLCfButtonElementEventMap {
         "cf-toggle": { pressed: boolean };
@@ -12553,16 +12034,6 @@ declare global {
     var HTMLCfCellGridCellElement: {
         prototype: HTMLCfCellGridCellElement;
         new (): HTMLCfCellGridCellElement;
-    };
-    /**
-     * The message a chart shows in its own place when it has no data. It states the fact, says why the chart is empty, and
-     * may offer one action.
-     */
-    interface HTMLCfChartEmptyStateElement extends Components.CfChartEmptyState, HTMLStencilElement {
-    }
-    var HTMLCfChartEmptyStateElement: {
-        prototype: HTMLCfChartEmptyStateElement;
-        new (): HTMLCfChartEmptyStateElement;
     };
     /**
      * The arrangement around one chart: its title, a one-sentence takeaway, a legend, the date of the data, and actions. It has no frame of its
@@ -12937,17 +12408,6 @@ declare global {
     var HTMLCfConfidenceIndicatorElement: {
         prototype: HTMLCfConfidenceIndicatorElement;
         new (): HTMLCfConfidenceIndicatorElement;
-    };
-    /**
-     * A confidential label states the handling level of a page, a report, or an export, in words and with a lock icon.
-     * The `level` attribute is `confidential` or `restricted`, and the element writes the word. The handling instruction
-     * is the `note` attribute. The `block` attribute spans the width of the page or the section.
-     */
-    interface HTMLCfConfidentialLabelElement extends Components.CfConfidentialLabel, HTMLStencilElement {
-    }
-    var HTMLCfConfidentialLabelElement: {
-        prototype: HTMLCfConfidentialLabelElement;
-        new (): HTMLCfConfidentialLabelElement;
     };
     interface HTMLCfConfirmationDialogElementEventMap {
         "cf-confirm": void;
@@ -13677,29 +13137,6 @@ declare global {
         prototype: HTMLCfFormStepElement;
         new (): HTMLCfFormStepElement;
     };
-    /**
-     * A freshness banner states when the data on a page was last updated, and warns the user when the data is later than
-     * expected. The time, the interval, and the detail are attributes. The action, such as a Refresh now button or a link
-     * to the service status, is the content of the `action` slot. A stale banner has the status role, so it is announced.
-     * A fresh banner is a quiet line.
-     */
-    interface HTMLCfFreshnessBannerElement extends Components.CfFreshnessBanner, HTMLStencilElement {
-    }
-    var HTMLCfFreshnessBannerElement: {
-        prototype: HTMLCfFreshnessBannerElement;
-        new (): HTMLCfFreshnessBannerElement;
-    };
-    /**
-     * A freshness timestamp states when data was last updated, and shows that the data is stale or that a refresh failed.
-     * The label, the time, the machine-readable time, and the note are attributes. The consumer sets `state` from the age
-     * of the data. The note is drawn for `stale` and `failed` only.
-     */
-    interface HTMLCfFreshnessTimestampElement extends Components.CfFreshnessTimestamp, HTMLStencilElement {
-    }
-    var HTMLCfFreshnessTimestampElement: {
-        prototype: HTMLCfFreshnessTimestampElement;
-        new (): HTMLCfFreshnessTimestampElement;
-    };
     interface HTMLCfFunnelChartElementEventMap {
         "cf-point-focus": FunnelPointFocus;
     }
@@ -14003,23 +13440,14 @@ declare global {
     /**
      * An inline message states one short fact or result inside a card, a panel, or a table cell. The sentence is the
      * content between the tags. The optional action is a link: its text is `action` and its target is `action-href`. Set
-     * `live` to `status`, or to `alert` for an error, when the message appears after the page has loaded.
+     * `live` to `status`, or to `alert` for an error, when the message appears after the page has loaded. With `plain` it is a line
+     * with no surface, as the fields draw their errors: give the tag an `id` and name it in the `aria-describedby` of the control.
      */
     interface HTMLCfInlineMessageElement extends Components.CfInlineMessage, HTMLStencilElement {
     }
     var HTMLCfInlineMessageElement: {
         prototype: HTMLCfInlineMessageElement;
         new (): HTMLCfInlineMessageElement;
-    };
-    /**
-     * An inline validation message states what is wrong with one answer and how to fix it, next to that answer. The
-     * message is the content between the tags. Give the tag an `id` and name it in the `aria-describedby` of the control.
-     */
-    interface HTMLCfInlineValidationMessageElement extends Components.CfInlineValidationMessage, HTMLStencilElement {
-    }
-    var HTMLCfInlineValidationMessageElement: {
-        prototype: HTMLCfInlineValidationMessageElement;
-        new (): HTMLCfInlineValidationMessageElement;
     };
     interface HTMLCfInteractiveLegendElementEventMap {
         "cf-series-toggle": SeriesToggleDetail;
@@ -14112,6 +13540,7 @@ declare global {
      * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
      * [{ date: '2026-10-01', values: { [key]: number } }], in date order. A series takes the categorical color of its
      * position in `series`, or of its `slot` (1 to 8) when it has one, so a series keeps its color when others are removed.
+     * A series with `plan: true` is a plan, a target or a forecast: its line is dashed, in a neutral color, with no label at its end.
      * `references` is [{ value, label, variant }] and draws a reference line for each; `reference` is one of them. `annotations`
      * is [{ date, series, text }] and labels the point of a series at a date. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
      * With more than 4 series, or with `layout` set to `multiples`, each series gets a small chart of its own, with its name as a heading, and all of them share one scale.
@@ -14134,7 +13563,7 @@ declare global {
     /**
      * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
      * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
-     * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
+     * An `arrow` adds an arrow after the text; `arrow="start"` puts it before the text and points it back, for the link to the parent page. Without `href`, the native `a` is not a link, so set `href` on every link.
      * A link to a `cf-section` of the page can say its number: `section-text="number"` writes "4.2" after the text of the link, and the number follows when
      * sections move.
      * With `variant="skip"` it is the link that takes a keyboard user past the header and the menu. It is hidden until the Tab key reaches it. Place it first
@@ -14753,27 +14182,6 @@ declare global {
         prototype: HTMLCfPrimaryNavigationElement;
         new (): HTMLCfPrimaryNavigationElement;
     };
-    interface HTMLCfPrintThisPageElementEventMap {
-        "cf-print": void;
-    }
-    /**
-     * A button that opens the browser print dialog. It does not print itself. The page needs a print stylesheet.
-     * @fires cf-print - When the button is pressed, before the print dialog opens. Cancelable.
-     */
-    interface HTMLCfPrintThisPageElement extends Components.CfPrintThisPage, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfPrintThisPageElementEventMap>(type: K, listener: (this: HTMLCfPrintThisPageElement, ev: CfPrintThisPageCustomEvent<HTMLCfPrintThisPageElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfPrintThisPageElementEventMap>(type: K, listener: (this: HTMLCfPrintThisPageElement, ev: CfPrintThisPageCustomEvent<HTMLCfPrintThisPageElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfPrintThisPageElement: {
-        prototype: HTMLCfPrintThisPageElement;
-        new (): HTMLCfPrintThisPageElement;
-    };
     /**
      * A process list shows the steps of a procedure in order. Each step is a `cf-process-list-step` between the tags, with
      * its title as the `heading` attribute and its detail as the content. A list of steps with plain text detail can also
@@ -15379,18 +14787,6 @@ declare global {
         new (): HTMLCfSignatureBlockSignerElement;
     };
     /**
-     * The site identifier closes a public page with the name of the account, the standard links, and the
-     * statement that the site is official. The account name, the product name, and the statement are attributes. The links are
-     * the `links` property, an array of `{ label, href }`. The logo is an `img` that the consumer puts in the `logo`
-     * slot and uses as supplied.
-     */
-    interface HTMLCfSiteIdentifierElement extends Components.CfSiteIdentifier, HTMLStencilElement {
-    }
-    var HTMLCfSiteIdentifierElement: {
-        prototype: HTMLCfSiteIdentifierElement;
-        new (): HTMLCfSiteIdentifierElement;
-    };
-    /**
      * Holds the place of content that is still loading with gray shapes. Alone it is one shape or a ready layout. Around content it shows the shapes until
      * `loaded` is set, and then the content.
      * With `label`, or with content in it, it tells a screen reader what loads and when it has loaded. Without both it is a decoration that says nothing, so a
@@ -15415,16 +14811,6 @@ declare global {
     var HTMLCfSliderElement: {
         prototype: HTMLCfSliderElement;
         new (): HTMLCfSliderElement;
-    };
-    /**
-     * A source reference line names, on one line, the source or the rule behind the statement above it. The label and
-     * the reference are attributes. The reference is a link when `href` is set.
-     */
-    interface HTMLCfSourceReferenceLineElement extends Components.CfSourceReferenceLine, HTMLStencilElement {
-    }
-    var HTMLCfSourceReferenceLineElement: {
-        prototype: HTMLCfSourceReferenceLineElement;
-        new (): HTMLCfSourceReferenceLineElement;
     };
     /**
      * A tiny line with no axes that shows a trend beside a number. Its size comes from its container: the height is
@@ -15786,34 +15172,6 @@ declare global {
         prototype: HTMLCfThemeToggleElement;
         new (): HTMLCfThemeToggleElement;
     };
-    interface HTMLCfThroughputChartElementEventMap {
-        "cf-point-focus": {
-    index: number;
-    label: string | undefined;
-    values: Readonly<Record<string, number | null | undefined>> | undefined;
-  };
-    }
-    /**
-     * A chart that shows the items completed in each week as columns, with a rolling average line on the same scale.
-     * `data` is [{ label, value }], one row for each week, in date order. A label of the form `2026-09-07` is read as the
-     * first day of the week and shown as "Sep 7" on the axis and "Week of September 7, 2026" in the tooltip and table.
-     * `averageWeeks` is the number of weeks in the average. The average starts at the week that has that many weeks of data.
-     * @fires cf-point-focus - When a week becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
-     */
-    interface HTMLCfThroughputChartElement extends Components.CfThroughputChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfThroughputChartElementEventMap>(type: K, listener: (this: HTMLCfThroughputChartElement, ev: CfThroughputChartCustomEvent<HTMLCfThroughputChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfThroughputChartElementEventMap>(type: K, listener: (this: HTMLCfThroughputChartElement, ev: CfThroughputChartCustomEvent<HTMLCfThroughputChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfThroughputChartElement: {
-        prototype: HTMLCfThroughputChartElement;
-        new (): HTMLCfThroughputChartElement;
-    };
     interface HTMLCfTimePickerElementEventMap {
         "cf-filter-error": {
     text: string;
@@ -16083,7 +15441,6 @@ declare global {
         "cf-aspect-ratio": HTMLCfAspectRatioElement;
         "cf-avatar": HTMLCfAvatarElement;
         "cf-avatar-group": HTMLCfAvatarGroupElement;
-        "cf-back-link": HTMLCfBackLinkElement;
         "cf-badge": HTMLCfBadgeElement;
         "cf-bar-chart": HTMLCfBarChartElement;
         "cf-block-quote": HTMLCfBlockQuoteElement;
@@ -16091,8 +15448,6 @@ declare global {
         "cf-breadcrumb": HTMLCfBreadcrumbElement;
         "cf-breadcrumb-item": HTMLCfBreadcrumbItemElement;
         "cf-bubble-chart": HTMLCfBubbleChartElement;
-        "cf-burn-down-chart": HTMLCfBurnDownChartElement;
-        "cf-burn-up-chart": HTMLCfBurnUpChartElement;
         "cf-button": HTMLCfButtonElement;
         "cf-button-group": HTMLCfButtonGroupElement;
         "cf-calendar": HTMLCfCalendarElement;
@@ -16103,7 +15458,6 @@ declare global {
         "cf-carousel": HTMLCfCarouselElement;
         "cf-cell-grid": HTMLCfCellGridElement;
         "cf-cell-grid-cell": HTMLCfCellGridCellElement;
-        "cf-chart-empty-state": HTMLCfChartEmptyStateElement;
         "cf-chart-layout": HTMLCfChartLayoutElement;
         "cf-chart-page": HTMLCfChartPageElement;
         "cf-chart-page-item": HTMLCfChartPageItemElement;
@@ -16124,7 +15478,6 @@ declare global {
         "cf-combobox": HTMLCfComboboxElement;
         "cf-command-palette": HTMLCfCommandPaletteElement;
         "cf-confidence-indicator": HTMLCfConfidenceIndicatorElement;
-        "cf-confidential-label": HTMLCfConfidentialLabelElement;
         "cf-confirmation-dialog": HTMLCfConfirmationDialogElement;
         "cf-confirmation-page": HTMLCfConfirmationPageElement;
         "cf-connector": HTMLCfConnectorElement;
@@ -16168,8 +15521,6 @@ declare global {
         "cf-form-layout": HTMLCfFormLayoutElement;
         "cf-form-page": HTMLCfFormPageElement;
         "cf-form-step": HTMLCfFormStepElement;
-        "cf-freshness-banner": HTMLCfFreshnessBannerElement;
-        "cf-freshness-timestamp": HTMLCfFreshnessTimestampElement;
         "cf-funnel-chart": HTMLCfFunnelChartElement;
         "cf-gantt-chart": HTMLCfGanttChartElement;
         "cf-gauge": HTMLCfGaugeElement;
@@ -16184,7 +15535,6 @@ declare global {
         "cf-incident-communication": HTMLCfIncidentCommunicationElement;
         "cf-inline-edit": HTMLCfInlineEditElement;
         "cf-inline-message": HTMLCfInlineMessageElement;
-        "cf-inline-validation-message": HTMLCfInlineValidationMessageElement;
         "cf-interactive-legend": HTMLCfInteractiveLegendElement;
         "cf-key-value-list": HTMLCfKeyValueListElement;
         "cf-key-value-list-row": HTMLCfKeyValueListRowElement;
@@ -16226,7 +15576,6 @@ declare global {
         "cf-popover": HTMLCfPopoverElement;
         "cf-previous-and-next-pager": HTMLCfPreviousAndNextPagerElement;
         "cf-primary-navigation": HTMLCfPrimaryNavigationElement;
-        "cf-print-this-page": HTMLCfPrintThisPageElement;
         "cf-process-list": HTMLCfProcessListElement;
         "cf-process-list-step": HTMLCfProcessListStepElement;
         "cf-progress-bar": HTMLCfProgressBarElement;
@@ -16263,10 +15612,8 @@ declare global {
         "cf-sign-in-page": HTMLCfSignInPageElement;
         "cf-signature-block": HTMLCfSignatureBlockElement;
         "cf-signature-block-signer": HTMLCfSignatureBlockSignerElement;
-        "cf-site-identifier": HTMLCfSiteIdentifierElement;
         "cf-skeleton": HTMLCfSkeletonElement;
         "cf-slider": HTMLCfSliderElement;
-        "cf-source-reference-line": HTMLCfSourceReferenceLineElement;
         "cf-sparkline": HTMLCfSparklineElement;
         "cf-spinner": HTMLCfSpinnerElement;
         "cf-split-panel-screen": HTMLCfSplitPanelScreenElement;
@@ -16290,7 +15637,6 @@ declare global {
         "cf-text-input": HTMLCfTextInputElement;
         "cf-textarea": HTMLCfTextareaElement;
         "cf-theme-toggle": HTMLCfThemeToggleElement;
-        "cf-throughput-chart": HTMLCfThroughputChartElement;
         "cf-time-picker": HTMLCfTimePickerElement;
         "cf-time-range-picker": HTMLCfTimeRangePickerElement;
         "cf-timeline": HTMLCfTimelineElement;
@@ -16933,22 +16279,6 @@ declare namespace LocalJSX {
         "size"?: Size;
     }
     /**
-     * A back link returns to the parent page. The text is "Back to" and the `parent` attribute, so the link names where
-     * it goes.
-     */
-    interface CfBackLink {
-        /**
-          * The address the link opens.
-          * @default '#'
-         */
-        "href"?: string;
-        /**
-          * The name of the parent page. The link text is "Back to" and this name.
-          * @default ''
-         */
-        "parent"?: string;
-    }
-    /**
      * Shows a count or a short word beside another element, such as 47 beside "Findings" or "Beta" beside the name of a feature.
      * A `count` is written with the number marks of the page, and one above `max` is cut to "99+". A screen reader hears the whole count, and what it
      * counts when `counts` says it.
@@ -17275,149 +16605,6 @@ declare namespace LocalJSX {
         "yLabel"?: string;
     }
     /**
-     * A chart that shows the work remaining each day of a sprint or project against the ideal line. `data` is
-     * [{ date: '2026-10-05', remaining }], one row for every calendar day from the start to the end, with `remaining` left
-     * out (or `null`) for days that have not happened. `total` is the work at the start, and defaults to the first value.
-     * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-     */
-    interface CfBurnDownChart {
-        /**
-          * Notes to place on the chart, each at a data point.
-          * @default []
-         */
-        "annotations"?: DateNote[];
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data"?: ChartRow[];
-        /**
-          * The name of the date column in the table of the data. Without it, the text `date` of the language of the page: "Date" in English.
-         */
-        "dateLabel"?: string;
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable"?: boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-         */
-        "onCf-point-focus"?: (event: CfBurnDownChartCustomEvent<{
-    index: number;
-    date: string | undefined;
-    values: Record<string, number | null | undefined>;
-  }>) => void;
-        /**
-          * The name of the series of remaining work. Without it, the text `remaining` of the language of the page: "Remaining" in English.
-         */
-        "remainingLabel"?: string;
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary"?: string;
-        /**
-          * The work that remains at the start. The default is the first value.
-         */
-        "total"?: number;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
-    }
-    /**
-     * A chart that shows the work completed each day against the total scope and the ideal line. `data` is
-     * [{ date: '2026-10-05', done, scope }], one row for every calendar day from the start to the end. `done` is left out
-     * (or `null`) for days that have not happened. `scope` is the total work on that date; a date with no `scope` keeps the
-     * scope of the date before it.
-     * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-     */
-    interface CfBurnUpChart {
-        /**
-          * Notes to place on the chart, each at a data point.
-          * @default []
-         */
-        "annotations"?: DateNote[];
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data"?: ChartRow[];
-        /**
-          * The name of the date column in the table of the data. Without it, the text `date` of the language of the page: "Date" in English.
-         */
-        "dateLabel"?: string;
-        /**
-          * The name of the completed series. Without it, the text `completed` of the language of the page: "Completed" in English.
-         */
-        "doneLabel"?: string;
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable"?: boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-         */
-        "onCf-point-focus"?: (event: CfBurnUpChartCustomEvent<{
-    index: number;
-    date: string | undefined;
-    values: Record<string, number | null | undefined>;
-  }>) => void;
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary"?: string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
-    }
-    /**
      * A button starts an action. With `href` it renders a link that looks like a button. With `show="icon"` only its icon
      * shows, and its label is the accessible name and the text of a tooltip. With `toggle` it keeps an on and off state in
      * `pressed`. With `copyValue` or `copyFrom` it copies text to the clipboard and shows whether that worked.
@@ -17720,6 +16907,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "live"?: boolean;
+        /**
+          * Draws only the line at the side, with no fill, no frame and no icon: for an aside in running text. It wins over `strong`.
+          * @default false
+         */
+        "plain"?: boolean;
         /**
           * Fills the callout with its color, for the one message a page leads with.
           * @default false
@@ -18069,36 +17261,6 @@ declare namespace LocalJSX {
           * The row of the cell, counted from 1.
          */
         "row"?: number;
-    }
-    /**
-     * The message a chart shows in its own place when it has no data. It states the fact, says why the chart is empty, and
-     * may offer one action.
-     */
-    interface CfChartEmptyState {
-        /**
-          * The sentence that states the fact, shown as the heading. Without it, the text `noDataForPeriod` of the language of the page: "No data for this period" in English.
-         */
-        "heading"?: string;
-        /**
-          * The name of the icon in the circle.
-          * @default 'chart'
-         */
-        "icon"?: IconName;
-        /**
-          * The level of the heading, from 2 to 6.
-          * @default 3
-         */
-        "level"?: number;
-        /**
-          * The size of the message: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * The explanation of why the chart is empty.
-          * @default ''
-         */
-        "text"?: string;
     }
     /**
      * The arrangement around one chart: its title, a one-sentence takeaway, a legend, the date of the data, and actions. It has no frame of its
@@ -19130,28 +18292,6 @@ declare namespace LocalJSX {
           * @default 'medium'
          */
         "level"?: 'high' | 'medium' | 'low';
-    }
-    /**
-     * A confidential label states the handling level of a page, a report, or an export, in words and with a lock icon.
-     * The `level` attribute is `confidential` or `restricted`, and the element writes the word. The handling instruction
-     * is the `note` attribute. The `block` attribute spans the width of the page or the section.
-     */
-    interface CfConfidentialLabel {
-        /**
-          * Spans the width of the page or the section.
-          * @default false
-         */
-        "block"?: boolean;
-        /**
-          * The handling level: confidential or restricted.
-          * @default 'confidential'
-         */
-        "level"?: 'confidential' | 'restricted';
-        /**
-          * The handling instruction.
-          * @default ''
-         */
-        "note"?: string;
     }
     /**
      * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true
@@ -20658,6 +19798,11 @@ declare namespace LocalJSX {
          */
         "bordered"?: boolean;
         /**
+          * For a small region such as a chart or a card: a smaller icon and heading, less room around them, and the content in the middle of the height it is given.
+          * @default false
+         */
+        "compact"?: boolean;
+        /**
           * No results: the filters that are set, as a list of names.
           * @default []
          */
@@ -21216,75 +20361,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "heading"?: string;
-    }
-    /**
-     * A freshness banner states when the data on a page was last updated, and warns the user when the data is later than
-     * expected. The time, the interval, and the detail are attributes. The action, such as a Refresh now button or a link
-     * to the service status, is the content of the `action` slot. A stale banner has the status role, so it is announced.
-     * A fresh banner is a quiet line.
-     */
-    interface CfFreshnessBanner {
-        /**
-          * The date and time in a form a program can read.
-          * @default ''
-         */
-        "datetime"?: string;
-        /**
-          * What is late and what the user should do. Shown for the stale banner only.
-          * @default ''
-         */
-        "detail"?: string;
-        /**
-          * The sentence shown after the date when the data is fresh, such as how often it updates.
-          * @default ''
-         */
-        "interval"?: string;
-        /**
-          * The date and time as the text to show.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The sentence shown after the date when the data is late. Without it, the text `updateLate` of the language of the page: "The update is late." in English.
-         */
-        "late"?: string;
-        /**
-          * Shows the warning form: the data is later than expected.
-          * @default false
-         */
-        "stale"?: boolean;
-    }
-    /**
-     * A freshness timestamp states when data was last updated, and shows that the data is stale or that a refresh failed.
-     * The label, the time, the machine-readable time, and the note are attributes. The consumer sets `state` from the age
-     * of the data. The note is drawn for `stale` and `failed` only.
-     */
-    interface CfFreshnessTimestamp {
-        /**
-          * The time in a form a program can read.
-          * @default ''
-         */
-        "datetime"?: string;
-        /**
-          * The word before the time, such as "Updated".
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The state in words, shown for stale and failed.
-          * @default ''
-         */
-        "note"?: string;
-        /**
-          * How old the data is: fresh, stale, or failed.
-          * @default 'fresh'
-         */
-        "state"?: 'fresh' | 'stale' | 'failed';
-        /**
-          * The time as the text to show.
-          * @default ''
-         */
-        "time"?: string;
     }
     /**
      * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
@@ -22110,7 +21186,8 @@ declare namespace LocalJSX {
     /**
      * An inline message states one short fact or result inside a card, a panel, or a table cell. The sentence is the
      * content between the tags. The optional action is a link: its text is `action` and its target is `action-href`. Set
-     * `live` to `status`, or to `alert` for an error, when the message appears after the page has loaded.
+     * `live` to `status`, or to `alert` for an error, when the message appears after the page has loaded. With `plain` it is a line
+     * with no surface, as the fields draw their errors: give the tag an `id` and name it in the `aria-describedby` of the control.
      */
     interface CfInlineMessage {
         /**
@@ -22129,21 +21206,15 @@ declare namespace LocalJSX {
          */
         "live"?: '' | 'status' | 'alert';
         /**
+          * Draws the message as a line in the color of its kind, with no surface and no frame: the form of the error under a field.
+          * @default false
+         */
+        "plain"?: boolean;
+        /**
           * The kind of message: info, success, warning, or error.
           * @default 'info'
          */
         "variant"?: 'info' | 'success' | 'warning' | 'error';
-    }
-    /**
-     * An inline validation message states what is wrong with one answer and how to fix it, next to that answer. The
-     * message is the content between the tags. Give the tag an `id` and name it in the `aria-describedby` of the control.
-     */
-    interface CfInlineValidationMessage {
-        /**
-          * The kind of message: error or success.
-          * @default 'error'
-         */
-        "variant"?: 'error' | 'success';
     }
     /**
      * A legend whose items switch series on and off. Each item is a toggle button with aria-pressed. A series keeps its
@@ -22278,6 +21349,7 @@ declare namespace LocalJSX {
      * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
      * [{ date: '2026-10-01', values: { [key]: number } }], in date order. A series takes the categorical color of its
      * position in `series`, or of its `slot` (1 to 8) when it has one, so a series keeps its color when others are removed.
+     * A series with `plan: true` is a plan, a target or a forecast: its line is dashed, in a neutral color, with no label at its end.
      * `references` is [{ value, label, variant }] and draws a reference line for each; `reference` is one of them. `annotations`
      * is [{ date, series, text }] and labels the point of a series at a date. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
      * With more than 4 series, or with `layout` set to `multiples`, each series gets a small chart of its own, with its name as a heading, and all of them share one scale.
@@ -22383,7 +21455,7 @@ declare namespace LocalJSX {
     /**
      * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
      * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
-     * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
+     * An `arrow` adds an arrow after the text; `arrow="start"` puts it before the text and points it back, for the link to the parent page. Without `href`, the native `a` is not a link, so set `href` on every link.
      * A link to a `cf-section` of the page can say its number: `section-text="number"` writes "4.2" after the text of the link, and the number follows when
      * sections move.
      * With `variant="skip"` it is the link that takes a keyboard user past the header and the menu. It is hidden until the Tab key reaches it. Place it first
@@ -22392,10 +21464,9 @@ declare namespace LocalJSX {
      */
     interface CfLink {
         /**
-          * Adds a trailing arrow.
-          * @default false
+          * Adds an arrow: `end`, or the setting with no value, after the text and pointing on; `start` before the text and pointing back, for a link to the parent page.
          */
-        "arrow"?: boolean;
+        "arrow"?: 'start' | 'end' | '';
         /**
           * Opens the address in a new tab, shows the external-site icon, and names that in hidden text.
           * @default false
@@ -24068,40 +23139,6 @@ declare namespace LocalJSX {
           * @default 'default'
          */
         "variant"?: 'default' | 'on-brand';
-    }
-    /**
-     * A button that opens the browser print dialog. It does not print itself. The page needs a print stylesheet.
-     * @fires cf-print - When the button is pressed, before the print dialog opens. Cancelable.
-     */
-    interface CfPrintThisPage {
-        /**
-          * The icon of the button.
-          * @default 'printer'
-         */
-        "iconStart"?: IconName;
-        /**
-          * The text of the button. Without it, the text `printPage` of the language of the page: "Print this page" in English.
-         */
-        "label"?: string;
-        /**
-          * When the button is pressed, before the print dialog opens. Cancelable.
-         */
-        "onCf-print"?: (event: CfPrintThisPageCustomEvent<void>) => void;
-        /**
-          * What the button shows: both, icon, or label. With `show="icon"` the text is the accessible name and the text of a tooltip.
-          * @default 'both'
-         */
-        "show"?: ButtonShow;
-        /**
-          * The height of the button.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * How much the button stands out.
-          * @default 'secondary'
-         */
-        "variant"?: ButtonVariant;
     }
     /**
      * A process list shows the steps of a procedure in order. Each step is a `cf-process-list-step` between the tags, with
@@ -25816,38 +24853,6 @@ declare namespace LocalJSX {
         "organization"?: string;
     }
     /**
-     * The site identifier closes a public page with the name of the account, the standard links, and the
-     * statement that the site is official. The account name, the product name, and the statement are attributes. The links are
-     * the `links` property, an array of `{ label, href }`. The logo is an `img` that the consumer puts in the `logo`
-     * slot and uses as supplied.
-     */
-    interface CfSiteIdentifier {
-        /**
-          * The name of the account.
-          * @default ''
-         */
-        "account"?: string;
-        /**
-          * The name that a screen reader says for the block. Left out, it is "Site identifier" in the language of the page.
-         */
-        "label"?: string;
-        /**
-          * The links to show, as a list.
-          * @default []
-         */
-        "links"?: IdentifierLink[];
-        /**
-          * The name of the parent or product.
-          * @default ''
-         */
-        "product"?: string;
-        /**
-          * The statement that the site is official.
-          * @default ''
-         */
-        "statement"?: string;
-    }
-    /**
      * Holds the place of content that is still loading with gray shapes. Alone it is one shape or a ready layout. Around content it shows the shapes until
      * `loaded` is set, and then the content.
      * With `label`, or with content in it, it tells a screen reader what loads and when it has loaded. Without both it is a decoration that says nothing, so a
@@ -26006,37 +25011,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "value"?: string;
-    }
-    /**
-     * A source reference line names, on one line, the source or the rule behind the statement above it. The label and
-     * the reference are attributes. The reference is a link when `href` is set.
-     */
-    interface CfSourceReferenceLine {
-        /**
-          * The address the reference links to. Without it the reference is plain text.
-          * @default ''
-         */
-        "href"?: string;
-        /**
-          * Shows the document icon before the label.
-          * @default false
-         */
-        "icon"?: boolean;
-        /**
-          * The word that says what the reference is, such as "Source".
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The source or the rule that is named.
-          * @default ''
-         */
-        "reference"?: string;
-        /**
-          * Draws a rule above the line.
-          * @default false
-         */
-        "ruled"?: boolean;
     }
     /**
      * A tiny line with no axes that shows a trend beside a number. Its size comes from its container: the height is
@@ -27136,86 +26110,6 @@ declare namespace LocalJSX {
         "value"?: '' | ThemeChoice;
     }
     /**
-     * A chart that shows the items completed in each week as columns, with a rolling average line on the same scale.
-     * `data` is [{ label, value }], one row for each week, in date order. A label of the form `2026-09-07` is read as the
-     * first day of the week and shown as "Sep 7" on the axis and "Week of September 7, 2026" in the tooltip and table.
-     * `averageWeeks` is the number of weeks in the average. The average starts at the week that has that many weeks of data.
-     * @fires cf-point-focus - When a week becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
-     */
-    interface CfThroughputChart {
-        /**
-          * Notes to place on the chart, each at a data point.
-          * @default []
-         */
-        "annotations"?: CategoryNote[];
-        /**
-          * How many weeks the rolling average covers.
-          * @default 4
-         */
-        "averageWeeks"?: number;
-        /**
-          * The name of the category column in the table of the data. Without it, the text `period` of the language of the page: "Period" in English.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data"?: ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable"?: boolean;
-        /**
-          * The name of the item column in the table of the data. Without it, the text `itemsCompleted` of the language of the page: "Items completed" in English.
-         */
-        "itemLabel"?: string;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
-         */
-        "onCf-point-focus"?: (event: CfThroughputChartCustomEvent<{
-    index: number;
-    label: string | undefined;
-    values: Readonly<Record<string, number | null | undefined>> | undefined;
-  }>) => void;
-        /**
-          * The series to draw, each with its name and values.
-          * @default []
-         */
-        "series"?: BarLineSeries[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary"?: string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
-    }
-    /**
      * A text field for a time of day, with a list of times every 15, 30, or 60 minutes. The user types a time such as
      * "9:30 a.m." or picks one from the list. The element has no time zone unless it is given one: `zone` is the short label shown in the
      * field, such as "UTC", and `zone-name` is the long name, such as "Central European Time". The hint says that all times are in the zone
@@ -28045,10 +26939,6 @@ declare namespace LocalJSX {
         "size": Size;
         "label": string;
     }
-    interface CfBackLinkAttributes {
-        "parent": string;
-        "href": string;
-    }
     interface CfBadgeAttributes {
         "label": string;
         "count": number;
@@ -28108,29 +26998,6 @@ declare namespace LocalJSX {
         "sizeFormat": NumberFormat;
         "sizeUnit": string;
     }
-    interface CfBurnDownChartAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "summary": string;
-        "format": NumberFormat;
-        "unit": string;
-        "size": Size;
-        "hideTable": boolean;
-        "dateLabel": string;
-        "total": number;
-        "remainingLabel": string;
-    }
-    interface CfBurnUpChartAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "summary": string;
-        "format": NumberFormat;
-        "unit": string;
-        "size": Size;
-        "hideTable": boolean;
-        "dateLabel": string;
-        "doneLabel": string;
-    }
     interface CfButtonAttributes {
         "variant": ButtonVariant;
         "size": Size;
@@ -28187,6 +27054,7 @@ declare namespace LocalJSX {
         "color": string;
         "icon": IconName;
         "strong": boolean;
+        "plain": boolean;
         "live": boolean;
     }
     interface CfCandlestickChartAttributes {
@@ -28253,13 +27121,6 @@ declare namespace LocalJSX {
         "current": boolean;
         "emphasis": boolean;
         "participant": number;
-    }
-    interface CfChartEmptyStateAttributes {
-        "heading": string;
-        "text": string;
-        "icon": IconName;
-        "size": Size;
-        "level": number;
     }
     interface CfChartLayoutAttributes {
         "eyebrow": string;
@@ -28448,11 +27309,6 @@ declare namespace LocalJSX {
     interface CfConfidenceIndicatorAttributes {
         "level": 'high' | 'medium' | 'low';
         "detail": string;
-    }
-    interface CfConfidentialLabelAttributes {
-        "level": 'confidential' | 'restricted';
-        "note": string;
-        "block": boolean;
     }
     interface CfConfirmationDialogAttributes {
         "open": boolean;
@@ -28729,6 +27585,7 @@ declare namespace LocalJSX {
         "headingLevel": number;
         "iconName": IconName;
         "bordered": boolean;
+        "compact": boolean;
         "page": boolean;
         "noun": string;
         "query": string;
@@ -28834,21 +27691,6 @@ declare namespace LocalJSX {
     }
     interface CfFormStepAttributes {
         "heading": string;
-    }
-    interface CfFreshnessBannerAttributes {
-        "stale": boolean;
-        "datetime": string;
-        "label": string;
-        "interval": string;
-        "late": string;
-        "detail": string;
-    }
-    interface CfFreshnessTimestampAttributes {
-        "label": string;
-        "time": string;
-        "datetime": string;
-        "state": 'fresh' | 'stale' | 'failed';
-        "note": string;
     }
     interface CfFunnelChartAttributes {
         "skeletonActive": boolean;
@@ -28994,9 +27836,7 @@ declare namespace LocalJSX {
         "action": string;
         "actionHref": string;
         "live": '' | 'status' | 'alert';
-    }
-    interface CfInlineValidationMessageAttributes {
-        "variant": 'error' | 'success';
+        "plain": boolean;
     }
     interface CfInteractiveLegendAttributes {
         "label": string;
@@ -29040,7 +27880,7 @@ declare namespace LocalJSX {
         "href": string;
         "variant": 'default' | 'standalone' | 'subtle' | 'on-brand' | 'skip';
         "external": boolean;
-        "arrow": boolean;
+        "arrow": 'start' | 'end' | '';
         "sectionText": 'number' | 'heading' | 'both';
     }
     interface CfLinkListAttributes {
@@ -29338,13 +28178,6 @@ declare namespace LocalJSX {
         "variant": 'default' | 'on-brand';
         "overflow": 'wrap' | 'more';
         "moreLabel": string;
-    }
-    interface CfPrintThisPageAttributes {
-        "show": ButtonShow;
-        "iconStart": IconName;
-        "label": string;
-        "variant": ButtonVariant;
-        "size": Size;
     }
     interface CfProcessListAttributes {
         "compact": boolean;
@@ -29662,12 +28495,6 @@ declare namespace LocalJSX {
         "organization": string;
         "date": string;
     }
-    interface CfSiteIdentifierAttributes {
-        "account": string;
-        "product": string;
-        "statement": string;
-        "label": string;
-    }
     interface CfSkeletonAttributes {
         "shape": SkeletonShape;
         "count": number;
@@ -29700,13 +28527,6 @@ declare namespace LocalJSX {
         "endName": string;
         "showInput": boolean;
         "hideScale": boolean;
-    }
-    interface CfSourceReferenceLineAttributes {
-        "ruled": boolean;
-        "icon": boolean;
-        "label": string;
-        "reference": string;
-        "href": string;
     }
     interface CfSparklineAttributes {
         "skeletonActive": boolean;
@@ -29926,18 +28746,6 @@ declare namespace LocalJSX {
         "compact": boolean;
         "storageKey": string;
     }
-    interface CfThroughputChartAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "summary": string;
-        "format": NumberFormat;
-        "unit": string;
-        "size": Size;
-        "hideTable": boolean;
-        "categoryLabel": string;
-        "averageWeeks": number;
-        "itemLabel": string;
-    }
     interface CfTimePickerAttributes {
         "label": string;
         "hint": string;
@@ -30085,7 +28893,6 @@ declare namespace LocalJSX {
         "cf-aspect-ratio": Omit<CfAspectRatio, keyof CfAspectRatioAttributes> & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes]?: CfAspectRatio[K] } & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes as `attr:${K}`]?: CfAspectRatioAttributes[K] } & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes as `prop:${K}`]?: CfAspectRatio[K] };
         "cf-avatar": Omit<CfAvatar, keyof CfAvatarAttributes> & { [K in keyof CfAvatar & keyof CfAvatarAttributes]?: CfAvatar[K] } & { [K in keyof CfAvatar & keyof CfAvatarAttributes as `attr:${K}`]?: CfAvatarAttributes[K] } & { [K in keyof CfAvatar & keyof CfAvatarAttributes as `prop:${K}`]?: CfAvatar[K] };
         "cf-avatar-group": Omit<CfAvatarGroup, keyof CfAvatarGroupAttributes> & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes]?: CfAvatarGroup[K] } & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes as `attr:${K}`]?: CfAvatarGroupAttributes[K] } & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes as `prop:${K}`]?: CfAvatarGroup[K] };
-        "cf-back-link": Omit<CfBackLink, keyof CfBackLinkAttributes> & { [K in keyof CfBackLink & keyof CfBackLinkAttributes]?: CfBackLink[K] } & { [K in keyof CfBackLink & keyof CfBackLinkAttributes as `attr:${K}`]?: CfBackLinkAttributes[K] } & { [K in keyof CfBackLink & keyof CfBackLinkAttributes as `prop:${K}`]?: CfBackLink[K] };
         "cf-badge": Omit<CfBadge, keyof CfBadgeAttributes> & { [K in keyof CfBadge & keyof CfBadgeAttributes]?: CfBadge[K] } & { [K in keyof CfBadge & keyof CfBadgeAttributes as `attr:${K}`]?: CfBadgeAttributes[K] } & { [K in keyof CfBadge & keyof CfBadgeAttributes as `prop:${K}`]?: CfBadge[K] };
         "cf-bar-chart": Omit<CfBarChart, keyof CfBarChartAttributes> & { [K in keyof CfBarChart & keyof CfBarChartAttributes]?: CfBarChart[K] } & { [K in keyof CfBarChart & keyof CfBarChartAttributes as `attr:${K}`]?: CfBarChartAttributes[K] } & { [K in keyof CfBarChart & keyof CfBarChartAttributes as `prop:${K}`]?: CfBarChart[K] };
         "cf-block-quote": Omit<CfBlockQuote, keyof CfBlockQuoteAttributes> & { [K in keyof CfBlockQuote & keyof CfBlockQuoteAttributes]?: CfBlockQuote[K] } & { [K in keyof CfBlockQuote & keyof CfBlockQuoteAttributes as `attr:${K}`]?: CfBlockQuoteAttributes[K] } & { [K in keyof CfBlockQuote & keyof CfBlockQuoteAttributes as `prop:${K}`]?: CfBlockQuote[K] };
@@ -30093,8 +28900,6 @@ declare namespace LocalJSX {
         "cf-breadcrumb": Omit<CfBreadcrumb, keyof CfBreadcrumbAttributes> & { [K in keyof CfBreadcrumb & keyof CfBreadcrumbAttributes]?: CfBreadcrumb[K] } & { [K in keyof CfBreadcrumb & keyof CfBreadcrumbAttributes as `attr:${K}`]?: CfBreadcrumbAttributes[K] } & { [K in keyof CfBreadcrumb & keyof CfBreadcrumbAttributes as `prop:${K}`]?: CfBreadcrumb[K] };
         "cf-breadcrumb-item": Omit<CfBreadcrumbItem, keyof CfBreadcrumbItemAttributes> & { [K in keyof CfBreadcrumbItem & keyof CfBreadcrumbItemAttributes]?: CfBreadcrumbItem[K] } & { [K in keyof CfBreadcrumbItem & keyof CfBreadcrumbItemAttributes as `attr:${K}`]?: CfBreadcrumbItemAttributes[K] } & { [K in keyof CfBreadcrumbItem & keyof CfBreadcrumbItemAttributes as `prop:${K}`]?: CfBreadcrumbItem[K] };
         "cf-bubble-chart": Omit<CfBubbleChart, keyof CfBubbleChartAttributes> & { [K in keyof CfBubbleChart & keyof CfBubbleChartAttributes]?: CfBubbleChart[K] } & { [K in keyof CfBubbleChart & keyof CfBubbleChartAttributes as `attr:${K}`]?: CfBubbleChartAttributes[K] } & { [K in keyof CfBubbleChart & keyof CfBubbleChartAttributes as `prop:${K}`]?: CfBubbleChart[K] };
-        "cf-burn-down-chart": Omit<CfBurnDownChart, keyof CfBurnDownChartAttributes> & { [K in keyof CfBurnDownChart & keyof CfBurnDownChartAttributes]?: CfBurnDownChart[K] } & { [K in keyof CfBurnDownChart & keyof CfBurnDownChartAttributes as `attr:${K}`]?: CfBurnDownChartAttributes[K] } & { [K in keyof CfBurnDownChart & keyof CfBurnDownChartAttributes as `prop:${K}`]?: CfBurnDownChart[K] };
-        "cf-burn-up-chart": Omit<CfBurnUpChart, keyof CfBurnUpChartAttributes> & { [K in keyof CfBurnUpChart & keyof CfBurnUpChartAttributes]?: CfBurnUpChart[K] } & { [K in keyof CfBurnUpChart & keyof CfBurnUpChartAttributes as `attr:${K}`]?: CfBurnUpChartAttributes[K] } & { [K in keyof CfBurnUpChart & keyof CfBurnUpChartAttributes as `prop:${K}`]?: CfBurnUpChart[K] };
         "cf-button": Omit<CfButton, keyof CfButtonAttributes> & { [K in keyof CfButton & keyof CfButtonAttributes]?: CfButton[K] } & { [K in keyof CfButton & keyof CfButtonAttributes as `attr:${K}`]?: CfButtonAttributes[K] } & { [K in keyof CfButton & keyof CfButtonAttributes as `prop:${K}`]?: CfButton[K] };
         "cf-button-group": Omit<CfButtonGroup, keyof CfButtonGroupAttributes> & { [K in keyof CfButtonGroup & keyof CfButtonGroupAttributes]?: CfButtonGroup[K] } & { [K in keyof CfButtonGroup & keyof CfButtonGroupAttributes as `attr:${K}`]?: CfButtonGroupAttributes[K] } & { [K in keyof CfButtonGroup & keyof CfButtonGroupAttributes as `prop:${K}`]?: CfButtonGroup[K] };
         "cf-calendar": Omit<CfCalendar, keyof CfCalendarAttributes> & { [K in keyof CfCalendar & keyof CfCalendarAttributes]?: CfCalendar[K] } & { [K in keyof CfCalendar & keyof CfCalendarAttributes as `attr:${K}`]?: CfCalendarAttributes[K] } & { [K in keyof CfCalendar & keyof CfCalendarAttributes as `prop:${K}`]?: CfCalendar[K] };
@@ -30105,7 +28910,6 @@ declare namespace LocalJSX {
         "cf-carousel": Omit<CfCarousel, keyof CfCarouselAttributes> & { [K in keyof CfCarousel & keyof CfCarouselAttributes]?: CfCarousel[K] } & { [K in keyof CfCarousel & keyof CfCarouselAttributes as `attr:${K}`]?: CfCarouselAttributes[K] } & { [K in keyof CfCarousel & keyof CfCarouselAttributes as `prop:${K}`]?: CfCarousel[K] };
         "cf-cell-grid": Omit<CfCellGrid, keyof CfCellGridAttributes> & { [K in keyof CfCellGrid & keyof CfCellGridAttributes]?: CfCellGrid[K] } & { [K in keyof CfCellGrid & keyof CfCellGridAttributes as `attr:${K}`]?: CfCellGridAttributes[K] } & { [K in keyof CfCellGrid & keyof CfCellGridAttributes as `prop:${K}`]?: CfCellGrid[K] };
         "cf-cell-grid-cell": Omit<CfCellGridCell, keyof CfCellGridCellAttributes> & { [K in keyof CfCellGridCell & keyof CfCellGridCellAttributes]?: CfCellGridCell[K] } & { [K in keyof CfCellGridCell & keyof CfCellGridCellAttributes as `attr:${K}`]?: CfCellGridCellAttributes[K] } & { [K in keyof CfCellGridCell & keyof CfCellGridCellAttributes as `prop:${K}`]?: CfCellGridCell[K] };
-        "cf-chart-empty-state": Omit<CfChartEmptyState, keyof CfChartEmptyStateAttributes> & { [K in keyof CfChartEmptyState & keyof CfChartEmptyStateAttributes]?: CfChartEmptyState[K] } & { [K in keyof CfChartEmptyState & keyof CfChartEmptyStateAttributes as `attr:${K}`]?: CfChartEmptyStateAttributes[K] } & { [K in keyof CfChartEmptyState & keyof CfChartEmptyStateAttributes as `prop:${K}`]?: CfChartEmptyState[K] };
         "cf-chart-layout": Omit<CfChartLayout, keyof CfChartLayoutAttributes> & { [K in keyof CfChartLayout & keyof CfChartLayoutAttributes]?: CfChartLayout[K] } & { [K in keyof CfChartLayout & keyof CfChartLayoutAttributes as `attr:${K}`]?: CfChartLayoutAttributes[K] } & { [K in keyof CfChartLayout & keyof CfChartLayoutAttributes as `prop:${K}`]?: CfChartLayout[K] };
         "cf-chart-page": Omit<CfChartPage, keyof CfChartPageAttributes> & { [K in keyof CfChartPage & keyof CfChartPageAttributes]?: CfChartPage[K] } & { [K in keyof CfChartPage & keyof CfChartPageAttributes as `attr:${K}`]?: CfChartPageAttributes[K] } & { [K in keyof CfChartPage & keyof CfChartPageAttributes as `prop:${K}`]?: CfChartPage[K] };
         "cf-chart-page-item": Omit<CfChartPageItem, keyof CfChartPageItemAttributes> & { [K in keyof CfChartPageItem & keyof CfChartPageItemAttributes]?: CfChartPageItem[K] } & { [K in keyof CfChartPageItem & keyof CfChartPageItemAttributes as `attr:${K}`]?: CfChartPageItemAttributes[K] } & { [K in keyof CfChartPageItem & keyof CfChartPageItemAttributes as `prop:${K}`]?: CfChartPageItem[K] };
@@ -30126,7 +28930,6 @@ declare namespace LocalJSX {
         "cf-combobox": Omit<CfCombobox, keyof CfComboboxAttributes> & { [K in keyof CfCombobox & keyof CfComboboxAttributes]?: CfCombobox[K] } & { [K in keyof CfCombobox & keyof CfComboboxAttributes as `attr:${K}`]?: CfComboboxAttributes[K] } & { [K in keyof CfCombobox & keyof CfComboboxAttributes as `prop:${K}`]?: CfCombobox[K] };
         "cf-command-palette": Omit<CfCommandPalette, keyof CfCommandPaletteAttributes> & { [K in keyof CfCommandPalette & keyof CfCommandPaletteAttributes]?: CfCommandPalette[K] } & { [K in keyof CfCommandPalette & keyof CfCommandPaletteAttributes as `attr:${K}`]?: CfCommandPaletteAttributes[K] } & { [K in keyof CfCommandPalette & keyof CfCommandPaletteAttributes as `prop:${K}`]?: CfCommandPalette[K] };
         "cf-confidence-indicator": Omit<CfConfidenceIndicator, keyof CfConfidenceIndicatorAttributes> & { [K in keyof CfConfidenceIndicator & keyof CfConfidenceIndicatorAttributes]?: CfConfidenceIndicator[K] } & { [K in keyof CfConfidenceIndicator & keyof CfConfidenceIndicatorAttributes as `attr:${K}`]?: CfConfidenceIndicatorAttributes[K] } & { [K in keyof CfConfidenceIndicator & keyof CfConfidenceIndicatorAttributes as `prop:${K}`]?: CfConfidenceIndicator[K] };
-        "cf-confidential-label": Omit<CfConfidentialLabel, keyof CfConfidentialLabelAttributes> & { [K in keyof CfConfidentialLabel & keyof CfConfidentialLabelAttributes]?: CfConfidentialLabel[K] } & { [K in keyof CfConfidentialLabel & keyof CfConfidentialLabelAttributes as `attr:${K}`]?: CfConfidentialLabelAttributes[K] } & { [K in keyof CfConfidentialLabel & keyof CfConfidentialLabelAttributes as `prop:${K}`]?: CfConfidentialLabel[K] };
         "cf-confirmation-dialog": Omit<CfConfirmationDialog, keyof CfConfirmationDialogAttributes> & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes]?: CfConfirmationDialog[K] } & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes as `attr:${K}`]?: CfConfirmationDialogAttributes[K] } & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes as `prop:${K}`]?: CfConfirmationDialog[K] };
         "cf-confirmation-page": Omit<CfConfirmationPage, keyof CfConfirmationPageAttributes> & { [K in keyof CfConfirmationPage & keyof CfConfirmationPageAttributes]?: CfConfirmationPage[K] } & { [K in keyof CfConfirmationPage & keyof CfConfirmationPageAttributes as `attr:${K}`]?: CfConfirmationPageAttributes[K] } & { [K in keyof CfConfirmationPage & keyof CfConfirmationPageAttributes as `prop:${K}`]?: CfConfirmationPage[K] };
         "cf-connector": Omit<CfConnector, keyof CfConnectorAttributes> & { [K in keyof CfConnector & keyof CfConnectorAttributes]?: CfConnector[K] } & { [K in keyof CfConnector & keyof CfConnectorAttributes as `attr:${K}`]?: CfConnectorAttributes[K] } & { [K in keyof CfConnector & keyof CfConnectorAttributes as `prop:${K}`]?: CfConnector[K] };
@@ -30170,8 +28973,6 @@ declare namespace LocalJSX {
         "cf-form-layout": Omit<CfFormLayout, keyof CfFormLayoutAttributes> & { [K in keyof CfFormLayout & keyof CfFormLayoutAttributes]?: CfFormLayout[K] } & { [K in keyof CfFormLayout & keyof CfFormLayoutAttributes as `attr:${K}`]?: CfFormLayoutAttributes[K] } & { [K in keyof CfFormLayout & keyof CfFormLayoutAttributes as `prop:${K}`]?: CfFormLayout[K] };
         "cf-form-page": Omit<CfFormPage, keyof CfFormPageAttributes> & { [K in keyof CfFormPage & keyof CfFormPageAttributes]?: CfFormPage[K] } & { [K in keyof CfFormPage & keyof CfFormPageAttributes as `attr:${K}`]?: CfFormPageAttributes[K] } & { [K in keyof CfFormPage & keyof CfFormPageAttributes as `prop:${K}`]?: CfFormPage[K] };
         "cf-form-step": Omit<CfFormStep, keyof CfFormStepAttributes> & { [K in keyof CfFormStep & keyof CfFormStepAttributes]?: CfFormStep[K] } & { [K in keyof CfFormStep & keyof CfFormStepAttributes as `attr:${K}`]?: CfFormStepAttributes[K] } & { [K in keyof CfFormStep & keyof CfFormStepAttributes as `prop:${K}`]?: CfFormStep[K] };
-        "cf-freshness-banner": Omit<CfFreshnessBanner, keyof CfFreshnessBannerAttributes> & { [K in keyof CfFreshnessBanner & keyof CfFreshnessBannerAttributes]?: CfFreshnessBanner[K] } & { [K in keyof CfFreshnessBanner & keyof CfFreshnessBannerAttributes as `attr:${K}`]?: CfFreshnessBannerAttributes[K] } & { [K in keyof CfFreshnessBanner & keyof CfFreshnessBannerAttributes as `prop:${K}`]?: CfFreshnessBanner[K] };
-        "cf-freshness-timestamp": Omit<CfFreshnessTimestamp, keyof CfFreshnessTimestampAttributes> & { [K in keyof CfFreshnessTimestamp & keyof CfFreshnessTimestampAttributes]?: CfFreshnessTimestamp[K] } & { [K in keyof CfFreshnessTimestamp & keyof CfFreshnessTimestampAttributes as `attr:${K}`]?: CfFreshnessTimestampAttributes[K] } & { [K in keyof CfFreshnessTimestamp & keyof CfFreshnessTimestampAttributes as `prop:${K}`]?: CfFreshnessTimestamp[K] };
         "cf-funnel-chart": Omit<CfFunnelChart, keyof CfFunnelChartAttributes> & { [K in keyof CfFunnelChart & keyof CfFunnelChartAttributes]?: CfFunnelChart[K] } & { [K in keyof CfFunnelChart & keyof CfFunnelChartAttributes as `attr:${K}`]?: CfFunnelChartAttributes[K] } & { [K in keyof CfFunnelChart & keyof CfFunnelChartAttributes as `prop:${K}`]?: CfFunnelChart[K] };
         "cf-gantt-chart": Omit<CfGanttChart, keyof CfGanttChartAttributes> & { [K in keyof CfGanttChart & keyof CfGanttChartAttributes]?: CfGanttChart[K] } & { [K in keyof CfGanttChart & keyof CfGanttChartAttributes as `attr:${K}`]?: CfGanttChartAttributes[K] } & { [K in keyof CfGanttChart & keyof CfGanttChartAttributes as `prop:${K}`]?: CfGanttChart[K] };
         "cf-gauge": Omit<CfGauge, keyof CfGaugeAttributes> & { [K in keyof CfGauge & keyof CfGaugeAttributes]?: CfGauge[K] } & { [K in keyof CfGauge & keyof CfGaugeAttributes as `attr:${K}`]?: CfGaugeAttributes[K] } & { [K in keyof CfGauge & keyof CfGaugeAttributes as `prop:${K}`]?: CfGauge[K] };
@@ -30186,7 +28987,6 @@ declare namespace LocalJSX {
         "cf-incident-communication": Omit<CfIncidentCommunication, keyof CfIncidentCommunicationAttributes> & { [K in keyof CfIncidentCommunication & keyof CfIncidentCommunicationAttributes]?: CfIncidentCommunication[K] } & { [K in keyof CfIncidentCommunication & keyof CfIncidentCommunicationAttributes as `attr:${K}`]?: CfIncidentCommunicationAttributes[K] } & { [K in keyof CfIncidentCommunication & keyof CfIncidentCommunicationAttributes as `prop:${K}`]?: CfIncidentCommunication[K] };
         "cf-inline-edit": Omit<CfInlineEdit, keyof CfInlineEditAttributes> & { [K in keyof CfInlineEdit & keyof CfInlineEditAttributes]?: CfInlineEdit[K] } & { [K in keyof CfInlineEdit & keyof CfInlineEditAttributes as `attr:${K}`]?: CfInlineEditAttributes[K] } & { [K in keyof CfInlineEdit & keyof CfInlineEditAttributes as `prop:${K}`]?: CfInlineEdit[K] };
         "cf-inline-message": Omit<CfInlineMessage, keyof CfInlineMessageAttributes> & { [K in keyof CfInlineMessage & keyof CfInlineMessageAttributes]?: CfInlineMessage[K] } & { [K in keyof CfInlineMessage & keyof CfInlineMessageAttributes as `attr:${K}`]?: CfInlineMessageAttributes[K] } & { [K in keyof CfInlineMessage & keyof CfInlineMessageAttributes as `prop:${K}`]?: CfInlineMessage[K] };
-        "cf-inline-validation-message": Omit<CfInlineValidationMessage, keyof CfInlineValidationMessageAttributes> & { [K in keyof CfInlineValidationMessage & keyof CfInlineValidationMessageAttributes]?: CfInlineValidationMessage[K] } & { [K in keyof CfInlineValidationMessage & keyof CfInlineValidationMessageAttributes as `attr:${K}`]?: CfInlineValidationMessageAttributes[K] } & { [K in keyof CfInlineValidationMessage & keyof CfInlineValidationMessageAttributes as `prop:${K}`]?: CfInlineValidationMessage[K] };
         "cf-interactive-legend": Omit<CfInteractiveLegend, keyof CfInteractiveLegendAttributes> & { [K in keyof CfInteractiveLegend & keyof CfInteractiveLegendAttributes]?: CfInteractiveLegend[K] } & { [K in keyof CfInteractiveLegend & keyof CfInteractiveLegendAttributes as `attr:${K}`]?: CfInteractiveLegendAttributes[K] } & { [K in keyof CfInteractiveLegend & keyof CfInteractiveLegendAttributes as `prop:${K}`]?: CfInteractiveLegend[K] };
         "cf-key-value-list": Omit<CfKeyValueList, keyof CfKeyValueListAttributes> & { [K in keyof CfKeyValueList & keyof CfKeyValueListAttributes]?: CfKeyValueList[K] } & { [K in keyof CfKeyValueList & keyof CfKeyValueListAttributes as `attr:${K}`]?: CfKeyValueListAttributes[K] } & { [K in keyof CfKeyValueList & keyof CfKeyValueListAttributes as `prop:${K}`]?: CfKeyValueList[K] };
         "cf-key-value-list-row": Omit<CfKeyValueListRow, keyof CfKeyValueListRowAttributes> & { [K in keyof CfKeyValueListRow & keyof CfKeyValueListRowAttributes]?: CfKeyValueListRow[K] } & { [K in keyof CfKeyValueListRow & keyof CfKeyValueListRowAttributes as `attr:${K}`]?: CfKeyValueListRowAttributes[K] } & { [K in keyof CfKeyValueListRow & keyof CfKeyValueListRowAttributes as `prop:${K}`]?: CfKeyValueListRow[K] };
@@ -30228,7 +29028,6 @@ declare namespace LocalJSX {
         "cf-popover": Omit<CfPopover, keyof CfPopoverAttributes> & { [K in keyof CfPopover & keyof CfPopoverAttributes]?: CfPopover[K] } & { [K in keyof CfPopover & keyof CfPopoverAttributes as `attr:${K}`]?: CfPopoverAttributes[K] } & { [K in keyof CfPopover & keyof CfPopoverAttributes as `prop:${K}`]?: CfPopover[K] };
         "cf-previous-and-next-pager": Omit<CfPreviousAndNextPager, keyof CfPreviousAndNextPagerAttributes> & { [K in keyof CfPreviousAndNextPager & keyof CfPreviousAndNextPagerAttributes]?: CfPreviousAndNextPager[K] } & { [K in keyof CfPreviousAndNextPager & keyof CfPreviousAndNextPagerAttributes as `attr:${K}`]?: CfPreviousAndNextPagerAttributes[K] } & { [K in keyof CfPreviousAndNextPager & keyof CfPreviousAndNextPagerAttributes as `prop:${K}`]?: CfPreviousAndNextPager[K] };
         "cf-primary-navigation": Omit<CfPrimaryNavigation, keyof CfPrimaryNavigationAttributes> & { [K in keyof CfPrimaryNavigation & keyof CfPrimaryNavigationAttributes]?: CfPrimaryNavigation[K] } & { [K in keyof CfPrimaryNavigation & keyof CfPrimaryNavigationAttributes as `attr:${K}`]?: CfPrimaryNavigationAttributes[K] } & { [K in keyof CfPrimaryNavigation & keyof CfPrimaryNavigationAttributes as `prop:${K}`]?: CfPrimaryNavigation[K] };
-        "cf-print-this-page": Omit<CfPrintThisPage, keyof CfPrintThisPageAttributes> & { [K in keyof CfPrintThisPage & keyof CfPrintThisPageAttributes]?: CfPrintThisPage[K] } & { [K in keyof CfPrintThisPage & keyof CfPrintThisPageAttributes as `attr:${K}`]?: CfPrintThisPageAttributes[K] } & { [K in keyof CfPrintThisPage & keyof CfPrintThisPageAttributes as `prop:${K}`]?: CfPrintThisPage[K] };
         "cf-process-list": Omit<CfProcessList, keyof CfProcessListAttributes> & { [K in keyof CfProcessList & keyof CfProcessListAttributes]?: CfProcessList[K] } & { [K in keyof CfProcessList & keyof CfProcessListAttributes as `attr:${K}`]?: CfProcessListAttributes[K] } & { [K in keyof CfProcessList & keyof CfProcessListAttributes as `prop:${K}`]?: CfProcessList[K] };
         "cf-process-list-step": Omit<CfProcessListStep, keyof CfProcessListStepAttributes> & { [K in keyof CfProcessListStep & keyof CfProcessListStepAttributes]?: CfProcessListStep[K] } & { [K in keyof CfProcessListStep & keyof CfProcessListStepAttributes as `attr:${K}`]?: CfProcessListStepAttributes[K] } & { [K in keyof CfProcessListStep & keyof CfProcessListStepAttributes as `prop:${K}`]?: CfProcessListStep[K] };
         "cf-progress-bar": Omit<CfProgressBar, keyof CfProgressBarAttributes> & { [K in keyof CfProgressBar & keyof CfProgressBarAttributes]?: CfProgressBar[K] } & { [K in keyof CfProgressBar & keyof CfProgressBarAttributes as `attr:${K}`]?: CfProgressBarAttributes[K] } & { [K in keyof CfProgressBar & keyof CfProgressBarAttributes as `prop:${K}`]?: CfProgressBar[K] };
@@ -30265,10 +29064,8 @@ declare namespace LocalJSX {
         "cf-sign-in-page": Omit<CfSignInPage, keyof CfSignInPageAttributes> & { [K in keyof CfSignInPage & keyof CfSignInPageAttributes]?: CfSignInPage[K] } & { [K in keyof CfSignInPage & keyof CfSignInPageAttributes as `attr:${K}`]?: CfSignInPageAttributes[K] } & { [K in keyof CfSignInPage & keyof CfSignInPageAttributes as `prop:${K}`]?: CfSignInPage[K] };
         "cf-signature-block": Omit<CfSignatureBlock, keyof CfSignatureBlockAttributes> & { [K in keyof CfSignatureBlock & keyof CfSignatureBlockAttributes]?: CfSignatureBlock[K] } & { [K in keyof CfSignatureBlock & keyof CfSignatureBlockAttributes as `attr:${K}`]?: CfSignatureBlockAttributes[K] } & { [K in keyof CfSignatureBlock & keyof CfSignatureBlockAttributes as `prop:${K}`]?: CfSignatureBlock[K] };
         "cf-signature-block-signer": Omit<CfSignatureBlockSigner, keyof CfSignatureBlockSignerAttributes> & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes]?: CfSignatureBlockSigner[K] } & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes as `attr:${K}`]?: CfSignatureBlockSignerAttributes[K] } & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes as `prop:${K}`]?: CfSignatureBlockSigner[K] };
-        "cf-site-identifier": Omit<CfSiteIdentifier, keyof CfSiteIdentifierAttributes> & { [K in keyof CfSiteIdentifier & keyof CfSiteIdentifierAttributes]?: CfSiteIdentifier[K] } & { [K in keyof CfSiteIdentifier & keyof CfSiteIdentifierAttributes as `attr:${K}`]?: CfSiteIdentifierAttributes[K] } & { [K in keyof CfSiteIdentifier & keyof CfSiteIdentifierAttributes as `prop:${K}`]?: CfSiteIdentifier[K] };
         "cf-skeleton": Omit<CfSkeleton, keyof CfSkeletonAttributes> & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes]?: CfSkeleton[K] } & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes as `attr:${K}`]?: CfSkeletonAttributes[K] } & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes as `prop:${K}`]?: CfSkeleton[K] };
         "cf-slider": Omit<CfSlider, keyof CfSliderAttributes> & { [K in keyof CfSlider & keyof CfSliderAttributes]?: CfSlider[K] } & { [K in keyof CfSlider & keyof CfSliderAttributes as `attr:${K}`]?: CfSliderAttributes[K] } & { [K in keyof CfSlider & keyof CfSliderAttributes as `prop:${K}`]?: CfSlider[K] };
-        "cf-source-reference-line": Omit<CfSourceReferenceLine, keyof CfSourceReferenceLineAttributes> & { [K in keyof CfSourceReferenceLine & keyof CfSourceReferenceLineAttributes]?: CfSourceReferenceLine[K] } & { [K in keyof CfSourceReferenceLine & keyof CfSourceReferenceLineAttributes as `attr:${K}`]?: CfSourceReferenceLineAttributes[K] } & { [K in keyof CfSourceReferenceLine & keyof CfSourceReferenceLineAttributes as `prop:${K}`]?: CfSourceReferenceLine[K] };
         "cf-sparkline": Omit<CfSparkline, keyof CfSparklineAttributes> & { [K in keyof CfSparkline & keyof CfSparklineAttributes]?: CfSparkline[K] } & { [K in keyof CfSparkline & keyof CfSparklineAttributes as `attr:${K}`]?: CfSparklineAttributes[K] } & { [K in keyof CfSparkline & keyof CfSparklineAttributes as `prop:${K}`]?: CfSparkline[K] };
         "cf-spinner": Omit<CfSpinner, keyof CfSpinnerAttributes> & { [K in keyof CfSpinner & keyof CfSpinnerAttributes]?: CfSpinner[K] } & { [K in keyof CfSpinner & keyof CfSpinnerAttributes as `attr:${K}`]?: CfSpinnerAttributes[K] } & { [K in keyof CfSpinner & keyof CfSpinnerAttributes as `prop:${K}`]?: CfSpinner[K] };
         "cf-split-panel-screen": Omit<CfSplitPanelScreen, keyof CfSplitPanelScreenAttributes> & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes]?: CfSplitPanelScreen[K] } & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes as `attr:${K}`]?: CfSplitPanelScreenAttributes[K] } & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes as `prop:${K}`]?: CfSplitPanelScreen[K] };
@@ -30292,7 +29089,6 @@ declare namespace LocalJSX {
         "cf-text-input": Omit<CfTextInput, keyof CfTextInputAttributes> & { [K in keyof CfTextInput & keyof CfTextInputAttributes]?: CfTextInput[K] } & { [K in keyof CfTextInput & keyof CfTextInputAttributes as `attr:${K}`]?: CfTextInputAttributes[K] } & { [K in keyof CfTextInput & keyof CfTextInputAttributes as `prop:${K}`]?: CfTextInput[K] };
         "cf-textarea": Omit<CfTextarea, keyof CfTextareaAttributes> & { [K in keyof CfTextarea & keyof CfTextareaAttributes]?: CfTextarea[K] } & { [K in keyof CfTextarea & keyof CfTextareaAttributes as `attr:${K}`]?: CfTextareaAttributes[K] } & { [K in keyof CfTextarea & keyof CfTextareaAttributes as `prop:${K}`]?: CfTextarea[K] };
         "cf-theme-toggle": Omit<CfThemeToggle, keyof CfThemeToggleAttributes> & { [K in keyof CfThemeToggle & keyof CfThemeToggleAttributes]?: CfThemeToggle[K] } & { [K in keyof CfThemeToggle & keyof CfThemeToggleAttributes as `attr:${K}`]?: CfThemeToggleAttributes[K] } & { [K in keyof CfThemeToggle & keyof CfThemeToggleAttributes as `prop:${K}`]?: CfThemeToggle[K] };
-        "cf-throughput-chart": Omit<CfThroughputChart, keyof CfThroughputChartAttributes> & { [K in keyof CfThroughputChart & keyof CfThroughputChartAttributes]?: CfThroughputChart[K] } & { [K in keyof CfThroughputChart & keyof CfThroughputChartAttributes as `attr:${K}`]?: CfThroughputChartAttributes[K] } & { [K in keyof CfThroughputChart & keyof CfThroughputChartAttributes as `prop:${K}`]?: CfThroughputChart[K] };
         "cf-time-picker": Omit<CfTimePicker, keyof CfTimePickerAttributes> & { [K in keyof CfTimePicker & keyof CfTimePickerAttributes]?: CfTimePicker[K] } & { [K in keyof CfTimePicker & keyof CfTimePickerAttributes as `attr:${K}`]?: CfTimePickerAttributes[K] } & { [K in keyof CfTimePicker & keyof CfTimePickerAttributes as `prop:${K}`]?: CfTimePicker[K] };
         "cf-time-range-picker": Omit<CfTimeRangePicker, keyof CfTimeRangePickerAttributes> & { [K in keyof CfTimeRangePicker & keyof CfTimeRangePickerAttributes]?: CfTimeRangePicker[K] } & { [K in keyof CfTimeRangePicker & keyof CfTimeRangePickerAttributes as `attr:${K}`]?: CfTimeRangePickerAttributes[K] } & { [K in keyof CfTimeRangePicker & keyof CfTimeRangePickerAttributes as `prop:${K}`]?: CfTimeRangePicker[K] };
         "cf-timeline": Omit<CfTimeline, keyof CfTimelineAttributes> & { [K in keyof CfTimeline & keyof CfTimelineAttributes]?: CfTimeline[K] } & { [K in keyof CfTimeline & keyof CfTimelineAttributes as `attr:${K}`]?: CfTimelineAttributes[K] } & { [K in keyof CfTimeline & keyof CfTimelineAttributes as `prop:${K}`]?: CfTimeline[K] };
@@ -30430,11 +29226,6 @@ declare module "@stencil/core" {
              */
             "cf-avatar-group": LocalJSX.IntrinsicElements["cf-avatar-group"] & JSXBase.HTMLAttributes<HTMLCfAvatarGroupElement>;
             /**
-             * A back link returns to the parent page. The text is "Back to" and the `parent` attribute, so the link names where
-             * it goes.
-             */
-            "cf-back-link": LocalJSX.IntrinsicElements["cf-back-link"] & JSXBase.HTMLAttributes<HTMLCfBackLinkElement>;
-            /**
              * Shows a count or a short word beside another element, such as 47 beside "Findings" or "Beta" beside the name of a feature.
              * A `count` is written with the number marks of the page, and one above `max` is cut to "99+". A screen reader hears the whole count, and what it
              * counts when `counts` says it.
@@ -30476,21 +29267,6 @@ declare module "@stencil/core" {
              * @fires cf-point-focus - When a bubble becomes the active reading, by pointer or keyboard. detail: { index, id, label, group, x, y, size }.
              */
             "cf-bubble-chart": LocalJSX.IntrinsicElements["cf-bubble-chart"] & JSXBase.HTMLAttributes<HTMLCfBubbleChartElement>;
-            /**
-             * A chart that shows the work remaining each day of a sprint or project against the ideal line. `data` is
-             * [{ date: '2026-10-05', remaining }], one row for every calendar day from the start to the end, with `remaining` left
-             * out (or `null`) for days that have not happened. `total` is the work at the start, and defaults to the first value.
-             * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-             */
-            "cf-burn-down-chart": LocalJSX.IntrinsicElements["cf-burn-down-chart"] & JSXBase.HTMLAttributes<HTMLCfBurnDownChartElement>;
-            /**
-             * A chart that shows the work completed each day against the total scope and the ideal line. `data` is
-             * [{ date: '2026-10-05', done, scope }], one row for every calendar day from the start to the end. `done` is left out
-             * (or `null`) for days that have not happened. `scope` is the total work on that date; a date with no `scope` keeps the
-             * scope of the date before it.
-             * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-             */
-            "cf-burn-up-chart": LocalJSX.IntrinsicElements["cf-burn-up-chart"] & JSXBase.HTMLAttributes<HTMLCfBurnUpChartElement>;
             /**
              * A button starts an action. With `href` it renders a link that looks like a button. With `show="icon"` only its icon
              * shows, and its label is the accessible name and the text of a tooltip. With `toggle` it keeps an on and off state in
@@ -30572,11 +29348,6 @@ declare module "@stencil/core" {
              * with `row` and `column`, or with `number`, counted from 1.
              */
             "cf-cell-grid-cell": LocalJSX.IntrinsicElements["cf-cell-grid-cell"] & JSXBase.HTMLAttributes<HTMLCfCellGridCellElement>;
-            /**
-             * The message a chart shows in its own place when it has no data. It states the fact, says why the chart is empty, and
-             * may offer one action.
-             */
-            "cf-chart-empty-state": LocalJSX.IntrinsicElements["cf-chart-empty-state"] & JSXBase.HTMLAttributes<HTMLCfChartEmptyStateElement>;
             /**
              * The arrangement around one chart: its title, a one-sentence takeaway, a legend, the date of the data, and actions. It has no frame of its
              * own. Put it in a `cf-card`, on a slide, in a report, or on the page.
@@ -30725,12 +29496,6 @@ declare module "@stencil/core" {
              * basis of the estimate is the `detail` attribute.
              */
             "cf-confidence-indicator": LocalJSX.IntrinsicElements["cf-confidence-indicator"] & JSXBase.HTMLAttributes<HTMLCfConfidenceIndicatorElement>;
-            /**
-             * A confidential label states the handling level of a page, a report, or an export, in words and with a lock icon.
-             * The `level` attribute is `confidential` or `restricted`, and the element writes the word. The handling instruction
-             * is the `note` attribute. The `block` attribute spans the width of the page or the section.
-             */
-            "cf-confidential-label": LocalJSX.IntrinsicElements["cf-confidential-label"] & JSXBase.HTMLAttributes<HTMLCfConfidentialLabelElement>;
             /**
              * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true
              * or false.
@@ -31075,19 +29840,6 @@ declare module "@stencil/core" {
              */
             "cf-form-step": LocalJSX.IntrinsicElements["cf-form-step"] & JSXBase.HTMLAttributes<HTMLCfFormStepElement>;
             /**
-             * A freshness banner states when the data on a page was last updated, and warns the user when the data is later than
-             * expected. The time, the interval, and the detail are attributes. The action, such as a Refresh now button or a link
-             * to the service status, is the content of the `action` slot. A stale banner has the status role, so it is announced.
-             * A fresh banner is a quiet line.
-             */
-            "cf-freshness-banner": LocalJSX.IntrinsicElements["cf-freshness-banner"] & JSXBase.HTMLAttributes<HTMLCfFreshnessBannerElement>;
-            /**
-             * A freshness timestamp states when data was last updated, and shows that the data is stale or that a refresh failed.
-             * The label, the time, the machine-readable time, and the note are attributes. The consumer sets `state` from the age
-             * of the data. The note is drawn for `stale` and `failed` only.
-             */
-            "cf-freshness-timestamp": LocalJSX.IntrinsicElements["cf-freshness-timestamp"] & JSXBase.HTMLAttributes<HTMLCfFreshnessTimestampElement>;
-            /**
              * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
              * [{ label, value }], first stage first. Each stage also shows its share of the first stage. A stage without a value has no bar and
              * reads "No data".
@@ -31193,14 +29945,10 @@ declare module "@stencil/core" {
             /**
              * An inline message states one short fact or result inside a card, a panel, or a table cell. The sentence is the
              * content between the tags. The optional action is a link: its text is `action` and its target is `action-href`. Set
-             * `live` to `status`, or to `alert` for an error, when the message appears after the page has loaded.
+             * `live` to `status`, or to `alert` for an error, when the message appears after the page has loaded. With `plain` it is a line
+             * with no surface, as the fields draw their errors: give the tag an `id` and name it in the `aria-describedby` of the control.
              */
             "cf-inline-message": LocalJSX.IntrinsicElements["cf-inline-message"] & JSXBase.HTMLAttributes<HTMLCfInlineMessageElement>;
-            /**
-             * An inline validation message states what is wrong with one answer and how to fix it, next to that answer. The
-             * message is the content between the tags. Give the tag an `id` and name it in the `aria-describedby` of the control.
-             */
-            "cf-inline-validation-message": LocalJSX.IntrinsicElements["cf-inline-validation-message"] & JSXBase.HTMLAttributes<HTMLCfInlineValidationMessageElement>;
             /**
              * A legend whose items switch series on and off. Each item is a toggle button with aria-pressed. A series keeps its
              * color slot while it is hidden and when the series around it change.
@@ -31238,6 +29986,7 @@ declare module "@stencil/core" {
              * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
              * [{ date: '2026-10-01', values: { [key]: number } }], in date order. A series takes the categorical color of its
              * position in `series`, or of its `slot` (1 to 8) when it has one, so a series keeps its color when others are removed.
+             * A series with `plan: true` is a plan, a target or a forecast: its line is dashed, in a neutral color, with no label at its end.
              * `references` is [{ value, label, variant }] and draws a reference line for each; `reference` is one of them. `annotations`
              * is [{ date, series, text }] and labels the point of a series at a date. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
              * With more than 4 series, or with `layout` set to `multiples`, each series gets a small chart of its own, with its name as a heading, and all of them share one scale.
@@ -31247,7 +29996,7 @@ declare module "@stencil/core" {
             /**
              * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
              * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
-             * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
+             * An `arrow` adds an arrow after the text; `arrow="start"` puts it before the text and points it back, for the link to the parent page. Without `href`, the native `a` is not a link, so set `href` on every link.
              * A link to a `cf-section` of the page can say its number: `section-text="number"` writes "4.2" after the text of the link, and the number follows when
              * sections move.
              * With `variant="skip"` it is the link that takes a keyboard user past the header and the menu. It is hidden until the Tab key reaches it. Place it first
@@ -31504,11 +30253,6 @@ declare module "@stencil/core" {
              */
             "cf-primary-navigation": LocalJSX.IntrinsicElements["cf-primary-navigation"] & JSXBase.HTMLAttributes<HTMLCfPrimaryNavigationElement>;
             /**
-             * A button that opens the browser print dialog. It does not print itself. The page needs a print stylesheet.
-             * @fires cf-print - When the button is pressed, before the print dialog opens. Cancelable.
-             */
-            "cf-print-this-page": LocalJSX.IntrinsicElements["cf-print-this-page"] & JSXBase.HTMLAttributes<HTMLCfPrintThisPageElement>;
-            /**
              * A process list shows the steps of a procedure in order. Each step is a `cf-process-list-step` between the tags, with
              * its title as the `heading` attribute and its detail as the content. A list of steps with plain text detail can also
              * be set with the `steps` property. The `current` attribute marks one step as the current step.
@@ -31762,13 +30506,6 @@ declare module "@stencil/core" {
              */
             "cf-signature-block-signer": LocalJSX.IntrinsicElements["cf-signature-block-signer"] & JSXBase.HTMLAttributes<HTMLCfSignatureBlockSignerElement>;
             /**
-             * The site identifier closes a public page with the name of the account, the standard links, and the
-             * statement that the site is official. The account name, the product name, and the statement are attributes. The links are
-             * the `links` property, an array of `{ label, href }`. The logo is an `img` that the consumer puts in the `logo`
-             * slot and uses as supplied.
-             */
-            "cf-site-identifier": LocalJSX.IntrinsicElements["cf-site-identifier"] & JSXBase.HTMLAttributes<HTMLCfSiteIdentifierElement>;
-            /**
              * Holds the place of content that is still loading with gray shapes. Alone it is one shape or a ready layout. Around content it shows the shapes until
              * `loaded` is set, and then the content.
              * With `label`, or with content in it, it tells a screen reader what loads and when it has loaded. Without both it is a decoration that says nothing, so a
@@ -31784,11 +30521,6 @@ declare module "@stencil/core" {
              * @fires change - When the user commits a value.
              */
             "cf-slider": LocalJSX.IntrinsicElements["cf-slider"] & JSXBase.HTMLAttributes<HTMLCfSliderElement>;
-            /**
-             * A source reference line names, on one line, the source or the rule behind the statement above it. The label and
-             * the reference are attributes. The reference is a link when `href` is set.
-             */
-            "cf-source-reference-line": LocalJSX.IntrinsicElements["cf-source-reference-line"] & JSXBase.HTMLAttributes<HTMLCfSourceReferenceLineElement>;
             /**
              * A tiny line with no axes that shows a trend beside a number. Its size comes from its container: the height is
              * 1.5em of the text around it, and the width is 6em unless the container sets it. The large size is 3em by 12em.
@@ -31952,14 +30684,6 @@ declare module "@stencil/core" {
              * `light` or `dark`, the theme in effect.
              */
             "cf-theme-toggle": LocalJSX.IntrinsicElements["cf-theme-toggle"] & JSXBase.HTMLAttributes<HTMLCfThemeToggleElement>;
-            /**
-             * A chart that shows the items completed in each week as columns, with a rolling average line on the same scale.
-             * `data` is [{ label, value }], one row for each week, in date order. A label of the form `2026-09-07` is read as the
-             * first day of the week and shown as "Sep 7" on the axis and "Week of September 7, 2026" in the tooltip and table.
-             * `averageWeeks` is the number of weeks in the average. The average starts at the week that has that many weeks of data.
-             * @fires cf-point-focus - When a week becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
-             */
-            "cf-throughput-chart": LocalJSX.IntrinsicElements["cf-throughput-chart"] & JSXBase.HTMLAttributes<HTMLCfThroughputChartElement>;
             /**
              * A text field for a time of day, with a list of times every 15, 30, or 60 minutes. The user types a time such as
              * "9:30 a.m." or picks one from the list. The element has no time zone unless it is given one: `zone` is the short label shown in the

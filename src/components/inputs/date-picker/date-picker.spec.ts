@@ -25,7 +25,7 @@ async function picker(settings: Record<string, SettingValue> = {}): Promise<{ ho
 }
 
 const day = (host: HTMLElement, date: string): HTMLElement => inside(inside(host, 'cf-calendar'), `[data-date="${date}"]`);
-const errorOf = (host: HTMLElement): string => textsOf(host, '.cf-inline-validation-message')[0] ?? '';
+const errorOf = (host: HTMLElement): string => textsOf(host, '.cf-inline-message')[0] ?? '';
 
 describe('date-picker', () => {
   it('renders cf-date-picker with its defaults', async () => {
@@ -38,12 +38,12 @@ describe('date-picker', () => {
     const problem = async (): Promise<string> => host.getProblem();
     await enter(field, '13/45/2026');
     expect(await problem()).toBe('Enter a real date in the format MM/DD/YYYY, for example 07/01/2026');
-    expect(textsOf(host, '.cf-inline-validation-message')).toEqual([]);
+    expect(textsOf(host, '.cf-inline-message')).toEqual([]);
     await send(field, new Event('change', { bubbles: true }));
-    expect(textsOf(host, '.cf-inline-validation-message')).toHaveLength(1);
+    expect(textsOf(host, '.cf-inline-message')).toHaveLength(1);
     host.formResetCallback();
     await rendered();
-    expect([field.value, await problem(), textsOf(host, '.cf-inline-validation-message')]).toEqual(['', '', []]);
+    expect([field.value, await problem(), textsOf(host, '.cf-inline-message')]).toEqual(['', '', []]);
   });
 
   it('takes the typed date as the value, tells the page, and does not rewrite what was typed', async () => {

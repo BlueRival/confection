@@ -2,8 +2,9 @@ import type { Example } from '../../spec-support/sample.ts';
 
 export const example: Example = {
   title: 'Letter document',
+  group: 'Documents',
   description:
-    'A letter with the sender, the address for a window envelope, a subject line and a signature. It is a `document-page` with a `cluster` for the logo and the sender, the `address-block`, `paragraph` text and the `signature-block`.',
+    'A letter with the sender, the address for a window envelope, a subject line and a signature. It is a `document-page` with a `cluster` for the logo and the sender, an `address` in `caption-text` for the sender and in `body-text` for the recipient, `paragraph` text and the `signature-block`.',
   samples: [
     {
       name: 'Letter for a window envelope',
@@ -37,19 +38,19 @@ export const example: Example = {
             style="fill: var(--cf-color-text-on-brand)"
           ></circle>
         </svg>
-        <address class="cf-address-block cf-address-block--compact">
-          <p class="cf-address-block__name">Records office</p>
-          <p class="cf-address-block__line">100 Example Avenue</p>
-          <p class="cf-address-block__line">Exampleville, CO 80000</p>
-          <p class="cf-address-block__line">records.example</p>
+        <address class="cf-caption-text">
+          <strong>Records office</strong><br />
+          100 Example Avenue<br />
+          Exampleville, CO 80000<br />
+          records.example
         </address>
       </header>
       <p class="cf-paragraph">November 2, 2026</p>
-      <address class="cf-address-block cf-address-block--window">
-        <p class="cf-address-block__line">Ms. Priya Raman, Director</p>
-        <p class="cf-address-block__line">Parks department</p>
-        <p class="cf-address-block__line">200 Sample Street</p>
-        <p class="cf-address-block__line">Exampleville, CO 80001</p>
+      <address class="cf-body-text" style="min-block-size: 6em">
+        Ms. Priya Raman, Director<br />
+        Parks department<br />
+        200 Sample Street<br />
+        Exampleville, CO 80001
       </address>
       <p class="cf-paragraph">
         <strong>
@@ -146,19 +147,19 @@ export const example: Example = {
             style="fill: var(--cf-color-text-on-brand)"
           ></circle>
         </svg>
-        <address class="cf-address-block cf-address-block--compact">
-          <p class="cf-address-block__name">Records office</p>
-          <p class="cf-address-block__line">100 Example Avenue</p>
-          <p class="cf-address-block__line">Exampleville, CO 80000</p>
-          <p class="cf-address-block__line">records.example</p>
+        <address class="cf-caption-text">
+          <strong>Records office</strong><br />
+          100 Example Avenue<br />
+          Exampleville, CO 80000<br />
+          records.example
         </address>
       </header>
       <p class="cf-paragraph">November 2, 2026</p>
-      <address class="cf-address-block cf-address-block--window">
-        <p class="cf-address-block__line">Ms. Priya Raman, Director</p>
-        <p class="cf-address-block__line">Parks department</p>
-        <p class="cf-address-block__line">200 Sample Street</p>
-        <p class="cf-address-block__line">Exampleville, CO 80001</p>
+      <address class="cf-body-text" style="min-block-size: 6em">
+        Ms. Priya Raman, Director<br />
+        Parks department<br />
+        200 Sample Street<br />
+        Exampleville, CO 80001
       </address>
       <p class="cf-paragraph">
         <strong>

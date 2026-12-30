@@ -38,7 +38,7 @@ import type { PressPath } from '../../../shared/outside-press';
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css',
+    '../../feedback/inline-message/inline-message.css',
     '../text-input/text-input.css',
     '../../actions/button/button.css',
     'date-picker.css',
@@ -166,8 +166,8 @@ export class CfDatePicker extends CfTextControl {
   override renderError(): VNode | null {
     const message = this.shownError;
     return message ? (
-      <p role="paragraph" class="cf-inline-validation-message" id="error">
-        <Icon name="error" class="cf-inline-validation-message__icon" />
+      <p role="paragraph" class="cf-inline-message cf-inline-message--error cf-inline-message--plain" id="error">
+        <Icon name="error" class="cf-inline-message__icon" />
         <span class="cf-visually-hidden-text">{textOf(this.host, 'errorBefore')}</span>
         {message}
       </p>

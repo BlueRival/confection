@@ -28,7 +28,7 @@
 
 ## Related items
 
-- `running-header-and-footer`, `page-number`: the rows in the `header` and `footer`.
+- `running-header-and-footer`: the rows in the `header` and `footer`, with the page number as text.
 - `divider`: its brand look is the content of the `band`.
 - `page-break-rule`: the break rules for blocks inside the `body`.
 - `cover-page`, `one-pager`, `letter-document`, `memo-document`, `policy-document`: the layouts that use the sheet.

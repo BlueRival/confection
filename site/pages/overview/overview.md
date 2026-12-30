@@ -14,7 +14,7 @@ Write your colors, fonts, corner radius and line thickness in a file, or click t
 
 ### What you get
 
-The library has over 250 components and layouts for plain JavaScript, Vue, React, Angular, Astro, Ember and SolidJS. confection works out the light and dark colors from your brand colors.
+The library has over 200 components and layouts for plain JavaScript, Vue, React, Angular, Astro, Ember and SolidJS. confection works out the light and dark colors from your brand colors.
 
 [The documentation: how to install confection, set up your brand and use the components](https://github.com/BlueRival/confection#readme)
 

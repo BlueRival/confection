@@ -29,5 +29,5 @@
 
 - `slide-title`: the title area, shown on its own.
 - `slide-footer`: the footer row of the frame.
-- `slide-eyebrow`, `slide-source-line`, `slide-number`: the small parts of the frame.
+- `eyebrow-label`, `caption-text`: the line above the title, and the source line.
 - `divider`: its brand look is the band at the top edge.

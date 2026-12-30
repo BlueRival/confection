@@ -16,7 +16,7 @@
 
 1. The edit action label names the field and the row: "Edit monthly budget for storefront-prod".
 2. The saved message states the result: "Monthly budget for storefront-prod changed to $60,000.00."
-3. The error message is an `inline-validation-message` that states what to fix.
+3. The error message is an `inline-message` that states what to fix.
 4. The permission text states who can change the value: "Only project owners can change the budget." It is the `note` attribute.
 5. The field name, the row name, the value, and the note are attributes. The control is the content of the `editor` slot, because it carries its own type, prefix, and input mode.
 

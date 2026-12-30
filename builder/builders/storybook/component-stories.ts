@@ -188,9 +188,10 @@ export const componentStories = (item: Item, surroundings: Surroundings): StoryF
 
 /** The file of stories of an example. Its page has the text of the example, and its HTML to copy and to change. */
 export const exampleStories = (example: Example, { link }: Surroundings): StoryFile => ({
-  path: `examples/${addressOf(example.title)}.stories.js`,
+  // A folder for each group keeps the examples of a group together in the menu.
+  path: `examples/${addressOf(example.group)}/${addressOf(example.title)}.stories.js`,
   text: fileOf(
-    '../..',
+    '../../..',
     {
       title: titleOfExample(example),
       tags: ['autodocs'],

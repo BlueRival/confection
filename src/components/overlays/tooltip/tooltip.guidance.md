@@ -9,7 +9,7 @@
 - The text is needed to complete the task, such as a format rule or a requirement: use the `hint` of `form-field`.
 - The text holds a link, a button, or any other interactive content: use `popover` or `modal-dialog`.
 - The text is longer than 1 or 2 short sentences: show it on the page.
-- The text is an error or a status: use `inline-validation-message`, `alert-banner`, or `toast`.
+- The text is an error or a status: use `inline-message`, `alert-banner`, or `toast`.
 - The trigger is not focusable and has no keyboard action. Make the trigger a button or a link first.
 - The user opens the text by activating a control: use `dropdown-menu` for actions or `popover` for content.
 

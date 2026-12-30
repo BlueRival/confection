@@ -33,4 +33,4 @@
 
 - `checkbox`: a choice saved on submit.
 - `radio-group`: one of several options.
-- `form-field`, `inline-validation-message`: the hint and error structure.
+- `form-field`, `inline-message`: the hint and error structure.

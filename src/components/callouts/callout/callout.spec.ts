@@ -17,6 +17,13 @@ describe('callout', () => {
     document.documentElement.removeAttribute('lang');
   });
 
+  it('is plain when the page asks for that: the line at the side only, with no icon and no fill', async () => {
+    const plain = await mountElement(TAG, { plain: true, strong: true, variant: 'neutral' }, 'An aside.');
+    expect([...baseOf(plain).classList]).toEqual(['cf-callout', 'cf-callout--neutral', 'cf-callout--plain']);
+    expect(allInside(plain, '.cf-callout__icon')).toEqual([]);
+    expect(allInside(await mountElement(TAG, {}, 'A note.'), '.cf-callout__icon')).toHaveLength(1);
+  });
+
   it('lets a body of text flow as a sentence, and spaces the blocks of any other body', async () => {
     const text = await mount('<cf-callout>Read <a href="#guide">the guide</a> before Friday.</cf-callout>');
     const blocks = await mount('<cf-callout><p>Read the guide.</p> <p>Then ask.</p></cf-callout>');
