@@ -1,0 +1,60 @@
+/**
+ * A band is a strip across the whole width around it, with a background: the bar of a header, a footer, a hero, a strip between two parts of a page. In the
+ * brand kind, the text, the links, the focus ring and the secondary buttons inside it take the colors for a brand surface. A band has no margin at its
+ * sides: a container inside it gives the content the margin of the page.
+ */
+@layer cf.elements {
+  .cf-band {
+    display: block;
+    padding-block: var(--cf-space-300);
+    background: var(--cf-color-background-surface);
+    color: var(--cf-color-text-primary);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cf-band--tight {
+    padding-block: var(--cf-space-150);
+  }
+
+  .cf-band--loose {
+    padding-block: var(--cf-space-600);
+  }
+
+  .cf-band--subtle {
+    background: var(--cf-color-background-surface-subtle);
+  }
+
+  /* A line in the brand color under a band, or above it: the edge of a light header or of a footer. */
+  .cf-band--line-below {
+    border-block-end: var(--cf-border-width-thick) solid var(--cf-color-border-brand);
+  }
+
+  .cf-band--line-above {
+    border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-container);
+  }
+
+  .cf-band--brand {
+    --cf-color-text-link-visited: var(--cf-color-text-on-brand);
+    --cf-focus-ring-color: var(--cf-color-text-on-brand);
+    --cf-color-text-link: var(--cf-color-text-on-brand);
+    --cf-color-text-link-hover: var(--cf-color-text-on-brand);
+    --cf-color-state-hover: color-mix(in srgb, var(--cf-color-text-on-brand) calc(var(--cf-opacity-state-hover) * 100%), transparent);
+    --cf-color-state-pressed: color-mix(in srgb, var(--cf-color-text-on-brand) calc(var(--cf-opacity-state-pressed) * 100%), transparent);
+    --cf-color-action-secondary-background: transparent;
+    --cf-color-action-secondary-background-hover: var(--cf-color-state-hover);
+    --cf-color-action-secondary-background-pressed: var(--cf-color-state-pressed);
+    --cf-color-action-secondary-text: var(--cf-color-text-on-brand);
+    --cf-color-action-secondary-border: color-mix(in srgb, var(--cf-color-text-on-brand) 60%, transparent);
+
+    background: var(--cf-color-background-brand);
+    color: var(--cf-color-text-on-brand);
+  }
+
+  /* Text in a brand band takes the color of the band, whichever text style it has: a caption or a title would be dark on the brand color otherwise.
+     The text tokens stay as they are, so a field or a card in the band keeps the colors of its own surface, and text inside one takes the color of
+     that surface. */
+  .cf-band--brand :is(h1, h2, h3, h4, h5, h6, p, span, strong, em, small, li, dt, dd, label, address, figcaption, blockquote) {
+    color: inherit;
+  }
+}

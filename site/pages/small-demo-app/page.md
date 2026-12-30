@@ -1,6 +1,6 @@
 ## Inside the support desk app {#about}
 
-Your website and app may use different code and need matching buttons. From one brand file, confection builds a component library of over 200 ready-made parts for web apps and pages. They work in JavaScript, Vue, React, Angular, Astro, Ember and SolidJS.
+Your website and app may use different code and need matching buttons. From one brand file, confection builds a component library of over 150 ready-made parts for web apps and pages. They work in JavaScript, Vue, React, Angular, Astro, Ember and SolidJS.
 
 This is a realistic demo app: the screen a support team keeps open during the day. It shows how many tickets are open, how long a first reply takes and how many customers have waited over an hour. Each figure shows the change from the previous period.
 

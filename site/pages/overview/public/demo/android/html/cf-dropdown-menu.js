@@ -1,2 +1,2 @@
-import{C as o,d as s}from"./p-D049ycha.js";const t=o;const a=s;export{t as CfDropdownMenu,a as defineCustomElement};
+import{C as s,d as o}from"./p-DPMsTa34.js";const t=s;const a=o;export{t as CfDropdownMenu,a as defineCustomElement};
 //# sourceMappingURL=cf-dropdown-menu.js.map

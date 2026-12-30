@@ -32,6 +32,11 @@
     align-items: baseline;
   }
 
+  /* A row of fields with their labels above, and a button: the lower edges are on one line. */
+  .cf-cluster--bottom {
+    align-items: flex-end;
+  }
+
   /* A stack measures its own width for the things inside it, so it has no width from its content. In a cluster it takes the width that the other
      children leave, and the text in it stays in lines. Below the width of a short line it goes on a line of its own. */
   .cf-cluster > .cf-stack {

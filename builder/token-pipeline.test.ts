@@ -69,8 +69,7 @@ describe.each(CASES)('a config with $name', ({ name, prefix, fontFolders, primar
   it('gives values that the components can read', () => {
     const run = runOf(name);
     const values = libraryValuesSchema.parse(buildValues(run.config, run.data));
-    expect(values.brand.name).toBe(run.config.name ?? '');
-    expect(values.brand.serviceName).toBe('Services');
+    expect(values.theme.default).toBe(run.config.theme.default);
   });
 
   it('gives the palette, with the primary family of the config', () => {

@@ -7,7 +7,7 @@
 ## When not to use
 
 - A list and a detail that are 2 views of the same task on a narrow screen: use `list-and-detail`.
-- A record that needs a whole page: use `detail-page`.
+- A record that needs a whole page: give it a page of its own, with `tabs` for its sections.
 - A short message or confirmation: use a `modal-dialog` or an `alert-banner`.
 - Content that the reader needs once: link to it.
 
@@ -15,7 +15,7 @@
 
 1. The panel title names the record or the topic: "storefront-prod", "Help for this form". It never says "Details".
 2. The control that opens the panel names what opens: "Show details", "Open the checklist".
-3. The panel holds 1 task. Content that needs more than the panel scroll height moves to `detail-page`.
+3. The panel holds 1 task. Content that needs more than the panel scroll height moves to a page of its own.
 4. The close button says "Close panel". It has a visible text label or a `title` and accessible name that say so.
 
 ## Accessibility

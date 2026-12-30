@@ -1,24 +1,31 @@
-// Implements components/stepper/spec.md, spec version 0.2.0. One step of a stepper.
-import { Component, Element, Prop, h } from '@stencil/core';
+// One step of a stepper. It draws nothing itself.
+import { Component, Element, Prop } from '@stencil/core';
+import { redrawParent } from '../../../shared/slots';
 
 /**
- * One step of a stepper. The text between the tags is the name of the step. The `href` attribute makes the step a link
- * when it is completed or has errors. The stepper draws it, so this tag shows nothing by itself.
+ * One step of a `cf-stepper`. `label` is the name of the step. What stands between the tags is the content of the step: a
+ * form, text, a table, anything. The stepper shows the content of the current step. A step without content only names a
+ * place in the process, and its `href` makes it a link when it is completed or has errors.
  *
- * @slot - The name of the step.
+ * @slot - The content of the step.
  */
 @Component({
   tag: 'cf-stepper-step',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'stepper-step.host.css'],
-  shadow: true,
+  shadow: false,
 })
 export class CfStepperStep {
   @Element() host!: HTMLElement;
 
+  /** The name of the step. */
+  @Prop({ reflect: true }) label = '';
   /** The address the link opens. */
   @Prop({ reflect: true }) href = '';
 
-  render() {
-    return <slot></slot>;
+  componentDidRender(): void {
+    redrawParent(this.host);
+  }
+
+  render(): null {
+    return null;
   }
 }

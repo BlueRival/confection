@@ -31,7 +31,7 @@ it('names the values of each choice', () => {
 });
 
 it('names the default that the schema gives a setting', () => {
-  const { prefix, sourceMaps, minify, obfuscate, theme, color, terms, formats, brand } = parseConfig({});
+  const { prefix, sourceMaps, minify, obfuscate, theme, color, terms, formats } = parseConfig({});
   const defaults = {
     prefix,
     sourceMaps,
@@ -43,9 +43,7 @@ it('names the default that the schema gives a setting', () => {
     'color.blend': color.blend,
     'color.seeds.keys[].hex': color.seeds?.keys?.[0]?.hex,
     'terms.tenant': terms.tenant,
-    'terms.serviceName': terms.serviceName,
     'formats.fiscalYearStart': formats.fiscalYearStart,
-    'brand.officialSite': brand.officialSite,
   };
   expect(Object.keys(defaults).map(written)).toEqual(Object.values(defaults).map(String));
 });

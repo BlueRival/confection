@@ -27,6 +27,53 @@
     list-style: none;
   }
 
+  /* The menu button of a collapsible navigation, and the list that waits behind it below the wide range. */
+  .cf-primary-navigation__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cf-space-100);
+    min-block-size: var(--cf-size-target-comfortable);
+    padding-inline: var(--cf-space-150);
+    border: 0;
+    border-radius: var(--cf-radius-control);
+    background: transparent;
+    color: var(--_navigation-text);
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
+    letter-spacing: var(--cf-type-label-lg-letter-spacing);
+    cursor: pointer;
+    transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
+  }
+
+  .cf-primary-navigation__toggle:hover {
+    background: color-mix(in srgb, var(--_navigation-tint) calc(var(--cf-opacity-state-hover) * 100%), transparent);
+  }
+
+  .cf-primary-navigation__toggle:active {
+    background: color-mix(in srgb, var(--_navigation-tint) calc(var(--cf-opacity-state-pressed) * 100%), transparent);
+  }
+
+  .cf-primary-navigation__toggle:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--_navigation-focus);
+    outline-offset: calc(-1 * var(--cf-focus-ring-width));
+  }
+
+  .cf-primary-navigation__toggle-icon {
+    flex: none;
+    inline-size: 1.5em;
+    block-size: 1.5em;
+  }
+
+  .cf-primary-navigation--collapsible .cf-primary-navigation__list {
+    display: none;
+  }
+
+  .cf-primary-navigation--collapsible.cf-primary-navigation--open .cf-primary-navigation__list {
+    display: flex;
+  }
+
   .cf-primary-navigation__link {
     display: flex;
     align-items: center;
@@ -145,7 +192,13 @@
   }
 
   @container (min-width: 800px) {
-    .cf-primary-navigation__list {
+    .cf-primary-navigation__toggle {
+      display: none;
+    }
+
+    .cf-primary-navigation__list,
+    .cf-primary-navigation--collapsible .cf-primary-navigation__list {
+      display: flex;
       position: relative;
       flex-flow: row wrap;
     }
@@ -207,6 +260,12 @@
 
     .cf-primary-navigation__link--child {
       padding-inline-start: var(--cf-space-200);
+    }
+  }
+
+  @media print {
+    .cf-primary-navigation__toggle {
+      display: none;
     }
   }
 

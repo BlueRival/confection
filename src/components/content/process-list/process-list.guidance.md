@@ -6,7 +6,7 @@
 ## When not to use
 
 - The steps are short sentences with no title or detail: use `ordered-list`.
-- The reader moves through the steps in a form: use `multi-step-form`.
+- The reader moves through the steps and does each one on the page: use `stepper`.
 - The items have no order: use `unordered-list`.
 
 ## Content rules

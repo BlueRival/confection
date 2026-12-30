@@ -132,15 +132,8 @@
   "corners": 4,
   "elevation": "soft"
  },
- "brand": {
-  "formalName": "County of Example",
-  "reference": "the County",
-  "adjective": "County",
-  "officialSite": true
- },
  "formats": { "fiscalYearStart": "October" },
  "terms": {
-  "tenant": "department",
-  "serviceName": "Services"
+  "tenant": "department"
  }
 }

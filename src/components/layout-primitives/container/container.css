@@ -16,6 +16,16 @@
     );
   }
 
+  /* One card, such as a sign-in or a message: the width of a short line, with the margin of the page at its sides. */
+  .cf-container--narrow {
+    max-inline-size: calc(44ch + 2 * var(--cf-grid-margin-expanded));
+  }
+
+  /* A column to read or a form: the width of a line of text. */
+  .cf-container--text {
+    max-inline-size: calc(64ch + 2 * var(--cf-grid-margin-expanded));
+  }
+
   .cf-container--flush {
     padding-inline: 0;
   }

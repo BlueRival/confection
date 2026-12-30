@@ -1,6 +1,7 @@
 // Implements components/primary-navigation/spec.md, spec version 0.1.0. Renders the css-elements primary navigation
 // inside its shadow root.
-import { Component, Element, Prop, State, h } from '@stencil/core';
+import { Build, Component, Element, Event, Prop, State, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon/icon';
 import { placementWatch } from '../../../shared/placement-watch';
@@ -22,8 +23,11 @@ const floats = (panel: HTMLElement): boolean => getComputedStyle(panel).position
  * responds to the width of the nearest container, so inside an app header it follows the header. An entry with
  * `children` is a group: a button that opens a panel of links, below the button in the row and in place in the list.
  * It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices. With `overflow="more"` the entries
- * that do not fit in the row move into a group of their own at its end.
+ * that do not fit in the row move into a group of their own at its end. With `collapsible` the list below the wide range
+ * waits behind a menu button: Escape, a press outside, focus that leaves, and a chosen link close it again.
  *
+ * @fires cf-toggle - When the list behind the menu button opens or closes. The detail holds `open`.
+ * @part toggle - The menu button of a collapsible navigation.
  * @part navigation - The native nav element.
  * @part list - The list of links.
  * @part link - One link.
@@ -51,12 +55,22 @@ export class CfPrimaryNavigation {
   /** The label of the group that holds the entries that do not fit. Without it, the text `more` of the language of the page: "More" in English. */
   @Prop() moreLabel?: string;
 
+  /** Whether the list waits behind a menu button below the wide range. */
+  @Prop({ reflect: true }) collapsible = false;
+  /** Whether the list behind the menu button is open. */
+  @Prop({ reflect: true, mutable: true }) open = false;
+  /** The text of the menu button. Without it, the text `menu` of the language of the page: "Menu" in English. */
+  @Prop() toggleLabel?: string;
+  /** When the list behind the menu button opens or closes. The detail holds `open`. */
+  @Event({ eventName: 'cf-toggle', bubbles: true, composed: true, cancelable: false }) cfToggle!: EventEmitter<{ open: boolean }>;
   /** The place of the open group in the list, or null. One group is open at a time. The group of the entries that do not fit comes after the last entry. */
   @State() openGroup: number | null = null;
   /** Whether the panel lines up with the end edge of its button. */
   @State() _end = false;
   /** How many entries the row shows, or null before the first measure, when it shows all of them. */
   @State() _fitting: number | null = null;
+  /** Whether the script of the page runs. A page that a server drew shows the whole list until it does, because its menu button would open nothing. */
+  @State() _live = false;
 
   private placed: number | null = null;
   private focusMoved = false;
@@ -72,6 +86,10 @@ export class CfPrimaryNavigation {
     this.stopPresses?.();
     this.sizes.stop();
     this.watched = null;
+  }
+
+  componentDidLoad(): void {
+    this._live = Build.isBrowser;
   }
 
   componentWillRender(): void {
@@ -166,6 +184,40 @@ export class CfPrimaryNavigation {
     if (group && !path.includes(group)) {
       this.closeFloating();
     }
+    if (this.open && !path.includes(this.host)) {
+      this.setOpen(false);
+    }
+  };
+
+  // Every caller asks for the state the list is not in.
+  private setOpen(open: boolean): void {
+    this.open = open;
+    this.cfToggle.emit({ open });
+  }
+
+  // The focus that goes to another part of the page closes the list. With no next element the window lost the focus.
+  private readonly handleLeave = (event: FocusEvent): void => {
+    const next = event.relatedTarget;
+    if (this.open && next instanceof Node && !this.host.shadowRoot?.contains(next)) {
+      this.setOpen(false);
+    }
+  };
+
+  // Escape closes the list behind the menu button once no panel is open, and the focus goes to the button.
+  private closeFromKey(event: KeyboardEvent): void {
+    if (this.collapsible && this.open) {
+      event.preventDefault();
+      this.setOpen(false);
+      this.host.shadowRoot?.querySelector<HTMLElement>('.cf-primary-navigation__toggle')?.focus();
+    }
+  }
+
+  // A chosen link closes the panel it is in, and the list behind the menu button, for applications that do not reload.
+  private readonly handleChosen = (): void => {
+    this.closeFloating();
+    if (this.open) {
+      this.setOpen(false);
+    }
   };
 
   private readonly handleFocusout = (event: FocusEvent): void => {
@@ -178,7 +230,11 @@ export class CfPrimaryNavigation {
 
   // Escape closes the panel and nothing around it, such as the menu of an app header.
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (event.key !== 'Escape' || this.openGroup === null) {
+    if (event.key !== 'Escape') {
+      return;
+    }
+    if (this.openGroup === null) {
+      this.closeFromKey(event);
       return;
     }
     event.preventDefault();
@@ -210,7 +266,7 @@ export class CfPrimaryNavigation {
         class={{ 'cf-primary-navigation__link': true, 'cf-primary-navigation__link--child': child }}
         href={item.href}
         aria-current={item.current ? 'page' : undefined}
-        onClick={() => this.closeFloating()}
+        onClick={this.handleChosen}
       >
         {item.label}
       </a>
@@ -270,6 +326,26 @@ export class CfPrimaryNavigation {
     );
   }
 
+  private folds(): boolean {
+    return this.collapsible && this._live;
+  }
+
+  private renderToggle() {
+    return (
+      <button
+        part="toggle"
+        type="button"
+        class="cf-primary-navigation__toggle"
+        aria-expanded={this.open ? 'true' : 'false'}
+        aria-controls="list"
+        onClick={() => this.setOpen(!this.open)}
+      >
+        <Icon name={this.open ? 'close' : 'menu'} class="cf-primary-navigation__toggle-icon" />
+        <span>{this.toggleLabel ?? textOf(this.host, 'menu')}</span>
+      </button>
+    );
+  }
+
   render() {
     return (
       <nav
@@ -277,11 +353,15 @@ export class CfPrimaryNavigation {
         class={{
           'cf-primary-navigation': true,
           'cf-primary-navigation--on-brand': this.variant === 'on-brand',
+          'cf-primary-navigation--collapsible': this.folds(),
+          'cf-primary-navigation--open': this.folds() && this.open,
         }}
         aria-label={this.label ?? textOf(this.host, 'primary')}
         onKeyDown={this.handleKeydown}
+        onFocusout={this.handleLeave}
       >
-        <ul part="list" class="cf-primary-navigation__list">
+        {this.folds() ? this.renderToggle() : null}
+        <ul part="list" id="list" class="cf-primary-navigation__list">
           {this.items.map((item, index) =>
             isGroup(item) ? this.renderGroup(item.label, index, item.children) : <li class={this.entryClass(index)}>{this.renderLink(item)}</li>,
           )}

@@ -1,6 +1,6 @@
 // The map of the country: one measure at a time, and the details of the state that the reader points at.
 import { count, states } from './data.js';
-import { chartCard, el, facts, grid, pill } from './dom.js';
+import { chartCard, el, facts, grid, pill, screenTitle } from './dom.js';
 import { UNITED_STATES } from './us-map.js';
 
 // The map names each state by its code, such as US-CO; the data names it by its name.
@@ -35,7 +35,7 @@ const wordOf = (onTime) => (onTime >= 95 ? 'On target' : onTime >= 92 ? 'Below t
 
 const details = ({ state, parcels, onTime, late }) =>
   el(
-    'cf-detail-panel',
+    'cf-card',
     { heading: state, headingLevel: 2 },
     facts([
       ['Parcels today', count(parcels)],
@@ -99,9 +99,5 @@ export const map = () => {
     Object.entries(MEASURES).map(([value, { label }]) => el('cf-button', { value }, label)),
   );
   draw('lateShare');
-  return [
-    el('cf-page-header', { heading: 'Delivery map', lead: 'Point at a state to see how its deliveries go today.' }),
-    choice,
-    grid('map', place, side),
-  ];
+  return [screenTitle('Delivery map', 'Point at a state to see how its deliveries go today.'), choice, grid('map', place, side)];
 };

@@ -17,8 +17,7 @@ describe('a config with nothing in it', () => {
     const config = parseConfig({});
     expect(config.prefix).toBe('cf');
     expect(config.theme.default).toBe('light');
-    expect(config.brand).toEqual({ officialSite: false });
-    expect(config.terms).toEqual({ tenant: 'account', serviceName: 'Services' });
+    expect(config.terms).toEqual({ tenant: 'account' });
     expect(config.formats.fiscalYearStart).toBe('January');
   });
 });
@@ -27,11 +26,7 @@ describe('a wrong config', () => {
   it.each([
     ['a list in place of the config', [], 'the config must be a map of keys, got a list'],
     ['a key that is close to a valid key', { prefx: 'ab' }, 'prefx: unknown key "prefx". Nearest valid key: "prefix".'],
-    [
-      'a close key inside a section',
-      { brand: { oficialSite: true } },
-      'brand.oficialSite: unknown key "oficialSite". Nearest valid key: "brand.officialSite".',
-    ],
+    ['a close key inside a section', { terms: { tenat: 'customer' } }, 'terms.tenat: unknown key "tenat". Nearest valid key: "terms.tenant".'],
     [
       'a key that is close to none',
       { formats: { zzzzzzzzzzzz: 1 } },
@@ -44,9 +39,19 @@ describe('a wrong config', () => {
     ['an empty value in place of text', { name: null }, 'name: expected text, got an empty value.'],
     ['a list in place of text', { name: ['a'] }, 'name: expected text, got a list.'],
     ['true in place of text', { name: true }, 'name: expected text, got true or false.'],
-    ['text in place of a section', { brand: 'x' }, 'brand: expected a map, got text'],
-    ['text in place of true or false', { brand: { officialSite: 'yes' } }, 'brand.officialSite: expected true or false, got text'],
-    ['a map in place of true or false', { brand: { officialSite: {} } }, 'brand.officialSite: expected true or false, got a map'],
+    ['text in place of a section', { terms: 'x' }, 'terms: expected a map, got text'],
+    ['text in place of true or false', { sourceMaps: 'yes' }, 'sourceMaps: expected true or false, got text'],
+    ['a map in place of true or false', { minify: {} }, 'minify: expected true or false, got a map'],
+    [
+      'the name of the services, which the removed global search showed',
+      { terms: { serviceName: 'Tools' } },
+      'the key "serviceName" is not supported; it stood in the field of the global search, which is the example "Site search" now, so remove it',
+    ],
+    [
+      'the words of the brand, which the removed headers and footers showed',
+      { brand: { officialSite: true } },
+      'the key "brand" is not supported; nothing shows its words now: write the name of the company and any statement in your own footer, and remove it',
+    ],
     [
       'a word of the field that is not in lower case',
       { terms: { tenant: 'Big Word' } },

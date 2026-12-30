@@ -44,7 +44,12 @@ const many: SampleValue[] = [
 ];
 
 export const samples: readonly Sample[] = [
-  { name: 'Default navigation', tag: 'cf-primary-navigation', settings: { items }, html: '' },
+  {
+    name: 'Navigation that waits behind a menu button where there is little room',
+    tag: 'cf-primary-navigation',
+    settings: { items, collapsible: true },
+    html: '',
+  },
   {
     name: 'Navigation on a brand color, with a More button for the entries that do not fit',
     html: '<div style="max-inline-size: 54rem; background: var(--cf-color-background-brand)"><cf-primary-navigation variant="on-brand" overflow="more" label="Main" data-inner="navigation"></cf-primary-navigation></div>',

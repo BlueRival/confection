@@ -36,4 +36,4 @@
 - `process-list`: the steps of a task, in order.
 - `stepper`: where the reader is in a task.
 - `status`: the state of one service or record.
-- `detail-panel`: a panel that lists the history of one item.
+- `card`: the frame of the history of one record.

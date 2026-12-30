@@ -27,7 +27,7 @@ describe('titleOf', () => {
     ['modal-dialog', 'Modal dialog'],
     ['one-pager', 'One-pager'],
     ['key-value-list', 'Key-value list'],
-    ['sign-in-page', 'Sign-in page'],
+    ['in-page-navigation', 'In-page navigation'],
   ])('writes %s as %s', (id, title) => {
     expect(titleOf(id)).toBe(title);
   });

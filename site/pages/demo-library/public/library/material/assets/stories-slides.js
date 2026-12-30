@@ -42,16 +42,14 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   <p class="cf-big-number-block__comparison cf-big-number-block__comparison--up cf-big-number-block__comparison--worse">
     Up 3 days from September
   </p>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},c={name:`Compact, no change, on brand`,args:{innerHTML:`<div class="cf-page-header-block">
-  <div class="cf-page-header-block__bar">
-    <div class="cf-container">
-      <div class="cf-big-number-block cf-big-number-block--compact cf-big-number-block--on-brand">
-        <p class="cf-big-number-block__label">Business units onboarded</p>
-        <p class="cf-big-number-block__value">19</p>
-        <p class="cf-big-number-block__comparison cf-big-number-block__comparison--flat">
-          No change from September
-        </p>
-      </div>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},c={name:`Compact, no change, on brand`,args:{innerHTML:`<div class="cf-band cf-band--brand cf-band--tight">
+  <div class="cf-container">
+    <div class="cf-big-number-block cf-big-number-block--compact cf-big-number-block--on-brand">
+      <p class="cf-big-number-block__label">Business units onboarded</p>
+      <p class="cf-big-number-block__value">19</p>
+      <p class="cf-big-number-block__comparison cf-big-number-block__comparison--flat">
+        No change from September
+      </p>
     </div>
   </div>
 </div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},l=[`Sample1`,`Sample2`,`Sample3`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
@@ -83,7 +81,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...s.parameters?.docs?.source}}},c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{
   "name": "Compact, no change, on brand",
   "args": {
-    "innerHTML": "<div class=\\"cf-page-header-block\\">\\n  <div class=\\"cf-page-header-block__bar\\">\\n    <div class=\\"cf-container\\">\\n      <div class=\\"cf-big-number-block cf-big-number-block--compact cf-big-number-block--on-brand\\">\\n        <p class=\\"cf-big-number-block__label\\">Business units onboarded</p>\\n        <p class=\\"cf-big-number-block__value\\">19</p>\\n        <p class=\\"cf-big-number-block__comparison cf-big-number-block__comparison--flat\\">\\n          No change from September\\n        </p>\\n      </div>\\n    </div>\\n  </div>\\n</div>"
+    "innerHTML": "<div class=\\"cf-band cf-band--brand cf-band--tight\\">\\n  <div class=\\"cf-container\\">\\n    <div class=\\"cf-big-number-block cf-big-number-block--compact cf-big-number-block--on-brand\\">\\n      <p class=\\"cf-big-number-block__label\\">Business units onboarded</p>\\n      <p class=\\"cf-big-number-block__value\\">19</p>\\n      <p class=\\"cf-big-number-block__comparison cf-big-number-block__comparison--flat\\">\\n        No change from September\\n      </p>\\n    </div>\\n  </div>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -104,7 +102,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - The title slide, which has no footer.
 - The source of a figure: write one line in [\`caption-text\`](?path=/docs/components-text-styles-caption-text--docs) above the footer.
-- The footer of a web page: use [\`page-footer-block\`](?path=/docs/components-page-page-footer-block--docs).
+- The footer of a web page: use a [\`band\`](?path=/docs/components-layout-primitives-band--docs) in a [\`footer\`](?path=/docs/examples-navigation-footer--docs) element.
 
 ## Content rules
 
@@ -130,16 +128,12 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     Greenfield cloud platform: 2026 progress report for the steering committee
   </p>
   <p class="cf-slide-footer__number">4</p>
-</footer>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},h={name:`Footer on a brand strip`,args:{innerHTML:`<div class="cf-page-header-block">
-  <div class="cf-page-header-block__bar">
-    <div class="cf-container">
-      <footer class="cf-slide-footer cf-slide-footer--on-brand">
-        <p class="cf-slide-footer__name">
-          Cloud security posture, October 2026
-        </p>
-        <p class="cf-slide-footer__number">12</p>
-      </footer>
-    </div>
+</footer>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},h={name:`Footer on a brand strip`,args:{innerHTML:`<div class="cf-band cf-band--brand cf-band--tight">
+  <div class="cf-container">
+    <footer class="cf-slide-footer cf-slide-footer--on-brand">
+      <p class="cf-slide-footer__name">Cloud security posture, October 2026</p>
+      <p class="cf-slide-footer__number">12</p>
+    </footer>
   </div>
 </div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},g=[`Sample1`,`Sample2`,`Sample3`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
   "name": "Footer with name and number",
@@ -170,7 +164,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...m.parameters?.docs?.source}}},h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{
   "name": "Footer on a brand strip",
   "args": {
-    "innerHTML": "<div class=\\"cf-page-header-block\\">\\n  <div class=\\"cf-page-header-block__bar\\">\\n    <div class=\\"cf-container\\">\\n      <footer class=\\"cf-slide-footer cf-slide-footer--on-brand\\">\\n        <p class=\\"cf-slide-footer__name\\">\\n          Cloud security posture, October 2026\\n        </p>\\n        <p class=\\"cf-slide-footer__number\\">12</p>\\n      </footer>\\n    </div>\\n  </div>\\n</div>"
+    "innerHTML": "<div class=\\"cf-band cf-band--brand cf-band--tight\\">\\n  <div class=\\"cf-container\\">\\n    <footer class=\\"cf-slide-footer cf-slide-footer--on-brand\\">\\n      <p class=\\"cf-slide-footer__name\\">Cloud security posture, October 2026</p>\\n      <p class=\\"cf-slide-footer__number\\">12</p>\\n    </footer>\\n  </div>\\n</div>"
   },
   "parameters": {
     "controls": {

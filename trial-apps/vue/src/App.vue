@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import {
-  CfAppHeader,
   CfAppShell,
   CfBarChart,
   CfButton,
@@ -33,9 +32,15 @@ const remove = () => {
 
 <template>
   <cf-app-shell>
-    <cf-app-header slot="header" service-name="Cloud costs" account-name="Records team" href="#overview">
-      <cf-primary-navigation slot="navigation" variant="on-brand" :items="NAVIGATION" />
-    </cf-app-header>
+    <header slot="header" class="cf-band cf-band--brand cf-band--tight">
+      <div class="cf-container cf-stack cf-stack--tight">
+        <div class="cf-stack cf-stack--tight">
+          <a class="cf-link cf-link--standalone" href="#overview"><strong class="cf-heading cf-heading--title-md">Cloud costs</strong></a>
+          <span class="cf-caption-text">Records team</span>
+        </div>
+        <cf-primary-navigation collapsible variant="on-brand" :items="NAVIGATION" />
+      </div>
+    </header>
     <div class="cf-stack">
       <h1 class="cf-page-title">Cloud spending, October 2026</h1>
       <p class="cf-lead-paragraph">A trial app in Vue. Its components are from a library that one command built from brand.json.</p>

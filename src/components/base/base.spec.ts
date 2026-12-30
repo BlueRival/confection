@@ -14,6 +14,12 @@ describe('the base stylesheet', () => {
     expect(sheet).toMatch(/:where\(address\) \{\s*font-style: normal;/);
   });
 
+  it('draws a marked word, such as a word of a search in a result, in the colors of the brand', () => {
+    expect(sheet).toMatch(
+      /:where\(mark\) \{\s*background: var\(--cf-color-background-brand-subtle\);\s*color: inherit;\s*font-weight: var\(--cf-font-weight-bold\);/,
+    );
+  });
+
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });

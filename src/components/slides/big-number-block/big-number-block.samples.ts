@@ -11,6 +11,6 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'Compact, no change, on brand',
-    html: '<div class="cf-page-header-block"><div class="cf-page-header-block__bar"><div class="cf-container"><div class="cf-big-number-block cf-big-number-block--compact cf-big-number-block--on-brand"><p class="cf-big-number-block__label">Business units onboarded</p><p class="cf-big-number-block__value">19</p><p class="cf-big-number-block__comparison cf-big-number-block__comparison--flat">No change from September</p></div></div></div></div>',
+    html: '<div class="cf-band cf-band--brand cf-band--tight"><div class="cf-container"><div class="cf-big-number-block cf-big-number-block--compact cf-big-number-block--on-brand"><p class="cf-big-number-block__label">Business units onboarded</p><p class="cf-big-number-block__value">19</p><p class="cf-big-number-block__comparison cf-big-number-block__comparison--flat">No change from September</p></div></div></div>',
   },
 ];

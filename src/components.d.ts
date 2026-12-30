@@ -7,7 +7,6 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
 import { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
-import { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 import { ChartRow, RowFocus } from "./shared/chart.helpers";
 import { LineSeries } from "./shared/line-chart/line-chart.types";
 import { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
@@ -32,7 +31,6 @@ import { ChooserColumn } from "./components/data-display/column-chooser/column-c
 import { DropdownMenuItem, MenuChoice } from "./shared/dropdown-menu/dropdown-menu.types";
 import { BarLineSeries } from "./shared/combo-chart/combo-chart.types";
 import { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
-import { PaletteCommand } from "./components/navigation/command-palette/command-palette.types";
 import { NamedSide } from "./components/diagram/connector/connector.helpers";
 import { DataColumn, DataRow, RowFilter, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
 import { DateRangePreset } from "./components/inputs/date-range-picker/date-range-picker.presets";
@@ -45,10 +43,8 @@ import { Answers, FormRules } from "./shared/form-rules/form-rules.types";
 import { FunnelPointFocus } from "./components/data-visualization/funnel-chart/funnel-chart.types";
 import { GanttPeriod, GanttPhase, GanttPointFocus, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
 import { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
-import { SearchSuggestion } from "./components/navigation/global-search/global-search.types";
 import { HeatLine } from "./components/data-visualization/heatmap/heatmap.types";
 import { InfoScale } from "./generated/values";
-import { HomeNewsItem, HomeTask } from "./components/page/home-page/home-page.types";
 import { GalleryPicture } from "./components/media/image-gallery/image-gallery.types";
 import { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
 import { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
@@ -61,11 +57,8 @@ import { MediaChapter, MediaItem, MediaKind, MediaPlace, MediaQuality, MediaTrac
 import { MenubarMenu } from "./components/navigation/menubar/menubar.types";
 import { StatBlockData } from "./shared/stat-block/stat-block.types";
 import { MiniBarInput } from "./components/data-visualization/mini-bars/mini-bars.types";
-import { FormView, StepError } from "./components/page/multi-step-form/multi-step-form.types";
 import { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
 import { CodeCharacters } from "./components/inputs/one-time-code-input/one-time-code-input.helpers";
-import { FooterGroup, FooterMetaLink } from "./components/page/page-footer-block/page-footer-block.types";
-import { HeaderLink } from "./components/page/page-header-block/page-header-block.types";
 import { PasswordRule } from "./components/inputs/password-strength/password-strength.types";
 import { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 import { ProcessListStep } from "./components/content/process-list/process-list.types";
@@ -77,11 +70,8 @@ import { RadioOption } from "./components/inputs/radio-group/radio-group";
 import { RangePointFocus } from "./components/data-visualization/range-bar-chart/range-bar-chart.types";
 import { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 import { MapFile, OpenedRegion } from "./components/data-visualization/region-map/region-map.types";
-import { SearchType } from "./components/page/search-results-page/search-results-page.types";
-import { LandingCard, LandingGroup } from "./components/page/section-landing-page/section-landing-page.types";
 import { SelectItem } from "./components/inputs/select/select.types";
 import { SideNavigationItem } from "./components/navigation/side-navigation/side-navigation.types";
-import { SignInHelpLink } from "./components/page/sign-in-page/sign-in-page.types";
 import { SparkValue } from "./components/data-visualization/sparkline/sparkline.types";
 import { StepperStep } from "./components/navigation/stepper/stepper.types";
 import { TableCell, TableColumn } from "./components/data-display/table/table.types";
@@ -90,7 +80,6 @@ import { TransferItem } from "./components/inputs/transfer-list/transfer-list.ty
 import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 export { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
 export { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
-export { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 export { ChartRow, RowFocus } from "./shared/chart.helpers";
 export { LineSeries } from "./shared/line-chart/line-chart.types";
 export { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
@@ -115,7 +104,6 @@ export { ChooserColumn } from "./components/data-display/column-chooser/column-c
 export { DropdownMenuItem, MenuChoice } from "./shared/dropdown-menu/dropdown-menu.types";
 export { BarLineSeries } from "./shared/combo-chart/combo-chart.types";
 export { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
-export { PaletteCommand } from "./components/navigation/command-palette/command-palette.types";
 export { NamedSide } from "./components/diagram/connector/connector.helpers";
 export { DataColumn, DataRow, RowFilter, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
 export { DateRangePreset } from "./components/inputs/date-range-picker/date-range-picker.presets";
@@ -128,10 +116,8 @@ export { Answers, FormRules } from "./shared/form-rules/form-rules.types";
 export { FunnelPointFocus } from "./components/data-visualization/funnel-chart/funnel-chart.types";
 export { GanttPeriod, GanttPhase, GanttPointFocus, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
 export { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
-export { SearchSuggestion } from "./components/navigation/global-search/global-search.types";
 export { HeatLine } from "./components/data-visualization/heatmap/heatmap.types";
 export { InfoScale } from "./generated/values";
-export { HomeNewsItem, HomeTask } from "./components/page/home-page/home-page.types";
 export { GalleryPicture } from "./components/media/image-gallery/image-gallery.types";
 export { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
 export { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
@@ -144,11 +130,8 @@ export { MediaChapter, MediaItem, MediaKind, MediaPlace, MediaQuality, MediaTrac
 export { MenubarMenu } from "./components/navigation/menubar/menubar.types";
 export { StatBlockData } from "./shared/stat-block/stat-block.types";
 export { MiniBarInput } from "./components/data-visualization/mini-bars/mini-bars.types";
-export { FormView, StepError } from "./components/page/multi-step-form/multi-step-form.types";
 export { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
 export { CodeCharacters } from "./components/inputs/one-time-code-input/one-time-code-input.helpers";
-export { FooterGroup, FooterMetaLink } from "./components/page/page-footer-block/page-footer-block.types";
-export { HeaderLink } from "./components/page/page-header-block/page-header-block.types";
 export { PasswordRule } from "./components/inputs/password-strength/password-strength.types";
 export { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 export { ProcessListStep } from "./components/content/process-list/process-list.types";
@@ -160,11 +143,8 @@ export { RadioOption } from "./components/inputs/radio-group/radio-group";
 export { RangePointFocus } from "./components/data-visualization/range-bar-chart/range-bar-chart.types";
 export { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 export { MapFile, OpenedRegion } from "./components/data-visualization/region-map/region-map.types";
-export { SearchType } from "./components/page/search-results-page/search-results-page.types";
-export { LandingCard, LandingGroup } from "./components/page/section-landing-page/section-landing-page.types";
 export { SelectItem } from "./components/inputs/select/select.types";
 export { SideNavigationItem } from "./components/navigation/side-navigation/side-navigation.types";
-export { SignInHelpLink } from "./components/page/sign-in-page/sign-in-page.types";
 export { SparkValue } from "./components/data-visualization/sparkline/sparkline.types";
 export { StepperStep } from "./components/navigation/stepper/stepper.types";
 export { TableCell, TableColumn } from "./components/data-display/table/table.types";
@@ -212,17 +192,6 @@ export namespace Components {
           * Opens or closes the section. Pass `emit` to fire `cf-toggle`.
          */
         "setOpen": (open: boolean, emit?: boolean) => Promise<void>;
-    }
-    /**
-     * One entry in the history of a `cf-detail-panel`. It draws nothing itself: the panel draws it as a list item. The
-     * `time` is when it happened, and the content between the tags says what happened. List the newest entry first.
-     */
-    interface CfActivityItem {
-        /**
-          * When the entry happened, as the text to show.
-          * @default ''
-         */
-        "time": string;
     }
     /**
      * A message for a whole page or service, full width at the top of the content.
@@ -317,85 +286,11 @@ export namespace Components {
         "valueLabel"?: string;
     }
     /**
-     * The bottom of an application: the brand band, columns of links, the site identifier with the standard
-     * links, and a copyright line.
-     */
-    interface CfAppFooter {
-        /**
-          * The name of the account.
-          * @default ''
-         */
-        "accountName": string;
-        /**
-          * The copyright line.
-          * @default ''
-         */
-        "copyright": string;
-        /**
-          * Hides the brand band.
-          * @default false
-         */
-        "hideBrandBand": boolean;
-        /**
-          * The standard links in the identifier row, each with an address and a label. Without it, the links to accessibility, privacy, terms and contact, in the language of the page.
-         */
-        "metaLinks"?: FooterLink[];
-        /**
-          * The columns of links, each with a heading.
-          * @default []
-         */
-        "sections": FooterSection[];
-        /**
-          * The look of the footer: default or light.
-          * @default 'default'
-         */
-        "variant": 'default' | 'light';
-    }
-    /**
-     * The top of an application: the brand band, the account and service name, navigation, search, and actions.
-     * Below the wide range the navigation opens from a menu button as a full-width panel under the bar.
-     * @fires cf-toggle - When the navigation panel opens or closes. The detail holds `open`.
-     */
-    interface CfAppHeader {
-        /**
-          * The name of the account.
-          * @default ''
-         */
-        "accountName": string;
-        /**
-          * Hides the brand band along the top edge.
-          * @default false
-         */
-        "hideBrandBand": boolean;
-        /**
-          * The address the link opens.
-         */
-        "href"?: string;
-        /**
-          * The accessible name of the menu. Without it, the text `menu` of the language of the page: "Menu" in English.
-         */
-        "menuLabel"?: string;
-        /**
-          * Whether the navigation panel is open.
-          * @default false
-         */
-        "menuOpen": boolean;
-        /**
-          * The name of the service.
-          * @default ''
-         */
-        "serviceName": string;
-        /**
-          * The look of the header: default or light.
-          * @default 'default'
-         */
-        "variant": 'default' | 'light';
-    }
-    /**
-     * The app shell is the frame of an application screen: the skip link, a banner, the app header, the side
-     * navigation, the main region, a supporting pane, and the footer. Each region is a named slot that holds one tag
-     * (`cf-app-header`, `cf-side-navigation`, `cf-app-footer`, and for the banner the tag of a banner). The content between the tags is the
-     * main region, normally a `cf-page-header` and then the content of the screen. A region with nothing in it is not drawn.
+     * The app shell is the frame of an application screen: the skip link, a banner, the header region, the side
+     * navigation, the main region, a supporting pane, and the footer region. Each region is a named slot. The header and the
+     * footer hold what the application puts there, normally a `header` and a `footer` element with a band and a container. The content
+     * between the tags is the main region, normally the title of the screen and then its content. A region with nothing in it is not drawn.
+     * The header stays at the top of the window while the page moves, unless `header` is `static`.
      * The shell draws the skip link and sends focus to the main region when it is used.
      */
     interface CfAppShell {
@@ -404,6 +299,11 @@ export namespace Components {
           * @default 'default'
          */
         "density": 'default' | 'compact';
+        /**
+          * Whether the header stays at the top of the window while the page moves (`fixed`), or moves with the page (`static`).
+          * @default 'fixed'
+         */
+        "header": 'fixed' | 'static';
         /**
           * The accessible name of the supporting pane. Without it, the text `supportingInformation` of the language of the page: "Supporting information" in English.
          */
@@ -1580,53 +1480,6 @@ export namespace Components {
         "takeaway": string;
     }
     /**
-     * A chart page shows several charts of one subject under shared filters. The eyebrow, the title, and the lead text
-     * are attributes. The filters are the content of the `filters` slot, normally two or three `cf-select` tags. The
-     * `statement` says which period and scope the charts show, and the page announces it when it changes. The charts are
-     * `cf-chart-page-item` tags between the tags, each holding a `cf-card` with one `cf-chart-layout`.
-     */
-    interface CfChartPage {
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The label of the filter. Without it, the text `filters` of the language of the page: "Filters" in English.
-         */
-        "filterLabel"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The opening sentence under the title.
-          * @default ''
-         */
-        "lead": string;
-        /**
-          * The heading under the title that states the period and the scope of the charts.
-          * @default ''
-         */
-        "statement": string;
-    }
-    /**
-     * One chart of a chart page. It holds a `cf-card` with one `cf-chart-layout`. With `wide`, the chart spans every column from the wide range up.
-     */
-    interface CfChartPageItem {
-        /**
-          * Lets the chart span every column of the page from the wide range up.
-          * @default false
-         */
-        "wide": boolean;
-    }
-    /**
      * The messages of a conversation, oldest first: `cf-chat-message` elements between the tags. It stays at the newest message as
      * messages arrive and grow, until the user scrolls up. Then a button says that there are new ones. A screen reader reads
      * each new message once. Messages of one person that follow each other show the name and the picture once.
@@ -2172,13 +2025,16 @@ export namespace Components {
      * An editable combobox with a list of suggestions. The user types, the list narrows to the matching options, and the
      * user chooses one. The control submits the value of the chosen option. Follows the Editable Combobox With List
      * Autocomplete pattern of the WAI-ARIA Authoring Practices.
-     * `options` is a list of `{ value, label, hint, group, disabled }`. `filter` is an optional function that takes the
+     * `options` is a list of `{ value, label, hint, group, disabled, icon, keywords }`: `icon` stands before the label, and `keywords` are words that
+     * find the option and are not shown. `filter` is an optional function that takes the
      * typed text and returns the options, or a Promise of them, for a list that lives on a server. While the Promise is
      * pending the list shows a loading message. When the function throws or the Promise rejects, the popup shows
      * `filter-error-text` and no list, the status region announces it, the element fires `cf-filter-error`, and the error is
      * written to the console. The next key tries again. A value that is not in `options` shows `value-label` until the user chooses another.
      * With `allow-custom` the user may also keep the typed text as the value. The list then ends with a choice that takes the text as it
      * stands, and leaving the field takes it too. Text that names an option always chooses that option.
+     * With `auto-highlight="false"` no option is active while a person types. Together with `allow-custom` this makes a search field with
+     * suggestions: Enter sends the typed text, and an arrow key goes into the suggestions.
      * @fires input - When the chosen option changes.
      * @fires change - When the user chooses an option, or clears the field.
      * @fires cf-filter-error - When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
@@ -2189,6 +2045,11 @@ export namespace Components {
           * @default false
          */
         "allowCustom": boolean;
+        /**
+          * Whether the first match is active while a person types, so that Enter chooses it. Off, no option is active until an arrow key, and Enter keeps the typed text: for a search field with suggestions.
+          * @default true
+         */
+        "autoHighlight": boolean;
         /**
           * Shows a button that clears the field while it holds a value or text.
           * @default false
@@ -2294,50 +2155,6 @@ export namespace Components {
           * @default ''
          */
         "valueLabel": string;
-    }
-    /**
-     * A window that finds a command or a page by a few typed letters and runs it, without leaving the keyboard. Follows the Combobox pattern of the WAI-ARIA
-     * Authoring Practices.
-     * Each command is `{ label, value, group, icon, description, keywords, href }`.
-     * @fires cf-select - The user chose a command. Cancelable. `detail.value` is its `value`, or its `label` when it has no value. Unless canceled, the page goes to its `href`.
-     * @fires cf-close - The palette has closed. `detail.reason` is `select`, `escape`, `close-button`, `backdrop`, `hotkey`, or `method`.
-     */
-    interface CfCommandPalette {
-        /**
-          * Closes the palette.
-         */
-        "close": () => Promise<void>;
-        /**
-          * The commands to find, as a list.
-          * @default []
-         */
-        "commands": PaletteCommand[];
-        /**
-          * A letter that opens and closes the palette together with Ctrl, or Command on a Mac: `k`. Empty means the page opens it.
-          * @default ''
-         */
-        "hotkey": string;
-        /**
-          * The accessible name of the window and of its field. Without it, the text `commands` of the language of the page: "Commands" in English.
-         */
-        "label"?: string;
-        /**
-          * The text shown when no command matches. Without it, the text `noCommands` of the language of the page: "No commands found. Try another word." in English.
-         */
-        "noResultsText"?: string;
-        /**
-          * Whether the palette is open.
-          * @default false
-         */
-        "open": boolean;
-        /**
-          * Example text shown while the field is empty. Without it, the text `searchCommands` of the language of the page: "Search commands" in English.
-         */
-        "placeholder"?: string;
-        /**
-          * Opens the palette.
-         */
-        "show": () => Promise<void>;
     }
     /**
      * A confidence indicator shows how much to trust an estimate, as 3 segments and a word. The `level` attribute is
@@ -2488,94 +2305,6 @@ export namespace Components {
           * @default false
          */
         "open": boolean;
-    }
-    /**
-     * A create resource flow takes the reader from the primary button of a list, through a form, to the new item in the
-     * list. The list is the content between the tags, normally a `cf-data-table`. The tag draws the page header with the
-     * create button, the count line, and the form. The form opens in a modal dialog (`form="modal"`, for 3 fields or fewer)
-     * or in its own page that replaces the list (`form="page"`). The element owns which of the two views shows, opens and
-     * closes the form, moves focus to the form and back to the create button, and tells the page what the reader did. The
-     * fields are the content of the `fields` slot. The page checks the answers when `cf-submit` fires, sets the errors on
-     * its fields and in the `errors` slot, and on success updates the list and calls `close()`.
-     * @fires cf-open - The form opened, because the reader pressed the create button or the page called `open()`.
-     * @fires cf-close - The form closed, because the reader cancelled or the page called `close()`.
-     * @fires cf-cancel - The reader pressed Cancel, the close button of the modal, Escape, or the list level of the
-     * breadcrumb. Cancelable. Cancel it to keep the form open, for example to ask "Discard this service account?", and
-     * call `close()` when the reader agrees.
-     * @fires cf-submit - The reader pressed the create button or pressed Enter in a field. The page reads its fields.
-     */
-    interface CfCreateResourceFlow {
-        /**
-          * Shows the create button of the form in its loading state while the page sends the data.
-          * @default false
-         */
-        "busy": boolean;
-        /**
-          * The text of the button that cancels the form. Without it, the text `cancel` of the language of the page: "Cancel" in English.
-         */
-        "cancelLabel"?: string;
-        /**
-          * Closes the form, shows the list, and returns focus to the create button. It resolves when focus has moved.
-         */
-        "close": () => Promise<void>;
-        /**
-          * The text that states how many results there are.
-          * @default ''
-         */
-        "countText": string;
-        /**
-          * The text of the button that creates the item, and the title of the form. Without it, the text `create` of the language of the page: "Create" in English.
-         */
-        "createLabel"?: string;
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * Where the form opens: modal or page.
-          * @default 'modal'
-         */
-        "form": 'modal' | 'page';
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The opening sentence under the title.
-          * @default ''
-         */
-        "lead": string;
-        /**
-          * The name of the list in the breadcrumb of the form page.
-          * @default ''
-         */
-        "listLabel": string;
-        /**
-          * Opens the form. A modal opens as a dialog, and a page form replaces the list and takes focus on its heading.
-         */
-        "open": () => Promise<void>;
-        /**
-          * A message announced to screen readers politely, such as "Budget alert created. The list has 4 budget alerts."
-          * @default ''
-         */
-        "status": string;
-        /**
-          * The levels of the breadcrumb before the list, each with a text and an address. The list and the form follow.
-          * @default []
-         */
-        "trail": BreadcrumbLevel[];
-        /**
-          * The view that is shown: list or form.
-          * @default 'list'
-         */
-        "view": 'list' | 'form';
     }
     /**
      * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
@@ -3118,63 +2847,6 @@ export namespace Components {
           * @default 'medium'
          */
         "size": 'medium' | 'small';
-    }
-    /**
-     * A detail page shows 1 record in full: a breadcrumb, a header with the name of the record, its status, and its
-     * actions, a line of key facts, and the sections of the record in tabs. The eyebrow, the title, and the status are
-     * attributes. The breadcrumb, the actions, the key facts, and the message about an action are the content of the slots.
-     * The sections are a `cf-tabs` between the tags, with a `cf-tabs-panel` for each tab. The page keeps `tab` equal to the
-     * selected tab, so a link on the page can open another tab by setting `tab`. A region with nothing in it is not drawn.
-     * @fires cf-tab-change - The reader chose a tab. It comes from the `cf-tabs`. The detail holds `index`, the number of the tab.
-     */
-    interface CfDetailPage {
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The words of the status beside the title.
-          * @default ''
-         */
-        "status": string;
-        /**
-          * The tone of the status: success, warning, error, info, or neutral.
-          * @default 'neutral'
-         */
-        "statusVariant": 'success' | 'warning' | 'error' | 'info' | 'neutral';
-        /**
-          * The number of the selected tab, counted from 0.
-          * @default 0
-         */
-        "tab": number;
-    }
-    /**
-     * One section of a record: a bordered panel with a title, the content between the tags, and, when `cf-activity-item`
-     * tags are inside, the history of the record as a list. A link to a longer view, such as "View all activity", goes in the
-     * `link` slot beside the title. Put the panels in a `cf-tabs-panel` of a `cf-detail-page`.
-     */
-    interface CfDetailPanel {
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel": number;
     }
     /**
      * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
@@ -3735,60 +3407,6 @@ export namespace Components {
         "time": string;
     }
     /**
-     * An error page tells the user what went wrong at the level of a whole page and where to go next. The code, the title,
-     * the reference code, and the time are attributes. The explanation is the content between the tags. The button and the
-     * link that lead on are the content of the `actions` slot. The help block is drawn from `help-heading`, `help-text`,
-     * and the `cf-error-page-help-item` tags between the tags. The title is the `h1` of the page unless `heading-level`
-     * says otherwise. The page does not draw the frame of the portal. Put it in a `cf-app-shell`.
-     */
-    interface CfErrorPage {
-        /**
-          * A short line above the title, such as "Error 404".
-          * @default ''
-         */
-        "code": string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The heading of the help section. Without it, the text `getHelp` of the language of the page: "Get help" in English.
-         */
-        "helpHeading"?: string;
-        /**
-          * The paragraph under the heading of the help section.
-          * @default ''
-         */
-        "helpText": string;
-        /**
-          * A reference the reader can quote, such as a request number.
-          * @default ''
-         */
-        "reference": string;
-        /**
-          * The time of the failure, as the text to show.
-          * @default ''
-         */
-        "time": string;
-    }
-    /**
-     * One way to get help on a `cf-error-page`. It draws nothing itself: the page draws it as a list item, with its icon
-     * and its content. The content is text or a link.
-     */
-    interface CfErrorPageHelpItem {
-        /**
-          * The icon before the content of the item.
-          * @default ''
-         */
-        "iconName": string;
-    }
-    /**
      * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
      * error are attributes. The fields are the content between the tags. A native `fieldset` in a shadow root does not
      * group the controls that a page puts between the tags, so this element is a group named by the legend, and the
@@ -4135,56 +3753,6 @@ export namespace Components {
         "wrapBelow": string;
     }
     /**
-     * A form page is the layout of a page that holds one form or one step of a form: a navigation line, a message,
-     * the heading group (eyebrow, progress, heading, and lead), the fields, the actions, and an optional aside. The eyebrow,
-     * heading, and lead are attributes. The fields are the content between the tags. The `form` element is the page's own:
-     * put the tag inside `<form novalidate>`, and the fields and the submit button between the tags join that form, so the
-     * browser submits it and the page validates on its `submit` event. Put the form in the main region of the page, for
-     * example inside a `cf-app-shell`.
-     */
-    interface CfFormPage {
-        /**
-          * The heading of the side section. Without it, the text `getHelp` of the language of the page: "Get help" in English.
-         */
-        "asideHeading"?: string;
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * Moves focus to the heading. A page that shows a new step calls this, so a screen reader starts at the new heading.
-         */
-        "focusHeading": () => Promise<void>;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The opening sentence under the title.
-          * @default ''
-         */
-        "lead": string;
-    }
-    /**
-     * One step of a `cf-multi-step-form`. It holds the fields of the step between the tags and draws nothing itself: the form
-     * draws the current step. A step asks 1 question or a few related questions, at most 5 fields. The `heading` is the
-     * question or the short noun phrase that names the step.
-     */
-    interface CfFormStep {
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-    }
-    /**
      * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
      * [{ label, value }], first stage first. Each stage also shows its share of the first stage. A stage without a value has no bar and
      * reads "No data".
@@ -4427,69 +3995,6 @@ export namespace Components {
         "value": number;
     }
     /**
-     * The search field of the app header. It suggests results grouped by type and sends the full query to a results page.
-     * It follows the Combobox with Listbox Popup pattern of the WAI-ARIA Authoring Practices.
-     * `suggestions` is an array of `{ label, type, href, description }`.
-     * @fires cf-search-input - The query changed. `detail.query` is the text.
-     * @fires cf-search-select - The user chose a suggestion. Cancelable. `detail` is `{ label, type, href }`. Unless canceled, the page goes to `href`.
-     * @fires cf-search - The user sent the query. Cancelable. `detail.query` is the text. Unless canceled, the page goes to `action` with the query.
-     */
-    interface CfGlobalSearch {
-        /**
-          * The address of the results page. The search is sent to it.
-          * @default ''
-         */
-        "action": string;
-        /**
-          * Turns the field off.
-          * @default false
-         */
-        "disabled": boolean;
-        /**
-          * Narrows the suggestions by the typed text. Off means the application sets the suggestions.
-          * @default true
-         */
-        "filter": boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-         */
-        "label"?: string;
-        /**
-          * How many characters must be typed before suggestions show.
-          * @default 2
-         */
-        "minChars": number;
-        /**
-          * The name the value is sent under with a form.
-          * @default 'q'
-         */
-        "name": string;
-        /**
-          * Whether the list of suggestions is open.
-          * @default false
-         */
-        "open": boolean;
-        /**
-          * Example text shown while the field is empty. Without it, the text `searchPlaceholder` of the language of the page: "Projects, budgets" in English.
-         */
-        "placeholder"?: string;
-        /**
-          * Shows the label above the field.
-          * @default false
-         */
-        "showLabel": boolean;
-        /**
-          * Suggestions to show, as a list.
-          * @default []
-         */
-        "suggestions": SearchSuggestion[];
-        /**
-          * The text typed in the field.
-          * @default ''
-         */
-        "value": string;
-    }
-    /**
      * A grid whose cells are tinted by value, such as spend for each account in each month. `rows` and `columns` are
      * [{ key, label, short }]. `data` is [{ row, column, value }] by key; a pair with no item is an empty cell. The color
      * comes from a 9-step sequential scale (`scale`: blue, the scale of the info color, or red). The value shows in a cell when it fits, in the
@@ -4664,84 +4169,6 @@ export namespace Components {
           * @default ''
          */
         "unit": string;
-    }
-    /**
-     * A home page is the front door of a service: it names the service, offers the main task, and links to the tasks, the
-     * news, and the help that people come for. The eyebrow, the service name, and the lead are attributes. The content
-     * between the tags is the main task: a `cf-button` and an optional `cf-link`. The alerts, the service status, the
-     * figures, and the help are named slots. The tasks and the news are array properties. A region with no content is not
-     * drawn. The service name is the `h1` of the page, the sections are `h2`, and the tasks and the news are `h3`, counted
-     * from `heading-level`.
-     * `tasks` is `[{ heading, text, href, icon }]`, and each is one card that is one link. `news` is
-     * `[{ heading, text, date, href }]`.
-     */
-    interface CfHomePage {
-        /**
-          * The heading of the side section.
-          * @default ''
-         */
-        "asideHeading": string;
-        /**
-          * The address of the link of the side section.
-          * @default '#'
-         */
-        "asideLinkHref": string;
-        /**
-          * The text of the link of the side section. Without it no link is shown.
-          * @default ''
-         */
-        "asideLinkLabel": string;
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The heading of the help section. Without it, the text `getHelp` of the language of the page: "Get help" in English.
-         */
-        "helpHeading"?: string;
-        /**
-          * The opening sentence under the title.
-          * @default ''
-         */
-        "lead": string;
-        /**
-          * The news items, each with a date, an address, a heading, and a text. An empty list shows no section.
-          * @default []
-         */
-        "news": HomeNewsItem[];
-        /**
-          * The heading above the news. Without it, the text `updates` of the language of the page: "Updates" in English.
-         */
-        "newsHeading"?: string;
-        /**
-          * The address of the link to all news.
-          * @default '#all-news'
-         */
-        "newsLinkHref": string;
-        /**
-          * The text of the link to all news. Without it, the text `allUpdates` of the language of the page: "All updates" in English.
-         */
-        "newsLinkLabel"?: string;
-        /**
-          * The tasks to show, as a list.
-          * @default []
-         */
-        "tasks": HomeTask[];
-        /**
-          * The heading above the top tasks. Without it, the text `whatToDo` of the language of the page: "What do you want to do?" in English.
-         */
-        "tasksHeading"?: string;
     }
     /**
      * A card with a preview of what a link leads to. It opens when a mouse rests on the link or the keyboard focus reaches
@@ -5438,44 +4865,6 @@ export namespace Components {
         "value": string;
     }
     /**
-     * A list page shows a set of records the reader can filter, sort, and page through: a page header with the title and the
-     * count, the actions of the page, a row of filters, a live count line, and the results. The eyebrow, the title, and the
-     * total are attributes. The actions, the filters, and the results are the content of the slots. The page changes the
-     * content of the slots when the reader filters: the results are a `cf-data-table`, and the `empty` slot takes the place of
-     * the results when there is nothing to show. A region with nothing in it is not drawn.
-     */
-    interface CfListPage {
-        /**
-          * The text that states how many results there are.
-          * @default ''
-         */
-        "countText": string;
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The accessible name of the region that holds the filters. Without it, the text `filters` of the language of the page: "Filters" in English.
-         */
-        "filtersLabel"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The number of records in all. It shows in brackets after the title. Leave it out to show no count.
-          * @default null
-         */
-        "total": number | null;
-    }
-    /**
      * Announces short messages to screen readers through two visually hidden live regions. Place one on the page, near the
      * end of the body, or call the `announce` function of `live-region-announcer.helpers` and the first call places it.
      * @fires cf-announce - When a message is written to a region. `detail.message` and `detail.politeness`.
@@ -6036,80 +5425,6 @@ export namespace Components {
         "size": Size | 'full';
     }
     /**
-     * A multi-step form splits a long request into short steps with a visible position, a way back, and a final review. The
-     * steps are `cf-form-step` tags between the tags, and each holds the fields of one step. The tag owns the position: it
-     * shows the current step with its Back button, the step indicator, the progress bar, and the Continue button, and it
-     * moves between the steps, the review page, and the saved page. The page keeps the answers and checks them: it listens
-     * for `cf-continue`, shows errors with the `errors` property, and cancels the event to stay on the step. The review page
-     * is the content of the `review` slot: the answers with a link to change each, and the button that submits. To open the
-     * step of an answer from there, the page sets `step`, `returning` and `view`. The `view` says which page shows: `step`,
-     * `review`, `saved`, or `done`.
-     * @fires cf-continue - The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.
-     * @fires cf-save - The reader chose the save button. Cancelable. The detail holds `step`.
-     * @fires cf-step-change - The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
-     */
-    interface CfMultiStepForm {
-        /**
-          * The text of the link that goes back. Without it, the text `back` of the language of the page: "Back" in English.
-         */
-        "backLabel"?: string;
-        /**
-          * The text of the button that goes to the next step. Without it, the text `continue` of the language of the page: "Continue" in English.
-         */
-        "continueLabel"?: string;
-        /**
-          * The problems to show, as a list: `[{ href, message }]`, for the list of problems above the heading. The page sets them. A step with a `cf-form` in it needs none: that form checks the step.
-          * @default []
-         */
-        "errors": StepError[];
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The accessible name of the progress indicator. Without it, the text `progress` of the language of the page: "Progress" in English.
-         */
-        "progressLabel"?: string;
-        /**
-          * The text of the button on the saved page that returns to the form. Without it, the text `continue` of the language of the page: "Continue" in English.
-         */
-        "resumeLabel"?: string;
-        /**
-          * Marks a reader who came to change one answer, so the next step is the review. The reader came from a Change link: Continue and Back return to the review page.
-          * @default false
-         */
-        "returning": boolean;
-        /**
-          * The text of the button that saves for later. Without it no such button is shown.
-          * @default ''
-         */
-        "saveLabel": string;
-        /**
-          * The heading of the saved page. Without it, the text `requestSaved` of the language of the page: "Your request is saved" in English.
-         */
-        "savedHeading"?: string;
-        /**
-          * The number of the current step, counted from 0.
-          * @default 0
-         */
-        "step": number;
-        /**
-          * The word before the position of the step, as in "Step 2 of 5". Without it, the text `step` of the language of the page: "Step" in English.
-         */
-        "stepLabel"?: string;
-        /**
-          * The page shown: step, review, saved, or done.
-          * @default 'step'
-         */
-        "view": FormView;
-    }
-    /**
      * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
      * open while the user chooses, and each option shows a check box. The control submits one entry for each chosen value
      * under its `name`.
@@ -6484,94 +5799,6 @@ export namespace Components {
         "variant": 'default' | 'plain' | 'spaced';
     }
     /**
-     * A page footer block ends a read-only page: columns of links on a subtle surface, the site identifier, and a
-     * legal line. The columns are the `groups` property, an array of `{ heading, links: [{ label, href }] }`, and each
-     * group is a navigation named by its heading. The account name feeds the standard site identifier. A consumer that
-     * needs a different identifier puts one in the `identifier` slot. The legal line is the `legal` attribute, or rich
-     * content in the `legal` slot. It is not drawn when both are empty.
-     */
-    interface CfPageFooterBlock {
-        /**
-          * The account name. It feeds the standard site identifier.
-          * @default ''
-         */
-        "account": string;
-        /**
-          * The columns of links, each with a heading.
-          * @default []
-         */
-        "groups": FooterGroup[];
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel": number;
-        /**
-          * The legal line, as text.
-          * @default ''
-         */
-        "legal": string;
-        /**
-          * The links of the site identifier, in place of the standard ones.
-         */
-        "metaLinks"?: FooterMetaLink[];
-    }
-    /**
-     * The header of a screen: an optional eyebrow, the page title, optional lead text, and the actions of the page. The
-     * eyebrow, title, and lead are attributes. The actions are the content of the `actions` slot. The title is the `h1`
-     * of the page unless `heading-level` says otherwise.
-     */
-    interface CfPageHeader {
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The opening sentence under the title.
-          * @default ''
-         */
-        "lead": string;
-    }
-    /**
-     * A page header block starts a read-only page: the thin brand band, then a bar with the site name, the
-     * account name, and optional navigation links. The names are attributes. The links are the `links` property, an
-     * array of `{ label, href }`, or the `a` elements between the tags. The `current` attribute names the link for the
-     * current page. The navigation is not drawn when there are no links.
-     */
-    interface CfPageHeaderBlock {
-        /**
-          * The account name.
-          * @default ''
-         */
-        "account": string;
-        /**
-          * The label of the link for the current page.
-          * @default ''
-         */
-        "current": string;
-        /**
-          * The links to show, as a list.
-          * @default []
-         */
-        "links": HeaderLink[];
-        /**
-          * The site name.
-          * @default ''
-         */
-        "site": string;
-    }
-    /**
      * Controls that move between pages of a long list. With `href-template` the controls are links. Without it they are
      * buttons, and the component fires `cf-page-change`.
      * @fires cf-page-change - When the user selects a page in button mode. `detail.page` is the new page, starting at 1.
@@ -6892,9 +6119,16 @@ export namespace Components {
      * responds to the width of the nearest container, so inside an app header it follows the header. An entry with
      * `children` is a group: a button that opens a panel of links, below the button in the row and in place in the list.
      * It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices. With `overflow="more"` the entries
-     * that do not fit in the row move into a group of their own at its end.
+     * that do not fit in the row move into a group of their own at its end. With `collapsible` the list below the wide range
+     * waits behind a menu button: Escape, a press outside, focus that leaves, and a chosen link close it again.
+     * @fires cf-toggle - When the list behind the menu button opens or closes. The detail holds `open`.
      */
     interface CfPrimaryNavigation {
+        /**
+          * Whether the list waits behind a menu button below the wide range.
+          * @default false
+         */
+        "collapsible": boolean;
         /**
           * The entries to show, as a list. An entry with `children` is a group that opens a panel of links.
           * @default []
@@ -6909,10 +6143,19 @@ export namespace Components {
          */
         "moreLabel"?: string;
         /**
+          * Whether the list behind the menu button is open.
+          * @default false
+         */
+        "open": boolean;
+        /**
           * What the row does with entries that do not fit: wrap puts them on a new line, more moves them into a group at the end of the row.
           * @default 'wrap'
          */
         "overflow": 'wrap' | 'more';
+        /**
+          * The text of the menu button. Without it, the text `menu` of the language of the page: "Menu" in English.
+         */
+        "toggleLabel"?: string;
         /**
           * The look of the navigation: default or on-brand.
           * @default 'default'
@@ -7900,113 +7143,6 @@ export namespace Components {
         "value": string;
     }
     /**
-     * One result of a `cf-search-results-page`. It draws nothing itself: the page draws it as a list item, with its type
-     * as a tag, its title as a link, its path, and its snippet. The page marks the words of its query in the title and the
-     * snippet.
-     */
-    interface CfSearchResult {
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The address the link opens.
-          * @default ''
-         */
-        "href": string;
-        /**
-          * The path of the result, shown under the title.
-          * @default ''
-         */
-        "path": string;
-        /**
-          * An excerpt of the result, with the words of the search marked.
-          * @default ''
-         */
-        "snippet": string;
-        /**
-          * The type of the result, shown before the title.
-          * @default ''
-         */
-        "type": string;
-    }
-    /**
-     * The search results page shows the content that matches a query as a list of titled links with snippets, and lets the
-     * reader narrow the list by type. The eyebrow, the title, the label of the search field, the count line, and the
-     * selected type are attributes. The results are `cf-search-result` tags between the tags. The page owns the text in the
-     * search field and the type filter, and tells the page that holds it what the reader did with events. It marks the
-     * words of `query` in each title and snippet. The `types` property lists the filter options: [{ value, label }]. The
-     * filter is a select below the wide range and a radio group from it. The count is a polite status region. The title is
-     * the `h1` of the page unless `heading-level` says otherwise, and each result title is one level below it.
-     * @fires cf-search - The reader submitted the search field, with the button or with Enter. `detail.query` is the text.
-     * @fires cf-filter - The reader chose a type. `detail.type` is its value.
-     */
-    interface CfSearchResultsPage {
-        /**
-          * The text that states how many results there are.
-          * @default ''
-         */
-        "countText": string;
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The label of the filter. Without it, the text `filterByType` of the language of the page: "Filter by type" in English.
-         */
-        "filterLabel"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The heading shown when nothing matches.
-          * @default ''
-         */
-        "noResultsHeading": string;
-        /**
-          * The text shown when a search finds nothing.
-          * @default ''
-         */
-        "noResultsText": string;
-        /**
-          * The search, shown in the field and marked in the results.
-          * @default ''
-         */
-        "query": string;
-        /**
-          * The label of the search field. Without it, the text `search` of the language of the page: "Search" in English.
-         */
-        "searchLabel"?: string;
-        /**
-          * The label of the type field on a narrow page. Without it, the text `show` of the language of the page: "Show" in English.
-         */
-        "selectLabel"?: string;
-        /**
-          * The number of the first result in the list.
-          * @default 1
-         */
-        "start": number;
-        /**
-          * The chosen type filter. The default is all.
-          * @default 'all'
-         */
-        "type": string;
-        /**
-          * The choices of the type filter, each with a value and a label. Include the option for all types.
-          * @default []
-         */
-        "types": SearchType[];
-    }
-    /**
      * A section is a heading with any content below it. Sections lie in sections, and they number themselves over the whole page: 1, 1.1, 1.2, 2. A section that
      * is added, moved or removed changes the numbers of the others, of the links to them (`cf-link` with `section-text`) and of the `cf-table-of-contents`.
      * The heading is a real heading element, one level below the heading of the section around it. A section without an `id` takes one from its heading.
@@ -8040,90 +7176,6 @@ export namespace Components {
           * The number of this section, for a page that continues another one. The next sections count on from it.
          */
         "start"?: number;
-    }
-    /**
-     * One page of the section, as a card of a `cf-section-landing-page`. It draws nothing itself: the page draws it. The
-     * `heading` is the title of the linked page, the `href` is its address, the `description` is one sentence about it,
-     * and the `meta` is the line at the bottom, such as the number of pages inside.
-     */
-    interface CfSectionLandingCard {
-        /**
-          * One sentence about the linked page.
-          * @default ''
-         */
-        "description": string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The address the link opens.
-          * @default ''
-         */
-        "href": string;
-        /**
-          * A line at the end of the card, such as the number of pages inside.
-          * @default ''
-         */
-        "meta": string;
-    }
-    /**
-     * A set of cards under one heading, inside a `cf-section-landing-page`. The cards are `cf-section-landing-card` tags
-     * between the tags. It draws nothing itself: the page draws the group.
-     */
-    interface CfSectionLandingGroup {
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-    }
-    /**
-     * A section landing page introduces one section of a service and links to each of its pages from a grid of cards. The
-     * eyebrow, the section name, and the intro are attributes. The pages are `cf-section-landing-card` tags between the
-     * tags. For a section of 7 to 12 pages, put the cards inside `cf-section-landing-group` tags, one for each set. The
-     * cards and the groups can also be set with the `cards` property, `[{ heading, href, meta, description }]`, or the
-     * `groups` property, `[{ heading, cards }]`. The breadcrumb and the closing sentence are named slots. The `label`
-     * names the list of cards of a flat page for assistive technology. A region with no content is not drawn. The section name is the `h1` of the page, counted from `heading-level`. A group heading is the
-     * next level. A card title is the level after the group heading in a grouped page, and the next level after the page
-     * heading in a flat page.
-     */
-    interface CfSectionLandingPage {
-        /**
-          * The cards to show, as a list.
-          * @default []
-         */
-        "cards": LandingCard[];
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The sets of cards, each with a heading and its cards.
-          * @default []
-         */
-        "groups": LandingGroup[];
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The accessible name of the list of cards. Without it, the text `pagesInSection` of the language of the page: "Pages in this section" in English.
-         */
-        "label"?: string;
-        /**
-          * The opening sentence under the title.
-          * @default ''
-         */
-        "lead": string;
     }
     /**
      * A control that picks one value from a list of options, with its label, hint, and error message. It shows the chosen
@@ -8260,51 +7312,6 @@ export namespace Components {
           * The text of the button that opens the list in the narrow range. Without it, the text `inThisSection` of the language of the page: "In this section" in English.
          */
         "toggleLabel"?: string;
-    }
-    /**
-     * The sign-in page sends the user to the identity provider. It is a whole page: the card with the sign-in button sits
-     * in the center of the brand canvas. The title, the label of the button, and the state of the button are attributes.
-     * The intro is the content between the tags. A note about shared computers goes in the `note` slot, and a callout that
-     * gives the reason the user is here (a session that ended, a failed sign-in) goes in the `notice` slot. The links below
-     * the button are the `help` property: [{ label, href }]. The page does not draw the frame itself. Put a banner, the app
-     * header, and the app footer in the `banner`, `header`, and `footer` slots. The title is the `h1` of the
-     * page unless `heading-level` says otherwise.
-     * @fires cf-sign-in - The user selected the sign-in button. The page that holds this tag sets `redirecting` while the
-     * browser goes to the identity provider.
-     */
-    interface CfSignInPage {
-        /**
-          * The text of the button that signs in. Without it, the text `signIn` of the language of the page: "Sign in" in English.
-         */
-        "buttonLabel"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The help links under the button, each with a label and an address.
-          * @default []
-         */
-        "help": SignInHelpLink[];
-        /**
-          * Shows that the reader is being sent to the sign-in service.
-          * @default false
-         */
-        "redirecting": boolean;
-        /**
-          * The message for screen readers while the reader is being sent on. Without it, the text `goingToSignIn` of the language of the page: "Taking you to the sign-in service" in English.
-         */
-        "redirectingText"?: string;
-        /**
-          * The text of the link that skips to the main content. Without it, the text `skipToContent` of the language of the page: "Skip to main content" in English.
-         */
-        "skipLabel"?: string;
     }
     /**
      * A signature block is the place where one or more people sign. Put a `cf-signature-block-signer` in it for each person. The people sign by hand on paper,
@@ -8871,13 +7878,32 @@ export namespace Components {
         "unit": string;
     }
     /**
-     * A stepper shows the steps of a process and where the user is. Each step is a `cf-stepper-step` between the tags. The
-     * `current` attribute is the position of the current step: the steps before it are completed and the steps after it
-     * have not started. A completed step with an `href` is a link back to it, unless `no-links` is set.
+     * A stepper shows the steps of a process and where the user is. Each step is a `cf-stepper-step` between the tags, with its
+     * name in `label`. The `current` attribute is the position of the current step: the steps before it are completed and the
+     * steps after it have not started. The steps run across, or down with `vertical`.
+     * A step may hold content: the fields of a form, text, a table, anything. Then the stepper is a workflow. It shows the
+     * content of the current step, under the steps when they run across and inside the step when they run down, with a
+     * Continue and a Back button. Continue sends `cf-continue`, which the page cancels to stay on the step. A step that holds
+     * a `cf-form` goes on only when that form finds nothing wrong. After the last step the stepper sends `cf-finish` and shows
+     * the `done` slot. A completed step is a way back to it, until the steps are finished. Focus moves to the content of the new step. With `no-actions` the stepper draws no buttons, and the page
+     * moves through the steps by setting `current`.
+     * Without content the stepper only shows the position, for a process whose steps are pages of their own: a completed step
+     * with an `href` is a link back to it.
+     * @fires cf-continue - The user chose Continue. Cancelable: the page checks the step and cancels the event to stay. The detail holds `step`, counted from 1.
+     * @fires cf-step-change - The stepper moved to another step. The detail holds `step`, counted from 1.
+     * @fires cf-finish - The user went on from the last step.
      */
     interface CfStepper {
         /**
-          * The position of the current step, counted from 1.
+          * The text of the button that goes back. Without it, the text `back` of the language of the page: "Back" in English.
+         */
+        "backLabel"?: string;
+        /**
+          * The text of the button that goes to the next step. Without it, the text `continue` of the language of the page: "Continue" in English.
+         */
+        "continueLabel"?: string;
+        /**
+          * The position of the current step, counted from 1. One more than the number of steps means that all are completed.
           * @default 1
          */
         "current": number;
@@ -8887,28 +7913,38 @@ export namespace Components {
          */
         "errorStep": number;
         /**
+          * The text of that button on the last step. Without it, the text `done` of the language of the page: "Done" in English.
+         */
+        "finishLabel"?: string;
+        /**
           * The accessible name of the stepper. Without it, the text `progress` of the language of the page: "Progress" in English.
          */
         "label"?: string;
         /**
-          * Leaves out the links of the completed steps.
+          * Draws no Continue and Back buttons. The page moves through the steps by setting `current`.
+          * @default false
+         */
+        "noActions": boolean;
+        /**
+          * Leaves out the links and buttons of the completed steps.
           * @default false
          */
         "noLinks": boolean;
         /**
-          * Set this array of { label, href } instead of the child tags.
+          * Set this array of { label, href } instead of the child tags, for steps without content.
           * @default []
          */
         "steps": StepperStep[];
         /**
-          * Draws the steps one under the other.
+          * Draws the steps one under the other, with the content of the current step inside it.
           * @default false
          */
         "vertical": boolean;
     }
     /**
-     * One step of a stepper. The text between the tags is the name of the step. The `href` attribute makes the step a link
-     * when it is completed or has errors. The stepper draws it, so this tag shows nothing by itself.
+     * One step of a `cf-stepper`. `label` is the name of the step. What stands between the tags is the content of the step: a
+     * form, text, a table, anything. The stepper shows the content of the current step. A step without content only names a
+     * place in the process, and its `href` makes it a link when it is completed or has errors.
      */
     interface CfStepperStep {
         /**
@@ -8916,6 +7952,11 @@ export namespace Components {
           * @default ''
          */
         "href": string;
+        /**
+          * The name of the step.
+          * @default ''
+         */
+        "label": string;
     }
     /**
      * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
@@ -10089,10 +9130,6 @@ export interface CfAlluvialChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfAlluvialChartElement;
 }
-export interface CfAppHeaderCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfAppHeaderElement;
-}
 export interface CfAreaChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfAreaChartElement;
@@ -10149,10 +9186,6 @@ export interface CfComboboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfComboboxElement;
 }
-export interface CfCommandPaletteCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfCommandPaletteElement;
-}
 export interface CfConfirmationDialogCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfConfirmationDialogElement;
@@ -10160,10 +9193,6 @@ export interface CfConfirmationDialogCustomEvent<T> extends CustomEvent<T> {
 export interface CfContextMenuCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfContextMenuElement;
-}
-export interface CfCreateResourceFlowCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfCreateResourceFlowElement;
 }
 export interface CfDataTableCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -10212,10 +9241,6 @@ export interface CfGanttChartCustomEvent<T> extends CustomEvent<T> {
 export interface CfGaugeCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfGaugeElement;
-}
-export interface CfGlobalSearchCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfGlobalSearchElement;
 }
 export interface CfHeatmapCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -10281,10 +9306,6 @@ export interface CfModalDialogCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfModalDialogElement;
 }
-export interface CfMultiStepFormCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfMultiStepFormElement;
-}
 export interface CfMultiselectCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfMultiselectElement;
@@ -10304,6 +9325,10 @@ export interface CfPieChartCustomEvent<T> extends CustomEvent<T> {
 export interface CfPopoverCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfPopoverElement;
+}
+export interface CfPrimaryNavigationCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfPrimaryNavigationElement;
 }
 export interface CfProportionBarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -10341,17 +9366,9 @@ export interface CfSearchInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfSearchInputElement;
 }
-export interface CfSearchResultsPageCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfSearchResultsPageElement;
-}
 export interface CfSideNavigationCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfSideNavigationElement;
-}
-export interface CfSignInPageCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfSignInPageElement;
 }
 export interface CfSplitPanelScreenCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -10364,6 +9381,10 @@ export interface CfSplitterCustomEvent<T> extends CustomEvent<T> {
 export interface CfStatusStripCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfStatusStripElement;
+}
+export interface CfStepperCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfStepperElement;
 }
 export interface CfTabsCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -10425,16 +9446,6 @@ declare global {
         prototype: HTMLCfAccordionItemElement;
         new (): HTMLCfAccordionItemElement;
     };
-    /**
-     * One entry in the history of a `cf-detail-panel`. It draws nothing itself: the panel draws it as a list item. The
-     * `time` is when it happened, and the content between the tags says what happened. List the newest entry first.
-     */
-    interface HTMLCfActivityItemElement extends Components.CfActivityItem, HTMLStencilElement {
-    }
-    var HTMLCfActivityItemElement: {
-        prototype: HTMLCfActivityItemElement;
-        new (): HTMLCfActivityItemElement;
-    };
     interface HTMLCfAlertBannerElementEventMap {
         "cf-close": { reason: 'close-button' };
     }
@@ -10486,42 +9497,11 @@ declare global {
         new (): HTMLCfAlluvialChartElement;
     };
     /**
-     * The bottom of an application: the brand band, columns of links, the site identifier with the standard
-     * links, and a copyright line.
-     */
-    interface HTMLCfAppFooterElement extends Components.CfAppFooter, HTMLStencilElement {
-    }
-    var HTMLCfAppFooterElement: {
-        prototype: HTMLCfAppFooterElement;
-        new (): HTMLCfAppFooterElement;
-    };
-    interface HTMLCfAppHeaderElementEventMap {
-        "cf-toggle": { open: boolean };
-    }
-    /**
-     * The top of an application: the brand band, the account and service name, navigation, search, and actions.
-     * Below the wide range the navigation opens from a menu button as a full-width panel under the bar.
-     * @fires cf-toggle - When the navigation panel opens or closes. The detail holds `open`.
-     */
-    interface HTMLCfAppHeaderElement extends Components.CfAppHeader, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfAppHeaderElementEventMap>(type: K, listener: (this: HTMLCfAppHeaderElement, ev: CfAppHeaderCustomEvent<HTMLCfAppHeaderElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfAppHeaderElementEventMap>(type: K, listener: (this: HTMLCfAppHeaderElement, ev: CfAppHeaderCustomEvent<HTMLCfAppHeaderElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfAppHeaderElement: {
-        prototype: HTMLCfAppHeaderElement;
-        new (): HTMLCfAppHeaderElement;
-    };
-    /**
-     * The app shell is the frame of an application screen: the skip link, a banner, the app header, the side
-     * navigation, the main region, a supporting pane, and the footer. Each region is a named slot that holds one tag
-     * (`cf-app-header`, `cf-side-navigation`, `cf-app-footer`, and for the banner the tag of a banner). The content between the tags is the
-     * main region, normally a `cf-page-header` and then the content of the screen. A region with nothing in it is not drawn.
+     * The app shell is the frame of an application screen: the skip link, a banner, the header region, the side
+     * navigation, the main region, a supporting pane, and the footer region. Each region is a named slot. The header and the
+     * footer hold what the application puts there, normally a `header` and a `footer` element with a band and a container. The content
+     * between the tags is the main region, normally the title of the screen and then its content. A region with nothing in it is not drawn.
+     * The header stays at the top of the window while the page moves, unless `header` is `static`.
      * The shell draws the skip link and sends focus to the main region when it is used.
      */
     interface HTMLCfAppShellElement extends Components.CfAppShell, HTMLStencilElement {
@@ -10894,27 +9874,6 @@ declare global {
         new (): HTMLCfChartLayoutElement;
     };
     /**
-     * A chart page shows several charts of one subject under shared filters. The eyebrow, the title, and the lead text
-     * are attributes. The filters are the content of the `filters` slot, normally two or three `cf-select` tags. The
-     * `statement` says which period and scope the charts show, and the page announces it when it changes. The charts are
-     * `cf-chart-page-item` tags between the tags, each holding a `cf-card` with one `cf-chart-layout`.
-     */
-    interface HTMLCfChartPageElement extends Components.CfChartPage, HTMLStencilElement {
-    }
-    var HTMLCfChartPageElement: {
-        prototype: HTMLCfChartPageElement;
-        new (): HTMLCfChartPageElement;
-    };
-    /**
-     * One chart of a chart page. It holds a `cf-card` with one `cf-chart-layout`. With `wide`, the chart spans every column from the wide range up.
-     */
-    interface HTMLCfChartPageItemElement extends Components.CfChartPageItem, HTMLStencilElement {
-    }
-    var HTMLCfChartPageItemElement: {
-        prototype: HTMLCfChartPageItemElement;
-        new (): HTMLCfChartPageItemElement;
-    };
-    /**
      * The messages of a conversation, oldest first: `cf-chat-message` elements between the tags. It stays at the newest message as
      * messages arrive and grow, until the user scrolls up. Then a button says that there are new ones. A screen reader reads
      * each new message once. Messages of one person that follow each other show the name and the picture once.
@@ -11108,13 +10067,16 @@ declare global {
      * An editable combobox with a list of suggestions. The user types, the list narrows to the matching options, and the
      * user chooses one. The control submits the value of the chosen option. Follows the Editable Combobox With List
      * Autocomplete pattern of the WAI-ARIA Authoring Practices.
-     * `options` is a list of `{ value, label, hint, group, disabled }`. `filter` is an optional function that takes the
+     * `options` is a list of `{ value, label, hint, group, disabled, icon, keywords }`: `icon` stands before the label, and `keywords` are words that
+     * find the option and are not shown. `filter` is an optional function that takes the
      * typed text and returns the options, or a Promise of them, for a list that lives on a server. While the Promise is
      * pending the list shows a loading message. When the function throws or the Promise rejects, the popup shows
      * `filter-error-text` and no list, the status region announces it, the element fires `cf-filter-error`, and the error is
      * written to the console. The next key tries again. A value that is not in `options` shows `value-label` until the user chooses another.
      * With `allow-custom` the user may also keep the typed text as the value. The list then ends with a choice that takes the text as it
      * stands, and leaving the field takes it too. Text that names an option always chooses that option.
+     * With `auto-highlight="false"` no option is active while a person types. Together with `allow-custom` this makes a search field with
+     * suggestions: Enter sends the typed text, and an arrow key goes into the suggestions.
      * @fires input - When the chosen option changes.
      * @fires change - When the user chooses an option, or clears the field.
      * @fires cf-filter-error - When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
@@ -11132,31 +10094,6 @@ declare global {
     var HTMLCfComboboxElement: {
         prototype: HTMLCfComboboxElement;
         new (): HTMLCfComboboxElement;
-    };
-    interface HTMLCfCommandPaletteElementEventMap {
-        "cf-select": { value: string };
-        "cf-close": { reason: string };
-    }
-    /**
-     * A window that finds a command or a page by a few typed letters and runs it, without leaving the keyboard. Follows the Combobox pattern of the WAI-ARIA
-     * Authoring Practices.
-     * Each command is `{ label, value, group, icon, description, keywords, href }`.
-     * @fires cf-select - The user chose a command. Cancelable. `detail.value` is its `value`, or its `label` when it has no value. Unless canceled, the page goes to its `href`.
-     * @fires cf-close - The palette has closed. `detail.reason` is `select`, `escape`, `close-button`, `backdrop`, `hotkey`, or `method`.
-     */
-    interface HTMLCfCommandPaletteElement extends Components.CfCommandPalette, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfCommandPaletteElementEventMap>(type: K, listener: (this: HTMLCfCommandPaletteElement, ev: CfCommandPaletteCustomEvent<HTMLCfCommandPaletteElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfCommandPaletteElementEventMap>(type: K, listener: (this: HTMLCfCommandPaletteElement, ev: CfCommandPaletteCustomEvent<HTMLCfCommandPaletteElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfCommandPaletteElement: {
-        prototype: HTMLCfCommandPaletteElement;
-        new (): HTMLCfCommandPaletteElement;
     };
     /**
      * A confidence indicator shows how much to trust an estimate, as 3 segments and a word. The `level` attribute is
@@ -11233,41 +10170,6 @@ declare global {
     var HTMLCfContextMenuElement: {
         prototype: HTMLCfContextMenuElement;
         new (): HTMLCfContextMenuElement;
-    };
-    interface HTMLCfCreateResourceFlowElementEventMap {
-        "cf-open": void;
-        "cf-close": void;
-        "cf-cancel": void;
-        "cf-submit": void;
-    }
-    /**
-     * A create resource flow takes the reader from the primary button of a list, through a form, to the new item in the
-     * list. The list is the content between the tags, normally a `cf-data-table`. The tag draws the page header with the
-     * create button, the count line, and the form. The form opens in a modal dialog (`form="modal"`, for 3 fields or fewer)
-     * or in its own page that replaces the list (`form="page"`). The element owns which of the two views shows, opens and
-     * closes the form, moves focus to the form and back to the create button, and tells the page what the reader did. The
-     * fields are the content of the `fields` slot. The page checks the answers when `cf-submit` fires, sets the errors on
-     * its fields and in the `errors` slot, and on success updates the list and calls `close()`.
-     * @fires cf-open - The form opened, because the reader pressed the create button or the page called `open()`.
-     * @fires cf-close - The form closed, because the reader cancelled or the page called `close()`.
-     * @fires cf-cancel - The reader pressed Cancel, the close button of the modal, Escape, or the list level of the
-     * breadcrumb. Cancelable. Cancel it to keep the form open, for example to ask "Discard this service account?", and
-     * call `close()` when the reader agrees.
-     * @fires cf-submit - The reader pressed the create button or pressed Enter in a field. The page reads its fields.
-     */
-    interface HTMLCfCreateResourceFlowElement extends Components.CfCreateResourceFlow, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfCreateResourceFlowElementEventMap>(type: K, listener: (this: HTMLCfCreateResourceFlowElement, ev: CfCreateResourceFlowCustomEvent<HTMLCfCreateResourceFlowElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfCreateResourceFlowElementEventMap>(type: K, listener: (this: HTMLCfCreateResourceFlowElement, ev: CfCreateResourceFlowCustomEvent<HTMLCfCreateResourceFlowElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfCreateResourceFlowElement: {
-        prototype: HTMLCfCreateResourceFlowElement;
-        new (): HTMLCfCreateResourceFlowElement;
     };
     interface HTMLCfDataTableElementEventMap {
         "cf-selection-change": {
@@ -11353,31 +10255,6 @@ declare global {
     var HTMLCfDeltaIndicatorElement: {
         prototype: HTMLCfDeltaIndicatorElement;
         new (): HTMLCfDeltaIndicatorElement;
-    };
-    /**
-     * A detail page shows 1 record in full: a breadcrumb, a header with the name of the record, its status, and its
-     * actions, a line of key facts, and the sections of the record in tabs. The eyebrow, the title, and the status are
-     * attributes. The breadcrumb, the actions, the key facts, and the message about an action are the content of the slots.
-     * The sections are a `cf-tabs` between the tags, with a `cf-tabs-panel` for each tab. The page keeps `tab` equal to the
-     * selected tab, so a link on the page can open another tab by setting `tab`. A region with nothing in it is not drawn.
-     * @fires cf-tab-change - The reader chose a tab. It comes from the `cf-tabs`. The detail holds `index`, the number of the tab.
-     */
-    interface HTMLCfDetailPageElement extends Components.CfDetailPage, HTMLStencilElement {
-    }
-    var HTMLCfDetailPageElement: {
-        prototype: HTMLCfDetailPageElement;
-        new (): HTMLCfDetailPageElement;
-    };
-    /**
-     * One section of a record: a bordered panel with a title, the content between the tags, and, when `cf-activity-item`
-     * tags are inside, the history of the record as a list. A link to a longer view, such as "View all activity", goes in the
-     * `link` slot beside the title. Put the panels in a `cf-tabs-panel` of a `cf-detail-page`.
-     */
-    interface HTMLCfDetailPanelElement extends Components.CfDetailPanel, HTMLStencilElement {
-    }
-    var HTMLCfDetailPanelElement: {
-        prototype: HTMLCfDetailPanelElement;
-        new (): HTMLCfDetailPanelElement;
     };
     /**
      * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
@@ -11605,29 +10482,6 @@ declare global {
         new (): HTMLCfEmptyStateElement;
     };
     /**
-     * An error page tells the user what went wrong at the level of a whole page and where to go next. The code, the title,
-     * the reference code, and the time are attributes. The explanation is the content between the tags. The button and the
-     * link that lead on are the content of the `actions` slot. The help block is drawn from `help-heading`, `help-text`,
-     * and the `cf-error-page-help-item` tags between the tags. The title is the `h1` of the page unless `heading-level`
-     * says otherwise. The page does not draw the frame of the portal. Put it in a `cf-app-shell`.
-     */
-    interface HTMLCfErrorPageElement extends Components.CfErrorPage, HTMLStencilElement {
-    }
-    var HTMLCfErrorPageElement: {
-        prototype: HTMLCfErrorPageElement;
-        new (): HTMLCfErrorPageElement;
-    };
-    /**
-     * One way to get help on a `cf-error-page`. It draws nothing itself: the page draws it as a list item, with its icon
-     * and its content. The content is text or a link.
-     */
-    interface HTMLCfErrorPageHelpItemElement extends Components.CfErrorPageHelpItem, HTMLStencilElement {
-    }
-    var HTMLCfErrorPageHelpItemElement: {
-        prototype: HTMLCfErrorPageHelpItemElement;
-        new (): HTMLCfErrorPageHelpItemElement;
-    };
-    /**
      * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
      * error are attributes. The fields are the content between the tags. A native `fieldset` in a shadow root does not
      * group the controls that a page puts between the tags, so this element is a group named by the legend, and the
@@ -11792,31 +10646,6 @@ declare global {
         prototype: HTMLCfFormLayoutElement;
         new (): HTMLCfFormLayoutElement;
     };
-    /**
-     * A form page is the layout of a page that holds one form or one step of a form: a navigation line, a message,
-     * the heading group (eyebrow, progress, heading, and lead), the fields, the actions, and an optional aside. The eyebrow,
-     * heading, and lead are attributes. The fields are the content between the tags. The `form` element is the page's own:
-     * put the tag inside `<form novalidate>`, and the fields and the submit button between the tags join that form, so the
-     * browser submits it and the page validates on its `submit` event. Put the form in the main region of the page, for
-     * example inside a `cf-app-shell`.
-     */
-    interface HTMLCfFormPageElement extends Components.CfFormPage, HTMLStencilElement {
-    }
-    var HTMLCfFormPageElement: {
-        prototype: HTMLCfFormPageElement;
-        new (): HTMLCfFormPageElement;
-    };
-    /**
-     * One step of a `cf-multi-step-form`. It holds the fields of the step between the tags and draws nothing itself: the form
-     * draws the current step. A step asks 1 question or a few related questions, at most 5 fields. The `heading` is the
-     * question or the short noun phrase that names the step.
-     */
-    interface HTMLCfFormStepElement extends Components.CfFormStep, HTMLStencilElement {
-    }
-    var HTMLCfFormStepElement: {
-        prototype: HTMLCfFormStepElement;
-        new (): HTMLCfFormStepElement;
-    };
     interface HTMLCfFunnelChartElementEventMap {
         "cf-point-focus": FunnelPointFocus;
     }
@@ -11894,37 +10723,6 @@ declare global {
         prototype: HTMLCfGaugeElement;
         new (): HTMLCfGaugeElement;
     };
-    interface HTMLCfGlobalSearchElementEventMap {
-        "cf-search-input": { query: string };
-        "cf-search-select": {
-    label: string;
-    type: string;
-    href: string;
-  };
-        "cf-search": { query: string };
-    }
-    /**
-     * The search field of the app header. It suggests results grouped by type and sends the full query to a results page.
-     * It follows the Combobox with Listbox Popup pattern of the WAI-ARIA Authoring Practices.
-     * `suggestions` is an array of `{ label, type, href, description }`.
-     * @fires cf-search-input - The query changed. `detail.query` is the text.
-     * @fires cf-search-select - The user chose a suggestion. Cancelable. `detail` is `{ label, type, href }`. Unless canceled, the page goes to `href`.
-     * @fires cf-search - The user sent the query. Cancelable. `detail.query` is the text. Unless canceled, the page goes to `action` with the query.
-     */
-    interface HTMLCfGlobalSearchElement extends Components.CfGlobalSearch, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfGlobalSearchElementEventMap>(type: K, listener: (this: HTMLCfGlobalSearchElement, ev: CfGlobalSearchCustomEvent<HTMLCfGlobalSearchElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfGlobalSearchElementEventMap>(type: K, listener: (this: HTMLCfGlobalSearchElement, ev: CfGlobalSearchCustomEvent<HTMLCfGlobalSearchElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfGlobalSearchElement: {
-        prototype: HTMLCfGlobalSearchElement;
-        new (): HTMLCfGlobalSearchElement;
-    };
     interface HTMLCfHeatmapElementEventMap {
         "cf-point-focus": {
     index: number;
@@ -11981,22 +10779,6 @@ declare global {
     var HTMLCfHistogramElement: {
         prototype: HTMLCfHistogramElement;
         new (): HTMLCfHistogramElement;
-    };
-    /**
-     * A home page is the front door of a service: it names the service, offers the main task, and links to the tasks, the
-     * news, and the help that people come for. The eyebrow, the service name, and the lead are attributes. The content
-     * between the tags is the main task: a `cf-button` and an optional `cf-link`. The alerts, the service status, the
-     * figures, and the help are named slots. The tasks and the news are array properties. A region with no content is not
-     * drawn. The service name is the `h1` of the page, the sections are `h2`, and the tasks and the news are `h3`, counted
-     * from `heading-level`.
-     * `tasks` is `[{ heading, text, href, icon }]`, and each is one card that is one link. `news` is
-     * `[{ heading, text, date, href }]`.
-     */
-    interface HTMLCfHomePageElement extends Components.CfHomePage, HTMLStencilElement {
-    }
-    var HTMLCfHomePageElement: {
-        prototype: HTMLCfHomePageElement;
-        new (): HTMLCfHomePageElement;
     };
     interface HTMLCfHoverCardElementEventMap {
         "cf-open": void;
@@ -12305,19 +11087,6 @@ declare global {
         prototype: HTMLCfListAndDetailItemElement;
         new (): HTMLCfListAndDetailItemElement;
     };
-    /**
-     * A list page shows a set of records the reader can filter, sort, and page through: a page header with the title and the
-     * count, the actions of the page, a row of filters, a live count line, and the results. The eyebrow, the title, and the
-     * total are attributes. The actions, the filters, and the results are the content of the slots. The page changes the
-     * content of the slots when the reader filters: the results are a `cf-data-table`, and the `empty` slot takes the place of
-     * the results when there is nothing to show. A region with nothing in it is not drawn.
-     */
-    interface HTMLCfListPageElement extends Components.CfListPage, HTMLStencilElement {
-    }
-    var HTMLCfListPageElement: {
-        prototype: HTMLCfListPageElement;
-        new (): HTMLCfListPageElement;
-    };
     interface HTMLCfLiveRegionAnnouncerElementEventMap {
         "cf-announce": {
     message: string;
@@ -12546,42 +11315,6 @@ declare global {
         prototype: HTMLCfModalDialogElement;
         new (): HTMLCfModalDialogElement;
     };
-    interface HTMLCfMultiStepFormElementEventMap {
-        "cf-continue": { step: number };
-        "cf-save": { step: number };
-        "cf-step-change": {
-    step: number;
-    view: FormView;
-    returning: boolean;
-  };
-    }
-    /**
-     * A multi-step form splits a long request into short steps with a visible position, a way back, and a final review. The
-     * steps are `cf-form-step` tags between the tags, and each holds the fields of one step. The tag owns the position: it
-     * shows the current step with its Back button, the step indicator, the progress bar, and the Continue button, and it
-     * moves between the steps, the review page, and the saved page. The page keeps the answers and checks them: it listens
-     * for `cf-continue`, shows errors with the `errors` property, and cancels the event to stay on the step. The review page
-     * is the content of the `review` slot: the answers with a link to change each, and the button that submits. To open the
-     * step of an answer from there, the page sets `step`, `returning` and `view`. The `view` says which page shows: `step`,
-     * `review`, `saved`, or `done`.
-     * @fires cf-continue - The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.
-     * @fires cf-save - The reader chose the save button. Cancelable. The detail holds `step`.
-     * @fires cf-step-change - The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
-     */
-    interface HTMLCfMultiStepFormElement extends Components.CfMultiStepForm, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfMultiStepFormElementEventMap>(type: K, listener: (this: HTMLCfMultiStepFormElement, ev: CfMultiStepFormCustomEvent<HTMLCfMultiStepFormElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfMultiStepFormElementEventMap>(type: K, listener: (this: HTMLCfMultiStepFormElement, ev: CfMultiStepFormCustomEvent<HTMLCfMultiStepFormElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfMultiStepFormElement: {
-        prototype: HTMLCfMultiStepFormElement;
-        new (): HTMLCfMultiStepFormElement;
-    };
     interface HTMLCfMultiselectElementEventMap {
         "cf-filter-error": {
     text: string;
@@ -12682,42 +11415,6 @@ declare global {
     var HTMLCfOrderedListElement: {
         prototype: HTMLCfOrderedListElement;
         new (): HTMLCfOrderedListElement;
-    };
-    /**
-     * A page footer block ends a read-only page: columns of links on a subtle surface, the site identifier, and a
-     * legal line. The columns are the `groups` property, an array of `{ heading, links: [{ label, href }] }`, and each
-     * group is a navigation named by its heading. The account name feeds the standard site identifier. A consumer that
-     * needs a different identifier puts one in the `identifier` slot. The legal line is the `legal` attribute, or rich
-     * content in the `legal` slot. It is not drawn when both are empty.
-     */
-    interface HTMLCfPageFooterBlockElement extends Components.CfPageFooterBlock, HTMLStencilElement {
-    }
-    var HTMLCfPageFooterBlockElement: {
-        prototype: HTMLCfPageFooterBlockElement;
-        new (): HTMLCfPageFooterBlockElement;
-    };
-    /**
-     * The header of a screen: an optional eyebrow, the page title, optional lead text, and the actions of the page. The
-     * eyebrow, title, and lead are attributes. The actions are the content of the `actions` slot. The title is the `h1`
-     * of the page unless `heading-level` says otherwise.
-     */
-    interface HTMLCfPageHeaderElement extends Components.CfPageHeader, HTMLStencilElement {
-    }
-    var HTMLCfPageHeaderElement: {
-        prototype: HTMLCfPageHeaderElement;
-        new (): HTMLCfPageHeaderElement;
-    };
-    /**
-     * A page header block starts a read-only page: the thin brand band, then a bar with the site name, the
-     * account name, and optional navigation links. The names are attributes. The links are the `links` property, an
-     * array of `{ label, href }`, or the `a` elements between the tags. The `current` attribute names the link for the
-     * current page. The navigation is not drawn when there are no links.
-     */
-    interface HTMLCfPageHeaderBlockElement extends Components.CfPageHeaderBlock, HTMLStencilElement {
-    }
-    var HTMLCfPageHeaderBlockElement: {
-        prototype: HTMLCfPageHeaderBlockElement;
-        new (): HTMLCfPageHeaderBlockElement;
     };
     interface HTMLCfPaginationElementEventMap {
         "cf-page-change": { page: number };
@@ -12841,14 +11538,27 @@ declare global {
         prototype: HTMLCfPreviousAndNextPagerElement;
         new (): HTMLCfPreviousAndNextPagerElement;
     };
+    interface HTMLCfPrimaryNavigationElementEventMap {
+        "cf-toggle": { open: boolean };
+    }
     /**
      * The main sections of an application. It is a horizontal row at the wide range and a vertical list below it. It
      * responds to the width of the nearest container, so inside an app header it follows the header. An entry with
      * `children` is a group: a button that opens a panel of links, below the button in the row and in place in the list.
      * It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices. With `overflow="more"` the entries
-     * that do not fit in the row move into a group of their own at its end.
+     * that do not fit in the row move into a group of their own at its end. With `collapsible` the list below the wide range
+     * waits behind a menu button: Escape, a press outside, focus that leaves, and a chosen link close it again.
+     * @fires cf-toggle - When the list behind the menu button opens or closes. The detail holds `open`.
      */
     interface HTMLCfPrimaryNavigationElement extends Components.CfPrimaryNavigation, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfPrimaryNavigationElementEventMap>(type: K, listener: (this: HTMLCfPrimaryNavigationElement, ev: CfPrimaryNavigationCustomEvent<HTMLCfPrimaryNavigationElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfPrimaryNavigationElementEventMap>(type: K, listener: (this: HTMLCfPrimaryNavigationElement, ev: CfPrimaryNavigationCustomEvent<HTMLCfPrimaryNavigationElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfPrimaryNavigationElement: {
         prototype: HTMLCfPrimaryNavigationElement;
@@ -13175,46 +11885,6 @@ declare global {
         new (): HTMLCfSearchInputElement;
     };
     /**
-     * One result of a `cf-search-results-page`. It draws nothing itself: the page draws it as a list item, with its type
-     * as a tag, its title as a link, its path, and its snippet. The page marks the words of its query in the title and the
-     * snippet.
-     */
-    interface HTMLCfSearchResultElement extends Components.CfSearchResult, HTMLStencilElement {
-    }
-    var HTMLCfSearchResultElement: {
-        prototype: HTMLCfSearchResultElement;
-        new (): HTMLCfSearchResultElement;
-    };
-    interface HTMLCfSearchResultsPageElementEventMap {
-        "cf-search": { query: string };
-        "cf-filter": { type: string };
-    }
-    /**
-     * The search results page shows the content that matches a query as a list of titled links with snippets, and lets the
-     * reader narrow the list by type. The eyebrow, the title, the label of the search field, the count line, and the
-     * selected type are attributes. The results are `cf-search-result` tags between the tags. The page owns the text in the
-     * search field and the type filter, and tells the page that holds it what the reader did with events. It marks the
-     * words of `query` in each title and snippet. The `types` property lists the filter options: [{ value, label }]. The
-     * filter is a select below the wide range and a radio group from it. The count is a polite status region. The title is
-     * the `h1` of the page unless `heading-level` says otherwise, and each result title is one level below it.
-     * @fires cf-search - The reader submitted the search field, with the button or with Enter. `detail.query` is the text.
-     * @fires cf-filter - The reader chose a type. `detail.type` is its value.
-     */
-    interface HTMLCfSearchResultsPageElement extends Components.CfSearchResultsPage, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfSearchResultsPageElementEventMap>(type: K, listener: (this: HTMLCfSearchResultsPageElement, ev: CfSearchResultsPageCustomEvent<HTMLCfSearchResultsPageElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfSearchResultsPageElementEventMap>(type: K, listener: (this: HTMLCfSearchResultsPageElement, ev: CfSearchResultsPageCustomEvent<HTMLCfSearchResultsPageElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfSearchResultsPageElement: {
-        prototype: HTMLCfSearchResultsPageElement;
-        new (): HTMLCfSearchResultsPageElement;
-    };
-    /**
      * A section is a heading with any content below it. Sections lie in sections, and they number themselves over the whole page: 1, 1.1, 1.2, 2. A section that
      * is added, moved or removed changes the numbers of the others, of the links to them (`cf-link` with `section-text`) and of the `cf-table-of-contents`.
      * The heading is a real heading element, one level below the heading of the section around it. A section without an `id` takes one from its heading.
@@ -13225,43 +11895,6 @@ declare global {
     var HTMLCfSectionElement: {
         prototype: HTMLCfSectionElement;
         new (): HTMLCfSectionElement;
-    };
-    /**
-     * One page of the section, as a card of a `cf-section-landing-page`. It draws nothing itself: the page draws it. The
-     * `heading` is the title of the linked page, the `href` is its address, the `description` is one sentence about it,
-     * and the `meta` is the line at the bottom, such as the number of pages inside.
-     */
-    interface HTMLCfSectionLandingCardElement extends Components.CfSectionLandingCard, HTMLStencilElement {
-    }
-    var HTMLCfSectionLandingCardElement: {
-        prototype: HTMLCfSectionLandingCardElement;
-        new (): HTMLCfSectionLandingCardElement;
-    };
-    /**
-     * A set of cards under one heading, inside a `cf-section-landing-page`. The cards are `cf-section-landing-card` tags
-     * between the tags. It draws nothing itself: the page draws the group.
-     */
-    interface HTMLCfSectionLandingGroupElement extends Components.CfSectionLandingGroup, HTMLStencilElement {
-    }
-    var HTMLCfSectionLandingGroupElement: {
-        prototype: HTMLCfSectionLandingGroupElement;
-        new (): HTMLCfSectionLandingGroupElement;
-    };
-    /**
-     * A section landing page introduces one section of a service and links to each of its pages from a grid of cards. The
-     * eyebrow, the section name, and the intro are attributes. The pages are `cf-section-landing-card` tags between the
-     * tags. For a section of 7 to 12 pages, put the cards inside `cf-section-landing-group` tags, one for each set. The
-     * cards and the groups can also be set with the `cards` property, `[{ heading, href, meta, description }]`, or the
-     * `groups` property, `[{ heading, cards }]`. The breadcrumb and the closing sentence are named slots. The `label`
-     * names the list of cards of a flat page for assistive technology. A region with no content is not drawn. The section name is the `h1` of the page, counted from `heading-level`. A group heading is the
-     * next level. A card title is the level after the group heading in a grouped page, and the next level after the page
-     * heading in a flat page.
-     */
-    interface HTMLCfSectionLandingPageElement extends Components.CfSectionLandingPage, HTMLStencilElement {
-    }
-    var HTMLCfSectionLandingPageElement: {
-        prototype: HTMLCfSectionLandingPageElement;
-        new (): HTMLCfSectionLandingPageElement;
     };
     /**
      * A control that picks one value from a list of options, with its label, hint, and error message. It shows the chosen
@@ -13315,34 +11948,6 @@ declare global {
     var HTMLCfSideNavigationElement: {
         prototype: HTMLCfSideNavigationElement;
         new (): HTMLCfSideNavigationElement;
-    };
-    interface HTMLCfSignInPageElementEventMap {
-        "cf-sign-in": void;
-    }
-    /**
-     * The sign-in page sends the user to the identity provider. It is a whole page: the card with the sign-in button sits
-     * in the center of the brand canvas. The title, the label of the button, and the state of the button are attributes.
-     * The intro is the content between the tags. A note about shared computers goes in the `note` slot, and a callout that
-     * gives the reason the user is here (a session that ended, a failed sign-in) goes in the `notice` slot. The links below
-     * the button are the `help` property: [{ label, href }]. The page does not draw the frame itself. Put a banner, the app
-     * header, and the app footer in the `banner`, `header`, and `footer` slots. The title is the `h1` of the
-     * page unless `heading-level` says otherwise.
-     * @fires cf-sign-in - The user selected the sign-in button. The page that holds this tag sets `redirecting` while the
-     * browser goes to the identity provider.
-     */
-    interface HTMLCfSignInPageElement extends Components.CfSignInPage, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfSignInPageElementEventMap>(type: K, listener: (this: HTMLCfSignInPageElement, ev: CfSignInPageCustomEvent<HTMLCfSignInPageElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfSignInPageElementEventMap>(type: K, listener: (this: HTMLCfSignInPageElement, ev: CfSignInPageCustomEvent<HTMLCfSignInPageElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfSignInPageElement: {
-        prototype: HTMLCfSignInPageElement;
-        new (): HTMLCfSignInPageElement;
     };
     /**
      * A signature block is the place where one or more people sign. Put a `cf-signature-block-signer` in it for each person. The people sign by hand on paper,
@@ -13521,20 +12126,45 @@ declare global {
         prototype: HTMLCfStatusStripElement;
         new (): HTMLCfStatusStripElement;
     };
+    interface HTMLCfStepperElementEventMap {
+        "cf-continue": { step: number };
+        "cf-step-change": { step: number };
+        "cf-finish": void;
+    }
     /**
-     * A stepper shows the steps of a process and where the user is. Each step is a `cf-stepper-step` between the tags. The
-     * `current` attribute is the position of the current step: the steps before it are completed and the steps after it
-     * have not started. A completed step with an `href` is a link back to it, unless `no-links` is set.
+     * A stepper shows the steps of a process and where the user is. Each step is a `cf-stepper-step` between the tags, with its
+     * name in `label`. The `current` attribute is the position of the current step: the steps before it are completed and the
+     * steps after it have not started. The steps run across, or down with `vertical`.
+     * A step may hold content: the fields of a form, text, a table, anything. Then the stepper is a workflow. It shows the
+     * content of the current step, under the steps when they run across and inside the step when they run down, with a
+     * Continue and a Back button. Continue sends `cf-continue`, which the page cancels to stay on the step. A step that holds
+     * a `cf-form` goes on only when that form finds nothing wrong. After the last step the stepper sends `cf-finish` and shows
+     * the `done` slot. A completed step is a way back to it, until the steps are finished. Focus moves to the content of the new step. With `no-actions` the stepper draws no buttons, and the page
+     * moves through the steps by setting `current`.
+     * Without content the stepper only shows the position, for a process whose steps are pages of their own: a completed step
+     * with an `href` is a link back to it.
+     * @fires cf-continue - The user chose Continue. Cancelable: the page checks the step and cancels the event to stay. The detail holds `step`, counted from 1.
+     * @fires cf-step-change - The stepper moved to another step. The detail holds `step`, counted from 1.
+     * @fires cf-finish - The user went on from the last step.
      */
     interface HTMLCfStepperElement extends Components.CfStepper, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfStepperElementEventMap>(type: K, listener: (this: HTMLCfStepperElement, ev: CfStepperCustomEvent<HTMLCfStepperElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfStepperElementEventMap>(type: K, listener: (this: HTMLCfStepperElement, ev: CfStepperCustomEvent<HTMLCfStepperElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfStepperElement: {
         prototype: HTMLCfStepperElement;
         new (): HTMLCfStepperElement;
     };
     /**
-     * One step of a stepper. The text between the tags is the name of the step. The `href` attribute makes the step a link
-     * when it is completed or has errors. The stepper draws it, so this tag shows nothing by itself.
+     * One step of a `cf-stepper`. `label` is the name of the step. What stands between the tags is the content of the step: a
+     * form, text, a table, anything. The stepper shows the content of the current step. A step without content only names a
+     * place in the process, and its `href` makes it a link when it is completed or has errors.
      */
     interface HTMLCfStepperStepElement extends Components.CfStepperStep, HTMLStencilElement {
     }
@@ -13892,11 +12522,8 @@ declare global {
     interface HTMLElementTagNameMap {
         "cf-accordion": HTMLCfAccordionElement;
         "cf-accordion-item": HTMLCfAccordionItemElement;
-        "cf-activity-item": HTMLCfActivityItemElement;
         "cf-alert-banner": HTMLCfAlertBannerElement;
         "cf-alluvial-chart": HTMLCfAlluvialChartElement;
-        "cf-app-footer": HTMLCfAppFooterElement;
-        "cf-app-header": HTMLCfAppHeaderElement;
         "cf-app-shell": HTMLCfAppShellElement;
         "cf-area-chart": HTMLCfAreaChartElement;
         "cf-aspect-ratio": HTMLCfAspectRatioElement;
@@ -13920,8 +12547,6 @@ declare global {
         "cf-cell-grid": HTMLCfCellGridElement;
         "cf-cell-grid-cell": HTMLCfCellGridCellElement;
         "cf-chart-layout": HTMLCfChartLayoutElement;
-        "cf-chart-page": HTMLCfChartPageElement;
-        "cf-chart-page-item": HTMLCfChartPageItemElement;
         "cf-chat": HTMLCfChatElement;
         "cf-chat-message": HTMLCfChatMessageElement;
         "cf-checkbox": HTMLCfCheckboxElement;
@@ -13933,19 +12558,15 @@ declare global {
         "cf-combo-button": HTMLCfComboButtonElement;
         "cf-combo-chart": HTMLCfComboChartElement;
         "cf-combobox": HTMLCfComboboxElement;
-        "cf-command-palette": HTMLCfCommandPaletteElement;
         "cf-confidence-indicator": HTMLCfConfidenceIndicatorElement;
         "cf-confirmation-dialog": HTMLCfConfirmationDialogElement;
         "cf-connector": HTMLCfConnectorElement;
         "cf-context-menu": HTMLCfContextMenuElement;
-        "cf-create-resource-flow": HTMLCfCreateResourceFlowElement;
         "cf-data-table": HTMLCfDataTableElement;
         "cf-date-picker": HTMLCfDatePickerElement;
         "cf-date-range-picker": HTMLCfDateRangePickerElement;
         "cf-date-time-picker": HTMLCfDateTimePickerElement;
         "cf-delta-indicator": HTMLCfDeltaIndicatorElement;
-        "cf-detail-page": HTMLCfDetailPageElement;
-        "cf-detail-panel": HTMLCfDetailPanelElement;
         "cf-details": HTMLCfDetailsElement;
         "cf-diagram-canvas": HTMLCfDiagramCanvasElement;
         "cf-diagram-group": HTMLCfDiagramGroupElement;
@@ -13957,8 +12578,6 @@ declare global {
         "cf-dropdown-menu": HTMLCfDropdownMenuElement;
         "cf-echart": HTMLCfEchartElement;
         "cf-empty-state": HTMLCfEmptyStateElement;
-        "cf-error-page": HTMLCfErrorPageElement;
-        "cf-error-page-help-item": HTMLCfErrorPageHelpItemElement;
         "cf-fieldset": HTMLCfFieldsetElement;
         "cf-figure-and-caption": HTMLCfFigureAndCaptionElement;
         "cf-file-upload": HTMLCfFileUploadElement;
@@ -13970,15 +12589,11 @@ declare global {
         "cf-form": HTMLCfFormElement;
         "cf-form-field": HTMLCfFormFieldElement;
         "cf-form-layout": HTMLCfFormLayoutElement;
-        "cf-form-page": HTMLCfFormPageElement;
-        "cf-form-step": HTMLCfFormStepElement;
         "cf-funnel-chart": HTMLCfFunnelChartElement;
         "cf-gantt-chart": HTMLCfGanttChartElement;
         "cf-gauge": HTMLCfGaugeElement;
-        "cf-global-search": HTMLCfGlobalSearchElement;
         "cf-heatmap": HTMLCfHeatmapElement;
         "cf-histogram": HTMLCfHistogramElement;
-        "cf-home-page": HTMLCfHomePageElement;
         "cf-hover-card": HTMLCfHoverCardElement;
         "cf-image": HTMLCfImageElement;
         "cf-image-gallery": HTMLCfImageGalleryElement;
@@ -13996,7 +12611,6 @@ declare global {
         "cf-link-list-item": HTMLCfLinkListItemElement;
         "cf-list-and-detail": HTMLCfListAndDetailElement;
         "cf-list-and-detail-item": HTMLCfListAndDetailItemElement;
-        "cf-list-page": HTMLCfListPageElement;
         "cf-live-region-announcer": HTMLCfLiveRegionAnnouncerElement;
         "cf-loading-overlay": HTMLCfLoadingOverlayElement;
         "cf-masonry": HTMLCfMasonryElement;
@@ -14009,15 +12623,11 @@ declare global {
         "cf-metric-strip": HTMLCfMetricStripElement;
         "cf-mini-bars": HTMLCfMiniBarsElement;
         "cf-modal-dialog": HTMLCfModalDialogElement;
-        "cf-multi-step-form": HTMLCfMultiStepFormElement;
         "cf-multiselect": HTMLCfMultiselectElement;
         "cf-number-input": HTMLCfNumberInputElement;
         "cf-onboarding-tour": HTMLCfOnboardingTourElement;
         "cf-one-time-code-input": HTMLCfOneTimeCodeInputElement;
         "cf-ordered-list": HTMLCfOrderedListElement;
-        "cf-page-footer-block": HTMLCfPageFooterBlockElement;
-        "cf-page-header": HTMLCfPageHeaderElement;
-        "cf-page-header-block": HTMLCfPageHeaderBlockElement;
         "cf-pagination": HTMLCfPaginationElement;
         "cf-password-input": HTMLCfPasswordInputElement;
         "cf-password-strength": HTMLCfPasswordStrengthElement;
@@ -14044,16 +12654,10 @@ declare global {
         "cf-scatter-plot": HTMLCfScatterPlotElement;
         "cf-scroll-wrapper": HTMLCfScrollWrapperElement;
         "cf-search-input": HTMLCfSearchInputElement;
-        "cf-search-result": HTMLCfSearchResultElement;
-        "cf-search-results-page": HTMLCfSearchResultsPageElement;
         "cf-section": HTMLCfSectionElement;
-        "cf-section-landing-card": HTMLCfSectionLandingCardElement;
-        "cf-section-landing-group": HTMLCfSectionLandingGroupElement;
-        "cf-section-landing-page": HTMLCfSectionLandingPageElement;
         "cf-select": HTMLCfSelectElement;
         "cf-sequence-diagram": HTMLCfSequenceDiagramElement;
         "cf-side-navigation": HTMLCfSideNavigationElement;
-        "cf-sign-in-page": HTMLCfSignInPageElement;
         "cf-signature-block": HTMLCfSignatureBlockElement;
         "cf-signature-block-signer": HTMLCfSignatureBlockSignerElement;
         "cf-skeleton": HTMLCfSkeletonElement;
@@ -14132,17 +12736,6 @@ declare namespace LocalJSX {
           * @default false
          */
         "open"?: boolean;
-    }
-    /**
-     * One entry in the history of a `cf-detail-panel`. It draws nothing itself: the panel draws it as a list item. The
-     * `time` is when it happened, and the content between the tags says what happened. List the newest entry first.
-     */
-    interface CfActivityItem {
-        /**
-          * When the entry happened, as the text to show.
-          * @default ''
-         */
-        "time"?: string;
     }
     /**
      * A message for a whole page or service, full width at the top of the content.
@@ -14247,89 +12840,11 @@ declare namespace LocalJSX {
         "valueLabel"?: string;
     }
     /**
-     * The bottom of an application: the brand band, columns of links, the site identifier with the standard
-     * links, and a copyright line.
-     */
-    interface CfAppFooter {
-        /**
-          * The name of the account.
-          * @default ''
-         */
-        "accountName"?: string;
-        /**
-          * The copyright line.
-          * @default ''
-         */
-        "copyright"?: string;
-        /**
-          * Hides the brand band.
-          * @default false
-         */
-        "hideBrandBand"?: boolean;
-        /**
-          * The standard links in the identifier row, each with an address and a label. Without it, the links to accessibility, privacy, terms and contact, in the language of the page.
-         */
-        "metaLinks"?: FooterLink[];
-        /**
-          * The columns of links, each with a heading.
-          * @default []
-         */
-        "sections"?: FooterSection[];
-        /**
-          * The look of the footer: default or light.
-          * @default 'default'
-         */
-        "variant"?: 'default' | 'light';
-    }
-    /**
-     * The top of an application: the brand band, the account and service name, navigation, search, and actions.
-     * Below the wide range the navigation opens from a menu button as a full-width panel under the bar.
-     * @fires cf-toggle - When the navigation panel opens or closes. The detail holds `open`.
-     */
-    interface CfAppHeader {
-        /**
-          * The name of the account.
-          * @default ''
-         */
-        "accountName"?: string;
-        /**
-          * Hides the brand band along the top edge.
-          * @default false
-         */
-        "hideBrandBand"?: boolean;
-        /**
-          * The address the link opens.
-         */
-        "href"?: string;
-        /**
-          * The accessible name of the menu. Without it, the text `menu` of the language of the page: "Menu" in English.
-         */
-        "menuLabel"?: string;
-        /**
-          * Whether the navigation panel is open.
-          * @default false
-         */
-        "menuOpen"?: boolean;
-        /**
-          * When the navigation panel opens or closes. The detail holds `open`.
-         */
-        "onCf-toggle"?: (event: CfAppHeaderCustomEvent<{ open: boolean }>) => void;
-        /**
-          * The name of the service.
-          * @default ''
-         */
-        "serviceName"?: string;
-        /**
-          * The look of the header: default or light.
-          * @default 'default'
-         */
-        "variant"?: 'default' | 'light';
-    }
-    /**
-     * The app shell is the frame of an application screen: the skip link, a banner, the app header, the side
-     * navigation, the main region, a supporting pane, and the footer. Each region is a named slot that holds one tag
-     * (`cf-app-header`, `cf-side-navigation`, `cf-app-footer`, and for the banner the tag of a banner). The content between the tags is the
-     * main region, normally a `cf-page-header` and then the content of the screen. A region with nothing in it is not drawn.
+     * The app shell is the frame of an application screen: the skip link, a banner, the header region, the side
+     * navigation, the main region, a supporting pane, and the footer region. Each region is a named slot. The header and the
+     * footer hold what the application puts there, normally a `header` and a `footer` element with a band and a container. The content
+     * between the tags is the main region, normally the title of the screen and then its content. A region with nothing in it is not drawn.
+     * The header stays at the top of the window while the page moves, unless `header` is `static`.
      * The shell draws the skip link and sends focus to the main region when it is used.
      */
     interface CfAppShell {
@@ -14338,6 +12853,11 @@ declare namespace LocalJSX {
           * @default 'default'
          */
         "density"?: 'default' | 'compact';
+        /**
+          * Whether the header stays at the top of the window while the page moves (`fixed`), or moves with the page (`static`).
+          * @default 'fixed'
+         */
+        "header"?: 'fixed' | 'static';
         /**
           * The accessible name of the supporting pane. Without it, the text `supportingInformation` of the language of the page: "Supporting information" in English.
          */
@@ -15541,53 +14061,6 @@ declare namespace LocalJSX {
         "takeaway"?: string;
     }
     /**
-     * A chart page shows several charts of one subject under shared filters. The eyebrow, the title, and the lead text
-     * are attributes. The filters are the content of the `filters` slot, normally two or three `cf-select` tags. The
-     * `statement` says which period and scope the charts show, and the page announces it when it changes. The charts are
-     * `cf-chart-page-item` tags between the tags, each holding a `cf-card` with one `cf-chart-layout`.
-     */
-    interface CfChartPage {
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The label of the filter. Without it, the text `filters` of the language of the page: "Filters" in English.
-         */
-        "filterLabel"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The opening sentence under the title.
-          * @default ''
-         */
-        "lead"?: string;
-        /**
-          * The heading under the title that states the period and the scope of the charts.
-          * @default ''
-         */
-        "statement"?: string;
-    }
-    /**
-     * One chart of a chart page. It holds a `cf-card` with one `cf-chart-layout`. With `wide`, the chart spans every column from the wide range up.
-     */
-    interface CfChartPageItem {
-        /**
-          * Lets the chart span every column of the page from the wide range up.
-          * @default false
-         */
-        "wide"?: boolean;
-    }
-    /**
      * The messages of a conversation, oldest first: `cf-chat-message` elements between the tags. It stays at the newest message as
      * messages arrive and grow, until the user scrolls up. Then a button says that there are new ones. A screen reader reads
      * each new message once. Messages of one person that follow each other show the name and the picture once.
@@ -16144,13 +14617,16 @@ declare namespace LocalJSX {
      * An editable combobox with a list of suggestions. The user types, the list narrows to the matching options, and the
      * user chooses one. The control submits the value of the chosen option. Follows the Editable Combobox With List
      * Autocomplete pattern of the WAI-ARIA Authoring Practices.
-     * `options` is a list of `{ value, label, hint, group, disabled }`. `filter` is an optional function that takes the
+     * `options` is a list of `{ value, label, hint, group, disabled, icon, keywords }`: `icon` stands before the label, and `keywords` are words that
+     * find the option and are not shown. `filter` is an optional function that takes the
      * typed text and returns the options, or a Promise of them, for a list that lives on a server. While the Promise is
      * pending the list shows a loading message. When the function throws or the Promise rejects, the popup shows
      * `filter-error-text` and no list, the status region announces it, the element fires `cf-filter-error`, and the error is
      * written to the console. The next key tries again. A value that is not in `options` shows `value-label` until the user chooses another.
      * With `allow-custom` the user may also keep the typed text as the value. The list then ends with a choice that takes the text as it
      * stands, and leaving the field takes it too. Text that names an option always chooses that option.
+     * With `auto-highlight="false"` no option is active while a person types. Together with `allow-custom` this makes a search field with
+     * suggestions: Enter sends the typed text, and an arrow key goes into the suggestions.
      * @fires input - When the chosen option changes.
      * @fires change - When the user chooses an option, or clears the field.
      * @fires cf-filter-error - When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
@@ -16161,6 +14637,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "allowCustom"?: boolean;
+        /**
+          * Whether the first match is active while a person types, so that Enter chooses it. Off, no option is active until an arrow key, and Enter keeps the typed text: for a search field with suggestions.
+          * @default true
+         */
+        "autoHighlight"?: boolean;
         /**
           * Shows a button that clears the field while it holds a value or text.
           * @default false
@@ -16273,50 +14754,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "valueLabel"?: string;
-    }
-    /**
-     * A window that finds a command or a page by a few typed letters and runs it, without leaving the keyboard. Follows the Combobox pattern of the WAI-ARIA
-     * Authoring Practices.
-     * Each command is `{ label, value, group, icon, description, keywords, href }`.
-     * @fires cf-select - The user chose a command. Cancelable. `detail.value` is its `value`, or its `label` when it has no value. Unless canceled, the page goes to its `href`.
-     * @fires cf-close - The palette has closed. `detail.reason` is `select`, `escape`, `close-button`, `backdrop`, `hotkey`, or `method`.
-     */
-    interface CfCommandPalette {
-        /**
-          * The commands to find, as a list.
-          * @default []
-         */
-        "commands"?: PaletteCommand[];
-        /**
-          * A letter that opens and closes the palette together with Ctrl, or Command on a Mac: `k`. Empty means the page opens it.
-          * @default ''
-         */
-        "hotkey"?: string;
-        /**
-          * The accessible name of the window and of its field. Without it, the text `commands` of the language of the page: "Commands" in English.
-         */
-        "label"?: string;
-        /**
-          * The text shown when no command matches. Without it, the text `noCommands` of the language of the page: "No commands found. Try another word." in English.
-         */
-        "noResultsText"?: string;
-        /**
-          * The palette has closed. `detail.reason` is `select`, `escape`, `close-button`, `backdrop`, `hotkey`, or `method`.
-         */
-        "onCf-close"?: (event: CfCommandPaletteCustomEvent<{ reason: string }>) => void;
-        /**
-          * The user chose a command. Cancelable. `detail.value` is its `value`, or its `label` when it has no value. Unless canceled, the page goes to its `href`.
-         */
-        "onCf-select"?: (event: CfCommandPaletteCustomEvent<{ value: string }>) => void;
-        /**
-          * Whether the palette is open.
-          * @default false
-         */
-        "open"?: boolean;
-        /**
-          * Example text shown while the field is empty. Without it, the text `searchCommands` of the language of the page: "Search commands" in English.
-         */
-        "placeholder"?: string;
     }
     /**
      * A confidence indicator shows how much to trust an estimate, as 3 segments and a word. The `level` attribute is
@@ -16475,102 +14912,6 @@ declare namespace LocalJSX {
           * @default false
          */
         "open"?: boolean;
-    }
-    /**
-     * A create resource flow takes the reader from the primary button of a list, through a form, to the new item in the
-     * list. The list is the content between the tags, normally a `cf-data-table`. The tag draws the page header with the
-     * create button, the count line, and the form. The form opens in a modal dialog (`form="modal"`, for 3 fields or fewer)
-     * or in its own page that replaces the list (`form="page"`). The element owns which of the two views shows, opens and
-     * closes the form, moves focus to the form and back to the create button, and tells the page what the reader did. The
-     * fields are the content of the `fields` slot. The page checks the answers when `cf-submit` fires, sets the errors on
-     * its fields and in the `errors` slot, and on success updates the list and calls `close()`.
-     * @fires cf-open - The form opened, because the reader pressed the create button or the page called `open()`.
-     * @fires cf-close - The form closed, because the reader cancelled or the page called `close()`.
-     * @fires cf-cancel - The reader pressed Cancel, the close button of the modal, Escape, or the list level of the
-     * breadcrumb. Cancelable. Cancel it to keep the form open, for example to ask "Discard this service account?", and
-     * call `close()` when the reader agrees.
-     * @fires cf-submit - The reader pressed the create button or pressed Enter in a field. The page reads its fields.
-     */
-    interface CfCreateResourceFlow {
-        /**
-          * Shows the create button of the form in its loading state while the page sends the data.
-          * @default false
-         */
-        "busy"?: boolean;
-        /**
-          * The text of the button that cancels the form. Without it, the text `cancel` of the language of the page: "Cancel" in English.
-         */
-        "cancelLabel"?: string;
-        /**
-          * The text that states how many results there are.
-          * @default ''
-         */
-        "countText"?: string;
-        /**
-          * The text of the button that creates the item, and the title of the form. Without it, the text `create` of the language of the page: "Create" in English.
-         */
-        "createLabel"?: string;
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * Where the form opens: modal or page.
-          * @default 'modal'
-         */
-        "form"?: 'modal' | 'page';
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The opening sentence under the title.
-          * @default ''
-         */
-        "lead"?: string;
-        /**
-          * The name of the list in the breadcrumb of the form page.
-          * @default ''
-         */
-        "listLabel"?: string;
-        /**
-          * The reader pressed Cancel, the close button of the modal, Escape, or the list level of the breadcrumb. Cancelable. Cancel it to keep the form open, for example to ask "Discard this service account?", and call `close()` when the reader agrees.
-         */
-        "onCf-cancel"?: (event: CfCreateResourceFlowCustomEvent<void>) => void;
-        /**
-          * The form closed, because the reader cancelled or the page called `close()`.
-         */
-        "onCf-close"?: (event: CfCreateResourceFlowCustomEvent<void>) => void;
-        /**
-          * The form opened, because the reader pressed the create button or the page called `open()`.
-         */
-        "onCf-open"?: (event: CfCreateResourceFlowCustomEvent<void>) => void;
-        /**
-          * The reader pressed the create button or pressed Enter in a field. The page reads its fields.
-         */
-        "onCf-submit"?: (event: CfCreateResourceFlowCustomEvent<void>) => void;
-        /**
-          * A message announced to screen readers politely, such as "Budget alert created. The list has 4 budget alerts."
-          * @default ''
-         */
-        "status"?: string;
-        /**
-          * The levels of the breadcrumb before the list, each with a text and an address. The list and the form follow.
-          * @default []
-         */
-        "trail"?: BreadcrumbLevel[];
-        /**
-          * The view that is shown: list or form.
-          * @default 'list'
-         */
-        "view"?: 'list' | 'form';
     }
     /**
      * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
@@ -17090,63 +15431,6 @@ declare namespace LocalJSX {
           * @default 'medium'
          */
         "size"?: 'medium' | 'small';
-    }
-    /**
-     * A detail page shows 1 record in full: a breadcrumb, a header with the name of the record, its status, and its
-     * actions, a line of key facts, and the sections of the record in tabs. The eyebrow, the title, and the status are
-     * attributes. The breadcrumb, the actions, the key facts, and the message about an action are the content of the slots.
-     * The sections are a `cf-tabs` between the tags, with a `cf-tabs-panel` for each tab. The page keeps `tab` equal to the
-     * selected tab, so a link on the page can open another tab by setting `tab`. A region with nothing in it is not drawn.
-     * @fires cf-tab-change - The reader chose a tab. It comes from the `cf-tabs`. The detail holds `index`, the number of the tab.
-     */
-    interface CfDetailPage {
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The words of the status beside the title.
-          * @default ''
-         */
-        "status"?: string;
-        /**
-          * The tone of the status: success, warning, error, info, or neutral.
-          * @default 'neutral'
-         */
-        "statusVariant"?: 'success' | 'warning' | 'error' | 'info' | 'neutral';
-        /**
-          * The number of the selected tab, counted from 0.
-          * @default 0
-         */
-        "tab"?: number;
-    }
-    /**
-     * One section of a record: a bordered panel with a title, the content between the tags, and, when `cf-activity-item`
-     * tags are inside, the history of the record as a list. A link to a longer view, such as "View all activity", goes in the
-     * `link` slot beside the title. Put the panels in a `cf-tabs-panel` of a `cf-detail-page`.
-     */
-    interface CfDetailPanel {
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel"?: number;
     }
     /**
      * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
@@ -17739,60 +16023,6 @@ declare namespace LocalJSX {
         "time"?: string;
     }
     /**
-     * An error page tells the user what went wrong at the level of a whole page and where to go next. The code, the title,
-     * the reference code, and the time are attributes. The explanation is the content between the tags. The button and the
-     * link that lead on are the content of the `actions` slot. The help block is drawn from `help-heading`, `help-text`,
-     * and the `cf-error-page-help-item` tags between the tags. The title is the `h1` of the page unless `heading-level`
-     * says otherwise. The page does not draw the frame of the portal. Put it in a `cf-app-shell`.
-     */
-    interface CfErrorPage {
-        /**
-          * A short line above the title, such as "Error 404".
-          * @default ''
-         */
-        "code"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The heading of the help section. Without it, the text `getHelp` of the language of the page: "Get help" in English.
-         */
-        "helpHeading"?: string;
-        /**
-          * The paragraph under the heading of the help section.
-          * @default ''
-         */
-        "helpText"?: string;
-        /**
-          * A reference the reader can quote, such as a request number.
-          * @default ''
-         */
-        "reference"?: string;
-        /**
-          * The time of the failure, as the text to show.
-          * @default ''
-         */
-        "time"?: string;
-    }
-    /**
-     * One way to get help on a `cf-error-page`. It draws nothing itself: the page draws it as a list item, with its icon
-     * and its content. The content is text or a link.
-     */
-    interface CfErrorPageHelpItem {
-        /**
-          * The icon before the content of the item.
-          * @default ''
-         */
-        "iconName"?: string;
-    }
-    /**
      * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
      * error are attributes. The fields are the content between the tags. A native `fieldset` in a shadow root does not
      * group the controls that a page puts between the tags, so this element is a group named by the legend, and the
@@ -18139,52 +16369,6 @@ declare namespace LocalJSX {
         "wrapBelow"?: string;
     }
     /**
-     * A form page is the layout of a page that holds one form or one step of a form: a navigation line, a message,
-     * the heading group (eyebrow, progress, heading, and lead), the fields, the actions, and an optional aside. The eyebrow,
-     * heading, and lead are attributes. The fields are the content between the tags. The `form` element is the page's own:
-     * put the tag inside `<form novalidate>`, and the fields and the submit button between the tags join that form, so the
-     * browser submits it and the page validates on its `submit` event. Put the form in the main region of the page, for
-     * example inside a `cf-app-shell`.
-     */
-    interface CfFormPage {
-        /**
-          * The heading of the side section. Without it, the text `getHelp` of the language of the page: "Get help" in English.
-         */
-        "asideHeading"?: string;
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The opening sentence under the title.
-          * @default ''
-         */
-        "lead"?: string;
-    }
-    /**
-     * One step of a `cf-multi-step-form`. It holds the fields of the step between the tags and draws nothing itself: the form
-     * draws the current step. A step asks 1 question or a few related questions, at most 5 fields. The `heading` is the
-     * question or the short noun phrase that names the step.
-     */
-    interface CfFormStep {
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-    }
-    /**
      * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
      * [{ label, value }], first stage first. Each stage also shows its share of the first stage. A stage without a value has no bar and
      * reads "No data".
@@ -18431,85 +16615,6 @@ declare namespace LocalJSX {
         "value"?: number;
     }
     /**
-     * The search field of the app header. It suggests results grouped by type and sends the full query to a results page.
-     * It follows the Combobox with Listbox Popup pattern of the WAI-ARIA Authoring Practices.
-     * `suggestions` is an array of `{ label, type, href, description }`.
-     * @fires cf-search-input - The query changed. `detail.query` is the text.
-     * @fires cf-search-select - The user chose a suggestion. Cancelable. `detail` is `{ label, type, href }`. Unless canceled, the page goes to `href`.
-     * @fires cf-search - The user sent the query. Cancelable. `detail.query` is the text. Unless canceled, the page goes to `action` with the query.
-     */
-    interface CfGlobalSearch {
-        /**
-          * The address of the results page. The search is sent to it.
-          * @default ''
-         */
-        "action"?: string;
-        /**
-          * Turns the field off.
-          * @default false
-         */
-        "disabled"?: boolean;
-        /**
-          * Narrows the suggestions by the typed text. Off means the application sets the suggestions.
-          * @default true
-         */
-        "filter"?: boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-         */
-        "label"?: string;
-        /**
-          * How many characters must be typed before suggestions show.
-          * @default 2
-         */
-        "minChars"?: number;
-        /**
-          * The name the value is sent under with a form.
-          * @default 'q'
-         */
-        "name"?: string;
-        /**
-          * The user sent the query. Cancelable. `detail.query` is the text. Unless canceled, the page goes to `action` with the query.
-         */
-        "onCf-search"?: (event: CfGlobalSearchCustomEvent<{ query: string }>) => void;
-        /**
-          * The query changed. `detail.query` is the text.
-         */
-        "onCf-search-input"?: (event: CfGlobalSearchCustomEvent<{ query: string }>) => void;
-        /**
-          * The user chose a suggestion. Cancelable. `detail` is `{ label, type, href }`. Unless canceled, the page goes to `href`.
-         */
-        "onCf-search-select"?: (event: CfGlobalSearchCustomEvent<{
-    label: string;
-    type: string;
-    href: string;
-  }>) => void;
-        /**
-          * Whether the list of suggestions is open.
-          * @default false
-         */
-        "open"?: boolean;
-        /**
-          * Example text shown while the field is empty. Without it, the text `searchPlaceholder` of the language of the page: "Projects, budgets" in English.
-         */
-        "placeholder"?: string;
-        /**
-          * Shows the label above the field.
-          * @default false
-         */
-        "showLabel"?: boolean;
-        /**
-          * Suggestions to show, as a list.
-          * @default []
-         */
-        "suggestions"?: SearchSuggestion[];
-        /**
-          * The text typed in the field.
-          * @default ''
-         */
-        "value"?: string;
-    }
-    /**
      * A grid whose cells are tinted by value, such as spend for each account in each month. `rows` and `columns` are
      * [{ key, label, short }]. `data` is [{ row, column, value }] by key; a pair with no item is an empty cell. The color
      * comes from a 9-step sequential scale (`scale`: blue, the scale of the info color, or red). The value shows in a cell when it fits, in the
@@ -18694,84 +16799,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "unit"?: string;
-    }
-    /**
-     * A home page is the front door of a service: it names the service, offers the main task, and links to the tasks, the
-     * news, and the help that people come for. The eyebrow, the service name, and the lead are attributes. The content
-     * between the tags is the main task: a `cf-button` and an optional `cf-link`. The alerts, the service status, the
-     * figures, and the help are named slots. The tasks and the news are array properties. A region with no content is not
-     * drawn. The service name is the `h1` of the page, the sections are `h2`, and the tasks and the news are `h3`, counted
-     * from `heading-level`.
-     * `tasks` is `[{ heading, text, href, icon }]`, and each is one card that is one link. `news` is
-     * `[{ heading, text, date, href }]`.
-     */
-    interface CfHomePage {
-        /**
-          * The heading of the side section.
-          * @default ''
-         */
-        "asideHeading"?: string;
-        /**
-          * The address of the link of the side section.
-          * @default '#'
-         */
-        "asideLinkHref"?: string;
-        /**
-          * The text of the link of the side section. Without it no link is shown.
-          * @default ''
-         */
-        "asideLinkLabel"?: string;
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The heading of the help section. Without it, the text `getHelp` of the language of the page: "Get help" in English.
-         */
-        "helpHeading"?: string;
-        /**
-          * The opening sentence under the title.
-          * @default ''
-         */
-        "lead"?: string;
-        /**
-          * The news items, each with a date, an address, a heading, and a text. An empty list shows no section.
-          * @default []
-         */
-        "news"?: HomeNewsItem[];
-        /**
-          * The heading above the news. Without it, the text `updates` of the language of the page: "Updates" in English.
-         */
-        "newsHeading"?: string;
-        /**
-          * The address of the link to all news.
-          * @default '#all-news'
-         */
-        "newsLinkHref"?: string;
-        /**
-          * The text of the link to all news. Without it, the text `allUpdates` of the language of the page: "All updates" in English.
-         */
-        "newsLinkLabel"?: string;
-        /**
-          * The tasks to show, as a list.
-          * @default []
-         */
-        "tasks"?: HomeTask[];
-        /**
-          * The heading above the top tasks. Without it, the text `whatToDo` of the language of the page: "What do you want to do?" in English.
-         */
-        "tasksHeading"?: string;
     }
     /**
      * A card with a preview of what a link leads to. It opens when a mouse rests on the link or the keyboard focus reaches
@@ -19480,44 +17507,6 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
-     * A list page shows a set of records the reader can filter, sort, and page through: a page header with the title and the
-     * count, the actions of the page, a row of filters, a live count line, and the results. The eyebrow, the title, and the
-     * total are attributes. The actions, the filters, and the results are the content of the slots. The page changes the
-     * content of the slots when the reader filters: the results are a `cf-data-table`, and the `empty` slot takes the place of
-     * the results when there is nothing to show. A region with nothing in it is not drawn.
-     */
-    interface CfListPage {
-        /**
-          * The text that states how many results there are.
-          * @default ''
-         */
-        "countText"?: string;
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The accessible name of the region that holds the filters. Without it, the text `filters` of the language of the page: "Filters" in English.
-         */
-        "filtersLabel"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The number of records in all. It shows in brackets after the title. Leave it out to show no count.
-          * @default null
-         */
-        "total"?: number | null;
-    }
-    /**
      * Announces short messages to screen readers through two visually hidden live regions. Place one on the page, near the
      * end of the body, or call the `announce` function of `live-region-announcer.helpers` and the first call places it.
      * @fires cf-announce - When a message is written to a region. `detail.message` and `detail.politeness`.
@@ -20096,96 +18085,6 @@ declare namespace LocalJSX {
         "size"?: Size | 'full';
     }
     /**
-     * A multi-step form splits a long request into short steps with a visible position, a way back, and a final review. The
-     * steps are `cf-form-step` tags between the tags, and each holds the fields of one step. The tag owns the position: it
-     * shows the current step with its Back button, the step indicator, the progress bar, and the Continue button, and it
-     * moves between the steps, the review page, and the saved page. The page keeps the answers and checks them: it listens
-     * for `cf-continue`, shows errors with the `errors` property, and cancels the event to stay on the step. The review page
-     * is the content of the `review` slot: the answers with a link to change each, and the button that submits. To open the
-     * step of an answer from there, the page sets `step`, `returning` and `view`. The `view` says which page shows: `step`,
-     * `review`, `saved`, or `done`.
-     * @fires cf-continue - The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.
-     * @fires cf-save - The reader chose the save button. Cancelable. The detail holds `step`.
-     * @fires cf-step-change - The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
-     */
-    interface CfMultiStepForm {
-        /**
-          * The text of the link that goes back. Without it, the text `back` of the language of the page: "Back" in English.
-         */
-        "backLabel"?: string;
-        /**
-          * The text of the button that goes to the next step. Without it, the text `continue` of the language of the page: "Continue" in English.
-         */
-        "continueLabel"?: string;
-        /**
-          * The problems to show, as a list: `[{ href, message }]`, for the list of problems above the heading. The page sets them. A step with a `cf-form` in it needs none: that form checks the step.
-          * @default []
-         */
-        "errors"?: StepError[];
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.
-         */
-        "onCf-continue"?: (event: CfMultiStepFormCustomEvent<{ step: number }>) => void;
-        /**
-          * The reader chose the save button. Cancelable. The detail holds `step`.
-         */
-        "onCf-save"?: (event: CfMultiStepFormCustomEvent<{ step: number }>) => void;
-        /**
-          * The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
-         */
-        "onCf-step-change"?: (event: CfMultiStepFormCustomEvent<{
-    step: number;
-    view: FormView;
-    returning: boolean;
-  }>) => void;
-        /**
-          * The accessible name of the progress indicator. Without it, the text `progress` of the language of the page: "Progress" in English.
-         */
-        "progressLabel"?: string;
-        /**
-          * The text of the button on the saved page that returns to the form. Without it, the text `continue` of the language of the page: "Continue" in English.
-         */
-        "resumeLabel"?: string;
-        /**
-          * Marks a reader who came to change one answer, so the next step is the review. The reader came from a Change link: Continue and Back return to the review page.
-          * @default false
-         */
-        "returning"?: boolean;
-        /**
-          * The text of the button that saves for later. Without it no such button is shown.
-          * @default ''
-         */
-        "saveLabel"?: string;
-        /**
-          * The heading of the saved page. Without it, the text `requestSaved` of the language of the page: "Your request is saved" in English.
-         */
-        "savedHeading"?: string;
-        /**
-          * The number of the current step, counted from 0.
-          * @default 0
-         */
-        "step"?: number;
-        /**
-          * The word before the position of the step, as in "Step 2 of 5". Without it, the text `step` of the language of the page: "Step" in English.
-         */
-        "stepLabel"?: string;
-        /**
-          * The page shown: step, review, saved, or done.
-          * @default 'step'
-         */
-        "view"?: FormView;
-    }
-    /**
      * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
      * open while the user chooses, and each option shows a check box. The control submits one entry for each chosen value
      * under its `name`.
@@ -20556,94 +18455,6 @@ declare namespace LocalJSX {
         "variant"?: 'default' | 'plain' | 'spaced';
     }
     /**
-     * A page footer block ends a read-only page: columns of links on a subtle surface, the site identifier, and a
-     * legal line. The columns are the `groups` property, an array of `{ heading, links: [{ label, href }] }`, and each
-     * group is a navigation named by its heading. The account name feeds the standard site identifier. A consumer that
-     * needs a different identifier puts one in the `identifier` slot. The legal line is the `legal` attribute, or rich
-     * content in the `legal` slot. It is not drawn when both are empty.
-     */
-    interface CfPageFooterBlock {
-        /**
-          * The account name. It feeds the standard site identifier.
-          * @default ''
-         */
-        "account"?: string;
-        /**
-          * The columns of links, each with a heading.
-          * @default []
-         */
-        "groups"?: FooterGroup[];
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel"?: number;
-        /**
-          * The legal line, as text.
-          * @default ''
-         */
-        "legal"?: string;
-        /**
-          * The links of the site identifier, in place of the standard ones.
-         */
-        "metaLinks"?: FooterMetaLink[];
-    }
-    /**
-     * The header of a screen: an optional eyebrow, the page title, optional lead text, and the actions of the page. The
-     * eyebrow, title, and lead are attributes. The actions are the content of the `actions` slot. The title is the `h1`
-     * of the page unless `heading-level` says otherwise.
-     */
-    interface CfPageHeader {
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The opening sentence under the title.
-          * @default ''
-         */
-        "lead"?: string;
-    }
-    /**
-     * A page header block starts a read-only page: the thin brand band, then a bar with the site name, the
-     * account name, and optional navigation links. The names are attributes. The links are the `links` property, an
-     * array of `{ label, href }`, or the `a` elements between the tags. The `current` attribute names the link for the
-     * current page. The navigation is not drawn when there are no links.
-     */
-    interface CfPageHeaderBlock {
-        /**
-          * The account name.
-          * @default ''
-         */
-        "account"?: string;
-        /**
-          * The label of the link for the current page.
-          * @default ''
-         */
-        "current"?: string;
-        /**
-          * The links to show, as a list.
-          * @default []
-         */
-        "links"?: HeaderLink[];
-        /**
-          * The site name.
-          * @default ''
-         */
-        "site"?: string;
-    }
-    /**
      * Controls that move between pages of a long list. With `href-template` the controls are links. Without it they are
      * buttons, and the component fires `cf-page-change`.
      * @fires cf-page-change - When the user selects a page in button mode. `detail.page` is the new page, starting at 1.
@@ -20980,9 +18791,16 @@ declare namespace LocalJSX {
      * responds to the width of the nearest container, so inside an app header it follows the header. An entry with
      * `children` is a group: a button that opens a panel of links, below the button in the row and in place in the list.
      * It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices. With `overflow="more"` the entries
-     * that do not fit in the row move into a group of their own at its end.
+     * that do not fit in the row move into a group of their own at its end. With `collapsible` the list below the wide range
+     * waits behind a menu button: Escape, a press outside, focus that leaves, and a chosen link close it again.
+     * @fires cf-toggle - When the list behind the menu button opens or closes. The detail holds `open`.
      */
     interface CfPrimaryNavigation {
+        /**
+          * Whether the list waits behind a menu button below the wide range.
+          * @default false
+         */
+        "collapsible"?: boolean;
         /**
           * The entries to show, as a list. An entry with `children` is a group that opens a panel of links.
           * @default []
@@ -20997,10 +18815,23 @@ declare namespace LocalJSX {
          */
         "moreLabel"?: string;
         /**
+          * When the list behind the menu button opens or closes. The detail holds `open`.
+         */
+        "onCf-toggle"?: (event: CfPrimaryNavigationCustomEvent<{ open: boolean }>) => void;
+        /**
+          * Whether the list behind the menu button is open.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
           * What the row does with entries that do not fit: wrap puts them on a new line, more moves them into a group at the end of the row.
           * @default 'wrap'
          */
         "overflow"?: 'wrap' | 'more';
+        /**
+          * The text of the menu button. Without it, the text `menu` of the language of the page: "Menu" in English.
+         */
+        "toggleLabel"?: string;
         /**
           * The look of the navigation: default or on-brand.
           * @default 'default'
@@ -22014,121 +19845,6 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
-     * One result of a `cf-search-results-page`. It draws nothing itself: the page draws it as a list item, with its type
-     * as a tag, its title as a link, its path, and its snippet. The page marks the words of its query in the title and the
-     * snippet.
-     */
-    interface CfSearchResult {
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The address the link opens.
-          * @default ''
-         */
-        "href"?: string;
-        /**
-          * The path of the result, shown under the title.
-          * @default ''
-         */
-        "path"?: string;
-        /**
-          * An excerpt of the result, with the words of the search marked.
-          * @default ''
-         */
-        "snippet"?: string;
-        /**
-          * The type of the result, shown before the title.
-          * @default ''
-         */
-        "type"?: string;
-    }
-    /**
-     * The search results page shows the content that matches a query as a list of titled links with snippets, and lets the
-     * reader narrow the list by type. The eyebrow, the title, the label of the search field, the count line, and the
-     * selected type are attributes. The results are `cf-search-result` tags between the tags. The page owns the text in the
-     * search field and the type filter, and tells the page that holds it what the reader did with events. It marks the
-     * words of `query` in each title and snippet. The `types` property lists the filter options: [{ value, label }]. The
-     * filter is a select below the wide range and a radio group from it. The count is a polite status region. The title is
-     * the `h1` of the page unless `heading-level` says otherwise, and each result title is one level below it.
-     * @fires cf-search - The reader submitted the search field, with the button or with Enter. `detail.query` is the text.
-     * @fires cf-filter - The reader chose a type. `detail.type` is its value.
-     */
-    interface CfSearchResultsPage {
-        /**
-          * The text that states how many results there are.
-          * @default ''
-         */
-        "countText"?: string;
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The label of the filter. Without it, the text `filterByType` of the language of the page: "Filter by type" in English.
-         */
-        "filterLabel"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The heading shown when nothing matches.
-          * @default ''
-         */
-        "noResultsHeading"?: string;
-        /**
-          * The text shown when a search finds nothing.
-          * @default ''
-         */
-        "noResultsText"?: string;
-        /**
-          * The reader chose a type. `detail.type` is its value.
-         */
-        "onCf-filter"?: (event: CfSearchResultsPageCustomEvent<{ type: string }>) => void;
-        /**
-          * The reader submitted the search field, with the button or with Enter. `detail.query` is the text.
-         */
-        "onCf-search"?: (event: CfSearchResultsPageCustomEvent<{ query: string }>) => void;
-        /**
-          * The search, shown in the field and marked in the results.
-          * @default ''
-         */
-        "query"?: string;
-        /**
-          * The label of the search field. Without it, the text `search` of the language of the page: "Search" in English.
-         */
-        "searchLabel"?: string;
-        /**
-          * The label of the type field on a narrow page. Without it, the text `show` of the language of the page: "Show" in English.
-         */
-        "selectLabel"?: string;
-        /**
-          * The number of the first result in the list.
-          * @default 1
-         */
-        "start"?: number;
-        /**
-          * The chosen type filter. The default is all.
-          * @default 'all'
-         */
-        "type"?: string;
-        /**
-          * The choices of the type filter, each with a value and a label. Include the option for all types.
-          * @default []
-         */
-        "types"?: SearchType[];
-    }
-    /**
      * A section is a heading with any content below it. Sections lie in sections, and they number themselves over the whole page: 1, 1.1, 1.2, 2. A section that
      * is added, moved or removed changes the numbers of the others, of the links to them (`cf-link` with `section-text`) and of the `cf-table-of-contents`.
      * The heading is a real heading element, one level below the heading of the section around it. A section without an `id` takes one from its heading.
@@ -22162,90 +19878,6 @@ declare namespace LocalJSX {
           * The number of this section, for a page that continues another one. The next sections count on from it.
          */
         "start"?: number;
-    }
-    /**
-     * One page of the section, as a card of a `cf-section-landing-page`. It draws nothing itself: the page draws it. The
-     * `heading` is the title of the linked page, the `href` is its address, the `description` is one sentence about it,
-     * and the `meta` is the line at the bottom, such as the number of pages inside.
-     */
-    interface CfSectionLandingCard {
-        /**
-          * One sentence about the linked page.
-          * @default ''
-         */
-        "description"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The address the link opens.
-          * @default ''
-         */
-        "href"?: string;
-        /**
-          * A line at the end of the card, such as the number of pages inside.
-          * @default ''
-         */
-        "meta"?: string;
-    }
-    /**
-     * A set of cards under one heading, inside a `cf-section-landing-page`. The cards are `cf-section-landing-card` tags
-     * between the tags. It draws nothing itself: the page draws the group.
-     */
-    interface CfSectionLandingGroup {
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-    }
-    /**
-     * A section landing page introduces one section of a service and links to each of its pages from a grid of cards. The
-     * eyebrow, the section name, and the intro are attributes. The pages are `cf-section-landing-card` tags between the
-     * tags. For a section of 7 to 12 pages, put the cards inside `cf-section-landing-group` tags, one for each set. The
-     * cards and the groups can also be set with the `cards` property, `[{ heading, href, meta, description }]`, or the
-     * `groups` property, `[{ heading, cards }]`. The breadcrumb and the closing sentence are named slots. The `label`
-     * names the list of cards of a flat page for assistive technology. A region with no content is not drawn. The section name is the `h1` of the page, counted from `heading-level`. A group heading is the
-     * next level. A card title is the level after the group heading in a grouped page, and the next level after the page
-     * heading in a flat page.
-     */
-    interface CfSectionLandingPage {
-        /**
-          * The cards to show, as a list.
-          * @default []
-         */
-        "cards"?: LandingCard[];
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The sets of cards, each with a heading and its cards.
-          * @default []
-         */
-        "groups"?: LandingGroup[];
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The accessible name of the list of cards. Without it, the text `pagesInSection` of the language of the page: "Pages in this section" in English.
-         */
-        "label"?: string;
-        /**
-          * The opening sentence under the title.
-          * @default ''
-         */
-        "lead"?: string;
     }
     /**
      * A control that picks one value from a list of options, with its label, hint, and error message. It shows the chosen
@@ -22386,55 +20018,6 @@ declare namespace LocalJSX {
           * The text of the button that opens the list in the narrow range. Without it, the text `inThisSection` of the language of the page: "In this section" in English.
          */
         "toggleLabel"?: string;
-    }
-    /**
-     * The sign-in page sends the user to the identity provider. It is a whole page: the card with the sign-in button sits
-     * in the center of the brand canvas. The title, the label of the button, and the state of the button are attributes.
-     * The intro is the content between the tags. A note about shared computers goes in the `note` slot, and a callout that
-     * gives the reason the user is here (a session that ended, a failed sign-in) goes in the `notice` slot. The links below
-     * the button are the `help` property: [{ label, href }]. The page does not draw the frame itself. Put a banner, the app
-     * header, and the app footer in the `banner`, `header`, and `footer` slots. The title is the `h1` of the
-     * page unless `heading-level` says otherwise.
-     * @fires cf-sign-in - The user selected the sign-in button. The page that holds this tag sets `redirecting` while the
-     * browser goes to the identity provider.
-     */
-    interface CfSignInPage {
-        /**
-          * The text of the button that signs in. Without it, the text `signIn` of the language of the page: "Sign in" in English.
-         */
-        "buttonLabel"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The help links under the button, each with a label and an address.
-          * @default []
-         */
-        "help"?: SignInHelpLink[];
-        /**
-          * The user selected the sign-in button. The page that holds this tag sets `redirecting` while the browser goes to the identity provider.
-         */
-        "onCf-sign-in"?: (event: CfSignInPageCustomEvent<void>) => void;
-        /**
-          * Shows that the reader is being sent to the sign-in service.
-          * @default false
-         */
-        "redirecting"?: boolean;
-        /**
-          * The message for screen readers while the reader is being sent on. Without it, the text `goingToSignIn` of the language of the page: "Taking you to the sign-in service" in English.
-         */
-        "redirectingText"?: string;
-        /**
-          * The text of the link that skips to the main content. Without it, the text `skipToContent` of the language of the page: "Skip to main content" in English.
-         */
-        "skipLabel"?: string;
     }
     /**
      * A signature block is the place where one or more people sign. Put a `cf-signature-block-signer` in it for each person. The people sign by hand on paper,
@@ -23009,13 +20592,32 @@ declare namespace LocalJSX {
         "unit"?: string;
     }
     /**
-     * A stepper shows the steps of a process and where the user is. Each step is a `cf-stepper-step` between the tags. The
-     * `current` attribute is the position of the current step: the steps before it are completed and the steps after it
-     * have not started. A completed step with an `href` is a link back to it, unless `no-links` is set.
+     * A stepper shows the steps of a process and where the user is. Each step is a `cf-stepper-step` between the tags, with its
+     * name in `label`. The `current` attribute is the position of the current step: the steps before it are completed and the
+     * steps after it have not started. The steps run across, or down with `vertical`.
+     * A step may hold content: the fields of a form, text, a table, anything. Then the stepper is a workflow. It shows the
+     * content of the current step, under the steps when they run across and inside the step when they run down, with a
+     * Continue and a Back button. Continue sends `cf-continue`, which the page cancels to stay on the step. A step that holds
+     * a `cf-form` goes on only when that form finds nothing wrong. After the last step the stepper sends `cf-finish` and shows
+     * the `done` slot. A completed step is a way back to it, until the steps are finished. Focus moves to the content of the new step. With `no-actions` the stepper draws no buttons, and the page
+     * moves through the steps by setting `current`.
+     * Without content the stepper only shows the position, for a process whose steps are pages of their own: a completed step
+     * with an `href` is a link back to it.
+     * @fires cf-continue - The user chose Continue. Cancelable: the page checks the step and cancels the event to stay. The detail holds `step`, counted from 1.
+     * @fires cf-step-change - The stepper moved to another step. The detail holds `step`, counted from 1.
+     * @fires cf-finish - The user went on from the last step.
      */
     interface CfStepper {
         /**
-          * The position of the current step, counted from 1.
+          * The text of the button that goes back. Without it, the text `back` of the language of the page: "Back" in English.
+         */
+        "backLabel"?: string;
+        /**
+          * The text of the button that goes to the next step. Without it, the text `continue` of the language of the page: "Continue" in English.
+         */
+        "continueLabel"?: string;
+        /**
+          * The position of the current step, counted from 1. One more than the number of steps means that all are completed.
           * @default 1
          */
         "current"?: number;
@@ -23025,28 +20627,50 @@ declare namespace LocalJSX {
          */
         "errorStep"?: number;
         /**
+          * The text of that button on the last step. Without it, the text `done` of the language of the page: "Done" in English.
+         */
+        "finishLabel"?: string;
+        /**
           * The accessible name of the stepper. Without it, the text `progress` of the language of the page: "Progress" in English.
          */
         "label"?: string;
         /**
-          * Leaves out the links of the completed steps.
+          * Draws no Continue and Back buttons. The page moves through the steps by setting `current`.
+          * @default false
+         */
+        "noActions"?: boolean;
+        /**
+          * Leaves out the links and buttons of the completed steps.
           * @default false
          */
         "noLinks"?: boolean;
         /**
-          * Set this array of { label, href } instead of the child tags.
+          * The user chose Continue. Cancelable: the page checks the step and cancels the event to stay. The detail holds `step`, counted from 1.
+         */
+        "onCf-continue"?: (event: CfStepperCustomEvent<{ step: number }>) => void;
+        /**
+          * The user went on from the last step.
+         */
+        "onCf-finish"?: (event: CfStepperCustomEvent<void>) => void;
+        /**
+          * The stepper moved to another step. The detail holds `step`, counted from 1.
+         */
+        "onCf-step-change"?: (event: CfStepperCustomEvent<{ step: number }>) => void;
+        /**
+          * Set this array of { label, href } instead of the child tags, for steps without content.
           * @default []
          */
         "steps"?: StepperStep[];
         /**
-          * Draws the steps one under the other.
+          * Draws the steps one under the other, with the content of the current step inside it.
           * @default false
          */
         "vertical"?: boolean;
     }
     /**
-     * One step of a stepper. The text between the tags is the name of the step. The `href` attribute makes the step a link
-     * when it is completed or has errors. The stepper draws it, so this tag shows nothing by itself.
+     * One step of a `cf-stepper`. `label` is the name of the step. What stands between the tags is the content of the step: a
+     * form, text, a table, anything. The stepper shows the content of the current step. A step without content only names a
+     * place in the process, and its `href` makes it a link when it is completed or has errors.
      */
     interface CfStepperStep {
         /**
@@ -23054,6 +20678,11 @@ declare namespace LocalJSX {
           * @default ''
          */
         "href"?: string;
+        /**
+          * The name of the step.
+          * @default ''
+         */
+        "label"?: string;
     }
     /**
      * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
@@ -24246,9 +21875,6 @@ declare namespace LocalJSX {
         "heading": string;
         "open": boolean;
     }
-    interface CfActivityItemAttributes {
-        "time": string;
-    }
     interface CfAlertBannerAttributes {
         "variant": 'info' | 'success' | 'warning' | 'error' | 'emergency';
         "heading": string;
@@ -24266,23 +21892,9 @@ declare namespace LocalJSX {
         "hideTable": boolean;
         "valueLabel": string;
     }
-    interface CfAppFooterAttributes {
-        "accountName": string;
-        "copyright": string;
-        "variant": 'default' | 'light';
-        "hideBrandBand": boolean;
-    }
-    interface CfAppHeaderAttributes {
-        "serviceName": string;
-        "accountName": string;
-        "href": string;
-        "variant": 'default' | 'light';
-        "hideBrandBand": boolean;
-        "menuLabel": string;
-        "menuOpen": boolean;
-    }
     interface CfAppShellAttributes {
         "density": 'default' | 'compact';
+        "header": 'fixed' | 'static';
         "skipLabel": string;
         "paneLabel": string;
     }
@@ -24507,17 +22119,6 @@ declare namespace LocalJSX {
         "asOf": string;
         "source": string;
     }
-    interface CfChartPageAttributes {
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "lead": string;
-        "statement": string;
-        "filterLabel": string;
-    }
-    interface CfChartPageItemAttributes {
-        "wide": boolean;
-    }
     interface CfChatAttributes {
         "label": string;
     }
@@ -24638,13 +22239,7 @@ declare namespace LocalJSX {
         "clearable": boolean;
         "allowCustom": boolean;
         "customText": string;
-    }
-    interface CfCommandPaletteAttributes {
-        "open": boolean;
-        "label": string;
-        "placeholder": string;
-        "noResultsText": string;
-        "hotkey": string;
+        "autoHighlight": boolean;
     }
     interface CfConfidenceIndicatorAttributes {
         "level": 'high' | 'medium' | 'low';
@@ -24674,20 +22269,6 @@ declare namespace LocalJSX {
     interface CfContextMenuAttributes {
         "label": string;
         "open": boolean;
-    }
-    interface CfCreateResourceFlowAttributes {
-        "form": 'modal' | 'page';
-        "heading": string;
-        "headingLevel": number;
-        "eyebrow": string;
-        "lead": string;
-        "createLabel": string;
-        "cancelLabel": string;
-        "listLabel": string;
-        "countText": string;
-        "view": 'list' | 'form';
-        "busy": boolean;
-        "status": string;
     }
     interface CfDataTableAttributes {
         "skeletonActive": boolean;
@@ -24779,18 +22360,6 @@ declare namespace LocalJSX {
         "sentiment": ChangeSentiment;
         "size": 'medium' | 'small';
         "amount": string;
-    }
-    interface CfDetailPageAttributes {
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "status": string;
-        "statusVariant": 'success' | 'warning' | 'error' | 'info' | 'neutral';
-        "tab": number;
-    }
-    interface CfDetailPanelAttributes {
-        "heading": string;
-        "headingLevel": number;
     }
     interface CfDetailsAttributes {
         "summary": string;
@@ -24896,18 +22465,6 @@ declare namespace LocalJSX {
         "statusHref": string;
         "retrying": boolean;
     }
-    interface CfErrorPageAttributes {
-        "code": string;
-        "heading": string;
-        "headingLevel": number;
-        "reference": string;
-        "time": string;
-        "helpHeading": string;
-        "helpText": string;
-    }
-    interface CfErrorPageHelpItemAttributes {
-        "iconName": string;
-    }
     interface CfFieldsetAttributes {
         "legend": string;
         "size": 'normal' | 'page-heading';
@@ -24976,16 +22533,6 @@ declare namespace LocalJSX {
         "columns": number;
         "wrapBelow": string;
     }
-    interface CfFormPageAttributes {
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "lead": string;
-        "asideHeading": string;
-    }
-    interface CfFormStepAttributes {
-        "heading": string;
-    }
     interface CfFunnelChartAttributes {
         "skeletonActive": boolean;
         "label": string;
@@ -25027,18 +22574,6 @@ declare namespace LocalJSX {
         "min": number;
         "max": number;
     }
-    interface CfGlobalSearchAttributes {
-        "value": string;
-        "label": string;
-        "placeholder": string;
-        "action": string;
-        "name": string;
-        "minChars": number;
-        "filter": boolean;
-        "showLabel": boolean;
-        "disabled": boolean;
-        "open": boolean;
-    }
     interface CfHeatmapAttributes {
         "skeletonActive": boolean;
         "label": string;
@@ -25070,20 +22605,6 @@ declare namespace LocalJSX {
         "max": number;
         "countLabel": string;
         "rangeLabel": string;
-    }
-    interface CfHomePageAttributes {
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "lead": string;
-        "asideHeading": string;
-        "asideLinkLabel": string;
-        "asideLinkHref": string;
-        "tasksHeading": string;
-        "newsHeading": string;
-        "newsLinkLabel": string;
-        "newsLinkHref": string;
-        "helpHeading": string;
     }
     interface CfHoverCardAttributes {
         "label": string;
@@ -25213,14 +22734,6 @@ declare namespace LocalJSX {
         "heading": string;
         "meta": string;
     }
-    interface CfListPageAttributes {
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "total": number | null;
-        "countText": string;
-        "filtersLabel": string;
-    }
     interface CfLoadingOverlayAttributes {
         "loading": boolean;
         "label": string;
@@ -25318,20 +22831,6 @@ declare namespace LocalJSX {
         "persistent": boolean;
         "alert": boolean;
     }
-    interface CfMultiStepFormAttributes {
-        "heading": string;
-        "headingLevel": number;
-        "step": number;
-        "view": FormView;
-        "returning": boolean;
-        "stepLabel": string;
-        "progressLabel": string;
-        "backLabel": string;
-        "continueLabel": string;
-        "saveLabel": string;
-        "resumeLabel": string;
-        "savedHeading": string;
-    }
     interface CfMultiselectAttributes {
         "label": string;
         "hint": string;
@@ -25396,22 +22895,6 @@ declare namespace LocalJSX {
         "variant": 'default' | 'plain' | 'spaced';
         "nested": boolean;
         "markers": string;
-    }
-    interface CfPageFooterBlockAttributes {
-        "account": string;
-        "legal": string;
-        "headingLevel": number;
-    }
-    interface CfPageHeaderAttributes {
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "lead": string;
-    }
-    interface CfPageHeaderBlockAttributes {
-        "site": string;
-        "account": string;
-        "current": string;
     }
     interface CfPaginationAttributes {
         "page": number;
@@ -25483,6 +22966,9 @@ declare namespace LocalJSX {
         "variant": 'default' | 'on-brand';
         "overflow": 'wrap' | 'more';
         "moreLabel": string;
+        "collapsible": boolean;
+        "open": boolean;
+        "toggleLabel": string;
     }
     interface CfProcessListAttributes {
         "compact": boolean;
@@ -25666,27 +23152,6 @@ declare namespace LocalJSX {
         "clearLabel": string;
         "size": 'sm' | 'md';
     }
-    interface CfSearchResultAttributes {
-        "type": string;
-        "heading": string;
-        "href": string;
-        "path": string;
-        "snippet": string;
-    }
-    interface CfSearchResultsPageAttributes {
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "query": string;
-        "searchLabel": string;
-        "type": string;
-        "selectLabel": string;
-        "filterLabel": string;
-        "countText": string;
-        "start": number;
-        "noResultsHeading": string;
-        "noResultsText": string;
-    }
     interface CfSectionAttributes {
         "heading": string;
         "numbering": 'numbers' | 'letters' | 'roman' | 'none';
@@ -25694,22 +23159,6 @@ declare namespace LocalJSX {
         "numberLabel": string;
         "headingLevel": number;
         "ruled": boolean;
-    }
-    interface CfSectionLandingCardAttributes {
-        "heading": string;
-        "href": string;
-        "meta": string;
-        "description": string;
-    }
-    interface CfSectionLandingGroupAttributes {
-        "heading": string;
-    }
-    interface CfSectionLandingPageAttributes {
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "lead": string;
-        "label": string;
     }
     interface CfSelectAttributes {
         "label": string;
@@ -25735,14 +23184,6 @@ declare namespace LocalJSX {
         "toggleLabel": string;
         "collapsed": boolean;
         "open": boolean;
-    }
-    interface CfSignInPageAttributes {
-        "heading": string;
-        "headingLevel": number;
-        "buttonLabel": string;
-        "redirecting": boolean;
-        "redirectingText": string;
-        "skipLabel": string;
     }
     interface CfSignatureBlockAttributes {
         "signing": 'hand' | 'typed' | 'online';
@@ -25867,8 +23308,13 @@ declare namespace LocalJSX {
         "errorStep": number;
         "vertical": boolean;
         "noLinks": boolean;
+        "noActions": boolean;
+        "backLabel": string;
+        "continueLabel": string;
+        "finishLabel": string;
     }
     interface CfStepperStepAttributes {
+        "label": string;
         "href": string;
     }
     interface CfSwitchAttributes {
@@ -26097,11 +23543,8 @@ declare namespace LocalJSX {
     interface IntrinsicElements {
         "cf-accordion": Omit<CfAccordion, keyof CfAccordionAttributes> & { [K in keyof CfAccordion & keyof CfAccordionAttributes]?: CfAccordion[K] } & { [K in keyof CfAccordion & keyof CfAccordionAttributes as `attr:${K}`]?: CfAccordionAttributes[K] } & { [K in keyof CfAccordion & keyof CfAccordionAttributes as `prop:${K}`]?: CfAccordion[K] };
         "cf-accordion-item": Omit<CfAccordionItem, keyof CfAccordionItemAttributes> & { [K in keyof CfAccordionItem & keyof CfAccordionItemAttributes]?: CfAccordionItem[K] } & { [K in keyof CfAccordionItem & keyof CfAccordionItemAttributes as `attr:${K}`]?: CfAccordionItemAttributes[K] } & { [K in keyof CfAccordionItem & keyof CfAccordionItemAttributes as `prop:${K}`]?: CfAccordionItem[K] };
-        "cf-activity-item": Omit<CfActivityItem, keyof CfActivityItemAttributes> & { [K in keyof CfActivityItem & keyof CfActivityItemAttributes]?: CfActivityItem[K] } & { [K in keyof CfActivityItem & keyof CfActivityItemAttributes as `attr:${K}`]?: CfActivityItemAttributes[K] } & { [K in keyof CfActivityItem & keyof CfActivityItemAttributes as `prop:${K}`]?: CfActivityItem[K] };
         "cf-alert-banner": Omit<CfAlertBanner, keyof CfAlertBannerAttributes> & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes]?: CfAlertBanner[K] } & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes as `attr:${K}`]?: CfAlertBannerAttributes[K] } & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes as `prop:${K}`]?: CfAlertBanner[K] };
         "cf-alluvial-chart": Omit<CfAlluvialChart, keyof CfAlluvialChartAttributes> & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes]?: CfAlluvialChart[K] } & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes as `attr:${K}`]?: CfAlluvialChartAttributes[K] } & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes as `prop:${K}`]?: CfAlluvialChart[K] };
-        "cf-app-footer": Omit<CfAppFooter, keyof CfAppFooterAttributes> & { [K in keyof CfAppFooter & keyof CfAppFooterAttributes]?: CfAppFooter[K] } & { [K in keyof CfAppFooter & keyof CfAppFooterAttributes as `attr:${K}`]?: CfAppFooterAttributes[K] } & { [K in keyof CfAppFooter & keyof CfAppFooterAttributes as `prop:${K}`]?: CfAppFooter[K] };
-        "cf-app-header": Omit<CfAppHeader, keyof CfAppHeaderAttributes> & { [K in keyof CfAppHeader & keyof CfAppHeaderAttributes]?: CfAppHeader[K] } & { [K in keyof CfAppHeader & keyof CfAppHeaderAttributes as `attr:${K}`]?: CfAppHeaderAttributes[K] } & { [K in keyof CfAppHeader & keyof CfAppHeaderAttributes as `prop:${K}`]?: CfAppHeader[K] };
         "cf-app-shell": Omit<CfAppShell, keyof CfAppShellAttributes> & { [K in keyof CfAppShell & keyof CfAppShellAttributes]?: CfAppShell[K] } & { [K in keyof CfAppShell & keyof CfAppShellAttributes as `attr:${K}`]?: CfAppShellAttributes[K] } & { [K in keyof CfAppShell & keyof CfAppShellAttributes as `prop:${K}`]?: CfAppShell[K] };
         "cf-area-chart": Omit<CfAreaChart, keyof CfAreaChartAttributes> & { [K in keyof CfAreaChart & keyof CfAreaChartAttributes]?: CfAreaChart[K] } & { [K in keyof CfAreaChart & keyof CfAreaChartAttributes as `attr:${K}`]?: CfAreaChartAttributes[K] } & { [K in keyof CfAreaChart & keyof CfAreaChartAttributes as `prop:${K}`]?: CfAreaChart[K] };
         "cf-aspect-ratio": Omit<CfAspectRatio, keyof CfAspectRatioAttributes> & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes]?: CfAspectRatio[K] } & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes as `attr:${K}`]?: CfAspectRatioAttributes[K] } & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes as `prop:${K}`]?: CfAspectRatio[K] };
@@ -26125,8 +23568,6 @@ declare namespace LocalJSX {
         "cf-cell-grid": Omit<CfCellGrid, keyof CfCellGridAttributes> & { [K in keyof CfCellGrid & keyof CfCellGridAttributes]?: CfCellGrid[K] } & { [K in keyof CfCellGrid & keyof CfCellGridAttributes as `attr:${K}`]?: CfCellGridAttributes[K] } & { [K in keyof CfCellGrid & keyof CfCellGridAttributes as `prop:${K}`]?: CfCellGrid[K] };
         "cf-cell-grid-cell": Omit<CfCellGridCell, keyof CfCellGridCellAttributes> & { [K in keyof CfCellGridCell & keyof CfCellGridCellAttributes]?: CfCellGridCell[K] } & { [K in keyof CfCellGridCell & keyof CfCellGridCellAttributes as `attr:${K}`]?: CfCellGridCellAttributes[K] } & { [K in keyof CfCellGridCell & keyof CfCellGridCellAttributes as `prop:${K}`]?: CfCellGridCell[K] };
         "cf-chart-layout": Omit<CfChartLayout, keyof CfChartLayoutAttributes> & { [K in keyof CfChartLayout & keyof CfChartLayoutAttributes]?: CfChartLayout[K] } & { [K in keyof CfChartLayout & keyof CfChartLayoutAttributes as `attr:${K}`]?: CfChartLayoutAttributes[K] } & { [K in keyof CfChartLayout & keyof CfChartLayoutAttributes as `prop:${K}`]?: CfChartLayout[K] };
-        "cf-chart-page": Omit<CfChartPage, keyof CfChartPageAttributes> & { [K in keyof CfChartPage & keyof CfChartPageAttributes]?: CfChartPage[K] } & { [K in keyof CfChartPage & keyof CfChartPageAttributes as `attr:${K}`]?: CfChartPageAttributes[K] } & { [K in keyof CfChartPage & keyof CfChartPageAttributes as `prop:${K}`]?: CfChartPage[K] };
-        "cf-chart-page-item": Omit<CfChartPageItem, keyof CfChartPageItemAttributes> & { [K in keyof CfChartPageItem & keyof CfChartPageItemAttributes]?: CfChartPageItem[K] } & { [K in keyof CfChartPageItem & keyof CfChartPageItemAttributes as `attr:${K}`]?: CfChartPageItemAttributes[K] } & { [K in keyof CfChartPageItem & keyof CfChartPageItemAttributes as `prop:${K}`]?: CfChartPageItem[K] };
         "cf-chat": Omit<CfChat, keyof CfChatAttributes> & { [K in keyof CfChat & keyof CfChatAttributes]?: CfChat[K] } & { [K in keyof CfChat & keyof CfChatAttributes as `attr:${K}`]?: CfChatAttributes[K] } & { [K in keyof CfChat & keyof CfChatAttributes as `prop:${K}`]?: CfChat[K] };
         "cf-chat-message": Omit<CfChatMessage, keyof CfChatMessageAttributes> & { [K in keyof CfChatMessage & keyof CfChatMessageAttributes]?: CfChatMessage[K] } & { [K in keyof CfChatMessage & keyof CfChatMessageAttributes as `attr:${K}`]?: CfChatMessageAttributes[K] } & { [K in keyof CfChatMessage & keyof CfChatMessageAttributes as `prop:${K}`]?: CfChatMessage[K] };
         "cf-checkbox": Omit<CfCheckbox, keyof CfCheckboxAttributes> & { [K in keyof CfCheckbox & keyof CfCheckboxAttributes]?: CfCheckbox[K] } & { [K in keyof CfCheckbox & keyof CfCheckboxAttributes as `attr:${K}`]?: CfCheckboxAttributes[K] } & { [K in keyof CfCheckbox & keyof CfCheckboxAttributes as `prop:${K}`]?: CfCheckbox[K] };
@@ -26138,19 +23579,15 @@ declare namespace LocalJSX {
         "cf-combo-button": Omit<CfComboButton, keyof CfComboButtonAttributes> & { [K in keyof CfComboButton & keyof CfComboButtonAttributes]?: CfComboButton[K] } & { [K in keyof CfComboButton & keyof CfComboButtonAttributes as `attr:${K}`]?: CfComboButtonAttributes[K] } & { [K in keyof CfComboButton & keyof CfComboButtonAttributes as `prop:${K}`]?: CfComboButton[K] };
         "cf-combo-chart": Omit<CfComboChart, keyof CfComboChartAttributes> & { [K in keyof CfComboChart & keyof CfComboChartAttributes]?: CfComboChart[K] } & { [K in keyof CfComboChart & keyof CfComboChartAttributes as `attr:${K}`]?: CfComboChartAttributes[K] } & { [K in keyof CfComboChart & keyof CfComboChartAttributes as `prop:${K}`]?: CfComboChart[K] };
         "cf-combobox": Omit<CfCombobox, keyof CfComboboxAttributes> & { [K in keyof CfCombobox & keyof CfComboboxAttributes]?: CfCombobox[K] } & { [K in keyof CfCombobox & keyof CfComboboxAttributes as `attr:${K}`]?: CfComboboxAttributes[K] } & { [K in keyof CfCombobox & keyof CfComboboxAttributes as `prop:${K}`]?: CfCombobox[K] };
-        "cf-command-palette": Omit<CfCommandPalette, keyof CfCommandPaletteAttributes> & { [K in keyof CfCommandPalette & keyof CfCommandPaletteAttributes]?: CfCommandPalette[K] } & { [K in keyof CfCommandPalette & keyof CfCommandPaletteAttributes as `attr:${K}`]?: CfCommandPaletteAttributes[K] } & { [K in keyof CfCommandPalette & keyof CfCommandPaletteAttributes as `prop:${K}`]?: CfCommandPalette[K] };
         "cf-confidence-indicator": Omit<CfConfidenceIndicator, keyof CfConfidenceIndicatorAttributes> & { [K in keyof CfConfidenceIndicator & keyof CfConfidenceIndicatorAttributes]?: CfConfidenceIndicator[K] } & { [K in keyof CfConfidenceIndicator & keyof CfConfidenceIndicatorAttributes as `attr:${K}`]?: CfConfidenceIndicatorAttributes[K] } & { [K in keyof CfConfidenceIndicator & keyof CfConfidenceIndicatorAttributes as `prop:${K}`]?: CfConfidenceIndicator[K] };
         "cf-confirmation-dialog": Omit<CfConfirmationDialog, keyof CfConfirmationDialogAttributes> & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes]?: CfConfirmationDialog[K] } & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes as `attr:${K}`]?: CfConfirmationDialogAttributes[K] } & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes as `prop:${K}`]?: CfConfirmationDialog[K] };
         "cf-connector": Omit<CfConnector, keyof CfConnectorAttributes> & { [K in keyof CfConnector & keyof CfConnectorAttributes]?: CfConnector[K] } & { [K in keyof CfConnector & keyof CfConnectorAttributes as `attr:${K}`]?: CfConnectorAttributes[K] } & { [K in keyof CfConnector & keyof CfConnectorAttributes as `prop:${K}`]?: CfConnector[K] };
         "cf-context-menu": Omit<CfContextMenu, keyof CfContextMenuAttributes> & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes]?: CfContextMenu[K] } & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes as `attr:${K}`]?: CfContextMenuAttributes[K] } & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes as `prop:${K}`]?: CfContextMenu[K] };
-        "cf-create-resource-flow": Omit<CfCreateResourceFlow, keyof CfCreateResourceFlowAttributes> & { [K in keyof CfCreateResourceFlow & keyof CfCreateResourceFlowAttributes]?: CfCreateResourceFlow[K] } & { [K in keyof CfCreateResourceFlow & keyof CfCreateResourceFlowAttributes as `attr:${K}`]?: CfCreateResourceFlowAttributes[K] } & { [K in keyof CfCreateResourceFlow & keyof CfCreateResourceFlowAttributes as `prop:${K}`]?: CfCreateResourceFlow[K] };
         "cf-data-table": Omit<CfDataTable, keyof CfDataTableAttributes> & { [K in keyof CfDataTable & keyof CfDataTableAttributes]?: CfDataTable[K] } & { [K in keyof CfDataTable & keyof CfDataTableAttributes as `attr:${K}`]?: CfDataTableAttributes[K] } & { [K in keyof CfDataTable & keyof CfDataTableAttributes as `prop:${K}`]?: CfDataTable[K] };
         "cf-date-picker": Omit<CfDatePicker, keyof CfDatePickerAttributes> & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes]?: CfDatePicker[K] } & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes as `attr:${K}`]?: CfDatePickerAttributes[K] } & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes as `prop:${K}`]?: CfDatePicker[K] };
         "cf-date-range-picker": Omit<CfDateRangePicker, keyof CfDateRangePickerAttributes> & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes]?: CfDateRangePicker[K] } & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes as `attr:${K}`]?: CfDateRangePickerAttributes[K] } & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes as `prop:${K}`]?: CfDateRangePicker[K] };
         "cf-date-time-picker": Omit<CfDateTimePicker, keyof CfDateTimePickerAttributes> & { [K in keyof CfDateTimePicker & keyof CfDateTimePickerAttributes]?: CfDateTimePicker[K] } & { [K in keyof CfDateTimePicker & keyof CfDateTimePickerAttributes as `attr:${K}`]?: CfDateTimePickerAttributes[K] } & { [K in keyof CfDateTimePicker & keyof CfDateTimePickerAttributes as `prop:${K}`]?: CfDateTimePicker[K] };
         "cf-delta-indicator": Omit<CfDeltaIndicator, keyof CfDeltaIndicatorAttributes> & { [K in keyof CfDeltaIndicator & keyof CfDeltaIndicatorAttributes]?: CfDeltaIndicator[K] } & { [K in keyof CfDeltaIndicator & keyof CfDeltaIndicatorAttributes as `attr:${K}`]?: CfDeltaIndicatorAttributes[K] } & { [K in keyof CfDeltaIndicator & keyof CfDeltaIndicatorAttributes as `prop:${K}`]?: CfDeltaIndicator[K] };
-        "cf-detail-page": Omit<CfDetailPage, keyof CfDetailPageAttributes> & { [K in keyof CfDetailPage & keyof CfDetailPageAttributes]?: CfDetailPage[K] } & { [K in keyof CfDetailPage & keyof CfDetailPageAttributes as `attr:${K}`]?: CfDetailPageAttributes[K] } & { [K in keyof CfDetailPage & keyof CfDetailPageAttributes as `prop:${K}`]?: CfDetailPage[K] };
-        "cf-detail-panel": Omit<CfDetailPanel, keyof CfDetailPanelAttributes> & { [K in keyof CfDetailPanel & keyof CfDetailPanelAttributes]?: CfDetailPanel[K] } & { [K in keyof CfDetailPanel & keyof CfDetailPanelAttributes as `attr:${K}`]?: CfDetailPanelAttributes[K] } & { [K in keyof CfDetailPanel & keyof CfDetailPanelAttributes as `prop:${K}`]?: CfDetailPanel[K] };
         "cf-details": Omit<CfDetails, keyof CfDetailsAttributes> & { [K in keyof CfDetails & keyof CfDetailsAttributes]?: CfDetails[K] } & { [K in keyof CfDetails & keyof CfDetailsAttributes as `attr:${K}`]?: CfDetailsAttributes[K] } & { [K in keyof CfDetails & keyof CfDetailsAttributes as `prop:${K}`]?: CfDetails[K] };
         "cf-diagram-canvas": Omit<CfDiagramCanvas, keyof CfDiagramCanvasAttributes> & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes]?: CfDiagramCanvas[K] } & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes as `attr:${K}`]?: CfDiagramCanvasAttributes[K] } & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes as `prop:${K}`]?: CfDiagramCanvas[K] };
         "cf-diagram-group": Omit<CfDiagramGroup, keyof CfDiagramGroupAttributes> & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes]?: CfDiagramGroup[K] } & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes as `attr:${K}`]?: CfDiagramGroupAttributes[K] } & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes as `prop:${K}`]?: CfDiagramGroup[K] };
@@ -26162,8 +23599,6 @@ declare namespace LocalJSX {
         "cf-dropdown-menu": Omit<CfDropdownMenu, keyof CfDropdownMenuAttributes> & { [K in keyof CfDropdownMenu & keyof CfDropdownMenuAttributes]?: CfDropdownMenu[K] } & { [K in keyof CfDropdownMenu & keyof CfDropdownMenuAttributes as `attr:${K}`]?: CfDropdownMenuAttributes[K] } & { [K in keyof CfDropdownMenu & keyof CfDropdownMenuAttributes as `prop:${K}`]?: CfDropdownMenu[K] };
         "cf-echart": Omit<CfEchart, keyof CfEchartAttributes> & { [K in keyof CfEchart & keyof CfEchartAttributes]?: CfEchart[K] } & { [K in keyof CfEchart & keyof CfEchartAttributes as `attr:${K}`]?: CfEchartAttributes[K] } & { [K in keyof CfEchart & keyof CfEchartAttributes as `prop:${K}`]?: CfEchart[K] };
         "cf-empty-state": Omit<CfEmptyState, keyof CfEmptyStateAttributes> & { [K in keyof CfEmptyState & keyof CfEmptyStateAttributes]?: CfEmptyState[K] } & { [K in keyof CfEmptyState & keyof CfEmptyStateAttributes as `attr:${K}`]?: CfEmptyStateAttributes[K] } & { [K in keyof CfEmptyState & keyof CfEmptyStateAttributes as `prop:${K}`]?: CfEmptyState[K] };
-        "cf-error-page": Omit<CfErrorPage, keyof CfErrorPageAttributes> & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes]?: CfErrorPage[K] } & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes as `attr:${K}`]?: CfErrorPageAttributes[K] } & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes as `prop:${K}`]?: CfErrorPage[K] };
-        "cf-error-page-help-item": Omit<CfErrorPageHelpItem, keyof CfErrorPageHelpItemAttributes> & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes]?: CfErrorPageHelpItem[K] } & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes as `attr:${K}`]?: CfErrorPageHelpItemAttributes[K] } & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes as `prop:${K}`]?: CfErrorPageHelpItem[K] };
         "cf-fieldset": Omit<CfFieldset, keyof CfFieldsetAttributes> & { [K in keyof CfFieldset & keyof CfFieldsetAttributes]?: CfFieldset[K] } & { [K in keyof CfFieldset & keyof CfFieldsetAttributes as `attr:${K}`]?: CfFieldsetAttributes[K] } & { [K in keyof CfFieldset & keyof CfFieldsetAttributes as `prop:${K}`]?: CfFieldset[K] };
         "cf-figure-and-caption": Omit<CfFigureAndCaption, keyof CfFigureAndCaptionAttributes> & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes]?: CfFigureAndCaption[K] } & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes as `attr:${K}`]?: CfFigureAndCaptionAttributes[K] } & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes as `prop:${K}`]?: CfFigureAndCaption[K] };
         "cf-file-upload": Omit<CfFileUpload, keyof CfFileUploadAttributes> & { [K in keyof CfFileUpload & keyof CfFileUploadAttributes]?: CfFileUpload[K] } & { [K in keyof CfFileUpload & keyof CfFileUploadAttributes as `attr:${K}`]?: CfFileUploadAttributes[K] } & { [K in keyof CfFileUpload & keyof CfFileUploadAttributes as `prop:${K}`]?: CfFileUpload[K] };
@@ -26175,15 +23610,11 @@ declare namespace LocalJSX {
         "cf-form": Omit<CfForm, keyof CfFormAttributes> & { [K in keyof CfForm & keyof CfFormAttributes]?: CfForm[K] } & { [K in keyof CfForm & keyof CfFormAttributes as `attr:${K}`]?: CfFormAttributes[K] } & { [K in keyof CfForm & keyof CfFormAttributes as `prop:${K}`]?: CfForm[K] };
         "cf-form-field": Omit<CfFormField, keyof CfFormFieldAttributes> & { [K in keyof CfFormField & keyof CfFormFieldAttributes]?: CfFormField[K] } & { [K in keyof CfFormField & keyof CfFormFieldAttributes as `attr:${K}`]?: CfFormFieldAttributes[K] } & { [K in keyof CfFormField & keyof CfFormFieldAttributes as `prop:${K}`]?: CfFormField[K] };
         "cf-form-layout": Omit<CfFormLayout, keyof CfFormLayoutAttributes> & { [K in keyof CfFormLayout & keyof CfFormLayoutAttributes]?: CfFormLayout[K] } & { [K in keyof CfFormLayout & keyof CfFormLayoutAttributes as `attr:${K}`]?: CfFormLayoutAttributes[K] } & { [K in keyof CfFormLayout & keyof CfFormLayoutAttributes as `prop:${K}`]?: CfFormLayout[K] };
-        "cf-form-page": Omit<CfFormPage, keyof CfFormPageAttributes> & { [K in keyof CfFormPage & keyof CfFormPageAttributes]?: CfFormPage[K] } & { [K in keyof CfFormPage & keyof CfFormPageAttributes as `attr:${K}`]?: CfFormPageAttributes[K] } & { [K in keyof CfFormPage & keyof CfFormPageAttributes as `prop:${K}`]?: CfFormPage[K] };
-        "cf-form-step": Omit<CfFormStep, keyof CfFormStepAttributes> & { [K in keyof CfFormStep & keyof CfFormStepAttributes]?: CfFormStep[K] } & { [K in keyof CfFormStep & keyof CfFormStepAttributes as `attr:${K}`]?: CfFormStepAttributes[K] } & { [K in keyof CfFormStep & keyof CfFormStepAttributes as `prop:${K}`]?: CfFormStep[K] };
         "cf-funnel-chart": Omit<CfFunnelChart, keyof CfFunnelChartAttributes> & { [K in keyof CfFunnelChart & keyof CfFunnelChartAttributes]?: CfFunnelChart[K] } & { [K in keyof CfFunnelChart & keyof CfFunnelChartAttributes as `attr:${K}`]?: CfFunnelChartAttributes[K] } & { [K in keyof CfFunnelChart & keyof CfFunnelChartAttributes as `prop:${K}`]?: CfFunnelChart[K] };
         "cf-gantt-chart": Omit<CfGanttChart, keyof CfGanttChartAttributes> & { [K in keyof CfGanttChart & keyof CfGanttChartAttributes]?: CfGanttChart[K] } & { [K in keyof CfGanttChart & keyof CfGanttChartAttributes as `attr:${K}`]?: CfGanttChartAttributes[K] } & { [K in keyof CfGanttChart & keyof CfGanttChartAttributes as `prop:${K}`]?: CfGanttChart[K] };
         "cf-gauge": Omit<CfGauge, keyof CfGaugeAttributes> & { [K in keyof CfGauge & keyof CfGaugeAttributes]?: CfGauge[K] } & { [K in keyof CfGauge & keyof CfGaugeAttributes as `attr:${K}`]?: CfGaugeAttributes[K] } & { [K in keyof CfGauge & keyof CfGaugeAttributes as `prop:${K}`]?: CfGauge[K] };
-        "cf-global-search": Omit<CfGlobalSearch, keyof CfGlobalSearchAttributes> & { [K in keyof CfGlobalSearch & keyof CfGlobalSearchAttributes]?: CfGlobalSearch[K] } & { [K in keyof CfGlobalSearch & keyof CfGlobalSearchAttributes as `attr:${K}`]?: CfGlobalSearchAttributes[K] } & { [K in keyof CfGlobalSearch & keyof CfGlobalSearchAttributes as `prop:${K}`]?: CfGlobalSearch[K] };
         "cf-heatmap": Omit<CfHeatmap, keyof CfHeatmapAttributes> & { [K in keyof CfHeatmap & keyof CfHeatmapAttributes]?: CfHeatmap[K] } & { [K in keyof CfHeatmap & keyof CfHeatmapAttributes as `attr:${K}`]?: CfHeatmapAttributes[K] } & { [K in keyof CfHeatmap & keyof CfHeatmapAttributes as `prop:${K}`]?: CfHeatmap[K] };
         "cf-histogram": Omit<CfHistogram, keyof CfHistogramAttributes> & { [K in keyof CfHistogram & keyof CfHistogramAttributes]?: CfHistogram[K] } & { [K in keyof CfHistogram & keyof CfHistogramAttributes as `attr:${K}`]?: CfHistogramAttributes[K] } & { [K in keyof CfHistogram & keyof CfHistogramAttributes as `prop:${K}`]?: CfHistogram[K] };
-        "cf-home-page": Omit<CfHomePage, keyof CfHomePageAttributes> & { [K in keyof CfHomePage & keyof CfHomePageAttributes]?: CfHomePage[K] } & { [K in keyof CfHomePage & keyof CfHomePageAttributes as `attr:${K}`]?: CfHomePageAttributes[K] } & { [K in keyof CfHomePage & keyof CfHomePageAttributes as `prop:${K}`]?: CfHomePage[K] };
         "cf-hover-card": Omit<CfHoverCard, keyof CfHoverCardAttributes> & { [K in keyof CfHoverCard & keyof CfHoverCardAttributes]?: CfHoverCard[K] } & { [K in keyof CfHoverCard & keyof CfHoverCardAttributes as `attr:${K}`]?: CfHoverCardAttributes[K] } & { [K in keyof CfHoverCard & keyof CfHoverCardAttributes as `prop:${K}`]?: CfHoverCard[K] };
         "cf-image": Omit<CfImage, keyof CfImageAttributes> & { [K in keyof CfImage & keyof CfImageAttributes]?: CfImage[K] } & { [K in keyof CfImage & keyof CfImageAttributes as `attr:${K}`]?: CfImageAttributes[K] } & { [K in keyof CfImage & keyof CfImageAttributes as `prop:${K}`]?: CfImage[K] };
         "cf-image-gallery": Omit<CfImageGallery, keyof CfImageGalleryAttributes> & { [K in keyof CfImageGallery & keyof CfImageGalleryAttributes]?: CfImageGallery[K] } & { [K in keyof CfImageGallery & keyof CfImageGalleryAttributes as `attr:${K}`]?: CfImageGalleryAttributes[K] } & { [K in keyof CfImageGallery & keyof CfImageGalleryAttributes as `prop:${K}`]?: CfImageGallery[K] };
@@ -26201,7 +23632,6 @@ declare namespace LocalJSX {
         "cf-link-list-item": Omit<CfLinkListItem, keyof CfLinkListItemAttributes> & { [K in keyof CfLinkListItem & keyof CfLinkListItemAttributes]?: CfLinkListItem[K] } & { [K in keyof CfLinkListItem & keyof CfLinkListItemAttributes as `attr:${K}`]?: CfLinkListItemAttributes[K] } & { [K in keyof CfLinkListItem & keyof CfLinkListItemAttributes as `prop:${K}`]?: CfLinkListItem[K] };
         "cf-list-and-detail": Omit<CfListAndDetail, keyof CfListAndDetailAttributes> & { [K in keyof CfListAndDetail & keyof CfListAndDetailAttributes]?: CfListAndDetail[K] } & { [K in keyof CfListAndDetail & keyof CfListAndDetailAttributes as `attr:${K}`]?: CfListAndDetailAttributes[K] } & { [K in keyof CfListAndDetail & keyof CfListAndDetailAttributes as `prop:${K}`]?: CfListAndDetail[K] };
         "cf-list-and-detail-item": Omit<CfListAndDetailItem, keyof CfListAndDetailItemAttributes> & { [K in keyof CfListAndDetailItem & keyof CfListAndDetailItemAttributes]?: CfListAndDetailItem[K] } & { [K in keyof CfListAndDetailItem & keyof CfListAndDetailItemAttributes as `attr:${K}`]?: CfListAndDetailItemAttributes[K] } & { [K in keyof CfListAndDetailItem & keyof CfListAndDetailItemAttributes as `prop:${K}`]?: CfListAndDetailItem[K] };
-        "cf-list-page": Omit<CfListPage, keyof CfListPageAttributes> & { [K in keyof CfListPage & keyof CfListPageAttributes]?: CfListPage[K] } & { [K in keyof CfListPage & keyof CfListPageAttributes as `attr:${K}`]?: CfListPageAttributes[K] } & { [K in keyof CfListPage & keyof CfListPageAttributes as `prop:${K}`]?: CfListPage[K] };
         "cf-live-region-announcer": CfLiveRegionAnnouncer;
         "cf-loading-overlay": Omit<CfLoadingOverlay, keyof CfLoadingOverlayAttributes> & { [K in keyof CfLoadingOverlay & keyof CfLoadingOverlayAttributes]?: CfLoadingOverlay[K] } & { [K in keyof CfLoadingOverlay & keyof CfLoadingOverlayAttributes as `attr:${K}`]?: CfLoadingOverlayAttributes[K] } & { [K in keyof CfLoadingOverlay & keyof CfLoadingOverlayAttributes as `prop:${K}`]?: CfLoadingOverlay[K] };
         "cf-masonry": Omit<CfMasonry, keyof CfMasonryAttributes> & { [K in keyof CfMasonry & keyof CfMasonryAttributes]?: CfMasonry[K] } & { [K in keyof CfMasonry & keyof CfMasonryAttributes as `attr:${K}`]?: CfMasonryAttributes[K] } & { [K in keyof CfMasonry & keyof CfMasonryAttributes as `prop:${K}`]?: CfMasonry[K] };
@@ -26214,15 +23644,11 @@ declare namespace LocalJSX {
         "cf-metric-strip": Omit<CfMetricStrip, keyof CfMetricStripAttributes> & { [K in keyof CfMetricStrip & keyof CfMetricStripAttributes]?: CfMetricStrip[K] } & { [K in keyof CfMetricStrip & keyof CfMetricStripAttributes as `attr:${K}`]?: CfMetricStripAttributes[K] } & { [K in keyof CfMetricStrip & keyof CfMetricStripAttributes as `prop:${K}`]?: CfMetricStrip[K] };
         "cf-mini-bars": Omit<CfMiniBars, keyof CfMiniBarsAttributes> & { [K in keyof CfMiniBars & keyof CfMiniBarsAttributes]?: CfMiniBars[K] } & { [K in keyof CfMiniBars & keyof CfMiniBarsAttributes as `attr:${K}`]?: CfMiniBarsAttributes[K] } & { [K in keyof CfMiniBars & keyof CfMiniBarsAttributes as `prop:${K}`]?: CfMiniBars[K] };
         "cf-modal-dialog": Omit<CfModalDialog, keyof CfModalDialogAttributes> & { [K in keyof CfModalDialog & keyof CfModalDialogAttributes]?: CfModalDialog[K] } & { [K in keyof CfModalDialog & keyof CfModalDialogAttributes as `attr:${K}`]?: CfModalDialogAttributes[K] } & { [K in keyof CfModalDialog & keyof CfModalDialogAttributes as `prop:${K}`]?: CfModalDialog[K] };
-        "cf-multi-step-form": Omit<CfMultiStepForm, keyof CfMultiStepFormAttributes> & { [K in keyof CfMultiStepForm & keyof CfMultiStepFormAttributes]?: CfMultiStepForm[K] } & { [K in keyof CfMultiStepForm & keyof CfMultiStepFormAttributes as `attr:${K}`]?: CfMultiStepFormAttributes[K] } & { [K in keyof CfMultiStepForm & keyof CfMultiStepFormAttributes as `prop:${K}`]?: CfMultiStepForm[K] };
         "cf-multiselect": Omit<CfMultiselect, keyof CfMultiselectAttributes> & { [K in keyof CfMultiselect & keyof CfMultiselectAttributes]?: CfMultiselect[K] } & { [K in keyof CfMultiselect & keyof CfMultiselectAttributes as `attr:${K}`]?: CfMultiselectAttributes[K] } & { [K in keyof CfMultiselect & keyof CfMultiselectAttributes as `prop:${K}`]?: CfMultiselect[K] };
         "cf-number-input": Omit<CfNumberInput, keyof CfNumberInputAttributes> & { [K in keyof CfNumberInput & keyof CfNumberInputAttributes]?: CfNumberInput[K] } & { [K in keyof CfNumberInput & keyof CfNumberInputAttributes as `attr:${K}`]?: CfNumberInputAttributes[K] } & { [K in keyof CfNumberInput & keyof CfNumberInputAttributes as `prop:${K}`]?: CfNumberInput[K] };
         "cf-onboarding-tour": Omit<CfOnboardingTour, keyof CfOnboardingTourAttributes> & { [K in keyof CfOnboardingTour & keyof CfOnboardingTourAttributes]?: CfOnboardingTour[K] } & { [K in keyof CfOnboardingTour & keyof CfOnboardingTourAttributes as `attr:${K}`]?: CfOnboardingTourAttributes[K] } & { [K in keyof CfOnboardingTour & keyof CfOnboardingTourAttributes as `prop:${K}`]?: CfOnboardingTour[K] };
         "cf-one-time-code-input": Omit<CfOneTimeCodeInput, keyof CfOneTimeCodeInputAttributes> & { [K in keyof CfOneTimeCodeInput & keyof CfOneTimeCodeInputAttributes]?: CfOneTimeCodeInput[K] } & { [K in keyof CfOneTimeCodeInput & keyof CfOneTimeCodeInputAttributes as `attr:${K}`]?: CfOneTimeCodeInputAttributes[K] } & { [K in keyof CfOneTimeCodeInput & keyof CfOneTimeCodeInputAttributes as `prop:${K}`]?: CfOneTimeCodeInput[K] };
         "cf-ordered-list": Omit<CfOrderedList, keyof CfOrderedListAttributes> & { [K in keyof CfOrderedList & keyof CfOrderedListAttributes]?: CfOrderedList[K] } & { [K in keyof CfOrderedList & keyof CfOrderedListAttributes as `attr:${K}`]?: CfOrderedListAttributes[K] } & { [K in keyof CfOrderedList & keyof CfOrderedListAttributes as `prop:${K}`]?: CfOrderedList[K] };
-        "cf-page-footer-block": Omit<CfPageFooterBlock, keyof CfPageFooterBlockAttributes> & { [K in keyof CfPageFooterBlock & keyof CfPageFooterBlockAttributes]?: CfPageFooterBlock[K] } & { [K in keyof CfPageFooterBlock & keyof CfPageFooterBlockAttributes as `attr:${K}`]?: CfPageFooterBlockAttributes[K] } & { [K in keyof CfPageFooterBlock & keyof CfPageFooterBlockAttributes as `prop:${K}`]?: CfPageFooterBlock[K] };
-        "cf-page-header": Omit<CfPageHeader, keyof CfPageHeaderAttributes> & { [K in keyof CfPageHeader & keyof CfPageHeaderAttributes]?: CfPageHeader[K] } & { [K in keyof CfPageHeader & keyof CfPageHeaderAttributes as `attr:${K}`]?: CfPageHeaderAttributes[K] } & { [K in keyof CfPageHeader & keyof CfPageHeaderAttributes as `prop:${K}`]?: CfPageHeader[K] };
-        "cf-page-header-block": Omit<CfPageHeaderBlock, keyof CfPageHeaderBlockAttributes> & { [K in keyof CfPageHeaderBlock & keyof CfPageHeaderBlockAttributes]?: CfPageHeaderBlock[K] } & { [K in keyof CfPageHeaderBlock & keyof CfPageHeaderBlockAttributes as `attr:${K}`]?: CfPageHeaderBlockAttributes[K] } & { [K in keyof CfPageHeaderBlock & keyof CfPageHeaderBlockAttributes as `prop:${K}`]?: CfPageHeaderBlock[K] };
         "cf-pagination": Omit<CfPagination, keyof CfPaginationAttributes> & { [K in keyof CfPagination & keyof CfPaginationAttributes]?: CfPagination[K] } & { [K in keyof CfPagination & keyof CfPaginationAttributes as `attr:${K}`]?: CfPaginationAttributes[K] } & { [K in keyof CfPagination & keyof CfPaginationAttributes as `prop:${K}`]?: CfPagination[K] };
         "cf-password-input": Omit<CfPasswordInput, keyof CfPasswordInputAttributes> & { [K in keyof CfPasswordInput & keyof CfPasswordInputAttributes]?: CfPasswordInput[K] } & { [K in keyof CfPasswordInput & keyof CfPasswordInputAttributes as `attr:${K}`]?: CfPasswordInputAttributes[K] } & { [K in keyof CfPasswordInput & keyof CfPasswordInputAttributes as `prop:${K}`]?: CfPasswordInput[K] };
         "cf-password-strength": Omit<CfPasswordStrength, keyof CfPasswordStrengthAttributes> & { [K in keyof CfPasswordStrength & keyof CfPasswordStrengthAttributes]?: CfPasswordStrength[K] } & { [K in keyof CfPasswordStrength & keyof CfPasswordStrengthAttributes as `attr:${K}`]?: CfPasswordStrengthAttributes[K] } & { [K in keyof CfPasswordStrength & keyof CfPasswordStrengthAttributes as `prop:${K}`]?: CfPasswordStrength[K] };
@@ -26249,16 +23675,10 @@ declare namespace LocalJSX {
         "cf-scatter-plot": Omit<CfScatterPlot, keyof CfScatterPlotAttributes> & { [K in keyof CfScatterPlot & keyof CfScatterPlotAttributes]?: CfScatterPlot[K] } & { [K in keyof CfScatterPlot & keyof CfScatterPlotAttributes as `attr:${K}`]?: CfScatterPlotAttributes[K] } & { [K in keyof CfScatterPlot & keyof CfScatterPlotAttributes as `prop:${K}`]?: CfScatterPlot[K] };
         "cf-scroll-wrapper": Omit<CfScrollWrapper, keyof CfScrollWrapperAttributes> & { [K in keyof CfScrollWrapper & keyof CfScrollWrapperAttributes]?: CfScrollWrapper[K] } & { [K in keyof CfScrollWrapper & keyof CfScrollWrapperAttributes as `attr:${K}`]?: CfScrollWrapperAttributes[K] } & { [K in keyof CfScrollWrapper & keyof CfScrollWrapperAttributes as `prop:${K}`]?: CfScrollWrapper[K] };
         "cf-search-input": Omit<CfSearchInput, keyof CfSearchInputAttributes> & { [K in keyof CfSearchInput & keyof CfSearchInputAttributes]?: CfSearchInput[K] } & { [K in keyof CfSearchInput & keyof CfSearchInputAttributes as `attr:${K}`]?: CfSearchInputAttributes[K] } & { [K in keyof CfSearchInput & keyof CfSearchInputAttributes as `prop:${K}`]?: CfSearchInput[K] };
-        "cf-search-result": Omit<CfSearchResult, keyof CfSearchResultAttributes> & { [K in keyof CfSearchResult & keyof CfSearchResultAttributes]?: CfSearchResult[K] } & { [K in keyof CfSearchResult & keyof CfSearchResultAttributes as `attr:${K}`]?: CfSearchResultAttributes[K] } & { [K in keyof CfSearchResult & keyof CfSearchResultAttributes as `prop:${K}`]?: CfSearchResult[K] };
-        "cf-search-results-page": Omit<CfSearchResultsPage, keyof CfSearchResultsPageAttributes> & { [K in keyof CfSearchResultsPage & keyof CfSearchResultsPageAttributes]?: CfSearchResultsPage[K] } & { [K in keyof CfSearchResultsPage & keyof CfSearchResultsPageAttributes as `attr:${K}`]?: CfSearchResultsPageAttributes[K] } & { [K in keyof CfSearchResultsPage & keyof CfSearchResultsPageAttributes as `prop:${K}`]?: CfSearchResultsPage[K] };
         "cf-section": Omit<CfSection, keyof CfSectionAttributes> & { [K in keyof CfSection & keyof CfSectionAttributes]?: CfSection[K] } & { [K in keyof CfSection & keyof CfSectionAttributes as `attr:${K}`]?: CfSectionAttributes[K] } & { [K in keyof CfSection & keyof CfSectionAttributes as `prop:${K}`]?: CfSection[K] };
-        "cf-section-landing-card": Omit<CfSectionLandingCard, keyof CfSectionLandingCardAttributes> & { [K in keyof CfSectionLandingCard & keyof CfSectionLandingCardAttributes]?: CfSectionLandingCard[K] } & { [K in keyof CfSectionLandingCard & keyof CfSectionLandingCardAttributes as `attr:${K}`]?: CfSectionLandingCardAttributes[K] } & { [K in keyof CfSectionLandingCard & keyof CfSectionLandingCardAttributes as `prop:${K}`]?: CfSectionLandingCard[K] };
-        "cf-section-landing-group": Omit<CfSectionLandingGroup, keyof CfSectionLandingGroupAttributes> & { [K in keyof CfSectionLandingGroup & keyof CfSectionLandingGroupAttributes]?: CfSectionLandingGroup[K] } & { [K in keyof CfSectionLandingGroup & keyof CfSectionLandingGroupAttributes as `attr:${K}`]?: CfSectionLandingGroupAttributes[K] } & { [K in keyof CfSectionLandingGroup & keyof CfSectionLandingGroupAttributes as `prop:${K}`]?: CfSectionLandingGroup[K] };
-        "cf-section-landing-page": Omit<CfSectionLandingPage, keyof CfSectionLandingPageAttributes> & { [K in keyof CfSectionLandingPage & keyof CfSectionLandingPageAttributes]?: CfSectionLandingPage[K] } & { [K in keyof CfSectionLandingPage & keyof CfSectionLandingPageAttributes as `attr:${K}`]?: CfSectionLandingPageAttributes[K] } & { [K in keyof CfSectionLandingPage & keyof CfSectionLandingPageAttributes as `prop:${K}`]?: CfSectionLandingPage[K] };
         "cf-select": Omit<CfSelect, keyof CfSelectAttributes> & { [K in keyof CfSelect & keyof CfSelectAttributes]?: CfSelect[K] } & { [K in keyof CfSelect & keyof CfSelectAttributes as `attr:${K}`]?: CfSelectAttributes[K] } & { [K in keyof CfSelect & keyof CfSelectAttributes as `prop:${K}`]?: CfSelect[K] };
         "cf-sequence-diagram": Omit<CfSequenceDiagram, keyof CfSequenceDiagramAttributes> & { [K in keyof CfSequenceDiagram & keyof CfSequenceDiagramAttributes]?: CfSequenceDiagram[K] } & { [K in keyof CfSequenceDiagram & keyof CfSequenceDiagramAttributes as `attr:${K}`]?: CfSequenceDiagramAttributes[K] } & { [K in keyof CfSequenceDiagram & keyof CfSequenceDiagramAttributes as `prop:${K}`]?: CfSequenceDiagram[K] };
         "cf-side-navigation": Omit<CfSideNavigation, keyof CfSideNavigationAttributes> & { [K in keyof CfSideNavigation & keyof CfSideNavigationAttributes]?: CfSideNavigation[K] } & { [K in keyof CfSideNavigation & keyof CfSideNavigationAttributes as `attr:${K}`]?: CfSideNavigationAttributes[K] } & { [K in keyof CfSideNavigation & keyof CfSideNavigationAttributes as `prop:${K}`]?: CfSideNavigation[K] };
-        "cf-sign-in-page": Omit<CfSignInPage, keyof CfSignInPageAttributes> & { [K in keyof CfSignInPage & keyof CfSignInPageAttributes]?: CfSignInPage[K] } & { [K in keyof CfSignInPage & keyof CfSignInPageAttributes as `attr:${K}`]?: CfSignInPageAttributes[K] } & { [K in keyof CfSignInPage & keyof CfSignInPageAttributes as `prop:${K}`]?: CfSignInPage[K] };
         "cf-signature-block": Omit<CfSignatureBlock, keyof CfSignatureBlockAttributes> & { [K in keyof CfSignatureBlock & keyof CfSignatureBlockAttributes]?: CfSignatureBlock[K] } & { [K in keyof CfSignatureBlock & keyof CfSignatureBlockAttributes as `attr:${K}`]?: CfSignatureBlockAttributes[K] } & { [K in keyof CfSignatureBlock & keyof CfSignatureBlockAttributes as `prop:${K}`]?: CfSignatureBlock[K] };
         "cf-signature-block-signer": Omit<CfSignatureBlockSigner, keyof CfSignatureBlockSignerAttributes> & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes]?: CfSignatureBlockSigner[K] } & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes as `attr:${K}`]?: CfSignatureBlockSignerAttributes[K] } & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes as `prop:${K}`]?: CfSignatureBlockSigner[K] };
         "cf-skeleton": Omit<CfSkeleton, keyof CfSkeletonAttributes> & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes]?: CfSkeleton[K] } & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes as `attr:${K}`]?: CfSkeletonAttributes[K] } & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes as `prop:${K}`]?: CfSkeleton[K] };
@@ -26311,11 +23731,6 @@ declare module "@stencil/core" {
              */
             "cf-accordion-item": LocalJSX.IntrinsicElements["cf-accordion-item"] & JSXBase.HTMLAttributes<HTMLCfAccordionItemElement>;
             /**
-             * One entry in the history of a `cf-detail-panel`. It draws nothing itself: the panel draws it as a list item. The
-             * `time` is when it happened, and the content between the tags says what happened. List the newest entry first.
-             */
-            "cf-activity-item": LocalJSX.IntrinsicElements["cf-activity-item"] & JSXBase.HTMLAttributes<HTMLCfActivityItemElement>;
-            /**
              * A message for a whole page or service, full width at the top of the content.
              * @fires cf-close - When the user dismisses the banner. Cancelable. `detail.reason` is `close-button`.
              */
@@ -26328,21 +23743,11 @@ declare module "@stencil/core" {
              */
             "cf-alluvial-chart": LocalJSX.IntrinsicElements["cf-alluvial-chart"] & JSXBase.HTMLAttributes<HTMLCfAlluvialChartElement>;
             /**
-             * The bottom of an application: the brand band, columns of links, the site identifier with the standard
-             * links, and a copyright line.
-             */
-            "cf-app-footer": LocalJSX.IntrinsicElements["cf-app-footer"] & JSXBase.HTMLAttributes<HTMLCfAppFooterElement>;
-            /**
-             * The top of an application: the brand band, the account and service name, navigation, search, and actions.
-             * Below the wide range the navigation opens from a menu button as a full-width panel under the bar.
-             * @fires cf-toggle - When the navigation panel opens or closes. The detail holds `open`.
-             */
-            "cf-app-header": LocalJSX.IntrinsicElements["cf-app-header"] & JSXBase.HTMLAttributes<HTMLCfAppHeaderElement>;
-            /**
-             * The app shell is the frame of an application screen: the skip link, a banner, the app header, the side
-             * navigation, the main region, a supporting pane, and the footer. Each region is a named slot that holds one tag
-             * (`cf-app-header`, `cf-side-navigation`, `cf-app-footer`, and for the banner the tag of a banner). The content between the tags is the
-             * main region, normally a `cf-page-header` and then the content of the screen. A region with nothing in it is not drawn.
+             * The app shell is the frame of an application screen: the skip link, a banner, the header region, the side
+             * navigation, the main region, a supporting pane, and the footer region. Each region is a named slot. The header and the
+             * footer hold what the application puts there, normally a `header` and a `footer` element with a band and a container. The content
+             * between the tags is the main region, normally the title of the screen and then its content. A region with nothing in it is not drawn.
+             * The header stays at the top of the window while the page moves, unless `header` is `static`.
              * The shell draws the skip link and sends focus to the main region when it is used.
              */
             "cf-app-shell": LocalJSX.IntrinsicElements["cf-app-shell"] & JSXBase.HTMLAttributes<HTMLCfAppShellElement>;
@@ -26499,17 +23904,6 @@ declare module "@stencil/core" {
              */
             "cf-chart-layout": LocalJSX.IntrinsicElements["cf-chart-layout"] & JSXBase.HTMLAttributes<HTMLCfChartLayoutElement>;
             /**
-             * A chart page shows several charts of one subject under shared filters. The eyebrow, the title, and the lead text
-             * are attributes. The filters are the content of the `filters` slot, normally two or three `cf-select` tags. The
-             * `statement` says which period and scope the charts show, and the page announces it when it changes. The charts are
-             * `cf-chart-page-item` tags between the tags, each holding a `cf-card` with one `cf-chart-layout`.
-             */
-            "cf-chart-page": LocalJSX.IntrinsicElements["cf-chart-page"] & JSXBase.HTMLAttributes<HTMLCfChartPageElement>;
-            /**
-             * One chart of a chart page. It holds a `cf-card` with one `cf-chart-layout`. With `wide`, the chart spans every column from the wide range up.
-             */
-            "cf-chart-page-item": LocalJSX.IntrinsicElements["cf-chart-page-item"] & JSXBase.HTMLAttributes<HTMLCfChartPageItemElement>;
-            /**
              * The messages of a conversation, oldest first: `cf-chat-message` elements between the tags. It stays at the newest message as
              * messages arrive and grow, until the user scrolls up. Then a button says that there are new ones. A screen reader reads
              * each new message once. Messages of one person that follow each other show the name and the picture once.
@@ -26585,26 +23979,21 @@ declare module "@stencil/core" {
              * An editable combobox with a list of suggestions. The user types, the list narrows to the matching options, and the
              * user chooses one. The control submits the value of the chosen option. Follows the Editable Combobox With List
              * Autocomplete pattern of the WAI-ARIA Authoring Practices.
-             * `options` is a list of `{ value, label, hint, group, disabled }`. `filter` is an optional function that takes the
+             * `options` is a list of `{ value, label, hint, group, disabled, icon, keywords }`: `icon` stands before the label, and `keywords` are words that
+             * find the option and are not shown. `filter` is an optional function that takes the
              * typed text and returns the options, or a Promise of them, for a list that lives on a server. While the Promise is
              * pending the list shows a loading message. When the function throws or the Promise rejects, the popup shows
              * `filter-error-text` and no list, the status region announces it, the element fires `cf-filter-error`, and the error is
              * written to the console. The next key tries again. A value that is not in `options` shows `value-label` until the user chooses another.
              * With `allow-custom` the user may also keep the typed text as the value. The list then ends with a choice that takes the text as it
              * stands, and leaving the field takes it too. Text that names an option always chooses that option.
+             * With `auto-highlight="false"` no option is active while a person types. Together with `allow-custom` this makes a search field with
+             * suggestions: Enter sends the typed text, and an arrow key goes into the suggestions.
              * @fires input - When the chosen option changes.
              * @fires change - When the user chooses an option, or clears the field.
              * @fires cf-filter-error - When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
              */
             "cf-combobox": LocalJSX.IntrinsicElements["cf-combobox"] & JSXBase.HTMLAttributes<HTMLCfComboboxElement>;
-            /**
-             * A window that finds a command or a page by a few typed letters and runs it, without leaving the keyboard. Follows the Combobox pattern of the WAI-ARIA
-             * Authoring Practices.
-             * Each command is `{ label, value, group, icon, description, keywords, href }`.
-             * @fires cf-select - The user chose a command. Cancelable. `detail.value` is its `value`, or its `label` when it has no value. Unless canceled, the page goes to its `href`.
-             * @fires cf-close - The palette has closed. `detail.reason` is `select`, `escape`, `close-button`, `backdrop`, `hotkey`, or `method`.
-             */
-            "cf-command-palette": LocalJSX.IntrinsicElements["cf-command-palette"] & JSXBase.HTMLAttributes<HTMLCfCommandPaletteElement>;
             /**
              * A confidence indicator shows how much to trust an estimate, as 3 segments and a word. The `level` attribute is
              * `high` (3 segments filled), `medium` (2), or `low` (1). The element writes the word, such as "High confidence". The
@@ -26637,22 +24026,6 @@ declare module "@stencil/core" {
              * @fires cf-select - The user chose an item. `detail.value` is the item's value and `detail.context` is the context.
              */
             "cf-context-menu": LocalJSX.IntrinsicElements["cf-context-menu"] & JSXBase.HTMLAttributes<HTMLCfContextMenuElement>;
-            /**
-             * A create resource flow takes the reader from the primary button of a list, through a form, to the new item in the
-             * list. The list is the content between the tags, normally a `cf-data-table`. The tag draws the page header with the
-             * create button, the count line, and the form. The form opens in a modal dialog (`form="modal"`, for 3 fields or fewer)
-             * or in its own page that replaces the list (`form="page"`). The element owns which of the two views shows, opens and
-             * closes the form, moves focus to the form and back to the create button, and tells the page what the reader did. The
-             * fields are the content of the `fields` slot. The page checks the answers when `cf-submit` fires, sets the errors on
-             * its fields and in the `errors` slot, and on success updates the list and calls `close()`.
-             * @fires cf-open - The form opened, because the reader pressed the create button or the page called `open()`.
-             * @fires cf-close - The form closed, because the reader cancelled or the page called `close()`.
-             * @fires cf-cancel - The reader pressed Cancel, the close button of the modal, Escape, or the list level of the
-             * breadcrumb. Cancelable. Cancel it to keep the form open, for example to ask "Discard this service account?", and
-             * call `close()` when the reader agrees.
-             * @fires cf-submit - The reader pressed the create button or pressed Enter in a field. The page reads its fields.
-             */
-            "cf-create-resource-flow": LocalJSX.IntrinsicElements["cf-create-resource-flow"] & JSXBase.HTMLAttributes<HTMLCfCreateResourceFlowElement>;
             /**
              * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
              * `columns` is an array of `{ key, label, sortable, align: 'start' | 'end', numeric, width, render }`. `render` is an
@@ -26695,21 +24068,6 @@ declare module "@stencil/core" {
              * in words. The direction says where the figure went. The sentiment says whether that is good or bad.
              */
             "cf-delta-indicator": LocalJSX.IntrinsicElements["cf-delta-indicator"] & JSXBase.HTMLAttributes<HTMLCfDeltaIndicatorElement>;
-            /**
-             * A detail page shows 1 record in full: a breadcrumb, a header with the name of the record, its status, and its
-             * actions, a line of key facts, and the sections of the record in tabs. The eyebrow, the title, and the status are
-             * attributes. The breadcrumb, the actions, the key facts, and the message about an action are the content of the slots.
-             * The sections are a `cf-tabs` between the tags, with a `cf-tabs-panel` for each tab. The page keeps `tab` equal to the
-             * selected tab, so a link on the page can open another tab by setting `tab`. A region with nothing in it is not drawn.
-             * @fires cf-tab-change - The reader chose a tab. It comes from the `cf-tabs`. The detail holds `index`, the number of the tab.
-             */
-            "cf-detail-page": LocalJSX.IntrinsicElements["cf-detail-page"] & JSXBase.HTMLAttributes<HTMLCfDetailPageElement>;
-            /**
-             * One section of a record: a bordered panel with a title, the content between the tags, and, when `cf-activity-item`
-             * tags are inside, the history of the record as a list. A link to a longer view, such as "View all activity", goes in the
-             * `link` slot beside the title. Put the panels in a `cf-tabs-panel` of a `cf-detail-page`.
-             */
-            "cf-detail-panel": LocalJSX.IntrinsicElements["cf-detail-panel"] & JSXBase.HTMLAttributes<HTMLCfDetailPanelElement>;
             /**
              * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
              * animation.
@@ -26807,19 +24165,6 @@ declare module "@stencil/core" {
              */
             "cf-empty-state": LocalJSX.IntrinsicElements["cf-empty-state"] & JSXBase.HTMLAttributes<HTMLCfEmptyStateElement>;
             /**
-             * An error page tells the user what went wrong at the level of a whole page and where to go next. The code, the title,
-             * the reference code, and the time are attributes. The explanation is the content between the tags. The button and the
-             * link that lead on are the content of the `actions` slot. The help block is drawn from `help-heading`, `help-text`,
-             * and the `cf-error-page-help-item` tags between the tags. The title is the `h1` of the page unless `heading-level`
-             * says otherwise. The page does not draw the frame of the portal. Put it in a `cf-app-shell`.
-             */
-            "cf-error-page": LocalJSX.IntrinsicElements["cf-error-page"] & JSXBase.HTMLAttributes<HTMLCfErrorPageElement>;
-            /**
-             * One way to get help on a `cf-error-page`. It draws nothing itself: the page draws it as a list item, with its icon
-             * and its content. The content is text or a link.
-             */
-            "cf-error-page-help-item": LocalJSX.IntrinsicElements["cf-error-page-help-item"] & JSXBase.HTMLAttributes<HTMLCfErrorPageHelpItemElement>;
-            /**
              * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
              * error are attributes. The fields are the content between the tags. A native `fieldset` in a shadow root does not
              * group the controls that a page puts between the tags, so this element is a group named by the legend, and the
@@ -26904,21 +24249,6 @@ declare module "@stencil/core" {
              */
             "cf-form-layout": LocalJSX.IntrinsicElements["cf-form-layout"] & JSXBase.HTMLAttributes<HTMLCfFormLayoutElement>;
             /**
-             * A form page is the layout of a page that holds one form or one step of a form: a navigation line, a message,
-             * the heading group (eyebrow, progress, heading, and lead), the fields, the actions, and an optional aside. The eyebrow,
-             * heading, and lead are attributes. The fields are the content between the tags. The `form` element is the page's own:
-             * put the tag inside `<form novalidate>`, and the fields and the submit button between the tags join that form, so the
-             * browser submits it and the page validates on its `submit` event. Put the form in the main region of the page, for
-             * example inside a `cf-app-shell`.
-             */
-            "cf-form-page": LocalJSX.IntrinsicElements["cf-form-page"] & JSXBase.HTMLAttributes<HTMLCfFormPageElement>;
-            /**
-             * One step of a `cf-multi-step-form`. It holds the fields of the step between the tags and draws nothing itself: the form
-             * draws the current step. A step asks 1 question or a few related questions, at most 5 fields. The `heading` is the
-             * question or the short noun phrase that names the step.
-             */
-            "cf-form-step": LocalJSX.IntrinsicElements["cf-form-step"] & JSXBase.HTMLAttributes<HTMLCfFormStepElement>;
-            /**
              * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
              * [{ label, value }], first stage first. Each stage also shows its share of the first stage. A stage without a value has no bar and
              * reads "No data".
@@ -26944,15 +24274,6 @@ declare module "@stencil/core" {
              */
             "cf-gauge": LocalJSX.IntrinsicElements["cf-gauge"] & JSXBase.HTMLAttributes<HTMLCfGaugeElement>;
             /**
-             * The search field of the app header. It suggests results grouped by type and sends the full query to a results page.
-             * It follows the Combobox with Listbox Popup pattern of the WAI-ARIA Authoring Practices.
-             * `suggestions` is an array of `{ label, type, href, description }`.
-             * @fires cf-search-input - The query changed. `detail.query` is the text.
-             * @fires cf-search-select - The user chose a suggestion. Cancelable. `detail` is `{ label, type, href }`. Unless canceled, the page goes to `href`.
-             * @fires cf-search - The user sent the query. Cancelable. `detail.query` is the text. Unless canceled, the page goes to `action` with the query.
-             */
-            "cf-global-search": LocalJSX.IntrinsicElements["cf-global-search"] & JSXBase.HTMLAttributes<HTMLCfGlobalSearchElement>;
-            /**
              * A grid whose cells are tinted by value, such as spend for each account in each month. `rows` and `columns` are
              * [{ key, label, short }]. `data` is [{ row, column, value }] by key; a pair with no item is an empty cell. The color
              * comes from a 9-step sequential scale (`scale`: blue, the scale of the info color, or red). The value shows in a cell when it fits, in the
@@ -26967,17 +24288,6 @@ declare module "@stencil/core" {
              * @fires cf-point-focus - When a bin becomes the active reading, by pointer or keyboard. detail: { index, from, to, count }.
              */
             "cf-histogram": LocalJSX.IntrinsicElements["cf-histogram"] & JSXBase.HTMLAttributes<HTMLCfHistogramElement>;
-            /**
-             * A home page is the front door of a service: it names the service, offers the main task, and links to the tasks, the
-             * news, and the help that people come for. The eyebrow, the service name, and the lead are attributes. The content
-             * between the tags is the main task: a `cf-button` and an optional `cf-link`. The alerts, the service status, the
-             * figures, and the help are named slots. The tasks and the news are array properties. A region with no content is not
-             * drawn. The service name is the `h1` of the page, the sections are `h2`, and the tasks and the news are `h3`, counted
-             * from `heading-level`.
-             * `tasks` is `[{ heading, text, href, icon }]`, and each is one card that is one link. `news` is
-             * `[{ heading, text, date, href }]`.
-             */
-            "cf-home-page": LocalJSX.IntrinsicElements["cf-home-page"] & JSXBase.HTMLAttributes<HTMLCfHomePageElement>;
             /**
              * A card with a preview of what a link leads to. It opens when a mouse rests on the link or the keyboard focus reaches
              * it, and stays open while the pointer or the focus is on the link or the card. Escape closes it. A touch does not open
@@ -27106,14 +24416,6 @@ declare module "@stencil/core" {
              */
             "cf-list-and-detail-item": LocalJSX.IntrinsicElements["cf-list-and-detail-item"] & JSXBase.HTMLAttributes<HTMLCfListAndDetailItemElement>;
             /**
-             * A list page shows a set of records the reader can filter, sort, and page through: a page header with the title and the
-             * count, the actions of the page, a row of filters, a live count line, and the results. The eyebrow, the title, and the
-             * total are attributes. The actions, the filters, and the results are the content of the slots. The page changes the
-             * content of the slots when the reader filters: the results are a `cf-data-table`, and the `empty` slot takes the place of
-             * the results when there is nothing to show. A region with nothing in it is not drawn.
-             */
-            "cf-list-page": LocalJSX.IntrinsicElements["cf-list-page"] & JSXBase.HTMLAttributes<HTMLCfListPageElement>;
-            /**
              * Announces short messages to screen readers through two visually hidden live regions. Place one on the page, near the
              * end of the body, or call the `announce` function of `live-region-announcer.helpers` and the first call places it.
              * @fires cf-announce - When a message is written to a region. `detail.message` and `detail.politeness`.
@@ -27198,20 +24500,6 @@ declare module "@stencil/core" {
              */
             "cf-modal-dialog": LocalJSX.IntrinsicElements["cf-modal-dialog"] & JSXBase.HTMLAttributes<HTMLCfModalDialogElement>;
             /**
-             * A multi-step form splits a long request into short steps with a visible position, a way back, and a final review. The
-             * steps are `cf-form-step` tags between the tags, and each holds the fields of one step. The tag owns the position: it
-             * shows the current step with its Back button, the step indicator, the progress bar, and the Continue button, and it
-             * moves between the steps, the review page, and the saved page. The page keeps the answers and checks them: it listens
-             * for `cf-continue`, shows errors with the `errors` property, and cancels the event to stay on the step. The review page
-             * is the content of the `review` slot: the answers with a link to change each, and the button that submits. To open the
-             * step of an answer from there, the page sets `step`, `returning` and `view`. The `view` says which page shows: `step`,
-             * `review`, `saved`, or `done`.
-             * @fires cf-continue - The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.
-             * @fires cf-save - The reader chose the save button. Cancelable. The detail holds `step`.
-             * @fires cf-step-change - The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
-             */
-            "cf-multi-step-form": LocalJSX.IntrinsicElements["cf-multi-step-form"] & JSXBase.HTMLAttributes<HTMLCfMultiStepFormElement>;
-            /**
              * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
              * open while the user chooses, and each option shows a check box. The control submits one entry for each chosen value
              * under its `name`.
@@ -27255,27 +24543,6 @@ declare module "@stencil/core" {
              * element that is not a list.
              */
             "cf-ordered-list": LocalJSX.IntrinsicElements["cf-ordered-list"] & JSXBase.HTMLAttributes<HTMLCfOrderedListElement>;
-            /**
-             * A page footer block ends a read-only page: columns of links on a subtle surface, the site identifier, and a
-             * legal line. The columns are the `groups` property, an array of `{ heading, links: [{ label, href }] }`, and each
-             * group is a navigation named by its heading. The account name feeds the standard site identifier. A consumer that
-             * needs a different identifier puts one in the `identifier` slot. The legal line is the `legal` attribute, or rich
-             * content in the `legal` slot. It is not drawn when both are empty.
-             */
-            "cf-page-footer-block": LocalJSX.IntrinsicElements["cf-page-footer-block"] & JSXBase.HTMLAttributes<HTMLCfPageFooterBlockElement>;
-            /**
-             * The header of a screen: an optional eyebrow, the page title, optional lead text, and the actions of the page. The
-             * eyebrow, title, and lead are attributes. The actions are the content of the `actions` slot. The title is the `h1`
-             * of the page unless `heading-level` says otherwise.
-             */
-            "cf-page-header": LocalJSX.IntrinsicElements["cf-page-header"] & JSXBase.HTMLAttributes<HTMLCfPageHeaderElement>;
-            /**
-             * A page header block starts a read-only page: the thin brand band, then a bar with the site name, the
-             * account name, and optional navigation links. The names are attributes. The links are the `links` property, an
-             * array of `{ label, href }`, or the `a` elements between the tags. The `current` attribute names the link for the
-             * current page. The navigation is not drawn when there are no links.
-             */
-            "cf-page-header-block": LocalJSX.IntrinsicElements["cf-page-header-block"] & JSXBase.HTMLAttributes<HTMLCfPageHeaderBlockElement>;
             /**
              * Controls that move between pages of a long list. With `href-template` the controls are links. Without it they are
              * buttons, and the component fires `cf-page-change`.
@@ -27325,7 +24592,9 @@ declare module "@stencil/core" {
              * responds to the width of the nearest container, so inside an app header it follows the header. An entry with
              * `children` is a group: a button that opens a panel of links, below the button in the row and in place in the list.
              * It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices. With `overflow="more"` the entries
-             * that do not fit in the row move into a group of their own at its end.
+             * that do not fit in the row move into a group of their own at its end. With `collapsible` the list below the wide range
+             * waits behind a menu button: Escape, a press outside, focus that leaves, and a chosen link close it again.
+             * @fires cf-toggle - When the list behind the menu button opens or closes. The detail holds `open`.
              */
             "cf-primary-navigation": LocalJSX.IntrinsicElements["cf-primary-navigation"] & JSXBase.HTMLAttributes<HTMLCfPrimaryNavigationElement>;
             /**
@@ -27444,52 +24713,12 @@ declare module "@stencil/core" {
              */
             "cf-search-input": LocalJSX.IntrinsicElements["cf-search-input"] & JSXBase.HTMLAttributes<HTMLCfSearchInputElement>;
             /**
-             * One result of a `cf-search-results-page`. It draws nothing itself: the page draws it as a list item, with its type
-             * as a tag, its title as a link, its path, and its snippet. The page marks the words of its query in the title and the
-             * snippet.
-             */
-            "cf-search-result": LocalJSX.IntrinsicElements["cf-search-result"] & JSXBase.HTMLAttributes<HTMLCfSearchResultElement>;
-            /**
-             * The search results page shows the content that matches a query as a list of titled links with snippets, and lets the
-             * reader narrow the list by type. The eyebrow, the title, the label of the search field, the count line, and the
-             * selected type are attributes. The results are `cf-search-result` tags between the tags. The page owns the text in the
-             * search field and the type filter, and tells the page that holds it what the reader did with events. It marks the
-             * words of `query` in each title and snippet. The `types` property lists the filter options: [{ value, label }]. The
-             * filter is a select below the wide range and a radio group from it. The count is a polite status region. The title is
-             * the `h1` of the page unless `heading-level` says otherwise, and each result title is one level below it.
-             * @fires cf-search - The reader submitted the search field, with the button or with Enter. `detail.query` is the text.
-             * @fires cf-filter - The reader chose a type. `detail.type` is its value.
-             */
-            "cf-search-results-page": LocalJSX.IntrinsicElements["cf-search-results-page"] & JSXBase.HTMLAttributes<HTMLCfSearchResultsPageElement>;
-            /**
              * A section is a heading with any content below it. Sections lie in sections, and they number themselves over the whole page: 1, 1.1, 1.2, 2. A section that
              * is added, moved or removed changes the numbers of the others, of the links to them (`cf-link` with `section-text`) and of the `cf-table-of-contents`.
              * The heading is a real heading element, one level below the heading of the section around it. A section without an `id` takes one from its heading.
              * Each style of `numbering` counts by itself, so sections with letters after sections with numbers start at A: the appendices of a report.
              */
             "cf-section": LocalJSX.IntrinsicElements["cf-section"] & JSXBase.HTMLAttributes<HTMLCfSectionElement>;
-            /**
-             * One page of the section, as a card of a `cf-section-landing-page`. It draws nothing itself: the page draws it. The
-             * `heading` is the title of the linked page, the `href` is its address, the `description` is one sentence about it,
-             * and the `meta` is the line at the bottom, such as the number of pages inside.
-             */
-            "cf-section-landing-card": LocalJSX.IntrinsicElements["cf-section-landing-card"] & JSXBase.HTMLAttributes<HTMLCfSectionLandingCardElement>;
-            /**
-             * A set of cards under one heading, inside a `cf-section-landing-page`. The cards are `cf-section-landing-card` tags
-             * between the tags. It draws nothing itself: the page draws the group.
-             */
-            "cf-section-landing-group": LocalJSX.IntrinsicElements["cf-section-landing-group"] & JSXBase.HTMLAttributes<HTMLCfSectionLandingGroupElement>;
-            /**
-             * A section landing page introduces one section of a service and links to each of its pages from a grid of cards. The
-             * eyebrow, the section name, and the intro are attributes. The pages are `cf-section-landing-card` tags between the
-             * tags. For a section of 7 to 12 pages, put the cards inside `cf-section-landing-group` tags, one for each set. The
-             * cards and the groups can also be set with the `cards` property, `[{ heading, href, meta, description }]`, or the
-             * `groups` property, `[{ heading, cards }]`. The breadcrumb and the closing sentence are named slots. The `label`
-             * names the list of cards of a flat page for assistive technology. A region with no content is not drawn. The section name is the `h1` of the page, counted from `heading-level`. A group heading is the
-             * next level. A card title is the level after the group heading in a grouped page, and the next level after the page
-             * heading in a flat page.
-             */
-            "cf-section-landing-page": LocalJSX.IntrinsicElements["cf-section-landing-page"] & JSXBase.HTMLAttributes<HTMLCfSectionLandingPageElement>;
             /**
              * A control that picks one value from a list of options, with its label, hint, and error message. It shows the chosen
              * option and a chevron, and a press anywhere on it opens the list. The list opens under the control, as wide as the control,
@@ -27517,18 +24746,6 @@ declare module "@stencil/core" {
              * @fires cf-toggle - When a group or the narrow list opens or closes. The detail holds `open` and, for a group, `label`.
              */
             "cf-side-navigation": LocalJSX.IntrinsicElements["cf-side-navigation"] & JSXBase.HTMLAttributes<HTMLCfSideNavigationElement>;
-            /**
-             * The sign-in page sends the user to the identity provider. It is a whole page: the card with the sign-in button sits
-             * in the center of the brand canvas. The title, the label of the button, and the state of the button are attributes.
-             * The intro is the content between the tags. A note about shared computers goes in the `note` slot, and a callout that
-             * gives the reason the user is here (a session that ended, a failed sign-in) goes in the `notice` slot. The links below
-             * the button are the `help` property: [{ label, href }]. The page does not draw the frame itself. Put a banner, the app
-             * header, and the app footer in the `banner`, `header`, and `footer` slots. The title is the `h1` of the
-             * page unless `heading-level` says otherwise.
-             * @fires cf-sign-in - The user selected the sign-in button. The page that holds this tag sets `redirecting` while the
-             * browser goes to the identity provider.
-             */
-            "cf-sign-in-page": LocalJSX.IntrinsicElements["cf-sign-in-page"] & JSXBase.HTMLAttributes<HTMLCfSignInPageElement>;
             /**
              * A signature block is the place where one or more people sign. Put a `cf-signature-block-signer` in it for each person. The people sign by hand on paper,
              * with their typed name, or by an approval online. The block keeps the closing, the signatures and the names together on one printed page.
@@ -27613,14 +24830,26 @@ declare module "@stencil/core" {
              */
             "cf-status-strip": LocalJSX.IntrinsicElements["cf-status-strip"] & JSXBase.HTMLAttributes<HTMLCfStatusStripElement>;
             /**
-             * A stepper shows the steps of a process and where the user is. Each step is a `cf-stepper-step` between the tags. The
-             * `current` attribute is the position of the current step: the steps before it are completed and the steps after it
-             * have not started. A completed step with an `href` is a link back to it, unless `no-links` is set.
+             * A stepper shows the steps of a process and where the user is. Each step is a `cf-stepper-step` between the tags, with its
+             * name in `label`. The `current` attribute is the position of the current step: the steps before it are completed and the
+             * steps after it have not started. The steps run across, or down with `vertical`.
+             * A step may hold content: the fields of a form, text, a table, anything. Then the stepper is a workflow. It shows the
+             * content of the current step, under the steps when they run across and inside the step when they run down, with a
+             * Continue and a Back button. Continue sends `cf-continue`, which the page cancels to stay on the step. A step that holds
+             * a `cf-form` goes on only when that form finds nothing wrong. After the last step the stepper sends `cf-finish` and shows
+             * the `done` slot. A completed step is a way back to it, until the steps are finished. Focus moves to the content of the new step. With `no-actions` the stepper draws no buttons, and the page
+             * moves through the steps by setting `current`.
+             * Without content the stepper only shows the position, for a process whose steps are pages of their own: a completed step
+             * with an `href` is a link back to it.
+             * @fires cf-continue - The user chose Continue. Cancelable: the page checks the step and cancels the event to stay. The detail holds `step`, counted from 1.
+             * @fires cf-step-change - The stepper moved to another step. The detail holds `step`, counted from 1.
+             * @fires cf-finish - The user went on from the last step.
              */
             "cf-stepper": LocalJSX.IntrinsicElements["cf-stepper"] & JSXBase.HTMLAttributes<HTMLCfStepperElement>;
             /**
-             * One step of a stepper. The text between the tags is the name of the step. The `href` attribute makes the step a link
-             * when it is completed or has errors. The stepper draws it, so this tag shows nothing by itself.
+             * One step of a `cf-stepper`. `label` is the name of the step. What stands between the tags is the content of the step: a
+             * form, text, a table, anything. The stepper shows the content of the current step. A step without content only names a
+             * place in the process, and its `href` makes it a link when it is completed or has errors.
              */
             "cf-stepper-step": LocalJSX.IntrinsicElements["cf-stepper-step"] & JSXBase.HTMLAttributes<HTMLCfStepperStepElement>;
             /**

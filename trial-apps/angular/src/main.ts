@@ -1,7 +1,6 @@
 import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import {
-  CfAppHeader,
   CfAppShell,
   CfBarChart,
   CfButton,
@@ -21,7 +20,6 @@ import { BUDGET, COLUMNS, NAVIGATION, PROJECTS, SPEND, TEAMS } from './data';
 @Component({
   selector: 'app-root',
   imports: [
-    CfAppHeader,
     CfAppShell,
     CfBarChart,
     CfButton,
@@ -36,9 +34,15 @@ import { BUDGET, COLUMNS, NAVIGATION, PROJECTS, SPEND, TEAMS } from './data';
     CfTextInput,
   ],
   template: ` <cf-app-shell>
-      <cf-app-header slot="header" serviceName="Cloud costs" accountName="Records team" href="#overview">
-        <cf-primary-navigation slot="navigation" variant="on-brand" [items]="navigation" />
-      </cf-app-header>
+      <header slot="header" class="cf-band cf-band--brand cf-band--tight">
+        <div class="cf-container cf-stack cf-stack--tight">
+          <div class="cf-stack cf-stack--tight">
+            <a class="cf-link cf-link--standalone" href="#overview"><strong class="cf-heading cf-heading--title-md">Cloud costs</strong></a>
+            <span class="cf-caption-text">Records team</span>
+          </div>
+          <cf-primary-navigation collapsible variant="on-brand" [items]="navigation" />
+        </div>
+      </header>
       <div class="cf-stack">
         <h1 class="cf-page-title">Cloud spending, October 2026</h1>
         <p class="cf-lead-paragraph">A trial app in Angular. Its components are from a library that one command built from brand.json.</p>

@@ -324,7 +324,7 @@ describe('the menu of the browser', () => {
     await page.close();
   });
 
-  it.each(['cf-detail-panel', 'cf-tabs-panel'])('finds a component by a tag: %s', async (tag) => {
+  it.each(['cf-timeline-event', 'cf-tabs-panel'])('finds a component by a tag: %s', async (tag) => {
     const { page } = await newPage(BUTTON);
     await page.goto(`${ORIGIN}/index.html?path=/story/${BUTTON}`);
     await page.locator(CHOSEN).waitFor();
@@ -377,7 +377,8 @@ describe('the links to other items', () => {
     const ids = new Set(entries.map(({ id }) => id));
     // Every component has related items, so its page has links.
     expect(files.filter((file) => file.startsWith('components') && linksOf(file).length === 0)).toEqual([]);
-    expect(files.filter((file) => file.startsWith('components')).length).toBeGreaterThan(200);
+    // Proof that the pages were found. The number falls as specific components become examples.
+    expect(files.filter((file) => file.startsWith('components')).length).toBeGreaterThan(100);
     expect(links.filter((id) => !ids.has(id))).toEqual([]);
   });
 

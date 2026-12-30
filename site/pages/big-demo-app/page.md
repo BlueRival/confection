@@ -1,6 +1,6 @@
 ## Inside the parcel delivery app {#about}
 
-confection reads a company's colors, fonts and corners from one brand file. It builds a component library: over 200 ready-made parts for web apps and pages. Teams reuse its tables, charts and maps across apps for a consistent look without rebuilding each part.
+confection reads a company's colors, fonts and corners from one brand file. It builds a component library: over 150 ready-made parts for web apps and pages. Teams reuse its tables, charts and maps across apps for a consistent look without rebuilding each part.
 
 This is a realistic demo app: the software that the staff of a parcel company would use to run the business. Track shipments, plan deliveries or review finances to see how one library supplies the parts for every screen.
 

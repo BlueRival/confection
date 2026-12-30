@@ -13,7 +13,7 @@
     color: var(--cf-color-text-primary);
   }
 
-  /* A banner of the site, if it has one, and the app header. The banner scrolls away. The header sticks from the default range. */
+  /* A banner of the site, if it has one, and the header. The banner scrolls away. The header sticks from the default range. */
   .cf-app-shell__header {
     position: relative;
     z-index: var(--cf-z-sticky);
@@ -76,32 +76,13 @@
     background: var(--cf-color-background-surface);
   }
 
-  /* Page header inside the main region: title group on the left, actions on the right. */
-  .cf-app-shell__page-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: var(--cf-space-200) var(--cf-space-300);
-  }
-
-  .cf-app-shell__titles {
-    display: flex;
-    flex: 1 1 calc(var(--cf-space-1200) * 3);
-    flex-direction: column;
-    gap: var(--cf-space-050);
-    min-width: 0;
-  }
-
-  .cf-app-shell__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--cf-space-100);
-  }
-
   .cf-app-shell__footer {
     margin-block-start: auto;
+  }
+
+  /* A header that moves with the page: nothing stays above the navigation and the main region. */
+  .cf-app-shell--header-static {
+    --_header-size: 0px;
   }
 
   /* Without navigation the body is 1 column at every size. */
@@ -111,7 +92,7 @@
 
   /* Default: 8 column grid margins, the header sticks. */
   @container (min-width: 480px) {
-    .cf-app-shell__header {
+    .cf-app-shell:not(.cf-app-shell--header-static) .cf-app-shell__header {
       position: sticky;
       inset-block-start: 0;
     }

@@ -34,4 +34,4 @@
 - `dropdown-menu`: the actions menu.
 - `legend`: the legend slot.
 - `chart-with-table-fallback`: every chart has a text summary and a data table.
-- `chart-page`: a page of charts, each in a card.
+- `card`: the frame of a chart on a page of several charts.

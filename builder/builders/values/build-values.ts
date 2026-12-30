@@ -12,27 +12,10 @@ const engineDataSchema = z.object({
   fam: z.object({ info: z.object({ name: z.string() }) }),
 });
 
-const spaced = (...parts: readonly string[]): string => parts.filter((part) => part !== '').join(' ');
-
-function brandValues(config: Config): LibraryValues['brand'] {
-  const name = config.name ?? '';
-  const formalName = config.brand.formalName ?? name;
-  const articled = /^the /i.test(config.brand.reference ?? name);
-  return {
-    name,
-    formalName,
-    adjective: config.brand.adjective ?? name,
-    officialSite: config.brand.officialSite,
-    officialWebsite: articled ? spaced('website of the', formalName) : spaced(name, 'website'),
-    serviceName: config.terms.serviceName,
-  };
-}
-
 /** The values of the library for a config. `data` is the data that generateTokens gives back. */
 export function buildValues(config: Config, data: JsonValue): LibraryValues {
   const engine = engineDataSchema.parse(data);
   return libraryValuesSchema.parse({
-    brand: brandValues(config),
     theme: { default: config.theme.default },
     band: { count: engine.band.count },
     scales: { info: engine.fam.info.name },
@@ -46,7 +29,6 @@ export function valuesModule(values: LibraryValues): string {
   return [
     '// The values of the config that components read. Written by the builder; do not edit.',
     'export interface LibraryValues {',
-    '  readonly brand: { readonly name: string; readonly formalName: string; readonly adjective: string; readonly officialSite: boolean; readonly officialWebsite: string; readonly serviceName: string };',
     "  readonly theme: { readonly default: 'light' | 'dark' };",
     '  readonly band: { readonly count: number };',
     '  readonly scales: { readonly info: string };',

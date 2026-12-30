@@ -6,7 +6,7 @@
 ## When not to use
 
 - The cover or first page title area: use `document-title-block`.
-- The top and bottom of a web page: use `page-header-block` and `page-footer-block`.
+- The top and bottom of a web page: use a `band` in a `header` and in a `footer` element.
 - Slides: the slide master supplies the slide number and the footer.
 
 ## Content rules
@@ -26,4 +26,4 @@
 ## Related items
 
 - `document-title-block`: the cover, which has no running rows.
-- `page-header-block`, `page-footer-block`: the web equivalents.
+- `band`: holds the header and the footer of a web page.

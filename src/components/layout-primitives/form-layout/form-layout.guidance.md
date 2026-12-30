@@ -5,7 +5,7 @@
 
 ## When not to use
 
-- A form with one field on each line: that is the usual form, and `form-page` gives it. People finish it faster than a form in columns.
+- A form with one field on each line: that is the usual form: a `stack` of the fields, as the example "Form page" shows. People finish it faster than a form in columns.
 - Cards or figures in columns: use `grid`.
 - Two fields that are one answer, such as a start and an end: use the `row` slot of `fieldset`.
 
@@ -25,6 +25,6 @@
 
 ## Related items
 
-- `form-page`: the page around a form.
+- `form`: checks the answers and lists the problems.
 - `fieldset`: a legend for fields that answer one question.
 - `grid`: equal columns for content that is no form.

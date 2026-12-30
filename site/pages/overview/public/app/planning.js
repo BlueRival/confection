@@ -1,6 +1,6 @@
 // The plan for the holiday season: the work, the approvals and the route that a parcel takes.
 import { TODAY } from './data.js';
-import { chartCard, el, grid, pill } from './dom.js';
+import { chartCard, el, grid, pill, screenTitle } from './dom.js';
 import { say } from './shell.js';
 
 const TASKS = [
@@ -110,7 +110,7 @@ const calendar = () =>
   );
 
 export const planning = () => [
-  el('cf-page-header', { heading: 'Planning', lead: 'The holiday peak starts in 11 days. Three requests wait for you.' }),
+  screenTitle('Planning', 'The holiday peak starts in 11 days. Three requests wait for you.'),
   plan(),
   approvals(),
   grid('halves', tasks(), calendar()),

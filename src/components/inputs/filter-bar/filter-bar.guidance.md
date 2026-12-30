@@ -55,7 +55,7 @@ In the other frameworks only the way to listen differs:
 
 - The list has 20 records or fewer: show all of them and let the user sort.
 - The filter is a time period: use `date-range-picker` with `presets`.
-- The user finds a page or a service anywhere in the site: use `global-search`.
+- The user finds a page or a service anywhere in the site: use a `combobox` in a search form, as the example "Site search" shows.
 - The user chooses an answer in a form: use the form controls.
 
 ## Content rules

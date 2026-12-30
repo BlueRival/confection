@@ -1,6 +1,6 @@
 // Administration: people and their roles, the rules of the alerts, the connections to other systems, and who changed what.
 import { people } from './data.js';
-import { cluster, el, pill, stateCard } from './dom.js';
+import { cluster, el, pill, screenTitle, stateCard } from './dom.js';
 import { say } from './shell.js';
 
 const ROLES = ['Administrator', 'Hub manager', 'Dispatcher', 'Finance', 'Read only'];
@@ -119,7 +119,7 @@ const log = () =>
   );
 
 export const admin = () => [
-  el('cf-page-header', { heading: 'Administration', lead: 'People, alert rules, connected systems and the log.' }),
+  screenTitle('Administration', 'People, alert rules, connected systems and the log.'),
   el(
     'cf-tabs',
     { label: 'Administration' },

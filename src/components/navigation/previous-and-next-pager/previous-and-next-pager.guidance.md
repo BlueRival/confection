@@ -6,7 +6,7 @@
 ## When not to use
 
 - The pages are results of a search or rows of a list with a known total: use `pagination`.
-- The user completes a form step by step: use `multi-step-form` with Back and Continue buttons.
+- The user completes a form step by step: use `stepper`, which has Back and Continue buttons.
 - The pages are peers that can be read in any order: use `side-navigation` or `tabs`.
 - The only link is to the parent page: use `link` with `arrow="start"`.
 

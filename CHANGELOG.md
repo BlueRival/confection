@@ -6,6 +6,38 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.41.0 - 2026-12-30
+
+- Added: container widths `cf-container--narrow` and `cf-container--text`, the cluster kind `cf-cluster--bottom`, and a brand colored style of the `mark` tag.
+- Added: examples of a sign-in page, error page, home page, section landing page, list page, record page, chart page, form on a page, search results page and of creating a record.
+- Added: the layout class `cf-band`, a bar across the page for a header or a footer, with `--tight`, `--loose`, `--subtle`, `--brand`, `--line-below` and `--line-above`.
+- Added: `collapsible`, `open` and `toggle-label` on `cf-primary-navigation`, and the event `cf-toggle`: below 800 pixels the list waits behind a menu button.
+- Added: `header` on `cf-app-shell`: `fixed` keeps the header at the top, `static` lets it move with the page.
+- Added: the examples Header, Footer and Screen title.
+- Added: the combobox has `auto-highlight`. Set to false, no option is active while a person types and Enter keeps the typed text.
+- Added: an option of the combobox, the multiselect and the time picker takes `icon` and `keywords`, and is found by every typed word in any order.
+- Added: a step of `cf-stepper` holds content. The stepper shows the content of the current step with Continue and Back, checks a `cf-form` in the step before it goes on, sends `cf-continue`, `cf-step-change` and `cf-finish`, and shows the `done` slot after the last step. New settings: `finish-label`, `continue-label`, `back-label`, `no-actions`; new slots: `actions`, `done`.
+- Changed: the tags `cf-sign-in-page`, `cf-error-page`, `cf-error-page-help-item`, `cf-home-page`, `cf-section-landing-page`, `cf-section-landing-card`, `cf-section-landing-group`, `cf-list-page`, `cf-detail-page`, `cf-detail-panel`, `cf-activity-item`, `cf-chart-page`, `cf-chart-page-item`, `cf-search-results-page`, `cf-search-result` and `cf-create-resource-flow` are removed. Upgrade: build the page from general components as the example of the same name shows; a section of a record is a `cf-card`, its history a `cf-timeline`, the filters of a list a `cf-filter-bar`, and the form of a new record a `cf-modal-dialog` or a page of its own.
+- Changed: `cf-app-header` is removed. Upgrade: put a `header` element with the class `cf-band cf-band--brand` in the header slot of the app shell, with the name as a link and a `cf-primary-navigation collapsible variant="on-brand"` inside; the example Header shows it.
+- Changed: `cf-app-footer` is removed. Upgrade: use a `footer` element with the class `cf-band`, a grid of `cf-link-list` and a line of text; the example Footer shows it.
+- Changed: `cf-page-header-block` is removed. Upgrade: use `hr` with `cf-divider cf-divider--brand` above a `cf-band`; the example Header shows it.
+- Changed: `cf-page-footer-block` is removed. Upgrade: use the example Footer; write the name of the site and its standard links as text and links.
+- Changed: `cf-page-header` is removed. Upgrade: use a `header` with `cf-cluster cf-cluster--between cf-cluster--bottom`, a `cf-page-title` and a `cf-lead-paragraph`; the example Screen title shows it.
+- Changed: the pages say over 150 components and layouts.
+- Changed: the section `brand` of the config is removed, because nothing shows its words now. Upgrade: remove `brand` from the config, and write the name of the company and any statement in your own footer.
+- Changed: the list of these three closes at once, without a motion.
+- Changed: `cf-global-search` is removed. Upgrade: put a `cf-combobox` with `allow-custom` and `auto-highlight="false"` in a `<form role="search">` with a submit button, as the example "Site search" shows.
+- Changed: `cf-command-palette` is removed. Upgrade: put a `cf-combobox` in a `cf-modal-dialog`, open it from your shortcut, and run the command on `change`, as the example "Command palette" shows.
+- Changed: the config key `terms.serviceName` is removed. Upgrade: remove it from your config.
+- Changed: the name of a `cf-stepper-step` is its `label` attribute. Upgrade: move the text between the tags into `label`.
+- Changed: `cf-multi-step-form` and `cf-form-step` are removed. Upgrade: use `cf-stepper` with `cf-stepper-step label="..."`; `current` counts from 1 where `step` counted from 0; the page of answers is the last step; the confirmation goes in the `done` slot; a button that saves for later goes in the `actions` slot. The example "Form in steps" shows it.
+- Changed: `cf-form-page` is removed. Upgrade: build the page from a container, a stack and a form, as the example "Form page" shows.
+- Changed: the example "Form on a page" is named "Form page".
+- Fixed: `sourceMaps`, `minify` and `obfuscate` with a value that is not true or false get a plain message.
+- Fixed: the list of `cf-combobox`, `cf-multiselect` and `cf-time-picker` is no longer cut off inside `cf-modal-dialog` or a part of the page that scrolls.
+- Fixed: a combobox that the page empties in answer to a choice no longer keeps the text of the choice.
+- Fixed: the list of a combobox that was open before its dialog opened is no longer behind the dialog.
+
 ## 0.40.1 - 2026-12-30
 
 - Internal: Bump minimatch from 11.0.12 to 11.0.31

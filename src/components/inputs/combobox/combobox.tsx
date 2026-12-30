@@ -11,7 +11,8 @@ import { textOf } from '../../../shared/language/language';
  * user chooses one. The control submits the value of the chosen option. Follows the Editable Combobox With List
  * Autocomplete pattern of the WAI-ARIA Authoring Practices.
  *
- * `options` is a list of `{ value, label, hint, group, disabled }`. `filter` is an optional function that takes the
+ * `options` is a list of `{ value, label, hint, group, disabled, icon, keywords }`: `icon` stands before the label, and `keywords` are words that
+ * find the option and are not shown. `filter` is an optional function that takes the
  * typed text and returns the options, or a Promise of them, for a list that lives on a server. While the Promise is
  * pending the list shows a loading message. When the function throws or the Promise rejects, the popup shows
  * `filter-error-text` and no list, the status region announces it, the element fires `cf-filter-error`, and the error is
@@ -19,6 +20,9 @@ import { textOf } from '../../../shared/language/language';
  *
  * With `allow-custom` the user may also keep the typed text as the value. The list then ends with a choice that takes the text as it
  * stands, and leaving the field takes it too. Text that names an option always chooses that option.
+ *
+ * With `auto-highlight="false"` no option is active while a person types. Together with `allow-custom` this makes a search field with
+ * suggestions: Enter sends the typed text, and an arrow key goes into the suggestions.
  *
  * @fires input - When the chosen option changes.
  * @fires change - When the user chooses an option, or clears the field.
@@ -60,9 +64,15 @@ export class CfCombobox extends CfComboboxBase {
   @Prop() allowCustom = false;
   /** With `allow-custom`, the choice that takes the typed text. `{text}` stands for the text. Without it, the text `useText` of the language of the page: "Use "{text}"" in English. */
   @Prop() customText?: string;
+  /** Whether the first match is active while a person types, so that Enter chooses it. Off, no option is active until an arrow key, and Enter keeps the typed text: for a search field with suggestions. */
+  @Prop() autoHighlight = true;
 
   protected override get inputClasses(): Record<string, boolean> {
     return { ...super.inputClasses, 'cf-combobox__input--clearable': this.clearable };
+  }
+
+  protected override get firstIsReady(): boolean {
+    return this.autoHighlight;
   }
 
   protected override isCustom(option: ComboOption): boolean {

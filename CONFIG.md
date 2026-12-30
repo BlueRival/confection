@@ -153,14 +153,9 @@ it.
 
 ## Words
 
-| Setting              | Values           | Default  | What it does                                                                               |
-| -------------------- | ---------------- | -------- | ------------------------------------------------------------------------------------------ |
-| `brand.formalName`   | text             | the name | The full name of the brand, in the page footer.                                            |
-| `brand.reference`    | text             | the name | How a sentence names the brand. One that starts with `the` gives "website of the ...".     |
-| `brand.adjective`    | text             | the name | The name as an adjective, as in "the Example fiscal year".                                 |
-| `brand.officialSite` | true, false      | false    | Whether the site says that it is an official one.                                          |
-| `terms.tenant`       | lower case words | account  | Whom a service is run for. It is part of names: `department` gives a setting `department`. |
-| `terms.serviceName`  | text             | Services | What the brand calls its services.                                                         |
+| Setting        | Values           | Default | What it does                                                                                   |
+| -------------- | ---------------- | ------- | ---------------------------------------------------------------------------------------------- |
+| `terms.tenant` | lower case words | account | Whom a service is run for. It is part of names: `department` gives `{{department}}` in emails. |
 
 ## Formats
 

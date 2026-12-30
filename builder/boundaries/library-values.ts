@@ -4,17 +4,6 @@ import { z } from 'zod';
 
 export const libraryValuesSchema = z
   .object({
-    brand: z
-      .object({
-        name: z.string(),
-        formalName: z.string(),
-        adjective: z.string(),
-        officialSite: z.boolean(),
-        // What an official site is, after the words "An official": "Example website", or "website of the Example Office".
-        officialWebsite: z.string(),
-        serviceName: z.string(),
-      })
-      .readonly(),
     // The theme of a page that names none.
     theme: z.object({ default: z.enum(['light', 'dark']) }).readonly(),
     // The brand band: the number of its colors. 0 means the brand has no band.

@@ -162,16 +162,16 @@ describe.each(ENGINE_NAMES)('a form in %s', (engine) => {
     expect(isHidden).toBe(true);
   });
 
-  it('keeps a step of a multi-step form until its answers are fine, with the button and with Enter, and never leaves the page', async () => {
-    const steps = `${prefix}-multi-step-form`;
-    const step = `${prefix}-form-step`;
-    await page.setContent(`<${steps} id="steps" heading="Request">
-      <${step} heading="One"><${FORM} id="first"><form><label for="a">Name</label><input id="a" name="a"></form></${FORM}></${step}>
-      <${step} heading="Two"><${TEXT} name="b" label="B"></${TEXT}></${step}>
+  it('keeps a step of a stepper until its answers are fine, with the button and with Enter, and never leaves the page', async () => {
+    const steps = `${prefix}-stepper`;
+    const step = `${prefix}-stepper-step`;
+    await page.setContent(`<${steps} id="steps" label="Request">
+      <${step} label="One"><${FORM} id="first"><form><label for="a">Name</label><input id="a" name="a"></form></${FORM}></${step}>
+      <${step} label="Two"><${TEXT} name="b" label="B"></${TEXT}></${step}>
     </${steps}>`);
     await registerLibrary(page, [steps, FORM ?? '']);
     await page.evaluate(() => Object.assign(document.getElementById('first') ?? {}, { rules: { a: { required: true } } }));
-    const at = (): Promise<number> => page.evaluate(() => Number(Reflect.get(document.getElementById('steps') ?? {}, 'step')));
+    const at = (): Promise<number> => page.evaluate(() => Number(Reflect.get(document.getElementById('steps') ?? {}, 'current')));
     const { href } = new URL(page.url());
     // The list of problems takes the focus in the frame after it is drawn. Text that is typed before that would go nowhere.
     const inList = (): Promise<boolean> => page.evaluate(() => document.activeElement?.id === 'first');
@@ -181,10 +181,10 @@ describe.each(ENGINE_NAMES)('a form in %s', (engine) => {
     await page.locator('#a').fill('');
     await page.locator('#a').press('Enter');
     await expect.poll(inList).toBe(true);
-    expect(await at()).toBe(0);
+    expect(await at()).toBe(1);
     await page.locator('#a').fill('Sam');
     await page.locator('#a').press('Enter');
-    await expect.poll(at).toBe(1);
+    await expect.poll(at).toBe(2);
     expect(page.url()).toBe(href);
   });
 });

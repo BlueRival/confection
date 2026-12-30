@@ -23,11 +23,6 @@ const REGIONS = [
     draw: (count: number) => `<${prefix}-app-shell><nav slot="nav">${links(count)}</nav>${TALL}</${prefix}-app-shell>`,
   },
   {
-    element: 'form-page',
-    part: 'aside',
-    draw: (count: number) => `<${prefix}-form-page heading="Form"><div slot="aside">${links(count)}</div>${TALL}</${prefix}-form-page>`,
-  },
-  {
     element: 'in-page-navigation',
     part: 'host',
     draw: () => `<div style="display: flex"><${prefix}-in-page-navigation sticky></${prefix}-in-page-navigation>${TALL}</div>`,
@@ -91,8 +86,8 @@ describe.each(ENGINE_NAMES)('a side region that stays in view in %s', (engine) =
     );
 
   it.each(REGIONS)('scrolls the $part of $element by itself when it is longer than the window, and only then', async (region) => {
-    // Help text may hold no link, so the help region itself takes the focus while it scrolls. A menu is reached through its links.
-    const focusable = region.element === 'form-page';
+    // A menu is reached through its links, so the region itself takes no focus.
+    const focusable = false;
     await show(region, LONG);
     // A size is reported to the component after a frame, so the test waits for the result.
     await expect.poll(() => readEnd(region)).toEqual({ scrolled: true, endInView: true, focusable });

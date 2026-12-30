@@ -20,20 +20,28 @@ const HAD_A_FAULT: Readonly<Record<string, string>> = {
   'dropdown-menu': 'a menu open at load ran off the start side of the window at every width',
   'date-picker': 'the open calendar ran off the window at 320',
   'date-range-picker': 'the open calendar ran off the window at 320',
-  'detail-page': 'the cards of the sections touched at every width',
   echart: 'the chart kept its old width when the window became narrower',
   'hover-card': 'a card with a stack in it was a few pixels wide and its text ran off it at every width',
   'keyboard-key': 'the keys of two lines touched at every width in a wide font',
   tooltip: 'a bubble open at load kept the place it was given for another font or another width',
 };
 
-/** The samples of the elements that have had a fault. An element on the list that has no sample is an error, so a renamed element is noticed. */
+// Drawn on the same page for another reason than a fault.
+const ALSO_DRAWN: Readonly<Record<string, string>> = {
+  'page-title': 'a heading, so that the page shows the heading font of a brand in every engine',
+};
+
+/**
+ * The samples of the elements that have had a fault, and of the ones that are drawn with them. An element on a list that has no sample is an error,
+ * so a renamed element is noticed.
+ */
 export function samplesWithFaults(samples: readonly SheetSample[]): readonly SheetSample[] {
-  const missing = Object.keys(HAD_A_FAULT).filter((element) => !samples.some((sample) => sample.element === element));
+  const drawn = { ...HAD_A_FAULT, ...ALSO_DRAWN };
+  const missing = Object.keys(drawn).filter((element) => !samples.some((sample) => sample.element === element));
   if (missing.length > 0) {
-    throw new Error(`No samples of ${missing.join(', ')}, which HAD_A_FAULT names`);
+    throw new Error(`No samples of ${missing.join(', ')}, which HAD_A_FAULT and ALSO_DRAWN name`);
   }
-  return samples.filter((sample) => sample.element in HAD_A_FAULT);
+  return samples.filter((sample) => sample.element in drawn);
 }
 
 const faultsSchema = z.array(z.string());

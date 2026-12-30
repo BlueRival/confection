@@ -26,12 +26,6 @@ const NUMBER = 'the number is drawn by the style, and Orca reads the steps in or
 /** The parts that are not said, each as the start of `element: sample: role "name"`. */
 export const PASSED_OVER: Readonly<Record<string, string>> = {
   'alert-banner: Information with a link: button "Dismiss"': CLOSE,
-  'app-footer: Default footer with three columns: region "Site identifier"': REGION,
-  'app-footer: Footer without the brand band and with custom meta links: region "Site identifier"': REGION,
-  'app-footer: Light footer with two columns: region "Site identifier"': REGION,
-  'app-shell: Header, navigation, and footer: region "Site identifier"': REGION,
-  'app-shell: Internal tool, light and compact, no navigation: region "Site identifier"': REGION,
-  'app-shell: With a supporting pane: region "Site identifier"': REGION,
   'aspect-ratio: A frame of another page, 21 by 9: Iframe "Opening hours"': FRAME,
   'callout: The other types: StaticText "Key finding"': REGION,
   'callout: The other types: note "Key finding"': REGION,
@@ -46,8 +40,6 @@ export const PASSED_OVER: Readonly<Record<string, string>> = {
   'link: Link past the menu, hidden until the Tab key reaches it: navigation "Reports"': REGION,
   'list-and-detail: No request selected: StaticText "Select a request to see its details."':
     'Orca leaves out an article of which the only text is also its name',
-  'page-footer-block: Four link groups with a legal line: region "Site identifier"': REGION,
-  'page-footer-block: Two link groups: region "Site identifier"': REGION,
   'ring-progress: Servers patched, large: StaticText "87.9%"': 'Orca says a whole number: 87 percent',
   'table-of-contents: Contents of a printed report, with the page of each section: region "Report, page 2 of 3"': REGION,
   'toast: Error message: button "Close"': CLOSE,

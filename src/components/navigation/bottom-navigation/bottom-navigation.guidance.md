@@ -7,7 +7,7 @@
 - The window is wide: show `primary-navigation` or `side-navigation` there, and hide this bar. A page shows one of them at a time.
 - There are more than 5 sections: use `primary-navigation`, which folds into a menu.
 - The entries do something on the page, such as save or share: use `button-group`.
-- It is a public website that people visit once: the links in `app-header` are enough.
+- It is a public website that people visit once: the links in the header are enough.
 
 ## Content rules
 

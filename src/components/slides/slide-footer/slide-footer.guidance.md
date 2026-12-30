@@ -7,7 +7,7 @@
 
 - The title slide, which has no footer.
 - The source of a figure: write one line in `caption-text` above the footer.
-- The footer of a web page: use `page-footer-block`.
+- The footer of a web page: use a `band` in a `footer` element.
 
 ## Content rules
 

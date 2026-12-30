@@ -1,6 +1,6 @@
 // The list of shipments: search, filters, sorting, pages, a selection with actions, the details of one shipment, and a form for a new one.
 import { TODAY, TONES, count, shipments, shortDate } from './data.js';
-import { cluster, el, facts, pill, stack } from './dom.js';
+import { cluster, el, facts, pill, screenTitle, stack } from './dom.js';
 import { say } from './shell.js';
 
 const PAGE = 8;
@@ -196,10 +196,10 @@ export const shipmentList = () => {
   table.append(bulk);
   draw();
   return [
-    el(
-      'cf-page-header',
-      { heading: 'Shipments', lead: 'Find a shipment, see where it is, and plan a new one.' },
-      el('cf-button', { slot: 'actions', iconStart: 'plus', on: { click: () => newShipment(draw) } }, 'New shipment'),
+    screenTitle(
+      'Shipments',
+      'Find a shipment, see where it is, and plan a new one.',
+      el('cf-button', { iconStart: 'plus', on: { click: () => newShipment(draw) } }, 'New shipment'),
     ),
     filters,
     table,

@@ -50,6 +50,15 @@ export const pill = (label, tone) => el('cf-status', { form: 'pill', label, tone
 export const stateCard = ({ state, detail, ...settings }, ...children) =>
   el('cf-card', { headingLevel: 3, ...settings }, stack(el('cf-status', { form: 'pill', state: state.toLowerCase(), detail }), ...children));
 
+/** The start of a screen: its title, a line about it, and its actions at the other end. */
+export const screenTitle = (heading, lead, ...actions) =>
+  el(
+    'header',
+    { class: 'cf-cluster cf-cluster--between cf-cluster--bottom' },
+    el('div', { class: 'cf-stack cf-stack--tight' }, el('h1', { class: 'cf-page-title' }, heading), el('p', { class: 'cf-lead-paragraph' }, lead)),
+    ...actions,
+  );
+
 export const text = (words) => el('p', { class: 'cf-paragraph cf-body-text' }, words);
 
 /** A chart in its card. */

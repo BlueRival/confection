@@ -1,6 +1,7 @@
 ## When to use
 
-- Link the 3 to 6 main sections of an application from the navigation slot of `app-header`.
+- Link the 3 to 6 main sections of an application from its header.
+- Set `collapsible` in a header, so the list waits behind a menu button where there is little room.
 - Show the current section so that users know where they are.
 - Group the pages of a section under one button when users often go straight to one of them.
 
@@ -36,7 +37,7 @@
 
 ## Related items
 
-- `app-header`: holds the navigation in its navigation slot.
+- `band`: the bar of the header that holds the navigation. On a brand band use `variant="on-brand"`.
 - `dropdown-menu`: a menu of actions, not of pages.
 - `side-navigation`: the navigation for the pages inside one section.
 - `tabs`: switches views on one page.

@@ -27,4 +27,4 @@
 ## Related items
 
 - `inline-code`: a command, a file name, or a value.
-- `command-palette`: an action that often has a shortcut.
+- `combobox`: in a `modal-dialog` it is a command palette, which a shortcut opens.

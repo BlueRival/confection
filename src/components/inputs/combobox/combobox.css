@@ -1,7 +1,9 @@
-/* Implements components/combobox/spec.md, spec version 0.1.0. The field is a text input; the popup holds the list and
-   sits on the field with position: absolute. */
+/* Implements components/combobox/spec.md, spec version 0.1.0. The field is a text input; the popup holds the list. It is a popover,
+   which the browser puts in the top layer, so the element places it in the coordinates of the page: its top, left, width, and the room it has. */
 @layer cf.elements {
   .cf-combobox {
+    --_gap: var(--cf-space-050);
+    --_edge: var(--cf-space-200);
     position: relative;
     display: block;
     min-inline-size: 0;
@@ -75,34 +77,28 @@
     transform: rotate(0.5turn);
   }
 
-  /* A closed popup is display none, so it is out of the layout, the Tab order, and the accessibility tree. Display
-     changes at the end of the exit motion. */
+  /* A closed popup is display none, so it is out of the layout, the Tab order, and the accessibility tree. It closes at once: a popover that
+     closes leaves the top layer, where its place on the page holds, so an exit motion would be drawn in another place. */
   .cf-combobox__popup {
     position: absolute;
-    z-index: var(--cf-z-dropdown);
-    inset-block-start: calc(100% + var(--cf-space-050));
-    inset-inline: 0;
-    max-block-size: 22em;
+    inset: auto;
+    margin: 0;
+    padding: 0;
     overflow: hidden;
     flex-direction: column;
     border: var(--cf-border-width-thin) solid var(--cf-color-border-default);
     border-radius: var(--cf-radius-container);
     background: var(--cf-color-background-surface-raised);
+    color: var(--cf-color-text-primary);
     box-shadow: var(--cf-elevation-3);
     transform: translateY(calc(var(--cf-space-050) * -1));
     transform-origin: top;
     opacity: 0;
     display: none;
-    transition:
-      opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-exit),
-      transform var(--cf-motion-duration-fast) var(--cf-motion-easing-exit),
-      display var(--cf-motion-duration-fast) allow-discrete;
   }
 
   /* No room below the field: the popup opens above it. */
   .cf-combobox--above .cf-combobox__popup {
-    inset-block-start: auto;
-    inset-block-end: calc(100% + var(--cf-space-050));
     transform: translateY(var(--cf-space-050));
     transform-origin: bottom;
   }
@@ -113,8 +109,7 @@
     display: flex;
     transition:
       opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-enter),
-      transform var(--cf-motion-duration-fast) var(--cf-motion-easing-enter),
-      display var(--cf-motion-duration-fast) allow-discrete;
+      transform var(--cf-motion-duration-fast) var(--cf-motion-easing-enter);
   }
 
   @starting-style {
@@ -131,6 +126,7 @@
   /* The list is what scrolls, not the popup around it: the list is the part that the field names as its popup, and the keys move through it. */
   .cf-combobox__listbox {
     min-block-size: 0;
+    max-block-size: 22em;
     overflow-y: auto;
     padding-block: var(--cf-space-050);
   }
@@ -157,6 +153,13 @@
     font-size: var(--cf-type-body-md-font-size);
     line-height: var(--cf-type-body-md-line-height);
     cursor: pointer;
+  }
+
+  .cf-combobox__option-icon {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    color: var(--cf-color-text-secondary);
   }
 
   .cf-combobox__option-text {

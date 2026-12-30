@@ -1,2 +1,0 @@
-import{t as n}from"./p-CkX2cPhE.js";const o="cf-live-region-announcer";const t=n=>n!==null&&"announce"in n&&typeof n.announce==="function";function c(){const t=document.querySelector(o);if(t){return t}const c=document.createElement(n("cf-live-region-announcer"));document.body.append(c);return c}function e(n,o={}){const e=String(n??"").trim();if(!e){return}const i=c();if(t(i)){void i.announce(e,o.politeness??"polite")}}export{e as a};
-//# sourceMappingURL=p-CooKtfhE.js.map

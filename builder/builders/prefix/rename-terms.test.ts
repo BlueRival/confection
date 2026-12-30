@@ -5,7 +5,7 @@ const TERMS = { tenant: 'service area' };
 
 describe('renameTerms', () => {
   it.each([
-    ['the element of a class', '.cf-app-header__account {', '.cf-app-header__service_area {'],
+    ['the element of a class', '.cf-menu__account {', '.cf-menu__service_area {'],
     ['a class with the word after a hyphen', 'cf-menu__identity-account', 'cf-menu__identity-service-area'],
     ['the class of the email header', 'class="account-name"', 'class="service-area-name"'],
     ['a setting with a longer name', "@Prop() accountName = '';", "@Prop() serviceAreaName = '';"],
@@ -24,13 +24,13 @@ describe('renameTerms', () => {
     ['a sentence', 'The account button opens the account menu.'],
     ['a longer word', 'accounting, accounts, website-identifier'],
     ['another template value', '{{accountant}}'],
-    ['a tag without the word', '<cf-page-header-block>'],
+    ['a tag without the word', '<cf-app-shell>'],
   ])('leaves %s as it is', (_what, text) => {
     expect(renameTerms(text, TERMS)).toBe(text);
   });
 
   it('gives the text back for the words of the source', () => {
-    expect(renameTerms('this.account <cf-page-header-block>', SOURCE_TERMS)).toBe('this.account <cf-page-header-block>');
+    expect(renameTerms('this.account <cf-app-shell>', SOURCE_TERMS)).toBe('this.account <cf-app-shell>');
   });
 });
 
