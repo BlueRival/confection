@@ -11,7 +11,7 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
 ## When not to use
 
 - Progress toward a target: use `progress-chart`, which shows the same fact in a bar that is easier to read.
-- A single headline number, with or without a change: use `stat-block`, with a `delta-indicator` for the change.
+- A single headline number, with or without a change: use `stat-block`.
 - Several values: use `chart` with horizontal bars. A gauge never has more than 1 value or needle.
 - A value with no bands that matter: use `stat-block`.
 - A value over time: use `chart` with `type="line"`.
@@ -44,8 +44,7 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
 ## Related items
 
 - `progress-chart`: progress toward a target.
-- `stat-block`: a single headline number.
-- `delta-indicator`: the change shown beside a headline number.
+- `stat-block`: a single headline number, with its change.
 - `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
 - `legend`: the key that it draws.
 - `chart`: several values, or one value over time.

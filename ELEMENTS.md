@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (214)
+## Components and layouts (212)
 
 | Element                              | Entry                                                                                                                      |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
@@ -121,8 +121,8 @@ each spec file.
 | data-display/chat                    | [elements/components/data-display/chat.md](elements/components/data-display/chat.md)                                       |
 | data-display/chat-message            | [elements/components/data-display/chat-message.md](elements/components/data-display/chat-message.md)                       |
 | data-display/column-chooser          | [elements/components/data-display/column-chooser.md](elements/components/data-display/column-chooser.md)                   |
+| data-display/confidence-indicator    | [elements/components/data-display/confidence-indicator.md](elements/components/data-display/confidence-indicator.md)       |
 | data-display/data-table              | [elements/components/data-display/data-table.md](elements/components/data-display/data-table.md)                           |
-| data-display/delta-indicator         | [elements/components/data-display/delta-indicator.md](elements/components/data-display/delta-indicator.md)                 |
 | data-display/details                 | [elements/components/data-display/details.md](elements/components/data-display/details.md)                                 |
 | data-display/drill-down              | [elements/components/data-display/drill-down.md](elements/components/data-display/drill-down.md)                           |
 | data-display/legend                  | [elements/components/data-display/legend.md](elements/components/data-display/legend.md)                                   |
@@ -130,7 +130,9 @@ each spec file.
 | data-display/metric-strip            | [elements/components/data-display/metric-strip.md](elements/components/data-display/metric-strip.md)                       |
 | data-display/ranked-bar-list         | [elements/components/data-display/ranked-bar-list.md](elements/components/data-display/ranked-bar-list.md)                 |
 | data-display/stat-block              | [elements/components/data-display/stat-block.md](elements/components/data-display/stat-block.md)                           |
+| data-display/status                  | [elements/components/data-display/status.md](elements/components/data-display/status.md)                                   |
 | data-display/table                   | [elements/components/data-display/table.md](elements/components/data-display/table.md)                                     |
+| data-display/tag                     | [elements/components/data-display/tag.md](elements/components/data-display/tag.md)                                         |
 | data-display/timeline                | [elements/components/data-display/timeline.md](elements/components/data-display/timeline.md)                               |
 | data-display/tree-view               | [elements/components/data-display/tree-view.md](elements/components/data-display/tree-view.md)                             |
 | data-visualization/alluvial-chart    | [elements/components/data-visualization/alluvial-chart.md](elements/components/data-visualization/alluvial-chart.md)       |
@@ -244,10 +246,6 @@ each spec file.
 | overlays/onboarding-tour             | [elements/components/overlays/onboarding-tour.md](elements/components/overlays/onboarding-tour.md)                         |
 | overlays/popover                     | [elements/components/overlays/popover.md](elements/components/overlays/popover.md)                                         |
 | overlays/tooltip                     | [elements/components/overlays/tooltip.md](elements/components/overlays/tooltip.md)                                         |
-| status/badge                         | [elements/components/status/badge.md](elements/components/status/badge.md)                                                 |
-| status/confidence-indicator          | [elements/components/status/confidence-indicator.md](elements/components/status/confidence-indicator.md)                   |
-| status/status                        | [elements/components/status/status.md](elements/components/status/status.md)                                               |
-| status/tag                           | [elements/components/status/tag.md](elements/components/status/tag.md)                                                     |
 | text-styles/body-text                | [elements/components/text-styles/body-text.md](elements/components/text-styles/body-text.md)                               |
 | text-styles/caption-text             | [elements/components/text-styles/caption-text.md](elements/components/text-styles/caption-text.md)                         |
 | text-styles/eyebrow-label            | [elements/components/text-styles/eyebrow-label.md](elements/components/text-styles/eyebrow-label.md)                       |

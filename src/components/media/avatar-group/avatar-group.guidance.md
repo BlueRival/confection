@@ -26,4 +26,4 @@
 ## Related items
 
 - `avatar`: one person.
-- `badge`: a number beside a heading or a tab.
+- `tag`: a number beside a heading or a tab.

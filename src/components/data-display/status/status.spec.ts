@@ -31,8 +31,8 @@ describe('status', () => {
   });
 
   it('takes a word and a tone of the page, in each form', async () => {
-    const host = await mountElement('cf-status', { form: 'pill', label: 'Declined', tone: 'error' });
-    expect([inside(host, '[part="label"]').className, allInside(host, '[part="mark"]').length]).toEqual(['cf-status-pill cf-status-pill--error', 0]);
+    const host = await mountElement('cf-status', { label: 'Declined', tone: 'error' });
+    expect([textsOf(host, '[part="label"]'), look(host)]).toEqual([['Declined'], 'cf-status cf-status--text cf-status--error']);
     Reflect.set(host, 'form', 'dot');
     await rendered();
     expect([look(host).split(' ').toSorted(), allInside(host, '.cf-status__dot').length]).toEqual([

@@ -2,12 +2,11 @@
 
 - `form="text"`: the live state of one service in a header or a card, such as "Cloud storage: Operational".
 - `form="dot"`: the state of each item in a dense list, or a state inside running text.
-- `form="pill"`: a state that a reader scans down a column of a table, or the state of a record beside its title.
 
 ## When not to use
 
-- A count, or a word with no state behind it such as "New": use `badge`.
-- A category: use `tag`.
+- A state that a reader scans down a column of a table, or the state of a record beside its title: use `tag` with `mark="tone"`.
+- A count, a category, or a word with no state behind it such as "New": use `tag`.
 - A message that explains a problem: use `inline-message`, `callout` or `alert-banner`.
 - Work that runs and has no known state: use `spinner`.
 
@@ -20,7 +19,7 @@
 
 ## Accessibility
 
-- 1.4.1 Use of color: the word names the state. As text and as a pill, each tone also has its own shape.
+- 1.4.1 Use of color: the word names the state. As text, each tone also has an icon of its own shape.
 - 1.4.3 Contrast (minimum): the words meet 4.5:1 in both modes. 1.4.11 Non-text contrast: the mark meets 3:1.
 - 1.3.1 Info and relationships: the mark is decoration and is hidden from a screen reader.
 - 4.1.3 Status messages: a new word is announced once through a `role="status"` region, with the name before it. The first word is silent.
@@ -28,6 +27,5 @@
 
 ## Related items
 
-- `badge`: a count, or a short word with no state.
-- `tag`: a category.
+- `tag`: a state in a filled shape, a count, or a category.
 - `timeline`: what happened in an incident, step by step.

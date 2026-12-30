@@ -7,7 +7,7 @@ export const example: Example = {
   title: 'Task list',
   group: 'Forms',
   description:
-    'The tasks of one piece of work that a reader may do in any order and over several days, with the state of each and what is left before it can be submitted. A sentence and a `progress-bar` give the count. Each group of tasks is a `table`: a link to the task, a note, and a status pill. A task that waits on others has no link, and its note says what to complete first. A `callout` at the end holds the button, which the page enables when every task is complete.',
+    'The tasks of one piece of work that a reader may do in any order and over several days, with the state of each and what is left before it can be submitted. A sentence and a `progress-bar` give the count. Each group of tasks is a `table`: a link to the task, a note, and a `tag` with the state. A task that waits on others has no link, and its note says what to complete first. A `callout` at the end holds the button, which the page enables when every task is complete.',
   samples: [
     {
       name: 'Some tasks wait on others',

@@ -9,7 +9,7 @@ const SERVICES: readonly (readonly [string, string])[] = [
 const services = (states: Readonly<Record<string, string>>): string =>
   `<cf-key-value-list variant="bordered">${SERVICES.map(
     ([name, text]) =>
-      `<cf-key-value-list-row label="${name}"><div class="cf-cluster cf-cluster--between cf-cluster--nowrap"><span>${text}</span><cf-status form="pill" state="${states[name] ?? 'operational'}"></cf-status></div></cf-key-value-list-row>`,
+      `<cf-key-value-list-row label="${name}"><div class="cf-cluster cf-cluster--between cf-cluster--nowrap"><span>${text}</span><cf-status state="${states[name] ?? 'operational'}"></cf-status></div></cf-key-value-list-row>`,
   ).join('')}</cf-key-value-list>`;
 const top = (lead: string): string => `<div class="cf-stack">
     <p class="cf-eyebrow-label">Cloud platform</p>
@@ -27,7 +27,7 @@ export const example: Example = {
   title: 'Status page',
   group: 'Pages',
   description:
-    'A page that says whether each service works now, what is wrong, and how the last 90 days went. The answer comes first, as a strong `callout` in the color of the state. Under it, a `grid` holds the open incidents and the planned work as `card`s, each with a `status` pill. The services are a `key-value-list` with a `status` pill on each row. The history is a `status-strip` of the days and a `table` of the numbers. Use the same words for a state everywhere on the page.',
+    'A page that says whether each service works now, what is wrong, and how the last 90 days went. The answer comes first, as a strong `callout` in the color of the state. Under it, a `grid` holds the open incidents and the planned work as `card`s, each with a `tag` for its stage. The services are a `key-value-list` with a `status` on each row. The history is a `status-strip` of the days and a `table` of the numbers. Use the same words for a state everywhere on the page.',
   samples: [
     {
       name: 'Everything works, and work is planned',
@@ -40,7 +40,7 @@ export const example: Example = {
       <h2 class="cf-section-heading">Planned maintenance</h2>
       <cf-card heading="Portal database upgrade" meta="Saturday, November 14, 2026, 6:00 to 9:00 a.m. UTC">
         <p>The portal and the request form are unavailable. Running workloads are not affected.</p>
-        <div slot="footer" class="cf-cluster cf-cluster--between"><cf-status form="pill" state="maintenance" label="Scheduled"></cf-status><a class="cf-link" href="#notice">Read the maintenance notice</a></div>
+        <div slot="footer" class="cf-cluster cf-cluster--between"><cf-tag tone="info" mark="tone" label="Scheduled"></cf-tag><a class="cf-link" href="#notice">Read the maintenance notice</a></div>
       </cf-card>
     </section>
   </div>
@@ -74,7 +74,7 @@ export const example: Example = {
     <h2 class="cf-section-heading">Active incidents</h2>
     <cf-card heading="Project requests are failing" meta="Since 14:05 UTC">
       <p>You cannot create or change projects. Engineers are rolling back a database change. Next update by 15:15 UTC.</p>
-      <div slot="footer" class="cf-cluster cf-cluster--between"><cf-status form="pill" tone="warning" label="Identified"></cf-status><a class="cf-link" href="#incident">Read the incident notice</a></div>
+      <div slot="footer" class="cf-cluster cf-cluster--between"><cf-tag mark="tone" tone="warning" label="Identified"></cf-tag><a class="cf-link" href="#incident">Read the incident notice</a></div>
     </cf-card>
   </section>
   <section class="cf-stack"><h2 class="cf-section-heading">Services</h2>${services({ 'Project requests': 'outage', Approvals: 'degraded' })}</section>

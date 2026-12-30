@@ -9,7 +9,7 @@ export const example: Example = {
   title: 'Comparison slide',
   group: 'Slides',
   description:
-    'Two or three options against the same criteria, with the one that is recommended. It is a slide with a `table`: a row for each criterion, a column for each option, and a status pill in each cell that says in words how well the option meets it. The lead names the recommended option, and its column says so in its heading. Keep to five criteria.',
+    'Two or three options against the same criteria, with the one that is recommended. It is a slide with a `table`: a row for each criterion, a column for each option, and a `tag` in each cell that says in words how well the option meets it. The lead names the recommended option, and its column says so in its heading. Keep to five criteria.',
   samples: [
     {
       name: 'Three options, one recommended',

@@ -178,9 +178,17 @@ interface Seen {
 
 async function see(samples: readonly Sample[]): Promise<Seen> {
   const seen: Seen = { byTag: new Map(), settings: new Map(), failures: new Map() };
+  const add = (tag: string, host: HTMLElement): void => void seen.byTag.set(tag, [...(seen.byTag.get(tag) ?? []), shown(host)]);
+  const tags = firstOfEachTag(samples).map(({ tag }) => tag ?? '');
   for (const sample of samples) {
-    const tag = sample.tag ?? '';
-    seen.byTag.set(tag, [...(seen.byTag.get(tag) ?? []), shown(await mountSample(sample))]);
+    const host = await mountSample(sample);
+    add(sample.tag ?? '', host);
+    // A sample of several elements side by side shows each of them.
+    if (sample.tag === undefined) {
+      for (const tag of tags) {
+        host.querySelectorAll<HTMLElement>(tag).forEach((one) => add(tag, one));
+      }
+    }
   }
   for (const sample of firstOfEachTag(samples)) {
     for (const setting of componentOf(sample.tag ?? '').props) {

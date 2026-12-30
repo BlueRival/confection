@@ -93,8 +93,9 @@ describe('card-collection behavior', () => {
     });
     const [full, bare] = allInside(host, '[part="card"]');
     expect(inside(present(full), '[part="link"]').getAttribute('href')).toBe('/full');
-    expect(textsOf(present(full), '.cf-card__eyebrow, .cf-card__body, .cf-card__footer')).toEqual(['Guide', 'About it', 'Live3 min']);
-    expect(inside(present(full), '.cf-status-pill').classList.contains('cf-status-pill--success')).toBe(true);
+    expect(textsOf(present(full), '.cf-card__eyebrow, .cf-card__body, .cf-card__footer')).toEqual(['Guide', 'About it', '3 min']);
+    const status = inside(present(full), 'cf-tag');
+    expect(['label', 'tone', 'mark'].map((name) => Reflect.get(status, name) ?? status.getAttribute(name))).toEqual(['Live', 'success', 'tone']);
     expect(inside(present(bare), '[part="link"]').getAttribute('href')).toBe('#');
     expect(allInside(present(bare), '.cf-card__footer, .cf-card__body, .cf-card__eyebrow')).toEqual([]);
   });

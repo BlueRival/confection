@@ -1,4 +1,4 @@
-// The state of one thing in a word, as text with an icon, as a dot, or as a pill. It says a change of the word while the page is open.
+// The state of one thing in a word, as text with an icon or with a dot. It says a change of the word while the page is open.
 import { Component, Element, Prop, State, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
@@ -19,34 +19,28 @@ const PULSE_MS = 1100;
 
 /**
  * Names the state of one thing, such as a service or a request, in a word with a mark in the color of the state. `form` draws it as text with an icon,
- * as a dot for a dense list, or as a pill that stands out in a table.
+ * or with a dot for a dense list. For a state in a filled shape, use a tag with `mark="tone"`.
  *
  * `state` takes a health state and brings its word in the language of the page, its color and its icon. For any other state, write the word in `label`
  * and choose the `tone`. When the word changes while the page is open, a screen reader says the new one.
  *
  * @part base - The name, the mark and the words together.
- * @part mark - The box that holds the icon or the dot. A pill draws its own shape.
+ * @part mark - The box that holds the icon or the dot.
  * @part name - The name of the thing, when `name` is set.
- * @part label - The word for the state. It is the pill with `form="pill"`.
+ * @part label - The word for the state.
  * @part detail - The cause or the time, when `detail` is set.
  * @part announcer - The visually hidden text that a screen reader hears after a change.
  * @part icon - The icon, with `form="text"`.
  */
 @Component({
   tag: 'cf-status',
-  styleUrls: [
-    '../../../shared/shadow-base.css',
-    '../../../shared/visually-hidden-text.css',
-    '../../../shared/status-pill.css',
-    'status.css',
-    'status.host.css',
-  ],
+  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'status.css', 'status.host.css'],
   shadow: true,
 })
 export class CfStatus {
   @Element() host!: HTMLElement;
 
-  /** How it looks: text (with an icon), dot (with a small dot), or pill (a filled shape around the word). */
+  /** How it looks: text (with an icon) or dot (with a small dot). */
   @Prop({ reflect: true }) form: StatusForm = 'text';
   /** A health state, which brings its word, color and icon: operational, degraded, outage, maintenance, or unknown. */
   @Prop({ reflect: true }) state: HealthState = 'unknown';
@@ -92,10 +86,7 @@ export class CfStatus {
     clearTimeout(this.pulseTimer);
   }
 
-  private renderMark(tone: StatusTone): VNode | null {
-    if (this.form === 'pill') {
-      return null;
-    }
+  private renderMark(tone: StatusTone): VNode {
     const icon = !this.label && this.state === 'maintenance' ? 'clock' : ICONS[tone];
     return (
       <span part="mark" class="cf-status__mark" aria-hidden="true">
@@ -107,20 +98,15 @@ export class CfStatus {
   render() {
     const chosen = this.tone ?? TONES[this.state] ?? 'neutral';
     const tone = ICONS[chosen] ? chosen : 'neutral';
-    const form = this.form === 'dot' || this.form === 'pill' ? this.form : 'text';
+    const form = this.form === 'dot' ? 'dot' : 'text';
     const classes = { 'cf-status': true, [`cf-status--${form}`]: true, [`cf-status--${tone}`]: true, 'cf-status--changed': this.changed };
-    const labelClass = {
-      'cf-status__label': form !== 'pill',
-      'cf-status-pill': form === 'pill',
-      [`cf-status-pill--${tone}`]: form === 'pill' && tone !== 'neutral',
-    };
     return (
       <span part="base" class={classes}>
         {this.renderMark(tone)}
         <span class="cf-status__text">
           <span>
             {this.name ? <span part="name" class="cf-status__name">{`${this.name}: `}</span> : null}
-            <span part="label" class={labelClass}>
+            <span part="label" class="cf-status__label">
               {this.word}
             </span>
           </span>

@@ -6,7 +6,7 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { HeldKeys, KeyDetail } from "./shared/interactive.types";
-import { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ChartPalette, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, StripStatus, StripStep, ToastVariant } from "./shared/setting-types";
+import { ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ChartPalette, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, StripStatus, StripStep, TagMark, TagTone, ToastVariant } from "./shared/setting-types";
 import { ChartNote } from "./shared/chart-notes";
 import { ChartReference } from "./shared/reference-line.types";
 import { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
@@ -73,7 +73,7 @@ import { TransferItem } from "./components/inputs/transfer-list/transfer-list.ty
 import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 import { TreemapPath } from "./components/data-visualization/treemap/treemap.types";
 export { HeldKeys, KeyDetail } from "./shared/interactive.types";
-export { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ChartPalette, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, StripStatus, StripStep, ToastVariant } from "./shared/setting-types";
+export { ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ChartPalette, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, StripStatus, StripStep, TagMark, TagTone, ToastVariant } from "./shared/setting-types";
 export { ChartNote } from "./shared/chart-notes";
 export { ChartReference } from "./shared/reference-line.types";
 export { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
@@ -382,42 +382,6 @@ export namespace Components {
           * @default 'md'
          */
         "size": Size;
-    }
-    /**
-     * Shows a count or a short word beside another element, such as 47 beside "Findings" or "Beta" beside the name of a feature.
-     * A `count` is written with the number marks of the page, and one above `max` is cut to "99+". A screen reader hears the whole count, and what it
-     * counts when `counts` says it.
-     */
-    interface CfBadge {
-        /**
-          * The number to show. It takes the place of the word.
-         */
-        "count"?: number;
-        /**
-          * What the number counts, such as "open findings". A screen reader says it, and it is not shown.
-          * @default ''
-         */
-        "counts": string;
-        /**
-          * The word, when it shows no count.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The highest number it shows. A higher count is shown as this number and a plus sign.
-          * @default 99
-         */
-        "max": number;
-        /**
-          * Fills the badge with the strong color of its tone, for the one that matters most.
-          * @default false
-         */
-        "solid": boolean;
-        /**
-          * The color: neutral, brand, success, warning, error, or info.
-          * @default 'neutral'
-         */
-        "tone": BadgeTone;
     }
     /**
      * A block quote sets a passage from another source apart from the text around it. The quote is the content between
@@ -2079,9 +2043,10 @@ export namespace Components {
         "valueLabel": string;
     }
     /**
-     * A confidence indicator shows how much to trust an estimate, as 3 segments and a word. The `level` attribute is
-     * `high` (3 segments filled), `medium` (2), or `low` (1). The element writes the word, such as "High confidence". The
-     * basis of the estimate is the `detail` attribute.
+     * A confidence indicator shows how much to trust an estimate, on the scale that your company uses.
+     * For a percentage, set `percent`: it draws a bar and writes "72% confidence". For levels, set `level`: it draws a segment for each level and fills them
+     * up to the one that is named. Without more, the levels are low, medium and high, and it writes them in the language of the page. For a scale of your
+     * own, list the names in `levels` from the lowest to the highest, as many as you need. The basis of the estimate goes in `detail`.
      */
     interface CfConfidenceIndicator {
         /**
@@ -2090,10 +2055,19 @@ export namespace Components {
          */
         "detail": string;
         /**
-          * How much to trust the estimate: high, medium, or low.
-          * @default 'medium'
+          * The level: low, medium, or high, or one of your own `levels`, written as it is there.
+          * @default ''
          */
-        "level": 'high' | 'medium' | 'low';
+        "level": string;
+        /**
+          * The names of the levels of your own scale, from the lowest to the highest. The attribute is a comma-separated list.
+          * @default []
+         */
+        "levels": string[];
+        /**
+          * The confidence as a number from 0 to 100. It takes the place of a level.
+         */
+        "percent"?: number;
     }
     /**
      * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true
@@ -2226,7 +2200,7 @@ export namespace Components {
     /**
      * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
      * `columns` is an array of `{ key, label, sortable, align: 'start' | 'end', numeric, width, render }`. `render` is an
-     * optional function `(value, row) => markup` for status pills, links, and badges. `rows` is an array of
+     * optional function `(value, row) => markup` for tags and links. `rows` is an array of
      * objects, each with a unique `id`.
      */
     interface CfDataTable {
@@ -2625,32 +2599,6 @@ export namespace Components {
           * @default ''
          */
         "value": string;
-    }
-    /**
-     * A delta indicator shows how a figure changed: a direction mark, the amount, and hidden text that says the direction
-     * in words. The direction says where the figure went. The sentiment says whether that is good or bad.
-     */
-    interface CfDeltaIndicator {
-        /**
-          * The amount of the change, as text.
-          * @default ''
-         */
-        "amount": string;
-        /**
-          * Where the figure went: increase, decrease, or none.
-          * @default 'none'
-         */
-        "direction": ChangeDirection;
-        /**
-          * Whether the change is good or bad: positive, negative, or neutral.
-          * @default 'neutral'
-         */
-        "sentiment": ChangeSentiment;
-        /**
-          * The size of the indicator: medium or small.
-          * @default 'medium'
-         */
-        "size": 'medium' | 'small';
     }
     /**
      * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
@@ -4441,7 +4389,7 @@ export namespace Components {
     /**
      * One record of a `cf-list-and-detail`. It draws nothing itself: the layout draws it as an option of the list. The
      * `value` names the record, the `heading` is its title, and the `meta` is one line of facts. The content between the
-     * tags goes at the end of the option, normally a status pill.
+     * tags goes at the end of the option, normally a tag with its state.
      */
     interface CfListAndDetailItem {
         /**
@@ -7398,7 +7346,7 @@ export namespace Components {
     }
     /**
      * Names the state of one thing, such as a service or a request, in a word with a mark in the color of the state. `form` draws it as text with an icon,
-     * as a dot for a dense list, or as a pill that stands out in a table.
+     * or with a dot for a dense list. For a state in a filled shape, use a tag with `mark="tone"`.
      * `state` takes a health state and brings its word in the language of the page, its color and its icon. For any other state, write the word in `label`
      * and choose the `tone`. When the word changes while the page is open, a screen reader says the new one.
      */
@@ -7409,7 +7357,7 @@ export namespace Components {
          */
         "detail": string;
         /**
-          * How it looks: text (with an icon), dot (with a small dot), or pill (a filled shape around the word).
+          * How it looks: text (with an icon) or dot (with a small dot).
           * @default 'text'
          */
         "form": StatusForm;
@@ -7700,8 +7648,8 @@ export namespace Components {
      * A table shows rows and columns of read-only data under a header row. The caption, its note, and the label of the
      * totals row are attributes. The column names, the rows, and the values of the totals row are properties.
      * `columns` is [{ label, numeric }]. `rows` is an array of rows, and a row is an array of cells, one for each column.
-     * The first cell of a row names the row. A cell is a text, a number, or an object: `{ text, tone }` is a status pill
-     * (`neutral`, `info`, `success`, `warning`, or `error`), `{ amount, direction, sentiment }` is a delta indicator,
+     * The first cell of a row names the row. A cell is a text, a number, or an object: `{ text, tone }` is a tag
+     * (`neutral`, `info`, `success`, `warning`, or `error`), `{ amount, direction, sentiment }` is a tag with the direction of the change,
      * `{ text, href }` is a link, and `{ slot }` holds a tag or other content of your own. `totals` is the values of the totals
      * row for the columns after the first.
      * A cell that holds a tag, a control, or a chart names a slot, and the children of the table that have that slot name
@@ -7868,24 +7816,34 @@ export namespace Components {
         "variant": 'default' | 'contained';
     }
     /**
-     * A tag names the category of an item, such as a service or an owner, or its stage, such as a beta. The label, the variant, the palette color, and
-     * the icon are attributes. A tag has no content between the tags. `clickable` makes the label a button, and `href`
-     * makes it a link. `removable` adds a button that asks the page to remove the tag: the page takes the tag away and
-     * moves the focus to the next tag.
+     * A tag is a word or a count in a small filled shape. It names a category such as "Records team", a stage such as "Beta", or a state such as "Approved";
+     * it counts, such as 47 beside "Findings"; and it says how a figure changed, such as "12.4%" with a triangle that points up.
+     * `tone` sets the color by its meaning, and `color` takes a color of the palette. `mark` puts a shape before the word: the shape of the tone for a
+     * state, or the direction of a change. `clickable` makes the tag a button, and `href` makes it a link. `removable` adds a button that asks the page to
+     * remove the tag: the page takes it away and moves the focus to the next one.
      */
     interface CfTag {
         /**
-          * Makes the label a button.
+          * Makes the tag a button.
           * @default false
          */
         "clickable": boolean;
         /**
-          * The name of a palette color, such as blue-20.
+          * The name of a palette color, such as blue-20, in place of the color of the tone.
           * @default ''
          */
         "color": string;
         /**
-          * Makes the label a link to this address.
+          * The number to show. It takes the place of the word.
+         */
+        "count"?: number;
+        /**
+          * What the number counts, such as "open findings". A screen reader says it, and it is not shown.
+          * @default ''
+         */
+        "counts": string;
+        /**
+          * Makes the tag a link to this address.
          */
         "href"?: string;
         /**
@@ -7894,25 +7852,40 @@ export namespace Components {
          */
         "iconName": IconName | '';
         /**
-          * The category name.
+          * The word, when it shows no count.
           * @default ''
          */
         "label": string;
+        /**
+          * The shape before the word: none, tone (a shape of its own for each tone, for a state), increase, decrease, or unchanged (for a change).
+          * @default 'none'
+         */
+        "mark": TagMark;
+        /**
+          * The highest number it shows. A higher count is shown as this number and a plus sign.
+          * @default 99
+         */
+        "max": number;
         /**
           * Shows a button at the end that asks the page to remove the tag.
           * @default false
          */
         "removable": boolean;
         /**
-          * Fills the tag with its color, so it stands out: for a stage such as Alpha or Beta. A tag with a palette color is filled already.
+          * The size: medium or small.
+          * @default 'medium'
+         */
+        "size": 'medium' | 'small';
+        /**
+          * Fills the tag with the strong color of its tone, for the one that matters most.
           * @default false
          */
         "solid": boolean;
         /**
-          * The look of the tag: neutral or brand.
+          * The meaning, which sets the color: neutral, brand, success, warning, error, or info.
           * @default 'neutral'
          */
-        "variant": 'neutral' | 'brand';
+        "tone": TagTone;
     }
     /**
      * A single-line field for typed text, with its label, hint, and error message.
@@ -9290,17 +9263,6 @@ declare global {
         new (): HTMLCfAvatarGroupElement;
     };
     /**
-     * Shows a count or a short word beside another element, such as 47 beside "Findings" or "Beta" beside the name of a feature.
-     * A `count` is written with the number marks of the page, and one above `max` is cut to "99+". A screen reader hears the whole count, and what it
-     * counts when `counts` says it.
-     */
-    interface HTMLCfBadgeElement extends Components.CfBadge, HTMLStencilElement {
-    }
-    var HTMLCfBadgeElement: {
-        prototype: HTMLCfBadgeElement;
-        new (): HTMLCfBadgeElement;
-    };
-    /**
      * A block quote sets a passage from another source apart from the text around it. The quote is the content between
      * the tags. The name, the detail, and the source label are attributes. A quote with no `name` has no attribution.
      */
@@ -9973,9 +9935,10 @@ declare global {
         new (): HTMLCfComboboxElement;
     };
     /**
-     * A confidence indicator shows how much to trust an estimate, as 3 segments and a word. The `level` attribute is
-     * `high` (3 segments filled), `medium` (2), or `low` (1). The element writes the word, such as "High confidence". The
-     * basis of the estimate is the `detail` attribute.
+     * A confidence indicator shows how much to trust an estimate, on the scale that your company uses.
+     * For a percentage, set `percent`: it draws a bar and writes "72% confidence". For levels, set `level`: it draws a segment for each level and fills them
+     * up to the one that is named. Without more, the levels are low, medium and high, and it writes them in the language of the page. For a scale of your
+     * own, list the names in `levels` from the lowest to the highest, as many as you need. The basis of the estimate goes in `detail`.
      */
     interface HTMLCfConfidenceIndicatorElement extends Components.CfConfidenceIndicator, HTMLStencilElement {
     }
@@ -10059,7 +10022,7 @@ declare global {
     /**
      * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
      * `columns` is an array of `{ key, label, sortable, align: 'start' | 'end', numeric, width, render }`. `render` is an
-     * optional function `(value, row) => markup` for status pills, links, and badges. `rows` is an array of
+     * optional function `(value, row) => markup` for tags and links. `rows` is an array of
      * objects, each with a unique `id`.
      */
     interface HTMLCfDataTableElement extends Components.CfDataTable, HTMLStencilElement {
@@ -10140,16 +10103,6 @@ declare global {
     var HTMLCfDateRangePickerElement: {
         prototype: HTMLCfDateRangePickerElement;
         new (): HTMLCfDateRangePickerElement;
-    };
-    /**
-     * A delta indicator shows how a figure changed: a direction mark, the amount, and hidden text that says the direction
-     * in words. The direction says where the figure went. The sentiment says whether that is good or bad.
-     */
-    interface HTMLCfDeltaIndicatorElement extends Components.CfDeltaIndicator, HTMLStencilElement {
-    }
-    var HTMLCfDeltaIndicatorElement: {
-        prototype: HTMLCfDeltaIndicatorElement;
-        new (): HTMLCfDeltaIndicatorElement;
     };
     interface HTMLCfDetailsElementEventMap {
         "cf-click": HeldKeys;
@@ -11048,7 +11001,7 @@ declare global {
     /**
      * One record of a `cf-list-and-detail`. It draws nothing itself: the layout draws it as an option of the list. The
      * `value` names the record, the `heading` is its title, and the `meta` is one line of facts. The content between the
-     * tags goes at the end of the option, normally a status pill.
+     * tags goes at the end of the option, normally a tag with its state.
      */
     interface HTMLCfListAndDetailItemElement extends Components.CfListAndDetailItem, HTMLStencilElement {
     }
@@ -12230,7 +12183,7 @@ declare global {
     };
     /**
      * Names the state of one thing, such as a service or a request, in a word with a mark in the color of the state. `form` draws it as text with an icon,
-     * as a dot for a dense list, or as a pill that stands out in a table.
+     * or with a dot for a dense list. For a state in a filled shape, use a tag with `mark="tone"`.
      * `state` takes a health state and brings its word in the language of the page, its color and its icon. For any other state, write the word in `label`
      * and choose the `tone`. When the word changes while the page is open, a screen reader says the new one.
      */
@@ -12358,8 +12311,8 @@ declare global {
      * A table shows rows and columns of read-only data under a header row. The caption, its note, and the label of the
      * totals row are attributes. The column names, the rows, and the values of the totals row are properties.
      * `columns` is [{ label, numeric }]. `rows` is an array of rows, and a row is an array of cells, one for each column.
-     * The first cell of a row names the row. A cell is a text, a number, or an object: `{ text, tone }` is a status pill
-     * (`neutral`, `info`, `success`, `warning`, or `error`), `{ amount, direction, sentiment }` is a delta indicator,
+     * The first cell of a row names the row. A cell is a text, a number, or an object: `{ text, tone }` is a tag
+     * (`neutral`, `info`, `success`, `warning`, or `error`), `{ amount, direction, sentiment }` is a tag with the direction of the change,
      * `{ text, href }` is a link, and `{ slot }` holds a tag or other content of your own. `totals` is the values of the totals
      * row for the columns after the first.
      * A cell that holds a tag, a control, or a chart names a slot, and the children of the table that have that slot name
@@ -12451,10 +12404,11 @@ declare global {
         "cf-remove": { label: string };
     }
     /**
-     * A tag names the category of an item, such as a service or an owner, or its stage, such as a beta. The label, the variant, the palette color, and
-     * the icon are attributes. A tag has no content between the tags. `clickable` makes the label a button, and `href`
-     * makes it a link. `removable` adds a button that asks the page to remove the tag: the page takes the tag away and
-     * moves the focus to the next tag.
+     * A tag is a word or a count in a small filled shape. It names a category such as "Records team", a stage such as "Beta", or a state such as "Approved";
+     * it counts, such as 47 beside "Findings"; and it says how a figure changed, such as "12.4%" with a triangle that points up.
+     * `tone` sets the color by its meaning, and `color` takes a color of the palette. `mark` puts a shape before the word: the shape of the tone for a
+     * state, or the direction of a change. `clickable` makes the tag a button, and `href` makes it a link. `removable` adds a button that asks the page to
+     * remove the tag: the page takes it away and moves the focus to the next one.
      */
     interface HTMLCfTagElement extends Components.CfTag, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfTagElementEventMap>(type: K, listener: (this: HTMLCfTagElement, ev: CfTagCustomEvent<HTMLCfTagElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -12782,7 +12736,6 @@ declare global {
         "cf-aspect-ratio": HTMLCfAspectRatioElement;
         "cf-avatar": HTMLCfAvatarElement;
         "cf-avatar-group": HTMLCfAvatarGroupElement;
-        "cf-badge": HTMLCfBadgeElement;
         "cf-block-quote": HTMLCfBlockQuoteElement;
         "cf-bottom-navigation": HTMLCfBottomNavigationElement;
         "cf-breadcrumb": HTMLCfBreadcrumbElement;
@@ -12817,7 +12770,6 @@ declare global {
         "cf-data-table": HTMLCfDataTableElement;
         "cf-date-picker": HTMLCfDatePickerElement;
         "cf-date-range-picker": HTMLCfDateRangePickerElement;
-        "cf-delta-indicator": HTMLCfDeltaIndicatorElement;
         "cf-details": HTMLCfDetailsElement;
         "cf-diagram-canvas": HTMLCfDiagramCanvasElement;
         "cf-diagram-group": HTMLCfDiagramGroupElement;
@@ -13271,42 +13223,6 @@ declare namespace LocalJSX {
           * @default 'md'
          */
         "size"?: Size;
-    }
-    /**
-     * Shows a count or a short word beside another element, such as 47 beside "Findings" or "Beta" beside the name of a feature.
-     * A `count` is written with the number marks of the page, and one above `max` is cut to "99+". A screen reader hears the whole count, and what it
-     * counts when `counts` says it.
-     */
-    interface CfBadge {
-        /**
-          * The number to show. It takes the place of the word.
-         */
-        "count"?: number;
-        /**
-          * What the number counts, such as "open findings". A screen reader says it, and it is not shown.
-          * @default ''
-         */
-        "counts"?: string;
-        /**
-          * The word, when it shows no count.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The highest number it shows. A higher count is shown as this number and a plus sign.
-          * @default 99
-         */
-        "max"?: number;
-        /**
-          * Fills the badge with the strong color of its tone, for the one that matters most.
-          * @default false
-         */
-        "solid"?: boolean;
-        /**
-          * The color: neutral, brand, success, warning, error, or info.
-          * @default 'neutral'
-         */
-        "tone"?: BadgeTone;
     }
     /**
      * A block quote sets a passage from another source apart from the text around it. The quote is the content between
@@ -15453,9 +15369,10 @@ declare namespace LocalJSX {
         "valueLabel"?: string;
     }
     /**
-     * A confidence indicator shows how much to trust an estimate, as 3 segments and a word. The `level` attribute is
-     * `high` (3 segments filled), `medium` (2), or `low` (1). The element writes the word, such as "High confidence". The
-     * basis of the estimate is the `detail` attribute.
+     * A confidence indicator shows how much to trust an estimate, on the scale that your company uses.
+     * For a percentage, set `percent`: it draws a bar and writes "72% confidence". For levels, set `level`: it draws a segment for each level and fills them
+     * up to the one that is named. Without more, the levels are low, medium and high, and it writes them in the language of the page. For a scale of your
+     * own, list the names in `levels` from the lowest to the highest, as many as you need. The basis of the estimate goes in `detail`.
      */
     interface CfConfidenceIndicator {
         /**
@@ -15464,10 +15381,19 @@ declare namespace LocalJSX {
          */
         "detail"?: string;
         /**
-          * How much to trust the estimate: high, medium, or low.
-          * @default 'medium'
+          * The level: low, medium, or high, or one of your own `levels`, written as it is there.
+          * @default ''
          */
-        "level"?: 'high' | 'medium' | 'low';
+        "level"?: string;
+        /**
+          * The names of the levels of your own scale, from the lowest to the highest. The attribute is a comma-separated list.
+          * @default []
+         */
+        "levels"?: string[];
+        /**
+          * The confidence as a number from 0 to 100. It takes the place of a level.
+         */
+        "percent"?: number;
     }
     /**
      * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true
@@ -15608,7 +15534,7 @@ declare namespace LocalJSX {
     /**
      * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
      * `columns` is an array of `{ key, label, sortable, align: 'start' | 'end', numeric, width, render }`. `render` is an
-     * optional function `(value, row) => markup` for status pills, links, and badges. `rows` is an array of
+     * optional function `(value, row) => markup` for tags and links. `rows` is an array of
      * objects, each with a unique `id`.
      */
     interface CfDataTable {
@@ -16073,32 +15999,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "value"?: string;
-    }
-    /**
-     * A delta indicator shows how a figure changed: a direction mark, the amount, and hidden text that says the direction
-     * in words. The direction says where the figure went. The sentiment says whether that is good or bad.
-     */
-    interface CfDeltaIndicator {
-        /**
-          * The amount of the change, as text.
-          * @default ''
-         */
-        "amount"?: string;
-        /**
-          * Where the figure went: increase, decrease, or none.
-          * @default 'none'
-         */
-        "direction"?: ChangeDirection;
-        /**
-          * Whether the change is good or bad: positive, negative, or neutral.
-          * @default 'neutral'
-         */
-        "sentiment"?: ChangeSentiment;
-        /**
-          * The size of the indicator: medium or small.
-          * @default 'medium'
-         */
-        "size"?: 'medium' | 'small';
     }
     /**
      * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
@@ -18393,7 +18293,7 @@ declare namespace LocalJSX {
     /**
      * One record of a `cf-list-and-detail`. It draws nothing itself: the layout draws it as an option of the list. The
      * `value` names the record, the `heading` is its title, and the `meta` is one line of facts. The content between the
-     * tags goes at the end of the option, normally a status pill.
+     * tags goes at the end of the option, normally a tag with its state.
      */
     interface CfListAndDetailItem {
         /**
@@ -22161,7 +22061,7 @@ declare namespace LocalJSX {
     }
     /**
      * Names the state of one thing, such as a service or a request, in a word with a mark in the color of the state. `form` draws it as text with an icon,
-     * as a dot for a dense list, or as a pill that stands out in a table.
+     * or with a dot for a dense list. For a state in a filled shape, use a tag with `mark="tone"`.
      * `state` takes a health state and brings its word in the language of the page, its color and its icon. For any other state, write the word in `label`
      * and choose the `tone`. When the word changes while the page is open, a screen reader says the new one.
      */
@@ -22172,7 +22072,7 @@ declare namespace LocalJSX {
          */
         "detail"?: string;
         /**
-          * How it looks: text (with an icon), dot (with a small dot), or pill (a filled shape around the word).
+          * How it looks: text (with an icon) or dot (with a small dot).
           * @default 'text'
          */
         "form"?: StatusForm;
@@ -22551,8 +22451,8 @@ declare namespace LocalJSX {
      * A table shows rows and columns of read-only data under a header row. The caption, its note, and the label of the
      * totals row are attributes. The column names, the rows, and the values of the totals row are properties.
      * `columns` is [{ label, numeric }]. `rows` is an array of rows, and a row is an array of cells, one for each column.
-     * The first cell of a row names the row. A cell is a text, a number, or an object: `{ text, tone }` is a status pill
-     * (`neutral`, `info`, `success`, `warning`, or `error`), `{ amount, direction, sentiment }` is a delta indicator,
+     * The first cell of a row names the row. A cell is a text, a number, or an object: `{ text, tone }` is a tag
+     * (`neutral`, `info`, `success`, `warning`, or `error`), `{ amount, direction, sentiment }` is a tag with the direction of the change,
      * `{ text, href }` is a link, and `{ slot }` holds a tag or other content of your own. `totals` is the values of the totals
      * row for the columns after the first.
      * A cell that holds a tag, a control, or a chart names a slot, and the children of the table that have that slot name
@@ -22779,24 +22679,34 @@ declare namespace LocalJSX {
         "variant"?: 'default' | 'contained';
     }
     /**
-     * A tag names the category of an item, such as a service or an owner, or its stage, such as a beta. The label, the variant, the palette color, and
-     * the icon are attributes. A tag has no content between the tags. `clickable` makes the label a button, and `href`
-     * makes it a link. `removable` adds a button that asks the page to remove the tag: the page takes the tag away and
-     * moves the focus to the next tag.
+     * A tag is a word or a count in a small filled shape. It names a category such as "Records team", a stage such as "Beta", or a state such as "Approved";
+     * it counts, such as 47 beside "Findings"; and it says how a figure changed, such as "12.4%" with a triangle that points up.
+     * `tone` sets the color by its meaning, and `color` takes a color of the palette. `mark` puts a shape before the word: the shape of the tone for a
+     * state, or the direction of a change. `clickable` makes the tag a button, and `href` makes it a link. `removable` adds a button that asks the page to
+     * remove the tag: the page takes it away and moves the focus to the next one.
      */
     interface CfTag {
         /**
-          * Makes the label a button.
+          * Makes the tag a button.
           * @default false
          */
         "clickable"?: boolean;
         /**
-          * The name of a palette color, such as blue-20.
+          * The name of a palette color, such as blue-20, in place of the color of the tone.
           * @default ''
          */
         "color"?: string;
         /**
-          * Makes the label a link to this address.
+          * The number to show. It takes the place of the word.
+         */
+        "count"?: number;
+        /**
+          * What the number counts, such as "open findings". A screen reader says it, and it is not shown.
+          * @default ''
+         */
+        "counts"?: string;
+        /**
+          * Makes the tag a link to this address.
          */
         "href"?: string;
         /**
@@ -22805,10 +22715,20 @@ declare namespace LocalJSX {
          */
         "iconName"?: IconName | '';
         /**
-          * The category name.
+          * The word, when it shows no count.
           * @default ''
          */
         "label"?: string;
+        /**
+          * The shape before the word: none, tone (a shape of its own for each tone, for a state), increase, decrease, or unchanged (for a change).
+          * @default 'none'
+         */
+        "mark"?: TagMark;
+        /**
+          * The highest number it shows. A higher count is shown as this number and a plus sign.
+          * @default 99
+         */
+        "max"?: number;
         /**
           * After it loses the focus.
          */
@@ -22839,15 +22759,20 @@ declare namespace LocalJSX {
          */
         "removable"?: boolean;
         /**
-          * Fills the tag with its color, so it stands out: for a stage such as Alpha or Beta. A tag with a palette color is filled already.
+          * The size: medium or small.
+          * @default 'medium'
+         */
+        "size"?: 'medium' | 'small';
+        /**
+          * Fills the tag with the strong color of its tone, for the one that matters most.
           * @default false
          */
         "solid"?: boolean;
         /**
-          * The look of the tag: neutral or brand.
+          * The meaning, which sets the color: neutral, brand, success, warning, error, or info.
           * @default 'neutral'
          */
-        "variant"?: 'neutral' | 'brand';
+        "tone"?: TagTone;
     }
     /**
      * A single-line field for typed text, with its label, hint, and error message.
@@ -23938,14 +23863,6 @@ declare namespace LocalJSX {
         "size": Size;
         "label": string;
     }
-    interface CfBadgeAttributes {
-        "label": string;
-        "count": number;
-        "max": number;
-        "counts": string;
-        "tone": BadgeTone;
-        "solid": boolean;
-    }
     interface CfBlockQuoteAttributes {
         "name": string;
         "detail": string;
@@ -24263,7 +24180,9 @@ declare namespace LocalJSX {
         "autoHighlight": boolean;
     }
     interface CfConfidenceIndicatorAttributes {
-        "level": 'high' | 'medium' | 'low';
+        "percent": number;
+        "level": string;
+        "levels": string;
         "detail": string;
     }
     interface CfConfirmationDialogAttributes {
@@ -24355,12 +24274,6 @@ declare namespace LocalJSX {
         "timeZone": string;
         "example": string;
         "open": boolean;
-    }
-    interface CfDeltaIndicatorAttributes {
-        "direction": ChangeDirection;
-        "sentiment": ChangeSentiment;
-        "size": 'medium' | 'small';
-        "amount": string;
     }
     interface CfDetailsAttributes {
         "summary": string;
@@ -25336,8 +25249,13 @@ declare namespace LocalJSX {
     }
     interface CfTagAttributes {
         "label": string;
-        "variant": 'neutral' | 'brand';
+        "count": number;
+        "max": number;
+        "counts": string;
+        "tone": TagTone;
+        "mark": TagMark;
         "solid": boolean;
+        "size": 'medium' | 'small';
         "color": string;
         "iconName": IconName | '';
         "clickable": boolean;
@@ -25506,7 +25424,6 @@ declare namespace LocalJSX {
         "cf-aspect-ratio": Omit<CfAspectRatio, keyof CfAspectRatioAttributes> & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes]?: CfAspectRatio[K] } & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes as `attr:${K}`]?: CfAspectRatioAttributes[K] } & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes as `prop:${K}`]?: CfAspectRatio[K] };
         "cf-avatar": Omit<CfAvatar, keyof CfAvatarAttributes> & { [K in keyof CfAvatar & keyof CfAvatarAttributes]?: CfAvatar[K] } & { [K in keyof CfAvatar & keyof CfAvatarAttributes as `attr:${K}`]?: CfAvatarAttributes[K] } & { [K in keyof CfAvatar & keyof CfAvatarAttributes as `prop:${K}`]?: CfAvatar[K] };
         "cf-avatar-group": Omit<CfAvatarGroup, keyof CfAvatarGroupAttributes> & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes]?: CfAvatarGroup[K] } & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes as `attr:${K}`]?: CfAvatarGroupAttributes[K] } & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes as `prop:${K}`]?: CfAvatarGroup[K] };
-        "cf-badge": Omit<CfBadge, keyof CfBadgeAttributes> & { [K in keyof CfBadge & keyof CfBadgeAttributes]?: CfBadge[K] } & { [K in keyof CfBadge & keyof CfBadgeAttributes as `attr:${K}`]?: CfBadgeAttributes[K] } & { [K in keyof CfBadge & keyof CfBadgeAttributes as `prop:${K}`]?: CfBadge[K] };
         "cf-block-quote": Omit<CfBlockQuote, keyof CfBlockQuoteAttributes> & { [K in keyof CfBlockQuote & keyof CfBlockQuoteAttributes]?: CfBlockQuote[K] } & { [K in keyof CfBlockQuote & keyof CfBlockQuoteAttributes as `attr:${K}`]?: CfBlockQuoteAttributes[K] } & { [K in keyof CfBlockQuote & keyof CfBlockQuoteAttributes as `prop:${K}`]?: CfBlockQuote[K] };
         "cf-bottom-navigation": Omit<CfBottomNavigation, keyof CfBottomNavigationAttributes> & { [K in keyof CfBottomNavigation & keyof CfBottomNavigationAttributes]?: CfBottomNavigation[K] } & { [K in keyof CfBottomNavigation & keyof CfBottomNavigationAttributes as `attr:${K}`]?: CfBottomNavigationAttributes[K] } & { [K in keyof CfBottomNavigation & keyof CfBottomNavigationAttributes as `prop:${K}`]?: CfBottomNavigation[K] };
         "cf-breadcrumb": Omit<CfBreadcrumb, keyof CfBreadcrumbAttributes> & { [K in keyof CfBreadcrumb & keyof CfBreadcrumbAttributes]?: CfBreadcrumb[K] } & { [K in keyof CfBreadcrumb & keyof CfBreadcrumbAttributes as `attr:${K}`]?: CfBreadcrumbAttributes[K] } & { [K in keyof CfBreadcrumb & keyof CfBreadcrumbAttributes as `prop:${K}`]?: CfBreadcrumb[K] };
@@ -25541,7 +25458,6 @@ declare namespace LocalJSX {
         "cf-data-table": Omit<CfDataTable, keyof CfDataTableAttributes> & { [K in keyof CfDataTable & keyof CfDataTableAttributes]?: CfDataTable[K] } & { [K in keyof CfDataTable & keyof CfDataTableAttributes as `attr:${K}`]?: CfDataTableAttributes[K] } & { [K in keyof CfDataTable & keyof CfDataTableAttributes as `prop:${K}`]?: CfDataTable[K] };
         "cf-date-picker": Omit<CfDatePicker, keyof CfDatePickerAttributes> & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes]?: CfDatePicker[K] } & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes as `attr:${K}`]?: CfDatePickerAttributes[K] } & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes as `prop:${K}`]?: CfDatePicker[K] };
         "cf-date-range-picker": Omit<CfDateRangePicker, keyof CfDateRangePickerAttributes> & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes]?: CfDateRangePicker[K] } & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes as `attr:${K}`]?: CfDateRangePickerAttributes[K] } & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes as `prop:${K}`]?: CfDateRangePicker[K] };
-        "cf-delta-indicator": Omit<CfDeltaIndicator, keyof CfDeltaIndicatorAttributes> & { [K in keyof CfDeltaIndicator & keyof CfDeltaIndicatorAttributes]?: CfDeltaIndicator[K] } & { [K in keyof CfDeltaIndicator & keyof CfDeltaIndicatorAttributes as `attr:${K}`]?: CfDeltaIndicatorAttributes[K] } & { [K in keyof CfDeltaIndicator & keyof CfDeltaIndicatorAttributes as `prop:${K}`]?: CfDeltaIndicator[K] };
         "cf-details": Omit<CfDetails, keyof CfDetailsAttributes> & { [K in keyof CfDetails & keyof CfDetailsAttributes]?: CfDetails[K] } & { [K in keyof CfDetails & keyof CfDetailsAttributes as `attr:${K}`]?: CfDetailsAttributes[K] } & { [K in keyof CfDetails & keyof CfDetailsAttributes as `prop:${K}`]?: CfDetails[K] };
         "cf-diagram-canvas": Omit<CfDiagramCanvas, keyof CfDiagramCanvasAttributes> & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes]?: CfDiagramCanvas[K] } & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes as `attr:${K}`]?: CfDiagramCanvasAttributes[K] } & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes as `prop:${K}`]?: CfDiagramCanvas[K] };
         "cf-diagram-group": Omit<CfDiagramGroup, keyof CfDiagramGroupAttributes> & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes]?: CfDiagramGroup[K] } & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes as `attr:${K}`]?: CfDiagramGroupAttributes[K] } & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes as `prop:${K}`]?: CfDiagramGroup[K] };
@@ -25699,12 +25615,6 @@ declare module "@stencil/core" {
              * there are more people than `max`, the last circle holds the number of people who are not shown.
              */
             "cf-avatar-group": LocalJSX.IntrinsicElements["cf-avatar-group"] & JSXBase.HTMLAttributes<HTMLCfAvatarGroupElement>;
-            /**
-             * Shows a count or a short word beside another element, such as 47 beside "Findings" or "Beta" beside the name of a feature.
-             * A `count` is written with the number marks of the page, and one above `max` is cut to "99+". A screen reader hears the whole count, and what it
-             * counts when `counts` says it.
-             */
-            "cf-badge": LocalJSX.IntrinsicElements["cf-badge"] & JSXBase.HTMLAttributes<HTMLCfBadgeElement>;
             /**
              * A block quote sets a passage from another source apart from the text around it. The quote is the content between
              * the tags. The name, the detail, and the source label are attributes. A quote with no `name` has no attribution.
@@ -25894,9 +25804,10 @@ declare module "@stencil/core" {
              */
             "cf-combobox": LocalJSX.IntrinsicElements["cf-combobox"] & JSXBase.HTMLAttributes<HTMLCfComboboxElement>;
             /**
-             * A confidence indicator shows how much to trust an estimate, as 3 segments and a word. The `level` attribute is
-             * `high` (3 segments filled), `medium` (2), or `low` (1). The element writes the word, such as "High confidence". The
-             * basis of the estimate is the `detail` attribute.
+             * A confidence indicator shows how much to trust an estimate, on the scale that your company uses.
+             * For a percentage, set `percent`: it draws a bar and writes "72% confidence". For levels, set `level`: it draws a segment for each level and fills them
+             * up to the one that is named. Without more, the levels are low, medium and high, and it writes them in the language of the page. For a scale of your
+             * own, list the names in `levels` from the lowest to the highest, as many as you need. The basis of the estimate goes in `detail`.
              */
             "cf-confidence-indicator": LocalJSX.IntrinsicElements["cf-confidence-indicator"] & JSXBase.HTMLAttributes<HTMLCfConfidenceIndicatorElement>;
             /**
@@ -25923,7 +25834,7 @@ declare module "@stencil/core" {
             /**
              * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
              * `columns` is an array of `{ key, label, sortable, align: 'start' | 'end', numeric, width, render }`. `render` is an
-             * optional function `(value, row) => markup` for status pills, links, and badges. `rows` is an array of
+             * optional function `(value, row) => markup` for tags and links. `rows` is an array of
              * objects, each with a unique `id`.
              */
             "cf-data-table": LocalJSX.IntrinsicElements["cf-data-table"] & JSXBase.HTMLAttributes<HTMLCfDataTableElement>;
@@ -25946,11 +25857,6 @@ declare module "@stencil/core" {
              * @fires change - When the user commits a start or an end date, by leaving a field or by choosing dates in the calendar.
              */
             "cf-date-range-picker": LocalJSX.IntrinsicElements["cf-date-range-picker"] & JSXBase.HTMLAttributes<HTMLCfDateRangePickerElement>;
-            /**
-             * A delta indicator shows how a figure changed: a direction mark, the amount, and hidden text that says the direction
-             * in words. The direction says where the figure went. The sentiment says whether that is good or bad.
-             */
-            "cf-delta-indicator": LocalJSX.IntrinsicElements["cf-delta-indicator"] & JSXBase.HTMLAttributes<HTMLCfDeltaIndicatorElement>;
             /**
              * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
              * animation.
@@ -26237,7 +26143,7 @@ declare module "@stencil/core" {
             /**
              * One record of a `cf-list-and-detail`. It draws nothing itself: the layout draws it as an option of the list. The
              * `value` names the record, the `heading` is its title, and the `meta` is one line of facts. The content between the
-             * tags goes at the end of the option, normally a status pill.
+             * tags goes at the end of the option, normally a tag with its state.
              */
             "cf-list-and-detail-item": LocalJSX.IntrinsicElements["cf-list-and-detail-item"] & JSXBase.HTMLAttributes<HTMLCfListAndDetailItemElement>;
             /**
@@ -26578,7 +26484,7 @@ declare module "@stencil/core" {
             "cf-stat-block": LocalJSX.IntrinsicElements["cf-stat-block"] & JSXBase.HTMLAttributes<HTMLCfStatBlockElement>;
             /**
              * Names the state of one thing, such as a service or a request, in a word with a mark in the color of the state. `form` draws it as text with an icon,
-             * as a dot for a dense list, or as a pill that stands out in a table.
+             * or with a dot for a dense list. For a state in a filled shape, use a tag with `mark="tone"`.
              * `state` takes a health state and brings its word in the language of the page, its color and its icon. For any other state, write the word in `label`
              * and choose the `tone`. When the word changes while the page is open, a screen reader says the new one.
              */
@@ -26621,8 +26527,8 @@ declare module "@stencil/core" {
              * A table shows rows and columns of read-only data under a header row. The caption, its note, and the label of the
              * totals row are attributes. The column names, the rows, and the values of the totals row are properties.
              * `columns` is [{ label, numeric }]. `rows` is an array of rows, and a row is an array of cells, one for each column.
-             * The first cell of a row names the row. A cell is a text, a number, or an object: `{ text, tone }` is a status pill
-             * (`neutral`, `info`, `success`, `warning`, or `error`), `{ amount, direction, sentiment }` is a delta indicator,
+             * The first cell of a row names the row. A cell is a text, a number, or an object: `{ text, tone }` is a tag
+             * (`neutral`, `info`, `success`, `warning`, or `error`), `{ amount, direction, sentiment }` is a tag with the direction of the change,
              * `{ text, href }` is a link, and `{ slot }` holds a tag or other content of your own. `totals` is the values of the totals
              * row for the columns after the first.
              * A cell that holds a tag, a control, or a chart names a slot, and the children of the table that have that slot name
@@ -26647,10 +26553,11 @@ declare module "@stencil/core" {
              */
             "cf-tabs-panel": LocalJSX.IntrinsicElements["cf-tabs-panel"] & JSXBase.HTMLAttributes<HTMLCfTabsPanelElement>;
             /**
-             * A tag names the category of an item, such as a service or an owner, or its stage, such as a beta. The label, the variant, the palette color, and
-             * the icon are attributes. A tag has no content between the tags. `clickable` makes the label a button, and `href`
-             * makes it a link. `removable` adds a button that asks the page to remove the tag: the page takes the tag away and
-             * moves the focus to the next tag.
+             * A tag is a word or a count in a small filled shape. It names a category such as "Records team", a stage such as "Beta", or a state such as "Approved";
+             * it counts, such as 47 beside "Findings"; and it says how a figure changed, such as "12.4%" with a triangle that points up.
+             * `tone` sets the color by its meaning, and `color` takes a color of the palette. `mark` puts a shape before the word: the shape of the tone for a
+             * state, or the direction of a change. `clickable` makes the tag a button, and `href` makes it a link. `removable` adds a button that asks the page to
+             * remove the tag: the page takes it away and moves the focus to the next one.
              */
             "cf-tag": LocalJSX.IntrinsicElements["cf-tag"] & JSXBase.HTMLAttributes<HTMLCfTagElement>;
             /**

@@ -16,7 +16,7 @@ const HISTORY = `<cf-card heading="Activity history" heading-level="2">
 const header = (heading: string, tone: string, status: string, actions = ''): string => `<header class="cf-cluster cf-cluster--between">
     <div class="cf-stack cf-stack--tight">
       <p class="cf-eyebrow-label">Records team</p>
-      <div class="cf-cluster"><h1 class="cf-page-title">${heading}</h1><cf-status form="pill" tone="${tone}" label="${status}"></cf-status></div>
+      <div class="cf-cluster"><h1 class="cf-page-title">${heading}</h1><cf-tag mark="tone" tone="${tone}" label="${status}"></cf-tag></div>
     </div>
     ${actions}
   </header>`;
@@ -28,7 +28,7 @@ export const example: Example = {
   title: 'Record page',
   group: 'Pages',
   description:
-    'One record in full. Under the `breadcrumb`, a `cluster` holds the name of the record as the `page-title` with its `status`, and the actions on the record: one primary `button`, and a `dropdown-menu` for the rest. A `key-value-list` of the kind inline gives the key facts. The sections of the record are `tabs`, and each section is a `card` with a `key-value-list`, a `progress-bar`, a table or text. The history of the record is a `timeline`, newest first. The result of an action is an `alert-banner` above the name. A record with few sections shows its cards without tabs.',
+    'One record in full. Under the `breadcrumb`, a `cluster` holds the name of the record as the `page-title` with its state in a `tag`, and the actions on the record: one primary `button`, and a `dropdown-menu` for the rest. A `key-value-list` of the kind inline gives the key facts. The sections of the record are `tabs`, and each section is a `card` with a `key-value-list`, a `progress-bar`, a table or text. The history of the record is a `timeline`, newest first. The result of an action is an `alert-banner` above the name. A record with few sections shows its cards without tabs.',
   samples: [
     {
       name: 'Tabs, an action and the key facts',

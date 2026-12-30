@@ -8,7 +8,7 @@ import { textOf } from '../../../shared/language/language';
  * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
  *
  * `columns` is an array of `{ key, label, sortable, align: 'start' | 'end', numeric, width, render }`. `render` is an
- * optional function `(value, row) => markup` for status pills, links, and badges. `rows` is an array of
+ * optional function `(value, row) => markup` for tags and links. `rows` is an array of
  * objects, each with a unique `id`.
  *
  * @slot toolbar - Search and filters above the table.

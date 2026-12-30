@@ -19,7 +19,7 @@ export const example: Example = {
   title: 'Footer',
   group: 'Navigation',
   description:
-    'The bottom of an application or a site. It is no component, because every product has its own footer: a band holds the background, a container lines it up with the page, a grid of link lists holds the columns, and a cluster holds the legal line with its links. In an application shell it goes in the footer region.',
+    'The bottom of an application or a site. It is no component, because every product has its own footer: a band holds the background, a container lines it up with the page, a grid of link lists holds the columns, and a cluster holds the legal line with its links.',
   samples: [
     {
       name: 'Columns of links, and a legal line',

@@ -10,7 +10,7 @@ const ROWS: SampleValue = [
 
 export const samples: readonly Sample[] = [
   {
-    name: 'Status pills, changes and a subtotal',
+    name: 'States, changes and a subtotal',
     tag: 'cf-table',
     settings: {
       caption: 'Cost by workload',

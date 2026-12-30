@@ -1,6 +1,6 @@
 ## When to use
 
-- Lay out a group of badges, tags, or buttons.
+- Lay out a group of tags or buttons.
 - Place a title and an action at opposite ends of a row.
 - Place a row of filters, fields with their labels above, beside a button: the bottom cluster puts their lower edges on one line.
 - Place a title with a line of text under it beside an action: the title and the text are a `stack`, which takes the width the action leaves.

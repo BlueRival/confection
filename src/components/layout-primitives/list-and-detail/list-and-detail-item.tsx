@@ -5,9 +5,9 @@ import { redrawParent } from '../../../shared/slots';
 /**
  * One record of a `cf-list-and-detail`. It draws nothing itself: the layout draws it as an option of the list. The
  * `value` names the record, the `heading` is its title, and the `meta` is one line of facts. The content between the
- * tags goes at the end of the option, normally a status pill.
+ * tags goes at the end of the option, normally a tag with its state.
  *
- * @slot - The status of the record, as a status pill.
+ * @slot - The state of the record, as a tag.
  */
 @Component({
   tag: 'cf-list-and-detail-item',

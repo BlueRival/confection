@@ -14,7 +14,7 @@
 
 1. The item title is the name of the record: a project name, a case number, a person. It is never "Request 1".
 2. The item metadata is 1 line with the 2 facts that tell items apart: "Editor for Marcus Webb, October 29, 2026".
-3. The status is a `status` with `form="pill"` and words: "Waiting for approval", "Approved".
+3. The state is a `tag` with `mark="tone"` and words: "Waiting for approval", "Approved".
 4. The primary action names the result: "Approve request". Secondary actions follow in descending order of use.
 5. The back link names the list: "Back to access requests".
 
@@ -31,7 +31,7 @@
 
 ## Related items
 
-- `status`, `key-value-list`, `button`: the parts of an item and of the detail.
+- `tag`, `key-value-list`, `button`: the parts of an item and of the detail.
 - `empty-state`: the empty list.
 - `data-table`, `filter-bar`: the list as a page of its own.
 - `split-panel`: a panel that opens beside the content.

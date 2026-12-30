@@ -1,7 +1,7 @@
 import type { FieldValue } from '../../../shared/printable';
 import type { SortOrder, StatusTone } from '../../../shared/setting-types';
 
-/** The status of one card: a label and an optional tone of the status pill. */
+/** The status of one card: a label and an optional tone, which a tag shows. */
 export interface CardStatus {
   readonly label: string;
   readonly tone?: StatusTone;

@@ -16,7 +16,7 @@ export const example: Example = {
   title: 'Approval request',
   group: 'Screens',
   description:
-    'A request on its way from submission through review to a decision: where it stands, who acts next and by when, and what happened so far. A `card` holds the number with a `status` pill, the stages as a horizontal `timeline`, a `callout` for the next step, and the actions of the requester. The history is a second `timeline`, newest first. The details of the request stand in a `card` in the side column of a `grid`. The page sets the status of each stage and shows the buttons that fit the state; confirm a withdrawal with a `dialog`.',
+    'A request on its way from submission through review to a decision: where it stands, who acts next and by when, and what happened so far. A `card` holds the number with a `tag`, the stages as a horizontal `timeline`, a `callout` for the next step, and the actions of the requester. The history is a second `timeline`, newest first. The details of the request stand in a `card` in the side column of a `grid`. The page sets the status of each stage and shows the buttons that fit the state; confirm a withdrawal with a `dialog`.',
   samples: [
     {
       name: 'In review, with the history and the details',
@@ -24,7 +24,7 @@ export const example: Example = {
   <div class="cf-stack cf-stack--loose">
     <cf-card>
       <div class="cf-stack">
-        <div class="cf-cluster"><span class="cf-caption-text">REQ-2026-0412</span><cf-status form="pill" tone="info" label="In review"></cf-status></div>
+        <div class="cf-cluster"><span class="cf-caption-text">REQ-2026-0412</span><cf-tag mark="tone" tone="info" label="In review"></cf-tag></div>
         <cf-timeline orientation="horizontal" label="Stages of the request">
           ${stage('Request', 'Submitted October 30, 2026', 'success')}
           ${stage('Review', 'Marcus Bell is reviewing', 'info')}
@@ -54,7 +54,7 @@ export const example: Example = {
       name: 'Returned to the requester',
       html: `<cf-card>
   <div class="cf-stack">
-    <div class="cf-cluster"><span class="cf-caption-text">REQ-2026-0412</span><cf-status form="pill" tone="warning" label="Returned"></cf-status></div>
+    <div class="cf-cluster"><span class="cf-caption-text">REQ-2026-0412</span><cf-tag mark="tone" tone="warning" label="Returned"></cf-tag></div>
     <cf-timeline orientation="horizontal" label="Stages of the request">
       ${stage('Request', 'Submitted October 30, 2026', 'success')}
       ${stage('Review', 'Reviewed by Marcus Bell', 'success')}
@@ -73,7 +73,7 @@ export const example: Example = {
       name: 'A draft',
       html: `<cf-card>
   <div class="cf-stack">
-    <div class="cf-cluster"><span class="cf-caption-text">REQ-2026-0413</span><cf-status form="pill" tone="neutral" label="Draft"></cf-status></div>
+    <div class="cf-cluster"><span class="cf-caption-text">REQ-2026-0413</span><cf-tag mark="tone" tone="neutral" label="Draft"></cf-tag></div>
     <cf-timeline orientation="horizontal" label="Stages of the request">
       ${stage('Request', 'Draft saved October 29, 2026', 'info')}
       ${stage('Review', 'Starts when you submit', 'upcoming')}

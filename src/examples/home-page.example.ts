@@ -15,7 +15,7 @@ const HERO = `<div class="cf-stack">
     </div>`;
 const STATUS = `<cf-card heading="Service status" heading-level="2">
       <div class="cf-stack">
-        <cf-status form="pill" tone="success" label="All services operating"></cf-status>
+        <cf-tag mark="tone" tone="success" label="All services operating"></cf-tag>
         <div class="cf-grid cf-grid--cols-2 cf-grid--tight">
           <cf-stat-block label="Projects" value="1,284"></cf-stat-block>
           <cf-stat-block label="Teams" value="19"></cf-stat-block>
@@ -60,7 +60,7 @@ export const example: Example = {
   title: 'Home page',
   group: 'Pages',
   description:
-    'The front door of a service: it names the service, offers the main task, and links to the tasks, the news and the help that people come for. The top is a band in the subtle brand color with a `container` inside: the `eyebrow-label`, the name of the service as the `h1`, a `lead-paragraph`, and a `cluster` with one large `button` and a `link`. A `card` beside it shows the state of the service with a `status` and `stat-block`s. The tasks are a `grid` of cards that are each one link. The news is a plain list with the date as `caption-text`, and the help is a subtle `card` with a `key-value-list`. An urgent notice is an `alert-banner` above the band. Offer one main task, and at most six cards.',
+    'The front door of a service: it names the service, offers the main task, and links to the tasks, the news and the help that people come for. The top is a band in the subtle brand color with a `container` inside: the `eyebrow-label`, the name of the service as the `h1`, a `lead-paragraph`, and a `cluster` with one large `button` and a `link`. A `card` beside it shows the state of the service with a `tag` and `stat-block`s. The tasks are a `grid` of cards that are each one link. The news is a plain list with the date as `caption-text`, and the help is a subtle `card` with a `key-value-list`. An urgent notice is an `alert-banner` above the band. Offer one main task, and at most six cards.',
   samples: [
     {
       name: 'Tasks, updates, figures and help',

@@ -1,4 +1,3 @@
-/* Implements components/confidence-indicator/spec.md, spec version 0.1.0. */
 @layer cf.elements {
   .cf-confidence-indicator {
     display: inline-flex;
@@ -29,11 +28,26 @@
     forced-color-adjust: none;
   }
 
-  /* High fills 3 segments, medium fills 2, and low fills 1. */
-  .cf-confidence-indicator--high .cf-confidence-indicator__segment,
-  .cf-confidence-indicator--medium .cf-confidence-indicator__segment:nth-child(-n + 2),
-  .cf-confidence-indicator--low .cf-confidence-indicator__segment:first-child {
+  .cf-confidence-indicator__segment--filled {
     border-color: var(--cf-color-control-selected);
+    background: var(--cf-color-control-selected);
+  }
+
+  /* The bar of a percentage has the outline of the segments, and is filled from the start of the line. */
+  .cf-confidence-indicator__bar {
+    display: inline-flex;
+    flex: none;
+    inline-size: 3em;
+    block-size: 0.625em;
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-strong);
+    border-radius: var(--cf-radius-detail);
+    overflow: hidden;
+    forced-color-adjust: none;
+  }
+
+  .cf-confidence-indicator__bar::before {
+    content: "";
+    inline-size: calc(var(--_share) * 100%);
     background: var(--cf-color-control-selected);
   }
 

@@ -83,7 +83,7 @@ const incident = () =>
           el(
             'cf-key-value-list',
             {},
-            AFFECTED.map(([label, state]) => el('cf-key-value-list-row', { label }, el('cf-status', { form: 'pill', state }))),
+            AFFECTED.map(([label, state]) => el('cf-key-value-list-row', { label }, el('cf-status', { state }))),
           ),
           el('p', { class: 'cf-body-text' }, el('strong', {}, 'Next update by ', el('time', { dateTime: `${TODAY}T15:30:00Z` }, '10:30 a.m.'))),
         ),

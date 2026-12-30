@@ -21,8 +21,8 @@ const DEFAULTS = {
  * totals row are attributes. The column names, the rows, and the values of the totals row are properties.
  *
  * `columns` is [{ label, numeric }]. `rows` is an array of rows, and a row is an array of cells, one for each column.
- * The first cell of a row names the row. A cell is a text, a number, or an object: `{ text, tone }` is a status pill
- * (`neutral`, `info`, `success`, `warning`, or `error`), `{ amount, direction, sentiment }` is a delta indicator,
+ * The first cell of a row names the row. A cell is a text, a number, or an object: `{ text, tone }` is a tag
+ * (`neutral`, `info`, `success`, `warning`, or `error`), `{ amount, direction, sentiment }` is a tag with the direction of the change,
  * `{ text, href }` is a link, and `{ slot }` holds a tag or other content of your own. `totals` is the values of the totals
  * row for the columns after the first.
  *
@@ -53,7 +53,6 @@ const DEFAULTS = {
     '../../../shared/visually-hidden-text.css',
     'table.css',
     'table-on-sheets.css',
-    '../../../shared/status-pill.css',
     '../../actions/link/link.css',
     '../../../shared/skeleton-shape.css',
     'table.host.css',

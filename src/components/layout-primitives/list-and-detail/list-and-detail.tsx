@@ -17,7 +17,7 @@ import { CfInteractive } from '../../../shared/interactive';
  * detail of the record that `selected` names, and changes it when `cf-select` fires.
  *
  * @slot - The body of the detail: the facts and the sections about the selected record.
- * @slot status - The status of the selected record, shown next to its title, as a status pill.
+ * @slot status - The state of the selected record, shown next to its title, as a tag.
  * @slot actions - The actions on the selected record. The first one is the primary action.
  * @part base - The layout.
  * @part list-pane - The pane that holds the list header and the list.

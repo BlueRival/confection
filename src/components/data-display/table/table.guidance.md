@@ -23,7 +23,7 @@
 ## Accessibility
 
 - 1.3.1 Info and relationships: the table draws a `caption`, `th` with `scope`, and `td`. In the stacked form it repeats the table roles on each element, because a block display removes table semantics in some browsers.
-- 1.4.1 Use of color: a status in a cell is given by text and a shape (`status`), never by color alone. Stripes carry no meaning.
+- 1.4.1 Use of color: a status in a cell is given by text and a shape (`tag`), never by color alone. Stripes carry no meaning.
 - 1.4.3 Contrast (minimum): header text meets 4.5:1 on `color.background.surface-subtle` in both modes.
 - 1.4.10 Reflow: the wrapper scrolls a wide table inside itself, so the page does not scroll in 2 directions at 320 CSS pixels. The scroll region is focusable, so a keyboard user can scroll it (2.1.1 Keyboard).
 - 1.4.4 Resize text and 1.4.12 Text spacing: cells grow with their text.
@@ -32,6 +32,5 @@
 ## Related items
 
 - `figure-and-caption`: the caption of a chart or an image.
-- `status`: a status in a cell.
+- `tag`: a state, a count or a change in a cell.
 - `data-table`: the interactive table.
-- `delta-indicator`: the change in a figure, for use in a cell.

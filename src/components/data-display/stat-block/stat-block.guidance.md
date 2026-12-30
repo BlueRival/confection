@@ -42,4 +42,4 @@
 - `metric-strip`: a row of stat blocks that share a period.
 - `card`: the panel around a stat block, as in the example "Metric card".
 - `chart` with `display="spark"`: the trend chart for the `chart` slot.
-- `delta-indicator`: the delta part on its own, for use inside tables.
+- `tag`: a change on its own, for use in a table or a list.

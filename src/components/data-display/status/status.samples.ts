@@ -9,9 +9,9 @@ export const samples: readonly Sample[] = [
   },
   { name: 'A dot, for a dense list', tag: 'cf-status', settings: { form: 'dot', state: 'operational', detail: 'No incidents in 30 days' }, html: '' },
   {
-    name: 'A pill, with its own word',
+    name: 'A word and a tone of your own',
     tag: 'cf-status',
-    settings: { form: 'pill', label: 'Waiting for approval', tone: 'warning' },
+    settings: { name: 'Request 412', label: 'Waiting for approval', tone: 'warning' },
     html: '',
   },
 ];

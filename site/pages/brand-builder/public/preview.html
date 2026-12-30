@@ -89,12 +89,12 @@
         <cf-tabs-panel label="This week"><p>42 orders are planned for this week.</p></cf-tabs-panel>
       </cf-tabs>
       <div class="cf-cluster">
-        <cf-status form="pill" label="Delivered" tone="success"></cf-status>
-        <cf-status form="pill" label="Waiting" tone="warning"></cf-status>
-        <cf-status form="pill" label="Failed" tone="error"></cf-status>
-        <cf-tag variant="brand" label="Wholesale"></cf-tag>
+        <cf-tag mark="tone" label="Delivered" tone="success"></cf-tag>
+        <cf-tag mark="tone" label="Waiting" tone="warning"></cf-tag>
+        <cf-tag mark="tone" label="Failed" tone="error"></cf-tag>
+        <cf-tag tone="brand" label="Wholesale"></cf-tag>
         <cf-tag label="Gift"></cf-tag>
-        <cf-badge count="7" counts="new orders"></cf-badge>
+        <cf-tag count="7" counts="new orders"></cf-tag>
         <cf-link href="#all">See all orders</cf-link>
       </div>
       <cf-progress-bar label="Packed today" value="64"></cf-progress-bar>
