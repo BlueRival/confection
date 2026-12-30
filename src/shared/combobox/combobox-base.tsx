@@ -6,7 +6,7 @@ import type { VNode } from '@stencil/core';
 import { CfTextControl } from '../text-control';
 import { Icon } from '../icon/icon';
 import { liveValue } from '../live';
-import { placePopup } from '../popup';
+import { followAnchor, pageRoomOf, placeOnPage } from '../page-popup';
 import { flatten, gather } from './combobox.helpers';
 import type { ActiveStart, ComboEntry, ComboFilter, ComboOption } from './combobox.types';
 import { textOf } from '../language/language';
@@ -42,7 +42,6 @@ export abstract class CfComboboxBase extends CfTextControl {
   @State() _failed = false;
   @State() _active = -1;
   @State() _above = false;
-  @State() _end = false;
   @State() _announce = '';
   /** When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error. */
   @Event({ eventName: 'cf-filter-error', bubbles: true, composed: true, cancelable: false }) cfFilterError!: EventEmitter<{
@@ -62,6 +61,7 @@ export abstract class CfComboboxBase extends CfTextControl {
   private timer = 0;
 
   private stopPresses?: () => void;
+  private stopFollowing?: () => void;
 
   private readonly outsidePointer = (path: PressPath): void => {
     if (this.open && !path.includes(this.host)) {
@@ -76,6 +76,7 @@ export abstract class CfComboboxBase extends CfTextControl {
 
   disconnectedCallback(): void {
     this.stopPresses?.();
+    this.stopFollowing?.();
     clearTimeout(this.timer);
   }
 
@@ -172,21 +173,38 @@ export abstract class CfComboboxBase extends CfTextControl {
     const moved = this._active !== this.seenActive;
     this.seenOpen = this.open;
     this.seenActive = this._active;
-    if (opened && this.open) {
-      this.placeList();
+    if (opened) {
+      this.showList();
     }
+    // What the list holds changes with every letter, and its height with it, so it takes its place after every drawing.
+    this.placeList();
     if ((opened || moved) && this.open && this._active >= 0) {
       this.scrollToActive(opened);
     }
   }
 
-  private placeList(): void {
-    const popup = this.popup;
+  // The list is a popover: the browser draws it in the top layer of the page, where no dialog and no part that scrolls cuts it off.
+  // While it is open it follows the field, which also moves without a scroll: while a dialog around it opens, and when what is above it grows.
+  private showList(): void {
     const anchor = this.host.shadowRoot?.querySelector('.cf-combobox__control');
-    if (popup && anchor) {
-      ({ above: this._above, end: this._end } = placePopup(popup, anchor));
+    this.stopFollowing?.();
+    if (this.open && anchor) {
+      this.popup?.showPopover?.();
+      this.stopFollowing = followAnchor(anchor, this.placeList);
+    } else {
+      this.popup?.hidePopover?.();
     }
   }
+
+  // Puts the open list under the field, or above it where there is no room below.
+  private readonly placeList = (): void => {
+    const popup = this.popup;
+    const root = this.host.shadowRoot;
+    const [anchor, styled] = [root?.querySelector('.cf-combobox__control'), root?.querySelector('.cf-combobox')];
+    if (this.open && popup && anchor && styled) {
+      this._above = placeOnPage(popup, anchor, pageRoomOf(styled));
+    }
+  };
 
   // The list is the part that scrolls. An option's place is counted from the popup, as the place of the list is. A list that
   // just opened centers the active option; after that the option only moves into view.
@@ -563,7 +581,7 @@ export abstract class CfComboboxBase extends CfTextControl {
     const list = this.listed;
     const message = this.messageText(list);
     return (
-      <div part="popup" class="cf-combobox__popup">
+      <div part="popup" class="cf-combobox__popup" popover="manual">
         <div
           part="listbox"
           id="listbox"
@@ -590,7 +608,6 @@ export abstract class CfComboboxBase extends CfTextControl {
       [this.wrapperClass || 'cf-combobox']: true,
       'cf-combobox--open': this.open,
       'cf-combobox--above': this._above,
-      'cf-combobox--end': this._end,
     };
     return (
       <div part="field" class={{ 'cf-form-field': true, 'cf-form-field--error': Boolean(this.shownError) }}>

@@ -4,7 +4,7 @@ import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/co
 import type { VNode } from '@stencil/core';
 import { CfTextControl } from '../../../shared/text-control';
 import { Icon } from '../../../shared/icon/icon';
-import { inWindow, opensAbove } from '../../../shared/popup';
+import { followPage, pageRoomOf, placeOnPage } from '../../../shared/page-popup';
 import { entriesOf, inFontOf, matchIndex, nearestEnabled } from './select.helpers';
 import type { SelectEntry, SelectItem } from './select.types';
 import { textOf } from '../../../shared/language/language';
@@ -16,12 +16,6 @@ import type { PressPath } from '../../../shared/outside-press';
 const TYPING_WINDOW = 500;
 // PageUp and PageDown move this many options.
 const PAGE = 10;
-
-// Converts a computed length in px or rem to px.
-const toPixels = (text: string): number => {
-  const value = Number.parseFloat(text);
-  return text.trim().endsWith('rem') ? value * Number.parseFloat(getComputedStyle(document.documentElement).fontSize) : value;
-};
 
 /**
  * A control that picks one value from a list of options, with its label, hint, and error message. It shows the chosen
@@ -83,6 +77,7 @@ export class CfSelect extends CfTextControl {
   private seenActive = -1;
 
   private stopPresses?: () => void;
+  private stopFollowing?: () => void;
 
   private readonly outsidePointer = (path: PressPath): void => {
     if (this.open && !path.includes(this.host)) {
@@ -96,22 +91,15 @@ export class CfSelect extends CfTextControl {
     }
   };
 
-  // A scroll may come after the page above the control grew, so the list takes its place again: in the frame that follows, before it is painted.
-  private readonly followScroll = (): void => {
-    requestAnimationFrame(this.reposition);
-  };
-
   override connectedCallback(): void {
     super.connectedCallback();
     this.stopPresses = watchPresses(this.outsidePointer);
-    window.addEventListener('resize', this.reposition);
-    window.addEventListener('scroll', this.followScroll, true);
+    this.stopFollowing = followPage(this.reposition);
   }
 
   disconnectedCallback(): void {
     this.stopPresses?.();
-    window.removeEventListener('resize', this.reposition);
-    window.removeEventListener('scroll', this.followScroll, true);
+    this.stopFollowing?.();
     this.open = false;
   }
 
@@ -187,23 +175,9 @@ export class CfSelect extends CfTextControl {
     const listbox = this.listbox;
     const control = this.control;
     const field = this.host.shadowRoot?.querySelector('.cf-select');
-    if (!listbox || !control || !field) {
-      return;
+    if (listbox && control && field) {
+      placeOnPage(listbox, control, pageRoomOf(field));
     }
-    const box = control.getBoundingClientRect();
-    const style = getComputedStyle(field);
-    const gap = toPixels(style.getPropertyValue('--_gap'));
-    const edge = toPixels(style.getPropertyValue('--_edge'));
-    Object.assign(listbox.style, { inlineSize: `${box.width}px`, maxBlockSize: '' });
-    const height = listbox.offsetHeight;
-    const below = window.innerHeight - box.bottom - gap - edge;
-    const above = box.top - gap - edge;
-    const up = opensAbove(box, height + gap + edge);
-    // A control outside the window has no room to measure, so its list keeps its full height.
-    const room = inWindow(box) ? Math.max(up ? above : below, 0) : height;
-    listbox.style.maxBlockSize = `${room}px`;
-    const top = up ? box.top - gap - Math.min(height, room) : box.bottom + gap;
-    Object.assign(listbox.style, { left: `${box.left + window.scrollX}px`, top: `${top + window.scrollY}px` });
   }
 
   // Keeps the active option in view in a list that scrolls. The page itself is not scrolled.

@@ -2,7 +2,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './combobox.tsx';
-import { placePopup } from '../../../shared/popup';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
@@ -228,26 +227,47 @@ describe('combobox', () => {
   });
 });
 
-// A popup of 200 by 300 pixels, and an anchor whose top edge is at the given distance from the top of a window that is 800 pixels tall.
-const placed = (top: number): { above: boolean; end: boolean } => {
-  const popup = document.createElement('div');
+// A combobox whose field has its top edge at the given distance from the top of a window that is 800 pixels tall, with a list that is 300 pixels tall.
+const openedAt = async (top: number): Promise<{ wrapper: HTMLElement; popup: HTMLElement }> => {
+  const { host } = await fruit();
+  const [wrapper, popup] = [inside(host, '.cf-combobox'), inside(host, '.cf-combobox__popup')];
+  inside(host, '.cf-combobox__control').getBoundingClientRect = () => new DOMRect(16, top, 200, 40);
   Object.defineProperty(popup, 'offsetHeight', { value: 300 });
-  Object.defineProperty(popup, 'offsetWidth', { value: 200 });
-  const anchor = document.createElement('div');
-  anchor.getBoundingClientRect = () => new DOMRect(16, top, 200, 40);
-  Object.defineProperty(window, 'innerHeight', { value: 800, configurable: true });
-  Object.defineProperty(window, 'innerWidth', { value: 1280, configurable: true });
-  return placePopup(popup, anchor);
+  // The room that the stylesheet gives: between the field and the list, and between the list and the edge of the window.
+  wrapper.style.setProperty('--_gap', '4px');
+  wrapper.style.setProperty('--_edge', '16px');
+  vi.stubGlobal('innerHeight', 800);
+  host.open = true;
+  await rendered();
+  await rendered();
+  return { wrapper, popup };
 };
 
 describe('where the list of a combobox opens', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
   it.each([
-    { where: 'near the top of the window, with room below', top: 100, above: false },
-    { where: 'near the bottom of the window, with more room above', top: 700, above: true },
-    { where: 'below the window, where a person sees neither side', top: 5000, above: false },
-    { where: 'above the window, where a person sees neither side', top: -500, above: false },
-  ])('opens $where: above is $above', ({ top, above }) => {
-    expect(placed(top).above).toBe(above);
+    { where: 'near the top of the window, with room below', top: 100, above: false, at: '144px' },
+    { where: 'near the bottom of the window, with more room above', top: 700, above: true, at: '396px' },
+    { where: 'below the window, where a person sees neither side', top: 5000, above: false, at: '5044px' },
+    { where: 'above the window, where a person sees neither side', top: -500, above: false, at: '-456px' },
+  ])('opens $where: above is $above', async ({ top, above, at }) => {
+    const { wrapper, popup } = await openedAt(top);
+    expect([wrapper.classList.contains('cf-combobox--above'), popup.style.top, popup.style.inlineSize]).toEqual([above, at, '200px']);
+  });
+
+  it('draws the list in the top layer of the page while it is open, where no dialog cuts it off', async () => {
+    const { host } = await fruit();
+    const popup = inside(host, '.cf-combobox__popup');
+    const [show, hide] = [vi.fn(), vi.fn()];
+    Object.assign(popup, { showPopover: show, hidePopover: hide });
+    host.open = true;
+    await rendered();
+    host.open = false;
+    await rendered();
+    expect([popup.getAttribute('popover'), show.mock.calls.length, hide.mock.calls.length]).toEqual(['manual', 1, 1]);
   });
 
   it('opens and closes with the toggle button, and keeps the focus in the field', async () => {
