@@ -1,0 +1,2 @@
+import"./p-14A1NQIB.js";import{r as o}from"./p-DdRsAqso.js";function s(s){const t=o(s);const r=()=>{t.disconnect();window.removeEventListener("resize",s)};const n=o=>{r();for(const s of o){t.observe(s)}window.addEventListener("resize",s)};return{start:n,stop:r}}export{s as p};
+//# sourceMappingURL=p-DfoamEGb.js.map

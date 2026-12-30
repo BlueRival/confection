@@ -1,0 +1,2 @@
+import"./p-14A1NQIB.js";const t="button, a[href], input, select, textarea, summary, [tabindex]";const e=e=>{let s=e;for(;;){const e=s.shadowRoot?.querySelector(t);if(!e){return s}s=e}};const s=t=>!t.hidden&&!Reflect.get(t,"disabled")&&!t.hasAttribute("disabled");export{e as f,s as i};
+//# sourceMappingURL=p-DSRigqMV.js.map

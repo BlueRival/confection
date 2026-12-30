@@ -257,9 +257,30 @@ The table of settings above lists every event it sends. The page [Events](?path=
       "tag": "cf-breadcrumb"
     }
   }
-}`,...l.parameters?.docs?.source}}}})))()}var ne=e({Sample1:()=>p,Sample2:()=>m,Sample3:()=>h,__namedExportsOrder:()=>g,default:()=>oe}),oe,p,m,h,g;function _(){return(_=t((()=>{o(),oe={render:f,id:`components-navigation-context-menu`,title:`Components/Navigation/Context menu: cf-context-menu`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},items:{control:`object`,name:`items`,description:`The entries to show, as a list.`,table:{category:`Settings`,type:{summary:`DropdownMenuItem[]`,detail:`export interface DropdownMenuItem extends DropdownMenuEntry {
-  items?: DropdownMenuEntry[];
-}`},defaultValue:{summary:`[]`}}},label:{control:`text`,name:`label`,description:'The accessible name of the menu. Without it, the text `actions` of the language of the page: "Actions" in English.',table:{category:`Settings`,type:{summary:`string`}}},open:{control:`boolean`,name:`open`,description:`Whether the menu is open.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},"cf-context-menu slot ":{name:`default`,description:`The content whose rows or items open the menu.`,control:!1,table:{category:`Slots`}},"cf-context-menu event cf-open":{name:`cf-open`,description:"Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target.",control:!1,table:{category:`Events`,type:{summary:`{ context: string; }`}}},"cf-context-menu event cf-select":{name:`cf-select`,description:"The user chose an item. `detail.value` is the item's value and `detail.context` is the context.",control:!1,table:{category:`Events`,type:{summary:`MenuChoice & { context: string; }`}}}},parameters:{docs:{description:{component:"A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every action must also be available from a visible control. Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a submenu. Mark the rows or items that open the menu with a `data-context` attribute: its value comes back in `detail.context`. `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.\n\n`<cf-context-menu>`"}},confection:{title:`Context menu`,guidance:`## When to use
+}`,...l.parameters?.docs?.source}}}})))()}var ne=e({Sample1:()=>p,Sample2:()=>m,Sample3:()=>h,__namedExportsOrder:()=>g,default:()=>oe}),oe,p,m,h,g;function _(){return(_=t((()=>{o(),oe={render:f,id:`components-navigation-context-menu`,title:`Components/Navigation/Context menu: cf-context-menu`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},items:{control:`object`,name:`items`,description:`The entries to show, as a list.`,table:{category:`Settings`,type:{summary:`Entry[]`,detail:`export interface Entry {
+  readonly label: string;
+  /** The address that the entry leads to. An entry without one is a button, and the page listens for the choice. */
+  readonly href?: string;
+  readonly icon?: IconName;
+  /** What the choice reports. Without it, the label. */
+  readonly value?: string;
+  /** The page that is open now. */
+  readonly current?: boolean;
+  readonly disabled?: boolean;
+  /** For an action that cannot be undone, such as a deletion. */
+  readonly warning?: boolean;
+  /** Draws a line above the entry. */
+  readonly divider?: boolean;
+  /** Words above the entry, which name the entries from this one to the next heading or line. */
+  readonly heading?: string;
+  /** The keys of an action, at the end of the entry. The page listens for them. */
+  readonly shortcut?: string;
+  /** An entry that a person checks: any number of the entries with a checkbox, or one of the entries with a radio between two headings or lines. */
+  readonly type?: 'checkbox' | 'radio';
+  readonly checked?: boolean;
+  /** The entries below this one. */
+  readonly children?: readonly Entry[];
+}`},defaultValue:{summary:`[]`}}},label:{control:`text`,name:`label`,description:'The accessible name of the menu. Without it, the text `actions` of the language of the page: "Actions" in English.',table:{category:`Settings`,type:{summary:`string`}}},open:{control:`boolean`,name:`open`,description:`Whether the menu is open.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},"cf-context-menu slot ":{name:`default`,description:`The content whose rows or items open the menu.`,control:!1,table:{category:`Slots`}},"cf-context-menu event cf-open":{name:`cf-open`,description:"Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target.",control:!1,table:{category:`Events`,type:{summary:`{ context: string; }`}}},"cf-context-menu event cf-select":{name:`cf-select`,description:"The user chose an item. `detail.value` is the item's value and `detail.context` is the context.",control:!1,table:{category:`Events`,type:{summary:`EntryChoice & { context: string; }`}}}},parameters:{docs:{description:{component:"A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every action must also be available from a visible control. Each entry of `items` is `{ label, value, icon, href, current, warning, disabled, divider, heading, shortcut, type, checked, children }`. An item with `children` opens a submenu. Mark the rows or items that open the menu with a `data-context` attribute: its value comes back in `detail.context`. `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.\n\n`<cf-context-menu>`"}},confection:{title:`Context menu`,guidance:`## When to use
 
 - Expert users work in dense lists, such as a table of service projects, and want actions at the place they are working.
 - The same actions are also available in another visible control, such as a row actions button.
@@ -427,9 +448,30 @@ The table of settings above lists every event it sends. The page [Events](?path=
       "tag": "cf-context-menu"
     }
   }
-}`,...h.parameters?.docs?.source}}}})))()}var se=e({Sample1:()=>y,Sample2:()=>b,Sample3:()=>x,__namedExportsOrder:()=>ce,default:()=>v}),v,y,b,x,ce;function le(){return(le=t((()=>{o(),v={render:f,id:`components-navigation-dropdown-menu`,title:`Components/Navigation/Dropdown menu: cf-dropdown-menu`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},align:{control:`select`,options:[`start`,`end`],name:`align`,description:`The edge of the trigger that the menu lines up with: start or end.`,table:{category:`Settings`,type:{summary:`MenuAlign`,detail:`export type MenuAlign = 'start' | 'end';`},defaultValue:{summary:`"start"`}}},disabled:{control:`boolean`,name:`disabled`,description:`Turns the menu off: it cannot be used and the keyboard skips it.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},iconStart:{control:`select`,options:`.info.warning.emergency.error.success.check.minus.plus.close.menu.search.chevron-down.chevron-up.chevron-left.chevron-right.arrow-right.arrow-left.arrow-up.arrow-down.sort.more-horizontal.external.download.upload.filter.edit.trash.copy.eye.eye-off.home.settings.bell.document.chart.lock.help.clock.printer.folder.sun.moon.globe.cloud.shield.calendar.person.building.mail.phone.map-pin.paste.cut.save.undo.redo.refresh.sync.share.link.unlink.attach.send.reply.forward.archive.pin.bookmark.flag.star.heart.thumbs-up.thumbs-down.zoom-in.zoom-out.expand.collapse.maximize.minimize.drag-handle.more-vertical.sort-ascending.sort-descending.add-circle.remove-circle.power.log-in.log-out.users.user-add.user-check.briefcase.chat.comment.map.compass.cloud-upload.cloud-download.database.server.folder-open.file.image.camera.video.microphone.speaker.volume.captions.picture-in-picture.mute.headphones.book.tag.key.unlock.shield-check.credit-card.cart.bag.gift.truck.package.wallet.receipt.calculator.lightbulb.rocket.target.trophy.award.graduation-cap.play.pause.stop.skip-forward.skip-back.fast-forward.rewind.repeat.shuffle.bold.italic.underline.strikethrough.heading.list.list-ordered.checklist.quote.code.terminal.align-left.align-center.align-right.align-justify.indent.outdent.table.columns.grid.layout.chart-line.chart-pie.trending-up.trending-down.activity.gauge.bug.wrench.sliders.toggle.monitor.laptop.tablet.phone-device.wifi.bluetooth.battery.plug.qr-code.fingerprint.accessibility.language.hourglass.history`.split(`.`),name:`iconStart`,description:'The icon before the label. With `show="icon"` it is the icon of the button.',table:{category:`Settings`,type:{summary:`IconName`,detail:`"code" | "link" | "map" | "menu" | "search" | "table" | "video" | "filter" | "image" | "stop" | "success" | "warning" | "error" | "info" | "list" | "chart" | "close" | "copy" | "cut" | "paste" | "pause" | "play" | "toggle" | "emergency" | "check" | "minus" | "plus" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-left" | "arrow-up" | "arrow-down" | "sort" | "more-horizontal" | "external" | "download" | "upload" | "edit" | "trash" | "eye" | "eye-off" | "home" | "settings" | "bell" | "document" | "lock" | "help" | "clock" | "printer" | "folder" | "sun" | "moon" | "globe" | "cloud" | "shield" | "calendar" | "person" | "building" | "mail" | "phone" | "map-pin" | "save" | "undo" | "redo" | "refresh" | "sync" | "share" | "unlink" | "attach" | "send" | "reply" | "forward" | "archive" | "pin" | "bookmark" | "flag" | "star" | "heart" | "thumbs-up" | "thumbs-down" | "zoom-in" | "zoom-out" | "expand" | "collapse" | "maximize" | "minimize" | "drag-handle" | "more-vertical" | "sort-ascending" | "sort-descending" | "add-circle" | "remove-circle" | "power" | "log-in" | "log-out" | "users" | "user-add" | "user-check" | "briefcase" | "chat" | "comment" | "compass" | "cloud-upload" | "cloud-download" | "database" | "server" | "folder-open" | "file" | "camera" | "microphone" | "speaker" | "volume" | "captions" | "picture-in-picture" | "mute" | "headphones" | "book" | "tag" | "key" | "unlock" | "shield-check" | "credit-card" | "cart" | "bag" | "gift" | "truck" | "package" | "wallet" | "receipt" | "calculator" | "lightbulb" | "rocket" | "target" | "trophy" | "award" | "graduation-cap" | "skip-forward" | "skip-back" | "fast-forward" | "rewind" | "repeat" | "shuffle" | "bold" | "italic" | "underline" | "strikethrough" | "heading" | "list-ordered" | "checklist" | "quote" | "terminal" | "align-left" | "align-center" | "align-right" | "align-justify" | "indent" | "outdent" | "columns" | "grid" | "layout" | "chart-line" | "chart-pie" | "trending-up" | "trending-down" | "activity" | "gauge" | "bug" | "wrench" | "sliders" | "monitor" | "laptop" | "tablet" | "phone-device" | "wifi" | "bluetooth" | "battery" | "plug" | "qr-code" | "fingerprint" | "accessibility" | "language" | "hourglass" | "history"`}}},items:{control:`object`,name:`items`,description:`The entries to show, as a list.`,table:{category:`Settings`,type:{summary:`DropdownMenuItem[]`,detail:`export interface DropdownMenuItem extends DropdownMenuEntry {
-  items?: DropdownMenuEntry[];
-}`},defaultValue:{summary:`[]`}}},label:{control:`text`,name:`label`,description:'The text of the button that opens the menu. Without it, the text `actions` of the language of the page: "Actions" in English.',table:{category:`Settings`,type:{summary:`string`}}},open:{control:`boolean`,name:`open`,description:`Whether the menu is open.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},show:{control:`select`,options:[`both`,`icon`,`label`],name:`show`,description:`What the button shows: both, icon, or label. The label stays the accessible name.`,table:{category:`Settings`,type:{summary:`ButtonShow`,detail:`export type ButtonShow = 'both' | 'icon' | 'label';`},defaultValue:{summary:`"both"`}}},size:{control:`select`,options:[`sm`,`md`,`lg`],name:`size`,description:`The size of the button that opens the menu: sm, md, or lg.`,table:{category:`Settings`,type:{summary:`Size`,detail:`export type Size = 'sm' | 'md' | 'lg';`},defaultValue:{summary:`"md"`}}},variant:{control:`select`,options:[`plain`,`primary`,`secondary`,`tertiary`],name:`variant`,description:"The look of the button that opens the menu: primary, secondary, tertiary, or plain. Plain has no frame, fill or padding: for content of the `trigger` slot that brings its own look.",table:{category:`Settings`,type:{summary:`MenuButtonVariant | 'plain'`,detail:`export type MenuButtonVariant = 'primary' | 'secondary' | 'tertiary';`},defaultValue:{summary:`"secondary"`}}},"cf-dropdown-menu slot header":{name:`header`,description:`Content above the items of the open menu.`,control:!1,table:{category:`Slots`}},"cf-dropdown-menu slot trigger":{name:`trigger`,description:"What the button holds, in place of its label, icon and chevron. Give the button a `label` when this content has no text.",control:!1,table:{category:`Slots`}},"cf-dropdown-menu event cf-blur":{name:`cf-blur`,description:`After it loses the focus.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-dropdown-menu event cf-click":{name:`cf-click`,description:"When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.",control:!1,table:{category:`Events`,type:{summary:`HeldKeys`}}},"cf-dropdown-menu event cf-focus":{name:`cf-focus`,description:"After it gets the focus. The `cf-blur` of the component that had the focus comes first.",control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-dropdown-menu event cf-key-down":{name:`cf-key-down`,description:"When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-dropdown-menu event cf-key-up":{name:`cf-key-up`,description:"When a key comes up while it has the focus. `detail.key` is the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-dropdown-menu event cf-select":{name:`cf-select`,description:"When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. `detail.checked` says whether an item with a `type` is now checked.",control:!1,table:{category:`Events`,type:{summary:`MenuChoice`}}}},parameters:{docs:{description:{component:'A button that opens a list of actions. Follows the Menu Button pattern of the WAI-ARIA Authoring Practices. The button shows its label and a chevron. `icon-start` puts an icon before the label, and `show="icon"` shows only the icon: 3 dots when there is no other. With `icon-start="menu"`, for the navigation of a narrow header, the button is named "Menu" and its icon becomes a cross while the menu is open. Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a submenu. `divider: true` draws a line above the item. `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open. What opens the menu can be anything: an element with `slot="trigger"` takes the place of the label, the icon and the chevron inside the button, such as an avatar and a name. `variant="plain"` then takes the frame, the fill and the padding of a button away, so the element is all that shows. An element with `slot="header"` shows above the items, such as the name and the account of the person who is signed in.\n\n`<cf-dropdown-menu>`'}},confection:{title:`Dropdown menu`,guidance:'## When to use\n\n- A page, card, or table row has 3 or more related actions and only room for one control, such as "View details", "Export", and "Delete project" on a table row.\n- A header has no room for its navigation: a menu with `icon-start="menu"` holds the links.\n- A secondary action set belongs next to a primary action, such as "More actions" next to "Save".\n- Something other than a button with a label opens a menu, such as the avatar and the name of the person who is signed in: put it in the `trigger` slot, and set `variant="plain"` when it brings its own look.\n\n## When not to use\n\n- There is 1 action, or 2 actions that fit on the screen: use [`button`](?path=/docs/components-actions-button--docs) or [`button-group`](?path=/docs/components-actions-button-group--docs).\n- The user chooses a value for a form field: use [`select`](?path=/docs/components-inputs-select--docs).\n- The items go to other pages as site navigation, and there is room to show them: use navigation links or [`tabs`](?path=/docs/components-navigation-tabs--docs).\n- The list is long, needs search, or holds more than 10 items: use a [`combobox`](?path=/docs/components-inputs-combobox--docs) or a dedicated page.\n- The content is not a list of actions, such as a form or a description: use [`popover`](?path=/docs/components-overlays-popover--docs).\n\n## Content rules\n\n1. The trigger label names the group: "Actions", "More actions", "Export". A trigger with `show="icon"` has an accessible name that names the object: "Actions for storefront-prod".\n2. Content in the `trigger` slot that has no text, such as an avatar alone, needs a `label` that names the menu: "Account of Jordan Rivera". Content in the [`header`](?path=/docs/examples-navigation-header--docs) slot says whose menu it is, in 1 or 2 lines, and holds nothing to press.\n3. Each item starts with a verb and names the result: "View details", "Export CSV", "Delete project".\n4. Use sentence case and no final period. Keep the label to 1 to 4 words.\n5. Put the most used items first and destructive items last, below a divider.\n6. Use at most 7 items. Use an icon on every item or on none.\n7. A destructive item opens a [`confirmation-dialog`](?path=/docs/components-overlays-confirmation-dialog--docs). The menu does not delete on its own.\n8. Give each group of more than 2 items a short heading: "Columns", "Order". Keep items that a person checks in a group of their own.\n9. Use `type: \'checkbox\'` for settings that go on and off, and `type: \'radio\'` for one choice out of a few. Name the setting, not the action: "Show totals".\n10. Use a submenu for choices of one kind, such as file formats, with at most 7 items. Name it so that the item and the choice read together: "Export as", then "PDF". A menu with a submenu does not scroll, so keep it to 10 items.\n11. Show a `shortcut` only when the page listens for those keys. The menu shows the text and does nothing with the keys.\n\n## Accessibility\n\n- 1.4.1 Use of color: a warning item has a label that names the destructive result, and sits below a divider.\n- 1.4.3 Contrast (minimum): item text meets 4.5:1 on [`color.background.surface-raised`](?path=/story/tokens-colors--all) in every state, in both modes.\n- 1.4.13 Content on hover or focus: the menu opens on activation only, stays open until dismissed, and Escape closes it.\n- 2.1.1 Keyboard: every action works from the keyboard. Right opens a submenu, and Left or Escape closes it.\n- 2.4.3 Focus order: focus moves into the menu on open and returns to the trigger on Escape and on choosing an item.\n- 2.4.7 Focus visible: the focus ring sits inside the item and meets 3:1.\n- 2.5.8 Target size (minimum): the trigger and every item are at least 40 px tall. A plain trigger is as large as its content: make that content at least 24 px in both directions.\n- 4.1.2 Name, role, value: the trigger sets `aria-haspopup="menu"`, `aria-expanded`, and `aria-controls`. The menu has `role="menu"` and is named by the trigger. Items have `role="menuitem"`, or `menuitemcheckbox` or `menuitemradio` with `aria-checked`. A heading names its group. A disabled item sets `aria-disabled`.\n- ARIA pattern: Menu Button (WAI-ARIA Authoring Practices).\n\n## Events\n\nListen on the `<cf-dropdown-menu>` itself:\n\n```js\ndocument.querySelector(\'cf-dropdown-menu\').addEventListener(\'cf-select\', (event) => console.log(event.detail));\n```\n\nA listener on it also hears the events of the components that you put inside it. `event.target` is the one that sent the event.\n\nThe table of settings above lists every event it sends. The page [Events](?path=/story/events--events) says what each event carries and where it goes.\n\n## Related items\n\n- [`button`](?path=/docs/components-actions-button--docs): the trigger is a button.\n- [`context-menu`](?path=/docs/components-navigation-context-menu--docs): the menu that opens on a right click.\n- [`button-group`](?path=/docs/components-actions-button-group--docs): related actions that stay visible.\n- [`combo-button`](?path=/docs/components-actions-combo-button--docs): one action with other ways to do it in a menu.\n- [`select`](?path=/docs/components-inputs-select--docs): the user chooses a value for a field.\n- [`confirmation-dialog`](?path=/docs/components-overlays-confirmation-dialog--docs): confirms a destructive item.\n- [`table`](?path=/docs/components-data-display-table--docs): row actions sit in the last column of a table.',components:{"cf-dropdown-menu":{attributes:{align:`align`,disabled:`disabled`,iconStart:`icon-start`,label:`label`,open:`open`,show:`show`,size:`size`,variant:`variant`},defaults:{align:`start`,disabled:!1,items:[],open:!1,show:`both`,size:`md`,variant:`secondary`}}},events:[`cf-blur`,`cf-click`,`cf-focus`,`cf-key-down`,`cf-key-up`,`cf-select`]}}},y={name:`Secondary menu, open`,args:{align:`start`,disabled:!1,items:[{label:`Edit`,value:`edit`,icon:`edit`},{label:`Duplicate`,value:`duplicate`,icon:`copy`},{label:`Share`,value:`share`,icon:`link`,disabled:!0},{label:`Export as`,icon:`download`,items:[{label:`PDF`,value:`pdf`},{label:`Word`,value:`word`}]},{label:`Delete`,value:`delete`,icon:`trash`,warning:!0,divider:!0}],open:!0,show:`both`,size:`md`,variant:`secondary`,label:`Actions`,innerHTML:``},parameters:{confection:{tag:`cf-dropdown-menu`}}},b={name:`Primary large menu of choices with an icon, aligned to the end, open`,args:{align:`end`,disabled:!1,items:[{label:`Show totals`,value:`totals`,type:`checkbox`,checked:!0,shortcut:`Alt+T`,heading:`Columns`},{label:`Show notes`,value:`notes`,type:`checkbox`},{label:`Newest first`,value:`newest`,type:`radio`,checked:!0,heading:`Order`,divider:!0},{label:`Oldest first`,value:`oldest`,type:`radio`}],open:!0,show:`both`,size:`lg`,variant:`primary`,label:`View`,iconStart:`eye`,innerHTML:``},parameters:{confection:{tag:`cf-dropdown-menu`}}},x={name:`An avatar and a name open the menu, with content above the items`,args:{align:`start`,disabled:!1,items:[{label:`Profile`,value:`profile`,icon:`person`},{label:`Settings`,value:`settings`,icon:`settings`},{label:`Sign out`,value:`sign-out`,icon:`log-out`,divider:!0}],open:!0,show:`both`,size:`md`,variant:`plain`,innerHTML:`<span slot="trigger" class="cf-cluster">
+}`,...h.parameters?.docs?.source}}}})))()}var se=e({Sample1:()=>y,Sample2:()=>b,Sample3:()=>x,__namedExportsOrder:()=>ce,default:()=>v}),v,y,b,x,ce;function le(){return(le=t((()=>{o(),v={render:f,id:`components-navigation-dropdown-menu`,title:`Components/Navigation/Dropdown menu: cf-dropdown-menu`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},align:{control:`select`,options:[`start`,`end`],name:`align`,description:`The edge of the trigger that the menu lines up with: start or end.`,table:{category:`Settings`,type:{summary:`MenuAlign`,detail:`export type MenuAlign = 'start' | 'end';`},defaultValue:{summary:`"start"`}}},disabled:{control:`boolean`,name:`disabled`,description:`Turns the menu off: it cannot be used and the keyboard skips it.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},iconStart:{control:`select`,options:`.info.warning.emergency.error.success.check.minus.plus.close.menu.search.chevron-down.chevron-up.chevron-left.chevron-right.arrow-right.arrow-left.arrow-up.arrow-down.sort.more-horizontal.external.download.upload.filter.edit.trash.copy.eye.eye-off.home.settings.bell.document.chart.lock.help.clock.printer.folder.sun.moon.globe.cloud.shield.calendar.person.building.mail.phone.map-pin.paste.cut.save.undo.redo.refresh.sync.share.link.unlink.attach.send.reply.forward.archive.pin.bookmark.flag.star.heart.thumbs-up.thumbs-down.zoom-in.zoom-out.expand.collapse.maximize.minimize.drag-handle.more-vertical.sort-ascending.sort-descending.add-circle.remove-circle.power.log-in.log-out.users.user-add.user-check.briefcase.chat.comment.map.compass.cloud-upload.cloud-download.database.server.folder-open.file.image.camera.video.microphone.speaker.volume.captions.picture-in-picture.mute.headphones.book.tag.key.unlock.shield-check.credit-card.cart.bag.gift.truck.package.wallet.receipt.calculator.lightbulb.rocket.target.trophy.award.graduation-cap.play.pause.stop.skip-forward.skip-back.fast-forward.rewind.repeat.shuffle.bold.italic.underline.strikethrough.heading.list.list-ordered.checklist.quote.code.terminal.align-left.align-center.align-right.align-justify.indent.outdent.table.columns.grid.layout.chart-line.chart-pie.trending-up.trending-down.activity.gauge.bug.wrench.sliders.toggle.monitor.laptop.tablet.phone-device.wifi.bluetooth.battery.plug.qr-code.fingerprint.accessibility.language.hourglass.history`.split(`.`),name:`iconStart`,description:'The icon before the label. With `show="icon"` it is the icon of the button.',table:{category:`Settings`,type:{summary:`IconName`,detail:`"code" | "link" | "map" | "menu" | "search" | "table" | "video" | "filter" | "image" | "stop" | "success" | "warning" | "error" | "info" | "list" | "chart" | "close" | "copy" | "cut" | "paste" | "pause" | "play" | "toggle" | "emergency" | "check" | "minus" | "plus" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-left" | "arrow-up" | "arrow-down" | "sort" | "more-horizontal" | "external" | "download" | "upload" | "edit" | "trash" | "eye" | "eye-off" | "home" | "settings" | "bell" | "document" | "lock" | "help" | "clock" | "printer" | "folder" | "sun" | "moon" | "globe" | "cloud" | "shield" | "calendar" | "person" | "building" | "mail" | "phone" | "map-pin" | "save" | "undo" | "redo" | "refresh" | "sync" | "share" | "unlink" | "attach" | "send" | "reply" | "forward" | "archive" | "pin" | "bookmark" | "flag" | "star" | "heart" | "thumbs-up" | "thumbs-down" | "zoom-in" | "zoom-out" | "expand" | "collapse" | "maximize" | "minimize" | "drag-handle" | "more-vertical" | "sort-ascending" | "sort-descending" | "add-circle" | "remove-circle" | "power" | "log-in" | "log-out" | "users" | "user-add" | "user-check" | "briefcase" | "chat" | "comment" | "compass" | "cloud-upload" | "cloud-download" | "database" | "server" | "folder-open" | "file" | "camera" | "microphone" | "speaker" | "volume" | "captions" | "picture-in-picture" | "mute" | "headphones" | "book" | "tag" | "key" | "unlock" | "shield-check" | "credit-card" | "cart" | "bag" | "gift" | "truck" | "package" | "wallet" | "receipt" | "calculator" | "lightbulb" | "rocket" | "target" | "trophy" | "award" | "graduation-cap" | "skip-forward" | "skip-back" | "fast-forward" | "rewind" | "repeat" | "shuffle" | "bold" | "italic" | "underline" | "strikethrough" | "heading" | "list-ordered" | "checklist" | "quote" | "terminal" | "align-left" | "align-center" | "align-right" | "align-justify" | "indent" | "outdent" | "columns" | "grid" | "layout" | "chart-line" | "chart-pie" | "trending-up" | "trending-down" | "activity" | "gauge" | "bug" | "wrench" | "sliders" | "monitor" | "laptop" | "tablet" | "phone-device" | "wifi" | "bluetooth" | "battery" | "plug" | "qr-code" | "fingerprint" | "accessibility" | "language" | "hourglass" | "history"`}}},items:{control:`object`,name:`items`,description:`The entries to show, as a list.`,table:{category:`Settings`,type:{summary:`Entry[]`,detail:`export interface Entry {
+  readonly label: string;
+  /** The address that the entry leads to. An entry without one is a button, and the page listens for the choice. */
+  readonly href?: string;
+  readonly icon?: IconName;
+  /** What the choice reports. Without it, the label. */
+  readonly value?: string;
+  /** The page that is open now. */
+  readonly current?: boolean;
+  readonly disabled?: boolean;
+  /** For an action that cannot be undone, such as a deletion. */
+  readonly warning?: boolean;
+  /** Draws a line above the entry. */
+  readonly divider?: boolean;
+  /** Words above the entry, which name the entries from this one to the next heading or line. */
+  readonly heading?: string;
+  /** The keys of an action, at the end of the entry. The page listens for them. */
+  readonly shortcut?: string;
+  /** An entry that a person checks: any number of the entries with a checkbox, or one of the entries with a radio between two headings or lines. */
+  readonly type?: 'checkbox' | 'radio';
+  readonly checked?: boolean;
+  /** The entries below this one. */
+  readonly children?: readonly Entry[];
+}`},defaultValue:{summary:`[]`}}},label:{control:`text`,name:`label`,description:'The text of the button that opens the menu. Without it, the text `actions` of the language of the page: "Actions" in English.',table:{category:`Settings`,type:{summary:`string`}}},open:{control:`boolean`,name:`open`,description:`Whether the menu is open.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},show:{control:`select`,options:[`both`,`icon`,`label`],name:`show`,description:`What the button shows: both, icon, or label. The label stays the accessible name.`,table:{category:`Settings`,type:{summary:`ButtonShow`,detail:`export type ButtonShow = 'both' | 'icon' | 'label';`},defaultValue:{summary:`"both"`}}},size:{control:`select`,options:[`sm`,`md`,`lg`],name:`size`,description:`The size of the button that opens the menu: sm, md, or lg.`,table:{category:`Settings`,type:{summary:`Size`,detail:`export type Size = 'sm' | 'md' | 'lg';`},defaultValue:{summary:`"md"`}}},variant:{control:`select`,options:[`plain`,`primary`,`secondary`,`tertiary`],name:`variant`,description:"The look of the button that opens the menu: primary, secondary, tertiary, or plain. Plain has no frame, fill or padding: for content of the `trigger` slot that brings its own look.",table:{category:`Settings`,type:{summary:`MenuButtonVariant | 'plain'`,detail:`export type MenuButtonVariant = 'primary' | 'secondary' | 'tertiary';`},defaultValue:{summary:`"secondary"`}}},"cf-dropdown-menu slot header":{name:`header`,description:`Content above the items of the open menu.`,control:!1,table:{category:`Slots`}},"cf-dropdown-menu slot trigger":{name:`trigger`,description:"What the button holds, in place of its label, icon and chevron. Give the button a `label` when this content has no text.",control:!1,table:{category:`Slots`}},"cf-dropdown-menu event cf-blur":{name:`cf-blur`,description:`After it loses the focus.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-dropdown-menu event cf-click":{name:`cf-click`,description:"When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.",control:!1,table:{category:`Events`,type:{summary:`HeldKeys`}}},"cf-dropdown-menu event cf-focus":{name:`cf-focus`,description:"After it gets the focus. The `cf-blur` of the component that had the focus comes first.",control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-dropdown-menu event cf-key-down":{name:`cf-key-down`,description:"When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-dropdown-menu event cf-key-up":{name:`cf-key-up`,description:"When a key comes up while it has the focus. `detail.key` is the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-dropdown-menu event cf-select":{name:`cf-select`,description:"When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. `detail.checked` says whether an item with a `type` is now checked.",control:!1,table:{category:`Events`,type:{summary:`EntryChoice`}}}},parameters:{docs:{description:{component:'A button that opens a list of actions. Follows the Menu Button pattern of the WAI-ARIA Authoring Practices. The button shows its label and a chevron. `icon-start` puts an icon before the label, and `show="icon"` shows only the icon: 3 dots when there is no other. With `icon-start="menu"`, for the navigation of a narrow header, the button is named "Menu" and its icon becomes a cross while the menu is open. Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a submenu. `divider: true` draws a line above the item. `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open. What opens the menu can be anything: an element with `slot="trigger"` takes the place of the label, the icon and the chevron inside the button, such as an avatar and a name. `variant="plain"` then takes the frame, the fill and the padding of a button away, so the element is all that shows. An element with `slot="header"` shows above the items, such as the name and the account of the person who is signed in.\n\n`<cf-dropdown-menu>`'}},confection:{title:`Dropdown menu`,guidance:'## When to use\n\n- A page, card, or table row has 3 or more related actions and only room for one control, such as "View details", "Export", and "Delete project" on a table row.\n- A header has no room for its navigation: a menu with `icon-start="menu"` holds the links.\n- A secondary action set belongs next to a primary action, such as "More actions" next to "Save".\n- Something other than a button with a label opens a menu, such as the avatar and the name of the person who is signed in: put it in the `trigger` slot, and set `variant="plain"` when it brings its own look.\n\n## When not to use\n\n- There is 1 action, or 2 actions that fit on the screen: use [`button`](?path=/docs/components-actions-button--docs) or [`button-group`](?path=/docs/components-actions-button-group--docs).\n- The user chooses a value for a form field: use [`select`](?path=/docs/components-inputs-select--docs).\n- The items go to other pages, and there is room to show them: give the same list to [`side-navigation`](?path=/docs/components-navigation-side-navigation--docs) or [`primary-navigation`](?path=/docs/components-navigation-primary-navigation--docs).\n- The list is long, needs search, or holds more than 10 items: use a [`combobox`](?path=/docs/components-inputs-combobox--docs) or a dedicated page.\n- The content is not a list of actions, such as a form or a description: use [`popover`](?path=/docs/components-overlays-popover--docs).\n\n## Content rules\n\n1. The trigger label names the group: "Actions", "More actions", "Export". A trigger with `show="icon"` has an accessible name that names the object: "Actions for storefront-prod".\n2. Content in the `trigger` slot that has no text, such as an avatar alone, needs a `label` that names the menu: "Account of Jordan Rivera". Content in the [`header`](?path=/docs/examples-navigation-header--docs) slot says whose menu it is, in 1 or 2 lines, and holds nothing to press.\n3. Each item starts with a verb and names the result: "View details", "Export CSV", "Delete project".\n4. Use sentence case and no final period. Keep the label to 1 to 4 words.\n5. Put the most used items first and destructive items last, below a divider.\n6. Use at most 7 items. Use an icon on every item or on none.\n7. A destructive item opens a [`confirmation-dialog`](?path=/docs/components-overlays-confirmation-dialog--docs). The menu does not delete on its own.\n8. Give each group of more than 2 items a short heading: "Columns", "Order". Keep items that a person checks in a group of their own.\n9. Use `type: \'checkbox\'` for settings that go on and off, and `type: \'radio\'` for one choice out of a few. Name the setting, not the action: "Show totals".\n10. Use a submenu for choices of one kind, such as file formats, with at most 7 items. Name it so that the item and the choice read together: "Export as", then "PDF". A menu with a submenu does not scroll, so keep it to 10 items.\n11. Show a `shortcut` only when the page listens for those keys. The menu shows the text and does nothing with the keys.\n\n### The entries\n\n`items` is a list of entries, and it is the same list in `dropdown-menu`, [`context-menu`](?path=/docs/components-navigation-context-menu--docs), [`menubar`](?path=/docs/components-navigation-menubar--docs), [`side-navigation`](?path=/docs/components-navigation-side-navigation--docs) and [`primary-navigation`](?path=/docs/components-navigation-primary-navigation--docs). So one list can stand at the side of a wide page and open from a button on a narrow one.\n\n| Field                         | What it does                                                                              |\n| ----------------------------- | ----------------------------------------------------------------------------------------- |\n| `label`                       | The words of the entry.                                                                   |\n| `href`                        | The address that it leads to. Without one, the entry is a button.                         |\n| `value`                       | What [`cf-select`](?path=/docs/components-inputs-select--docs) reports when a person chooses the entry. Without it, the label.          |\n| [`icon`](?path=/docs/components-media-icon--docs)                        | An icon before the words.                                                                 |\n| `current`                     | Marks the page that is open now.                                                          |\n| `disabled`                    | Keeps the entry in its place, and lets nobody choose it.                                  |\n| `warning`                     | Marks an action that cannot be undone.                                                    |\n| [`divider`](?path=/docs/components-content-divider--docs), `heading`          | A line, and words, above the entry.                                                       |\n| `children`                    | The entries below this one: a submenu in a menu, and a group in a navigation.             |\n| `shortcut`, `type`, `checked` | Keys at the end of an entry, and an entry that a person checks. Only the menus draw them. |\n\n## Accessibility\n\n- 1.4.1 Use of color: a warning item has a label that names the destructive result, and sits below a divider.\n- 1.4.3 Contrast (minimum): item text meets 4.5:1 on [`color.background.surface-raised`](?path=/story/tokens-colors--all) in every state, in both modes.\n- 1.4.13 Content on hover or focus: the menu opens on activation only, stays open until dismissed, and Escape closes it.\n- 2.1.1 Keyboard: every action works from the keyboard. Right opens a submenu, and Left or Escape closes it.\n- 2.4.3 Focus order: focus moves into the menu on open and returns to the trigger on Escape and on choosing an item.\n- 2.4.7 Focus visible: the focus ring sits inside the item and meets 3:1.\n- 2.5.8 Target size (minimum): the trigger and every item are at least 40 px tall. A plain trigger is as large as its content: make that content at least 24 px in both directions.\n- 4.1.2 Name, role, value: the trigger sets `aria-haspopup="menu"`, `aria-expanded`, and `aria-controls`. The menu has `role="menu"` and is named by the trigger. Items have `role="menuitem"`, or `menuitemcheckbox` or `menuitemradio` with `aria-checked`. A heading names its group. A disabled item sets `aria-disabled`.\n- ARIA pattern: Menu Button (WAI-ARIA Authoring Practices).\n\n## Events\n\nListen on the `<cf-dropdown-menu>` itself:\n\n```js\ndocument.querySelector(\'cf-dropdown-menu\').addEventListener(\'cf-select\', (event) => console.log(event.detail));\n```\n\nA listener on it also hears the events of the components that you put inside it. `event.target` is the one that sent the event.\n\nThe table of settings above lists every event it sends. The page [Events](?path=/story/events--events) says what each event carries and where it goes.\n\n## Related items\n\n- [`button`](?path=/docs/components-actions-button--docs): the trigger is a button.\n- [`context-menu`](?path=/docs/components-navigation-context-menu--docs): the menu that opens on a right click.\n- [`side-navigation`](?path=/docs/components-navigation-side-navigation--docs): the same list of entries, which stays on the page.\n- [`button-group`](?path=/docs/components-actions-button-group--docs): related actions that stay visible.\n- [`combo-button`](?path=/docs/components-actions-combo-button--docs): one action with other ways to do it in a menu.\n- [`select`](?path=/docs/components-inputs-select--docs): the user chooses a value for a field.\n- [`confirmation-dialog`](?path=/docs/components-overlays-confirmation-dialog--docs): confirms a destructive item.\n- [`table`](?path=/docs/components-data-display-table--docs): row actions sit in the last column of a table.',components:{"cf-dropdown-menu":{attributes:{align:`align`,disabled:`disabled`,iconStart:`icon-start`,label:`label`,open:`open`,show:`show`,size:`size`,variant:`variant`},defaults:{align:`start`,disabled:!1,items:[],open:!1,show:`both`,size:`md`,variant:`secondary`}}},events:[`cf-blur`,`cf-click`,`cf-focus`,`cf-key-down`,`cf-key-up`,`cf-select`]}}},y={name:`Secondary menu, open`,args:{align:`start`,disabled:!1,items:[{label:`Edit`,value:`edit`,icon:`edit`},{label:`Duplicate`,value:`duplicate`,icon:`copy`},{label:`Share`,value:`share`,icon:`link`,disabled:!0},{label:`Export as`,icon:`download`,children:[{label:`PDF`,value:`pdf`},{label:`Word`,value:`word`}]},{label:`Delete`,value:`delete`,icon:`trash`,warning:!0,divider:!0}],open:!0,show:`both`,size:`md`,variant:`secondary`,label:`Actions`,innerHTML:``},parameters:{confection:{tag:`cf-dropdown-menu`}}},b={name:`Primary large menu of choices with an icon, aligned to the end, open`,args:{align:`end`,disabled:!1,items:[{label:`Show totals`,value:`totals`,type:`checkbox`,checked:!0,shortcut:`Alt+T`,heading:`Columns`},{label:`Show notes`,value:`notes`,type:`checkbox`},{label:`Newest first`,value:`newest`,type:`radio`,checked:!0,heading:`Order`,divider:!0},{label:`Oldest first`,value:`oldest`,type:`radio`}],open:!0,show:`both`,size:`lg`,variant:`primary`,label:`View`,iconStart:`eye`,innerHTML:``},parameters:{confection:{tag:`cf-dropdown-menu`}}},x={name:`An avatar and a name open the menu, with content above the items`,args:{align:`start`,disabled:!1,items:[{label:`Profile`,value:`profile`,icon:`person`},{label:`Settings`,value:`settings`,icon:`settings`},{label:`Sign out`,value:`sign-out`,icon:`log-out`,divider:!0}],open:!0,show:`both`,size:`md`,variant:`plain`,innerHTML:`<span slot="trigger" class="cf-cluster">
   <cf-avatar name="Jordan Rivera" size="sm" decorative></cf-avatar>
   <span class="cf-label-text">Jordan Rivera</span>
 </span>
@@ -461,7 +503,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
       {
         "label": "Export as",
         "icon": "download",
-        "items": [
+        "children": [
           {
             "label": "PDF",
             "value": "pdf"
@@ -734,10 +776,30 @@ The table of settings above lists every event it sends. The page [Events](?path=
       "tag": "cf-in-page-navigation"
     }
   }
-}`,...w.parameters?.docs?.source}}}})))()}var nt=e({Sample1:()=>T,Sample2:()=>E,Sample3:()=>D,__namedExportsOrder:()=>O,default:()=>rt}),rt,T,E,D,O;function k(){return(k=t((()=>{o(),rt={render:f,id:`components-navigation-menubar`,title:`Components/Navigation/Menubar: cf-menubar`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},label:{control:`text`,name:`label`,description:'The accessible name of the bar. Without it, the text `commands` of the language of the page: "Commands" in English.',table:{category:`Settings`,type:{summary:`string`}}},menus:{control:`object`,name:`menus`,description:`The menus to show, as a list.`,table:{category:`Settings`,type:{summary:`MenubarMenu[]`,detail:`export interface MenubarMenu {
-  label: string;
-  items: DropdownMenuItem[];
-}`},defaultValue:{summary:`[]`}}},"cf-menubar event cf-blur":{name:`cf-blur`,description:`After it loses the focus.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-menubar event cf-click":{name:`cf-click`,description:"When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.",control:!1,table:{category:`Events`,type:{summary:`HeldKeys`}}},"cf-menubar event cf-focus":{name:`cf-focus`,description:"After it gets the focus. The `cf-blur` of the component that had the focus comes first.",control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-menubar event cf-key-down":{name:`cf-key-down`,description:"When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-menubar event cf-key-up":{name:`cf-key-up`,description:"When a key comes up while it has the focus. `detail.key` is the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-menubar event cf-select":{name:`cf-select`,description:"When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.",control:!1,table:{category:`Events`,type:{summary:`MenuChoice`}}}},parameters:{docs:{description:{component:"A row of menus that stays on the screen and holds the commands of an application, such as File, Edit and View. Follows the Menubar pattern of the WAI-ARIA Authoring Practices. Each entry of `menus` is `{ label, items }`. Each of its items is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a submenu. `divider: true` draws a line above the item. `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.\n\n`<cf-menubar>`"}},confection:{title:`Menubar`,guidance:`## When to use
+}`,...w.parameters?.docs?.source}}}})))()}var nt=e({Sample1:()=>T,Sample2:()=>E,Sample3:()=>D,__namedExportsOrder:()=>O,default:()=>rt}),rt,T,E,D,O;function k(){return(k=t((()=>{o(),rt={render:f,id:`components-navigation-menubar`,title:`Components/Navigation/Menubar: cf-menubar`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},items:{control:`object`,name:`items`,description:`The menus to show, as a list.`,table:{category:`Settings`,type:{summary:`Entry[]`,detail:`export interface Entry {
+  readonly label: string;
+  /** The address that the entry leads to. An entry without one is a button, and the page listens for the choice. */
+  readonly href?: string;
+  readonly icon?: IconName;
+  /** What the choice reports. Without it, the label. */
+  readonly value?: string;
+  /** The page that is open now. */
+  readonly current?: boolean;
+  readonly disabled?: boolean;
+  /** For an action that cannot be undone, such as a deletion. */
+  readonly warning?: boolean;
+  /** Draws a line above the entry. */
+  readonly divider?: boolean;
+  /** Words above the entry, which name the entries from this one to the next heading or line. */
+  readonly heading?: string;
+  /** The keys of an action, at the end of the entry. The page listens for them. */
+  readonly shortcut?: string;
+  /** An entry that a person checks: any number of the entries with a checkbox, or one of the entries with a radio between two headings or lines. */
+  readonly type?: 'checkbox' | 'radio';
+  readonly checked?: boolean;
+  /** The entries below this one. */
+  readonly children?: readonly Entry[];
+}`},defaultValue:{summary:`[]`}}},label:{control:`text`,name:`label`,description:'The accessible name of the bar. Without it, the text `commands` of the language of the page: "Commands" in English.',table:{category:`Settings`,type:{summary:`string`}}},"cf-menubar event cf-blur":{name:`cf-blur`,description:`After it loses the focus.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-menubar event cf-click":{name:`cf-click`,description:"When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.",control:!1,table:{category:`Events`,type:{summary:`HeldKeys`}}},"cf-menubar event cf-focus":{name:`cf-focus`,description:"After it gets the focus. The `cf-blur` of the component that had the focus comes first.",control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-menubar event cf-key-down":{name:`cf-key-down`,description:"When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-menubar event cf-key-up":{name:`cf-key-up`,description:"When a key comes up while it has the focus. `detail.key` is the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-menubar event cf-select":{name:`cf-select`,description:"When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.",control:!1,table:{category:`Events`,type:{summary:`EntryChoice`}}}},parameters:{docs:{description:{component:"A row of menus that stays on the screen and holds the commands of an application, such as File, Edit and View. Follows the Menubar pattern of the WAI-ARIA Authoring Practices. Each entry of `items` is one menu, `{ label, children }`. Each of its children is `{ label, value, icon, href, current, warning, disabled, divider, heading, shortcut, type, checked, children }`. An item with `children` opens a submenu. `divider: true` draws a line above the item. `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.\n\n`<cf-menubar>`"}},confection:{title:`Menubar`,guidance:`## When to use
 
 - An application has many commands for one document or record, and people need them all the time, such as "File", "Edit", and "View" in an editor.
 - The commands fall into 3 to 7 groups that people know from other programs.
@@ -758,7 +820,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
 5. Put a destructive item last, below a divider. It opens a [\`confirmation-dialog\`](?path=/docs/components-overlays-confirmation-dialog--docs).
 6. Keep an item that cannot be used now in its place and set \`disabled\`, so that people can learn where it is.
 7. \`label\` names what the commands act on: "Document".
-8. Headings, shortcuts and items that a person checks follow the rules of [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs).
+8. Each entry of \`items\` is a menu, and its \`children\` are the items. The guidance of [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs) lists the fields of an item, and its rules for headings, shortcuts and items that a person checks hold here too.
 
 ## Accessibility
 
@@ -787,20 +849,20 @@ The table of settings above lists every event it sends. The page [Events](?path=
 - [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs): one group of commands behind one button.
 - [\`context-menu\`](?path=/docs/components-navigation-context-menu--docs): the commands of one row or item.
 - [\`primary-navigation\`](?path=/docs/components-navigation-primary-navigation--docs): links to the main pages.
-- [\`confirmation-dialog\`](?path=/docs/components-overlays-confirmation-dialog--docs): confirms a destructive item.`,components:{"cf-menubar":{attributes:{label:`label`},defaults:{menus:[]}}},events:[`cf-blur`,`cf-click`,`cf-focus`,`cf-key-down`,`cf-key-up`,`cf-select`]}}},T={name:`Commands of a document editor`,args:{menus:[{label:`File`,items:[{label:`New document`,value:`new`},{label:`Export as`,items:[{label:`PDF`,value:`pdf`},{label:`Word`,value:`word`},{label:`Plain text`,value:`text`}]},{label:`Delete document`,value:`delete`,warning:!0,divider:!0}]},{label:`Edit`,items:[{label:`Undo`,value:`undo`,shortcut:`Ctrl+Z`},{label:`Redo`,value:`redo`,disabled:!0},{label:`Find and replace`,value:`find`,divider:!0}]},{label:`View`,items:[{label:`Zoom`,items:[{label:`100%`,value:`100`},{label:`150%`,value:`150`}]},{label:`Full screen`,value:`full`},{label:`Ruler`,value:`ruler`,type:`checkbox`,checked:!0,heading:`Show`,divider:!0}]},{label:`Help`,items:[{label:`Keyboard shortcuts`,value:`keys`},{label:`User guide`,href:`#guide`}]}],label:`Document`,innerHTML:``},parameters:{confection:{tag:`cf-menubar`}}},E={name:`Commands with icons`,args:{menus:[{label:`Record`,items:[{label:`Edit`,value:`edit`,icon:`edit`},{label:`Duplicate`,value:`copy`,icon:`copy`},{label:`Delete`,value:`delete`,icon:`trash`,warning:!0,divider:!0}]},{label:`Export`,items:[{label:`Download`,value:`download`,icon:`download`}]}],label:`Record`,innerHTML:``},parameters:{confection:{tag:`cf-menubar`}}},D={name:`One menu`,args:{menus:[{label:`Report`,items:[{label:`Print`,value:`print`},{label:`Schedule`,value:`schedule`,disabled:!0}]}],label:`Report`,innerHTML:``},parameters:{confection:{tag:`cf-menubar`}}},O=[`Sample1`,`Sample2`,`Sample3`],T.parameters={...T.parameters,docs:{...T.parameters?.docs,source:{originalSource:`{
+- [\`confirmation-dialog\`](?path=/docs/components-overlays-confirmation-dialog--docs): confirms a destructive item.`,components:{"cf-menubar":{attributes:{label:`label`},defaults:{items:[]}}},events:[`cf-blur`,`cf-click`,`cf-focus`,`cf-key-down`,`cf-key-up`,`cf-select`]}}},T={name:`Commands of a document editor`,args:{items:[{label:`File`,children:[{label:`New document`,value:`new`},{label:`Export as`,children:[{label:`PDF`,value:`pdf`},{label:`Word`,value:`word`},{label:`Plain text`,value:`text`}]},{label:`Delete document`,value:`delete`,warning:!0,divider:!0}]},{label:`Edit`,children:[{label:`Undo`,value:`undo`,shortcut:`Ctrl+Z`},{label:`Redo`,value:`redo`,disabled:!0},{label:`Find and replace`,value:`find`,divider:!0}]},{label:`View`,children:[{label:`Zoom`,children:[{label:`100%`,value:`100`},{label:`150%`,value:`150`}]},{label:`Full screen`,value:`full`},{label:`Ruler`,value:`ruler`,type:`checkbox`,checked:!0,heading:`Show`,divider:!0}]},{label:`Help`,children:[{label:`Keyboard shortcuts`,value:`keys`},{label:`User guide`,href:`#guide`}]}],label:`Document`,innerHTML:``},parameters:{confection:{tag:`cf-menubar`}}},E={name:`Commands with icons`,args:{items:[{label:`Record`,children:[{label:`Edit`,value:`edit`,icon:`edit`},{label:`Duplicate`,value:`copy`,icon:`copy`},{label:`Delete`,value:`delete`,icon:`trash`,warning:!0,divider:!0}]},{label:`Export`,children:[{label:`Download`,value:`download`,icon:`download`}]}],label:`Record`,innerHTML:``},parameters:{confection:{tag:`cf-menubar`}}},D={name:`One menu`,args:{items:[{label:`Report`,children:[{label:`Print`,value:`print`},{label:`Schedule`,value:`schedule`,disabled:!0}]}],label:`Report`,innerHTML:``},parameters:{confection:{tag:`cf-menubar`}}},O=[`Sample1`,`Sample2`,`Sample3`],T.parameters={...T.parameters,docs:{...T.parameters?.docs,source:{originalSource:`{
   "name": "Commands of a document editor",
   "args": {
-    "menus": [
+    "items": [
       {
         "label": "File",
-        "items": [
+        "children": [
           {
             "label": "New document",
             "value": "new"
           },
           {
             "label": "Export as",
-            "items": [
+            "children": [
               {
                 "label": "PDF",
                 "value": "pdf"
@@ -825,7 +887,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
       },
       {
         "label": "Edit",
-        "items": [
+        "children": [
           {
             "label": "Undo",
             "value": "undo",
@@ -845,10 +907,10 @@ The table of settings above lists every event it sends. The page [Events](?path=
       },
       {
         "label": "View",
-        "items": [
+        "children": [
           {
             "label": "Zoom",
-            "items": [
+            "children": [
               {
                 "label": "100%",
                 "value": "100"
@@ -875,7 +937,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
       },
       {
         "label": "Help",
-        "items": [
+        "children": [
           {
             "label": "Keyboard shortcuts",
             "value": "keys"
@@ -898,10 +960,10 @@ The table of settings above lists every event it sends. The page [Events](?path=
 }`,...T.parameters?.docs?.source}}},E.parameters={...E.parameters,docs:{...E.parameters?.docs,source:{originalSource:`{
   "name": "Commands with icons",
   "args": {
-    "menus": [
+    "items": [
       {
         "label": "Record",
-        "items": [
+        "children": [
           {
             "label": "Edit",
             "value": "edit",
@@ -923,7 +985,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
       },
       {
         "label": "Export",
-        "items": [
+        "children": [
           {
             "label": "Download",
             "value": "download",
@@ -943,10 +1005,10 @@ The table of settings above lists every event it sends. The page [Events](?path=
 }`,...E.parameters?.docs?.source}}},D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
   "name": "One menu",
   "args": {
-    "menus": [
+    "items": [
       {
         "label": "Report",
-        "items": [
+        "children": [
           {
             "label": "Print",
             "value": "print"
@@ -1158,67 +1220,37 @@ The table of settings above lists every event it sends. The page [Events](?path=
       "tag": "cf-previous-and-next-pager"
     }
   }
-}`,...z.parameters?.docs?.source}}}})))()}var ot=e({Sample1:()=>H,Sample2:()=>U,Sample3:()=>W,__namedExportsOrder:()=>ct,default:()=>st}),st,H,U,W,ct;function lt(){return(lt=t((()=>{o(),st={render:f,id:`components-navigation-primary-navigation`,title:`Components/Navigation/Primary navigation: cf-primary-navigation`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},collapsible:{control:`boolean`,name:`collapsible`,description:`Whether the list waits behind a menu button below the wide range.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},items:{control:`object`,name:`items`,description:"The entries to show, as a list. An entry with `children` is a group that opens a panel of links.",table:{category:`Settings`,type:{summary:`PrimaryNavigationItem[]`,detail:`export type PrimaryNavigationItem = PrimaryNavigationLink | PrimaryNavigationGroup;`},defaultValue:{summary:`[]`}}},label:{control:`text`,name:`label`,description:'The accessible name of the navigation. Without it, the text `primary` of the language of the page: "Primary" in English.',table:{category:`Settings`,type:{summary:`string`}}},moreLabel:{control:`text`,name:`moreLabel`,description:'The label of the group that holds the entries that do not fit. Without it, the text `more` of the language of the page: "More" in English.',table:{category:`Settings`,type:{summary:`string`}}},open:{control:`boolean`,name:`open`,description:`Whether the list behind the menu button is open.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},overflow:{control:`select`,options:[`wrap`,`more`],name:`overflow`,description:`What the row does with entries that do not fit: wrap puts them on a new line, more moves them into a group at the end of the row.`,table:{category:`Settings`,type:{summary:`'wrap' | 'more'`},defaultValue:{summary:`"wrap"`}}},toggleLabel:{control:`text`,name:`toggleLabel`,description:'The text of the menu button. Without it, the text `menu` of the language of the page: "Menu" in English.',table:{category:`Settings`,type:{summary:`string`}}},variant:{control:`select`,options:[`default`,`on-brand`],name:`variant`,description:`The look of the navigation: default or on-brand.`,table:{category:`Settings`,type:{summary:`'default' | 'on-brand'`},defaultValue:{summary:`"default"`}}},"cf-primary-navigation event cf-blur":{name:`cf-blur`,description:`After it loses the focus.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-primary-navigation event cf-click":{name:`cf-click`,description:"When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.",control:!1,table:{category:`Events`,type:{summary:`HeldKeys`}}},"cf-primary-navigation event cf-close":{name:`cf-close`,description:`When the list behind the menu button closes.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-primary-navigation event cf-focus":{name:`cf-focus`,description:"After it gets the focus. The `cf-blur` of the component that had the focus comes first.",control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-primary-navigation event cf-key-down":{name:`cf-key-down`,description:"When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-primary-navigation event cf-key-up":{name:`cf-key-up`,description:"When a key comes up while it has the focus. `detail.key` is the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-primary-navigation event cf-open":{name:`cf-open`,description:`When the list behind the menu button opens.`,control:!1,table:{category:`Events`,type:{summary:`void`}}}},parameters:{docs:{description:{component:'The main sections of an application. It is a horizontal row at the wide range and a vertical list below it. It responds to the width of the nearest container, so inside an app header it follows the header. An entry with `children` is a group: a button that opens a panel of links, below the button in the row and in place in the list. It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices. With `overflow="more"` the entries that do not fit in the row move into a group of their own at its end. With `collapsible` the list below the wide range waits behind a menu button: Escape, a press outside, focus that leaves, and a chosen link close it again.\n\n`<cf-primary-navigation>`'}},confection:{title:`Primary navigation`,guidance:`## When to use
-
-- Link the 3 to 6 main sections of an application from its header.
-- Set \`collapsible\` in a header, so the list waits behind a menu button where there is little room.
-- Show the current section so that users know where they are.
-- Group the pages of a section under one button when users often go straight to one of them.
-
-## When not to use
-
-- The pages inside one section: use [\`side-navigation\`](?path=/docs/components-navigation-side-navigation--docs).
-- Moving between steps of a task: use [\`stepper\`](?path=/docs/components-navigation-stepper--docs).
-- Switching views of the same content on one page: use [\`tabs\`](?path=/docs/components-navigation-tabs--docs).
-- Actions: use [\`button\`](?path=/docs/components-actions-button--docs), or [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs) for a set of actions.
-
-## Content rules
-
-1. Name each link with the section noun, such as "Budgets". Do not start with a verb.
-2. Use sentence case, at most 3 words, and no final period.
-3. Use 3 to 6 links. Order them from most to least used.
-4. Give a group 2 to 7 links. Its button only opens the panel, so when the section has a page of its own, make that page the first link.
-5. Set \`overflow\` to \`more\` when the labels can be too long for the row, such as in a translation. The entries that do not fit move into a "More" group. Put the most used entries first, because the last ones move first.
-6. The nav's accessible name states its purpose, such as "Primary".
-
-## Accessibility
-
-- 1.4.3 Contrast (minimum): text meets 4.5:1 on [\`color.background.surface\`](?path=/story/tokens-colors--all) and on [\`color.background.brand\`](?path=/story/tokens-colors--all).
-- 1.4.1 Use of color: the current link has an indicator border and bold text.
-- 1.4.11 Non-text contrast: the on-brand indicator and focus ring meet 3:1 on the navy bar.
-- 1.4.13 Content on hover or focus: a panel opens on a click, Enter or Space, never on hover.
-- 2.1.1 Keyboard: Tab moves through the buttons, the links and the links of the open panel. Escape closes the panel and returns focus to its button.
-- 2.4.3 Focus order: when the entry that has focus leaves the row, focus moves to the "More" button.
-- 2.4.7 Focus visible: the focus ring is inside the link so that it is never clipped.
-- 2.4.8 Location: \`aria-current="page"\` marks the current link.
-- 2.5.8 Target size (minimum): links are 44 px tall in the list and 48 px in the row.
-- 4.1.2 Name, role, value: the \`nav\` landmark has an accessible name, and the links are native \`a\` elements.
-- ARIA pattern: the \`nav\` landmark and \`aria-current\`. A group follows Disclosure Navigation: a button with \`aria-expanded\` and a plain list of links, with no menu roles.
-
-## Events
-
-Listen on the \`<cf-primary-navigation>\` itself:
-
-\`\`\`js
-document.querySelector('cf-primary-navigation').addEventListener('cf-close', (event) => console.log(event.detail));
-\`\`\`
-
-The table of settings above lists every event it sends. The page [Events](?path=/story/events--events) says what each event carries and where it goes.
-
-## Related items
-
-- [\`band\`](?path=/docs/components-layout-primitives-band--docs): the bar of the header that holds the navigation. On a brand band use \`variant="on-brand"\`.
-- [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs): a menu of actions, not of pages.
-- [\`side-navigation\`](?path=/docs/components-navigation-side-navigation--docs): the navigation for the pages inside one section.
-- [\`tabs\`](?path=/docs/components-navigation-tabs--docs): switches views on one page.
-- [\`breadcrumb\`](?path=/docs/components-navigation-breadcrumb--docs): shows the path to the current page.`,components:{"cf-primary-navigation":{attributes:{collapsible:`collapsible`,label:`label`,moreLabel:`more-label`,open:`open`,overflow:`overflow`,toggleLabel:`toggle-label`,variant:`variant`},defaults:{collapsible:!1,items:[],open:!1,overflow:`wrap`,variant:`default`}}},events:[`cf-blur`,`cf-click`,`cf-close`,`cf-focus`,`cf-key-down`,`cf-key-up`,`cf-open`]}}},H={name:`Navigation that waits behind a menu button where there is little room`,args:{collapsible:!0,items:[{href:`#home`,label:`Home`,current:!0},{href:`#projects`,label:`Projects`},{href:`#reports`,label:`Reports`},{href:`#team`,label:`Team`},{href:`#help`,label:`Help`}],open:!1,overflow:`wrap`,variant:`default`,innerHTML:``},parameters:{confection:{tag:`cf-primary-navigation`}}},U={name:`Navigation on a brand color, with a More button for the entries that do not fit`,args:{innerHTML:`<div style="max-inline-size: 54rem; background: var(--cf-color-background-brand)">
+}`,...z.parameters?.docs?.source}}}})))()}var ot=e({Sample1:()=>H,Sample2:()=>U,Sample3:()=>W,__namedExportsOrder:()=>ct,default:()=>st}),st,H,U,W,ct;function lt(){return(lt=t((()=>{o(),st={render:f,id:`components-navigation-primary-navigation`,title:`Components/Navigation/Primary navigation: cf-primary-navigation`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},collapsible:{control:`boolean`,name:`collapsible`,description:`Whether the list waits behind a menu button below the wide range.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},items:{control:`object`,name:`items`,description:"The entries to show, as a list. An entry with `children` is a group that opens a panel of links.",table:{category:`Settings`,type:{summary:`Entry[]`,detail:`export interface Entry {
+  readonly label: string;
+  /** The address that the entry leads to. An entry without one is a button, and the page listens for the choice. */
+  readonly href?: string;
+  readonly icon?: IconName;
+  /** What the choice reports. Without it, the label. */
+  readonly value?: string;
+  /** The page that is open now. */
+  readonly current?: boolean;
+  readonly disabled?: boolean;
+  /** For an action that cannot be undone, such as a deletion. */
+  readonly warning?: boolean;
+  /** Draws a line above the entry. */
+  readonly divider?: boolean;
+  /** Words above the entry, which name the entries from this one to the next heading or line. */
+  readonly heading?: string;
+  /** The keys of an action, at the end of the entry. The page listens for them. */
+  readonly shortcut?: string;
+  /** An entry that a person checks: any number of the entries with a checkbox, or one of the entries with a radio between two headings or lines. */
+  readonly type?: 'checkbox' | 'radio';
+  readonly checked?: boolean;
+  /** The entries below this one. */
+  readonly children?: readonly Entry[];
+}`},defaultValue:{summary:`[]`}}},label:{control:`text`,name:`label`,description:'The accessible name of the navigation. Without it, the text `primary` of the language of the page: "Primary" in English.',table:{category:`Settings`,type:{summary:`string`}}},moreLabel:{control:`text`,name:`moreLabel`,description:'The label of the group that holds the entries that do not fit. Without it, the text `more` of the language of the page: "More" in English.',table:{category:`Settings`,type:{summary:`string`}}},open:{control:`boolean`,name:`open`,description:`Whether the list behind the menu button is open.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},overflow:{control:`select`,options:[`wrap`,`more`],name:`overflow`,description:`What the row does with entries that do not fit: wrap puts them on a new line, more moves them into a group at the end of the row.`,table:{category:`Settings`,type:{summary:`'wrap' | 'more'`},defaultValue:{summary:`"wrap"`}}},toggleLabel:{control:`text`,name:`toggleLabel`,description:'The text of the menu button. Without it, the text `menu` of the language of the page: "Menu" in English.',table:{category:`Settings`,type:{summary:`string`}}},variant:{control:`select`,options:[`default`,`on-brand`],name:`variant`,description:`The look of the navigation: default or on-brand.`,table:{category:`Settings`,type:{summary:`'default' | 'on-brand'`},defaultValue:{summary:`"default"`}}},"cf-primary-navigation event cf-blur":{name:`cf-blur`,description:`After it loses the focus.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-primary-navigation event cf-click":{name:`cf-click`,description:"When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.",control:!1,table:{category:`Events`,type:{summary:`HeldKeys`}}},"cf-primary-navigation event cf-close":{name:`cf-close`,description:`When the list behind the menu button closes.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-primary-navigation event cf-focus":{name:`cf-focus`,description:"After it gets the focus. The `cf-blur` of the component that had the focus comes first.",control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-primary-navigation event cf-key-down":{name:`cf-key-down`,description:"When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-primary-navigation event cf-key-up":{name:`cf-key-up`,description:"When a key comes up while it has the focus. `detail.key` is the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-primary-navigation event cf-open":{name:`cf-open`,description:`When the list behind the menu button opens.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-primary-navigation event cf-select":{name:`cf-select`,description:"When the user chooses an entry. `detail.value` is its `value`, or its `label` when it has no value.",control:!1,table:{category:`Events`,type:{summary:`EntryChoice`}}}},parameters:{docs:{description:{component:'The main sections of an application. It is a horizontal row at the wide range and a vertical list below it. It responds to the width of the nearest container, so inside an app header it follows the header. An entry with `children` is a group: a button that opens a panel of links, below the button in the row and in place in the list. It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices. With `overflow="more"` the entries that do not fit in the row move into a group of their own at its end. With `collapsible` the list below the wide range waits behind a menu button: Escape, a press outside, focus that leaves, and a chosen link close it again.\n\n`<cf-primary-navigation>`'}},confection:{title:`Primary navigation`,guidance:'## When to use\n\n- Link the 3 to 6 main sections of an application from its header.\n- Set `collapsible` in a header, so the list waits behind a menu button where there is little room.\n- Show the current section so that users know where they are.\n- Group the pages of a section under one button when users often go straight to one of them.\n\n## When not to use\n\n- The pages inside one section: use [`side-navigation`](?path=/docs/components-navigation-side-navigation--docs).\n- Moving between steps of a task: use [`stepper`](?path=/docs/components-navigation-stepper--docs).\n- Switching views of the same content on one page: use [`tabs`](?path=/docs/components-navigation-tabs--docs).\n- Actions: use [`button`](?path=/docs/components-actions-button--docs), or [`dropdown-menu`](?path=/docs/components-navigation-dropdown-menu--docs) for a set of actions.\n\n## Content rules\n\n1. Name each link with the section noun, such as "Budgets". Do not start with a verb.\n2. Use sentence case, at most 3 words, and no final period.\n3. Use 3 to 6 links. Order them from most to least used.\n4. Give a group 2 to 7 links. Its button only opens the panel, so when the section has a page of its own, make that page the first link.\n5. Set `overflow` to `more` when the labels can be too long for the row, such as in a translation. The entries that do not fit move into a "More" group. Put the most used entries first, because the last ones move first.\n6. The nav\'s accessible name states its purpose, such as "Primary".\n7. An entry takes the fields that [`dropdown-menu`](?path=/docs/components-navigation-dropdown-menu--docs) lists. This navigation draws `label`, `href`, [`icon`](?path=/docs/components-media-icon--docs), `current`, `disabled` and `children`. An entry without `href` is a button, and [`cf-select`](?path=/docs/components-inputs-select--docs) reports the choice.\n\n## Accessibility\n\n- 1.4.3 Contrast (minimum): text meets 4.5:1 on [`color.background.surface`](?path=/story/tokens-colors--all) and on [`color.background.brand`](?path=/story/tokens-colors--all).\n- 1.4.1 Use of color: the current link has an indicator border and bold text.\n- 1.4.11 Non-text contrast: the on-brand indicator and focus ring meet 3:1 on the navy bar.\n- 1.4.13 Content on hover or focus: a panel opens on a click, Enter or Space, never on hover.\n- 2.1.1 Keyboard: Tab moves through the buttons, the links and the links of the open panel. Escape closes the panel and returns focus to its button.\n- 2.4.3 Focus order: when the entry that has focus leaves the row, focus moves to the "More" button.\n- 2.4.7 Focus visible: the focus ring is inside the link so that it is never clipped.\n- 2.4.8 Location: `aria-current="page"` marks the current link.\n- 2.5.8 Target size (minimum): links are 44 px tall in the list and 48 px in the row.\n- 4.1.2 Name, role, value: the `nav` landmark has an accessible name, and the links are native `a` elements.\n- ARIA pattern: the `nav` landmark and `aria-current`. A group follows Disclosure Navigation: a button with `aria-expanded` and a plain list of links, with no menu roles.\n\n## Events\n\nListen on the `<cf-primary-navigation>` itself:\n\n```js\ndocument.querySelector(\'cf-primary-navigation\').addEventListener(\'cf-close\', (event) => console.log(event.detail));\n```\n\nThe table of settings above lists every event it sends. The page [Events](?path=/story/events--events) says what each event carries and where it goes.\n\n## Related items\n\n- [`band`](?path=/docs/components-layout-primitives-band--docs): the bar of the header that holds the navigation. On a brand band use `variant="on-brand"`.\n- [`dropdown-menu`](?path=/docs/components-navigation-dropdown-menu--docs): a menu of actions, not of pages.\n- [`side-navigation`](?path=/docs/components-navigation-side-navigation--docs): the navigation for the pages inside one section.\n- [`tabs`](?path=/docs/components-navigation-tabs--docs): switches views on one page.\n- [`breadcrumb`](?path=/docs/components-navigation-breadcrumb--docs): shows the path to the current page.',components:{"cf-primary-navigation":{attributes:{collapsible:`collapsible`,label:`label`,moreLabel:`more-label`,open:`open`,overflow:`overflow`,toggleLabel:`toggle-label`,variant:`variant`},defaults:{collapsible:!1,items:[],open:!1,overflow:`wrap`,variant:`default`}}},events:[`cf-blur`,`cf-click`,`cf-close`,`cf-focus`,`cf-key-down`,`cf-key-up`,`cf-open`,`cf-select`]}}},H={name:`Navigation that waits behind a menu button where there is little room`,args:{collapsible:!0,items:[{href:`#home`,label:`Home`,icon:`home`,current:!0},{href:`#projects`,label:`Projects`,icon:`folder`},{href:`#reports`,label:`Reports`,icon:`chart`},{href:`#team`,label:`Team`,icon:`users`},{href:`#help`,label:`Help`,icon:`help`}],open:!1,overflow:`wrap`,variant:`default`,innerHTML:``},parameters:{confection:{tag:`cf-primary-navigation`}}},U={name:`Navigation on a brand color, with a More button for the entries that do not fit`,args:{innerHTML:`<div style="max-inline-size: 54rem; background: var(--cf-color-background-brand)">
   <cf-primary-navigation
     variant="on-brand"
     overflow="more"
     label="Main"
     data-inner="navigation"
   ></cf-primary-navigation>
-</div>`,innerSettings:{navigation:{items:[{href:`#home`,label:`Home`},{href:`#records`,label:`Records and requests`,current:!0},{href:`#reports`,label:`Reports and statistics`},{href:`#funding`,label:`Grants and funding`},{label:`Community programs`,children:[{href:`#events`,label:`Events`},{href:`#volunteers`,label:`Volunteers`}]},{href:`#help`,label:`Help and support`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},W={name:`Groups that open a panel`,args:{collapsible:!1,items:[{href:`#home`,label:`Home`},{label:`Records`,children:[{href:`#search`,label:`Search records`},{href:`#requests`,label:`Requests`,current:!0},{href:`#archive`,label:`Archive`}]},{href:`#reports`,label:`Reports`},{label:`Help`,children:[{href:`#guides`,label:`Guides`},{href:`#contact`,label:`Contact the support team`}]}],open:!1,overflow:`wrap`,variant:`default`,label:`Sections`,innerHTML:``},parameters:{confection:{tag:`cf-primary-navigation`}}},ct=[`Sample1`,`Sample2`,`Sample3`],H.parameters={...H.parameters,docs:{...H.parameters?.docs,source:{originalSource:`{
+</div>`,innerSettings:{navigation:{items:[{href:`#home`,label:`Home`},{href:`#records`,label:`Records and requests`,current:!0},{href:`#reports`,label:`Reports and statistics`},{href:`#funding`,label:`Grants and funding`},{label:`Community programs`,children:[{href:`#events`,label:`Events`},{href:`#volunteers`,label:`Volunteers`}]},{href:`#help`,label:`Help and support`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},W={name:`Groups that open a panel`,args:{collapsible:!1,items:[{href:`#home`,label:`Home`},{label:`Records`,children:[{href:`#search`,label:`Search records`},{href:`#requests`,label:`Requests`,current:!0},{href:`#archive`,label:`Archive`}]},{href:`#reports`,label:`Reports`},{label:`Help`,children:[{href:`#guides`,label:`Guides`},{href:`#contact`,label:`Contact the support team`}]},{label:`Forecast`,disabled:!0},{label:`Sign out`,value:`sign-out`}],open:!1,overflow:`wrap`,variant:`default`,label:`Sections`,innerHTML:``},parameters:{confection:{tag:`cf-primary-navigation`}}},ct=[`Sample1`,`Sample2`,`Sample3`],H.parameters={...H.parameters,docs:{...H.parameters?.docs,source:{originalSource:`{
   "name": "Navigation that waits behind a menu button where there is little room",
   "args": {
     "collapsible": true,
@@ -1226,23 +1258,28 @@ The table of settings above lists every event it sends. The page [Events](?path=
       {
         "href": "#home",
         "label": "Home",
+        "icon": "home",
         "current": true
       },
       {
         "href": "#projects",
-        "label": "Projects"
+        "label": "Projects",
+        "icon": "folder"
       },
       {
         "href": "#reports",
-        "label": "Reports"
+        "label": "Reports",
+        "icon": "chart"
       },
       {
         "href": "#team",
-        "label": "Team"
+        "label": "Team",
+        "icon": "users"
       },
       {
         "href": "#help",
-        "label": "Help"
+        "label": "Help",
+        "icon": "help"
       }
     ],
     "open": false,
@@ -1351,6 +1388,14 @@ The table of settings above lists every event it sends. The page [Events](?path=
             "label": "Contact the support team"
           }
         ]
+      },
+      {
+        "label": "Forecast",
+        "disabled": true
+      },
+      {
+        "label": "Sign out",
+        "value": "sign-out"
       }
     ],
     "open": false,
@@ -1364,63 +1409,30 @@ The table of settings above lists every event it sends. The page [Events](?path=
       "tag": "cf-primary-navigation"
     }
   }
-}`,...W.parameters?.docs?.source}}}})))()}var ut=e({Sample1:()=>G,Sample2:()=>K,Sample3:()=>q,__namedExportsOrder:()=>en,default:()=>dt}),dt,G,K,q,en;function tn(){return(tn=t((()=>{o(),dt={render:f,id:`components-navigation-side-navigation`,title:`Components/Navigation/Side navigation: cf-side-navigation`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},collapsed:{control:`boolean`,name:`collapsed`,description:`Draws a rail of icons in place of the list of fixed width.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},items:{control:`object`,name:`items`,description:`The entries to show, as a list.`,table:{category:`Settings`,type:{summary:`SideNavigationItem[]`,detail:`export interface SideNavigationItem {
+}`,...W.parameters?.docs?.source}}}})))()}var ut=e({Sample1:()=>G,Sample2:()=>K,Sample3:()=>q,__namedExportsOrder:()=>en,default:()=>dt}),dt,G,K,q,en;function tn(){return(tn=t((()=>{o(),dt={render:f,id:`components-navigation-side-navigation`,title:`Components/Navigation/Side navigation: cf-side-navigation`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},collapsed:{control:`boolean`,name:`collapsed`,description:`Draws a rail of icons in place of the list of fixed width.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},items:{control:`object`,name:`items`,description:`The entries to show, as a list.`,table:{category:`Settings`,type:{summary:`Entry[]`,detail:`export interface Entry {
   readonly label: string;
+  /** The address that the entry leads to. An entry without one is a button, and the page listens for the choice. */
   readonly href?: string;
-  readonly current?: boolean;
   readonly icon?: IconName;
-  readonly children?: readonly SideNavigationItem[];
-}`},defaultValue:{summary:`[]`}}},label:{control:`text`,name:`label`,description:'The accessible name of the navigation. Without it, the text `section` of the language of the page: "Section" in English.',table:{category:`Settings`,type:{summary:`string`}}},open:{control:`boolean`,name:`open`,description:`Whether the list is open in the narrow range.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},sticky:{control:`boolean`,name:`sticky`,description:`Keeps the menu in view while the page scrolls, below a header that stays at the top.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},toggleLabel:{control:`text`,name:`toggleLabel`,description:'The text of the button that opens the list in the narrow range. Without it, the text `inThisSection` of the language of the page: "In this section" in English.',table:{category:`Settings`,type:{summary:`string`}}},"cf-side-navigation event cf-blur":{name:`cf-blur`,description:`After it loses the focus.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-side-navigation event cf-click":{name:`cf-click`,description:"When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.",control:!1,table:{category:`Events`,type:{summary:`HeldKeys`}}},"cf-side-navigation event cf-close":{name:`cf-close`,description:"When a group or the narrow list closes. `detail.label` is the label of the group.",control:!1,table:{category:`Events`,type:{summary:`{ label?: string | undefined; }`}}},"cf-side-navigation event cf-focus":{name:`cf-focus`,description:"After it gets the focus. The `cf-blur` of the component that had the focus comes first.",control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-side-navigation event cf-key-down":{name:`cf-key-down`,description:"When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-side-navigation event cf-key-up":{name:`cf-key-up`,description:"When a key comes up while it has the focus. `detail.key` is the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-side-navigation event cf-open":{name:`cf-open`,description:"When a group or the narrow list opens. `detail.label` is the label of the group.",control:!1,table:{category:`Events`,type:{summary:`{ label?: string | undefined; }`}}}},parameters:{docs:{description:{component:'The links for the pages of one section of an application. At the wide range it is a list of fixed width, or a rail of icons when `collapsed` is set. Below the wide range it is one button, "In this section", that opens the list. It responds to the width of the nearest container, so place it in a layout where that container spans the page.\n\n`<cf-side-navigation>`'}},confection:{title:`Side navigation`,guidance:`## When to use
-
-- A section of an application has more than 5 pages that users move between often.
-- The pages have a shallow grouping of 1 level, such as "Requests" with "Pending approval" and "Approved".
-- Use the collapsed rail in tools where users work in wide data views and know the sections by icon.
-
-## When not to use
-
-- The main sections of the application: use [\`primary-navigation\`](?path=/docs/components-navigation-primary-navigation--docs).
-- A section with 5 pages or fewer: use [\`tabs\`](?path=/docs/components-navigation-tabs--docs) or links in the page.
-- A hierarchy deeper than 2 levels: reorganize the content, or use [\`tree-view\`](?path=/docs/components-data-display-tree-view--docs).
-- Steps of a task: use [\`stepper\`](?path=/docs/components-navigation-stepper--docs).
-
-## Content rules
-
-1. Name each link with the page noun, such as "Pending approval". Use sentence case, at most 3 words, and no final period.
-2. Order links from most to least used. Put "Overview" first when the section has one.
-3. Give every top-level item an icon when the navigation can be collapsed. Do not use an icon for a child link.
-4. The button text is "In this section". The nav's accessible name names the section, such as "Projects section".
-
-5. Set \`sticky\` for a menu beside a long page: it stays in view, below a header that stays at the top, and scrolls by itself when it is longer than the window.
-
-## Accessibility
-
-- 1.4.3 Contrast (minimum): link text meets 4.5:1 on [\`color.background.surface\`](?path=/story/tokens-colors--all) and on [\`color.state.selected\`](?path=/story/tokens-colors--all).
-- 1.4.1 Use of color: the current link has a start bar and bold text.
-- 2.4.7 Focus visible: the focus ring is inside the link so that it is never clipped.
-- 2.4.8 Location: \`aria-current="page"\` marks the current link.
-- 2.5.8 Target size (minimum): links and chevron buttons are 40 px or taller.
-- 4.1.2 Name, role, value: the group button exposes \`aria-expanded\`. A rail link keeps its label as the accessible name and as the \`title\`.
-- 1.4.10 Reflow: the narrow form fits 320 CSS pixels.
-- ARIA pattern: Disclosure Navigation (WAI-ARIA Authoring Practices). Links are native \`a\` elements, and the rail does not hide the label from assistive technology.
-
-## Events
-
-Listen on the \`<cf-side-navigation>\` itself:
-
-\`\`\`js
-document.querySelector('cf-side-navigation').addEventListener('cf-close', (event) => console.log(event.detail));
-\`\`\`
-
-The table of settings above lists every event it sends. The page [Events](?path=/story/events--events) says what each event carries and where it goes.
-
-## Related items
-
-- [\`primary-navigation\`](?path=/docs/components-navigation-primary-navigation--docs): the main sections, above the section navigation.
-- [\`grid\`](?path=/docs/components-layout-primitives-grid--docs): puts the menu beside the content, with \`cf-grid--side-start cf-grid--side-fit\`.
-- [\`band\`](?path=/docs/components-layout-primitives-band--docs): the bar of the header, which stays at the top of the window with \`cf-band--sticky\`.
-- [\`tabs\`](?path=/docs/components-navigation-tabs--docs): switches views on one page.
-- [\`breadcrumb\`](?path=/docs/components-navigation-breadcrumb--docs): shows the path to the current page.
-- [\`tree-view\`](?path=/docs/components-data-display-tree-view--docs): for a hierarchy deeper than 2 levels.`,components:{"cf-side-navigation":{attributes:{collapsed:`collapsed`,label:`label`,open:`open`,sticky:`sticky`,toggleLabel:`toggle-label`},defaults:{collapsed:!1,items:[],open:!1,sticky:!1}}},events:[`cf-blur`,`cf-click`,`cf-close`,`cf-focus`,`cf-key-down`,`cf-key-up`,`cf-open`]}}},G={name:`Side navigation with a group`,args:{collapsed:!1,items:[{label:`Overview`,href:`#overview`,icon:`home`,current:!0},{label:`Projects`,icon:`folder`,children:[{label:`Active`,href:`#active`},{label:`Archived`,href:`#archived`}]},{label:`Reports`,href:`#reports`,icon:`chart`},{label:`Team`,href:`#team`,icon:`users`},{label:`Settings`,href:`#settings`,icon:`settings`}],open:!1,sticky:!1,label:`Workspace`,innerHTML:``},parameters:{confection:{tag:`cf-side-navigation`}}},K={name:`Collapsed to icons`,args:{collapsed:!0,items:[{label:`Overview`,href:`#overview`,icon:`home`,current:!0},{label:`Projects`,icon:`folder`,children:[{label:`Active`,href:`#active`},{label:`Archived`,href:`#archived`}]},{label:`Reports`,href:`#reports`,icon:`chart`},{label:`Team`,href:`#team`,icon:`users`},{label:`Settings`,href:`#settings`,icon:`settings`}],open:!1,sticky:!1,label:`Workspace`,innerHTML:``},parameters:{confection:{tag:`cf-side-navigation`}}},q={name:`Open with a current item inside the group`,args:{collapsed:!1,items:[{label:`Introduction`,href:`#introduction`},{label:`Setup`,children:[{label:`Install`,href:`#install`,current:!0},{label:`Configure`,href:`#configure`}]},{label:`FAQ`,href:`#faq`}],open:!0,sticky:!1,toggleLabel:`In this guide`,innerHTML:``},parameters:{confection:{tag:`cf-side-navigation`}}},en=[`Sample1`,`Sample2`,`Sample3`],G.parameters={...G.parameters,docs:{...G.parameters?.docs,source:{originalSource:`{
+  /** What the choice reports. Without it, the label. */
+  readonly value?: string;
+  /** The page that is open now. */
+  readonly current?: boolean;
+  readonly disabled?: boolean;
+  /** For an action that cannot be undone, such as a deletion. */
+  readonly warning?: boolean;
+  /** Draws a line above the entry. */
+  readonly divider?: boolean;
+  /** Words above the entry, which name the entries from this one to the next heading or line. */
+  readonly heading?: string;
+  /** The keys of an action, at the end of the entry. The page listens for them. */
+  readonly shortcut?: string;
+  /** An entry that a person checks: any number of the entries with a checkbox, or one of the entries with a radio between two headings or lines. */
+  readonly type?: 'checkbox' | 'radio';
+  readonly checked?: boolean;
+  /** The entries below this one. */
+  readonly children?: readonly Entry[];
+}`},defaultValue:{summary:`[]`}}},label:{control:`text`,name:`label`,description:'The accessible name of the navigation. Without it, the text `section` of the language of the page: "Section" in English.',table:{category:`Settings`,type:{summary:`string`}}},open:{control:`boolean`,name:`open`,description:`Whether the list is open in the narrow range.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},sticky:{control:`boolean`,name:`sticky`,description:`Keeps the menu in view while the page scrolls, below a header that stays at the top.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},toggleLabel:{control:`text`,name:`toggleLabel`,description:'The text of the button that opens the list in the narrow range. Without it, the text `inThisSection` of the language of the page: "In this section" in English.',table:{category:`Settings`,type:{summary:`string`}}},"cf-side-navigation event cf-blur":{name:`cf-blur`,description:`After it loses the focus.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-side-navigation event cf-click":{name:`cf-click`,description:"When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.",control:!1,table:{category:`Events`,type:{summary:`HeldKeys`}}},"cf-side-navigation event cf-close":{name:`cf-close`,description:"When a group or the narrow list closes. `detail.label` is the label of the group.",control:!1,table:{category:`Events`,type:{summary:`{ label?: string | undefined; }`}}},"cf-side-navigation event cf-focus":{name:`cf-focus`,description:"After it gets the focus. The `cf-blur` of the component that had the focus comes first.",control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-side-navigation event cf-key-down":{name:`cf-key-down`,description:"When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-side-navigation event cf-key-up":{name:`cf-key-up`,description:"When a key comes up while it has the focus. `detail.key` is the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-side-navigation event cf-open":{name:`cf-open`,description:"When a group or the narrow list opens. `detail.label` is the label of the group.",control:!1,table:{category:`Events`,type:{summary:`{ label?: string | undefined; }`}}},"cf-side-navigation event cf-select":{name:`cf-select`,description:"When the user chooses an entry. `detail.value` is its `value`, or its `label` when it has no value.",control:!1,table:{category:`Events`,type:{summary:`EntryChoice`}}}},parameters:{docs:{description:{component:'The entries of one section of an application, which stay on the page. They are the same entries as those of [`cf-dropdown-menu`](?path=/docs/components-navigation-dropdown-menu--docs): `{ label, href, value, icon, current, disabled, warning, divider, heading, children }`. An entry without `href` is a button, and [`cf-select`](?path=/docs/components-inputs-select--docs) reports the choice. At the wide range it is a list of fixed width, or a rail of icons when `collapsed` is set. Below the wide range it is one button, "In this section", that opens the list. It responds to the width of the nearest container, so place it in a layout where that container spans the page.\n\n`<cf-side-navigation>`'}},confection:{title:`Side navigation`,guidance:'## When to use\n\n- A section of an application has more than 5 pages that users move between often.\n- The pages have a shallow grouping of 1 level, such as "Requests" with "Pending approval" and "Approved".\n- Use the collapsed rail in tools where users work in wide data views and know the sections by icon.\n\n## When not to use\n\n- The main sections of the application: use [`primary-navigation`](?path=/docs/components-navigation-primary-navigation--docs).\n- A section with 5 pages or fewer: use [`tabs`](?path=/docs/components-navigation-tabs--docs) or links in the page.\n- A hierarchy deeper than 2 levels: reorganize the content, or use [`tree-view`](?path=/docs/components-data-display-tree-view--docs).\n- Steps of a task: use [`stepper`](?path=/docs/components-navigation-stepper--docs).\n\n## Content rules\n\n1. Name each link with the page noun, such as "Pending approval". Use sentence case, at most 3 words, and no final period.\n2. Order links from most to least used. Put "Overview" first when the section has one.\n3. Give every top-level item an icon when the navigation can be collapsed. Do not use an icon for a child link. In the rail a group shows only its icon, so give it a page of its own, or a link as its first child.\n4. The button text is "In this section". The nav\'s accessible name names the section, such as "Projects section".\n5. Set `sticky` for a menu beside a long page: it stays in view, below a header that stays at the top, and scrolls by itself when it is longer than the window.\n6. The entries are the ones that [`dropdown-menu`](?path=/docs/components-navigation-dropdown-menu--docs) takes, so one list can stand here on a wide page and open from a button on a narrow one. The guidance of [`dropdown-menu`](?path=/docs/components-navigation-dropdown-menu--docs) lists the fields. This navigation draws all of them but `shortcut`, `type` and `checked`.\n7. Use a [`heading`](?path=/docs/components-content-heading--docs) or a [`divider`](?path=/docs/components-content-divider--docs) to part more than 7 entries. An entry without `href` is an action: [`cf-select`](?path=/docs/components-inputs-select--docs) reports it.\n\n## Accessibility\n\n- 1.4.3 Contrast (minimum): link text meets 4.5:1 on [`color.background.surface`](?path=/story/tokens-colors--all) and on [`color.state.selected`](?path=/story/tokens-colors--all).\n- 1.4.1 Use of color: the current link has a start bar and bold text.\n- 2.4.7 Focus visible: the focus ring is inside the link so that it is never clipped.\n- 2.4.8 Location: `aria-current="page"` marks the current link.\n- 2.5.8 Target size (minimum): links and chevron buttons are 40 px or taller.\n- 4.1.2 Name, role, value: the group button exposes `aria-expanded`. A rail link keeps its label as the accessible name and as the `title`.\n- 1.4.10 Reflow: the narrow form fits 320 CSS pixels.\n- ARIA pattern: Disclosure Navigation (WAI-ARIA Authoring Practices). Links are native `a` elements, and the rail does not hide the label from assistive technology.\n\n## Events\n\nListen on the `<cf-side-navigation>` itself:\n\n```js\ndocument.querySelector(\'cf-side-navigation\').addEventListener(\'cf-close\', (event) => console.log(event.detail));\n```\n\nThe table of settings above lists every event it sends. The page [Events](?path=/story/events--events) says what each event carries and where it goes.\n\n## Related items\n\n- [`primary-navigation`](?path=/docs/components-navigation-primary-navigation--docs): the main sections, above the section navigation.\n- [`grid`](?path=/docs/components-layout-primitives-grid--docs): puts the menu beside the content, with `cf-grid--side-start cf-grid--side-fit`.\n- [`band`](?path=/docs/components-layout-primitives-band--docs): the bar of the header, which stays at the top of the window with `cf-band--sticky`.\n- [`dropdown-menu`](?path=/docs/components-navigation-dropdown-menu--docs): the same list of entries, behind a button.\n- [`tabs`](?path=/docs/components-navigation-tabs--docs): switches views on one page.\n- [`breadcrumb`](?path=/docs/components-navigation-breadcrumb--docs): shows the path to the current page.\n- [`tree-view`](?path=/docs/components-data-display-tree-view--docs): for a hierarchy deeper than 2 levels.',components:{"cf-side-navigation":{attributes:{collapsed:`collapsed`,label:`label`,open:`open`,sticky:`sticky`,toggleLabel:`toggle-label`},defaults:{collapsed:!1,items:[],open:!1,sticky:!1}}},events:[`cf-blur`,`cf-click`,`cf-close`,`cf-focus`,`cf-key-down`,`cf-key-up`,`cf-open`,`cf-select`]}}},G={name:`Side navigation with a group`,args:{collapsed:!1,items:[{label:`Overview`,href:`#overview`,icon:`home`},{label:`Projects`,icon:`folder`,children:[{label:`Active`,href:`#active`,current:!0},{label:`Archived`,href:`#archived`}]},{label:`Reports`,href:`#reports`,icon:`chart`},{label:`Team`,href:`#team`,icon:`users`},{label:`Settings`,href:`#settings`,icon:`settings`}],open:!1,sticky:!1,label:`Workspace`,innerHTML:``},parameters:{confection:{tag:`cf-side-navigation`}}},K={name:`Links and actions under headings`,args:{collapsed:!1,items:[{label:`Orders`,href:`#orders`,icon:`cart`,current:!0,heading:`Shop`},{label:`Returns`,href:`#returns`,icon:`refresh`},{label:`Forecast`,icon:`chart`,disabled:!0},{label:`Invite a person`,value:`invite`,icon:`person`,heading:`Team`,divider:!0},{label:`Export`,icon:`download`,children:[{label:`Orders`,value:`export-orders`},{label:`Customers`,value:`export-customers`}]},{label:`Close the shop`,value:`close`,icon:`trash`,warning:!0,divider:!0}],open:!0,sticky:!1,label:`Shop`,innerHTML:``},parameters:{confection:{tag:`cf-side-navigation`}}},q={name:`Collapsed to icons`,args:{collapsed:!0,items:[{label:`Overview`,href:`#overview`,icon:`home`},{label:`Projects`,icon:`folder`,children:[{label:`Active`,href:`#active`,current:!0},{label:`Archived`,href:`#archived`}]},{label:`Reports`,href:`#reports`,icon:`chart`},{label:`Team`,href:`#team`,icon:`users`},{label:`Settings`,href:`#settings`,icon:`settings`}],open:!1,sticky:!1,label:`Workspace`,innerHTML:``},parameters:{confection:{tag:`cf-side-navigation`}}},en=[`Sample1`,`Sample2`,`Sample3`],G.parameters={...G.parameters,docs:{...G.parameters?.docs,source:{originalSource:`{
   "name": "Side navigation with a group",
   "args": {
     "collapsed": false,
@@ -1428,8 +1440,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
       {
         "label": "Overview",
         "href": "#overview",
-        "icon": "home",
-        "current": true
+        "icon": "home"
       },
       {
         "label": "Projects",
@@ -1437,7 +1448,8 @@ The table of settings above lists every event it sends. The page [Events](?path=
         "children": [
           {
             "label": "Active",
-            "href": "#active"
+            "href": "#active",
+            "current": true
           },
           {
             "label": "Archived",
@@ -1472,6 +1484,67 @@ The table of settings above lists every event it sends. The page [Events](?path=
     }
   }
 }`,...G.parameters?.docs?.source}}},K.parameters={...K.parameters,docs:{...K.parameters?.docs,source:{originalSource:`{
+  "name": "Links and actions under headings",
+  "args": {
+    "collapsed": false,
+    "items": [
+      {
+        "label": "Orders",
+        "href": "#orders",
+        "icon": "cart",
+        "current": true,
+        "heading": "Shop"
+      },
+      {
+        "label": "Returns",
+        "href": "#returns",
+        "icon": "refresh"
+      },
+      {
+        "label": "Forecast",
+        "icon": "chart",
+        "disabled": true
+      },
+      {
+        "label": "Invite a person",
+        "value": "invite",
+        "icon": "person",
+        "heading": "Team",
+        "divider": true
+      },
+      {
+        "label": "Export",
+        "icon": "download",
+        "children": [
+          {
+            "label": "Orders",
+            "value": "export-orders"
+          },
+          {
+            "label": "Customers",
+            "value": "export-customers"
+          }
+        ]
+      },
+      {
+        "label": "Close the shop",
+        "value": "close",
+        "icon": "trash",
+        "warning": true,
+        "divider": true
+      }
+    ],
+    "open": true,
+    "sticky": false,
+    "label": "Shop",
+    "innerHTML": ""
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-side-navigation"
+    }
+  }
+}`,...K.parameters?.docs?.source}}},q.parameters={...q.parameters,docs:{...q.parameters?.docs,source:{originalSource:`{
   "name": "Collapsed to icons",
   "args": {
     "collapsed": true,
@@ -1479,8 +1552,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
       {
         "label": "Overview",
         "href": "#overview",
-        "icon": "home",
-        "current": true
+        "icon": "home"
       },
       {
         "label": "Projects",
@@ -1488,7 +1560,8 @@ The table of settings above lists every event it sends. The page [Events](?path=
         "children": [
           {
             "label": "Active",
-            "href": "#active"
+            "href": "#active",
+            "current": true
           },
           {
             "label": "Archived",
@@ -1515,44 +1588,6 @@ The table of settings above lists every event it sends. The page [Events](?path=
     "open": false,
     "sticky": false,
     "label": "Workspace",
-    "innerHTML": ""
-  },
-  "parameters": {
-    "confection": {
-      "tag": "cf-side-navigation"
-    }
-  }
-}`,...K.parameters?.docs?.source}}},q.parameters={...q.parameters,docs:{...q.parameters?.docs,source:{originalSource:`{
-  "name": "Open with a current item inside the group",
-  "args": {
-    "collapsed": false,
-    "items": [
-      {
-        "label": "Introduction",
-        "href": "#introduction"
-      },
-      {
-        "label": "Setup",
-        "children": [
-          {
-            "label": "Install",
-            "href": "#install",
-            "current": true
-          },
-          {
-            "label": "Configure",
-            "href": "#configure"
-          }
-        ]
-      },
-      {
-        "label": "FAQ",
-        "href": "#faq"
-      }
-    ],
-    "open": true,
-    "sticky": false,
-    "toggleLabel": "In this guide",
     "innerHTML": ""
   },
   "parameters": {
