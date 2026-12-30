@@ -4,7 +4,8 @@ An element is one whole part that a build delivers: a token group, a font family
 `ELEMENTS.md` says how elements are listed and tested.
 
 First decide whether it is an element at all ("What becomes a component" in `AGENTS.md`). A variation is a setting of the component it varies. An
-arrangement of components is an example: one file, `src/examples/<name>.example.ts`, with a title, a description and its samples.
+arrangement of components is an example: one file, `src/examples/<name>.example.ts`, with a title, a group, a description and its samples.
+The groups are `EXAMPLE_GROUPS` in `spec-support/sample.ts`; the menu of the component library shows the examples under them.
 `library-tests/examples.test.ts` fails when an example uses a tag or a class that the library does not have.
 
 1. Open an issue of type Feature, or take one, and make a branch for it.

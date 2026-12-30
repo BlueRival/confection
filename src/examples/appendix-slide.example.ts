@@ -3,6 +3,7 @@ import { slide } from './slide.ts';
 
 export const example: Example = {
   title: 'Appendix slide',
+  group: 'Slides',
   description:
     'Detail that somebody may ask for, after the last slide of the talk. It is a `slide-frame` with an eyebrow that says it is an appendix, and a compact `table` or a `key-value-list` of terms.',
   samples: [

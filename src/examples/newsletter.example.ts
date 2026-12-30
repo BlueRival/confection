@@ -2,6 +2,7 @@ import type { Example } from '../../spec-support/sample.ts';
 
 export const example: Example = {
   title: 'Newsletter',
+  group: 'Emails',
   description:
     'A newsletter on paper: a masthead, and articles that run from one column to the next. It is a `document-page` with a `heading` and a `divider` over `text-columns`.',
   samples: [

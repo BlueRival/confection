@@ -2,6 +2,7 @@ import type { Example } from '../../spec-support/sample.ts';
 
 export const example: Example = {
   title: 'Letter document',
+  group: 'Documents',
   description:
     'A letter with the sender, the address for a window envelope, a subject line and a signature. It is a `document-page` with a `cluster` for the logo and the sender, the `address-block`, `paragraph` text and the `signature-block`.',
   samples: [

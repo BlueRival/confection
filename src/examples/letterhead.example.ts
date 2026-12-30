@@ -19,6 +19,7 @@ const HEAD = `<header class="cf-stack">
 
 export const example: Example = {
   title: 'Letterhead',
+  group: 'Documents',
   description:
     'The top of the first page of a letter: the logo of the sender on the left, the name and address on the right, and a line under them. It is a `cluster` with an `address-block`, and a `divider`. Put your own logo in place of the drawing.',
   samples: [

@@ -2,6 +2,7 @@ import type { Example } from '../../spec-support/sample.ts';
 
 export const example: Example = {
   title: 'Status card',
+  group: 'Cards',
   description:
     'The health of one service: its state in a word, what that means for the people who use it, and when it was checked. It is a `card` with a `status`, a sentence and a `freshness-timestamp`, which warns when the check is old.',
   samples: [

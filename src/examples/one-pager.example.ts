@@ -2,6 +2,7 @@ import type { Example } from '../../spec-support/sample.ts';
 
 export const example: Example = {
   title: 'One-pager',
+  group: 'Documents',
   description:
     'A fact sheet on one page: what it is, who it is for, and how to use it. It is a `document-page` with `stat-block` figures, and a `grid` or a `stack` for the sections.',
   samples: [

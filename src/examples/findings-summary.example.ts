@@ -2,6 +2,7 @@ import type { Example } from '../../spec-support/sample.ts';
 
 export const example: Example = {
   title: 'Findings summary',
+  group: 'Documents',
   description:
     'Open findings by severity, with the total, the change and what is late. It is a `stat-block`, a `table` with a `severity-swatch` in each row, and a `callout` for the most urgent finding.',
   samples: [

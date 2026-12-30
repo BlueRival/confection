@@ -8,6 +8,7 @@ const DATA = [6, 9, 13, 18, 22, 29, 34, 38, 43, 47].map((value, index) => ({
 
 export const example: Example = {
   title: 'Chart slide',
+  group: 'Slides',
   description:
     'One chart under a title that states what it shows. It is a `slide-frame` with a chart, here a `bar-chart`, an `inset-text` that names the cause, and a `slide-source-line`.',
   samples: [

@@ -2,6 +2,7 @@ import type { Example } from '../../spec-support/sample.ts';
 
 export const example: Example = {
   title: 'Policy document',
+  group: 'Documents',
   description:
     'A policy with an owner, a review date and numbered clauses. It is a `document-page` with a `document-control-block`, and an `ordered-list` whose levels number the clauses.',
   samples: [

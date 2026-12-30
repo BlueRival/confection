@@ -2,6 +2,7 @@ import type { Example } from '../../spec-support/sample.ts';
 
 export const example: Example = {
   title: 'Memo document',
+  group: 'Documents',
   description:
     'An internal memo with To, From, Date and Subject. It is a `document-page` with a `key-value-list` for the first lines, a `divider`, and a `heading` for each section.',
   samples: [

@@ -27,6 +27,7 @@ const agenda = (id: string, page: number, current = 0): string => {
 
 export const example: Example = {
   title: 'Agenda slide',
+  group: 'Slides',
   description:
     'The parts of a talk in order, each with its time, and what the talk is for. It is a `slide-frame` with an `ordered-list` of `agenda-item` rows and an `inset-text` with the decision. Show it again between two parts with the current row marked.',
   samples: [

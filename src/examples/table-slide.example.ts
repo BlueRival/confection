@@ -3,6 +3,7 @@ import { slide } from './slide.ts';
 
 export const example: Example = {
   title: 'Table slide',
+  group: 'Slides',
   description:
     'Up to 6 rows that the audience has to read exactly, under a title that states what they show. It is a `slide-frame` with a `table`, whose cells can hold a state with its color, and an `inset-text` with what to do. The full table goes on an appendix slide.',
   samples: [

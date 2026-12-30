@@ -9,6 +9,7 @@ const ROWS = `
 
 export const example: Example = {
   title: 'Summary card',
+  group: 'Cards',
   description:
     'The few facts about one record that a person compares with the records beside it. It is a `card` with a `key-value-list`. With an address the whole card opens the record, and with `skeleton="cascade"` the card and its list hold their place while the facts load.',
   samples: [

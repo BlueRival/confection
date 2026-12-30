@@ -2,6 +2,7 @@ import type { Example } from '../../spec-support/sample.ts';
 
 export const example: Example = {
   title: 'Decision request',
+  group: 'Documents',
   description:
     'One decision that a named person makes by a date: the question, the facts, the options in a `table`, and the recommendation. It is a `card` with an `eyebrow-label`, a `heading` and a `key-value-list`.',
   samples: [

@@ -129,6 +129,11 @@ describe('the browser of the library', () => {
     expect(entries.filter(({ title }) => title.startsWith('Tokens/'))).toHaveLength(10);
   });
 
+  it('has every example in the menu under its group', () => {
+    const pages = entries.filter(({ type, title }) => type === 'docs' && title.startsWith('Examples/')).map(({ title }) => title);
+    expect(pages.toSorted()).toEqual(library.examples.map(({ group, title }) => `Examples/${group}/${title}`).toSorted());
+  });
+
   it('draws the first page, every page of tokens, and an item of each category with no fault', async () => {
     const places = new Map(
       entries.filter(({ type }) => type === 'story').map(({ id, title }) => [title.startsWith('Components/') ? title.split('/')[1] : title, id]),

@@ -5,6 +5,7 @@ const row = (label: string, value: string): string => `
 
 export const example: Example = {
   title: 'Contact card',
+  group: 'Cards',
   description:
     'How to reach a team: its mailbox, its phone number and the hours when someone answers. It is a `card` with a `key-value-list`, and the address and the number are links, so a tap writes a message or calls.',
   samples: [

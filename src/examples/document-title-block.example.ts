@@ -2,6 +2,7 @@ import type { Example } from '../../spec-support/sample.ts';
 
 export const example: Example = {
   title: 'Document title block',
+  group: 'Documents',
   description:
     'The title of a document with the office, a subtitle and the facts of the document. It is a `stack` with a brand `divider` at its top, an `eyebrow-label`, a `heading` and a `key-value-list`.',
   samples: [

@@ -32,6 +32,9 @@ The library achieves compatibility with as many valid, polished corporate brands
 
 ## What becomes a component
 
+- The library holds building blocks, and many examples of composing them. A complex thing is a component only when it looks and works the same in
+  almost every application, such as a chat session or a video player. What differs from product to product, such as a sign-in form, a header, a
+  footer, a navigation or a page, is an example.
 - A component hides some tedious, repeated detail from its user: behavior, state, accessibility, measuring, or a layout that is hard to get right. A
   wrapper around parts that its user still controls one by one is not a component.
 - An arrangement of components that is worth showing is an example, in `src/examples`. It adds no tag, no class and nothing to download.

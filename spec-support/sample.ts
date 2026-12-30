@@ -58,9 +58,29 @@ export const samplesSchema = z.array(sampleSchema).length(SAMPLES_OF_AN_ELEMENT)
 /** How the name of a file with an example ends. */
 export const EXAMPLE_END = '.example.ts';
 
+/** The groups of the examples, in the order of the menu, which is that of the alphabet. Every example is in one of them. */
+export const EXAMPLE_GROUPS = [
+  'Pages',
+  'Screens',
+  'Forms',
+  'Navigation',
+  'Actions',
+  'Cards',
+  'Charts',
+  'Diagrams',
+  'Documents',
+  'Slides',
+  'Emails',
+] as const;
+
 /** An example: a complete layout made of parts of the library, to copy. It is no part of the library itself, so it has no tag, no class and no styles. */
 export const exampleSchema = z
-  .object({ title: z.string().min(1), description: z.string().min(1), samples: z.array(sampleSchema).min(1).superRefine(checkIds).readonly() })
+  .object({
+    title: z.string().min(1),
+    group: z.enum(EXAMPLE_GROUPS),
+    description: z.string().min(1),
+    samples: z.array(sampleSchema).min(1).superRefine(checkIds).readonly(),
+  })
   .strict()
   .readonly();
 export type Example = z.infer<typeof exampleSchema>;

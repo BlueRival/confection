@@ -3,6 +3,7 @@ import { slide } from './slide.ts';
 
 export const example: Example = {
   title: 'Content slide',
+  group: 'Slides',
   description:
     'One message, and the few facts that support it. It is a `slide-frame` whose title states the message, with a lead line, an `unordered-list`, and an `inset-text` for what the audience should do.',
   samples: [

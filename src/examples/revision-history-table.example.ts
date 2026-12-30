@@ -2,6 +2,7 @@ import type { Example } from '../../spec-support/sample.ts';
 
 export const example: Example = {
   title: 'Revision history table',
+  group: 'Documents',
   description: 'The approved versions of a document, the newest first, with a `tag` on the current one. It is a `heading` and a `table`.',
   samples: [
     {

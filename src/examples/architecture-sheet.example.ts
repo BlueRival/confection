@@ -2,6 +2,7 @@ import type { Example } from '../../spec-support/sample.ts';
 
 export const example: Example = {
   title: 'Architecture sheet',
+  group: 'Documents',
   description:
     'A drawing of a system for a review, with everything a reader needs beside it. It is a `diagram-canvas` over a numbered list and a list of open points, closed by a `drawing-title-block`. The numbers in the list are the steps on the connectors.',
   samples: [

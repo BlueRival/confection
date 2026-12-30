@@ -42,7 +42,7 @@ export async function emailExample(): Promise<string> {
   const text = `// Written by \`npm run emails:write\` from src/email/templates and spec-support/email-messages.ts; do not edit.
 import type { Example } from '../../spec-support/sample.ts';
 
-export const example: Example = { title: 'Emails', description: ${JSON.stringify(DESCRIPTION)}, samples: [${list}] };
+export const example: Example = { title: 'Emails', group: 'Emails', description: ${JSON.stringify(DESCRIPTION)}, samples: [${list}] };
 `;
   const options = { ...JSON.parse(fs.readFileSync(path.join(ROOT, '.prettierrc.json'), 'utf8')), parser: 'typescript' };
   return format(text, options);

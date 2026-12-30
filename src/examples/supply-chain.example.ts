@@ -2,6 +2,7 @@ import type { Example } from '../../spec-support/sample.ts';
 
 export const example: Example = {
   title: 'Supply chain',
+  group: 'Diagrams',
   description:
     'Who delivers what to whom, and where it is stuck. It is a `diagram-canvas` with one `diagram-node` for each company. The connector with `state="broken"` shows a delivery that does not arrive. The companies are made up.',
   samples: [

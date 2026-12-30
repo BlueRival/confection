@@ -2,6 +2,7 @@ import type { Example } from '../../spec-support/sample.ts';
 
 export const example: Example = {
   title: 'Executive summary',
+  group: 'Documents',
   description:
     'The page of a report that a reader with one minute reads: the conclusion, the figures, the main points, and the decision that is asked. It is a `document-page` with a `heading`, `stat-block` figures and an `unordered-list`.',
   samples: [

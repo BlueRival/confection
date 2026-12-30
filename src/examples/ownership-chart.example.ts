@@ -2,6 +2,7 @@ import type { Example } from '../../spec-support/sample.ts';
 
 export const example: Example = {
   title: 'Ownership chart',
+  group: 'Diagrams',
   description:
     'Which company owns which, and how much of it. It is a `diagram-canvas` that runs down, with the share as the label of each `connector`. A dashed line is a part and a solid line the whole. The companies are made up.',
   samples: [
