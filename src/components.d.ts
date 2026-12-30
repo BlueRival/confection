@@ -785,22 +785,6 @@ export namespace Components {
         "size": Size;
     }
     /**
-     * A back link returns to the parent page. The text is "Back to" and the `parent` attribute, so the link names where
-     * it goes.
-     */
-    interface CfBackLink {
-        /**
-          * The address the link opens.
-          * @default '#'
-         */
-        "href": string;
-        /**
-          * The name of the parent page. The link text is "Back to" and this name.
-          * @default ''
-         */
-        "parent": string;
-    }
-    /**
      * Shows a count or a short word beside another element, such as 47 beside "Findings" or "Beta" beside the name of a feature.
      * A `count` is written with the number marks of the page, and one above `max` is cut to "99+". A screen reader hears the whole count, and what it
      * counts when `counts` says it.
@@ -5891,7 +5875,7 @@ export namespace Components {
     /**
      * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
      * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
-     * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
+     * An `arrow` adds an arrow after the text; `arrow="start"` puts it before the text and points it back, for the link to the parent page. Without `href`, the native `a` is not a link, so set `href` on every link.
      * A link to a `cf-section` of the page can say its number: `section-text="number"` writes "4.2" after the text of the link, and the number follows when
      * sections move.
      * With `variant="skip"` it is the link that takes a keyboard user past the header and the menu. It is hidden until the Tab key reaches it. Place it first
@@ -5900,10 +5884,9 @@ export namespace Components {
      */
     interface CfLink {
         /**
-          * Adds a trailing arrow.
-          * @default false
+          * Adds an arrow: `end`, or the setting with no value, after the text and pointing on; `start` before the text and pointing back, for a link to the parent page.
          */
-        "arrow": boolean;
+        "arrow"?: 'start' | 'end' | '';
         /**
           * Opens the address in a new tab, shows the external-site icon, and names that in hidden text.
           * @default false
@@ -11929,16 +11912,6 @@ declare global {
         new (): HTMLCfAvatarGroupElement;
     };
     /**
-     * A back link returns to the parent page. The text is "Back to" and the `parent` attribute, so the link names where
-     * it goes.
-     */
-    interface HTMLCfBackLinkElement extends Components.CfBackLink, HTMLStencilElement {
-    }
-    var HTMLCfBackLinkElement: {
-        prototype: HTMLCfBackLinkElement;
-        new (): HTMLCfBackLinkElement;
-    };
-    /**
      * Shows a count or a short word beside another element, such as 47 beside "Findings" or "Beta" beside the name of a feature.
      * A `count` is written with the number marks of the page, and one above `max` is cut to "99+". A screen reader hears the whole count, and what it
      * counts when `counts` says it.
@@ -13779,7 +13752,7 @@ declare global {
     /**
      * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
      * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
-     * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
+     * An `arrow` adds an arrow after the text; `arrow="start"` puts it before the text and points it back, for the link to the parent page. Without `href`, the native `a` is not a link, so set `href` on every link.
      * A link to a `cf-section` of the page can say its number: `section-text="number"` writes "4.2" after the text of the link, and the number follows when
      * sections move.
      * With `variant="skip"` it is the link that takes a keyboard user past the header and the menu. It is hidden until the Tab key reaches it. Place it first
@@ -15707,7 +15680,6 @@ declare global {
         "cf-aspect-ratio": HTMLCfAspectRatioElement;
         "cf-avatar": HTMLCfAvatarElement;
         "cf-avatar-group": HTMLCfAvatarGroupElement;
-        "cf-back-link": HTMLCfBackLinkElement;
         "cf-badge": HTMLCfBadgeElement;
         "cf-bar-chart": HTMLCfBarChartElement;
         "cf-block-quote": HTMLCfBlockQuoteElement;
@@ -16549,22 +16521,6 @@ declare namespace LocalJSX {
           * @default 'md'
          */
         "size"?: Size;
-    }
-    /**
-     * A back link returns to the parent page. The text is "Back to" and the `parent` attribute, so the link names where
-     * it goes.
-     */
-    interface CfBackLink {
-        /**
-          * The address the link opens.
-          * @default '#'
-         */
-        "href"?: string;
-        /**
-          * The name of the parent page. The link text is "Back to" and this name.
-          * @default ''
-         */
-        "parent"?: string;
     }
     /**
      * Shows a count or a short word beside another element, such as 47 beside "Findings" or "Beta" beside the name of a feature.
@@ -21768,7 +21724,7 @@ declare namespace LocalJSX {
     /**
      * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
      * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
-     * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
+     * An `arrow` adds an arrow after the text; `arrow="start"` puts it before the text and points it back, for the link to the parent page. Without `href`, the native `a` is not a link, so set `href` on every link.
      * A link to a `cf-section` of the page can say its number: `section-text="number"` writes "4.2" after the text of the link, and the number follows when
      * sections move.
      * With `variant="skip"` it is the link that takes a keyboard user past the header and the menu. It is hidden until the Tab key reaches it. Place it first
@@ -21777,10 +21733,9 @@ declare namespace LocalJSX {
      */
     interface CfLink {
         /**
-          * Adds a trailing arrow.
-          * @default false
+          * Adds an arrow: `end`, or the setting with no value, after the text and pointing on; `start` before the text and pointing back, for a link to the parent page.
          */
-        "arrow"?: boolean;
+        "arrow"?: 'start' | 'end' | '';
         /**
           * Opens the address in a new tab, shows the external-site icon, and names that in hidden text.
           * @default false
@@ -27396,10 +27351,6 @@ declare namespace LocalJSX {
         "size": Size;
         "label": string;
     }
-    interface CfBackLinkAttributes {
-        "parent": string;
-        "href": string;
-    }
     interface CfBadgeAttributes {
         "label": string;
         "count": number;
@@ -28348,7 +28299,7 @@ declare namespace LocalJSX {
         "href": string;
         "variant": 'default' | 'standalone' | 'subtle' | 'on-brand' | 'skip';
         "external": boolean;
-        "arrow": boolean;
+        "arrow": 'start' | 'end' | '';
         "sectionText": 'number' | 'heading' | 'both';
     }
     interface CfLinkListAttributes {
@@ -29386,7 +29337,6 @@ declare namespace LocalJSX {
         "cf-aspect-ratio": Omit<CfAspectRatio, keyof CfAspectRatioAttributes> & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes]?: CfAspectRatio[K] } & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes as `attr:${K}`]?: CfAspectRatioAttributes[K] } & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes as `prop:${K}`]?: CfAspectRatio[K] };
         "cf-avatar": Omit<CfAvatar, keyof CfAvatarAttributes> & { [K in keyof CfAvatar & keyof CfAvatarAttributes]?: CfAvatar[K] } & { [K in keyof CfAvatar & keyof CfAvatarAttributes as `attr:${K}`]?: CfAvatarAttributes[K] } & { [K in keyof CfAvatar & keyof CfAvatarAttributes as `prop:${K}`]?: CfAvatar[K] };
         "cf-avatar-group": Omit<CfAvatarGroup, keyof CfAvatarGroupAttributes> & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes]?: CfAvatarGroup[K] } & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes as `attr:${K}`]?: CfAvatarGroupAttributes[K] } & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes as `prop:${K}`]?: CfAvatarGroup[K] };
-        "cf-back-link": Omit<CfBackLink, keyof CfBackLinkAttributes> & { [K in keyof CfBackLink & keyof CfBackLinkAttributes]?: CfBackLink[K] } & { [K in keyof CfBackLink & keyof CfBackLinkAttributes as `attr:${K}`]?: CfBackLinkAttributes[K] } & { [K in keyof CfBackLink & keyof CfBackLinkAttributes as `prop:${K}`]?: CfBackLink[K] };
         "cf-badge": Omit<CfBadge, keyof CfBadgeAttributes> & { [K in keyof CfBadge & keyof CfBadgeAttributes]?: CfBadge[K] } & { [K in keyof CfBadge & keyof CfBadgeAttributes as `attr:${K}`]?: CfBadgeAttributes[K] } & { [K in keyof CfBadge & keyof CfBadgeAttributes as `prop:${K}`]?: CfBadge[K] };
         "cf-bar-chart": Omit<CfBarChart, keyof CfBarChartAttributes> & { [K in keyof CfBarChart & keyof CfBarChartAttributes]?: CfBarChart[K] } & { [K in keyof CfBarChart & keyof CfBarChartAttributes as `attr:${K}`]?: CfBarChartAttributes[K] } & { [K in keyof CfBarChart & keyof CfBarChartAttributes as `prop:${K}`]?: CfBarChart[K] };
         "cf-block-quote": Omit<CfBlockQuote, keyof CfBlockQuoteAttributes> & { [K in keyof CfBlockQuote & keyof CfBlockQuoteAttributes]?: CfBlockQuote[K] } & { [K in keyof CfBlockQuote & keyof CfBlockQuoteAttributes as `attr:${K}`]?: CfBlockQuoteAttributes[K] } & { [K in keyof CfBlockQuote & keyof CfBlockQuoteAttributes as `prop:${K}`]?: CfBlockQuote[K] };
@@ -29724,11 +29674,6 @@ declare module "@stencil/core" {
              * there are more people than `max`, the last circle holds the number of people who are not shown.
              */
             "cf-avatar-group": LocalJSX.IntrinsicElements["cf-avatar-group"] & JSXBase.HTMLAttributes<HTMLCfAvatarGroupElement>;
-            /**
-             * A back link returns to the parent page. The text is "Back to" and the `parent` attribute, so the link names where
-             * it goes.
-             */
-            "cf-back-link": LocalJSX.IntrinsicElements["cf-back-link"] & JSXBase.HTMLAttributes<HTMLCfBackLinkElement>;
             /**
              * Shows a count or a short word beside another element, such as 47 beside "Findings" or "Beta" beside the name of a feature.
              * A `count` is written with the number marks of the page, and one above `max` is cut to "99+". A screen reader hears the whole count, and what it
@@ -30509,7 +30454,7 @@ declare module "@stencil/core" {
             /**
              * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
              * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
-             * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
+             * An `arrow` adds an arrow after the text; `arrow="start"` puts it before the text and points it back, for the link to the parent page. Without `href`, the native `a` is not a link, so set `href` on every link.
              * A link to a `cf-section` of the page can say its number: `section-text="number"` writes "4.2" after the text of the link, and the number follows when
              * sections move.
              * With `variant="skip"` it is the link that takes a keyboard user past the header and the menu. It is hidden until the Tab key reaches it. Place it first

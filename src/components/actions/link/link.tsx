@@ -11,7 +11,7 @@ const VARIANTS = ['default', 'standalone', 'subtle', 'on-brand', 'skip'];
 /**
  * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
  * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
- * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
+ * An `arrow` adds an arrow after the text; `arrow="start"` puts it before the text and points it back, for the link to the parent page. Without `href`, the native `a` is not a link, so set `href` on every link.
  *
  * A link to a `cf-section` of the page can say its number: `section-text="number"` writes "4.2" after the text of the link, and the number follows when
  * sections move.
@@ -22,7 +22,7 @@ const VARIANTS = ['default', 'standalone', 'subtle', 'on-brand', 'skip'];
  *
  * @slot - The link text. It names the destination.
  * @part base - The native `a` element.
- * @part icon - The trailing arrow or external-site icon.
+ * @part icon - The arrow or the external-site icon.
  * @part section-text - The number, the heading, or both, of the section the link goes to.
  * @part hidden-text - The visually hidden text "(opens in a new tab)".
  */
@@ -46,8 +46,8 @@ export class CfLink {
   @Prop({ reflect: true }) variant: 'default' | 'standalone' | 'subtle' | 'on-brand' | 'skip' = 'default';
   /** Opens the address in a new tab, shows the external-site icon, and names that in hidden text. */
   @Prop({ reflect: true }) external = false;
-  /** Adds a trailing arrow. */
-  @Prop({ reflect: true }) arrow = false;
+  /** Adds an arrow: `end`, or the setting with no value, after the text and pointing on; `start` before the text and pointing back, for a link to the parent page. */
+  @Prop({ reflect: true }) arrow?: 'start' | 'end' | '';
   /** What a link to a section of the page says about it, after its own text: the number, the heading, or both. `href` holds the id of the section. */
   @Prop({ reflect: true }) sectionText?: 'number' | 'heading' | 'both';
 
@@ -86,11 +86,23 @@ export class CfLink {
     return <span part="section-text">{`${hasText ? ' ' : ''}${this.aboutSection}`}</span>;
   }
 
+  // Where the arrow stands. A framework may set the setting to false, which arrives as the word.
+  private get arrowSide(): 'start' | 'end' | null {
+    if (this.arrow === undefined || this.arrow === null || String(this.arrow) === 'false') {
+      return null;
+    }
+    return this.arrow === 'start' ? 'start' : 'end';
+  }
+
+  private leadingIcon() {
+    return this.arrowSide === 'start' && !this.external ? [<Icon name="arrow-left" class="cf-link__icon cf-link__icon--start" />, ICON_JOINER] : null;
+  }
+
   private trailingIcon() {
     if (this.external) {
       return [ICON_JOINER, <Icon name={NEW_TAB_ICON} class="cf-link__icon" />];
     }
-    return this.arrow ? [ICON_JOINER, <Icon name="arrow-right" class="cf-link__icon" />] : null;
+    return this.arrowSide === 'end' ? [ICON_JOINER, <Icon name="arrow-right" class="cf-link__icon" />] : null;
   }
 
   private readonly skip = (event: MouseEvent): void => skipTo(event, regionOf(this.href));
@@ -123,6 +135,7 @@ export class CfLink {
         target={this.external ? NEW_TAB_TARGET : undefined}
         rel={this.external ? NEW_TAB_REL : undefined}
       >
+        {this.leadingIcon()}
         <slot></slot>
         {this.sectionPart()}
         {this.trailingIcon()}

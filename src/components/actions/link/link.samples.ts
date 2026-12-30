@@ -1,13 +1,13 @@
 import type { Sample } from '../../../../spec-support/sample.ts';
 
 export const samples: readonly Sample[] = [
-  { name: 'Link in a line of text', tag: 'cf-link', settings: { href: '#cost-report' }, html: 'Read the October cost report' },
   {
-    name: 'Link to another site, on a line of its own',
+    name: 'Link back to the parent page, on a line of its own',
     tag: 'cf-link',
-    settings: { href: '#guide', external: true, variant: 'standalone' },
-    html: 'Open the security guide',
+    settings: { href: '#projects', arrow: 'start', variant: 'standalone' },
+    html: 'Back to Projects',
   },
+  { name: 'Link to another site, in a line of text', tag: 'cf-link', settings: { href: '#guide', external: true }, html: 'Read the security guide' },
   {
     name: 'Link past the menu, hidden until the Tab key reaches it',
     html: `<cf-link variant="skip" href="#content"></cf-link>

@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (301)
+## Components and layouts (300)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -260,7 +260,6 @@ each spec file.
 | media/media-player                           | [elements/components/media/media-player.md](elements/components/media/media-player.md)                                                     |
 | navigation/app-footer                        | [elements/components/navigation/app-footer.md](elements/components/navigation/app-footer.md)                                               |
 | navigation/app-header                        | [elements/components/navigation/app-header.md](elements/components/navigation/app-header.md)                                               |
-| navigation/back-link                         | [elements/components/navigation/back-link.md](elements/components/navigation/back-link.md)                                                 |
 | navigation/bottom-navigation                 | [elements/components/navigation/bottom-navigation.md](elements/components/navigation/bottom-navigation.md)                                 |
 | navigation/breadcrumb                        | [elements/components/navigation/breadcrumb.md](elements/components/navigation/breadcrumb.md)                                               |
 | navigation/command-palette                   | [elements/components/navigation/command-palette.md](elements/components/navigation/command-palette.md)                                     |

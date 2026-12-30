@@ -8,7 +8,7 @@
 - The pages are results of a search or rows of a list with a known total: use `pagination`.
 - The user completes a form step by step: use `multi-step-form` with Back and Continue buttons.
 - The pages are peers that can be read in any order: use `side-navigation` or `tabs`.
-- The only link is to the parent page: use `back-link`.
+- The only link is to the parent page: use `link` with `arrow="start"`.
 
 ## Content rules
 
@@ -31,6 +31,6 @@
 ## Related items
 
 - `pagination`: numbered pages of results.
-- `back-link`: the link to the parent page.
+- `link`: with `arrow="start"`, the link to the parent page.
 - `stepper`: shows the position in a flow of steps.
 - `side-navigation`: the complete list of pages in the guide.

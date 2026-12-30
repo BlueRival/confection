@@ -11,11 +11,29 @@
     line-height: var(--cf-type-label-lg-line-height);
   }
 
+  /* The button back to the map before: it reads as a link. */
   .cf-region-map__back {
+    min-block-size: var(--cf-size-control-md);
     padding: 0;
     border: 0;
+    border-radius: var(--cf-radius-control);
     background: none;
+    color: var(--cf-color-text-link);
+    font: inherit;
+    font-weight: var(--cf-font-weight-semibold);
+    text-decoration-line: underline;
+    text-decoration-thickness: 0.0625em;
     cursor: pointer;
+  }
+
+  .cf-region-map__back:hover {
+    color: var(--cf-color-text-link-hover);
+    text-decoration-thickness: 0.125em;
+  }
+
+  .cf-region-map__back:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: var(--cf-focus-ring-offset);
   }
 
   .cf-region-map__name,

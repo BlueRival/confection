@@ -73,12 +73,21 @@
     vertical-align: -0.05em;
   }
 
+  /* The arrow before the text, of a link back to the parent page. */
+  .cf-link__icon--start {
+    margin-inline: 0 0.25em;
+  }
+
   .cf-link--standalone .cf-link__icon {
-    margin-inline-start: 0;
+    margin-inline: 0;
   }
 
   .cf-link--standalone:hover .cf-link__icon {
     transform: translateX(var(--cf-space-025));
+  }
+
+  .cf-link--standalone:hover .cf-link__icon--start {
+    transform: translateX(calc(var(--cf-space-025) * -1));
   }
 
   .cf-link--standalone.cf-link--external:hover .cf-link__icon {
