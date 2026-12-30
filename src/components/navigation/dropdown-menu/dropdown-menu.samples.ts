@@ -7,7 +7,7 @@ const items: SampleValue[] = [
   {
     label: 'Export as',
     icon: 'download',
-    items: [
+    children: [
       { label: 'PDF', value: 'pdf' },
       { label: 'Word', value: 'word' },
     ],

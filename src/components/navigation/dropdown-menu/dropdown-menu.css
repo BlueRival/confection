@@ -145,6 +145,12 @@
     background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-pressed) * 100%), transparent);
   }
 
+  /* The page that is open now. */
+  .cf-dropdown-menu__item[aria-current="page"] {
+    background: var(--cf-color-state-selected);
+    font-weight: var(--cf-font-weight-bold);
+  }
+
   .cf-dropdown-menu__item--warning {
     color: var(--cf-color-text-error);
   }

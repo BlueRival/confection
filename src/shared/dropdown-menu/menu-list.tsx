@@ -1,9 +1,9 @@
 // The list of items of a menu that opens on its own, from a button or at the pointer: its keys, its focus, its submenus, and what a choice does. The menu
 // bar has keys of its own, because there Left and Right also move along the bar.
-import { h } from '@stencil/core';
-import type { DropdownMenuEntry, DropdownMenuItem, MenuChoice } from './dropdown-menu.types';
+import type { Entry, EntryChoice } from '../entry.types';
 import { choiceOf, itemsAfter } from './menu-choice';
-import { MENU_ITEMS, isLink, itemClasses, itemContent, itemRole, menuItems } from './menu-item';
+import { MENU_ITEMS, itemClasses, itemContent, itemRole, menuItems } from './menu-item';
+import { entryControl } from '../entry-control';
 import { menuTyping, movedIndex, typesLetter } from './menu-keys';
 import type { MoveTarget } from './menu-keys';
 import { REST_MS, opensSubmenu, placeSubmenu, submenuItem } from './submenu';
@@ -21,13 +21,13 @@ export const NO_SUBMENU: OpenSubmenu = { index: CLOSED, side: 'after', up: false
 /** The element that shows the list. It draws the list again when one of these settings changes. */
 export interface MenuOwner {
   readonly host: HTMLElement;
-  items: DropdownMenuItem[];
+  items: Entry[];
   _submenu: OpenSubmenu;
 }
 
 export interface MenuActions {
   readonly close: (restoreFocus: boolean) => void;
-  readonly chosen: (choice: MenuChoice) => void;
+  readonly chosen: (choice: EntryChoice) => void;
 }
 
 /** The item that has the focus, and the items of the same list. `index` is -1 when no item has the focus. */
@@ -117,8 +117,8 @@ export class MenuList {
     });
   }
 
-  private renderEntry(item: DropdownMenuEntry, id: string, enter?: (event: PointerEvent) => void) {
-    const common = {
+  private renderEntry(item: Entry, id: string, enter?: (event: PointerEvent) => void) {
+    const control = {
       id,
       part: 'item',
       ...itemRole(item),
@@ -127,18 +127,10 @@ export class MenuList {
       onPointerEnter: enter,
       onClick: (event: MouseEvent) => this.choose(event, item),
     };
-    return isLink(item) ? (
-      <a {...common} href={item.href}>
-        {itemContent(item)}
-      </a>
-    ) : (
-      <button {...common} type="button">
-        {itemContent(item)}
-      </button>
-    );
+    return entryControl(item, control, itemContent(item));
   }
 
-  private choose(event: Event, item: DropdownMenuEntry): void {
+  private choose(event: Event, item: Entry): void {
     if (item.disabled) {
       event.preventDefault();
       return;

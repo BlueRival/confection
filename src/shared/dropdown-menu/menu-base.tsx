@@ -3,7 +3,7 @@
 import { Event, Prop, State, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../defaults';
-import type { DropdownMenuItem, MenuChoice } from './dropdown-menu.types';
+import type { Entry, EntryChoice } from '../entry.types';
 import { MenuList, NO_SUBMENU } from './menu-list';
 import type { OpenSubmenu } from './menu-list';
 import { placementWatch } from '../placement-watch';
@@ -17,7 +17,7 @@ import { CfInteractive } from '../interactive';
 let nextId = 0;
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
-const DEFAULTS = { items: [] as DropdownMenuItem[] };
+const DEFAULTS = { items: [] as Entry[] };
 
 export abstract class CfMenuBase extends CfInteractive {
   /** The text of the button that opens the menu. Without it, the text `actions` of the language of the page: "Actions" in English. */
@@ -25,13 +25,13 @@ export abstract class CfMenuBase extends CfInteractive {
   /** Whether the menu is open. */
   @Prop({ reflect: true, mutable: true }) open = false;
   /** The entries to show, as a list. */
-  @Prop({ mutable: true }) items: DropdownMenuItem[] = [];
+  @Prop({ mutable: true }) items: Entry[] = [];
 
   @State() _above = false;
   @State() _end = false;
   @State() _submenu: OpenSubmenu = NO_SUBMENU;
   /** When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. `detail.checked` says whether an item with a `type` is now checked. */
-  @Event({ eventName: 'cf-select', bubbles: true, composed: true, cancelable: false }) cfSelect!: EventEmitter<MenuChoice>;
+  @Event({ eventName: 'cf-select', bubbles: true, composed: true, cancelable: false }) cfSelect!: EventEmitter<EntryChoice>;
 
   protected readonly uid = `cf-dropdown-menu-${++nextId}`;
   protected readonly list = new MenuList(this, { close: (restoreFocus) => this.close(restoreFocus), chosen: (choice) => this.cfSelect.emit(choice) });

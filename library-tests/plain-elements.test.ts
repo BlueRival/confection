@@ -56,11 +56,11 @@ describe.each(ENGINE_NAMES)('plain elements in %s', (engine) => {
 
   it('answer the arrow keys in a menubar', async () => {
     await page.locator(MENUBAR).evaluate((menubar) => {
-      const items = [{ label: 'Open', value: 'open' }];
+      const children = [{ label: 'Open', value: 'open' }];
       Object.assign(menubar, {
-        menus: [
-          { label: 'File', items },
-          { label: 'Edit', items },
+        items: [
+          { label: 'File', children },
+          { label: 'Edit', children },
         ],
       });
     });

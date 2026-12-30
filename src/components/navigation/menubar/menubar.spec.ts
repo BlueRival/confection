@@ -13,25 +13,25 @@ import { samples } from './menubar.samples.ts';
 const MENUS = [
   {
     label: 'File',
-    items: [
+    children: [
       { label: 'New', value: 'new' },
-      { label: 'Export as', items: [{ label: 'PDF', value: 'pdf' }, { label: 'Word' }] },
+      { label: 'Export as', children: [{ label: 'PDF', value: 'pdf' }, { label: 'Word' }] },
       { label: 'Delete', disabled: true },
     ],
   },
-  { label: 'Edit', items: [{ label: 'Undo' }, { label: 'Find' }] },
+  { label: 'Edit', children: [{ label: 'Undo' }, { label: 'Find' }] },
   {
     label: 'Help',
-    items: [
+    children: [
       { label: 'Guide', href: '#guide' },
-      { label: 'Share', disabled: true, items: [{ label: 'Mail' }] },
+      { label: 'Share', disabled: true, children: [{ label: 'Mail' }] },
     ],
   },
 ];
 
 // A bar, and what a person sees and does: the entry that has the focus, the names of the open menus, and a key pressed where the focus is.
 async function bar() {
-  const host = await mountElement('cf-menubar', { menus: MENUS, label: 'Document' }, '');
+  const host = await mountElement('cf-menubar', { items: MENUS, label: 'Document' }, '');
   const active = (): HTMLElement => {
     const found = host.shadowRoot?.activeElement;
     if (!(found instanceof HTMLElement)) {
@@ -164,13 +164,13 @@ describe('menubar', () => {
     const menus = [
       {
         label: 'View',
-        items: [
+        children: [
           { label: 'Ruler', value: 'ruler', type: 'checkbox' },
-          { label: 'Zoom', items: zoom },
+          { label: 'Zoom', children: zoom },
         ],
       },
     ];
-    const host = await mountElement('cf-menubar', { menus }, '');
+    const host = await mountElement('cf-menubar', { items: menus }, '');
     const chosen = heard(host, 'cf-select');
     const checked = (): string[] => textsOf(host, '[aria-checked="true"]');
     await click(inside(host, '#name-0'));
@@ -219,7 +219,7 @@ describe('menubar', () => {
   });
 
   it('ignores a key that no entry of the bar has the focus for', async () => {
-    const host = await mountElement('cf-menubar', { menus: MENUS, label: 'Document' }, '');
+    const host = await mountElement('cf-menubar', { items: MENUS, label: 'Document' }, '');
     const event = await press(inside(host, '[role="menubar"]'), 'ArrowDown');
     expect([event.defaultPrevented, textsOf(host, '[aria-expanded="true"]')]).toEqual([false, []]);
   });

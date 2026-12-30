@@ -5,7 +5,7 @@ import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { MenuList, NO_SUBMENU } from '../../../shared/dropdown-menu/menu-list';
 import type { OpenSubmenu } from '../../../shared/dropdown-menu/menu-list';
-import type { DropdownMenuItem, MenuChoice } from '../../../shared/dropdown-menu/dropdown-menu.types';
+import type { Entry, EntryChoice } from '../../../shared/entry.types';
 import { textOf } from '../../../shared/language/language';
 import { targetOf } from '../../../shared/event-target';
 import { watchPresses } from '../../../shared/outside-press';
@@ -15,7 +15,7 @@ import { pageRoomOf, showOnPage } from '../../../shared/page-popup';
 let nextId = 0;
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
-const DEFAULTS = { items: [] as DropdownMenuItem[] };
+const DEFAULTS = { items: [] as Entry[] };
 
 // The DOM Element type, because the name Element is the Stencil decorator in this file.
 type DomElement = NonNullable<ReturnType<Document['elementFromPoint']>>;
@@ -24,7 +24,7 @@ type DomElement = NonNullable<ReturnType<Document['elementFromPoint']>>;
  * A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every action must also be available from a
  * visible control.
  *
- * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a
+ * Each entry of `items` is `{ label, value, icon, href, current, warning, disabled, divider, heading, shortcut, type, checked, children }`. An item with `children` opens a
  * submenu. Mark the rows or items that open the menu with a `data-context` attribute: its value comes back in `detail.context`.
  *
  * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
@@ -54,7 +54,7 @@ export class CfContextMenu {
   @Element() host!: HTMLElement;
 
   /** The entries to show, as a list. */
-  @Prop({ mutable: true }) items: DropdownMenuItem[] = [];
+  @Prop({ mutable: true }) items: Entry[] = [];
   /** The accessible name of the menu. Without it, the text `actions` of the language of the page: "Actions" in English. */
   @Prop() label?: string;
   /** Whether the menu is open. */
@@ -63,7 +63,7 @@ export class CfContextMenu {
   /** Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target. */
   @Event({ eventName: 'cf-open', bubbles: true, composed: true, cancelable: true }) cfOpen!: EventEmitter<{ context: string }>;
   /** The user chose an item. `detail.value` is the item's value and `detail.context` is the context. */
-  @Event({ eventName: 'cf-select', bubbles: true, composed: true, cancelable: false }) cfSelect!: EventEmitter<MenuChoice & { context: string }>;
+  @Event({ eventName: 'cf-select', bubbles: true, composed: true, cancelable: false }) cfSelect!: EventEmitter<EntryChoice & { context: string }>;
 
   private readonly uid = `cf-context-menu-${++nextId}`;
   private origin: DomElement | null = null;
