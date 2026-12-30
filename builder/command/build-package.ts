@@ -3,6 +3,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { buildLibrary } from '../build-library.ts';
 import { readConfig } from '../config/read-config.ts';
+import { checkBuilt } from '../custom/check-built-library.ts';
+import { readComponents } from '../custom/read-components.ts';
+import { readSourceNames } from '../custom/source-names.ts';
+import { writeComponents } from '../custom/write-components.ts';
 import { finishLibrary } from '../finish-library.ts';
 import { removeInside, removeWhole } from '../pipeline/remove-tree.ts';
 import { compileComponents, compileWrappers } from './compile-library.ts';
@@ -41,6 +45,9 @@ export interface BuiltPackage {
 /** Builds the package and gives what it built. */
 export async function buildPackage({ confection, application }: Places, request: BuildRequest): Promise<BuiltPackage> {
   const { config, references } = readConfig(request.config, application);
+  const roots = config.components.map((folder) => path.resolve(references, folder));
+  const names = readSourceNames(path.join(confection, 'src'), config.prefix);
+  const components = await readComponents(roots, { prefix: config.prefix, names, application });
   const out = path.resolve(application, request.out);
   const name = packageName(request.name ?? path.basename(out));
   const previous = previousLibrary(out);
@@ -53,8 +60,10 @@ export async function buildPackage({ confection, application }: Places, request:
   });
   const work = makeWorkFolder({ confection, packageJson, angularCompiler, isPart: request.isPart ?? (() => true) });
   try {
+    writeComponents(work, components, config.prefix);
     const report = await buildLibrary(work, config, references);
     await compileComponents(confection, work);
+    checkBuilt(work, components, { prefix: config.prefix, application });
     await finishLibrary(work);
     await compileWrappers(confection, work, angularCompiler);
     for (const file of NOT_DELIVERED) {

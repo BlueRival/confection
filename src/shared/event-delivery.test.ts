@@ -97,6 +97,14 @@ describe('the end of an event', () => {
     expect(endOf(content, 'x-change')).toBe(bar);
   });
 
+  it('is the drawing of a component that stops events, for the parts that it draws', () => {
+    const [contact, button] = [component('contact', true), component('button')];
+    const root = contact.attachShadow({ mode: 'open' });
+    root.append(button);
+    document.body.append(contact);
+    expect(endOf(button, 'x-click')).toBe(root);
+  });
+
   it('does not end another event of the same name that is sent on the way', () => {
     const [shell, button] = [component('shell'), component('button')];
     nest(shell, button);

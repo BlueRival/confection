@@ -1,0 +1,14 @@
+<div class="cf-stack">
+  <h2 class="cf-section-heading">{heading}</h2>
+  <slot name="thanks" if="sent"></slot>
+  <cf-form if="!sent" on-cf-submit="send">
+    <form novalidate class="cf-stack">
+      <slot></slot>
+      <cf-text-input name="name" label="Name" autocomplete="name"></cf-text-input>
+      <cf-text-input name="email" label="Email address" type="email" required></cf-text-input>
+      <cf-radio-group if="topics.length" name="topic" label="Topic" options="{topics}"></cf-radio-group>
+      <cf-textarea name="question" label="Question" required></cf-textarea>
+      <div class="actions"><cf-button type="submit">Send</cf-button></div>
+    </form>
+  </cf-form>
+</div>

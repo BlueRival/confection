@@ -52,8 +52,12 @@ function drawnIn(host: Element): ReadonlySet<Node> {
   return roots;
 }
 
+const stopsEvents = (one: Node): boolean => Reflect.get(one, STOPS_EVENTS) === true;
+
+// The events of the parts that a component draws end inside it when it stops events, so it is heard with its own events alone. An event of what the page put
+// between its tags ends at the component itself, where the page can hear it.
 const stops = (one: Node, name: string, drawn: ReadonlySet<Node>): boolean =>
-  one instanceof ShadowRoot ? drawn.has(one) && speaksFor(one, name) : Reflect.get(one, STOPS_EVENTS) === true;
+  one instanceof ShadowRoot ? drawn.has(one) && (stopsEvents(one.host) || speaksFor(one, name)) : stopsEvents(one);
 
 /** Where an event of this component ends: at the first component around it that stops events or speaks for it, or at the outermost one. */
 export function endOf(host: Element, name: string): Node {

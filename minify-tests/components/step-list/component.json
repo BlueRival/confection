@@ -1,0 +1,18 @@
+{
+  "description": "Steps in their order, each with a place for what belongs to it.",
+  "settings": { "steps": { "type": "list", "default": [], "description": "The steps, each `{ name, title }`." } },
+  "slots": { "": "Words above the steps." },
+  "events": { "choose": "When a step is chosen. The detail holds the step." },
+  "samples": [
+    {
+      "name": "Two steps",
+      "settings": {
+        "steps": [
+          { "name": "plan", "title": "Plan" },
+          { "name": "build", "title": "Build" }
+        ]
+      },
+      "html": "<p slot=\"plan\">Write down what done looks like.</p><p slot=\"build\">Start with the test.</p>"
+    }
+  ]
+}

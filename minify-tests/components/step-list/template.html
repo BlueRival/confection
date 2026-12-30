@@ -1,0 +1,7 @@
+<slot></slot>
+<ol class="cf-stack">
+  <li each="step in steps">
+    <cf-button variant="tertiary" on-cf-click="choose">{step.title} ({step.name})</cf-button>
+    <slot name="{step.name}"></slot>
+  </li>
+</ol>

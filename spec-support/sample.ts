@@ -65,7 +65,10 @@ function checkIds(samples: readonly Sample[], context: z.RefinementCtx): void {
   }
 }
 
-/** The samples of one element, as its file gives them. A page shows them together, so no two elements in them have the same id. */
+/** The samples of any item of a built library. A page shows them together, so no two elements in them have the same id. */
+export const itemSamplesSchema = z.array(sampleSchema).min(1).superRefine(checkIds).readonly();
+
+/** The samples of one element of the library, as its file gives them. */
 export const samplesSchema = z.array(sampleSchema).length(SAMPLES_OF_AN_ELEMENT).superRefine(checkIds).readonly();
 
 /** How the name of a file with an example ends. */

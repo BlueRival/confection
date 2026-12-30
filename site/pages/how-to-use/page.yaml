@@ -15,6 +15,7 @@ hero:
     - id: existing
     - id: many
     - id: change
+    - id: own
     - id: questions
     - id: next
 scripts: [target-choice.js]
