@@ -15,7 +15,6 @@ import '../candlestick-chart/candlestick-chart.tsx';
 import '../combo-chart/combo-chart.tsx';
 import '../line-chart/line-chart.tsx';
 import '../scatter-plot/scatter-plot.tsx';
-import '../throughput-chart/throughput-chart.tsx';
 import '../waterfall-chart/waterfall-chart.tsx';
 import { samples } from './chart-annotation.samples.ts';
 

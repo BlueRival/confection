@@ -8,7 +8,7 @@
 
 Set `annotations` to a list. Each note has a `text`, and it names its mark in one of three ways.
 
-- By category, `{ label, text }`: `bar-chart`, `candlestick-chart`, `combo-chart`, `throughput-chart`, `waterfall-chart`.
+- By category, `{ label, text }`: `bar-chart`, `candlestick-chart`, `combo-chart`, `waterfall-chart`.
 - By date, `{ date, text }`: `area-chart`, `line-chart`.
 - By point, `{ id, text }`: `bubble-chart`, `scatter-plot`.
 

@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (299)
+## Components and layouts (298)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -178,7 +178,6 @@ each spec file.
 | data-visualization/scatter-plot              | [elements/components/data-visualization/scatter-plot.md](elements/components/data-visualization/scatter-plot.md)                           |
 | data-visualization/sparkline                 | [elements/components/data-visualization/sparkline.md](elements/components/data-visualization/sparkline.md)                                 |
 | data-visualization/status-strip              | [elements/components/data-visualization/status-strip.md](elements/components/data-visualization/status-strip.md)                           |
-| data-visualization/throughput-chart          | [elements/components/data-visualization/throughput-chart.md](elements/components/data-visualization/throughput-chart.md)                   |
 | data-visualization/treemap                   | [elements/components/data-visualization/treemap.md](elements/components/data-visualization/treemap.md)                                     |
 | data-visualization/waterfall-chart           | [elements/components/data-visualization/waterfall-chart.md](elements/components/data-visualization/waterfall-chart.md)                     |
 | diagram/connector                            | [elements/components/diagram/connector.md](elements/components/diagram/connector.md)                                                       |

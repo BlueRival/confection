@@ -10453,82 +10453,6 @@ export namespace Components {
         "value": '' | ThemeChoice;
     }
     /**
-     * A chart that shows the items completed in each week as columns, with a rolling average line on the same scale.
-     * `data` is [{ label, value }], one row for each week, in date order. A label of the form `2026-09-07` is read as the
-     * first day of the week and shown as "Sep 7" on the axis and "Week of September 7, 2026" in the tooltip and table.
-     * `averageWeeks` is the number of weeks in the average. The average starts at the week that has that many weeks of data.
-     * @fires cf-point-focus - When a week becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
-     */
-    interface CfThroughputChart {
-        /**
-          * Notes to place on the chart, each at a data point.
-          * @default []
-         */
-        "annotations": CategoryNote[];
-        /**
-          * How many weeks the rolling average covers.
-          * @default 4
-         */
-        "averageWeeks": number;
-        /**
-          * The name of the category column in the table of the data. Without it, the text `period` of the language of the page: "Period" in English.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data": ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable": boolean;
-        /**
-          * The name of the item column in the table of the data. Without it, the text `itemsCompleted` of the language of the page: "Items completed" in English.
-         */
-        "itemLabel"?: string;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The series to draw, each with its name and values.
-          * @default []
-         */
-        "series": BarLineSeries[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary": string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
-    }
-    /**
      * A text field for a time of day, with a list of times every 15, 30, or 60 minutes. The user types a time such as
      * "9:30 a.m." or picks one from the list. The element has no time zone unless it is given one: `zone` is the short label shown in the
      * field, such as "UTC", and `zone-name` is the long name, such as "Central European Time". The hint says that all times are in the zone
@@ -11561,10 +11485,6 @@ export interface CfTaskListCustomEvent<T> extends CustomEvent<T> {
 export interface CfThemeToggleCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfThemeToggleElement;
-}
-export interface CfThroughputChartCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfThroughputChartElement;
 }
 export interface CfTimePickerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -15348,34 +15268,6 @@ declare global {
         prototype: HTMLCfThemeToggleElement;
         new (): HTMLCfThemeToggleElement;
     };
-    interface HTMLCfThroughputChartElementEventMap {
-        "cf-point-focus": {
-    index: number;
-    label: string | undefined;
-    values: Readonly<Record<string, number | null | undefined>> | undefined;
-  };
-    }
-    /**
-     * A chart that shows the items completed in each week as columns, with a rolling average line on the same scale.
-     * `data` is [{ label, value }], one row for each week, in date order. A label of the form `2026-09-07` is read as the
-     * first day of the week and shown as "Sep 7" on the axis and "Week of September 7, 2026" in the tooltip and table.
-     * `averageWeeks` is the number of weeks in the average. The average starts at the week that has that many weeks of data.
-     * @fires cf-point-focus - When a week becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
-     */
-    interface HTMLCfThroughputChartElement extends Components.CfThroughputChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfThroughputChartElementEventMap>(type: K, listener: (this: HTMLCfThroughputChartElement, ev: CfThroughputChartCustomEvent<HTMLCfThroughputChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfThroughputChartElementEventMap>(type: K, listener: (this: HTMLCfThroughputChartElement, ev: CfThroughputChartCustomEvent<HTMLCfThroughputChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfThroughputChartElement: {
-        prototype: HTMLCfThroughputChartElement;
-        new (): HTMLCfThroughputChartElement;
-    };
     interface HTMLCfTimePickerElementEventMap {
         "cf-filter-error": {
     text: string;
@@ -15844,7 +15736,6 @@ declare global {
         "cf-text-input": HTMLCfTextInputElement;
         "cf-textarea": HTMLCfTextareaElement;
         "cf-theme-toggle": HTMLCfThemeToggleElement;
-        "cf-throughput-chart": HTMLCfThroughputChartElement;
         "cf-time-picker": HTMLCfTimePickerElement;
         "cf-time-range-picker": HTMLCfTimeRangePickerElement;
         "cf-timeline": HTMLCfTimelineElement;
@@ -26381,86 +26272,6 @@ declare namespace LocalJSX {
         "value"?: '' | ThemeChoice;
     }
     /**
-     * A chart that shows the items completed in each week as columns, with a rolling average line on the same scale.
-     * `data` is [{ label, value }], one row for each week, in date order. A label of the form `2026-09-07` is read as the
-     * first day of the week and shown as "Sep 7" on the axis and "Week of September 7, 2026" in the tooltip and table.
-     * `averageWeeks` is the number of weeks in the average. The average starts at the week that has that many weeks of data.
-     * @fires cf-point-focus - When a week becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
-     */
-    interface CfThroughputChart {
-        /**
-          * Notes to place on the chart, each at a data point.
-          * @default []
-         */
-        "annotations"?: CategoryNote[];
-        /**
-          * How many weeks the rolling average covers.
-          * @default 4
-         */
-        "averageWeeks"?: number;
-        /**
-          * The name of the category column in the table of the data. Without it, the text `period` of the language of the page: "Period" in English.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data"?: ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable"?: boolean;
-        /**
-          * The name of the item column in the table of the data. Without it, the text `itemsCompleted` of the language of the page: "Items completed" in English.
-         */
-        "itemLabel"?: string;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
-         */
-        "onCf-point-focus"?: (event: CfThroughputChartCustomEvent<{
-    index: number;
-    label: string | undefined;
-    values: Readonly<Record<string, number | null | undefined>> | undefined;
-  }>) => void;
-        /**
-          * The series to draw, each with its name and values.
-          * @default []
-         */
-        "series"?: BarLineSeries[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary"?: string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
-    }
-    /**
      * A text field for a time of day, with a list of times every 15, 30, or 60 minutes. The user types a time such as
      * "9:30 a.m." or picks one from the list. The element has no time zone unless it is given one: `zone` is the short label shown in the
      * field, such as "UTC", and `zone-name` is the long name, such as "Central European Time". The hint says that all times are in the zone
@@ -29111,18 +28922,6 @@ declare namespace LocalJSX {
         "compact": boolean;
         "storageKey": string;
     }
-    interface CfThroughputChartAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "summary": string;
-        "format": NumberFormat;
-        "unit": string;
-        "size": Size;
-        "hideTable": boolean;
-        "categoryLabel": string;
-        "averageWeeks": number;
-        "itemLabel": string;
-    }
     interface CfTimePickerAttributes {
         "label": string;
         "hint": string;
@@ -29469,7 +29268,6 @@ declare namespace LocalJSX {
         "cf-text-input": Omit<CfTextInput, keyof CfTextInputAttributes> & { [K in keyof CfTextInput & keyof CfTextInputAttributes]?: CfTextInput[K] } & { [K in keyof CfTextInput & keyof CfTextInputAttributes as `attr:${K}`]?: CfTextInputAttributes[K] } & { [K in keyof CfTextInput & keyof CfTextInputAttributes as `prop:${K}`]?: CfTextInput[K] };
         "cf-textarea": Omit<CfTextarea, keyof CfTextareaAttributes> & { [K in keyof CfTextarea & keyof CfTextareaAttributes]?: CfTextarea[K] } & { [K in keyof CfTextarea & keyof CfTextareaAttributes as `attr:${K}`]?: CfTextareaAttributes[K] } & { [K in keyof CfTextarea & keyof CfTextareaAttributes as `prop:${K}`]?: CfTextarea[K] };
         "cf-theme-toggle": Omit<CfThemeToggle, keyof CfThemeToggleAttributes> & { [K in keyof CfThemeToggle & keyof CfThemeToggleAttributes]?: CfThemeToggle[K] } & { [K in keyof CfThemeToggle & keyof CfThemeToggleAttributes as `attr:${K}`]?: CfThemeToggleAttributes[K] } & { [K in keyof CfThemeToggle & keyof CfThemeToggleAttributes as `prop:${K}`]?: CfThemeToggle[K] };
-        "cf-throughput-chart": Omit<CfThroughputChart, keyof CfThroughputChartAttributes> & { [K in keyof CfThroughputChart & keyof CfThroughputChartAttributes]?: CfThroughputChart[K] } & { [K in keyof CfThroughputChart & keyof CfThroughputChartAttributes as `attr:${K}`]?: CfThroughputChartAttributes[K] } & { [K in keyof CfThroughputChart & keyof CfThroughputChartAttributes as `prop:${K}`]?: CfThroughputChart[K] };
         "cf-time-picker": Omit<CfTimePicker, keyof CfTimePickerAttributes> & { [K in keyof CfTimePicker & keyof CfTimePickerAttributes]?: CfTimePicker[K] } & { [K in keyof CfTimePicker & keyof CfTimePickerAttributes as `attr:${K}`]?: CfTimePickerAttributes[K] } & { [K in keyof CfTimePicker & keyof CfTimePickerAttributes as `prop:${K}`]?: CfTimePicker[K] };
         "cf-time-range-picker": Omit<CfTimeRangePicker, keyof CfTimeRangePickerAttributes> & { [K in keyof CfTimeRangePicker & keyof CfTimeRangePickerAttributes]?: CfTimeRangePicker[K] } & { [K in keyof CfTimeRangePicker & keyof CfTimeRangePickerAttributes as `attr:${K}`]?: CfTimeRangePickerAttributes[K] } & { [K in keyof CfTimeRangePicker & keyof CfTimeRangePickerAttributes as `prop:${K}`]?: CfTimeRangePicker[K] };
         "cf-timeline": Omit<CfTimeline, keyof CfTimelineAttributes> & { [K in keyof CfTimeline & keyof CfTimelineAttributes]?: CfTimeline[K] } & { [K in keyof CfTimeline & keyof CfTimelineAttributes as `attr:${K}`]?: CfTimelineAttributes[K] } & { [K in keyof CfTimeline & keyof CfTimelineAttributes as `prop:${K}`]?: CfTimeline[K] };
@@ -31081,14 +30879,6 @@ declare module "@stencil/core" {
              * `light` or `dark`, the theme in effect.
              */
             "cf-theme-toggle": LocalJSX.IntrinsicElements["cf-theme-toggle"] & JSXBase.HTMLAttributes<HTMLCfThemeToggleElement>;
-            /**
-             * A chart that shows the items completed in each week as columns, with a rolling average line on the same scale.
-             * `data` is [{ label, value }], one row for each week, in date order. A label of the form `2026-09-07` is read as the
-             * first day of the week and shown as "Sep 7" on the axis and "Week of September 7, 2026" in the tooltip and table.
-             * `averageWeeks` is the number of weeks in the average. The average starts at the week that has that many weeks of data.
-             * @fires cf-point-focus - When a week becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
-             */
-            "cf-throughput-chart": LocalJSX.IntrinsicElements["cf-throughput-chart"] & JSXBase.HTMLAttributes<HTMLCfThroughputChartElement>;
             /**
              * A text field for a time of day, with a list of times every 15, 30, or 60 minutes. The user types a time such as
              * "9:30 a.m." or picks one from the list. The element has no time zone unless it is given one: `zone` is the short label shown in the
