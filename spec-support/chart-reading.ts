@@ -70,12 +70,20 @@ function checkInterface(samples: readonly Sample[], plot: string): void {
   });
 }
 
-/** Four tests: the interface of every chart, the first sample of a chart is read with the keyboard, and with a pointer, and every sample is drawn with unusual data. */
+/** Five tests: the interface of every chart, the first sample of a chart is read with the keyboard, and with a pointer, and every sample is drawn with unusual data. */
 export function checkReading(
   samples: readonly Sample[],
   { plot = '[part="plot"]', atEnd = 'starts again', keepsPlaces = false }: Reading = {},
 ): void {
   checkInterface(samples, plot);
+
+  it('draws the first line of each text where the text is placed', async () => {
+    for (const sample of samples) {
+      const host = await mountSample(sample);
+      // A `dy` on the first line replaces the `dy` of the text around it, which then stands too high.
+      expect(allInside(host, 'text[dy] > tspan[dy="0"]:first-child')).toEqual([]);
+    }
+  });
 
   it('reads its values with the arrow keys, and shows none after Escape or when the value is gone', async () => {
     const [sample] = samples;

@@ -6,7 +6,8 @@ import type { GanttPeriod, GanttStatus, GanttTask } from './gantt-chart.types';
 import type { Lane, LaneBar, LaneBlock, LaneItem, LaneLayout, LanePeriods, LaneRows, LaneWords } from './gantt-chart.lanes.types';
 export const FONT = 13;
 export const HEADER = 64;
-const BAR = 56;
+// The height of a bar: a name of two lines, a status under it, and room above and below.
+const BAR = 62;
 export const PAD = 8;
 const COMPACT = 560;
 const COMPACT_ROW = 56;

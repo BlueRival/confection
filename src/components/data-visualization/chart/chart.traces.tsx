@@ -95,7 +95,7 @@ export const endMarks = (ends: readonly TraceEnd[]): VNode[] => [
         {texts.length === 1
           ? texts[0]
           : texts.map((line, n) => (
-              <tspan x={labelX} dy={n ? NAME_LINE : 0}>
+              <tspan x={labelX} dy={n ? NAME_LINE : undefined}>
                 {line}
               </tspan>
             ))}
