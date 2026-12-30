@@ -43,4 +43,3 @@
 - `proportion-bar`: the same split as one bar.
 - `treemap`: a whole with 20 or more parts.
 - `legend`: names the parts.
-- `chart-tooltip`: the part every chart shares.

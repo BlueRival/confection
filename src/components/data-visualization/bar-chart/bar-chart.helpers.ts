@@ -1,4 +1,5 @@
 // What a bar chart draws, worked out from its data: the categories with the pieces of their bars, the plot, and the values that show.
+import type { ChartNote } from '../../../shared/chart-notes';
 import { barFrame } from '../../../shared/bar-chart/bar-chart.helpers';
 import { GLYPH, bandScale, formatValue, linearScale, tickFormat, wrapLabel } from '../../../shared/chart.helpers';
 import type { ChartRow } from '../../../shared/chart.helpers';
@@ -15,7 +16,7 @@ import {
   valueBox,
 } from '../../../shared/chart-parts/chart-parts';
 import type { AxisNames } from '../../../shared/chart-parts/chart-parts.axis';
-import { nth } from '../../../shared/chart-parts/chart-parts.labels';
+import { areDays, nth } from '../../../shared/chart-parts/chart-parts.labels';
 import type { Box } from '../../../shared/label-boxes';
 import { dateText } from '../../../shared/language/formats';
 import type { Audience } from '../../../shared/language/reader';
@@ -37,10 +38,8 @@ export const REFERENCE_ROW = 18;
 // Up to this many bars all show their value. With more of them, the highest shows its own.
 const FEW_BARS = 6;
 
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
-
 /** Whether every category is a day, written as 2026-10-01. The names of days are in an order, so an axis with little room may leave some out. */
-export const areDates = (groups: readonly { id: string }[]): boolean => groups.length > 0 && groups.every(({ id }) => ISO_DATE.test(id));
+export const areDates = (groups: readonly { id: string }[]): boolean => areDays(groups.map(({ id }) => id));
 
 /** Each series keeps the color it names, or takes the slot of its position. */
 export const partsOf = (series: readonly BarSeries[]): BarPart[] =>
@@ -256,8 +255,8 @@ export const referenceText = (drawing: BarDrawing, { label, value }: { label: st
   `${label}, ${valueText(drawing, value)}`;
 
 /** Where a note takes hold of a category: in the bar of its series, or else in the one that reaches furthest. Null when the category has no bar. */
-export function noteHold(drawing: BarDrawing, note: { label: string; series?: string }): { group: number; piece: BarPiece } | null {
-  const group = drawing.groups.findIndex(({ id }) => id === note.label);
+export function noteHold(drawing: BarDrawing, note: ChartNote): { group: number; piece: BarPiece } | null {
+  const group = drawing.groups.findIndex(({ id }) => id === note.at);
   const pieces = drawing.groups[group]?.pieces ?? [];
   const piece = pieces.find(({ key }) => key === note.series) ?? pieces.toSorted((a, b) => b.to - a.to)[0];
   return piece ? { group, piece } : null;

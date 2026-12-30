@@ -1,11 +1,11 @@
-import { Component, Element, Event, Fragment, Prop, h } from '@stencil/core';
-import type { EventEmitter, VNode } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h } from '@stencil/core';
+import type { VNode } from '@stencil/core';
 import { CfChart } from '../../../shared/chart';
 import { bandScale, formatValue } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
 import { SIDE_GAP, shareText, sideColumns, sideName, sideValue } from '../../../shared/chart-parts/chart-parts';
 import { ROW, SMALLEST_BAR, TOP, funnelStages } from './funnel-chart.helpers';
-import type { FunnelPlot, FunnelPointFocus, FunnelStage } from './funnel-chart.types';
+import type { FunnelPlot, FunnelStage } from './funnel-chart.types';
 import { textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
 
@@ -27,8 +27,8 @@ const shareCell = (stage: FunnelStage, i: number, part: 'ofFirst' | 'ofBefore'):
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
     'funnel-chart.css',
     '../../../shared/skeleton-shape.css',
@@ -45,8 +45,6 @@ export class CfFunnelChart extends CfChart {
   @Prop() categoryLabel?: string;
   /** The name of the column of values in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
   @Prop() valueLabel?: string;
-  /** When a stage becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<FunnelPointFocus>;
 
   protected override kind: TextKey = 'funnelChart';
 
@@ -113,14 +111,6 @@ export class CfFunnelChart extends CfChart {
         {shares ? <span class="cf-chart-tooltip__label">{shares}</span> : null}
       </div>
     );
-  }
-
-  override componentDidRender(): void {
-    super.componentDidRender();
-    const stage = this.activeChanged() ? this.stages[this.active] : undefined;
-    if (stage) {
-      this.cfPointFocus.emit({ index: this.active, label: stage.label, value: stage.value });
-    }
   }
 
   private measure(w: number): FunnelPlot {

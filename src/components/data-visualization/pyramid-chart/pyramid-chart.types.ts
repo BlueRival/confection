@@ -34,10 +34,3 @@ export interface PyramidPlot {
   readonly rows: readonly number[];
   readonly text: (v: number | null) => string;
 }
-
-/** The detail of the event that tells which level is read: its number, its name, and its value (null when it has none). */
-export interface PyramidPointFocus {
-  readonly index: number;
-  readonly label: string;
-  readonly value: number | null;
-}

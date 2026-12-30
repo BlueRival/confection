@@ -2,6 +2,7 @@
 // styles of the page around them. Decided here, without a file.
 import type { LibraryDescription } from '../../boundaries/library-description.ts';
 import { componentStories, exampleStories } from './component-stories.ts';
+import { chartStories } from './chart-story.ts';
 import { eventStory } from './event-story.ts';
 import { linkerOf } from './item-links.ts';
 import { literal } from './story-file.ts';
@@ -41,6 +42,7 @@ export function storyFiles(library: LibraryDescription): readonly StoryFile[] {
     welcome(library),
     eventStory(library),
     ...tokenStories(library),
+    ...chartStories(library),
     ...pages,
     ...library.examples.map((example) => exampleStories(example, surroundings)),
   ];
@@ -263,6 +265,14 @@ export const pageStyles = (prefix: string): string => `${windowStyles(prefix)}.s
   block-size: 2rem;
   inline-size: 4rem;
   border: 1px solid var(--${prefix}-color-border-default);
+}
+.browser-page .browser-choices {
+  margin-block-end: 1.5rem;
+  max-inline-size: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  align-items: center;
 }
 .browser-specimen {
   margin-block-end: 1.5rem;

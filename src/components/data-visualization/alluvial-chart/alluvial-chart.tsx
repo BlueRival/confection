@@ -1,7 +1,7 @@
 // Draws an alluvial chart, also known as a Sankey diagram. The places come from alluvial-chart.helpers.ts, and the keyboard, the tooltip and the table from
 // the base class of the charts.
-import { Component, Element, Event, Fragment, Prop, h } from '@stencil/core';
-import type { EventEmitter, VNode } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h } from '@stencil/core';
+import type { VNode } from '@stencil/core';
 import { CfChartFrame } from '../../../shared/chart-frame';
 import { colorClass, formatValue } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
@@ -51,8 +51,8 @@ const colorOf = ({ slot }: AlluvialNode): string => `cf-alluvial-chart__mark--${
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
     'alluvial-chart.css',
     '../../../shared/skeleton-shape.css',
@@ -69,14 +69,6 @@ export class CfAlluvialChart extends CfChartFrame {
   @Prop() stages: string[] = [];
   /** The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
   @Prop() valueLabel?: string;
-  /** When a flow becomes the active reading, by pointer or keyboard. detail: { index, from, to, value, share }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
-    index: number;
-    from: string;
-    to: string;
-    value: number;
-    share: number;
-  }>;
 
   protected override kind: TextKey = 'alluvialChart';
 
@@ -116,7 +108,7 @@ export class CfAlluvialChart extends CfChartFrame {
   }
 
   protected override get points(): ChartPoint[] {
-    return this.layout.bands.map((band) => ({ label: this.flowText(band), value: band.value }));
+    return this.layout.bands.map((band) => ({ label: this.flowText(band), at: band.from.name, key: band.to.name, value: band.value }));
   }
 
   protected override get tableColumns(): string[] {
@@ -164,14 +156,6 @@ export class CfAlluvialChart extends CfChartFrame {
         `cf-alluvial-chart: the flow from ${flow} leads back to an earlier stage, which this chart cannot draw. Give each flow a stage.`,
         this.host,
       );
-    }
-  }
-
-  override componentDidRender(): void {
-    super.componentDidRender();
-    const band = this.activeChanged() ? this.layout.bands[this.active] : undefined;
-    if (band) {
-      this.cfPointFocus.emit({ index: this.active, from: band.from.name, to: band.to.name, value: band.value, share: this.share(band) });
     }
   }
 

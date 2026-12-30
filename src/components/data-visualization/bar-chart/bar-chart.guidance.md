@@ -46,5 +46,4 @@
 - `combo-chart`: bars with a line over them.
 - `mini-bars`: tiny bars beside a number, with no axes.
 - `line-chart`: a trend over dates.
-- `chart-axis`, `chart-tooltip`, `reference-line`, `chart-annotation`: the parts every chart shares.
 - `legend`: names the series.

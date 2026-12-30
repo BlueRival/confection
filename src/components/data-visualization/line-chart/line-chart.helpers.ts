@@ -1,5 +1,5 @@
 import type { ChartRow } from '../../../shared/chart.helpers';
-import type { DateNote } from '../../../shared/chart-notes';
+import type { ChartNote } from '../../../shared/chart-notes';
 import type { LineSeries } from '../../../shared/line-chart/line-chart.types';
 
 // The most series that one chart draws before `layout: 'auto'` gives each series a small chart of its own.
@@ -17,5 +17,5 @@ export function sharedRange(
 }
 
 // The notes of the small chart of series `index`. A note that names no series belongs to the first one, as in a chart of all series.
-export const notesOf = (notes: readonly DateNote[], series: readonly LineSeries[], index: number): DateNote[] =>
+export const notesOf = (notes: readonly ChartNote[], series: readonly LineSeries[], index: number): ChartNote[] =>
   notes.filter((note) => (note.series ?? series[0]?.key) === series[index]?.key);

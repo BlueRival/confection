@@ -1,18 +1,18 @@
-import { Component, Element, Event, Fragment, Prop, h } from '@stencil/core';
-import type { EventEmitter, VNode } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h } from '@stencil/core';
+import type { VNode } from '@stencil/core';
 import { CfChart } from '../../../shared/chart';
 import { GLYPH, bandScale, formatValue, linearScale, tickFormat, wrapLabel } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
 import { fitTicks } from '../../../shared/chart-parts/chart-parts';
 import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { AXIS_BAND, FONT, LABEL_CHARS, NAME_SHARE, ROW, SMALLEST_BAR, TOP, VALUE_GAP, rangeRows } from './range-bar-chart.helpers';
-import type { RangeBarPlot, RangePointFocus, RangeRow } from './range-bar-chart.types';
+import type { RangeBarPlot, RangeRow } from './range-bar-chart.types';
 import { textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
 
 /**
  * A chart that shows a low and a high value for each category, as a bar that runs from one to the other. `data` is
- * [{ label, from, to }]. A row without both values has no bar and reads "No data".
+ * [{ label, values: { low, high } }]. A row without both values has no bar and reads "No data".
  *
  * @part figure - The figure that holds the plot, the summary, and the data table.
  * @part plot - The focusable plot area.
@@ -25,8 +25,8 @@ import type { TextKey } from '../../../shared/language/english';
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
     'range-bar-chart.css',
     '../../../shared/skeleton-shape.css',
@@ -45,8 +45,6 @@ export class CfRangeBarChart extends CfChart {
   @Prop() lowLabel?: string;
   /** The name of the column of high values in the table of the data. Without it, the text `high` of the language of the page: "High" in English. */
   @Prop() highLabel?: string;
-  /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, from, to }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<RangePointFocus>;
 
   protected override kind: TextKey = 'rangeBarChart';
 
@@ -57,7 +55,7 @@ export class CfRangeBarChart extends CfChart {
     return 'unitRange';
   }
   protected override get points(): ChartPoint[] {
-    return this.rows.map(({ label, range }) => ({ label, value: range?.[1] ?? null }));
+    return this.rows.map(({ label, range }) => ({ label, values: { low: range?.[0] ?? null, high: range?.[1] ?? null } }));
   }
   protected override get tableColumns(): string[] {
     return [
@@ -82,14 +80,6 @@ export class CfRangeBarChart extends CfChart {
     }
     const value = row.range ? row.range.map((end) => formatValue(end, this.fmt)).join(' to ') : formatValue(null);
     return { value, label: row.label };
-  }
-
-  override componentDidRender(): void {
-    super.componentDidRender();
-    const row = this.activeChanged() ? this.rows[this.active] : undefined;
-    if (row) {
-      this.cfPointFocus.emit({ index: this.active, label: row.label, from: row.range?.[0] ?? null, to: row.range?.[1] ?? null });
-    }
   }
 
   private measure(w: number): RangeBarPlot {

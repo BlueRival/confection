@@ -232,9 +232,13 @@ function checkNames(component: Component, seen: readonly Shown[], exceptions: Ex
   });
 }
 
+// Every chart has these, also one with no axis or no legend to leave out, and the tooltip shows only while a value is read: checkReading tests them.
+const OF_EVERY_CHART: readonly string[] = ['hideTooltip', 'hideLegend', 'hideAxes'];
+
 // The settings with a value that changes nothing in the first sample of the component.
 function checkSettings(component: Component, resultOf: (name: string) => SettingResult, exceptions: Exceptions): void {
-  const names = component.props.map((setting) => setting.name);
+  const isChart = component.events.some(({ event }) => event === 'cf-point-focus');
+  const names = component.props.map((setting) => setting.name).filter((name) => !isChart || !OF_EVERY_CHART.includes(name));
   const changesNothing = names.filter((name) => resultOf(name).after.some((one) => one.text === resultOf(name).before.text));
   expect({ changesNothing: changesNothing.toSorted() }).toEqual({ changesNothing: declaredOnly(exceptions.settings, names) });
 }

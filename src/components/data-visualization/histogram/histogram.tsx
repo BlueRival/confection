@@ -1,7 +1,6 @@
 // Implements components/histogram/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, and histogram classes inside its shadow root.
-import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
-import type { EventEmitter } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfChartFrame } from '../../../shared/chart-frame';
 import { niceTicks, linearScale, tickFormat, formatValue, barPath, GLYPH } from '../../../shared/chart.helpers';
@@ -46,8 +45,8 @@ interface Plot {
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
     'histogram.css',
     '../../../shared/skeleton-shape.css',
@@ -75,14 +74,6 @@ export class CfHistogram extends CfChartFrame {
   /** The name of the range column in the table of the data. Without it, the text `range` of the language of the page: "Range" in English. */
   @Prop() rangeLabel?: string;
 
-  /** When a bin becomes the active reading, by pointer or keyboard. detail: { index, from, to, count }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
-    index: number;
-    from: number;
-    to: number;
-    count: number;
-  }>;
-
   protected override kind: TextKey = 'histogram';
 
   // The bins from the data.
@@ -108,14 +99,6 @@ export class CfHistogram extends CfChartFrame {
   protected override reading(i: number = this.active): ChartReading | null {
     const p = this.points[i];
     return p ? { value: formatValue(p.value), label: `${this.countLabel ?? textOf(this.host, 'count')}, ${p.label}` } : null;
-  }
-
-  override componentDidRender(): void {
-    super.componentDidRender();
-    const p = this.activeChanged() ? this.points[this.active] : undefined;
-    if (p) {
-      this.cfPointFocus.emit({ index: this.active, from: p.from, to: p.to, count: p.value });
-    }
   }
 
   private edgeText(v: number): string {

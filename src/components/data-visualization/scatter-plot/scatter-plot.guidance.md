@@ -34,8 +34,6 @@
 ## Related items
 
 - `bubble-chart`: the same plot with a third value that sets the mark size.
-- `reference-line`, `chart-annotation`: the parts it reuses.
 - `legend`: with `interactive`, the legend that switches groups.
 - `empty-state`: the display when there is no data.
-- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
-- `chart-with-table-fallback`: the rules for the summary and the data table.
+- `legend`: the key that it draws.

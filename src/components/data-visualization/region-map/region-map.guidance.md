@@ -51,5 +51,4 @@ Parts of a country that lie far from the rest, such as Alaska and Hawaii, stand 
 ## Related items
 
 - `bar-chart`: ranking places.
-- `chart-with-table-fallback`: the rules for the summary and the data table.
-- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
+- `legend`: the key that it draws.

@@ -24,7 +24,7 @@ describe('alluvial-chart', () => {
     const host = await mountSample(plans ?? { name: '', html: '' });
     const { texts, told } = await readKeys(host, ['ArrowRight', 'End']);
     expect(texts).toEqual(['Free (January) to Free (February), 77.3% of Free: 3,100', 'Team (February) to Team (March), 96.4% of Team: 1,080']);
-    expect(told[1]).toMatchObject({ index: 14, from: 'Team', to: 'Team', value: 1080 });
+    expect(told[1]).toMatchObject({ index: 14, label: 'Team', series: 'Team', value: 1080 });
   });
 
   it('has every flow in the table, with its share', async () => {

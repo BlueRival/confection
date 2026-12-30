@@ -47,7 +47,7 @@ export const example: Example = {
         categoryLabel: 'Week of',
         series: series(4),
         data: rows(14, 4),
-        annotations: [{ label: 'Sep 7', series: 'closed', text: 'Labor Day week' }],
+        annotations: [{ at: 'Sep 7', series: 'closed', text: 'Labor Day week' }],
         summary: 'The team closed 17 tickets in the week of October 26, its highest week.',
       },
       html: '',

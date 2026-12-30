@@ -3,8 +3,3 @@ export interface RadialBarPoint {
   readonly label: string;
   readonly value: number | null;
 }
-
-/** The detail of `cf-point-focus`. */
-export interface RadialBarPointFocus extends RadialBarPoint {
-  readonly index: number;
-}

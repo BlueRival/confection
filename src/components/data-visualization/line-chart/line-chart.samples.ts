@@ -8,7 +8,7 @@ const STOREFRONT = make(2230, 6, 0);
 const BOOKING = make(1830, 4, 5);
 const RECORDS = make(1620, 9, 9);
 const THREE = Array.from({ length: 30 }, (_, i) => ({
-  date: day(i + 1),
+  label: day(i + 1),
   values: { storefront: STOREFRONT.at(i) ?? 0, booking: BOOKING.at(i) ?? 0, records: RECORDS.at(i) ?? 0 },
 }));
 const TEAMS = [
@@ -20,7 +20,7 @@ const TEAMS = [
   { key: 'archive', label: 'Archive', start: 6, rise: 2.9 },
 ];
 const PATCHED = Array.from({ length: 30 }, (_, i) => ({
-  date: day(i + 1),
+  label: day(i + 1),
   values: Object.fromEntries(
     TEAMS.map(({ key, start, rise }, k) => [
       key,
@@ -29,7 +29,7 @@ const PATCHED = Array.from({ length: 30 }, (_, i) => ({
   ),
 }));
 const GAP = Array.from({ length: 30 }, (_, i) => ({
-  date: day(i + 1),
+  label: day(i + 1),
   values: { storefront: STOREFRONT.at(i) ?? 0, booking: i >= 12 && i <= 14 ? null : (BOOKING.at(i) ?? 0), plan: 2250 + 8 * i },
 }));
 
@@ -46,7 +46,7 @@ export const samples: readonly Sample[] = [
         { key: 'records', label: 'Records team' },
       ],
       data: THREE,
-      reference: { value: 2600, label: 'Daily budget' },
+      references: [{ value: 2600, label: 'Daily budget' }],
       summary: 'Storefront spends the most each day and stays under the $2,600 daily budget.',
     },
     html: '',
@@ -79,7 +79,7 @@ export const samples: readonly Sample[] = [
         { key: 'plan', label: 'Storefront plan', plan: true },
       ],
       data: GAP,
-      annotations: [{ date: day(12), series: 'booking', text: 'Booking was closed' }],
+      annotations: [{ at: day(12), series: 'booking', text: 'Booking was closed' }],
       summary: 'Booking has no data from October 13 to 15. Storefront stays near its plan.',
     },
     html: '',

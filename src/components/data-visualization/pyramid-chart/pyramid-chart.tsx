@@ -1,11 +1,11 @@
-import { Component, Element, Event, Fragment, Prop, h } from '@stencil/core';
-import type { EventEmitter, VNode } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h } from '@stencil/core';
+import type { VNode } from '@stencil/core';
 import { CfChart } from '../../../shared/chart';
 import { HEIGHTS, formatValue } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
 import { SIDE_GAP, shareText, sideColumns, sideName, sideValue, spreadLabels, textWidth } from '../../../shared/chart-parts/chart-parts';
 import { ROW, TOP, WIDEST, levelShapes, pyramidLevels } from './pyramid-chart.helpers';
-import type { LevelShape, PyramidLevel, PyramidPlot, PyramidPointFocus } from './pyramid-chart.types';
+import type { LevelShape, PyramidLevel, PyramidPlot } from './pyramid-chart.types';
 import { textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
 
@@ -24,8 +24,8 @@ import type { TextKey } from '../../../shared/language/english';
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
     'pyramid-chart.css',
     '../../../shared/skeleton-shape.css',
@@ -42,8 +42,6 @@ export class CfPyramidChart extends CfChart {
   @Prop() categoryLabel?: string;
   /** The name of the column of values in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
   @Prop() valueLabel?: string;
-  /** When a level becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<PyramidPointFocus>;
 
   protected override kind: TextKey = 'pyramidChart';
 
@@ -91,14 +89,6 @@ export class CfPyramidChart extends CfChart {
         )}
       </div>
     );
-  }
-
-  override componentDidRender(): void {
-    super.componentDidRender();
-    const level = this.activeChanged() ? this.levels[this.active] : undefined;
-    if (level) {
-      this.cfPointFocus.emit({ index: this.active, label: level.label, value: level.value });
-    }
   }
 
   private measure(w: number): PyramidPlot {

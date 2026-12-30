@@ -1,14 +1,13 @@
 // What the combo chart draws: bars and lines on one value scale. It is in a file of its own because Stencil reads the
 // settings of a base class only through an import. A subclass sets `prefix` (its CSS class prefix), `kind`, and may replace `seriesList`, `rows`,
 // `axisText`, and `longText`. Renders the css-elements chart axis, tooltip, data table, legend, and combo chart classes inside the shadow root.
-import { Fragment, Prop, h, Event, getElement } from '@stencil/core';
-import type { EventEmitter } from '@stencil/core';
+import { Fragment, Prop, h, getElement } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfChart } from '../chart';
 import { VALUE_FONT, VALUE_GLYPH, bandScale, barBox, barPath, formatValue, linearScale, niceTicks, tickFormat } from '../chart.helpers';
 import type { ChartPoint, ChartReading } from '../chart.helpers';
-import { holdOfBar, textsOfNotes } from '../chart-notes';
-import type { CategoryNote } from '../chart-notes';
+import { holdOfBar } from '../chart-notes';
+import type { ChartNote } from '../chart-notes';
 import type { Box } from '../chart-parts/chart-parts.labels';
 import {
   chartAnnotation,
@@ -34,17 +33,8 @@ type LinePoint = readonly [number, number, number];
 export abstract class CfBarLineChartBase extends CfChart {
   /** The series to draw, each with its name and values. */
   @Prop() series: BarLineSeries[] = [];
-  /** Notes to place on the chart, each at a data point. */
-  @Prop() annotations: CategoryNote[] = [];
   /** The name of the category column in the table of the data. Without it, the text `period` of the language of the page: "Period" in English. */
   @Prop() categoryLabel?: string;
-
-  /** When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
-    index: number;
-    label: string | undefined;
-    values: Readonly<Record<string, number | null | undefined>> | undefined;
-  }>;
 
   // The prefix of the CSS classes of the marks.
   protected get prefix(): string {
@@ -66,16 +56,16 @@ export abstract class CfBarLineChartBase extends CfChart {
   }
 
   protected override get points(): ChartPoint[] {
-    return this.rows.map((r) => ({ label: this.longText(r.label), value: null }));
-  }
-  protected override get notes(): string[] {
-    return textsOfNotes(this.annotations, this.rows, (note, { label }) => note.label === label);
+    return this.rows.map((r) => ({ label: this.longText(r.label), at: r.label, values: r.values }));
   }
   /** The header of the first column when `categoryLabel` is not set. */
   protected get categoryWord(): string {
     return textOf(getElement(this), 'period');
   }
 
+  protected override get drawsNotes(): boolean {
+    return true;
+  }
   protected override get tableColumns(): string[] {
     return [this.categoryLabel ?? this.categoryWord, ...this.seriesList.map((s) => s.label)];
   }
@@ -92,14 +82,6 @@ export abstract class CfBarLineChartBase extends CfChart {
       value: this.seriesList.map((s) => `${s.label} ${formatValue(r.values?.[s.key] ?? null, this.fmt)}`).join(', '),
       label: this.longText(r.label),
     };
-  }
-
-  override componentDidRender(): void {
-    super.componentDidRender();
-    if (this.activeChanged() && this.active >= 0) {
-      const r = this.rows[this.active];
-      this.cfPointFocus.emit({ index: this.active, label: r?.label, values: r?.values });
-    }
   }
 
   protected override renderLegend(): VNode | null {
@@ -243,8 +225,8 @@ export abstract class CfBarLineChartBase extends CfChart {
   }
 
   // A note at a category, on its bar or its line: that of the series it names, or else of the first series with a value.
-  private renderAnnotation(a: CategoryNote, f: BarLineFrame, avoid: readonly LinePoint[], taken: readonly Box[]): VNode | null {
-    const i = this.rows.findIndex((row) => row.label === a.label);
+  private renderAnnotation(a: ChartNote, f: BarLineFrame, avoid: readonly LinePoint[], taken: readonly Box[]): VNode | null {
+    const i = this.rows.findIndex((row) => row.label === a.at);
     const row = this.rows[i];
     const s = row && [...f.bars, ...f.lines].find((one) => (a.series === undefined || one.key === a.series) && valueOf(row, one) !== null);
     if (!row || !s) {

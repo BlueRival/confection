@@ -13,7 +13,7 @@ const SERIES = [
   { key: 'records', label: 'Records team' },
 ];
 const DAILY = Array.from({ length: 30 }, (_, i) => ({
-  date: day(i + 1),
+  label: day(i + 1),
   values: { storefront: STOREFRONT.at(i) ?? 0, booking: BOOKING.at(i) ?? 0, records: RECORDS.at(i) ?? 0 },
 }));
 const BY_SERVICE = [
@@ -82,7 +82,7 @@ export const example: Example = {
       inner: {
         period: { options: PERIODS, value: '30' },
         team: { options: TEAMS, value: 'all' },
-        daily: { series: SERIES, data: DAILY, reference: { value: 2600, label: 'Daily budget' } },
+        daily: { series: SERIES, data: DAILY, references: [{ value: 2600, label: 'Daily budget' }] },
         service: { data: BY_SERVICE },
         environment: { data: BY_ENVIRONMENT },
       },

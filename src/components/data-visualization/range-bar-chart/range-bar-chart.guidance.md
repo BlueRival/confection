@@ -42,6 +42,5 @@
 ## Related items
 
 - `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
-- `chart-axis`, `chart-tooltip`: the parts it reuses.
 - `bar-chart`: one value for each category, or 2 or more named values.
 - `histogram`: how many values fall in each part of a range.

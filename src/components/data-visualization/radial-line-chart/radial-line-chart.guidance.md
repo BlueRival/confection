@@ -41,7 +41,7 @@
 ## Related items
 
 - `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
-- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
+- `legend`: the key that it draws.
 - `radial-bar-chart`: the values of one cycle.
 - `line-chart`: the same lines on a straight axis, for exact changes.
 - `radar-chart`: a profile of 3 to 6 measures that are not a cycle.

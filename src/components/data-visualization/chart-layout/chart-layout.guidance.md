@@ -33,5 +33,4 @@
 - `line-chart`, `bar-chart`, `pie-chart`: the charts it holds.
 - `dropdown-menu`: the actions menu.
 - `legend`: the legend slot.
-- `chart-with-table-fallback`: every chart has a text summary and a data table.
 - `card`: the frame of a chart on a page of several charts.

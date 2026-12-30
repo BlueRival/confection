@@ -12,7 +12,7 @@ const SERIES: SampleValue = [
   { key: 'records', label: 'Records team' },
 ];
 const DATA: SampleValue = Array.from({ length: 30 }, (_, i) => ({
-  date: `2026-10-${String(i + 1).padStart(2, '0')}`,
+  label: `2026-10-${String(i + 1).padStart(2, '0')}`,
   values: { storefront: STOREFRONT.at(i) ?? 0, booking: BOOKING.at(i) ?? 0, records: RECORDS.at(i) ?? 0 },
 }));
 const FINDINGS: SampleValue = [
@@ -29,8 +29,7 @@ const ACTIONS: SampleValue = [
   { label: 'Download CSV', value: 'csv', icon: 'download' },
   { label: 'View full screen', value: 'fullscreen', icon: 'external' },
 ];
-const menu = (title: string): string =>
-  `<cf-dropdown-menu slot="actions" data-inner="menu" show="icon" variant="tertiary" size="sm" align="end" label="Actions for ${title}"></cf-dropdown-menu>`;
+const MENU = '<cf-dropdown-menu slot="actions" data-inner="menu" variant="secondary" size="sm" align="end" label="Actions"></cf-dropdown-menu>';
 
 export const samples: readonly Sample[] = [
   {
@@ -44,9 +43,9 @@ export const samples: readonly Sample[] = [
       source: 'Billing export',
     },
     html:
-      menu('Daily cloud spend by team') +
+      MENU +
       '<cf-line-chart data-inner="spend" label="Daily spend, October 2026" format="currency" summary="Storefront spent the most each day. Records team spend grew fastest."></cf-line-chart>',
-    inner: { menu: { items: ACTIONS }, spend: { series: SERIES, data: DATA, reference: { value: 2600, label: 'Daily budget' } } },
+    inner: { menu: { items: ACTIONS }, spend: { series: SERIES, data: DATA, references: [{ value: 2600, label: 'Daily budget' }] } },
   },
   {
     name: 'Bar chart without an eyebrow, level 2',
@@ -59,7 +58,7 @@ export const samples: readonly Sample[] = [
       source: 'Security scanner',
     },
     html:
-      menu('Open security findings by severity') +
+      MENU +
       '<cf-bar-chart data-inner="findings" label="Open findings by severity" category-label="Severity" value-label="Open findings" summary="Low severity findings are the most common."></cf-bar-chart>',
     inner: { menu: { items: ACTIONS }, findings: { data: FINDINGS } },
   },

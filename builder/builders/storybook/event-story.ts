@@ -38,7 +38,8 @@ type SampleTag = (typeof SAMPLE)[number];
 const COMMON: readonly string[] = ['click', 'key-down', 'key-up', 'focus', 'blur'];
 const FIELDS: readonly string[] = ['input', 'change', 'invalid'];
 
-const senderOf = (item: Item, { tag }: Component): Sender => ({ tag, page: `?path=/docs/${addressOf(titleOf(item))}--docs` });
+/** A component as the pages of the browser link to it. */
+export const senderOf = (item: Item, { tag }: Component): Sender => ({ tag, page: `?path=/docs/${addressOf(titleOf(item))}--docs` });
 
 interface Sent {
   readonly event: Component['events'][number];

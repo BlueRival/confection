@@ -1,8 +1,8 @@
 import type { BandScale, ChartRow, FormatOptions } from '../../../shared/chart.helpers';
 import type { AxisNames } from '../../../shared/chart-parts/chart-parts.axis';
-import type { CategoryNote } from '../../../shared/chart-notes';
+import type { ChartNote } from '../../../shared/chart-notes';
 import type { Box } from '../../../shared/label-boxes';
-import type { ChartReference } from '../reference-line/reference-line.types';
+import type { ChartReference } from '../../../shared/reference-line.types';
 
 /** One series of a bar chart: the key of its values in each row, its name, and its color (a slot from 1 to 8, or a severity name). */
 export interface BarSeries {
@@ -16,14 +16,6 @@ export interface BarPart {
   key: string;
   label: string;
   color: number | string;
-}
-
-/** The bar, or the group of bars, that became the active reading. A chart with series has `values`, and a `value` only when it stacks them. */
-export interface BarFocus {
-  index: number;
-  label: string | undefined;
-  value?: number | null;
-  values?: ChartRow['values'];
 }
 
 // One piece of a bar: its series, its place among the bars of the category, and the values it runs from and to. A bar that is not stacked is one piece.
@@ -58,7 +50,7 @@ export interface BarDrawing {
   labels: BarLabels;
   fmt: FormatOptions;
   references: readonly ChartReference[];
-  annotations: readonly CategoryNote[];
+  annotations: readonly ChartNote[];
   // The height of the plot of upright bars, and the height of a row of bars that lie.
   height: number;
   row: number;

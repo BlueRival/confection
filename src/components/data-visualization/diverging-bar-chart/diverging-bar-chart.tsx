@@ -1,7 +1,6 @@
 // Implements components/diverging-bar-chart/spec.md, spec version 0.1.0. Renders the css-elements chart axis,
 // tooltip, data table, legend, and diverging bar chart classes inside its shadow root.
-import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
-import type { EventEmitter } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfChart } from '../../../shared/chart';
 import { linearScale, bandScale, tickFormat, wrapLabel, barPath, GLYPH } from '../../../shared/chart.helpers';
@@ -31,8 +30,8 @@ import type { TextKey } from '../../../shared/language/english';
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
     '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
     'diverging-bar-chart.css',
     '../../../shared/skeleton-shape.css',
@@ -55,13 +54,6 @@ export class CfDivergingBarChart extends CfChart {
   @Prop() positiveLabel?: string;
   /** The name of the bars below zero. Without it, the text `decrease` of the language of the page: "Decrease" in English. */
   @Prop() negativeLabel?: string;
-
-  /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
-    index: number;
-    label: string;
-    value: number | null | undefined;
-  }>;
 
   protected override kind: TextKey = 'divergingBarChart';
 
@@ -95,14 +87,6 @@ export class CfDivergingBarChart extends CfChart {
           ? (this.negativeLabel ?? textOf(this.host, 'decrease'))
           : textOf(this.host, 'noChange');
     return { value: signed(p.value, this.fmt), label: `${p.label}, ${side.toLowerCase()}` };
-  }
-
-  override componentDidRender(): void {
-    super.componentDidRender();
-    const p = this.activeChanged() ? this.points[this.active] : undefined;
-    if (p) {
-      this.cfPointFocus.emit({ index: this.active, label: p.label, value: p.value });
-    }
   }
 
   protected override renderLegend(): VNode {

@@ -43,13 +43,11 @@ const num = (value: ChartRow[string]): number => (typeof value === 'number' ? va
 // The marks of the rows, with their numbers read from the row.
 export const itemsOf = (rows: readonly ChartRow[]): ScatterItem[] =>
   rows.map((row) => ({
-    id: row.id,
     label: row.label ?? '',
     x: num(row.x),
     y: num(row.y),
     size: typeof row.size === 'number' ? row.size : undefined,
-    group: row.group,
-    row,
+    group: row.series,
   }));
 
 // The index of the mark nearest to (x, y) within reach, or -1.

@@ -18,11 +18,3 @@ export interface RangeBarPlot {
   readonly band: BandScale;
   readonly plotBottom: number;
 }
-
-/** The detail of the event that tells which bar is read: its number, its name, and its two ends (null when the row has no range). */
-export interface RangePointFocus {
-  readonly index: number;
-  readonly label: string;
-  readonly from: number | null;
-  readonly to: number | null;
-}

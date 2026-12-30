@@ -11,9 +11,9 @@ import { inside, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './candlestick-chart.samples.ts';
 
 const TAG = 'cf-candlestick-chart';
-const RISE = { label: 'A', open: 20, high: 40, low: 10, close: 30 };
-const FALL = { label: 'B', open: 30, high: 40, low: 10, close: 20 };
-const SAME = { label: 'C', open: 20, high: 40, low: 10, close: 20 };
+const RISE = { label: 'A', values: { open: 20, high: 40, low: 10, close: 30 } };
+const FALL = { label: 'B', values: { open: 30, high: 40, low: 10, close: 20 } };
+const SAME = { label: 'C', values: { open: 20, high: 40, low: 10, close: 20 } };
 
 const numbers = (mark: Element | null, ...names: string[]): number[] => names.map((name) => Number(mark?.getAttribute(name)));
 const bodies = (root: ParentNode): number[][] =>
@@ -27,7 +27,7 @@ describe('candlestick-chart', () => {
   checkReading(samples);
 
   it('reads the direction and the four values of a period, and tells the page once for each move', async () => {
-    const host = await mountElement(TAG, { data: [RISE, FALL, SAME, { label: 'D', open: 1 }] });
+    const host = await mountElement(TAG, { data: [RISE, FALL, SAME, { label: 'D', values: { open: 1 } }] });
     const { texts, told } = await readKeys(host, ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowRight']);
     expect(texts).toEqual([
       'A, Rise: Open 20, High 40, Low 10, Close 30',
@@ -41,7 +41,7 @@ describe('candlestick-chart', () => {
       { index: 0, ...RISE },
       { index: 1, ...FALL },
       { index: 2, ...SAME },
-      { index: 3, label: 'D', open: null, high: null, low: null, close: null },
+      { index: 3, label: 'D', values: {} },
     ]);
   });
 
@@ -71,26 +71,27 @@ describe('candlestick-chart', () => {
   });
 
   it('starts its axis near the lowest value, not at zero', async () => {
-    const root = await drawn(TAG, { data: [{ label: 'A', open: 920, high: 1000, low: 900, close: 980 }] }, [600, 300]);
+    const root = await drawn(TAG, { data: [{ label: 'A', values: { open: 920, high: 1000, low: 900, close: 980 } }] }, [600, 300]);
     expect(root.querySelector('.cf-chart-axis__tick')?.textContent).toBe('900');
   });
 
   it('leaves the place of a period empty when one of its values is missing or is not a number, also when no period has values', async () => {
     const broken = [
-      { ...RISE, open: null },
-      { ...RISE, high: 'high' },
-      { ...RISE, low: Number.NaN },
-      { label: 'D', open: 1, high: 2, low: 1 },
+      { ...RISE, values: { ...RISE.values, open: null } },
+      { ...RISE, values: { ...RISE.values, high: 'high' } },
+      { ...RISE, values: { ...RISE.values, low: Number.NaN } },
+      { label: 'D', values: { open: 1, high: 2, low: 1 } },
+      { label: 'E' },
     ];
     const root = await drawn(TAG, { data: broken }, [600, 300]);
     expect(kinds(root)).toEqual([]);
-    expect(root.querySelectorAll('.cf-chart-axis__hit')).toHaveLength(4);
+    expect(root.querySelectorAll('.cf-chart-axis__hit')).toHaveLength(5);
     expect(root.innerHTML).not.toMatch(/NaN|Infinity/);
     expect(kinds(await drawn(TAG, { data: [RISE, ...broken, FALL] }, [600, 300]))).toEqual(['rise', 'fall']);
   });
 
   it('draws a candle when all its values are the same', async () => {
-    const root = await drawn(TAG, { data: [{ label: 'A', open: 5, high: 5, low: 5, close: 5 }] }, [600, 300]);
+    const root = await drawn(TAG, { data: [{ label: 'A', values: { open: 5, high: 5, low: 5, close: 5 } }] }, [600, 300]);
     expect(kinds(root)).toEqual(['unchanged']);
     expect(root.innerHTML).not.toMatch(/NaN|Infinity/);
   });

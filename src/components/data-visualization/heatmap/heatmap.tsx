@@ -1,16 +1,16 @@
 // Implements components/heatmap/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data table,
 // and heatmap classes inside its shadow root.
 import { ChartEmpty } from '../../../shared/chart-parts/chart-parts.empty';
-import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
-import type { EventEmitter } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfChart } from '../../../shared/chart';
 import { formatValue, wrapLabel, GLYPH } from '../../../shared/chart.helpers';
 import { gridIndex, textWidth, thinEvery, LABEL_GAP, AXIS_GLYPH } from '../../../shared/chart-parts/chart-parts';
 import { FONT, GAP, HEADER, ROW, scaleNameOf, stepOf } from './heatmap.helpers';
-import type { HeatLayout, HeatLine, HeatPoint } from './heatmap.types';
+import type { HeatLayout, HeatLine } from './heatmap.types';
 import type { InfoScale } from '../../../generated/values';
 import { textOf } from '../../../shared/language/language';
+import type { ChartPoint } from '../../../shared/chart.helpers';
 import type { TextKey } from '../../../shared/language/english';
 
 // A column label that does not fit its column uses its short text, then its first 3 letters. When even that does not leave the label gap to the next
@@ -18,8 +18,8 @@ import type { TextKey } from '../../../shared/language/english';
 const axisWidth = (text: string): number => textWidth(text, FONT, AXIS_GLYPH);
 
 /**
- * A grid whose cells are tinted by value, such as spend for each account in each month. `rows` and `columns` are
- * [{ key, label, short }]. `data` is [{ row, column, value }] by key; a pair with no item is an empty cell. The color
+ * A grid whose cells are tinted by value, such as spend for each account in each month. `data` is
+ * [{ label, values }]: one item for each row, with its values by column. `series` names the columns: [{ key, label, short }]. A missing value is an empty cell. The color
  * comes from a 9-step sequential scale (`scale`: blue, the scale of the info color, or red). The value shows in a cell when it fits, in the
  * tooltip, in the keyboard reading, and in the data table.
  *
@@ -35,8 +35,8 @@ const axisWidth = (text: string): number => textWidth(text, FONT, AXIS_GLYPH);
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
     'heatmap.css',
     '../../../generated/heatmap-info-scale.css',
@@ -49,10 +49,8 @@ const axisWidth = (text: string): number => textWidth(text, FONT, AXIS_GLYPH);
 export class CfHeatmap extends CfChart {
   @Element() host!: HTMLElement;
 
-  /** The rows to show, as a list of { key, label, short }. */
-  @Prop() rows: HeatLine[] = [];
   /** The columns to show, as a list of { key, label, short }. */
-  @Prop() columns: HeatLine[] = [];
+  @Prop() series: HeatLine[] = [];
   /** The color scale: blue, the scale of the info color, or red. */
   @Prop({ reflect: true }) scale: 'blue' | InfoScale | 'red' = 'blue';
   /** The lowest value. */
@@ -68,24 +66,16 @@ export class CfHeatmap extends CfChart {
   /** The text shown when there is nothing to show. */
   @Prop() emptyText = '';
 
-  /** When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, value }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
-    index: number;
-    row: string;
-    column: string;
-    value: number | null | undefined;
-  }>;
-
   protected override kind: TextKey = 'heatmap';
 
-  private get rowList(): HeatLine[] {
-    return this.rows ?? [];
+  private get rowList(): string[] {
+    return (this.data ?? []).map(({ label }) => label ?? '');
   }
   private get columnList(): HeatLine[] {
-    return this.columns ?? [];
+    return this.series ?? [];
   }
   private get hasData(): boolean {
-    return (this.data ?? []).length > 0 && this.rowList.length > 0 && this.columnList.length > 0;
+    return this.rowList.length > 0 && this.columnList.length > 0;
   }
   private get cellHeight(): number {
     return ROW[this.size] ?? ROW.md ?? 38;
@@ -96,21 +86,18 @@ export class CfHeatmap extends CfChart {
   }
 
   private valueAt(r: number, c: number): number | null {
-    const rk = this.rowList[r]?.key;
-    const ck = this.columnList[c]?.key;
-    const item = (this.data ?? []).find((d) => d.row === rk && d.column === ck);
-    return typeof item?.value === 'number' ? item.value : null;
+    return this.data[r]?.values?.[this.columnList[c]?.key ?? ''] ?? null;
   }
 
   private get domain(): [number, number] {
-    const numbers = (this.data ?? []).map((d) => d.value).filter((v): v is number => typeof v === 'number');
+    const numbers = this.points.flatMap(({ value }) => value ?? []);
     return [this.min ?? Math.min(...numbers), this.max ?? Math.max(...numbers)];
   }
 
   // One point for every cell, row by row.
-  protected override get points(): HeatPoint[] {
+  protected override get points(): ChartPoint[] {
     return this.rowList.flatMap((row, r) =>
-      this.columnList.map((col, c) => ({ label: col.label, series: row.label, value: this.valueAt(r, c), row: row.key, column: col.key })),
+      this.columnList.map((col, c) => ({ label: col.label, at: row, series: row, key: col.key, value: this.valueAt(r, c) })),
     );
   }
 
@@ -118,7 +105,7 @@ export class CfHeatmap extends CfChart {
     return [this.rowLabel ?? textOf(this.host, 'row'), ...this.columnList.map((c) => c.label)];
   }
   protected override get tableRows(): string[][] {
-    return this.rowList.map((row, r) => [row.label, ...this.columnList.map((_, c) => formatValue(this.valueAt(r, c), this.fmt))]);
+    return this.rowList.map((row, r) => [row, ...this.columnList.map((_, c) => formatValue(this.valueAt(r, c), this.fmt))]);
   }
 
   protected override handleKey(event: KeyboardEvent): void {
@@ -130,16 +117,8 @@ export class CfHeatmap extends CfChart {
     event.preventDefault();
   }
 
-  override componentDidRender(): void {
-    super.componentDidRender();
-    const p = this.activeChanged() ? this.points[this.active] : undefined;
-    if (p) {
-      this.cfPointFocus.emit({ index: this.active, row: p.row, column: p.column, value: p.value });
-    }
-  }
-
   private layout(w: number): HeatLayout {
-    const longest = Math.max(...this.rowList.map((r) => r.label.length));
+    const longest = Math.max(...this.rowList.map((r) => r.length));
     const labelW = Math.max(72, Math.min(Math.ceil(longest * FONT * GLYPH) + 16, Math.floor(w * 0.34), 200));
     const colW = (w - labelW) / Math.max(1, this.columnList.length);
     return { labelW, colW };
@@ -246,7 +225,7 @@ export class CfHeatmap extends CfChart {
 
   // One row: its name and its cells.
   private renderRow(
-    row: HeatLine,
+    row: string,
     r: number,
     { labelW, colW, labelChars, active }: { labelW: number; colW: number; labelChars: number; active: boolean },
   ): VNode {
@@ -259,7 +238,7 @@ export class CfHeatmap extends CfChart {
           y={HEADER + r * ch + ch / 2}
           pointer-events="none"
         >
-          {wrapLabel(row.label, labelChars)
+          {wrapLabel(row, labelChars)
             .slice(0, ch >= 38 ? 2 : 1)
             .map((line, n, all) => (
               <tspan x="0" dy={n ? '1.2em' : all.length > 1 ? '-0.2em' : '0.32em'}>

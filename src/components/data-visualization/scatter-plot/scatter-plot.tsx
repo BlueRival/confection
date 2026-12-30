@@ -4,7 +4,7 @@ import { Component, Element } from '@stencil/core';
 import { CfScatterPlotBase } from '../../../shared/scatter-plot/scatter-plot-base';
 
 /**
- * A chart that plots each item by two numbers. `data` is [{ id, label, x, y, group }]. `groups` is [{ key, label, slot }],
+ * A chart that plots each item by two numbers. `data` is [{ label, x, y, series }]. `series` is [{ key, label, slot }],
  * at most 3: each takes a color and a marker shape (circle, square, triangle). A 4th group and every group after it is
  * drawn together as "Other" in the neutral color with a diamond. Marks that share a group share a color and a shape.
  *
@@ -23,11 +23,11 @@ import { CfScatterPlotBase } from '../../../shared/scatter-plot/scatter-plot-bas
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
     '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
-    '../reference-line/reference-line.css',
-    '../chart-annotation/chart-annotation.css',
+    '../../../shared/reference-line.css',
+    '../../../shared/chart-annotation.css',
     'scatter-plot.css',
     '../../../shared/skeleton-shape.css',
     '../../../shared/chart-empty.css',

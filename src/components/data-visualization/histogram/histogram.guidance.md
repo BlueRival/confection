@@ -38,4 +38,3 @@
 ## Related items
 
 - `bar-chart`: a value for each date, or the counts of 2 groups in the same bins.
-- `chart-axis`, `chart-tooltip`: the parts every chart shares.

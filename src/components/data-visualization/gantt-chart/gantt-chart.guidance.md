@@ -34,8 +34,6 @@
 
 ## Related items
 
-- `reference-line`: the today line.
 - `empty-state`: the display when there are no tasks.
-- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
+- `legend`: the key that it draws.
 - `timeline`: a short list of dated events.
-- `chart-with-table-fallback`: the rules for the summary and the data table.

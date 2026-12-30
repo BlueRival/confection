@@ -1,11 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import { VALUE_FONT, VALUE_GLYPH } from '../chart.helpers.ts';
-import { endRoom, pathFor, pathsOf, valueAxis } from './line-chart.helpers.ts';
+import { endRoom, pathFor, pathsOf, placesOf, valueAxis } from './line-chart.helpers.ts';
 
 const axis = (all: readonly number[], settings: { min?: number; max?: number; area?: boolean; height?: number } = {}): [number, number, number[]] => {
   const { axisLo, axisHi, ticks } = valueAxis(all, { area: false, height: 320, fmt: { format: 'number' }, ...settings });
   return [axisLo, axisHi, ticks];
 };
+
+const steps = (...labels: readonly string[]): number[] =>
+  placesOf(labels.map((label) => ({ label }))).map((place, _, all) => (place - (all[0] ?? 0)) / 86400000);
+
+describe('the places of the rows of a line chart', () => {
+  it('leave a gap for a day that is missing, and are even for labels that are not days', () => {
+    expect(steps('2026-10-01', '2026-10-02', '2026-10-05')).toEqual([0, 1, 4]);
+    expect(steps('Mon', 'Tue', 'Fri')).toEqual([0, 1, 2]);
+  });
+});
 
 describe('the value axis of a line chart', () => {
   it('starts at zero for an area or when the lowest value is small beside the highest, and near the lowest value otherwise', () => {

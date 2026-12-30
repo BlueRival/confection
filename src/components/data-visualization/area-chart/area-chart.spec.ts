@@ -20,9 +20,9 @@ describe('area-chart', () => {
 describe('area-chart by a person', () => {
   const SERIES = [{ key: 'spend', label: 'Storefront' }];
   const DATA = [
-    { date: '2026-10-01', values: { spend: 10 } },
-    { date: '2026-10-02', values: { spend: 0 } },
-    { date: '2026-10-03', values: {} },
+    { label: '2026-10-01', values: { spend: 10 } },
+    { label: '2026-10-02', values: { spend: 0 } },
+    { label: '2026-10-03', values: {} },
   ];
 
   it('reads each date with its name and number, a zero as 0 and a missing value as "No data", and tells the page once for each move', async () => {
@@ -55,9 +55,9 @@ describe('an area chart of several series', () => {
     { key: 'b', label: 'Beta' },
   ];
   const DATA = [
-    { date: '2026-10-01', values: { a: 10, b: 5 } },
-    { date: '2026-10-02', values: { a: 0, b: 4 } },
-    { date: '2026-10-03', values: { a: 20 } },
+    { label: '2026-10-01', values: { a: 10, b: 5 } },
+    { label: '2026-10-02', values: { a: 0, b: 4 } },
+    { label: '2026-10-03', values: { a: 20 } },
   ];
 
   it('reads each date with both series and their total, a zero as 0 and a missing value as "No data", and tells the page once for each move', async () => {
@@ -78,8 +78,10 @@ describe('an area chart of several series', () => {
       series: SERIES,
       data: DATA,
       format: 'number',
-      reference: { value: 15, label: 'Goal' },
-      references: [{ value: 40, label: 'Limit' }],
+      references: [
+        { value: 15, label: 'Goal' },
+        { value: 40, label: 'Limit' },
+      ],
     };
     const root = await drawChart('cf-area-chart', settings);
     expect([...root.querySelectorAll('.cf-reference-line__label')].map((one) => one.textContent)).toEqual(['Goal, 15', 'Limit, 40']);
@@ -123,4 +125,13 @@ checkContract(import.meta.dirname, samples, {
     'cf-area-chart__tip-row--total',
     'cf-area-chart__tip-value',
   ],
+});
+
+describe('an area chart whose labels are not days', () => {
+  it('writes the labels as they are, under the axis, in the tooltip and in the table', async () => {
+    const data = ['Mon', 'Tue', 'Wed'].map((label, i) => ({ label, values: { a: 10 + i } }));
+    const root = await drawChart('cf-area-chart', { data, series: [{ key: 'a', label: 'A' }] }, 600);
+    expect([...root.querySelectorAll('.cf-chart-axis__category')].map((one) => one.textContent)).toEqual(['Mon', 'Tue', 'Wed']);
+    expect([...root.querySelectorAll('table th')].map((one) => one.textContent)).toEqual(['Category', 'A', 'Mon', 'Tue', 'Wed']);
+  });
 });

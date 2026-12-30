@@ -35,8 +35,8 @@ const NOTHING: DrawnMap = { height: 0, frames: [], regions: [], cities: [] };
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
     '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
     'region-map.css',
     '../../../shared/skeleton-shape.css',
@@ -56,13 +56,6 @@ export class CfRegionMap extends CfChart {
   /** The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
   @Prop() valueLabel?: string;
 
-  /** When a region becomes the active reading, by pointer or keyboard. detail: { index, id, name, value }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
-    index: number;
-    id: string;
-    name: string;
-    value: number | null;
-  }>;
   /** When a person chooses a region, by a click or the Enter key. An application can load the map of that region then. detail: { id, name }. */
   @Event({ eventName: 'cf-open', bubbles: true, composed: true, cancelable: false }) cfOpen!: EventEmitter<OpenedRegion>;
 
@@ -105,7 +98,14 @@ export class CfRegionMap extends CfChart {
   }
   protected override get points(): ChartPoint[] {
     const { values } = this;
-    return this.drawing.regions.map(({ id, name }) => ({ label: name, value: values.get(id) ?? null }));
+    return this.drawing.regions.map(({ id, name }) => ({ label: name, at: id, value: values.get(id) ?? null }));
+  }
+  override componentDidRender(): void {
+    super.componentDidRender();
+    if (this.movesFocus) {
+      this.movesFocus = false;
+      this.host.shadowRoot?.querySelector<HTMLElement>('[part="plot"]')?.focus();
+    }
   }
   protected override get readUnit(): TextKey {
     return 'unitRegion';
@@ -139,18 +139,6 @@ export class CfRegionMap extends CfChart {
     this.movesFocus = true;
     this.place = this.trail.at(-1) ?? this.place;
   };
-
-  override componentDidRender(): void {
-    super.componentDidRender();
-    const region = this.activeChanged() ? this.drawing.regions[this.active] : undefined;
-    if (region) {
-      this.cfPointFocus.emit({ index: this.active, id: region.id, name: region.name, value: this.values.get(region.id) ?? null });
-    }
-    if (this.movesFocus) {
-      this.movesFocus = false;
-      this.host.shadowRoot?.querySelector<HTMLElement>('[part="plot"]')?.focus();
-    }
-  }
 
   protected override renderLegend(): VNode | null {
     return classLegend(

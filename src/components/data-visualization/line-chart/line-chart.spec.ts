@@ -20,7 +20,7 @@ describe('line-chart', () => {
 });
 
 describe('a series that is a plan', () => {
-  const data = ['2026-10-01', '2026-10-02', '2026-10-03'].map((date, i) => ({ date, values: { left: 9 - 2 * i, ideal: 8 - 4 * i } }));
+  const data = ['2026-10-01', '2026-10-02', '2026-10-03'].map((label, i) => ({ label, values: { left: 9 - 2 * i, ideal: 8 - 4 * i } }));
   const series = [
     { key: 'left', label: 'Remaining' },
     { key: 'ideal', label: 'Ideal', plan: true },
@@ -44,15 +44,17 @@ describe('a series that is a plan', () => {
 });
 
 describe('what a line chart shows beside its lines', () => {
-  const data = ['2026-10-01', '2026-10-02', '2026-10-03'].map((date, i) => ({ date, values: { a: 10 + i } }));
+  const data = ['2026-10-01', '2026-10-02', '2026-10-03'].map((label, i) => ({ label, values: { a: 10 + i } }));
   const series = [{ key: 'a', label: 'A' }];
-  const note = (date: string): Promise<ShadowRoot> =>
+  const note = (at: string): Promise<ShadowRoot> =>
     drawChart('cf-line-chart', {
       data,
       series,
-      reference: { value: 11, label: 'Goal' },
-      references: [{ value: 12, label: 'Limit' }],
-      annotations: [{ date, text: 'Launch' }],
+      references: [
+        { value: 11, label: 'Goal' },
+        { value: 12, label: 'Limit' },
+      ],
+      annotations: [{ at, text: 'Launch' }],
     });
 
   it('puts the tooltip to the right of the date, and to the left where the right has no room', async () => {
@@ -81,8 +83,8 @@ describe('a line chart that loses its width', () => {
     try {
       const host = await mountElement('cf-line-chart', {
         data: [
-          { date: '2026-10-01', values: { a: 10 } },
-          { date: '2026-10-02', values: { a: 12 } },
+          { label: '2026-10-01', values: { a: 10 } },
+          { label: '2026-10-02', values: { a: 12 } },
         ],
         series: [{ key: 'a', label: 'A' }],
       });
@@ -104,8 +106,8 @@ const all = (charts: readonly Element[], name: 'label' | 'min' | 'max' | 'series
 
 describe('a line chart of many series', () => {
   const data = [
-    { date: '2026-10-01', values: { s0: 1, s1: 10, s2: 3, s3: 4, s4: 5 } },
-    { date: '2026-10-02', values: { s0: 2, s1: 20, s2: 3, s3: 4, s4: 5 } },
+    { label: '2026-10-01', values: { s0: 1, s1: 10, s2: 3, s3: 4, s4: 5 } },
+    { label: '2026-10-02', values: { s0: 2, s1: 20, s2: 3, s3: 4, s4: 5 } },
   ];
 
   it('draws up to 4 series in one chart, and more than 4 as one small chart for each, named with the series and the title', async () => {
@@ -123,7 +125,7 @@ describe('a line chart of many series', () => {
   });
 
   it('gives the small charts one value range that holds every value and every reference line, unless min and max are set', async () => {
-    const root = await drawChart('cf-line-chart', { series: many(5), data, reference: { value: 30, label: 'Goal' } });
+    const root = await drawChart('cf-line-chart', { series: many(5), data, references: [{ value: 30, label: 'Goal' }] });
     expect([new Set(all(nested(root), 'min')), new Set(all(nested(root), 'max'))]).toEqual([new Set([0]), new Set([30])]);
     const set = await drawChart('cf-line-chart', { series: many(5), data, min: -5, max: 50 });
     expect([new Set(all(nested(set), 'min')), new Set(all(nested(set), 'max'))]).toEqual([new Set([-5]), new Set([50])]);
@@ -131,8 +133,8 @@ describe('a line chart of many series', () => {
 
   it('gives each small chart its own color and its own notes, and a note without a series to the first', async () => {
     const annotations = [
-      { date: '2026-10-01', text: 'First' },
-      { date: '2026-10-02', series: 's2', text: 'Third' },
+      { label: '2026-10-01', text: 'First' },
+      { label: '2026-10-02', series: 's2', text: 'Third' },
     ];
     const charts = nested(await drawChart('cf-line-chart', { series: many(5), data, annotations }));
     expect(all(charts, 'series')).toEqual(many(5).map((one, i) => [{ ...one, slot: i + 1 }]));
@@ -167,4 +169,13 @@ checkContract(import.meta.dirname, samples, {
     'cf-line-chart__line--s8',
     'cf-line-chart__tooltip-row',
   ],
+});
+
+describe('a line chart whose labels are not days', () => {
+  it('writes the labels as they are, under the axis, in the tooltip and in the table', async () => {
+    const data = ['Mon', 'Tue', 'Wed'].map((label, i) => ({ label, values: { a: 10 + i } }));
+    const root = await drawChart('cf-line-chart', { data, series: [{ key: 'a', label: 'A' }] }, 600);
+    expect([...root.querySelectorAll('.cf-chart-axis__category')].map((one) => one.textContent)).toEqual(['Mon', 'Tue', 'Wed']);
+    expect([...root.querySelectorAll('table th')].map((one) => one.textContent)).toEqual(['Category', 'A', 'Mon', 'Tue', 'Wed']);
+  });
 });

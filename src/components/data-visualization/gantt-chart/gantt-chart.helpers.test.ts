@@ -65,7 +65,7 @@ describe('the rows of a Gantt chart', () => {
       { key: 'p2', label: 'Ship' },
       { key: 'p3', label: 'Empty' },
     ];
-    const rows = rowList([task('a', '2026-01-01', undefined, { phase: 'p2' }), task('b', '2026-01-01', undefined, { phase: 'nope' })], phases);
+    const rows = rowList([task('a', '2026-01-01', undefined, { series: 'p2' }), task('b', '2026-01-01', undefined, { series: 'nope' })], phases);
     expect(rows.map((r) => (r.type === 'group' ? `group ${r.phase.key}` : `task ${r.task.id}`))).toEqual([
       'group p1',
       'task b',
@@ -129,7 +129,7 @@ describe('a Gantt chart that is narrow or wide', () => {
   const phases = [{ key: 'p1', label: 'Build' }];
   const long = 'A very long name for a task that cannot stay on one line of a narrow drawing';
   const rows = rowList(
-    [task('a', '2026-11-05', '2026-12-20', { phase: 'p1', label: long }), task('b', '2027-01-10', '2027-02-03', { phase: 'p1' })],
+    [task('a', '2026-11-05', '2026-12-20', { series: 'p1', label: long }), task('b', '2027-01-10', '2027-02-03', { series: 'p1' })],
     phases,
   );
   const at = (w: number): ReturnType<typeof layoutFor> => layoutFor(rows, w, { grouped: true, reader: 'en' });

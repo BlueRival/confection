@@ -80,6 +80,25 @@
     fill: color-mix(in srgb, var(--cf-color-text-primary) calc(var(--cf-opacity-state-hover) * 100%), transparent);
   }
 
+  /* The notes and the reference values that the drawing itself does not show. */
+  .cf-chart-axis__remarks {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-space-050);
+    max-inline-size: 72ch;
+    margin: 0;
+    padding: 0;
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
+    list-style: none;
+  }
+
+  .cf-chart-axis--bare :is(.cf-chart-axis__grid, .cf-chart-axis__baseline, .cf-chart-axis__tick, .cf-chart-axis__category) {
+    display: none;
+  }
+
   .cf-chart-axis__summary {
     max-inline-size: 72ch;
     color: var(--cf-color-text-secondary);

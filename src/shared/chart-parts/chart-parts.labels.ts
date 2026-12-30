@@ -25,6 +25,12 @@ export const time = (date: Printable): number => {
   return Date.UTC(y, m - 1, d);
 };
 
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+// Whether every label is a day, written as 2026-10-01.
+export const areDays = (labels: readonly (string | undefined)[]): boolean =>
+  labels.length > 0 && labels.every((label) => label !== undefined && ISO_DATE.test(label));
+
 // Today as YYYY-MM-DD in UTC, for charts that mark the current date when the page does not pass one.
 export const todayString = (): string => new Date().toISOString().slice(0, 10);
 

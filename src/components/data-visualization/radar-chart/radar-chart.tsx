@@ -1,7 +1,6 @@
 // Implements components/radar-chart/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, and radar chart classes inside its shadow root.
-import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
-import type { EventEmitter } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfChart } from '../../../shared/chart';
 import { niceTicks, formatValue, tickFormat } from '../../../shared/chart.helpers';
@@ -40,8 +39,8 @@ const RING_VALUE_START = 10;
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
     '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
     'radar-chart.css',
     '../../../shared/skeleton-shape.css',
@@ -58,12 +57,6 @@ export class CfRadarChart extends CfChart {
   @Prop() max?: number;
   /** The name of the category column in the table of the data. Without it, the text `measure` of the language of the page: "Measure" in English. */
   @Prop() categoryLabel?: string;
-  /** When an axis becomes the active reading, by pointer or keyboard. detail: { index, label, values }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
-    index: number;
-    label: string | undefined;
-    values: Readonly<Record<string, number | null | undefined>> | undefined;
-  }>;
 
   protected override kind: TextKey = 'radarChart';
 
@@ -89,7 +82,7 @@ export class CfRadarChart extends CfChart {
   }
 
   protected override get points(): ChartPoint[] {
-    return this.axes.map((r) => ({ label: r.label ?? '', value: null }));
+    return this.axes.map((r) => ({ label: r.label ?? '', values: r.values }));
   }
   protected override get tableColumns(): string[] {
     return [this.categoryLabel ?? textOf(this.host, 'measure'), ...this.series.map((s) => s.label)];
@@ -104,14 +97,6 @@ export class CfRadarChart extends CfChart {
       return null;
     }
     return { value: this.series.map((s) => `${s.label} ${formatValue(this.cellOf(r, s), this.fmt)}`).join(', '), label: r.label ?? '' };
-  }
-
-  override componentDidRender(): void {
-    super.componentDidRender();
-    const r = this.activeChanged() ? this.axes[this.active] : undefined;
-    if (r) {
-      this.cfPointFocus.emit({ index: this.active, label: r.label, values: r.values });
-    }
   }
 
   protected override renderLegend(): VNode | null {
