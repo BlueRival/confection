@@ -28,7 +28,7 @@
 2. The label of a system is a name: "Booking service". The label of a step starts with a verb: "Pack the order". The label of a decision is a question: "In stock?".
 3. The detail names the product, the owner or the kind, in 1 to 3 words.
 4. The status is one word: "Healthy", "Slow". The badge is 1 or 2 words: "New", "Phase 2".
-5. Give each color one meaning, such as one team, and say it in a `diagram-legend`.
+5. Give each color one meaning, such as one team, and say it in a `legend`.
 6. A note states one point in 1 or 2 sentences, in its `detail`. Join it to its node with `line="dotted"` and `arrows="none"`. Show at most 5 notes.
 7. Put a logo in the `icon` slot. Hide it from assistive technology, because the label has the name.
 
@@ -44,4 +44,4 @@
 
 - `connector`: joins two nodes.
 - `diagram-canvas`: places the nodes by itself.
-- `diagram-legend`: explains the shapes and the colors of a drawing.
+- `legend`: explains the shapes and the colors of a drawing.

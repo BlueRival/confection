@@ -1,0 +1,152 @@
+/* The parts of a legend beyond its list: a heading, sections, a frame, columns, entries to press, and the symbols of a diagram. */
+@layer cf.elements {
+  .cf-legend__frame {
+    display: grid;
+    gap: var(--cf-space-150);
+    min-inline-size: 0;
+  }
+
+  .cf-legend__frame--framed {
+    padding: var(--cf-space-200) var(--cf-space-300);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+    border-radius: var(--cf-radius-container);
+    background: var(--cf-color-background-surface);
+  }
+
+  .cf-legend__heading {
+    margin: 0;
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    letter-spacing: var(--cf-type-label-md-letter-spacing);
+  }
+
+  .cf-legend__section {
+    display: grid;
+    gap: var(--cf-space-100);
+    min-inline-size: 0;
+  }
+
+  .cf-legend__title {
+    margin: 0;
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-type-label-sm-font-weight);
+    font-size: var(--cf-type-label-sm-font-size);
+    line-height: var(--cf-type-label-sm-line-height);
+    letter-spacing: var(--cf-type-label-sm-letter-spacing);
+  }
+
+  /* Columns of one width, as many as fit: the marks and the labels of a long legend line up. */
+  .cf-legend--columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(12rem, 100%), 1fr));
+    align-items: center;
+  }
+
+  /* An entry that can be pressed. */
+  .cf-legend__button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cf-space-100);
+    min-block-size: var(--cf-size-control-sm);
+    max-inline-size: 100%;
+    padding: var(--cf-space-050) var(--cf-space-150);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+    border-radius: var(--cf-radius-pill);
+    background: var(--cf-color-background-surface);
+    color: var(--cf-color-text-primary);
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .cf-legend__button:hover {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), var(--cf-color-background-surface));
+  }
+
+  .cf-legend__button:active {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-pressed) * 100%), var(--cf-color-background-surface));
+  }
+
+  /* A hidden series has a faint mark, a dashed outline, a muted name, and a crossed-out eye. */
+  .cf-legend__button[aria-pressed="false"] {
+    border-style: dashed;
+    border-color: var(--cf-color-border-strong);
+    color: var(--cf-color-text-secondary);
+  }
+
+  .cf-legend__button[aria-disabled="true"] {
+    cursor: default;
+  }
+
+  .cf-legend__button[aria-pressed="false"] .cf-legend__swatch,
+  .cf-legend__button[aria-pressed="false"] .cf-legend__symbol {
+    opacity: 0.3;
+  }
+
+  .cf-legend__button .cf-legend__value {
+    color: var(--cf-color-text-secondary);
+  }
+
+  .cf-legend__state {
+    flex: none;
+    inline-size: 1em;
+    block-size: 1em;
+  }
+
+  .cf-legend__reset {
+    min-block-size: var(--cf-size-control-sm);
+    padding: var(--cf-space-050) var(--cf-space-100);
+    border: 0;
+    background: none;
+    color: var(--cf-color-text-link);
+    font: inherit;
+    text-decoration-line: underline;
+    cursor: pointer;
+  }
+
+  /* The symbol of a diagram: a box of one size for every kind, so the labels line up. */
+  .cf-legend__symbol {
+    display: grid;
+    flex: none;
+    grid-template: 100% / 100%;
+    place-items: center;
+    inline-size: 56px;
+    block-size: 32px;
+  }
+
+  /* A node or a group at half its size, with a border that keeps its width. */
+  .cf-legend__shape {
+    --_width: calc(2 * max(var(--cf-border-width-thin), 1px));
+
+    inline-size: 88px;
+    block-size: 52px;
+    min-block-size: 0;
+    padding: 0;
+    border-width: var(--_width);
+    scale: 0.5;
+  }
+
+  .cf-legend__shape.cf-diagram-node--strong {
+    --_width: calc(2 * max(var(--cf-border-width-thick), 2px));
+  }
+
+  .cf-legend__shape .cf-diagram-node__icon {
+    inline-size: 36px;
+    block-size: 36px;
+  }
+
+  @media (forced-colors: active) {
+    .cf-legend__button {
+      border-color: ButtonText;
+    }
+
+    .cf-legend__button[aria-pressed="true"] {
+      font-weight: var(--cf-font-weight-bold);
+    }
+  }
+}

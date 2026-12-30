@@ -54,9 +54,8 @@ import { HomeNewsItem, HomeTask } from "./components/page/home-page/home-page.ty
 import { GalleryPicture } from "./components/media/image-gallery/image-gallery.types";
 import { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
 import { AffectedService, IncidentUpdate } from "./components/status/incident-communication/incident-communication.types";
-import { LegendItem, SeriesToggleDetail } from "./components/data-visualization/interactive-legend/interactive-legend.types";
 import { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
-import { LegendItem as LegendItem1 } from "./components/data-display/legend/legend.types";
+import { LegendItem, LegendSymbol, SeriesToggleDetail } from "./components/data-display/legend/legend.types";
 import { LinkListLink } from "./components/content/link-list/link-list.types";
 import { ListAndDetailView } from "./components/screen/list-and-detail/list-and-detail.types";
 import { Politeness } from "./shared/live-region-announcer/live-region-announcer.types";
@@ -143,9 +142,8 @@ export { HomeNewsItem, HomeTask } from "./components/page/home-page/home-page.ty
 export { GalleryPicture } from "./components/media/image-gallery/image-gallery.types";
 export { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
 export { AffectedService, IncidentUpdate } from "./components/status/incident-communication/incident-communication.types";
-export { LegendItem, SeriesToggleDetail } from "./components/data-visualization/interactive-legend/interactive-legend.types";
 export { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
-export { LegendItem as LegendItem1 } from "./components/data-display/legend/legend.types";
+export { LegendItem, LegendSymbol, SeriesToggleDetail } from "./components/data-display/legend/legend.types";
 export { LinkListLink } from "./components/content/link-list/link-list.types";
 export { ListAndDetailView } from "./components/screen/list-and-detail/list-and-detail.types";
 export { Politeness } from "./shared/live-region-announcer/live-region-announcer.types";
@@ -3693,77 +3691,6 @@ export namespace Components {
         "label": string;
     }
     /**
-     * A diagram legend says what the shapes, the lines and the colors of a diagram mean. Put a `cf-diagram-legend-item` in it for each, with the same settings as
-     * in the diagram.
-     */
-    interface CfDiagramLegend {
-        /**
-          * How the entries lie: in columns, or one below the other, such as beside a diagram.
-          * @default 'across'
-         */
-        "direction": 'across' | 'down';
-        /**
-          * The heading, such as "Legend". It also names the list for a screen reader.
-          * @default ''
-         */
-        "label": string;
-    }
-    /**
-     * One entry of a `cf-diagram-legend`: a symbol and what it means. It draws nothing itself: the legend draws it. Give it the same settings as the node, the
-     * connector or the group that it explains, so the symbol looks the same.
-     */
-    interface CfDiagramLegendItem {
-        /**
-          * Which ends of a connector have an arrowhead.
-          * @default 'end'
-         */
-        "arrows": 'end' | 'start' | 'both' | 'none';
-        /**
-          * The border of a group.
-          * @default 'solid'
-         */
-        "border": 'solid' | 'dashed';
-        /**
-          * The color: 0 for neutral, or 1 to 8 for a chart color of the brand.
-          * @default 0
-         */
-        "color": number;
-        /**
-          * How much a node stands out.
-          * @default 'none'
-         */
-        "emphasis": 'none' | 'strong' | 'quiet';
-        /**
-          * The icon of a node.
-         */
-        "icon"?: IconName;
-        /**
-          * What the symbol means, in 1 to 5 words.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The line of a connector.
-          * @default 'solid'
-         */
-        "line": 'solid' | 'dashed' | 'dotted';
-        /**
-          * The shape of a node.
-          * @default 'box'
-         */
-        "shape": 'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note';
-        /**
-          * Whether the path of a connector carries anything.
-          * @default 'open'
-         */
-        "state": 'open' | 'closed' | 'broken';
-        /**
-          * What the entry explains: a node, a connector, a group, or the number of a step.
-          * @default 'node'
-         */
-        "symbol": 'node' | 'connector' | 'group' | 'step';
-    }
-    /**
      * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
      * kind it is, and the label names it. It grows with its text.
      * Give it an `id` and join it to others with `connector`.
@@ -5566,35 +5493,6 @@ export namespace Components {
         "variant": 'info' | 'success' | 'warning' | 'error';
     }
     /**
-     * A legend whose items switch series on and off. Each item is a toggle button with aria-pressed. A series keeps its
-     * color slot while it is hidden and when the series around it change.
-     * `items` is [{ key, label, slot, shape, value }]. `slot` (1 to 8) is the categorical color, and defaults to the item's
-     * position. `shape` is square (default), dot, line, triangle, diamond, and `tone="neutral"` draws the neutral color.
-     * `hidden` is the list of hidden keys.
-     * @fires cf-series-toggle - When an item is switched or Show all is chosen. detail: { key, visible, hidden }.
-     */
-    interface CfInteractiveLegend {
-        /**
-          * The keys of the series that are switched off.
-          * @default []
-         */
-        "hidden": string[];
-        /**
-          * The entries to show, as a list.
-          * @default []
-         */
-        "items": LegendItem[];
-        /**
-          * The accessible name of the legend. Without it, the text `series` of the language of the page: "Series" in English.
-         */
-        "label"?: string;
-        /**
-          * The fewest series that must stay on.
-          * @default 1
-         */
-        "minVisible": number;
-    }
-    /**
      * A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a
      * `cf-key-value-list-row` between the tags, with the label as an attribute and the value as its content. A list of plain
      * text pairs can also be set with the `rows` property. The list is a `dl` element, so assistive technology announces
@@ -5638,28 +5536,58 @@ export namespace Components {
         "label": string;
     }
     /**
-     * A legend names the series of a chart: a swatch with the color and the shape of the series, and its label. The entries
-     * are a property: `items` is [{ label, value, slot, color }]. `slot` is the chart color from 1 to 8, or a severity level
-     * (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of
-     * its position. `color` is a palette color name, for a category that is not a chart series.
+     * A legend says what the marks of a chart or a diagram mean: a mark and its label. The entries are a property, tags between the tags of
+     * the legend, or both. `items` is [{ label, value, slot, color, shape, icon, section, key }]. `slot` is the chart color from 1 to 8, or a
+     * severity level (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of
+     * its position. `color` is a palette color name, for a category that is not a chart series. A `cf-legend-item` tag takes the same
+     * settings.
+     * A mark is a swatch of a color in a shape, an icon, or the symbol of a diagram: a node, a connector, a group or a step (`symbol`).
+     * Entries with the same `section` stand together under that title. With `interactive`, each entry is a button that switches its series
+     * off and on: `hidden` holds the keys that are off, and a series keeps its color while it is hidden.
+     * @fires cf-series-toggle - When an entry is switched or Show all is chosen. detail: { key, visible, hidden }.
      */
     interface CfLegend {
+        /**
+          * Draws a frame and a surface around the legend, such as for a legend that lies on a diagram.
+          * @default false
+         */
+        "framed": boolean;
+        /**
+          * A heading above the entries, such as "Legend".
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The keys of the entries that are switched off, in a legend that is `interactive`.
+          * @default []
+         */
+        "hidden": string[];
+        /**
+          * Makes each entry a button that switches its series off and on.
+          * @default false
+         */
+        "interactive": boolean;
         /**
           * The entries to show, as a list.
           * @default []
          */
-        "items": LegendItem1[];
+        "items": LegendItem[];
         /**
-          * The accessible name of the legend, read by a screen reader. Without it, the text `chartLegend` of the language of the page: "Chart legend" in English.
+          * The accessible name of the legend, read by a screen reader. Without it, the heading, or else the text `chartLegend` of the language of the page: "Chart legend" in English.
          */
         "label"?: string;
         /**
-          * The direction of the entries: horizontal or vertical.
+          * How the entries lie: in a row that wraps, one below the other, or in columns of one width.
           * @default 'horizontal'
          */
-        "layout": 'horizontal' | 'vertical';
+        "layout": 'horizontal' | 'vertical' | 'columns';
         /**
-          * The shape of the swatches: square, line, or dot.
+          * The fewest entries that must stay on.
+          * @default 1
+         */
+        "minVisible": number;
+        /**
+          * The shape of the swatches: square, line, or dot. An entry with a shape of its own keeps it.
           * @default 'square'
          */
         "shape": 'square' | 'line' | 'dot';
@@ -5668,6 +5596,70 @@ export namespace Components {
           * @default false
          */
         "showValues": boolean;
+    }
+    /**
+     * One entry of a `cf-legend`: a mark and what it means. It draws nothing itself: the legend draws it. For the symbol of a diagram, give it
+     * the same settings as the node, the connector or the group that it explains, so the symbol looks the same.
+     */
+    interface CfLegendItem {
+        /**
+          * Which ends of a connector have an arrowhead.
+          * @default 'end'
+         */
+        "arrows": 'end' | 'start' | 'both' | 'none';
+        /**
+          * The border of a group.
+          * @default 'solid'
+         */
+        "border": 'solid' | 'dashed';
+        /**
+          * The color: a chart color of the brand from 1 to 8, a severity level such as `severity-high`, or the name of a palette color. Without it, a swatch takes the color of its place and a symbol is neutral.
+          * @default ''
+         */
+        "color": string;
+        /**
+          * How much a node stands out.
+          * @default 'none'
+         */
+        "emphasis": 'none' | 'strong' | 'quiet';
+        /**
+          * An icon: the mark of a swatch, in its color, or the icon of a node.
+         */
+        "icon"?: IconName;
+        /**
+          * What the mark means, in 1 to 5 words.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The line of a connector.
+          * @default 'solid'
+         */
+        "line": 'solid' | 'dashed' | 'dotted';
+        /**
+          * The title of the section of the legend that the entry stands in. Entries with the same title stand together.
+          * @default ''
+         */
+        "section": string;
+        /**
+          * The shape: of a swatch (square, dot, line, triangle, diamond), or of a node (box, pill, diamond, cylinder, tube, document, stack, note).
+         */
+        "shape"?: 'square' | 'dot' | 'line' | 'triangle' | 'diamond' | 'box' | 'pill' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note';
+        /**
+          * Whether the path of a connector carries anything.
+          * @default 'open'
+         */
+        "state": 'open' | 'closed' | 'broken';
+        /**
+          * What the mark is: a swatch of a color, or the symbol of a node, a connector, a group, or the number of a step of a diagram.
+          * @default 'color'
+         */
+        "symbol": LegendSymbol;
+        /**
+          * The value of the entry, drawn after its label when the legend has `show-values`.
+          * @default ''
+         */
+        "value": string;
     }
     /**
      * A lightbox opens anything of a page large over it: a picture, a video, a map, a chart. Each element between its tags is one item, and none of them shows
@@ -11123,9 +11115,9 @@ export interface CfInlineEditCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfInlineEditElement;
 }
-export interface CfInteractiveLegendCustomEvent<T> extends CustomEvent<T> {
+export interface CfLegendCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLCfInteractiveLegendElement;
+    target: HTMLCfLegendElement;
 }
 export interface CfLightboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -12502,26 +12494,6 @@ declare global {
         new (): HTMLCfDiagramGroupElement;
     };
     /**
-     * A diagram legend says what the shapes, the lines and the colors of a diagram mean. Put a `cf-diagram-legend-item` in it for each, with the same settings as
-     * in the diagram.
-     */
-    interface HTMLCfDiagramLegendElement extends Components.CfDiagramLegend, HTMLStencilElement {
-    }
-    var HTMLCfDiagramLegendElement: {
-        prototype: HTMLCfDiagramLegendElement;
-        new (): HTMLCfDiagramLegendElement;
-    };
-    /**
-     * One entry of a `cf-diagram-legend`: a symbol and what it means. It draws nothing itself: the legend draws it. Give it the same settings as the node, the
-     * connector or the group that it explains, so the symbol looks the same.
-     */
-    interface HTMLCfDiagramLegendItemElement extends Components.CfDiagramLegendItem, HTMLStencilElement {
-    }
-    var HTMLCfDiagramLegendItemElement: {
-        prototype: HTMLCfDiagramLegendItemElement;
-        new (): HTMLCfDiagramLegendItemElement;
-    };
-    /**
      * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
      * kind it is, and the label names it. It grows with its text.
      * Give it an `id` and join it to others with `connector`.
@@ -13263,31 +13235,6 @@ declare global {
         prototype: HTMLCfInlineMessageElement;
         new (): HTMLCfInlineMessageElement;
     };
-    interface HTMLCfInteractiveLegendElementEventMap {
-        "cf-series-toggle": SeriesToggleDetail;
-    }
-    /**
-     * A legend whose items switch series on and off. Each item is a toggle button with aria-pressed. A series keeps its
-     * color slot while it is hidden and when the series around it change.
-     * `items` is [{ key, label, slot, shape, value }]. `slot` (1 to 8) is the categorical color, and defaults to the item's
-     * position. `shape` is square (default), dot, line, triangle, diamond, and `tone="neutral"` draws the neutral color.
-     * `hidden` is the list of hidden keys.
-     * @fires cf-series-toggle - When an item is switched or Show all is chosen. detail: { key, visible, hidden }.
-     */
-    interface HTMLCfInteractiveLegendElement extends Components.CfInteractiveLegend, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfInteractiveLegendElementEventMap>(type: K, listener: (this: HTMLCfInteractiveLegendElement, ev: CfInteractiveLegendCustomEvent<HTMLCfInteractiveLegendElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfInteractiveLegendElementEventMap>(type: K, listener: (this: HTMLCfInteractiveLegendElement, ev: CfInteractiveLegendCustomEvent<HTMLCfInteractiveLegendElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfInteractiveLegendElement: {
-        prototype: HTMLCfInteractiveLegendElement;
-        new (): HTMLCfInteractiveLegendElement;
-    };
     /**
      * A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a
      * `cf-key-value-list-row` between the tags, with the label as an attribute and the value as its content. A list of plain
@@ -13310,17 +13257,43 @@ declare global {
         prototype: HTMLCfKeyValueListRowElement;
         new (): HTMLCfKeyValueListRowElement;
     };
+    interface HTMLCfLegendElementEventMap {
+        "cf-series-toggle": SeriesToggleDetail;
+    }
     /**
-     * A legend names the series of a chart: a swatch with the color and the shape of the series, and its label. The entries
-     * are a property: `items` is [{ label, value, slot, color }]. `slot` is the chart color from 1 to 8, or a severity level
-     * (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of
-     * its position. `color` is a palette color name, for a category that is not a chart series.
+     * A legend says what the marks of a chart or a diagram mean: a mark and its label. The entries are a property, tags between the tags of
+     * the legend, or both. `items` is [{ label, value, slot, color, shape, icon, section, key }]. `slot` is the chart color from 1 to 8, or a
+     * severity level (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of
+     * its position. `color` is a palette color name, for a category that is not a chart series. A `cf-legend-item` tag takes the same
+     * settings.
+     * A mark is a swatch of a color in a shape, an icon, or the symbol of a diagram: a node, a connector, a group or a step (`symbol`).
+     * Entries with the same `section` stand together under that title. With `interactive`, each entry is a button that switches its series
+     * off and on: `hidden` holds the keys that are off, and a series keeps its color while it is hidden.
+     * @fires cf-series-toggle - When an entry is switched or Show all is chosen. detail: { key, visible, hidden }.
      */
     interface HTMLCfLegendElement extends Components.CfLegend, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfLegendElementEventMap>(type: K, listener: (this: HTMLCfLegendElement, ev: CfLegendCustomEvent<HTMLCfLegendElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfLegendElementEventMap>(type: K, listener: (this: HTMLCfLegendElement, ev: CfLegendCustomEvent<HTMLCfLegendElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfLegendElement: {
         prototype: HTMLCfLegendElement;
         new (): HTMLCfLegendElement;
+    };
+    /**
+     * One entry of a `cf-legend`: a mark and what it means. It draws nothing itself: the legend draws it. For the symbol of a diagram, give it
+     * the same settings as the node, the connector or the group that it explains, so the symbol looks the same.
+     */
+    interface HTMLCfLegendItemElement extends Components.CfLegendItem, HTMLStencilElement {
+    }
+    var HTMLCfLegendItemElement: {
+        prototype: HTMLCfLegendItemElement;
+        new (): HTMLCfLegendItemElement;
     };
     interface HTMLCfLightboxElementEventMap {
         "cf-item-change": { current: number };
@@ -15260,8 +15233,6 @@ declare global {
         "cf-details": HTMLCfDetailsElement;
         "cf-diagram-canvas": HTMLCfDiagramCanvasElement;
         "cf-diagram-group": HTMLCfDiagramGroupElement;
-        "cf-diagram-legend": HTMLCfDiagramLegendElement;
-        "cf-diagram-legend-item": HTMLCfDiagramLegendItemElement;
         "cf-diagram-node": HTMLCfDiagramNodeElement;
         "cf-diverging-bar-chart": HTMLCfDivergingBarChartElement;
         "cf-document-canvas": HTMLCfDocumentCanvasElement;
@@ -15300,10 +15271,10 @@ declare global {
         "cf-incident-communication": HTMLCfIncidentCommunicationElement;
         "cf-inline-edit": HTMLCfInlineEditElement;
         "cf-inline-message": HTMLCfInlineMessageElement;
-        "cf-interactive-legend": HTMLCfInteractiveLegendElement;
         "cf-key-value-list": HTMLCfKeyValueListElement;
         "cf-key-value-list-row": HTMLCfKeyValueListRowElement;
         "cf-legend": HTMLCfLegendElement;
+        "cf-legend-item": HTMLCfLegendItemElement;
         "cf-lightbox": HTMLCfLightboxElement;
         "cf-line-chart": HTMLCfLineChartElement;
         "cf-link": HTMLCfLinkElement;
@@ -19002,77 +18973,6 @@ declare namespace LocalJSX {
         "label"?: string;
     }
     /**
-     * A diagram legend says what the shapes, the lines and the colors of a diagram mean. Put a `cf-diagram-legend-item` in it for each, with the same settings as
-     * in the diagram.
-     */
-    interface CfDiagramLegend {
-        /**
-          * How the entries lie: in columns, or one below the other, such as beside a diagram.
-          * @default 'across'
-         */
-        "direction"?: 'across' | 'down';
-        /**
-          * The heading, such as "Legend". It also names the list for a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-    }
-    /**
-     * One entry of a `cf-diagram-legend`: a symbol and what it means. It draws nothing itself: the legend draws it. Give it the same settings as the node, the
-     * connector or the group that it explains, so the symbol looks the same.
-     */
-    interface CfDiagramLegendItem {
-        /**
-          * Which ends of a connector have an arrowhead.
-          * @default 'end'
-         */
-        "arrows"?: 'end' | 'start' | 'both' | 'none';
-        /**
-          * The border of a group.
-          * @default 'solid'
-         */
-        "border"?: 'solid' | 'dashed';
-        /**
-          * The color: 0 for neutral, or 1 to 8 for a chart color of the brand.
-          * @default 0
-         */
-        "color"?: number;
-        /**
-          * How much a node stands out.
-          * @default 'none'
-         */
-        "emphasis"?: 'none' | 'strong' | 'quiet';
-        /**
-          * The icon of a node.
-         */
-        "icon"?: IconName;
-        /**
-          * What the symbol means, in 1 to 5 words.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The line of a connector.
-          * @default 'solid'
-         */
-        "line"?: 'solid' | 'dashed' | 'dotted';
-        /**
-          * The shape of a node.
-          * @default 'box'
-         */
-        "shape"?: 'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note';
-        /**
-          * Whether the path of a connector carries anything.
-          * @default 'open'
-         */
-        "state"?: 'open' | 'closed' | 'broken';
-        /**
-          * What the entry explains: a node, a connector, a group, or the number of a step.
-          * @default 'node'
-         */
-        "symbol"?: 'node' | 'connector' | 'group' | 'step';
-    }
-    /**
      * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
      * kind it is, and the label names it. It grows with its text.
      * Give it an `id` and join it to others with `connector`.
@@ -20940,39 +20840,6 @@ declare namespace LocalJSX {
         "variant"?: 'info' | 'success' | 'warning' | 'error';
     }
     /**
-     * A legend whose items switch series on and off. Each item is a toggle button with aria-pressed. A series keeps its
-     * color slot while it is hidden and when the series around it change.
-     * `items` is [{ key, label, slot, shape, value }]. `slot` (1 to 8) is the categorical color, and defaults to the item's
-     * position. `shape` is square (default), dot, line, triangle, diamond, and `tone="neutral"` draws the neutral color.
-     * `hidden` is the list of hidden keys.
-     * @fires cf-series-toggle - When an item is switched or Show all is chosen. detail: { key, visible, hidden }.
-     */
-    interface CfInteractiveLegend {
-        /**
-          * The keys of the series that are switched off.
-          * @default []
-         */
-        "hidden"?: string[];
-        /**
-          * The entries to show, as a list.
-          * @default []
-         */
-        "items"?: LegendItem[];
-        /**
-          * The accessible name of the legend. Without it, the text `series` of the language of the page: "Series" in English.
-         */
-        "label"?: string;
-        /**
-          * The fewest series that must stay on.
-          * @default 1
-         */
-        "minVisible"?: number;
-        /**
-          * When an item is switched or Show all is chosen. detail: { key, visible, hidden }.
-         */
-        "onCf-series-toggle"?: (event: CfInteractiveLegendCustomEvent<SeriesToggleDetail>) => void;
-    }
-    /**
      * A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a
      * `cf-key-value-list-row` between the tags, with the label as an attribute and the value as its content. A list of plain
      * text pairs can also be set with the `rows` property. The list is a `dl` element, so assistive technology announces
@@ -21012,28 +20879,62 @@ declare namespace LocalJSX {
         "label"?: string;
     }
     /**
-     * A legend names the series of a chart: a swatch with the color and the shape of the series, and its label. The entries
-     * are a property: `items` is [{ label, value, slot, color }]. `slot` is the chart color from 1 to 8, or a severity level
-     * (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of
-     * its position. `color` is a palette color name, for a category that is not a chart series.
+     * A legend says what the marks of a chart or a diagram mean: a mark and its label. The entries are a property, tags between the tags of
+     * the legend, or both. `items` is [{ label, value, slot, color, shape, icon, section, key }]. `slot` is the chart color from 1 to 8, or a
+     * severity level (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of
+     * its position. `color` is a palette color name, for a category that is not a chart series. A `cf-legend-item` tag takes the same
+     * settings.
+     * A mark is a swatch of a color in a shape, an icon, or the symbol of a diagram: a node, a connector, a group or a step (`symbol`).
+     * Entries with the same `section` stand together under that title. With `interactive`, each entry is a button that switches its series
+     * off and on: `hidden` holds the keys that are off, and a series keeps its color while it is hidden.
+     * @fires cf-series-toggle - When an entry is switched or Show all is chosen. detail: { key, visible, hidden }.
      */
     interface CfLegend {
+        /**
+          * Draws a frame and a surface around the legend, such as for a legend that lies on a diagram.
+          * @default false
+         */
+        "framed"?: boolean;
+        /**
+          * A heading above the entries, such as "Legend".
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The keys of the entries that are switched off, in a legend that is `interactive`.
+          * @default []
+         */
+        "hidden"?: string[];
+        /**
+          * Makes each entry a button that switches its series off and on.
+          * @default false
+         */
+        "interactive"?: boolean;
         /**
           * The entries to show, as a list.
           * @default []
          */
-        "items"?: LegendItem1[];
+        "items"?: LegendItem[];
         /**
-          * The accessible name of the legend, read by a screen reader. Without it, the text `chartLegend` of the language of the page: "Chart legend" in English.
+          * The accessible name of the legend, read by a screen reader. Without it, the heading, or else the text `chartLegend` of the language of the page: "Chart legend" in English.
          */
         "label"?: string;
         /**
-          * The direction of the entries: horizontal or vertical.
+          * How the entries lie: in a row that wraps, one below the other, or in columns of one width.
           * @default 'horizontal'
          */
-        "layout"?: 'horizontal' | 'vertical';
+        "layout"?: 'horizontal' | 'vertical' | 'columns';
         /**
-          * The shape of the swatches: square, line, or dot.
+          * The fewest entries that must stay on.
+          * @default 1
+         */
+        "minVisible"?: number;
+        /**
+          * When an entry is switched or Show all is chosen. detail: { key, visible, hidden }.
+         */
+        "onCf-series-toggle"?: (event: CfLegendCustomEvent<SeriesToggleDetail>) => void;
+        /**
+          * The shape of the swatches: square, line, or dot. An entry with a shape of its own keeps it.
           * @default 'square'
          */
         "shape"?: 'square' | 'line' | 'dot';
@@ -21042,6 +20943,70 @@ declare namespace LocalJSX {
           * @default false
          */
         "showValues"?: boolean;
+    }
+    /**
+     * One entry of a `cf-legend`: a mark and what it means. It draws nothing itself: the legend draws it. For the symbol of a diagram, give it
+     * the same settings as the node, the connector or the group that it explains, so the symbol looks the same.
+     */
+    interface CfLegendItem {
+        /**
+          * Which ends of a connector have an arrowhead.
+          * @default 'end'
+         */
+        "arrows"?: 'end' | 'start' | 'both' | 'none';
+        /**
+          * The border of a group.
+          * @default 'solid'
+         */
+        "border"?: 'solid' | 'dashed';
+        /**
+          * The color: a chart color of the brand from 1 to 8, a severity level such as `severity-high`, or the name of a palette color. Without it, a swatch takes the color of its place and a symbol is neutral.
+          * @default ''
+         */
+        "color"?: string;
+        /**
+          * How much a node stands out.
+          * @default 'none'
+         */
+        "emphasis"?: 'none' | 'strong' | 'quiet';
+        /**
+          * An icon: the mark of a swatch, in its color, or the icon of a node.
+         */
+        "icon"?: IconName;
+        /**
+          * What the mark means, in 1 to 5 words.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The line of a connector.
+          * @default 'solid'
+         */
+        "line"?: 'solid' | 'dashed' | 'dotted';
+        /**
+          * The title of the section of the legend that the entry stands in. Entries with the same title stand together.
+          * @default ''
+         */
+        "section"?: string;
+        /**
+          * The shape: of a swatch (square, dot, line, triangle, diamond), or of a node (box, pill, diamond, cylinder, tube, document, stack, note).
+         */
+        "shape"?: 'square' | 'dot' | 'line' | 'triangle' | 'diamond' | 'box' | 'pill' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note';
+        /**
+          * Whether the path of a connector carries anything.
+          * @default 'open'
+         */
+        "state"?: 'open' | 'closed' | 'broken';
+        /**
+          * What the mark is: a swatch of a color, or the symbol of a node, a connector, a group, or the number of a step of a diagram.
+          * @default 'color'
+         */
+        "symbol"?: LegendSymbol;
+        /**
+          * The value of the entry, drawn after its label when the legend has `show-values`.
+          * @default ''
+         */
+        "value"?: string;
     }
     /**
      * A lightbox opens anything of a page large over it: a picture, a video, a map, a chart. Each element between its tags is one item, and none of them shows
@@ -27100,22 +27065,6 @@ declare namespace LocalJSX {
         "border": 'solid' | 'dashed';
         "color": number;
     }
-    interface CfDiagramLegendAttributes {
-        "label": string;
-        "direction": 'across' | 'down';
-    }
-    interface CfDiagramLegendItemAttributes {
-        "label": string;
-        "symbol": 'node' | 'connector' | 'group' | 'step';
-        "color": number;
-        "shape": 'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note';
-        "icon": IconName;
-        "emphasis": 'none' | 'strong' | 'quiet';
-        "line": 'solid' | 'dashed' | 'dotted';
-        "arrows": 'end' | 'start' | 'both' | 'none';
-        "state": 'open' | 'closed' | 'broken';
-        "border": 'solid' | 'dashed';
-    }
     interface CfDiagramNodeAttributes {
         "label": string;
         "detail": string;
@@ -27449,10 +27398,6 @@ declare namespace LocalJSX {
         "live": '' | 'status' | 'alert';
         "plain": boolean;
     }
-    interface CfInteractiveLegendAttributes {
-        "label": string;
-        "minVisible": number;
-    }
     interface CfKeyValueListAttributes {
         "skeletonActive": boolean;
         "variant": 'default' | 'bordered' | 'inline';
@@ -27462,10 +27407,28 @@ declare namespace LocalJSX {
         "label": string;
     }
     interface CfLegendAttributes {
-        "layout": 'horizontal' | 'vertical';
+        "layout": 'horizontal' | 'vertical' | 'columns';
         "shape": 'square' | 'line' | 'dot';
         "showValues": boolean;
         "label": string;
+        "heading": string;
+        "framed": boolean;
+        "interactive": boolean;
+        "minVisible": number;
+    }
+    interface CfLegendItemAttributes {
+        "label": string;
+        "section": string;
+        "value": string;
+        "symbol": LegendSymbol;
+        "color": string;
+        "shape": 'square' | 'dot' | 'line' | 'triangle' | 'diamond' | 'box' | 'pill' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note';
+        "icon": IconName;
+        "emphasis": 'none' | 'strong' | 'quiet';
+        "line": 'solid' | 'dashed' | 'dotted';
+        "arrows": 'end' | 'start' | 'both' | 'none';
+        "state": 'open' | 'closed' | 'broken';
+        "border": 'solid' | 'dashed';
     }
     interface CfLightboxAttributes {
         "current": number;
@@ -28539,8 +28502,6 @@ declare namespace LocalJSX {
         "cf-details": Omit<CfDetails, keyof CfDetailsAttributes> & { [K in keyof CfDetails & keyof CfDetailsAttributes]?: CfDetails[K] } & { [K in keyof CfDetails & keyof CfDetailsAttributes as `attr:${K}`]?: CfDetailsAttributes[K] } & { [K in keyof CfDetails & keyof CfDetailsAttributes as `prop:${K}`]?: CfDetails[K] };
         "cf-diagram-canvas": Omit<CfDiagramCanvas, keyof CfDiagramCanvasAttributes> & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes]?: CfDiagramCanvas[K] } & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes as `attr:${K}`]?: CfDiagramCanvasAttributes[K] } & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes as `prop:${K}`]?: CfDiagramCanvas[K] };
         "cf-diagram-group": Omit<CfDiagramGroup, keyof CfDiagramGroupAttributes> & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes]?: CfDiagramGroup[K] } & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes as `attr:${K}`]?: CfDiagramGroupAttributes[K] } & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes as `prop:${K}`]?: CfDiagramGroup[K] };
-        "cf-diagram-legend": Omit<CfDiagramLegend, keyof CfDiagramLegendAttributes> & { [K in keyof CfDiagramLegend & keyof CfDiagramLegendAttributes]?: CfDiagramLegend[K] } & { [K in keyof CfDiagramLegend & keyof CfDiagramLegendAttributes as `attr:${K}`]?: CfDiagramLegendAttributes[K] } & { [K in keyof CfDiagramLegend & keyof CfDiagramLegendAttributes as `prop:${K}`]?: CfDiagramLegend[K] };
-        "cf-diagram-legend-item": Omit<CfDiagramLegendItem, keyof CfDiagramLegendItemAttributes> & { [K in keyof CfDiagramLegendItem & keyof CfDiagramLegendItemAttributes]?: CfDiagramLegendItem[K] } & { [K in keyof CfDiagramLegendItem & keyof CfDiagramLegendItemAttributes as `attr:${K}`]?: CfDiagramLegendItemAttributes[K] } & { [K in keyof CfDiagramLegendItem & keyof CfDiagramLegendItemAttributes as `prop:${K}`]?: CfDiagramLegendItem[K] };
         "cf-diagram-node": Omit<CfDiagramNode, keyof CfDiagramNodeAttributes> & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes]?: CfDiagramNode[K] } & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes as `attr:${K}`]?: CfDiagramNodeAttributes[K] } & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes as `prop:${K}`]?: CfDiagramNode[K] };
         "cf-diverging-bar-chart": Omit<CfDivergingBarChart, keyof CfDivergingBarChartAttributes> & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes]?: CfDivergingBarChart[K] } & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes as `attr:${K}`]?: CfDivergingBarChartAttributes[K] } & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes as `prop:${K}`]?: CfDivergingBarChart[K] };
         "cf-document-canvas": Omit<CfDocumentCanvas, keyof CfDocumentCanvasAttributes> & { [K in keyof CfDocumentCanvas & keyof CfDocumentCanvasAttributes]?: CfDocumentCanvas[K] } & { [K in keyof CfDocumentCanvas & keyof CfDocumentCanvasAttributes as `attr:${K}`]?: CfDocumentCanvasAttributes[K] } & { [K in keyof CfDocumentCanvas & keyof CfDocumentCanvasAttributes as `prop:${K}`]?: CfDocumentCanvas[K] };
@@ -28579,10 +28540,10 @@ declare namespace LocalJSX {
         "cf-incident-communication": Omit<CfIncidentCommunication, keyof CfIncidentCommunicationAttributes> & { [K in keyof CfIncidentCommunication & keyof CfIncidentCommunicationAttributes]?: CfIncidentCommunication[K] } & { [K in keyof CfIncidentCommunication & keyof CfIncidentCommunicationAttributes as `attr:${K}`]?: CfIncidentCommunicationAttributes[K] } & { [K in keyof CfIncidentCommunication & keyof CfIncidentCommunicationAttributes as `prop:${K}`]?: CfIncidentCommunication[K] };
         "cf-inline-edit": Omit<CfInlineEdit, keyof CfInlineEditAttributes> & { [K in keyof CfInlineEdit & keyof CfInlineEditAttributes]?: CfInlineEdit[K] } & { [K in keyof CfInlineEdit & keyof CfInlineEditAttributes as `attr:${K}`]?: CfInlineEditAttributes[K] } & { [K in keyof CfInlineEdit & keyof CfInlineEditAttributes as `prop:${K}`]?: CfInlineEdit[K] };
         "cf-inline-message": Omit<CfInlineMessage, keyof CfInlineMessageAttributes> & { [K in keyof CfInlineMessage & keyof CfInlineMessageAttributes]?: CfInlineMessage[K] } & { [K in keyof CfInlineMessage & keyof CfInlineMessageAttributes as `attr:${K}`]?: CfInlineMessageAttributes[K] } & { [K in keyof CfInlineMessage & keyof CfInlineMessageAttributes as `prop:${K}`]?: CfInlineMessage[K] };
-        "cf-interactive-legend": Omit<CfInteractiveLegend, keyof CfInteractiveLegendAttributes> & { [K in keyof CfInteractiveLegend & keyof CfInteractiveLegendAttributes]?: CfInteractiveLegend[K] } & { [K in keyof CfInteractiveLegend & keyof CfInteractiveLegendAttributes as `attr:${K}`]?: CfInteractiveLegendAttributes[K] } & { [K in keyof CfInteractiveLegend & keyof CfInteractiveLegendAttributes as `prop:${K}`]?: CfInteractiveLegend[K] };
         "cf-key-value-list": Omit<CfKeyValueList, keyof CfKeyValueListAttributes> & { [K in keyof CfKeyValueList & keyof CfKeyValueListAttributes]?: CfKeyValueList[K] } & { [K in keyof CfKeyValueList & keyof CfKeyValueListAttributes as `attr:${K}`]?: CfKeyValueListAttributes[K] } & { [K in keyof CfKeyValueList & keyof CfKeyValueListAttributes as `prop:${K}`]?: CfKeyValueList[K] };
         "cf-key-value-list-row": Omit<CfKeyValueListRow, keyof CfKeyValueListRowAttributes> & { [K in keyof CfKeyValueListRow & keyof CfKeyValueListRowAttributes]?: CfKeyValueListRow[K] } & { [K in keyof CfKeyValueListRow & keyof CfKeyValueListRowAttributes as `attr:${K}`]?: CfKeyValueListRowAttributes[K] } & { [K in keyof CfKeyValueListRow & keyof CfKeyValueListRowAttributes as `prop:${K}`]?: CfKeyValueListRow[K] };
         "cf-legend": Omit<CfLegend, keyof CfLegendAttributes> & { [K in keyof CfLegend & keyof CfLegendAttributes]?: CfLegend[K] } & { [K in keyof CfLegend & keyof CfLegendAttributes as `attr:${K}`]?: CfLegendAttributes[K] } & { [K in keyof CfLegend & keyof CfLegendAttributes as `prop:${K}`]?: CfLegend[K] };
+        "cf-legend-item": Omit<CfLegendItem, keyof CfLegendItemAttributes> & { [K in keyof CfLegendItem & keyof CfLegendItemAttributes]?: CfLegendItem[K] } & { [K in keyof CfLegendItem & keyof CfLegendItemAttributes as `attr:${K}`]?: CfLegendItemAttributes[K] } & { [K in keyof CfLegendItem & keyof CfLegendItemAttributes as `prop:${K}`]?: CfLegendItem[K] };
         "cf-lightbox": Omit<CfLightbox, keyof CfLightboxAttributes> & { [K in keyof CfLightbox & keyof CfLightboxAttributes]?: CfLightbox[K] } & { [K in keyof CfLightbox & keyof CfLightboxAttributes as `attr:${K}`]?: CfLightboxAttributes[K] } & { [K in keyof CfLightbox & keyof CfLightboxAttributes as `prop:${K}`]?: CfLightbox[K] };
         "cf-line-chart": Omit<CfLineChart, keyof CfLineChartAttributes> & { [K in keyof CfLineChart & keyof CfLineChartAttributes]?: CfLineChart[K] } & { [K in keyof CfLineChart & keyof CfLineChartAttributes as `attr:${K}`]?: CfLineChartAttributes[K] } & { [K in keyof CfLineChart & keyof CfLineChartAttributes as `prop:${K}`]?: CfLineChart[K] };
         "cf-link": Omit<CfLink, keyof CfLinkAttributes> & { [K in keyof CfLink & keyof CfLinkAttributes]?: CfLink[K] } & { [K in keyof CfLink & keyof CfLinkAttributes as `attr:${K}`]?: CfLinkAttributes[K] } & { [K in keyof CfLink & keyof CfLinkAttributes as `prop:${K}`]?: CfLink[K] };
@@ -29214,16 +29175,6 @@ declare module "@stencil/core" {
              */
             "cf-diagram-group": LocalJSX.IntrinsicElements["cf-diagram-group"] & JSXBase.HTMLAttributes<HTMLCfDiagramGroupElement>;
             /**
-             * A diagram legend says what the shapes, the lines and the colors of a diagram mean. Put a `cf-diagram-legend-item` in it for each, with the same settings as
-             * in the diagram.
-             */
-            "cf-diagram-legend": LocalJSX.IntrinsicElements["cf-diagram-legend"] & JSXBase.HTMLAttributes<HTMLCfDiagramLegendElement>;
-            /**
-             * One entry of a `cf-diagram-legend`: a symbol and what it means. It draws nothing itself: the legend draws it. Give it the same settings as the node, the
-             * connector or the group that it explains, so the symbol looks the same.
-             */
-            "cf-diagram-legend-item": LocalJSX.IntrinsicElements["cf-diagram-legend-item"] & JSXBase.HTMLAttributes<HTMLCfDiagramLegendItemElement>;
-            /**
              * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
              * kind it is, and the label names it. It grows with its text.
              * Give it an `id` and join it to others with `connector`.
@@ -29530,15 +29481,6 @@ declare module "@stencil/core" {
              */
             "cf-inline-message": LocalJSX.IntrinsicElements["cf-inline-message"] & JSXBase.HTMLAttributes<HTMLCfInlineMessageElement>;
             /**
-             * A legend whose items switch series on and off. Each item is a toggle button with aria-pressed. A series keeps its
-             * color slot while it is hidden and when the series around it change.
-             * `items` is [{ key, label, slot, shape, value }]. `slot` (1 to 8) is the categorical color, and defaults to the item's
-             * position. `shape` is square (default), dot, line, triangle, diamond, and `tone="neutral"` draws the neutral color.
-             * `hidden` is the list of hidden keys.
-             * @fires cf-series-toggle - When an item is switched or Show all is chosen. detail: { key, visible, hidden }.
-             */
-            "cf-interactive-legend": LocalJSX.IntrinsicElements["cf-interactive-legend"] & JSXBase.HTMLAttributes<HTMLCfInteractiveLegendElement>;
-            /**
              * A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a
              * `cf-key-value-list-row` between the tags, with the label as an attribute and the value as its content. A list of plain
              * text pairs can also be set with the `rows` property. The list is a `dl` element, so assistive technology announces
@@ -29551,12 +29493,22 @@ declare module "@stencil/core" {
              */
             "cf-key-value-list-row": LocalJSX.IntrinsicElements["cf-key-value-list-row"] & JSXBase.HTMLAttributes<HTMLCfKeyValueListRowElement>;
             /**
-             * A legend names the series of a chart: a swatch with the color and the shape of the series, and its label. The entries
-             * are a property: `items` is [{ label, value, slot, color }]. `slot` is the chart color from 1 to 8, or a severity level
-             * (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of
-             * its position. `color` is a palette color name, for a category that is not a chart series.
+             * A legend says what the marks of a chart or a diagram mean: a mark and its label. The entries are a property, tags between the tags of
+             * the legend, or both. `items` is [{ label, value, slot, color, shape, icon, section, key }]. `slot` is the chart color from 1 to 8, or a
+             * severity level (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of
+             * its position. `color` is a palette color name, for a category that is not a chart series. A `cf-legend-item` tag takes the same
+             * settings.
+             * A mark is a swatch of a color in a shape, an icon, or the symbol of a diagram: a node, a connector, a group or a step (`symbol`).
+             * Entries with the same `section` stand together under that title. With `interactive`, each entry is a button that switches its series
+             * off and on: `hidden` holds the keys that are off, and a series keeps its color while it is hidden.
+             * @fires cf-series-toggle - When an entry is switched or Show all is chosen. detail: { key, visible, hidden }.
              */
             "cf-legend": LocalJSX.IntrinsicElements["cf-legend"] & JSXBase.HTMLAttributes<HTMLCfLegendElement>;
+            /**
+             * One entry of a `cf-legend`: a mark and what it means. It draws nothing itself: the legend draws it. For the symbol of a diagram, give it
+             * the same settings as the node, the connector or the group that it explains, so the symbol looks the same.
+             */
+            "cf-legend-item": LocalJSX.IntrinsicElements["cf-legend-item"] & JSXBase.HTMLAttributes<HTMLCfLegendItemElement>;
             /**
              * A lightbox opens anything of a page large over it: a picture, a video, a map, a chart. Each element between its tags is one item, and none of them shows
              * until the lightbox opens. With more than one item, buttons, the arrow keys and a swipe go to the one before and after. A picture can be made larger.

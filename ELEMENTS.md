@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (284)
+## Components and layouts (282)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -155,7 +155,6 @@ each spec file.
 | data-visualization/gauge                     | [elements/components/data-visualization/gauge.md](elements/components/data-visualization/gauge.md)                                         |
 | data-visualization/heatmap                   | [elements/components/data-visualization/heatmap.md](elements/components/data-visualization/heatmap.md)                                     |
 | data-visualization/histogram                 | [elements/components/data-visualization/histogram.md](elements/components/data-visualization/histogram.md)                                 |
-| data-visualization/interactive-legend        | [elements/components/data-visualization/interactive-legend.md](elements/components/data-visualization/interactive-legend.md)               |
 | data-visualization/line-chart                | [elements/components/data-visualization/line-chart.md](elements/components/data-visualization/line-chart.md)                               |
 | data-visualization/matrix-grid               | [elements/components/data-visualization/matrix-grid.md](elements/components/data-visualization/matrix-grid.md)                             |
 | data-visualization/meter-and-progress-chart  | [elements/components/data-visualization/meter-and-progress-chart.md](elements/components/data-visualization/meter-and-progress-chart.md)   |
@@ -177,7 +176,6 @@ each spec file.
 | data-visualization/waterfall-chart           | [elements/components/data-visualization/waterfall-chart.md](elements/components/data-visualization/waterfall-chart.md)                     |
 | diagram/connector                            | [elements/components/diagram/connector.md](elements/components/diagram/connector.md)                                                       |
 | diagram/diagram-group                        | [elements/components/diagram/diagram-group.md](elements/components/diagram/diagram-group.md)                                               |
-| diagram/diagram-legend                       | [elements/components/diagram/diagram-legend.md](elements/components/diagram/diagram-legend.md)                                             |
 | diagram/diagram-node                         | [elements/components/diagram/diagram-node.md](elements/components/diagram/diagram-node.md)                                                 |
 | diagram/drawing-title-block                  | [elements/components/diagram/drawing-title-block.md](elements/components/diagram/drawing-title-block.md)                                   |
 | diagram/sequence-diagram                     | [elements/components/diagram/sequence-diagram.md](elements/components/diagram/sequence-diagram.md)                                         |

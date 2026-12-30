@@ -16,7 +16,7 @@ describe('chart-tooltip', () => {
 describe('the guidance of chart-tooltip', () => {
   const group = path.join(import.meta.dirname, '..');
   const guidance = fs.readFileSync(path.join(import.meta.dirname, 'chart-tooltip.guidance.md'), 'utf8');
-  const parts = ['chart-layout', 'interactive-legend'];
+  const parts = ['chart-layout'];
   const hasNoTooltip = (name: string): boolean => {
     const source = path.join(group, name, `${name}.tsx`);
     return fs.existsSync(source) && !fs.readFileSync(source, 'utf8').includes('chart-tooltip.css');

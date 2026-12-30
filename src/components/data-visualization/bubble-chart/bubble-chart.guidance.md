@@ -35,6 +35,6 @@
 
 - `scatter-plot`: the same plot with 2 measures and a marker shape for each group.
 - `reference-line`, `chart-annotation`: the parts it reuses.
-- `interactive-legend`: the legend that switches groups.
+- `legend`: with `interactive`, the legend that switches groups.
 - `empty-state`: the display when there is no data.
 - `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
