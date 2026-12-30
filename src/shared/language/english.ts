@@ -628,7 +628,6 @@ export const english = {
   unitValue: 'value',
   unknown: 'Unknown',
   unmute: 'Turn the sound on',
-  updateLate: 'The update is late.',
   updates: 'Updates',
   updatesNewestFirst: 'Updates, newest first',
   upToSize: 'Up to {size} MB',

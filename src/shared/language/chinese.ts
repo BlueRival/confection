@@ -629,7 +629,6 @@ export const chinese: Record<TextKey, Text> = {
   unitValue: '值',
   unknown: '未知',
   unmute: '取消静音',
-  updateLate: '更新已延迟。',
   updates: '更新',
   updatesNewestFirst: '更新，最新的在前',
   upToSize: '最大 {size} MB',

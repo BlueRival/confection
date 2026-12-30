@@ -628,7 +628,6 @@ export const hindi: Record<TextKey, Text> = {
   unitValue: 'मान',
   unknown: 'अज्ञात',
   unmute: 'आवाज़ चालू करें',
-  updateLate: 'अपडेट में देरी है।',
   updates: 'अपडेट',
   updatesNewestFirst: 'अपडेट, नए पहले',
   upToSize: '{size} MB तक',

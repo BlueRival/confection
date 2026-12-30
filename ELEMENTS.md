@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (305)
+## Components and layouts (303)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -334,8 +334,6 @@ each spec file.
 | slides/two-column-slide                      | [elements/components/slides/two-column-slide.md](elements/components/slides/two-column-slide.md)                                           |
 | status/badge                                 | [elements/components/status/badge.md](elements/components/status/badge.md)                                                                 |
 | status/confidence-indicator                  | [elements/components/status/confidence-indicator.md](elements/components/status/confidence-indicator.md)                                   |
-| status/freshness-banner                      | [elements/components/status/freshness-banner.md](elements/components/status/freshness-banner.md)                                           |
-| status/freshness-timestamp                   | [elements/components/status/freshness-timestamp.md](elements/components/status/freshness-timestamp.md)                                     |
 | status/incident-communication                | [elements/components/status/incident-communication.md](elements/components/status/incident-communication.md)                               |
 | status/status                                | [elements/components/status/status.md](elements/components/status/status.md)                                                               |
 | status/tag                                   | [elements/components/status/tag.md](elements/components/status/tag.md)                                                                     |

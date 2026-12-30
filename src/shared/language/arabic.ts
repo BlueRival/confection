@@ -691,7 +691,6 @@ export const arabic: Record<TextKey, Text> = {
   unitValue: 'قيمة',
   unknown: 'غير معروف',
   unmute: 'تشغيل الصوت',
-  updateLate: 'التحديث متأخر.',
   updates: 'التحديثات',
   updatesNewestFirst: 'التحديثات، الأحدث أولًا',
   upToSize: 'حتى {size} ميغابايت',

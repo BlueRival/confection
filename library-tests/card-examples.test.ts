@@ -12,7 +12,7 @@ const BODY = [contact, summary, status]
   .map(({ title, samples }) => `<section aria-label="${title}">${samples.map(({ html }) => html).join('')}</section>`)
   .join('')
   .replaceAll(/(<\/?|class=")cf-/g, `$1${prefix}-`);
-const TAGS = ['card', 'key-value-list', 'link', 'avatar', 'status', 'freshness-timestamp'].map((name) => `${prefix}-${name}`);
+const TAGS = ['card', 'key-value-list', 'link', 'avatar', 'status'].map((name) => `${prefix}-${name}`);
 
 describe.each(ENGINE_NAMES)('cards made of other parts in %s', (engine) => {
   let browser: Browser;

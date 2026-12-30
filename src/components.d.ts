@@ -4963,75 +4963,6 @@ export namespace Components {
         "heading": string;
     }
     /**
-     * A freshness banner states when the data on a page was last updated, and warns the user when the data is later than
-     * expected. The time, the interval, and the detail are attributes. The action, such as a Refresh now button or a link
-     * to the service status, is the content of the `action` slot. A stale banner has the status role, so it is announced.
-     * A fresh banner is a quiet line.
-     */
-    interface CfFreshnessBanner {
-        /**
-          * The date and time in a form a program can read.
-          * @default ''
-         */
-        "datetime": string;
-        /**
-          * What is late and what the user should do. Shown for the stale banner only.
-          * @default ''
-         */
-        "detail": string;
-        /**
-          * The sentence shown after the date when the data is fresh, such as how often it updates.
-          * @default ''
-         */
-        "interval": string;
-        /**
-          * The date and time as the text to show.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The sentence shown after the date when the data is late. Without it, the text `updateLate` of the language of the page: "The update is late." in English.
-         */
-        "late"?: string;
-        /**
-          * Shows the warning form: the data is later than expected.
-          * @default false
-         */
-        "stale": boolean;
-    }
-    /**
-     * A freshness timestamp states when data was last updated, and shows that the data is stale or that a refresh failed.
-     * The label, the time, the machine-readable time, and the note are attributes. The consumer sets `state` from the age
-     * of the data. The note is drawn for `stale` and `failed` only.
-     */
-    interface CfFreshnessTimestamp {
-        /**
-          * The time in a form a program can read.
-          * @default ''
-         */
-        "datetime": string;
-        /**
-          * The word before the time, such as "Updated".
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The state in words, shown for stale and failed.
-          * @default ''
-         */
-        "note": string;
-        /**
-          * How old the data is: fresh, stale, or failed.
-          * @default 'fresh'
-         */
-        "state": 'fresh' | 'stale' | 'failed';
-        /**
-          * The time as the text to show.
-          * @default ''
-         */
-        "time": string;
-    }
-    /**
      * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
      * [{ label, value }], first stage first. Each stage also shows its share of the first stage. A stage without a value has no bar and
      * reads "No data".
@@ -13610,29 +13541,6 @@ declare global {
         prototype: HTMLCfFormStepElement;
         new (): HTMLCfFormStepElement;
     };
-    /**
-     * A freshness banner states when the data on a page was last updated, and warns the user when the data is later than
-     * expected. The time, the interval, and the detail are attributes. The action, such as a Refresh now button or a link
-     * to the service status, is the content of the `action` slot. A stale banner has the status role, so it is announced.
-     * A fresh banner is a quiet line.
-     */
-    interface HTMLCfFreshnessBannerElement extends Components.CfFreshnessBanner, HTMLStencilElement {
-    }
-    var HTMLCfFreshnessBannerElement: {
-        prototype: HTMLCfFreshnessBannerElement;
-        new (): HTMLCfFreshnessBannerElement;
-    };
-    /**
-     * A freshness timestamp states when data was last updated, and shows that the data is stale or that a refresh failed.
-     * The label, the time, the machine-readable time, and the note are attributes. The consumer sets `state` from the age
-     * of the data. The note is drawn for `stale` and `failed` only.
-     */
-    interface HTMLCfFreshnessTimestampElement extends Components.CfFreshnessTimestamp, HTMLStencilElement {
-    }
-    var HTMLCfFreshnessTimestampElement: {
-        prototype: HTMLCfFreshnessTimestampElement;
-        new (): HTMLCfFreshnessTimestampElement;
-    };
     interface HTMLCfFunnelChartElementEventMap {
         "cf-point-focus": FunnelPointFocus;
     }
@@ -16079,8 +15987,6 @@ declare global {
         "cf-form-layout": HTMLCfFormLayoutElement;
         "cf-form-page": HTMLCfFormPageElement;
         "cf-form-step": HTMLCfFormStepElement;
-        "cf-freshness-banner": HTMLCfFreshnessBannerElement;
-        "cf-freshness-timestamp": HTMLCfFreshnessTimestampElement;
         "cf-funnel-chart": HTMLCfFunnelChartElement;
         "cf-gantt-chart": HTMLCfGanttChartElement;
         "cf-gauge": HTMLCfGaugeElement;
@@ -21104,75 +21010,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "heading"?: string;
-    }
-    /**
-     * A freshness banner states when the data on a page was last updated, and warns the user when the data is later than
-     * expected. The time, the interval, and the detail are attributes. The action, such as a Refresh now button or a link
-     * to the service status, is the content of the `action` slot. A stale banner has the status role, so it is announced.
-     * A fresh banner is a quiet line.
-     */
-    interface CfFreshnessBanner {
-        /**
-          * The date and time in a form a program can read.
-          * @default ''
-         */
-        "datetime"?: string;
-        /**
-          * What is late and what the user should do. Shown for the stale banner only.
-          * @default ''
-         */
-        "detail"?: string;
-        /**
-          * The sentence shown after the date when the data is fresh, such as how often it updates.
-          * @default ''
-         */
-        "interval"?: string;
-        /**
-          * The date and time as the text to show.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The sentence shown after the date when the data is late. Without it, the text `updateLate` of the language of the page: "The update is late." in English.
-         */
-        "late"?: string;
-        /**
-          * Shows the warning form: the data is later than expected.
-          * @default false
-         */
-        "stale"?: boolean;
-    }
-    /**
-     * A freshness timestamp states when data was last updated, and shows that the data is stale or that a refresh failed.
-     * The label, the time, the machine-readable time, and the note are attributes. The consumer sets `state` from the age
-     * of the data. The note is drawn for `stale` and `failed` only.
-     */
-    interface CfFreshnessTimestamp {
-        /**
-          * The time in a form a program can read.
-          * @default ''
-         */
-        "datetime"?: string;
-        /**
-          * The word before the time, such as "Updated".
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The state in words, shown for stale and failed.
-          * @default ''
-         */
-        "note"?: string;
-        /**
-          * How old the data is: fresh, stale, or failed.
-          * @default 'fresh'
-         */
-        "state"?: 'fresh' | 'stale' | 'failed';
-        /**
-          * The time as the text to show.
-          * @default ''
-         */
-        "time"?: string;
     }
     /**
      * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
@@ -28684,21 +28521,6 @@ declare namespace LocalJSX {
     interface CfFormStepAttributes {
         "heading": string;
     }
-    interface CfFreshnessBannerAttributes {
-        "stale": boolean;
-        "datetime": string;
-        "label": string;
-        "interval": string;
-        "late": string;
-        "detail": string;
-    }
-    interface CfFreshnessTimestampAttributes {
-        "label": string;
-        "time": string;
-        "datetime": string;
-        "state": 'fresh' | 'stale' | 'failed';
-        "note": string;
-    }
     interface CfFunnelChartAttributes {
         "skeletonActive": boolean;
         "label": string;
@@ -30011,8 +29833,6 @@ declare namespace LocalJSX {
         "cf-form-layout": Omit<CfFormLayout, keyof CfFormLayoutAttributes> & { [K in keyof CfFormLayout & keyof CfFormLayoutAttributes]?: CfFormLayout[K] } & { [K in keyof CfFormLayout & keyof CfFormLayoutAttributes as `attr:${K}`]?: CfFormLayoutAttributes[K] } & { [K in keyof CfFormLayout & keyof CfFormLayoutAttributes as `prop:${K}`]?: CfFormLayout[K] };
         "cf-form-page": Omit<CfFormPage, keyof CfFormPageAttributes> & { [K in keyof CfFormPage & keyof CfFormPageAttributes]?: CfFormPage[K] } & { [K in keyof CfFormPage & keyof CfFormPageAttributes as `attr:${K}`]?: CfFormPageAttributes[K] } & { [K in keyof CfFormPage & keyof CfFormPageAttributes as `prop:${K}`]?: CfFormPage[K] };
         "cf-form-step": Omit<CfFormStep, keyof CfFormStepAttributes> & { [K in keyof CfFormStep & keyof CfFormStepAttributes]?: CfFormStep[K] } & { [K in keyof CfFormStep & keyof CfFormStepAttributes as `attr:${K}`]?: CfFormStepAttributes[K] } & { [K in keyof CfFormStep & keyof CfFormStepAttributes as `prop:${K}`]?: CfFormStep[K] };
-        "cf-freshness-banner": Omit<CfFreshnessBanner, keyof CfFreshnessBannerAttributes> & { [K in keyof CfFreshnessBanner & keyof CfFreshnessBannerAttributes]?: CfFreshnessBanner[K] } & { [K in keyof CfFreshnessBanner & keyof CfFreshnessBannerAttributes as `attr:${K}`]?: CfFreshnessBannerAttributes[K] } & { [K in keyof CfFreshnessBanner & keyof CfFreshnessBannerAttributes as `prop:${K}`]?: CfFreshnessBanner[K] };
-        "cf-freshness-timestamp": Omit<CfFreshnessTimestamp, keyof CfFreshnessTimestampAttributes> & { [K in keyof CfFreshnessTimestamp & keyof CfFreshnessTimestampAttributes]?: CfFreshnessTimestamp[K] } & { [K in keyof CfFreshnessTimestamp & keyof CfFreshnessTimestampAttributes as `attr:${K}`]?: CfFreshnessTimestampAttributes[K] } & { [K in keyof CfFreshnessTimestamp & keyof CfFreshnessTimestampAttributes as `prop:${K}`]?: CfFreshnessTimestamp[K] };
         "cf-funnel-chart": Omit<CfFunnelChart, keyof CfFunnelChartAttributes> & { [K in keyof CfFunnelChart & keyof CfFunnelChartAttributes]?: CfFunnelChart[K] } & { [K in keyof CfFunnelChart & keyof CfFunnelChartAttributes as `attr:${K}`]?: CfFunnelChartAttributes[K] } & { [K in keyof CfFunnelChart & keyof CfFunnelChartAttributes as `prop:${K}`]?: CfFunnelChart[K] };
         "cf-gantt-chart": Omit<CfGanttChart, keyof CfGanttChartAttributes> & { [K in keyof CfGanttChart & keyof CfGanttChartAttributes]?: CfGanttChart[K] } & { [K in keyof CfGanttChart & keyof CfGanttChartAttributes as `attr:${K}`]?: CfGanttChartAttributes[K] } & { [K in keyof CfGanttChart & keyof CfGanttChartAttributes as `prop:${K}`]?: CfGanttChart[K] };
         "cf-gauge": Omit<CfGauge, keyof CfGaugeAttributes> & { [K in keyof CfGauge & keyof CfGaugeAttributes]?: CfGauge[K] } & { [K in keyof CfGauge & keyof CfGaugeAttributes as `attr:${K}`]?: CfGaugeAttributes[K] } & { [K in keyof CfGauge & keyof CfGaugeAttributes as `prop:${K}`]?: CfGauge[K] };
@@ -30908,19 +30728,6 @@ declare module "@stencil/core" {
              * question or the short noun phrase that names the step.
              */
             "cf-form-step": LocalJSX.IntrinsicElements["cf-form-step"] & JSXBase.HTMLAttributes<HTMLCfFormStepElement>;
-            /**
-             * A freshness banner states when the data on a page was last updated, and warns the user when the data is later than
-             * expected. The time, the interval, and the detail are attributes. The action, such as a Refresh now button or a link
-             * to the service status, is the content of the `action` slot. A stale banner has the status role, so it is announced.
-             * A fresh banner is a quiet line.
-             */
-            "cf-freshness-banner": LocalJSX.IntrinsicElements["cf-freshness-banner"] & JSXBase.HTMLAttributes<HTMLCfFreshnessBannerElement>;
-            /**
-             * A freshness timestamp states when data was last updated, and shows that the data is stale or that a refresh failed.
-             * The label, the time, the machine-readable time, and the note are attributes. The consumer sets `state` from the age
-             * of the data. The note is drawn for `stale` and `failed` only.
-             */
-            "cf-freshness-timestamp": LocalJSX.IntrinsicElements["cf-freshness-timestamp"] & JSXBase.HTMLAttributes<HTMLCfFreshnessTimestampElement>;
             /**
              * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
              * [{ label, value }], first stage first. Each stage also shows its share of the first stage. A stage without a value has no bar and

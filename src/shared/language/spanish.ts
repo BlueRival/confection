@@ -628,7 +628,6 @@ export const spanish: Record<TextKey, Text> = {
   unitValue: 'valor',
   unknown: 'Desconocido',
   unmute: 'Activar el sonido',
-  updateLate: 'La actualización se retrasa.',
   updates: 'Actualizaciones',
   updatesNewestFirst: 'Actualizaciones, las más recientes primero',
   upToSize: 'Hasta {size} MB',
