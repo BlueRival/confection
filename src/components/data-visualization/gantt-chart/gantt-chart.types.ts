@@ -11,7 +11,8 @@ export type GanttPeriod = 'quarter' | 'month';
 export interface GanttTask {
   id: string;
   label: string;
-  phase?: string;
+  // The key of its phase.
+  series?: string;
   start: string;
   end?: string;
   progress?: number | null;
@@ -83,6 +84,3 @@ export interface GanttFrame {
   boxes: Box[];
   activeIndex: number;
 }
-
-/** The detail of the event that tells which mark has the focus: its number, and what the data says of it. */
-export type GanttPointFocus = { index: number } & Partial<GanttTask>;

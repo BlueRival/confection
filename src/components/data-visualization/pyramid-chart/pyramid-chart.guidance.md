@@ -41,7 +41,6 @@
 ## Related items
 
 - `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
-- `chart-axis`, `chart-tooltip`: the parts it reuses.
 - `funnel-chart`: how many remain at each step of a process.
 - `pie-chart`: parts of a whole that have no order.
 - `proportion-bar`: parts of a whole in one line.

@@ -29,7 +29,7 @@ const writeCommand = (output: string) =>
 const BROWSER = path.join(ROOT, 'builder', 'storybook');
 const writeBrowser = (output: string) =>
   build({
-    entryPoints: ['preset', 'menu', 'preview-settings', 'show-sample', 'token-pages', 'overview', 'events-page'].map((name) =>
+    entryPoints: ['preset', 'menu', 'preview-settings', 'show-sample', 'token-pages', 'overview', 'events-page', 'charts-page'].map((name) =>
       path.join(BROWSER, `${name}.ts`),
     ),
     bundle: true,

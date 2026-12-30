@@ -107,15 +107,16 @@ const sorting = () =>
       scale: 'blue',
       rowLabel: 'Hub',
       valueLabel: 'Load',
-      rows: hubs.map(({ id, name }) => ({ key: id, label: name })),
-      columns: HOURS,
-      data: hubs.flatMap(({ id, load }) =>
-        HOURS.map(({ key }, hour) => ({
-          row: id,
-          column: key,
-          value: Math.min(100, Math.round(load * (hour >= 1 && hour <= 3 ? 0.98 : hour > 8 ? 0.72 : 0.5) + between(-6, 6))),
-        })),
-      ),
+      series: HOURS,
+      data: hubs.map(({ name, load }) => ({
+        label: name,
+        values: Object.fromEntries(
+          HOURS.map(({ key }, hour) => [
+            key,
+            Math.min(100, Math.round(load * (hour >= 1 && hour <= 3 ? 0.98 : hour > 8 ? 0.72 : 0.5) + between(-6, 6))),
+          ]),
+        ),
+      })),
       summary: 'Denver reaches its limit between 2 and 6 in the morning.',
     }),
   );
@@ -128,7 +129,7 @@ const history = () =>
       data: Array.from({ length: 90 }, (_, index) => {
         const status = index === 31 ? 'outage' : index === 74 ? 'degraded' : 'operational';
         return {
-          date: day(index - 89),
+          label: day(index - 89),
           status,
           note: status === 'outage' ? 'No tracking for 2 hours' : status === 'degraded' ? 'Slow pages in the morning' : '',
         };

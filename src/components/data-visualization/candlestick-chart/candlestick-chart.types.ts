@@ -18,8 +18,6 @@ export interface Candle {
   readonly prices: Prices | null;
 }
 
-export type CandlePointFocus = { index: number; label: string } & { [end in keyof Prices]: number | null };
-
 // What renderPlot measures once and the parts of the drawing share.
 export interface CandlestickPlot {
   readonly candles: readonly Candle[];

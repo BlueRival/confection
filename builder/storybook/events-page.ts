@@ -2,28 +2,7 @@
 import type { EventPage, EventRow, Sender } from '../builders/storybook/event-story.ts';
 import { make } from './dom.ts';
 import type { Content } from './dom.ts';
-
-const code = (text: string): HTMLElement => make('code', '', text);
-// A text with its names in code marks.
-const marked = (text: string): Content => text.split('`').map((part, index) => (index % 2 === 1 ? code(part) : part));
-const block = (...lines: readonly string[]): HTMLElement => make('pre', '', code(lines.join('\n')));
-const table = (headings: readonly string[], rows: readonly (readonly Content[])[]): HTMLElement =>
-  make(
-    'table',
-    'browser-table',
-    make('thead', '', make('tr', '', ...headings.map((heading) => make('th', '', heading)))),
-    make('tbody', '', ...rows.map((cells) => make('tr', '', ...cells.map((cell) => make('td', '', ...cell))))),
-  );
-
-function linkTo({ tag, page }: Sender): HTMLElement {
-  const link = make('a', '', code(tag));
-  link.setAttribute('href', `./${page}`);
-  // This page stands in a frame, and the menu is around it.
-  link.setAttribute('target', '_top');
-  return link;
-}
-
-const listOf = (senders: readonly Sender[]): Content => senders.flatMap((one, index) => [...(index > 0 ? [', '] : []), linkTo(one)]);
+import { block, code, listOf, marked, table } from './page-parts.ts';
 
 // More names than this are folded.
 const SHOWN = 6;

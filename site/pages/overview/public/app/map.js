@@ -79,7 +79,7 @@ const mapCard = (measure, show) => {
       size: 'lg',
       data,
       on: {
-        'cf-point-focus': ({ detail }) => show(states.find(({ state }) => state === detail?.name)),
+        'cf-point-focus': ({ detail }) => show(states.find(({ state }) => state === detail?.label)),
       },
     }),
   );

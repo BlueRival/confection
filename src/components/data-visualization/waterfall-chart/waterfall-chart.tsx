@@ -1,22 +1,22 @@
 // Implements components/waterfall-chart/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, and waterfall chart classes inside its shadow root.
-import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
-import type { EventEmitter } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfChart } from '../../../shared/chart';
 import { niceTicks, linearScale, tickFormat, formatValue, barBox, barPath } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
-import { holdOfBar, textsOfNotes } from '../../../shared/chart-notes';
-import type { CategoryNote } from '../../../shared/chart-notes';
+import { holdOfBar } from '../../../shared/chart-notes';
 import {
   categoryAxis,
   categoryText,
   chartAnnotation,
+  referenceLine,
   tickColumn,
   keepInside,
   keepValuesClear,
   valueBox,
 } from '../../../shared/chart-parts/chart-parts';
+import type { Box } from '../../../shared/chart-parts/chart-parts.labels';
 import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { LABEL_LINE, signed, waterfallSteps } from './waterfall-chart.helpers';
 import type { WaterfallPlace, WaterfallPlot, WaterfallStep } from './waterfall-chart.types';
@@ -32,6 +32,7 @@ import type { TextKey } from '../../../shared/language/english';
  * @part legend - The key to total, increase, and decrease.
  * @part plot - The focusable plot area.
  * @part annotation - A note at a mark.
+ * @part reference-line - A line at a value of `references`, with its name.
  * @part tooltip - The tooltip.
  * @part table - The data table below, which opens and closes.
  */
@@ -42,10 +43,11 @@ import type { TextKey } from '../../../shared/language/english';
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
     '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
-    '../chart-annotation/chart-annotation.css',
+    '../../../shared/chart-annotation.css',
+    '../../../shared/reference-line.css',
     'waterfall-chart.css',
     '../../../shared/skeleton-shape.css',
     'waterfall-chart.host.css',
@@ -57,15 +59,6 @@ export class CfWaterfallChart extends CfChart {
 
   /** The name of the category column in the table of the data. Without it, the text `step` of the language of the page: "Step" in English. */
   @Prop() categoryLabel?: string;
-  /** Notes to place on the chart, each at a data point. */
-  @Prop() annotations: CategoryNote[] = [];
-  /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value, total }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
-    index: number;
-    label: string;
-    value: number;
-    total: number;
-  }>;
 
   protected override kind: TextKey = 'waterfallChart';
 
@@ -78,10 +71,12 @@ export class CfWaterfallChart extends CfChart {
     return this.steps.map((s) => ({ label: s.label, value: s.kind === 'total' ? s.end : s.change }));
   }
 
-  protected override get notes(): string[] {
-    return textsOfNotes(this.annotations, this.steps, (note, { label }) => note.label === label);
+  protected override get drawsNotes(): boolean {
+    return true;
   }
-
+  protected override get drawsReferences(): boolean {
+    return true;
+  }
   protected override get tableColumns(): string[] {
     return [this.categoryLabel ?? textOf(this.host, 'step'), textOf(this.host, 'change'), textOf(this.host, 'runningTotal')];
   }
@@ -107,14 +102,6 @@ export class CfWaterfallChart extends CfChart {
     };
   }
 
-  override componentDidRender(): void {
-    super.componentDidRender();
-    const s = this.activeChanged() ? this.steps[this.active] : undefined;
-    if (s) {
-      this.cfPointFocus.emit({ index: this.active, label: s.label, value: s.change, total: s.end });
-    }
-  }
-
   protected override renderLegend(): VNode {
     return (
       <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'legendKey')}>
@@ -130,7 +117,7 @@ export class CfWaterfallChart extends CfChart {
 
   private measure(w: number, plotH: number): WaterfallPlot {
     const steps = this.steps;
-    const levels = steps.flatMap((s) => [s.start, s.end]);
+    const levels = [...steps.flatMap((s) => [s.start, s.end]), ...(this.references ?? []).map(({ value }) => value)];
     const ticks = niceTicks(Math.min(0, ...levels), Math.max(0, ...levels), Math.max(2, Math.round(plotH / 64)));
     const fmtTick = tickFormat(ticks, this.fmt);
     const top = 28;
@@ -168,25 +155,43 @@ export class CfWaterfallChart extends CfChart {
       return null;
     }
     const m = this.measure(w, plotH);
+    const taken = this.boxesOf(m);
     return (
       <Fragment>
         {m.ticks.map((t) => this.renderTick(m, t))}
+        {this.renderReferences(m, taken)}
         {m.steps.map((s, i) => this.renderStep(m, s, i))}
-        {this.renderAnnotations(m)}
+        {this.renderAnnotations(m, taken)}
       </Fragment>
     );
   }
 
-  // The notes keep clear of the bars and of the values that show.
-  private renderAnnotations(m: WaterfallPlot): VNode {
-    const taken = m.steps.flatMap((s, i) => {
+  // The boxes of the bars and of the values that show, which the lines' names and the notes keep clear of.
+  private boxesOf(m: WaterfallPlot): Box[] {
+    return m.steps.flatMap((s, i) => {
       const { barTop, barH, labelY } = m.place(s);
       const bar = barBox({ center: m.x.center(i), mark: m.x.mark, zero: barTop + barH, end: barTop });
       const value = valueBox({ x: keepInside(m.x.center(i), m.text(s), [m.left, m.w]), y: labelY, text: m.text(s), anchor: 'middle' });
       return m.kept[i] ? [bar, value] : [bar];
     });
+  }
+
+  private renderReferences(m: WaterfallPlot, taken: readonly Box[]): VNode[] {
+    return (this.references ?? []).map((r) =>
+      referenceLine({
+        at: m.y(r.value),
+        from: m.left,
+        to: m.w,
+        label: `${r.label}, ${formatValue(r.value, this.fmt)}`,
+        variant: r.variant,
+        taken,
+      }),
+    );
+  }
+
+  private renderAnnotations(m: WaterfallPlot, taken: readonly Box[]): VNode {
     const drawn = (this.annotations ?? []).map((a) => {
-      const i = m.steps.findIndex((s) => s.label === a.label);
+      const i = m.steps.findIndex((s) => s.label === a.at);
       const step = m.steps[i];
       if (!step) {
         return null;

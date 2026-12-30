@@ -41,7 +41,7 @@
 ## Related items
 
 - `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
-- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
+- `legend`: the key that it draws.
 - `bar-chart`: values with no running order, and with `stacked` parts of a whole.
 - `line-chart`: a trend over time.
 - `treemap`: parts of a whole with many parts.

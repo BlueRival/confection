@@ -1,5 +1,4 @@
 import type { ChartRow } from '../chart.helpers';
-import type { ChartReference } from '../../components/data-visualization/reference-line/reference-line.types';
 
 // A group of marks as the developer gives it: the key the data names, its name, and its categorical color (1 to 8).
 export interface ScatterGroupInput {
@@ -22,26 +21,13 @@ export interface ScatterGroup {
   members?: string[];
 }
 
-// A reference line of the scatter plot: horizontal by default, or vertical when `axis` is x.
-export interface ScatterReference extends ChartReference {
-  axis?: 'x' | 'y';
-}
-
-// A note on the mark with that id.
-export interface ScatterNote {
-  id: ChartRow[string];
-  text: string;
-}
-
 // One mark: its numbers, and the row it came from.
 export interface ScatterItem {
-  id: ChartRow[string];
   label: string;
   x: number;
   y: number;
   size?: number;
   group?: ChartRow[string];
-  row: ChartRow;
 }
 
 // The position and radius of a mark, in px.

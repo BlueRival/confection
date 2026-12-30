@@ -1,8 +1,12 @@
 import { niceTicks, tickFormat, linearScale, VALUE_FONT, VALUE_GLYPH } from '../chart.helpers';
 import type { ChartRow, FormatOptions } from '../chart.helpers';
-import { nth } from '../chart-parts/chart-parts.labels';
+import { DAY, areDays, nth, time } from '../chart-parts/chart-parts.labels';
 import type { Path } from '../chart-parts/chart-parts.labels';
 import type { LineSeries } from './line-chart.types';
+
+// The place of each row along the axis: its time when every label is a day, so a missing day leaves a gap, or else one step for each row.
+export const placesOf = (rows: readonly ChartRow[]): number[] =>
+  areDays(rows.map(({ label }) => label)) ? rows.map(({ label }) => time(label)) : rows.map((_, i) => i * DAY);
 
 export interface ValueAxis {
   ticks: number[];

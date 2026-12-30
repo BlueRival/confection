@@ -1,7 +1,6 @@
 // Implements components/treemap/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, and treemap classes inside its shadow root.
-import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
-import type { EventEmitter } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfChart } from '../../../shared/chart';
 import { formatValue, GLYPH } from '../../../shared/chart.helpers';
@@ -32,8 +31,8 @@ const roomFor = (n: number): number => n * LINE + 2 * PAD - 4;
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
     '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
     'treemap.css',
     '../../../shared/skeleton-shape.css',
@@ -48,14 +47,6 @@ export class CfTreemap extends CfChart {
   @Prop() itemLabel?: string;
   /** The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
   @Prop() valueLabel?: string;
-  /** When a tile becomes the active reading, by pointer or keyboard. detail: { index, label, group, value, share }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
-    index: number;
-    label: string;
-    group: string | undefined;
-    value: number;
-    share: number;
-  }>;
 
   protected override kind: TextKey = 'treemap';
 
@@ -77,6 +68,9 @@ export class CfTreemap extends CfChart {
       g.leaves.map((l) => ({
         label: g.flat ? l.label : `${l.label}, ${g.label}`,
         name: l.label,
+        at: l.label,
+        series: g.label,
+        key: g.label,
         group: g.label,
         slot: g.slot,
         value: l.value,
@@ -101,14 +95,6 @@ export class CfTreemap extends CfChart {
       value: formatValue(p.value, this.fmt),
       label: textOf(this.host, 'shareOfAll', { label: p.label, share: formatValue(p.share, { format: 'percent' }) }),
     };
-  }
-
-  override componentDidRender(): void {
-    super.componentDidRender();
-    const p = this.activeChanged() ? this.points[this.active] : undefined;
-    if (p) {
-      this.cfPointFocus.emit({ index: this.active, label: p.name, group: p.group, value: p.value, share: p.share });
-    }
   }
 
   protected override renderLegend(): VNode | null {

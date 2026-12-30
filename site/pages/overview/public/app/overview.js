@@ -37,7 +37,7 @@ const volumeCard = () =>
         { key: 'planned', label: 'Planned' },
       ],
       data: volume,
-      annotations: [{ date: '2026-11-11', series: 'delivered', text: 'Holiday' }],
+      annotations: [{ at: '2026-11-11', series: 'delivered', text: 'Holiday' }],
       summary: 'Deliveries stay within 5 percent of the plan on every day.',
     }),
   );

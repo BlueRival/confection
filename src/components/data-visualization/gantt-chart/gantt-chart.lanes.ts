@@ -39,8 +39,8 @@ export const yearOfPeriod = (p: number, per: number): number => Math.floor(p / p
 // readings and the table all take them from here.
 export const laneItems = (lanes: readonly Lane[], tasks: readonly GanttTask[], per: number): LaneItem[] =>
   tasks.flatMap((task) =>
-    lanes.some((l) => l.key === task.phase)
-      ? [{ task, lane: task.phase ?? '', from: periodOf(task.start, per), to: periodOf(endOf(task), per) }]
+    lanes.some((l) => l.key === task.series)
+      ? [{ task, lane: task.series ?? '', from: periodOf(task.start, per), to: periodOf(endOf(task), per) }]
       : [],
   );
 // The status a task is drawn with: one that is not known is planned.

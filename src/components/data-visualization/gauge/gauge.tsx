@@ -1,7 +1,6 @@
 // Implements components/gauge/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, and gauge classes inside its shadow root.
-import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
-import type { EventEmitter } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfChart } from '../../../shared/chart';
 import { formatValue } from '../../../shared/chart.helpers';
@@ -35,8 +34,8 @@ const DEFAULTS = { bands: [] as GaugeBand[] };
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
     '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
     'gauge.css',
     '../../../shared/skeleton-shape.css',
@@ -55,13 +54,6 @@ export class CfGauge extends CfChart {
   @Prop() max = 100;
   /** The named ranges of the dial, each with a start, an end, a label, and a tone. */
   @Prop({ mutable: true }) bands: GaugeBand[] = [];
-
-  /** When the value or a band becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
-    index: number;
-    label: string | undefined;
-    value: number | undefined;
-  }>;
 
   protected override kind: TextKey = 'gauge';
 
@@ -150,15 +142,6 @@ export class CfGauge extends CfChart {
     }
     const b = this.ranges[i - 1];
     return b ? { value: this.rangeText(b), label: this.nameOf(b) } : null;
-  }
-
-  override componentDidRender(): void {
-    super.componentDidRender();
-    if (this.activeChanged() && this.active >= 0) {
-      const r = this.reading();
-      const value = this.active === 0 ? this.value : this.ranges[this.active - 1]?.from;
-      this.cfPointFocus.emit({ index: this.active, label: r?.label, value });
-    }
   }
 
   protected override renderLegend(): VNode | null {

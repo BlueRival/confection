@@ -3,17 +3,17 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 // 90 days of service status ending on October 31, 2026.
 const START = Date.UTC(2026, 7, 3);
 const dayOf = (i: number): string => new Date(START + i * 86400000).toISOString().slice(0, 10);
-const build = (incidents: Record<string, [string, string]>, gaps: string[] = []): { date: string; status: string; note: string }[] =>
+const build = (incidents: Record<string, [string, string]>, gaps: string[] = []): { label: string; status: string; note: string }[] =>
   Array.from({ length: 90 }, (_, i) => {
     const date = dayOf(i);
     const hit = incidents[date];
     if (hit) {
-      return { date, status: hit[0], note: hit[1] };
+      return { label: date, status: hit[0], note: hit[1] };
     }
     if (gaps.includes(date)) {
-      return { date, status: 'nodata', note: 'The health check did not report.' };
+      return { label: date, status: 'nodata', note: 'The health check did not report.' };
     }
-    return { date, status: 'operational', note: '' };
+    return { label: date, status: 'operational', note: '' };
   });
 const PLATFORM = build({
   '2026-08-19': ['degraded', 'Slow starts for new instances, 09:40 to 11:05 UTC.'],

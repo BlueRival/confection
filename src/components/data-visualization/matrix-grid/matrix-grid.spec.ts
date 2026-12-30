@@ -50,11 +50,11 @@ describe('matrix-grid', () => {
       'Alpha, North: Implemented',
     ]);
     expect(told).toEqual([
-      { index: 0, row: 'a', column: 'x', status: 'met', note: '' },
-      { index: 1, row: 'a', column: 'y', status: 'partial', note: 'Half done.' },
-      { index: 3, row: 'b', column: 'y', status: null, note: '' },
-      { index: 2, row: 'b', column: 'x', status: 'unknown', note: '' },
-      { index: 0, row: 'a', column: 'x', status: 'met', note: '' },
+      { index: 0, label: 'a', series: 'x' },
+      { index: 1, label: 'a', series: 'y' },
+      { index: 3, label: 'b', series: 'y' },
+      { index: 2, label: 'b', series: 'x' },
+      { index: 0, label: 'a', series: 'x' },
     ]);
   });
 

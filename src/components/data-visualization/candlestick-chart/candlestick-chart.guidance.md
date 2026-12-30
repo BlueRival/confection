@@ -42,7 +42,7 @@
 ## Related items
 
 - `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
-- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
+- `legend`: the key that it draws.
 - `line-chart`: the trend of one value over time.
 - `range-bar-chart`: a low and a high value for each category.
 - `bar-chart`: one value for each period.

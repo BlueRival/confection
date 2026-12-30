@@ -42,7 +42,6 @@
 ## Related items
 
 - `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
-- `chart-axis`, `chart-tooltip`: the parts it reuses.
 - `bar-chart`: one value for each category, in any order.
 - `waterfall-chart`: how gains and losses lead from one total to another.
 - `stepper`: the steps of a process that the reader is in.

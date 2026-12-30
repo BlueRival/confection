@@ -1,7 +1,6 @@
 // What the line chart and the charts built on it share. It is in a file of its own because Stencil reads the settings of a base class only
 // through an import. Renders the chart axis, tooltip, data table, legend, and line chart classes inside the shadow root.
-import { Fragment, Prop, h, Event, getElement } from '@stencil/core';
-import type { EventEmitter } from '@stencil/core';
+import { Fragment, Prop, h, getElement } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfChart } from '../chart';
 import { formatValue } from '../chart.helpers';
@@ -21,13 +20,11 @@ import {
   time,
 } from '../chart-parts/chart-parts';
 import { dateFormat } from '../language/formats';
-import { nth } from '../chart-parts/chart-parts.labels';
+import { DAY, areDays, nth } from '../chart-parts/chart-parts.labels';
 import type { Path } from '../chart-parts/chart-parts.labels';
-import type { ChartReference } from '../../components/data-visualization/reference-line/reference-line.types';
-import { valueAxis, lastValuesOf, endRoom, clampedScale, pathsOf, pathFor } from './line-chart.helpers';
+import { placesOf, valueAxis, lastValuesOf, endRoom, clampedScale, pathsOf, pathFor } from './line-chart.helpers';
 import type { LastValue } from './line-chart.helpers';
-import { textsOfNotes } from '../chart-notes';
-import type { DateNote } from '../chart-notes';
+import type { ChartNote } from '../chart-notes';
 import type { LineSeries } from './line-chart.types';
 import { textOf } from '../language/language';
 import type { TextKey } from '../language/english';
@@ -60,26 +57,12 @@ export type AxisPlot = Pick<Plot, 'w' | 'left' | 'right' | 'y' | 'ticks' | 'fmtT
 export abstract class CfLineChartBase extends CfChart {
   /** The series to draw, each with its name and values. */
   @Prop({ mutable: true }) series: LineSeries[] = [];
-  /** One reference line, with a value and a label, such as a budget limit. */
-  @Prop() reference: ChartReference | null = null;
-  /** Reference lines to draw across the chart, each with a value and a label. */
-  @Prop() references: ChartReference[] = [];
-  /** Notes to place on the chart, each at a data point. */
-  @Prop() annotations: DateNote[] = [];
   /** The lowest value of the value axis. */
   @Prop() min?: number;
   /** The highest value of the value axis. */
   @Prop() max?: number;
-  /** Leaves out the legend. */
-  @Prop() hideLegend = false;
-  /** The name of the date column in the table of the data. Without it, the text `date` of the language of the page: "Date" in English. */
-  @Prop() dateLabel?: string;
-  /** When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
-    index: number;
-    date: string | undefined;
-    values: Readonly<Record<string, number | null | undefined>> | undefined;
-  }>;
+  /** The name of the first column in the table of the data. Without it, "Date" when the labels are days, and "Category" when they are not. */
+  @Prop() categoryLabel?: string;
 
   protected override kind: TextKey = 'lineChart';
 
@@ -96,6 +79,17 @@ export abstract class CfLineChartBase extends CfChart {
   protected get dates(): ChartRow[] {
     return this.data ?? [];
   }
+  private get inDays(): boolean {
+    return areDays(this.dates.map(({ label }) => label));
+  }
+  // A label in words: a day as a date in the language of the page, and any other label as it is.
+  protected nameOf(row: ChartRow): string {
+    return this.inDays ? dateFormat(this.reader, 'long').format(time(row.label)) : (row.label ?? '');
+  }
+  // The label under the axis at a place that `placesOf` gave.
+  protected nameAt(place: number): string {
+    return this.inDays ? dateFormat(this.reader, 'short').format(place) : (this.dates[place / DAY]?.label ?? '');
+  }
   protected slotOf(s: LineSeries, i: number): number {
     return Math.min(8, Math.max(1, s.slot ?? i + 1));
   }
@@ -107,19 +101,19 @@ export abstract class CfLineChartBase extends CfChart {
 
   // One reading per date. The value text lists every series at that date, so the live announcement reads them all.
   protected override get points(): ChartPoint[] {
-    return this.dates.map((d) => ({ label: dateFormat(this.reader, 'long').format(time(d.date)), value: null, date: d.date }));
+    return this.dates.map((d) => ({ label: this.nameOf(d), at: d.label, values: d.values }));
   }
-  protected override get notes(): string[] {
-    return textsOfNotes(this.annotations, this.dates, (note, { date }) => note.date === date);
+  protected override get drawsNotes(): boolean {
+    return true;
+  }
+  protected override get drawsReferences(): boolean {
+    return true;
   }
   protected override get tableColumns(): string[] {
-    return [this.dateLabel ?? textOf(getElement(this), 'date'), ...this.series.map((s) => s.label)];
+    return [this.categoryLabel ?? textOf(getElement(this), this.inDays ? 'date' : 'category'), ...this.series.map((s) => s.label)];
   }
   protected override get tableRows(): string[][] {
-    return this.dates.map((d) => [
-      dateFormat(this.reader, 'long').format(time(d.date)),
-      ...this.series.map((s) => formatValue(d.values?.[s.key] ?? null, this.fmt)),
-    ]);
+    return this.dates.map((d) => [this.nameOf(d), ...this.series.map((s) => formatValue(d.values?.[s.key] ?? null, this.fmt))]);
   }
 
   protected override reading(i: number = this.active): ChartReading | null {
@@ -128,10 +122,10 @@ export abstract class CfLineChartBase extends CfChart {
       return null;
     }
     const text = this.series.map((s) => `${s.label} ${formatValue(d.values?.[s.key] ?? null, this.fmt)}`).join(', ');
-    return { value: text, label: dateFormat(this.reader, 'long').format(time(d.date)) };
+    return { value: text, label: this.nameOf(d) };
   }
 
-  override componentDidRender(): void {
+  protected override setTooltip(): void {
     // The tooltip sits beside the crosshair at the top of the plot, so it never covers the lines being read.
     const root = this.host.shadowRoot;
     const tip = root?.querySelector<HTMLElement>('.cf-chart-tooltip');
@@ -143,10 +137,6 @@ export abstract class CfLineChartBase extends CfChart {
       const x = right ? this.anchor.x + gap : Math.max(0, this.anchor.x - gap - tip.offsetWidth);
       tip.style.setProperty('inset-inline-start', `${x}px`);
       tip.style.setProperty('inset-block-start', `${this.anchor.y}px`);
-    }
-    if (this.activeChanged() && this.active >= 0) {
-      const d = this.dates[this.active];
-      this.cfPointFocus.emit({ index: this.active, date: d?.date, values: d?.values });
     }
   }
 
@@ -169,7 +159,7 @@ export abstract class CfLineChartBase extends CfChart {
   }
 
   protected override renderLegend(): VNode | null {
-    if (this.series.length < 2 || this.hideLegend) {
+    if (this.series.length < 2) {
       return null;
     }
     return (
@@ -191,7 +181,7 @@ export abstract class CfLineChartBase extends CfChart {
     return 'cf-chart-axis cf-line-chart';
   }
   protected override get readUnit(): TextKey {
-    return 'unitDate';
+    return this.inDays ? 'unitDate' : super.readUnit;
   }
 
   protected override renderTooltip(): VNode | null {
@@ -201,7 +191,7 @@ export abstract class CfLineChartBase extends CfChart {
     }
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
-        <span class="cf-chart-tooltip__label">{dateFormat(this.reader, 'long').format(time(d.date))}</span>
+        <span class="cf-chart-tooltip__label">{this.nameOf(d)}</span>
         {this.series.map((s, i) => (
           <div class="cf-line-chart__tooltip-row">
             <span class={`cf-chart-tooltip__key cf-line-chart__key--${this.markOf(s, i)}`}></span>
@@ -214,11 +204,6 @@ export abstract class CfLineChartBase extends CfChart {
     );
   }
 
-  // The one reference line and the list of them together.
-  protected get allReferences(): ChartReference[] {
-    return [...(this.reference ? [this.reference] : []), ...(this.references ?? [])];
-  }
-
   private valueText(v: number): string {
     return formatValue(v, { ...this.fmt, compact: Math.abs(v) >= 10000 });
   }
@@ -229,9 +214,9 @@ export abstract class CfLineChartBase extends CfChart {
     if (!dates.length || !this.series.length) {
       return null;
     }
-    const ts = dates.map((d) => time(d.date));
+    const ts = placesOf(dates);
     const all = dates.flatMap((d) => this.series.map((s) => d.values?.[s.key])).filter((v): v is number => typeof v === 'number');
-    all.push(...this.allReferences.map((r) => r.value));
+    all.push(...(this.references ?? []).map((r) => r.value));
     if (!all.length) {
       return null;
     }
@@ -290,7 +275,7 @@ export abstract class CfLineChartBase extends CfChart {
       ts: p.ts,
       room: p.w - p.right - p.left,
       x: p.x,
-      text: (t) => dateFormat(this.reader, 'short').format(t),
+      text: (t) => this.nameAt(t),
       start: p.left,
       y,
       size: LABEL_FONT,
@@ -307,7 +292,7 @@ export abstract class CfLineChartBase extends CfChart {
     const taken = p.ticks.map((t) =>
       labelBox({ x: p.left - 8, y: p.y(t) + 0.32 * LABEL_FONT, text: p.fmtTick(t), size: LABEL_FONT, glyph: AXIS_GLYPH, anchor: 'end' }),
     );
-    return this.allReferences.map((r) =>
+    return (this.references ?? []).map((r) =>
       referenceLine({
         axis: 'y',
         at: p.y(r.value),
@@ -359,8 +344,8 @@ export abstract class CfLineChartBase extends CfChart {
     });
   }
 
-  private renderAnnotation(a: DateNote, p: Plot): VNode | null {
-    const i = this.dates.findIndex((row) => row.date === a.date);
+  private renderAnnotation(a: ChartNote, p: Plot): VNode | null {
+    const i = this.dates.findIndex((row) => row.label === a.at);
     const key = a.series ?? this.series[0]?.key ?? '';
     const v = i < 0 ? undefined : this.dates[i]?.values?.[key];
     return typeof v === 'number' ? chartAnnotation({ x: nth(p.xs, i), y: p.y(v), text: a.text, bounds: [p.left, 0, p.w, p.base] }) : null;

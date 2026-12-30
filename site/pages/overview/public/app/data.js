@@ -106,7 +106,7 @@ export const shipments = Array.from({ length: 240 }, (_, index) => {
 export const volume = Array.from({ length: 30 }, (_, index) => {
   const weekday = new Date(`${day(index - 29)}T00:00:00Z`).getUTCDay();
   const planned = (weekday === 0 ? 0.55 : weekday === 6 ? 0.78 : 1) * (900000 + index * 5400);
-  return { date: day(index - 29), values: { planned: Math.round(planned), delivered: Math.round(planned * (0.955 + next() * 0.07)) } };
+  return { label: day(index - 29), values: { planned: Math.round(planned), delivered: Math.round(planned * (0.955 + next() * 0.07)) } };
 });
 
 export const people = [

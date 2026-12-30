@@ -44,4 +44,3 @@
 - `bar-chart`: the same parts as stacked bars, for measures counted per period.
 - `sparkline`: the same trend with no axes.
 - `legend`: names the parts.
-- `chart-axis`, `chart-tooltip`: the parts every chart shares.

@@ -38,4 +38,4 @@
 - `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
 - `line-chart`: lines only.
 - `bar-chart`: bars only, also with `stacked` for parts of a whole.
-- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
+- `legend`: the key that it draws.

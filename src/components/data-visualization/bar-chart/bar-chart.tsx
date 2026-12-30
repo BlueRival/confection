@@ -1,17 +1,14 @@
 // The one bar chart: bars that stand or lie, one bar for each category, several side by side, or several in one stack.
-import { Component, Element, Event, Prop, h } from '@stencil/core';
-import type { EventEmitter, VNode } from '@stencil/core';
+import { Component, Element, Prop, h } from '@stencil/core';
+import type { VNode } from '@stencil/core';
 import { CfChart } from '../../../shared/chart';
-import { textsOfNotes } from '../../../shared/chart-notes';
-import type { CategoryNote } from '../../../shared/chart-notes';
 import { colorClass, formatValue, swatchClass } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
 import type { TextKey } from '../../../shared/language/english';
 import { textOf } from '../../../shared/language/language';
-import type { ChartReference } from '../reference-line/reference-line.types';
 import { areDates, groupsOf, lyingHeight, lyingPlot, partsOf, rowOf, uprightPlot } from './bar-chart.helpers';
 import { barDrawing } from './bar-chart.parts';
-import type { BarDrawing, BarFocus, BarGroup, BarPart, BarPlot, BarSeries } from './bar-chart.types';
+import type { BarDrawing, BarGroup, BarPart, BarPlot, BarSeries } from './bar-chart.types';
 
 /**
  * A chart that compares values across categories as bars. `data` is [{ label, value }]. With `series`, [{ key, label, color }], a row is
@@ -32,11 +29,11 @@ import type { BarDrawing, BarFocus, BarGroup, BarPart, BarPlot, BarSeries } from
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
-    '../reference-line/reference-line.css',
-    '../chart-annotation/chart-annotation.css',
+    '../../../shared/reference-line.css',
+    '../../../shared/chart-annotation.css',
     '../../data-display/legend/legend.css',
     'bar-chart.css',
     '../../../shared/skeleton-shape.css',
@@ -59,17 +56,10 @@ export class CfBarChart extends CfChart {
   @Prop() color = 1;
   /** Which values show at the bars: auto (all where they fit, or the highest), all, or none. */
   @Prop() labels: 'auto' | 'all' | 'none' = 'auto';
-  /** Reference lines to draw across the chart, each with a value and a label. */
-  @Prop() references: ChartReference[] = [];
-  /** Notes to place on the chart, each at a category, and at one of its series. */
-  @Prop() annotations: CategoryNote[] = [];
   /** The name of the category column in the table of the data. Without it, the text `category` of the language of the page, or `date` when the labels are days. */
   @Prop() categoryLabel?: string;
   /** The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
   @Prop() valueLabel?: string;
-
-  /** When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value, values }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<BarFocus>;
 
   protected override kind: TextKey = 'barChart';
 
@@ -105,10 +95,19 @@ export class CfBarChart extends CfChart {
   }
 
   protected override get points(): ChartPoint[] {
-    return this.groups.map(({ label, value }) => ({ label, value }));
+    const several = this.parts.length > 0;
+    return this.groups.map(({ id, label, value, values }) => ({
+      label,
+      at: id,
+      ...(several && !this.stacked ? {} : { value }),
+      ...(several ? { values } : {}),
+    }));
   }
-  protected override get notes(): string[] {
-    return textsOfNotes(this.annotations, this.groups, (note, { id }) => note.label === id);
+  protected override get drawsNotes(): boolean {
+    return true;
+  }
+  protected override get drawsReferences(): boolean {
+    return true;
   }
   protected override get tableColumns(): string[] {
     const { parts, groups, host } = this;
@@ -150,16 +149,6 @@ export class CfBarChart extends CfChart {
     }
     const texts = parts.map(({ key, label }) => `${label} ${formatValue(group.values[key] ?? null, fmt)}`).join(', ');
     return { label: group.label, value: this.stacked ? `${texts}. ${textOf(this.host, 'total')} ${formatValue(group.value, fmt)}` : texts };
-  }
-
-  override componentDidRender(): void {
-    super.componentDidRender();
-    const group = this.groups[this.active];
-    if (this.activeChanged() && group) {
-      const { id: label, value, values } = group;
-      const several = this.parts.length > 0;
-      this.cfPointFocus.emit({ index: this.active, label, ...(several && !this.stacked ? {} : { value }), ...(several ? { values } : {}) });
-    }
   }
 
   protected override renderLegend(): VNode | null {

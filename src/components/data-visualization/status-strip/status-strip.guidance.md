@@ -34,4 +34,4 @@
 - `status`: the status right now.
 - `proportion-bar`: parts of a whole in one bar.
 - `empty-state`: the display when there is no history.
-- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
+- `legend`: the key that it draws.

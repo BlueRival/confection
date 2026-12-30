@@ -235,8 +235,8 @@ describe('the items that the step before the build hands on', () => {
   });
 
   it('carry their guidance in the names of the config, every one of them', () => {
-    const guidanceOf = ['source', 'public'].map((name) => JSON.stringify(itemOf(name, 'chart-tooltip')?.guidance));
-    expect(guidanceOf).toEqual([expect.stringContaining('`cf-chart-tooltip`'), expect.stringContaining('`ec-chart-tooltip`')]);
+    const guidanceOf = ['source', 'public'].map((name) => JSON.stringify(itemOf(name, 'divider')?.guidance));
+    expect(guidanceOf).toEqual([expect.stringContaining('`cf-divider--vertical`'), expect.stringContaining('`ec-divider--vertical`')]);
     expect(
       itemsOf('source')
         .items.filter((item) => item.guidance === undefined)

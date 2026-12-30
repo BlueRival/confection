@@ -4,7 +4,7 @@ import { Component, Element, Fragment, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { formatValue } from '../../../shared/chart.helpers';
 import type { ChartReading, ChartRow } from '../../../shared/chart.helpers';
-import type { DateNote } from '../../../shared/chart-notes';
+import type { ChartNote } from '../../../shared/chart-notes';
 import {
   AXIS_GLYPH,
   FONT as LABEL_FONT,
@@ -12,14 +12,12 @@ import {
   chartAnnotation,
   dateAxisLabels,
   tickColumn,
-  time,
   wrapOrCut,
 } from '../../../shared/chart-parts/chart-parts';
-import { dateFormat } from '../../../shared/language/formats';
 import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { CfLineChartBase } from '../../../shared/line-chart/line-chart-base';
 import type { Plot } from '../../../shared/line-chart/line-chart-base';
-import { clampedScale, pathFor, valueAxis } from '../../../shared/line-chart/line-chart.helpers';
+import { placesOf, clampedScale, pathFor, valueAxis } from '../../../shared/line-chart/line-chart.helpers';
 import type { LineSeries } from '../../../shared/line-chart/line-chart.types';
 import { bandName } from './area-chart.parts';
 import { NAME_LINE, spreadNames } from './area-chart.helpers';
@@ -49,7 +47,7 @@ interface Stack {
 /**
  * A chart that shows the size of a measure over time as a filled area. One series is one area from zero. Two or more series are parts of a total: each is a
  * band on the one before it, the first series at the bottom, and a missing value counts as 0. `series` is [{ key, label, slot? }]. `data` is
- * [{ date: '2026-10-01', values: { [key]: number } }], in date order.
+ * [{ label, values: { [key]: number } }] in order. Labels that are days, such as 2026-10-01, are placed by date, and any others evenly.
  *
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The legend of 2 or more series.
@@ -66,11 +64,11 @@ interface Stack {
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
     '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
-    '../reference-line/reference-line.css',
-    '../chart-annotation/chart-annotation.css',
+    '../../../shared/reference-line.css',
+    '../../../shared/chart-annotation.css',
     '../line-chart/line-chart.css',
     'area-chart.css',
     '../../../shared/skeleton-shape.css',
@@ -114,7 +112,7 @@ export class CfAreaChart extends CfLineChartBase {
   }
 
   protected override renderLegend(): VNode | null {
-    if (this.series.length < 2 || this.hideLegend) {
+    if (this.series.length < 2) {
       return null;
     }
     return (
@@ -138,7 +136,7 @@ export class CfAreaChart extends CfLineChartBase {
     const rows = this.series.map((s, i) => ({ s, i })).toReversed();
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
-        <span class="cf-chart-tooltip__label">{dateFormat(this.reader, 'long').format(time(d.date))}</span>
+        <span class="cf-chart-tooltip__label">{this.nameOf(d)}</span>
         <div class="cf-area-chart__tip">
           {rows.map(({ s, i }) => (
             <div class="cf-area-chart__tip-row">
@@ -174,7 +172,7 @@ export class CfAreaChart extends CfLineChartBase {
     if (!dates.length || !series.length) {
       return null;
     }
-    const ts = dates.map((d) => time(d.date));
+    const ts = placesOf(dates);
     // tops[s][d] is the upper edge of band s at date d.
     const tops: number[][] = series.map(() => []);
     dates.forEach((row) => {
@@ -185,7 +183,7 @@ export class CfAreaChart extends CfLineChartBase {
       });
     });
     const totals = dates.map((row) => this.total(row));
-    const { ticks, axisLo, axisHi, fmtTick } = valueAxis([0, ...totals, ...this.allReferences.map((r) => r.value)], {
+    const { ticks, axisLo, axisHi, fmtTick } = valueAxis([0, ...totals, ...(this.references ?? []).map((r) => r.value)], {
       max: this.max,
       area: true,
       height: plotH,
@@ -236,7 +234,7 @@ export class CfAreaChart extends CfLineChartBase {
       ts: p.ts,
       room: p.w - p.right - p.left,
       x: p.x,
-      text: (t) => dateFormat(this.reader, 'short').format(t),
+      text: (t) => this.nameAt(t),
       start: p.left,
       y: plotH - p.bottom + 20,
     });
@@ -290,8 +288,8 @@ export class CfAreaChart extends CfLineChartBase {
 
   // A note at a date takes hold of the upper edge of the band of its series, or else of the whole stack.
   // Its box keeps clear of the edges of the bands where it can.
-  private renderStackNote(a: DateNote, p: Stack): VNode | null {
-    const i = this.dates.findIndex((row) => row.date === a.date);
+  private renderStackNote(a: ChartNote, p: Stack): VNode | null {
+    const i = this.dates.findIndex((row) => row.label === a.at);
     const band = this.series.findIndex((s) => s.key === a.series);
     const top = p.tops.at(band)?.[i];
     if (top === undefined) {

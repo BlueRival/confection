@@ -1,0 +1,149 @@
+// Draws the page of what all charts share: one way to use every chart, a sample to try it with, the settings, and the formats of the data.
+import type { ChartPage } from '../builders/storybook/chart-story.ts';
+import type { SampleValue } from '../../spec-support/sample.ts';
+import { make } from './dom.ts';
+import { block, code, listOf, marked, table } from './page-parts.ts';
+
+const SERIES = [
+  { key: 'web', label: 'Web' },
+  { key: 'phone', label: 'Phone' },
+];
+const DATA = [
+  { label: 'Mon', values: { web: 420, phone: 180 } },
+  { label: 'Tue', values: { web: 510, phone: 160 } },
+  { label: 'Wed', values: { web: 480, phone: 210 } },
+  { label: 'Thu', values: { web: 610, phone: 190 } },
+  { label: 'Fri', values: { web: 570, phone: 240 } },
+];
+
+/** What a person can switch in the sample: the text of the choice, whether it is on at first, and the setting for each state. */
+interface Choice {
+  readonly text: string;
+  readonly first: boolean;
+  readonly settings: (on: boolean) => Readonly<Record<string, SampleValue>>;
+}
+
+const CHOICES: readonly Choice[] = [
+  { text: 'Tooltip', first: true, settings: (on) => ({ hideTooltip: !on }) },
+  { text: 'Table of the data', first: true, settings: (on) => ({ hideTable: !on }) },
+  { text: 'Legend', first: true, settings: (on) => ({ hideLegend: !on }) },
+  { text: 'Axes', first: true, settings: (on) => ({ hideAxes: !on }) },
+  { text: 'Note on a value', first: false, settings: (on) => ({ annotations: on ? [{ at: 'Thu', series: 'web', text: 'Newsletter sent' }] : [] }) },
+  { text: 'Reference line', first: false, settings: (on) => ({ references: on ? [{ value: 550, label: 'Goal' }] : [] }) },
+];
+
+function checkbox({ text, first }: Choice): { readonly label: HTMLElement; readonly input: HTMLInputElement } {
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.checked = first;
+  return { label: make('label', '', input, ` ${text}`), input };
+}
+
+function typeList(sample: ChartPage['sample']): HTMLSelectElement {
+  const list = document.createElement('select');
+  list.append(...sample.map(({ tag, title }) => new Option(title, tag)));
+  return list;
+}
+
+// The sample: one set of data and settings, given to whichever chart is chosen.
+function trySample(sample: ChartPage['sample']): readonly HTMLElement[] {
+  const list = typeList(sample);
+  const choices = CHOICES.map((choice) => ({ ...choice, ...checkbox(choice) }));
+  const place = make('div', '');
+  const draw = (): void => {
+    const chart = document.createElement(list.value);
+    const chosen = choices.map(({ input, settings }) => settings(input.checked));
+    Object.assign(chart, { label: 'Orders this week', summary: 'Thursday had the most orders.', series: SERIES, data: DATA }, ...chosen);
+    place.replaceChildren(chart);
+  };
+  const controls = make('p', 'browser-choices', make('label', '', 'Chart ', list), ...choices.map(({ label }) => label));
+  controls.addEventListener('change', draw);
+  draw();
+  return [
+    make('h2', '', 'Try it'),
+    make('p', '', 'Choose another chart. The data and the settings stay the same, and only the drawing changes.'),
+    controls,
+    place,
+  ];
+}
+
+const first = (prefix: string): readonly HTMLElement[] => [
+  make('h2', '', 'Draw a chart'),
+  make(
+    'p',
+    '',
+    'Put the tag of a chart in your page and give it a name and its data. The chart draws the axes, the legend, the tooltip and the table.',
+  ),
+  block(
+    `<${prefix}-bar-chart label="Orders this week"></${prefix}-bar-chart>`,
+    '',
+    `const chart = document.querySelector('${prefix}-bar-chart');`,
+    "chart.series = [{ key: 'web', label: 'Web' }, { key: 'phone', label: 'Phone' }];",
+    "chart.data = [{ label: 'Mon', values: { web: 420, phone: 180 } }];",
+  ),
+];
+
+const extras = (): readonly HTMLElement[] => [
+  make('h2', '', 'Add a note or a line to compare with'),
+  make(
+    'p',
+    '',
+    ...marked(
+      'A note says something about one value: `at` is the label of the value, and `series` is the key of its series. A reference line marks a number to compare with, such as a budget. A chart that has no place for them in its drawing writes them as text under it.',
+    ),
+  ),
+  block("chart.annotations = [{ at: 'Thu', series: 'web', text: 'Newsletter sent' }];", "chart.references = [{ value: 550, label: 'Goal' }];"),
+];
+
+const settings = ({ settings: rows }: ChartPage): readonly HTMLElement[] => [
+  make('h2', '', 'Settings of every chart'),
+  make('p', '', 'The tooltip, the table, the legend and the axes are there unless you leave them out.'),
+  table(
+    ['Setting', 'What it does'],
+    rows.map(({ name, description }) => [[code(name)], marked(description)]),
+  ),
+];
+
+const formats = ({ formats: rows }: ChartPage): readonly HTMLElement[] => [
+  make('h2', '', 'Formats of the data'),
+  make(
+    'p',
+    '',
+    ...marked('Charts of the same row take the same list in `data`, so you can change one for another. A value that is missing is `null`.'),
+  ),
+  table(
+    ['Format', 'What it holds', 'Example', 'Charts'],
+    rows.map(({ name, holds, example, charts }) => [[name], marked(holds), [code(example)], listOf(charts)]),
+  ),
+];
+
+const event = (prefix: string): readonly HTMLElement[] => [
+  make('h2', '', 'Hear which value a person reads'),
+  make(
+    'p',
+    '',
+    ...marked(
+      `Every chart sends \`${prefix}-point-focus\` when the pointer or the arrow keys reach a value. \`detail\` holds the \`label\`, and the \`series\` and the \`value\` when there is one. Where several series are read together, \`values\` holds the number of each.`,
+    ),
+  ),
+  block(`chart.addEventListener('${prefix}-point-focus', (event) => {`, '  console.log(event.detail.label, event.detail.value);', '});'),
+];
+
+/** The page of what all charts share. */
+export const showCharts = (page: ChartPage): HTMLElement =>
+  make(
+    'div',
+    'browser-page',
+    make('h1', '', 'All charts'),
+    make(
+      'p',
+      '',
+      'Every chart of this library is used in the same way: a name, a list of data, and the same settings for notes, lines, the tooltip, the legend and the table. Learn it once and choose the chart that fits your data. You never draw anything yourself.',
+    ),
+    ...first(page.prefix),
+    ...(page.sample.length > 0 ? trySample(page.sample) : []),
+    ...settings(page),
+    ...extras(),
+    ...formats(page),
+    ...event(page.prefix),
+  );

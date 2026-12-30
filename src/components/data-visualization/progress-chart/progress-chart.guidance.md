@@ -42,4 +42,3 @@
 - `progress-bar`: a limit on 1 value, or the progress of 1 task, in a small element.
 - `ring-progress`: one value as a share of a whole.
 - `bar-chart`: values compared with no target.
-- `chart-tooltip`: the part every chart shares.

@@ -48,7 +48,7 @@ export function phaseList(phases: readonly GanttPhase[]): GanttPhaseSlot[] {
 }
 
 export function phaseOf(list: readonly GanttPhaseSlot[], task: GanttTask): GanttPhaseSlot {
-  return list.find((p) => p.key === task.phase) ?? list[0] ?? { key: undefined, label: '', slot: 1 };
+  return list.find((p) => p.key === task.series) ?? list[0] ?? { key: undefined, label: '', slot: 1 };
 }
 
 // Rows in drawing order: a group row for each phase (when there are phases), then its tasks.

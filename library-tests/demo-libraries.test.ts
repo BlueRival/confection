@@ -27,7 +27,9 @@ describe.each(brands)('the demo library of %s', (brand) => {
     const { entries } = z
       .object({ entries: z.record(z.string(), z.object({ type: z.string(), title: z.string() })) })
       .parse(JSON.parse(read(libraryOf(brand), 'index.json')));
-    const stories = Object.values(entries).filter(({ type, title }) => type === 'story' && title.startsWith('Components/'));
+    const stories = Object.values(entries).filter(
+      ({ type, title }) => type === 'story' && title.startsWith('Components/') && !title.endsWith('/All charts'),
+    );
     expect(stories).toHaveLength(items.flatMap(({ samples }) => samples).length);
   });
 

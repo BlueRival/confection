@@ -24,15 +24,15 @@ const plan = () =>
       label: 'Plan for the holiday season 2026',
       today: TODAY,
       dependencies: true,
-      phases: [
+      series: [
         { key: 'staff', label: 'Staff' },
         { key: 'fleet', label: 'Fleet' },
         { key: 'hubs', label: 'Hubs' },
         { key: 'peak', label: 'Peak' },
       ],
-      tasks: TASKS.map(([id, phase, label, start, end, progress, dependsOn]) => ({
+      data: TASKS.map(([id, phase, label, start, end, progress, dependsOn]) => ({
         id,
-        phase,
+        series: phase,
         label,
         start,
         end,

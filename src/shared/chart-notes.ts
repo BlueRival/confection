@@ -1,19 +1,17 @@
-// The notes that a chart takes in `annotations`. Each kind of chart finds the mark of a note in its own way: by the name of a category, by a date, or by
-// the id of a point. The text of a note is in the drawing, and also in the tooltip, the reading and the table (chart-frame.tsx).
+// The notes that a chart takes in `annotations`. The text of a note is in the drawing or under it, and also in the tooltip, the reading and the
+// table (chart-frame.tsx).
+import type { ChartPoint } from './chart.helpers';
 
-/** A note at the category with that label. In a chart with several series, `series` names the one it belongs to. */
-export interface CategoryNote {
-  label: string;
+/** A note at a value: `at` is its label in the data. In a chart with several series, `series` is the key of the one it belongs to. */
+export interface ChartNote {
+  at: string;
   series?: string;
   text: string;
 }
 
-/** A note at a date. In a chart with several series, `series` names the one it belongs to. */
-export interface DateNote {
-  date: string;
-  series?: string;
-  text: string;
-}
+/** Whether a note belongs to a point. A point that holds every series takes the notes of each of them. */
+export const isNoteAt = (note: ChartNote, { at, label, key }: ChartPoint): boolean =>
+  note.at === (at ?? label) && (key === undefined || note.series === undefined || note.series === key);
 
 /** The text of the notes at each mark, in the order of the marks, with an empty text for a mark without one. No notes at all give an empty list. */
 export function textsOfNotes<Note extends { readonly text: string }, Mark>(

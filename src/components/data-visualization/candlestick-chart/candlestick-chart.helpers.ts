@@ -13,7 +13,7 @@ const isPrice = <Value>(value: Value): value is Value & number => typeof value =
 /** The periods of the chart from its data. A period without all four values has no candle. */
 export const candlesOf = (data: readonly ChartRow[] | null | undefined): Candle[] =>
   (data ?? []).map((row) => {
-    const { label = '', open, high, low, close } = row;
+    const { label = '', values: { open, high, low, close } = {} } = row;
     return { label, prices: isPrice(open) && isPrice(high) && isPrice(low) && isPrice(close) ? { open, high, low, close } : null };
   });
 

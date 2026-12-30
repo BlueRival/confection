@@ -44,6 +44,5 @@ Example: a security posture score for 2 accounts across 5 domains, each scored f
 
 - `bar-chart`: the form to use first for comparing series across categories.
 - `chart-layout`: the title, takeaway, legend, and freshness line around the chart. One for each series in small multiples.
-- `chart-with-table-fallback`: the rules for the summary and the data table.
-- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
+- `legend`: the key that it draws.
 - `line-chart`: change over time.

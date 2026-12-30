@@ -1,8 +1,7 @@
 // Implements components/matrix-grid/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, and matrix grid classes inside its shadow root.
 import { ChartEmpty } from '../../../shared/chart-parts/chart-parts.empty';
-import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
-import type { EventEmitter } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfChart } from '../../../shared/chart';
 import type { ChartReading, ChartRow } from '../../../shared/chart.helpers';
@@ -36,8 +35,8 @@ const DEFAULT_LIST: MatrixStatus[] = [...DEFAULT_STATUSES];
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
     '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
     'matrix-grid.css',
     '../../../shared/skeleton-shape.css',
@@ -61,14 +60,6 @@ export class CfMatrixGrid extends CfChart {
   @Prop() emptyHeading?: string;
   /** The text shown when there is nothing to show. */
   @Prop() emptyText = '';
-  /** When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, status, note }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
-    index: number;
-    row: string | undefined;
-    column: string | undefined;
-    status: ChartRow[string];
-    note: ChartRow[string];
-  }>;
 
   protected override kind: TextKey = 'matrixGrid';
 
@@ -125,7 +116,9 @@ export class CfMatrixGrid extends CfChart {
   }
 
   protected override get points(): MatrixPoint[] {
-    return this.rowList.flatMap((row, r) => this.columnList.map((col, c) => ({ label: col.label, series: row.label, value: null, r, c })));
+    return this.rowList.flatMap((row, r) =>
+      this.columnList.map((col, c) => ({ label: col.label, series: row.label, at: row.key, key: col.key, r, c })),
+    );
   }
 
   protected override reading(i: number = this.active): ChartReading | null {
@@ -152,21 +145,6 @@ export class CfMatrixGrid extends CfChart {
     }
     this.active = i;
     event.preventDefault();
-  }
-
-  override componentDidRender(): void {
-    super.componentDidRender();
-    const p = this.activeChanged() ? this.points[this.active] : undefined;
-    if (p) {
-      const item = this.itemAt(p.r, p.c);
-      this.cfPointFocus.emit({
-        index: this.active,
-        row: this.rowList[p.r]?.key,
-        column: this.columnList[p.c]?.key,
-        status: item?.status ?? null,
-        note: item?.note ?? '',
-      });
-    }
   }
 
   private layout(w: number): MatrixLayout {

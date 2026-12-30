@@ -1,12 +1,12 @@
-import { Component, Element, Event, Fragment, Prop, h } from '@stencil/core';
-import type { EventEmitter, VNode } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h } from '@stencil/core';
+import type { VNode } from '@stencil/core';
 import { CfChart } from '../../../shared/chart';
 import { barPath, formatValue } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
 import { CIRCLE_HEIGHTS, circleOf, circleRings, circleTexts, spokeUnder } from '../../../shared/chart-parts/chart-parts';
 import type { Circle } from '../../../shared/chart-parts/chart-parts.circle';
 import { barWidth, hasBar, turnOf } from './radial-bar-chart.helpers';
-import type { RadialBarPoint, RadialBarPointFocus } from './radial-bar-chart.types';
+import type { RadialBarPoint } from './radial-bar-chart.types';
 import { textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
 
@@ -26,9 +26,9 @@ import type { TextKey } from '../../../shared/language/english';
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
-    '../chart-axis/chart-axis.css',
+    '../../../shared/chart-axis.css',
     '../../../shared/chart-circle.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
     'radial-bar-chart.css',
     '../../../shared/skeleton-shape.css',
@@ -45,8 +45,6 @@ export class CfRadialBarChart extends CfChart {
   @Prop() categoryLabel?: string;
   /** The name of the column of values in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
   @Prop() valueLabel?: string;
-  /** When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<RadialBarPointFocus>;
 
   protected override kind: TextKey = 'radialBarChart';
 
@@ -72,14 +70,6 @@ export class CfRadialBarChart extends CfChart {
   protected override reading(i: number = this.active): ChartReading | null {
     const point = this.categories[i];
     return point ? { label: point.label, value: formatValue(point.value, this.fmt) } : null;
-  }
-
-  override componentDidRender(): void {
-    super.componentDidRender();
-    const point = this.activeChanged() ? this.categories[this.active] : undefined;
-    if (point) {
-      this.cfPointFocus.emit({ index: this.active, label: point.label, value: point.value });
-    }
   }
 
   protected override renderPlot(w: number, plotH: number): VNode | null {

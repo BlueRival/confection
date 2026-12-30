@@ -8,16 +8,16 @@ const lanes: Lane[] = [
   { key: 'a', label: 'Alpha' },
   { key: 'b', label: 'Beta' },
 ];
-const item = (id: string, phase: string, start: string, end: string, status?: string): GanttTask => ({
+const item = (id: string, series: string, start: string, end: string, status?: string): GanttTask => ({
   id,
   label: id,
-  phase,
+  series,
   start,
   end,
   status: status as GanttStatus | undefined,
 });
 const byQuarter: LanePeriods = { per: 4, short: (p) => `Q${(p % 4) + 1}` };
-const itemsOf = (tasks: readonly GanttTask[]): LaneItem[] => laneItems(lanes, tasks, 4);
+const itemsOf = (data: readonly GanttTask[]): LaneItem[] => laneItems(lanes, data, 4);
 const idsOf = (items: readonly LaneItem[]): string[] => items.map((one) => one.task.id);
 
 describe('the periods of the lanes layout', () => {
@@ -37,7 +37,7 @@ describe('the periods of the lanes layout', () => {
     ];
     expect(idsOf(itemsOf(list))).toEqual(['x', 'z']);
     expect(statusOf(list[2] as GanttTask)).toBe('planned');
-    const [open] = itemsOf([{ id: 'm', label: 'm', phase: 'a', start: '2026-08-10' }]);
+    const [open] = itemsOf([{ id: 'm', label: 'm', series: 'a', start: '2026-08-10' }]);
     expect([open?.from, open?.to]).toEqual([periodOf('2026-07-01', 4), periodOf('2026-07-01', 4)]);
   });
 });

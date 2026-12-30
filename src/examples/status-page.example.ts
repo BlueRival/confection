@@ -25,7 +25,7 @@ const INCIDENTS: Readonly<Record<number, readonly [string, string]>> = {
 };
 const DAYS = Array.from({ length: 90 }, (_, index) => {
   const [status, note] = INCIDENTS[index] ?? ['operational', ''];
-  return { date: new Date(START + index * 86400000).toISOString().slice(0, 10), status, note };
+  return { label: new Date(START + index * 86400000).toISOString().slice(0, 10), status, note };
 });
 
 export const example: Example = {

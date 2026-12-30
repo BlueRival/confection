@@ -124,7 +124,7 @@ describe('the browser of the library', () => {
   it('has a page of documentation and every sample of every item, and the tokens', () => {
     const titles = new Set(entries.filter(({ type }) => type === 'docs').map(({ title }) => title.split('/').at(-1)?.split(': ')[0]));
     expect(library.items.filter(({ title }) => !titles.has(title))).toEqual([]);
-    const stories = entries.filter(({ type, title }) => type === 'story' && title.startsWith('Components/'));
+    const stories = entries.filter(({ type, title }) => type === 'story' && title.startsWith('Components/') && !title.endsWith('/All charts'));
     expect(stories).toHaveLength(library.items.flatMap(({ samples }) => samples).length);
     expect(entries.filter(({ title }) => title.startsWith('Tokens/'))).toHaveLength(10);
   });
@@ -132,6 +132,20 @@ describe('the browser of the library', () => {
   it('has every example in the menu under its group', () => {
     const pages = entries.filter(({ type, title }) => type === 'docs' && title.startsWith('Examples/')).map(({ title }) => title);
     expect(pages.toSorted()).toEqual(library.examples.map(({ group, title }) => `Examples/${group}/${title}`).toSorted());
+  });
+
+  it('has a page of what all charts share, which names every chart and draws the chosen one with the chosen settings', async () => {
+    const { page, faults } = await open('components-data-visualization-all-charts--all-charts');
+    const named = await page.locator('.browser-table a').allInnerTexts();
+    const charts = library.items.flatMap(({ components }) => components.filter(({ events }) => events.some(({ name }) => name === 'cf-point-focus')));
+    expect(charts.map(({ tag }) => tag).filter((tag) => !named.includes(tag))).toEqual([]);
+    await page.locator('.browser-choices select').selectOption('cf-line-chart');
+    await page.getByLabel('Reference line').check();
+    await page.getByLabel('Table of the data').uncheck();
+    await page.locator('cf-line-chart').getByText('Goal').first().waitFor();
+    expect(await page.locator('cf-line-chart [part="table"]').count()).toBe(0);
+    expect(faults).toEqual([]);
+    await page.close();
   });
 
   it('has a page of the events, whose sample shows what the page around it hears, and whose names lead to the components', async () => {
@@ -402,9 +416,10 @@ describe('the links to other items', () => {
     const links = files.flatMap(linksOf);
     const ids = new Set(entries.map(({ id }) => id));
     // Every component has related items, so its page has links.
-    expect(files.filter((file) => file.startsWith('components') && linksOf(file).length === 0)).toEqual([]);
+    const items = files.filter((file) => file.startsWith('components') && !file.endsWith('all-charts.stories.js'));
+    expect(items.filter((file) => linksOf(file).length === 0)).toEqual([]);
     // Proof that the pages were found. The number falls as specific components become examples.
-    expect(files.filter((file) => file.startsWith('components')).length).toBeGreaterThan(100);
+    expect(items.length).toBeGreaterThan(100);
     expect(links.filter((id) => !ids.has(id))).toEqual([]);
   });
 

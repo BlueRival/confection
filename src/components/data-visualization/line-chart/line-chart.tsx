@@ -9,11 +9,11 @@ import { MAX_SINGLE, notesOf, sharedRange } from './line-chart.helpers';
 
 /**
  * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
- * [{ date: '2026-10-01', values: { [key]: number } }], in date order. A series takes the categorical color of its
+ * [{ label, values: { [key]: number } }] in order. Labels that are days, such as 2026-10-01, are placed by date, and any others evenly. A series takes the categorical color of its
  * position in `series`, or of its `slot` (1 to 8) when it has one, so a series keeps its color when others are removed.
  * A series with `plan: true` is a plan, a target or a forecast: its line is dashed, in a neutral color, with no label at its end.
- * `references` is [{ value, label, variant }] and draws a reference line for each; `reference` is one of them. `annotations`
- * is [{ date, series, text }] and labels the point of a series at a date. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
+ * `references` is [{ value, label, variant }] and draws a reference line for each. `annotations`
+ * is [{ at, series, text }] and labels the point of a series. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
  * With more than 4 series, or with `layout` set to `multiples`, each series gets a small chart of its own, with its name as a heading, and all of them share one scale.
  *
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
@@ -34,11 +34,11 @@ import { MAX_SINGLE, notesOf, sharedRange } from './line-chart.helpers';
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
     '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
-    '../reference-line/reference-line.css',
-    '../chart-annotation/chart-annotation.css',
+    '../../../shared/reference-line.css',
+    '../../../shared/chart-annotation.css',
     'line-chart.css',
     '../../../shared/skeleton-shape.css',
     'line-chart.host.css',
@@ -72,10 +72,12 @@ export class CfLineChart extends CfLineChartBase {
           unit={this.unit}
           size={this.size}
           hideTable={this.hideTable}
-          dateLabel={this.dateLabel}
+          hideTooltip={this.hideTooltip}
+          hideAxes={this.hideAxes}
+          categoryLabel={this.categoryLabel}
           min={min}
           max={max}
-          references={this.allReferences}
+          references={this.references}
           annotations={notesOf(this.annotations ?? [], this.series, index)}
           series={[{ ...s, slot: this.slotOf(s, index) }]}
           data={this.data}
@@ -88,7 +90,7 @@ export class CfLineChart extends CfLineChartBase {
     if (!this.multiples) {
       return super.renderLoaded();
     }
-    const range = sharedRange(this.dates, { series: this.series, marks: this.allReferences.map((r) => r.value), min: this.min, max: this.max });
+    const range = sharedRange(this.dates, { series: this.series, marks: (this.references ?? []).map((r) => r.value), min: this.min, max: this.max });
     return (
       <figure class={this.figureClass} part="figure" aria-label={this.label || undefined}>
         <div class="cf-line-chart__panels">{this.series.map((s, i) => this.renderPanel(s, i, range))}</div>

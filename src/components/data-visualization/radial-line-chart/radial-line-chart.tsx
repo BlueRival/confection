@@ -1,5 +1,5 @@
-import { Component, Element, Event, Fragment, Prop, h } from '@stencil/core';
-import type { EventEmitter, VNode } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h } from '@stencil/core';
+import type { VNode } from '@stencil/core';
 import { CfChart } from '../../../shared/chart';
 import { formatValue } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading, ChartRow } from '../../../shared/chart.helpers';
@@ -7,7 +7,7 @@ import { applyDefaults } from '../../../shared/defaults';
 import { CIRCLE_HEIGHTS, circleOf, circleRings, circleTexts, spokeUnder } from '../../../shared/chart-parts/chart-parts';
 import type { Circle } from '../../../shared/chart-parts/chart-parts.circle';
 import { linePath, patternOf, standsAlone } from './radial-line-chart.helpers';
-import type { RadialLinePointFocus, RadialLineSeries } from './radial-line-chart.types';
+import type { RadialLineSeries } from './radial-line-chart.types';
 import { textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
 
@@ -34,9 +34,9 @@ const COLORS = 8;
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
     '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css',
+    '../../../shared/chart-axis.css',
     '../../../shared/chart-circle.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
     'radial-line-chart.css',
     '../../../shared/skeleton-shape.css',
@@ -51,8 +51,6 @@ export class CfRadialLineChart extends CfChart {
   @Prop({ mutable: true }) series: RadialLineSeries[] = [];
   /** The name of the column of categories in the table of the data. Without it, the text `category` of the language of the page: "Category" in English. */
   @Prop() categoryLabel?: string;
-  /** When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<RadialLinePointFocus>;
 
   protected override kind: TextKey = 'radialLineChart';
 
@@ -76,7 +74,10 @@ export class CfRadialLineChart extends CfChart {
   }
 
   protected override get points(): ChartPoint[] {
-    return this.rows.map(({ label }) => ({ label: label ?? '', value: null }));
+    return this.rows.map((row) => ({
+      label: row.label ?? '',
+      values: Object.fromEntries(this.series.map((one) => [one.key, this.cellOf(row, one)])),
+    }));
   }
   protected override get tableColumns(): string[] {
     return [this.categoryLabel ?? textOf(this.host, 'category'), ...this.series.map(({ label }) => label)];
@@ -88,18 +89,6 @@ export class CfRadialLineChart extends CfChart {
   protected override reading(i: number = this.active): ChartReading | null {
     const row = this.rows[i];
     return row ? { label: row.label ?? '', value: this.series.map((one) => `${one.label} ${this.cellText(row, one)}`).join(', ') } : null;
-  }
-
-  override componentDidRender(): void {
-    super.componentDidRender();
-    const row = this.activeChanged() ? this.rows[this.active] : undefined;
-    if (row) {
-      this.cfPointFocus.emit({
-        index: this.active,
-        label: row.label ?? '',
-        values: Object.fromEntries(this.series.map((one) => [one.key, this.cellOf(row, one)])),
-      });
-    }
   }
 
   private colorClass({ slot }: RadialLineSeries, place: number): string {

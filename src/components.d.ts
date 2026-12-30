@@ -7,23 +7,22 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { HeldKeys, KeyDetail } from "./shared/interactive.types";
 import { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
+import { ChartNote } from "./shared/chart-notes";
+import { ChartReference } from "./shared/reference-line.types";
 import { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
-import { ChartRow, RowFocus } from "./shared/chart.helpers";
+import { ChartFocus, ChartRow } from "./shared/chart.helpers";
 import { LineSeries } from "./shared/line-chart/line-chart.types";
-import { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
-import { CategoryNote, DateNote } from "./shared/chart-notes";
 import { Ratio } from "./shared/ratio";
 import { GroupPerson } from "./components/media/avatar-group/avatar-group.types";
-import { BarFocus, BarSeries } from "./components/data-visualization/bar-chart/bar-chart.types";
+import { BarSeries } from "./components/data-visualization/bar-chart/bar-chart.types";
 import { BottomNavigationItem } from "./components/navigation/bottom-navigation/bottom-navigation.types";
 import { BreadcrumbLevel } from "./components/navigation/breadcrumb/breadcrumb.types";
-import { ScatterGroupInput, ScatterNote, ScatterReference } from "./shared/scatter-plot/scatter-plot.types";
+import { ScatterGroupInput } from "./shared/scatter-plot/scatter-plot.types";
 import { ButtonType } from "./components/actions/button/button";
 import { IconName } from "./shared/icon/icon-paths";
 import { CopyState } from "./components/actions/button/button.copy";
 import { CalendarSelectDetail, DateDisabled } from "./components/inputs/calendar/calendar.types";
 import { CalloutColor, CalloutVariant } from "./components/callouts/callout/callout.types";
-import { CandlePointFocus } from "./components/data-visualization/candlestick-chart/candlestick-chart.types";
 import { CollectionCard, SortOption } from "./components/data-display/card-collection/card-collection.types";
 import { FieldAnswer, FieldProblem } from "./shared/field.types";
 import { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
@@ -42,8 +41,7 @@ import { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/
 import { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
 import { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
 import { Answers, FormRules } from "./shared/form-rules/form-rules.types";
-import { FunnelPointFocus } from "./components/data-visualization/funnel-chart/funnel-chart.types";
-import { GanttPeriod, GanttPhase, GanttPointFocus, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
+import { GanttPeriod, GanttPhase, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
 import { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
 import { HeatLine } from "./components/data-visualization/heatmap/heatmap.types";
 import { InfoScale } from "./generated/values";
@@ -64,12 +62,9 @@ import { CodeCharacters } from "./components/inputs/one-time-code-input/one-time
 import { PasswordRule } from "./components/inputs/password-strength/password-strength.types";
 import { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 import { ProcessListStep } from "./components/content/process-list/process-list.types";
-import { PyramidPointFocus } from "./components/data-visualization/pyramid-chart/pyramid-chart.types";
 import { RadarSeries } from "./components/data-visualization/radar-chart/radar-chart.types";
-import { RadialBarPointFocus } from "./components/data-visualization/radial-bar-chart/radial-bar-chart.types";
-import { RadialLinePointFocus, RadialLineSeries } from "./components/data-visualization/radial-line-chart/radial-line-chart.types";
+import { RadialLineSeries } from "./components/data-visualization/radial-line-chart/radial-line-chart.types";
 import { RadioOption } from "./components/inputs/radio-group/radio-group";
-import { RangePointFocus } from "./components/data-visualization/range-bar-chart/range-bar-chart.types";
 import { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 import { MapFile, OpenedRegion } from "./components/data-visualization/region-map/region-map.types";
 import { SelectItem } from "./components/inputs/select/select.types";
@@ -82,23 +77,22 @@ import { TransferItem } from "./components/inputs/transfer-list/transfer-list.ty
 import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 export { HeldKeys, KeyDetail } from "./shared/interactive.types";
 export { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
+export { ChartNote } from "./shared/chart-notes";
+export { ChartReference } from "./shared/reference-line.types";
 export { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
-export { ChartRow, RowFocus } from "./shared/chart.helpers";
+export { ChartFocus, ChartRow } from "./shared/chart.helpers";
 export { LineSeries } from "./shared/line-chart/line-chart.types";
-export { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
-export { CategoryNote, DateNote } from "./shared/chart-notes";
 export { Ratio } from "./shared/ratio";
 export { GroupPerson } from "./components/media/avatar-group/avatar-group.types";
-export { BarFocus, BarSeries } from "./components/data-visualization/bar-chart/bar-chart.types";
+export { BarSeries } from "./components/data-visualization/bar-chart/bar-chart.types";
 export { BottomNavigationItem } from "./components/navigation/bottom-navigation/bottom-navigation.types";
 export { BreadcrumbLevel } from "./components/navigation/breadcrumb/breadcrumb.types";
-export { ScatterGroupInput, ScatterNote, ScatterReference } from "./shared/scatter-plot/scatter-plot.types";
+export { ScatterGroupInput } from "./shared/scatter-plot/scatter-plot.types";
 export { ButtonType } from "./components/actions/button/button";
 export { IconName } from "./shared/icon/icon-paths";
 export { CopyState } from "./components/actions/button/button.copy";
 export { CalendarSelectDetail, DateDisabled } from "./components/inputs/calendar/calendar.types";
 export { CalloutColor, CalloutVariant } from "./components/callouts/callout/callout.types";
-export { CandlePointFocus } from "./components/data-visualization/candlestick-chart/candlestick-chart.types";
 export { CollectionCard, SortOption } from "./components/data-display/card-collection/card-collection.types";
 export { FieldAnswer, FieldProblem } from "./shared/field.types";
 export { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
@@ -117,8 +111,7 @@ export { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/
 export { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
 export { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
 export { Answers, FormRules } from "./shared/form-rules/form-rules.types";
-export { FunnelPointFocus } from "./components/data-visualization/funnel-chart/funnel-chart.types";
-export { GanttPeriod, GanttPhase, GanttPointFocus, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
+export { GanttPeriod, GanttPhase, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
 export { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
 export { HeatLine } from "./components/data-visualization/heatmap/heatmap.types";
 export { InfoScale } from "./generated/values";
@@ -139,12 +132,9 @@ export { CodeCharacters } from "./components/inputs/one-time-code-input/one-time
 export { PasswordRule } from "./components/inputs/password-strength/password-strength.types";
 export { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 export { ProcessListStep } from "./components/content/process-list/process-list.types";
-export { PyramidPointFocus } from "./components/data-visualization/pyramid-chart/pyramid-chart.types";
 export { RadarSeries } from "./components/data-visualization/radar-chart/radar-chart.types";
-export { RadialBarPointFocus } from "./components/data-visualization/radial-bar-chart/radial-bar-chart.types";
-export { RadialLinePointFocus, RadialLineSeries } from "./components/data-visualization/radial-line-chart/radial-line-chart.types";
+export { RadialLineSeries } from "./components/data-visualization/radial-line-chart/radial-line-chart.types";
 export { RadioOption } from "./components/inputs/radio-group/radio-group";
-export { RangePointFocus } from "./components/data-visualization/range-bar-chart/range-bar-chart.types";
 export { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 export { MapFile, OpenedRegion } from "./components/data-visualization/region-map/region-map.types";
 export { SelectItem } from "./components/inputs/select/select.types";
@@ -232,6 +222,11 @@ export namespace Components {
      */
     interface CfAlluvialChart {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
+        /**
           * The flows to draw, as a list: where each one comes from, where it goes, and its value. `stage` is the stage it starts in, from 1, for items that are in more than one stage.
           * @default []
          */
@@ -242,15 +237,35 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
         /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
+        /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label": string;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -316,28 +331,33 @@ export namespace Components {
     /**
      * A chart that shows the size of a measure over time as a filled area. One series is one area from zero. Two or more series are parts of a total: each is a
      * band on the one before it, the first series at the bottom, and a missing value counts as 0. `series` is [{ key, label, slot? }]. `data` is
-     * [{ date: '2026-10-01', values: { [key]: number } }], in date order.
+     * [{ label, values: { [key]: number } }] in order. Labels that are days, such as 2026-10-01, are placed by date, and any others evenly.
      */
     interface CfAreaChart {
         /**
-          * Notes to place on the chart, each at a data point.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "annotations": DateNote[];
+        "annotations": ChartNote[];
+        /**
+          * The name of the first column in the table of the data. Without it, "Date" when the labels are days, and "Category" when they are not.
+         */
+        "categoryLabel"?: string;
         /**
           * The data to draw, as a list of rows.
           * @default []
          */
         "data": ChartRow[];
         /**
-          * The name of the date column in the table of the data. Without it, the text `date` of the language of the page: "Date" in English.
-         */
-        "dateLabel"?: string;
-        /**
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
         "format": NumberFormat;
+        /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
         /**
           * Leaves out the legend.
           * @default false
@@ -348,6 +368,11 @@ export namespace Components {
           * @default false
          */
         "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -362,12 +387,7 @@ export namespace Components {
          */
         "min"?: number;
         /**
-          * One reference line, with a value and a label, such as a budget limit.
-          * @default null
-         */
-        "reference": ChartReference | null;
-        /**
-          * Reference lines to draw across the chart, each with a value and a label.
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
         "references": ChartReference[];
@@ -524,10 +544,10 @@ export namespace Components {
      */
     interface CfBarChart {
         /**
-          * Notes to place on the chart, each at a category, and at one of its series.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "annotations": CategoryNote[];
+        "annotations": ChartNote[];
         /**
           * The name of the category column in the table of the data. Without it, the text `category` of the language of the page, or `date` when the labels are days.
          */
@@ -548,10 +568,25 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -568,7 +603,7 @@ export namespace Components {
          */
         "orientation": 'vertical' | 'horizontal';
         /**
-          * Reference lines to draw across the chart, each with a value and a label.
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
         "references": ChartReference[];
@@ -681,16 +716,16 @@ export namespace Components {
         "href": string;
     }
     /**
-     * A chart that plots each item by two numbers and sizes it by a third. `data` is [{ id, label, x, y, size, group }].
+     * A chart that plots each item by two numbers and sizes it by a third. `data` is [{ label, x, y, size, series }].
      * The area of a bubble is proportional to `size`, so a bubble with 4 times the value has 4 times the area and twice the
      * radius. Bubbles of at most 3 groups take the colors of the scatter plot. All other properties are the scatter plot's.
      */
     interface CfBubbleChart {
         /**
-          * Notes to place on the chart, each at a data point.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "annotations": ScatterNote[];
+        "annotations": ChartNote[];
         /**
           * The data to draw, as a list of rows.
           * @default []
@@ -715,20 +750,30 @@ export namespace Components {
          */
         "groupLabel"?: string;
         /**
-          * The groups of marks, each with a key, a label, and a categorical color. At most 3 are drawn apart.
-          * @default []
-         */
-        "groups": ScatterGroupInput[];
-        /**
           * The keys of the groups that are switched off.
           * @default []
          */
         "hidden": string[];
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
         /**
           * Lets the reader show and hide groups through the legend.
           * @default false
@@ -744,10 +789,15 @@ export namespace Components {
          */
         "nameLabel"?: string;
         /**
-          * Reference lines to draw across the chart, each with a value and a label.
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
-        "references": ScatterReference[];
+        "references": ChartReference[];
+        /**
+          * The groups of marks, each with a key, a label, and a categorical color. At most 3 are drawn apart.
+          * @default []
+         */
+        "series": ScatterGroupInput[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -1107,16 +1157,16 @@ export namespace Components {
         "variant": CalloutVariant;
     }
     /**
-     * A chart that shows the first, highest, lowest, and last value of each period. `data` is [{ label, open, high, low, close }],
+     * A chart that shows the first, highest, lowest, and last value of each period. `data` is [{ label, values: { open, high, low, close } }],
      * oldest period first. A period that ended higher has a hollow body, and one that ended lower has a filled body. A period
      * without all four values has no candle and reads "No data".
      */
     interface CfCandlestickChart {
         /**
-          * Notes to place on the chart, each at a data point.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "annotations": CategoryNote[];
+        "annotations": ChartNote[];
         /**
           * The name of the column of periods in the table of the data. Without it, the text `period` of the language of the page: "Period" in English.
          */
@@ -1136,10 +1186,25 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
         /**
           * The name of the highest value of a period. Without it, the text `high` of the language of the page: "High" in English.
          */
@@ -1157,6 +1222,11 @@ export namespace Components {
           * The name of the first value of a period. Without it, the text `openingPrice` of the language of the page: "Open" in English.
          */
         "openLabel"?: string;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -1944,10 +2014,10 @@ export namespace Components {
      */
     interface CfComboChart {
         /**
-          * Notes to place on the chart, each at a data point.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "annotations": CategoryNote[];
+        "annotations": ChartNote[];
         /**
           * The name of the category column in the table of the data. Without it, the text `period` of the language of the page: "Period" in English.
          */
@@ -1963,15 +2033,35 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
         /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
+        /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label": string;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The series to draw, each with its name and values.
           * @default []
@@ -2852,6 +2942,11 @@ export namespace Components {
      */
     interface CfDivergingBarChart {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
+        /**
           * The name of the category column in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.
          */
         "categoryLabel"?: string;
@@ -2866,10 +2961,25 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -2883,6 +2993,11 @@ export namespace Components {
           * The name of the bars above zero. Without it, the text `increase` of the language of the page: "Increase" in English.
          */
         "positiveLabel"?: string;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -3608,6 +3723,11 @@ export namespace Components {
      */
     interface CfFunnelChart {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
+        /**
           * The name of the column of stages in the table of the data. Without it, the text `stage` of the language of the page: "Stage" in English.
          */
         "categoryLabel"?: string;
@@ -3627,15 +3747,35 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
         /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
+        /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label": string;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -3666,9 +3806,9 @@ export namespace Components {
         "valueLabel"?: string;
     }
     /**
-     * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `tasks` is
-     * [{ id, label, phase, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
-     * start. `phases` is [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
+     * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `data` is
+     * [{ id, label, series, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
+     * start. `series` names the phases: [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
      * A wide container shows a task list column beside the bars; a narrow one shows each task name above its bar.
      * With `layout="lanes"` it is a roadmap: each phase that has a `key` is a lane, the columns are quarters or months (`period`), and a task
      * is a bar with its name inside, from the period of its start to the period of its end. Bars that do not overlap share a row of their
@@ -3676,10 +3816,15 @@ export namespace Components {
      */
     interface CfGanttChart {
         /**
-          * The data to draw, as a list of rows.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "data": ChartRow[];
+        "annotations": ChartNote[];
+        /**
+          * The tasks to show, as a list.
+          * @default []
+         */
+        "data": GanttTask[];
         /**
           * Draws the connectors between a task and the tasks it depends on.
           * @default true
@@ -3705,10 +3850,25 @@ export namespace Components {
          */
         "from": string;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -3725,10 +3885,15 @@ export namespace Components {
          */
         "period": GanttPeriod;
         /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
+        /**
           * The groups of tasks, each with a key, a label, and a categorical color.
           * @default []
          */
-        "phases": GanttPhase[];
+        "series": GanttPhase[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -3748,11 +3913,6 @@ export namespace Components {
           * @default ''
          */
         "summary": string;
-        /**
-          * The tasks to show, as a list.
-          * @default []
-         */
-        "tasks": GanttTask[];
         /**
           * A date in the last period that the lanes layout shows, as YYYY-MM-DD. The default is the latest end.
           * @default ''
@@ -3776,6 +3936,11 @@ export namespace Components {
      */
     interface CfGauge {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
+        /**
           * The named ranges of the dial, each with a start, an end, a label, and a tone.
           * @default []
          */
@@ -3791,10 +3956,25 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -3810,6 +3990,11 @@ export namespace Components {
           * @default 0
          */
         "min": number;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -3841,17 +4026,17 @@ export namespace Components {
         "value": number;
     }
     /**
-     * A grid whose cells are tinted by value, such as spend for each account in each month. `rows` and `columns` are
-     * [{ key, label, short }]. `data` is [{ row, column, value }] by key; a pair with no item is an empty cell. The color
+     * A grid whose cells are tinted by value, such as spend for each account in each month. `data` is
+     * [{ label, values }]: one item for each row, with its values by column. `series` names the columns: [{ key, label, short }]. A missing value is an empty cell. The color
      * comes from a 9-step sequential scale (`scale`: blue, the scale of the info color, or red). The value shows in a cell when it fits, in the
      * tooltip, in the keyboard reading, and in the data table.
      */
     interface CfHeatmap {
         /**
-          * The columns to show, as a list of { key, label, short }.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "columns": HeatLine[];
+        "annotations": ChartNote[];
         /**
           * The data to draw, as a list of rows.
           * @default []
@@ -3872,10 +4057,25 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -3890,19 +4090,24 @@ export namespace Components {
          */
         "min"?: number;
         /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
+        /**
           * The name of the row column in the table of the data. Without it, the text `row` of the language of the page: "Row" in English.
          */
         "rowLabel"?: string;
-        /**
-          * The rows to show, as a list of { key, label, short }.
-          * @default []
-         */
-        "rows": HeatLine[];
         /**
           * The color scale: blue, the scale of the info color, or red.
           * @default 'blue'
          */
         "scale": 'blue' | InfoScale | 'red';
+        /**
+          * The columns to show, as a list of { key, label, short }.
+          * @default []
+         */
+        "series": HeatLine[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -3939,6 +4144,11 @@ export namespace Components {
      */
     interface CfHistogram {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
+        /**
           * The number of bins. 0 lets the chart choose.
           * @default 0
          */
@@ -3968,10 +4178,25 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -3989,6 +4214,11 @@ export namespace Components {
           * The name of the range column in the table of the data. Without it, the text `range` of the language of the page: "Range" in English.
          */
         "rangeLabel"?: string;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -4435,28 +4665,28 @@ export namespace Components {
     }
     /**
      * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
-     * [{ date: '2026-10-01', values: { [key]: number } }], in date order. A series takes the categorical color of its
+     * [{ label, values: { [key]: number } }] in order. Labels that are days, such as 2026-10-01, are placed by date, and any others evenly. A series takes the categorical color of its
      * position in `series`, or of its `slot` (1 to 8) when it has one, so a series keeps its color when others are removed.
      * A series with `plan: true` is a plan, a target or a forecast: its line is dashed, in a neutral color, with no label at its end.
-     * `references` is [{ value, label, variant }] and draws a reference line for each; `reference` is one of them. `annotations`
-     * is [{ date, series, text }] and labels the point of a series at a date. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
+     * `references` is [{ value, label, variant }] and draws a reference line for each. `annotations`
+     * is [{ at, series, text }] and labels the point of a series. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
      * With more than 4 series, or with `layout` set to `multiples`, each series gets a small chart of its own, with its name as a heading, and all of them share one scale.
      */
     interface CfLineChart {
         /**
-          * Notes to place on the chart, each at a data point.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "annotations": DateNote[];
+        "annotations": ChartNote[];
+        /**
+          * The name of the first column in the table of the data. Without it, "Date" when the labels are days, and "Category" when they are not.
+         */
+        "categoryLabel"?: string;
         /**
           * The data to draw, as a list of rows.
           * @default []
          */
         "data": ChartRow[];
-        /**
-          * The name of the date column in the table of the data. Without it, the text `date` of the language of the page: "Date" in English.
-         */
-        "dateLabel"?: string;
         /**
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
@@ -4468,6 +4698,11 @@ export namespace Components {
          */
         "headingLevel": number;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
           * Leaves out the legend.
           * @default false
          */
@@ -4477,6 +4712,11 @@ export namespace Components {
           * @default false
          */
         "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -4496,12 +4736,7 @@ export namespace Components {
          */
         "min"?: number;
         /**
-          * One reference line, with a value and a label, such as a budget limit.
-          * @default null
-         */
-        "reference": ChartReference | null;
-        /**
-          * Reference lines to draw across the chart, each with a value and a label.
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
         "references": ChartReference[];
@@ -4768,6 +5003,11 @@ export namespace Components {
      */
     interface CfMatrixGrid {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
+        /**
           * The columns to show, as a list of { key, label }.
           * @default []
          */
@@ -4792,15 +5032,35 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
         /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
+        /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label": string;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The name of the row column in the table of the data. Without it, the text `row` of the language of the page: "Row" in English.
          */
@@ -5611,6 +5871,11 @@ export namespace Components {
      */
     interface CfPieChart {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
+        /**
           * The name of the category column in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.
          */
         "categoryLabel"?: string;
@@ -5634,15 +5899,35 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
         /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
+        /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label": string;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -5909,6 +6194,11 @@ export namespace Components {
      */
     interface CfProgressChart {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
+        /**
           * The name of the category column in the table of the data. Without it, the text `measure` of the language of the page: "Measure" in English.
          */
         "categoryLabel"?: string;
@@ -5928,10 +6218,25 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -5942,6 +6247,11 @@ export namespace Components {
           * @default 0
          */
         "max": number;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -5977,6 +6287,11 @@ export namespace Components {
      */
     interface CfProportionBar {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
+        /**
           * The name of the category column in the table of the data. Without it, the text `part` of the language of the page: "Part" in English.
          */
         "categoryLabel"?: string;
@@ -6001,6 +6316,11 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
           * Leaves out the legend.
           * @default false
          */
@@ -6011,10 +6331,20 @@ export namespace Components {
          */
         "hideTable": boolean;
         /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
+        /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label": string;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -6072,6 +6402,11 @@ export namespace Components {
      */
     interface CfPyramidChart {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
+        /**
           * The name of the column of levels in the table of the data. Without it, the text `level` of the language of the page: "Level" in English.
          */
         "categoryLabel"?: string;
@@ -6091,15 +6426,35 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
         /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
+        /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label": string;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -6137,6 +6492,11 @@ export namespace Components {
      */
     interface CfRadarChart {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
+        /**
           * The name of the category column in the table of the data. Without it, the text `measure` of the language of the page: "Measure" in English.
          */
         "categoryLabel"?: string;
@@ -6151,10 +6511,25 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -6164,6 +6539,11 @@ export namespace Components {
           * The highest value, the outer ring. Left out, the next clean number above the highest value.
          */
         "max"?: number;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The series to draw, each with its name and the key of its values in each row.
           * @default []
@@ -6201,6 +6581,11 @@ export namespace Components {
      */
     interface CfRadialBarChart {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
+        /**
           * The name of the column of categories in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.
          */
         "categoryLabel"?: string;
@@ -6220,15 +6605,35 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
         /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
+        /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label": string;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -6265,6 +6670,11 @@ export namespace Components {
      */
     interface CfRadialLineChart {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
+        /**
           * The name of the column of categories in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.
          */
         "categoryLabel"?: string;
@@ -6279,15 +6689,35 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
         /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
+        /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label": string;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The lines to draw, each with its name and the key of its values in each row.
           * @default []
@@ -6387,9 +6817,14 @@ export namespace Components {
     }
     /**
      * A chart that shows a low and a high value for each category, as a bar that runs from one to the other. `data` is
-     * [{ label, from, to }]. A row without both values has no bar and reads "No data".
+     * [{ label, values: { low, high } }]. A row without both values has no bar and reads "No data".
      */
     interface CfRangeBarChart {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
         /**
           * The name of the category column in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.
          */
@@ -6410,10 +6845,25 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
         /**
           * The name of the column of high values in the table of the data. Without it, the text `high` of the language of the page: "High" in English.
          */
@@ -6427,6 +6877,11 @@ export namespace Components {
           * The name of the column of low values in the table of the data. Without it, the text `low` of the language of the page: "Low" in English.
          */
         "lowLabel"?: string;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -6558,6 +7013,11 @@ export namespace Components {
      */
     interface CfRegionMap {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
+        /**
           * How many of the largest cities get a mark and a name.
           * @default 0
          */
@@ -6573,10 +7033,25 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -6592,6 +7067,11 @@ export namespace Components {
           * @default 'world'
          */
         "place": string;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -6658,16 +7138,16 @@ export namespace Components {
         "value": number;
     }
     /**
-     * A chart that plots each item by two numbers. `data` is [{ id, label, x, y, group }]. `groups` is [{ key, label, slot }],
+     * A chart that plots each item by two numbers. `data` is [{ label, x, y, series }]. `series` is [{ key, label, slot }],
      * at most 3: each takes a color and a marker shape (circle, square, triangle). A 4th group and every group after it is
      * drawn together as "Other" in the neutral color with a diamond. Marks that share a group share a color and a shape.
      */
     interface CfScatterPlot {
         /**
-          * Notes to place on the chart, each at a data point.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "annotations": ScatterNote[];
+        "annotations": ChartNote[];
         /**
           * The data to draw, as a list of rows.
           * @default []
@@ -6692,20 +7172,30 @@ export namespace Components {
          */
         "groupLabel"?: string;
         /**
-          * The groups of marks, each with a key, a label, and a categorical color. At most 3 are drawn apart.
-          * @default []
-         */
-        "groups": ScatterGroupInput[];
-        /**
           * The keys of the groups that are switched off.
           * @default []
          */
         "hidden": string[];
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
         /**
           * Lets the reader show and hide groups through the legend.
           * @default false
@@ -6721,10 +7211,15 @@ export namespace Components {
          */
         "nameLabel"?: string;
         /**
-          * Reference lines to draw across the chart, each with a value and a label.
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
-        "references": ScatterReference[];
+        "references": ChartReference[];
+        /**
+          * The groups of marks, each with a key, a label, and a categorical color. At most 3 are drawn apart.
+          * @default []
+         */
+        "series": ScatterGroupInput[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -7548,10 +8043,15 @@ export namespace Components {
     }
     /**
      * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
-     * `data` is [{ date: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
+     * `data` is [{ label: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
      * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
      */
     interface CfStatusStrip {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
         /**
           * The data to draw, as a list of rows.
           * @default []
@@ -7572,15 +8072,35 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
         /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
+        /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label": string;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -8589,6 +9109,11 @@ export namespace Components {
      */
     interface CfTreemap {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
+        /**
           * The data to draw, as a list of rows.
           * @default []
          */
@@ -8599,10 +9124,25 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
         /**
           * The name of the item column in the table of the data. Without it, the text `item` of the language of the page: "Item" in English.
          */
@@ -8612,6 +9152,11 @@ export namespace Components {
           * @default ''
          */
         "label": string;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -8671,10 +9216,10 @@ export namespace Components {
      */
     interface CfWaterfallChart {
         /**
-          * Notes to place on the chart, each at a data point.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "annotations": CategoryNote[];
+        "annotations": ChartNote[];
         /**
           * The name of the category column in the table of the data. Without it, the text `step` of the language of the page: "Step" in English.
          */
@@ -8690,15 +9235,35 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
         /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
+        /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label": string;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -9272,13 +9837,7 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-point-focus": {
-    index: number;
-    from: string;
-    to: string;
-    value: number;
-    share: number;
-  };
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A chart that shows how amounts flow from one stage to the next, such as where the budget of a year goes, or how customers move between plans. It is also
@@ -9334,16 +9893,12 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-point-focus": {
-    index: number;
-    date: string | undefined;
-    values: Readonly<Record<string, number | null | undefined>> | undefined;
-  };
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A chart that shows the size of a measure over time as a filled area. One series is one area from zero. Two or more series are parts of a total: each is a
      * band on the one before it, the first series at the bottom, and a missing value counts as 0. `series` is [{ key, label, slot? }]. `data` is
-     * [{ date: '2026-10-01', values: { [key]: number } }], in date order.
+     * [{ label, values: { [key]: number } }] in order. Labels that are days, such as 2026-10-01, are placed by date, and any others evenly.
      */
     interface HTMLCfAreaChartElement extends Components.CfAreaChart, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfAreaChartElementEventMap>(type: K, listener: (this: HTMLCfAreaChartElement, ev: CfAreaChartCustomEvent<HTMLCfAreaChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -9408,7 +9963,7 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-point-focus": BarFocus;
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A chart that compares values across categories as bars. `data` is [{ label, value }]. With `series`, [{ key, label, color }], a row is
@@ -9507,10 +10062,10 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-point-focus": RowFocus;
+        "cf-point-focus": ChartFocus;
     }
     /**
-     * A chart that plots each item by two numbers and sizes it by a third. `data` is [{ id, label, x, y, size, group }].
+     * A chart that plots each item by two numbers and sizes it by a third. `data` is [{ label, x, y, size, series }].
      * The area of a bubble is proportional to `size`, so a bubble with 4 times the value has 4 times the area and twice the
      * radius. Bubbles of at most 3 groups take the colors of the scatter plot. All other properties are the scatter plot's.
      */
@@ -9620,10 +10175,10 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-point-focus": CandlePointFocus;
+        "cf-point-focus": ChartFocus;
     }
     /**
-     * A chart that shows the first, highest, lowest, and last value of each period. `data` is [{ label, open, high, low, close }],
+     * A chart that shows the first, highest, lowest, and last value of each period. `data` is [{ label, values: { open, high, low, close } }],
      * oldest period first. A period that ended higher has a hollow body, and one that ended lower has a filled body. A period
      * without all four values has no candle and reads "No data".
      */
@@ -10035,11 +10590,7 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-point-focus": {
-    index: number;
-    label: string | undefined;
-    values: Readonly<Record<string, number | null | undefined>> | undefined;
-  };
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A chart that shows bars and lines on one value scale, such as monthly spend as bars and the budget as a line. It has
@@ -10350,11 +10901,7 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-point-focus": {
-    index: number;
-    label: string;
-    value: number | null | undefined;
-  };
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A chart that compares a change across categories as horizontal bars that run right (increase) or left (decrease) from
@@ -10789,7 +11336,7 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-point-focus": FunnelPointFocus;
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
@@ -10816,12 +11363,12 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-point-focus": GanttPointFocus;
+        "cf-point-focus": ChartFocus;
     }
     /**
-     * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `tasks` is
-     * [{ id, label, phase, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
-     * start. `phases` is [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
+     * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `data` is
+     * [{ id, label, series, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
+     * start. `series` names the phases: [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
      * A wide container shows a task list column beside the bars; a narrow one shows each task name above its bar.
      * With `layout="lanes"` it is a roadmap: each phase that has a `key` is a lane, the columns are quarters or months (`period`), and a task
      * is a bar with its name inside, from the period of its start to the period of its end. Bars that do not overlap share a row of their
@@ -10847,11 +11394,7 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-point-focus": {
-    index: number;
-    label: string | undefined;
-    value: number | undefined;
-  };
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A semicircular dial that shows one value against ranges. `value` is the number, `min` and `max` set the ends of the
@@ -10878,16 +11421,11 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-point-focus": {
-    index: number;
-    row: string;
-    column: string;
-    value: number | null | undefined;
-  };
+        "cf-point-focus": ChartFocus;
     }
     /**
-     * A grid whose cells are tinted by value, such as spend for each account in each month. `rows` and `columns` are
-     * [{ key, label, short }]. `data` is [{ row, column, value }] by key; a pair with no item is an empty cell. The color
+     * A grid whose cells are tinted by value, such as spend for each account in each month. `data` is
+     * [{ label, values }]: one item for each row, with its values by column. `series` names the columns: [{ key, label, short }]. A missing value is an empty cell. The color
      * comes from a 9-step sequential scale (`scale`: blue, the scale of the info color, or red). The value shows in a cell when it fits, in the
      * tooltip, in the keyboard reading, and in the data table.
      */
@@ -10911,12 +11449,7 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-point-focus": {
-    index: number;
-    from: number;
-    to: number;
-    count: number;
-  };
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A chart that shows how many values fall into each range. `data` is an array of numbers. The chart picks clean bin
@@ -11186,19 +11719,15 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-point-focus": {
-    index: number;
-    date: string | undefined;
-    values: Readonly<Record<string, number | null | undefined>> | undefined;
-  };
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
-     * [{ date: '2026-10-01', values: { [key]: number } }], in date order. A series takes the categorical color of its
+     * [{ label, values: { [key]: number } }] in order. Labels that are days, such as 2026-10-01, are placed by date, and any others evenly. A series takes the categorical color of its
      * position in `series`, or of its `slot` (1 to 8) when it has one, so a series keeps its color when others are removed.
      * A series with `plan: true` is a plan, a target or a forecast: its line is dashed, in a neutral color, with no label at its end.
-     * `references` is [{ value, label, variant }] and draws a reference line for each; `reference` is one of them. `annotations`
-     * is [{ date, series, text }] and labels the point of a series at a date. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
+     * `references` is [{ value, label, variant }] and draws a reference line for each. `annotations`
+     * is [{ at, series, text }] and labels the point of a series. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
      * With more than 4 series, or with `layout` set to `multiples`, each series gets a small chart of its own, with its name as a heading, and all of them share one scale.
      */
     interface HTMLCfLineChartElement extends Components.CfLineChart, HTMLStencilElement {
@@ -11391,13 +11920,7 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-point-focus": {
-    index: number;
-    row: string | undefined;
-    column: string | undefined;
-    status: ChartRow[string];
-    note: ChartRow[string];
-  };
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A grid of rows and columns with a symbol and a status name in each cell, such as the state of each compliance control
@@ -11760,12 +12283,7 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-point-focus": {
-    index: number;
-    label: string | undefined;
-    value: number | undefined;
-    share: number | undefined;
-  };
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A chart that shows the parts of a whole as wedges of a circle, or with `donut` as a ring with the total in the middle. A legend lists the name, the value and
@@ -11917,12 +12435,7 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-point-focus": {
-    index: number;
-    label: string;
-    value: number;
-    target: number;
-  };
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
@@ -11949,12 +12462,7 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-point-focus": {
-    index: number;
-    label: string;
-    value: number;
-    share: number;
-  };
+        "cf-point-focus": ChartFocus;
     }
     /**
      * One bar split into parts that add up to a whole. The thin form sits beside figures and prints no text. The tall form
@@ -11991,7 +12499,7 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-point-focus": PyramidPointFocus;
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A chart that shows the levels of an order as a pyramid, with the top level first. The area of each level follows its value. `data` is
@@ -12017,11 +12525,7 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-point-focus": {
-    index: number;
-    label: string | undefined;
-    values: Readonly<Record<string, number | null | undefined>> | undefined;
-  };
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A chart that plots up to 2 series on up to 6 axes that share one scale, drawn as filled shapes around a center.
@@ -12049,7 +12553,7 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-point-focus": RadialBarPointFocus;
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A chart of one value for each part of a cycle, such as the hours of a day or the months of a year, with bars that go outward from an inner circle.
@@ -12076,7 +12580,7 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-point-focus": RadialLinePointFocus;
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A chart that compares cycles, such as the months of this year and of last year, with one closed line for each around a circle. The first category
@@ -12133,11 +12637,11 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-point-focus": RangePointFocus;
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A chart that shows a low and a high value for each category, as a bar that runs from one to the other. `data` is
-     * [{ label, from, to }]. A row without both values has no bar and reads "No data".
+     * [{ label, values: { low, high } }]. A row without both values has no bar and reads "No data".
      */
     interface HTMLCfRangeBarChartElement extends Components.CfRangeBarChart, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfRangeBarChartElementEventMap>(type: K, listener: (this: HTMLCfRangeBarChartElement, ev: CfRangeBarChartCustomEvent<HTMLCfRangeBarChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -12200,12 +12704,7 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-point-focus": {
-    index: number;
-    id: string;
-    name: string;
-    value: number | null;
-  };
+        "cf-point-focus": ChartFocus;
         "cf-open": OpenedRegion;
     }
     /**
@@ -12243,10 +12742,10 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-point-focus": RowFocus;
+        "cf-point-focus": ChartFocus;
     }
     /**
-     * A chart that plots each item by two numbers. `data` is [{ id, label, x, y, group }]. `groups` is [{ key, label, slot }],
+     * A chart that plots each item by two numbers. `data` is [{ label, x, y, series }]. `series` is [{ key, label, slot }],
      * at most 3: each takes a color and a marker shape (circle, square, triangle). A 4th group and every group after it is
      * drawn together as "Other" in the neutral color with a diamond. Marks that share a group share a color and a shape.
      */
@@ -12622,11 +13121,11 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-point-focus": RowFocus;
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
-     * `data` is [{ date: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
+     * `data` is [{ label: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
      * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
      */
     interface HTMLCfStatusStripElement extends Components.CfStatusStrip, HTMLStencilElement {
@@ -13086,13 +13585,7 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-point-focus": {
-    index: number;
-    label: string;
-    group: string | undefined;
-    value: number;
-    share: number;
-  };
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a list of
@@ -13131,12 +13624,7 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-point-focus": {
-    index: number;
-    label: string;
-    value: number;
-    total: number;
-  };
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A chart that shows how a starting value changes to an ending value through increases and decreases. `data` is
@@ -13478,6 +13966,11 @@ declare namespace LocalJSX {
      */
     interface CfAlluvialChart {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
+        /**
           * The flows to draw, as a list: where each one comes from, where it goes, and its value. `stage` is the stage it starts in, from 1, for items that are in more than one stage.
           * @default []
          */
@@ -13488,10 +13981,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -13518,15 +14026,14 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfAlluvialChartCustomEvent<KeyDetail>) => void;
         /**
-          * When a flow becomes the active reading, by pointer or keyboard. detail: { index, from, to, value, share }.
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfAlluvialChartCustomEvent<{
-    index: number;
-    from: string;
-    to: string;
-    value: number;
-    share: number;
-  }>) => void;
+        "onCf-point-focus"?: (event: CfAlluvialChartCustomEvent<ChartFocus>) => void;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -13608,28 +14115,33 @@ declare namespace LocalJSX {
     /**
      * A chart that shows the size of a measure over time as a filled area. One series is one area from zero. Two or more series are parts of a total: each is a
      * band on the one before it, the first series at the bottom, and a missing value counts as 0. `series` is [{ key, label, slot? }]. `data` is
-     * [{ date: '2026-10-01', values: { [key]: number } }], in date order.
+     * [{ label, values: { [key]: number } }] in order. Labels that are days, such as 2026-10-01, are placed by date, and any others evenly.
      */
     interface CfAreaChart {
         /**
-          * Notes to place on the chart, each at a data point.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "annotations"?: DateNote[];
+        "annotations"?: ChartNote[];
+        /**
+          * The name of the first column in the table of the data. Without it, "Date" when the labels are days, and "Category" when they are not.
+         */
+        "categoryLabel"?: string;
         /**
           * The data to draw, as a list of rows.
           * @default []
          */
         "data"?: ChartRow[];
         /**
-          * The name of the date column in the table of the data. Without it, the text `date` of the language of the page: "Date" in English.
-         */
-        "dateLabel"?: string;
-        /**
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
         "format"?: NumberFormat;
+        /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
         /**
           * Leaves out the legend.
           * @default false
@@ -13640,6 +14152,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -13674,20 +14191,11 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfAreaChartCustomEvent<KeyDetail>) => void;
         /**
-          * When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfAreaChartCustomEvent<{
-    index: number;
-    date: string | undefined;
-    values: Readonly<Record<string, number | null | undefined>> | undefined;
-  }>) => void;
+        "onCf-point-focus"?: (event: CfAreaChartCustomEvent<ChartFocus>) => void;
         /**
-          * One reference line, with a value and a label, such as a budget limit.
-          * @default null
-         */
-        "reference"?: ChartReference | null;
-        /**
-          * Reference lines to draw across the chart, each with a value and a label.
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
         "references"?: ChartReference[];
@@ -13840,10 +14348,10 @@ declare namespace LocalJSX {
      */
     interface CfBarChart {
         /**
-          * Notes to place on the chart, each at a category, and at one of its series.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "annotations"?: CategoryNote[];
+        "annotations"?: ChartNote[];
         /**
           * The name of the category column in the table of the data. Without it, the text `category` of the language of the page, or `date` when the labels are days.
          */
@@ -13864,10 +14372,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -13899,16 +14422,16 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfBarChartCustomEvent<KeyDetail>) => void;
         /**
-          * When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value, values }.
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfBarChartCustomEvent<BarFocus>) => void;
+        "onCf-point-focus"?: (event: CfBarChartCustomEvent<ChartFocus>) => void;
         /**
           * Whether the bars stand (vertical) or lie, with the names of the categories at the left (horizontal).
           * @default 'vertical'
          */
         "orientation"?: 'vertical' | 'horizontal';
         /**
-          * Reference lines to draw across the chart, each with a value and a label.
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
         "references"?: ChartReference[];
@@ -14057,16 +14580,16 @@ declare namespace LocalJSX {
         "href"?: string;
     }
     /**
-     * A chart that plots each item by two numbers and sizes it by a third. `data` is [{ id, label, x, y, size, group }].
+     * A chart that plots each item by two numbers and sizes it by a third. `data` is [{ label, x, y, size, series }].
      * The area of a bubble is proportional to `size`, so a bubble with 4 times the value has 4 times the area and twice the
      * radius. Bubbles of at most 3 groups take the colors of the scatter plot. All other properties are the scatter plot's.
      */
     interface CfBubbleChart {
         /**
-          * Notes to place on the chart, each at a data point.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "annotations"?: ScatterNote[];
+        "annotations"?: ChartNote[];
         /**
           * The data to draw, as a list of rows.
           * @default []
@@ -14091,20 +14614,30 @@ declare namespace LocalJSX {
          */
         "groupLabel"?: string;
         /**
-          * The groups of marks, each with a key, a label, and a categorical color. At most 3 are drawn apart.
-          * @default []
-         */
-        "groups"?: ScatterGroupInput[];
-        /**
           * The keys of the groups that are switched off.
           * @default []
          */
         "hidden"?: string[];
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * Lets the reader show and hide groups through the legend.
           * @default false
@@ -14140,14 +14673,19 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfBubbleChartCustomEvent<KeyDetail>) => void;
         /**
-          * When a mark becomes the active reading, by pointer or keyboard. detail: { index, ...item }, the data item with its index.
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfBubbleChartCustomEvent<RowFocus>) => void;
+        "onCf-point-focus"?: (event: CfBubbleChartCustomEvent<ChartFocus>) => void;
         /**
-          * Reference lines to draw across the chart, each with a value and a label.
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
-        "references"?: ScatterReference[];
+        "references"?: ChartReference[];
+        /**
+          * The groups of marks, each with a key, a label, and a categorical color. At most 3 are drawn apart.
+          * @default []
+         */
+        "series"?: ScatterGroupInput[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -14555,16 +15093,16 @@ declare namespace LocalJSX {
         "variant"?: CalloutVariant;
     }
     /**
-     * A chart that shows the first, highest, lowest, and last value of each period. `data` is [{ label, open, high, low, close }],
+     * A chart that shows the first, highest, lowest, and last value of each period. `data` is [{ label, values: { open, high, low, close } }],
      * oldest period first. A period that ended higher has a hollow body, and one that ended lower has a filled body. A period
      * without all four values has no candle and reads "No data".
      */
     interface CfCandlestickChart {
         /**
-          * Notes to place on the chart, each at a data point.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "annotations"?: CategoryNote[];
+        "annotations"?: ChartNote[];
         /**
           * The name of the column of periods in the table of the data. Without it, the text `period` of the language of the page: "Period" in English.
          */
@@ -14584,10 +15122,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The name of the highest value of a period. Without it, the text `high` of the language of the page: "High" in English.
          */
@@ -14622,13 +15175,18 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfCandlestickChartCustomEvent<KeyDetail>) => void;
         /**
-          * When a candle becomes the active reading, by pointer or keyboard. detail: { index, label, open, high, low, close }.
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfCandlestickChartCustomEvent<CandlePointFocus>) => void;
+        "onCf-point-focus"?: (event: CfCandlestickChartCustomEvent<ChartFocus>) => void;
         /**
           * The name of the first value of a period. Without it, the text `openingPrice` of the language of the page: "Open" in English.
          */
         "openLabel"?: string;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -15706,10 +16264,10 @@ declare namespace LocalJSX {
      */
     interface CfComboChart {
         /**
-          * Notes to place on the chart, each at a data point.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "annotations"?: CategoryNote[];
+        "annotations"?: ChartNote[];
         /**
           * The name of the category column in the table of the data. Without it, the text `period` of the language of the page: "Period" in English.
          */
@@ -15725,10 +16283,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -15755,13 +16328,14 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfComboChartCustomEvent<KeyDetail>) => void;
         /**
-          * When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfComboChartCustomEvent<{
-    index: number;
-    label: string | undefined;
-    values: Readonly<Record<string, number | null | undefined>> | undefined;
-  }>) => void;
+        "onCf-point-focus"?: (event: CfComboChartCustomEvent<ChartFocus>) => void;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The series to draw, each with its name and values.
           * @default []
@@ -16779,6 +17353,11 @@ declare namespace LocalJSX {
      */
     interface CfDivergingBarChart {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
+        /**
           * The name of the category column in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.
          */
         "categoryLabel"?: string;
@@ -16793,10 +17372,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -16827,17 +17421,18 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfDivergingBarChartCustomEvent<KeyDetail>) => void;
         /**
-          * When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfDivergingBarChartCustomEvent<{
-    index: number;
-    label: string;
-    value: number | null | undefined;
-  }>) => void;
+        "onCf-point-focus"?: (event: CfDivergingBarChartCustomEvent<ChartFocus>) => void;
         /**
           * The name of the bars above zero. Without it, the text `increase` of the language of the page: "Increase" in English.
          */
         "positiveLabel"?: string;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -17787,6 +18382,11 @@ declare namespace LocalJSX {
      */
     interface CfFunnelChart {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
+        /**
           * The name of the column of stages in the table of the data. Without it, the text `stage` of the language of the page: "Stage" in English.
          */
         "categoryLabel"?: string;
@@ -17806,10 +18406,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -17836,9 +18451,14 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfFunnelChartCustomEvent<KeyDetail>) => void;
         /**
-          * When a stage becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfFunnelChartCustomEvent<FunnelPointFocus>) => void;
+        "onCf-point-focus"?: (event: CfFunnelChartCustomEvent<ChartFocus>) => void;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -17865,9 +18485,9 @@ declare namespace LocalJSX {
         "valueLabel"?: string;
     }
     /**
-     * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `tasks` is
-     * [{ id, label, phase, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
-     * start. `phases` is [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
+     * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `data` is
+     * [{ id, label, series, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
+     * start. `series` names the phases: [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
      * A wide container shows a task list column beside the bars; a narrow one shows each task name above its bar.
      * With `layout="lanes"` it is a roadmap: each phase that has a `key` is a lane, the columns are quarters or months (`period`), and a task
      * is a bar with its name inside, from the period of its start to the period of its end. Bars that do not overlap share a row of their
@@ -17875,10 +18495,15 @@ declare namespace LocalJSX {
      */
     interface CfGanttChart {
         /**
-          * The data to draw, as a list of rows.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "data"?: ChartRow[];
+        "annotations"?: ChartNote[];
+        /**
+          * The tasks to show, as a list.
+          * @default []
+         */
+        "data"?: GanttTask[];
         /**
           * Draws the connectors between a task and the tasks it depends on.
           * @default true
@@ -17904,10 +18529,25 @@ declare namespace LocalJSX {
          */
         "from"?: string;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -17939,19 +18579,24 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfGanttChartCustomEvent<KeyDetail>) => void;
         /**
-          * When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }.
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfGanttChartCustomEvent<GanttPointFocus>) => void;
+        "onCf-point-focus"?: (event: CfGanttChartCustomEvent<ChartFocus>) => void;
         /**
           * The columns of the lanes layout: quarters or months.
           * @default 'quarter'
          */
         "period"?: GanttPeriod;
         /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
+        /**
           * The groups of tasks, each with a key, a label, and a categorical color.
           * @default []
          */
-        "phases"?: GanttPhase[];
+        "series"?: GanttPhase[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -17967,11 +18612,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "summary"?: string;
-        /**
-          * The tasks to show, as a list.
-          * @default []
-         */
-        "tasks"?: GanttTask[];
         /**
           * A date in the last period that the lanes layout shows, as YYYY-MM-DD. The default is the latest end.
           * @default ''
@@ -17995,6 +18635,11 @@ declare namespace LocalJSX {
      */
     interface CfGauge {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
+        /**
           * The named ranges of the dial, each with a start, an end, a label, and a tone.
           * @default []
          */
@@ -18010,10 +18655,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -18050,13 +18710,14 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfGaugeCustomEvent<KeyDetail>) => void;
         /**
-          * When the value or a band becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfGaugeCustomEvent<{
-    index: number;
-    label: string | undefined;
-    value: number | undefined;
-  }>) => void;
+        "onCf-point-focus"?: (event: CfGaugeCustomEvent<ChartFocus>) => void;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -18084,17 +18745,17 @@ declare namespace LocalJSX {
         "value"?: number;
     }
     /**
-     * A grid whose cells are tinted by value, such as spend for each account in each month. `rows` and `columns` are
-     * [{ key, label, short }]. `data` is [{ row, column, value }] by key; a pair with no item is an empty cell. The color
+     * A grid whose cells are tinted by value, such as spend for each account in each month. `data` is
+     * [{ label, values }]: one item for each row, with its values by column. `series` names the columns: [{ key, label, short }]. A missing value is an empty cell. The color
      * comes from a 9-step sequential scale (`scale`: blue, the scale of the info color, or red). The value shows in a cell when it fits, in the
      * tooltip, in the keyboard reading, and in the data table.
      */
     interface CfHeatmap {
         /**
-          * The columns to show, as a list of { key, label, short }.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "columns"?: HeatLine[];
+        "annotations"?: ChartNote[];
         /**
           * The data to draw, as a list of rows.
           * @default []
@@ -18115,10 +18776,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -18153,28 +18829,28 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfHeatmapCustomEvent<KeyDetail>) => void;
         /**
-          * When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, value }.
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfHeatmapCustomEvent<{
-    index: number;
-    row: string;
-    column: string;
-    value: number | null | undefined;
-  }>) => void;
+        "onCf-point-focus"?: (event: CfHeatmapCustomEvent<ChartFocus>) => void;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The name of the row column in the table of the data. Without it, the text `row` of the language of the page: "Row" in English.
          */
         "rowLabel"?: string;
         /**
-          * The rows to show, as a list of { key, label, short }.
-          * @default []
-         */
-        "rows"?: HeatLine[];
-        /**
           * The color scale: blue, the scale of the info color, or red.
           * @default 'blue'
          */
         "scale"?: 'blue' | InfoScale | 'red';
+        /**
+          * The columns to show, as a list of { key, label, short }.
+          * @default []
+         */
+        "series"?: HeatLine[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -18207,6 +18883,11 @@ declare namespace LocalJSX {
      */
     interface CfHistogram {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
+        /**
           * The number of bins. 0 lets the chart choose.
           * @default 0
          */
@@ -18236,10 +18917,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -18274,18 +18970,18 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfHistogramCustomEvent<KeyDetail>) => void;
         /**
-          * When a bin becomes the active reading, by pointer or keyboard. detail: { index, from, to, count }.
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfHistogramCustomEvent<{
-    index: number;
-    from: number;
-    to: number;
-    count: number;
-  }>) => void;
+        "onCf-point-focus"?: (event: CfHistogramCustomEvent<ChartFocus>) => void;
         /**
           * The name of the range column in the table of the data. Without it, the text `range` of the language of the page: "Range" in English.
          */
         "rangeLabel"?: string;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -18848,28 +19544,28 @@ declare namespace LocalJSX {
     }
     /**
      * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
-     * [{ date: '2026-10-01', values: { [key]: number } }], in date order. A series takes the categorical color of its
+     * [{ label, values: { [key]: number } }] in order. Labels that are days, such as 2026-10-01, are placed by date, and any others evenly. A series takes the categorical color of its
      * position in `series`, or of its `slot` (1 to 8) when it has one, so a series keeps its color when others are removed.
      * A series with `plan: true` is a plan, a target or a forecast: its line is dashed, in a neutral color, with no label at its end.
-     * `references` is [{ value, label, variant }] and draws a reference line for each; `reference` is one of them. `annotations`
-     * is [{ date, series, text }] and labels the point of a series at a date. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
+     * `references` is [{ value, label, variant }] and draws a reference line for each. `annotations`
+     * is [{ at, series, text }] and labels the point of a series. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
      * With more than 4 series, or with `layout` set to `multiples`, each series gets a small chart of its own, with its name as a heading, and all of them share one scale.
      */
     interface CfLineChart {
         /**
-          * Notes to place on the chart, each at a data point.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "annotations"?: DateNote[];
+        "annotations"?: ChartNote[];
+        /**
+          * The name of the first column in the table of the data. Without it, "Date" when the labels are days, and "Category" when they are not.
+         */
+        "categoryLabel"?: string;
         /**
           * The data to draw, as a list of rows.
           * @default []
          */
         "data"?: ChartRow[];
-        /**
-          * The name of the date column in the table of the data. Without it, the text `date` of the language of the page: "Date" in English.
-         */
-        "dateLabel"?: string;
         /**
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
@@ -18881,6 +19577,11 @@ declare namespace LocalJSX {
          */
         "headingLevel"?: number;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
           * Leaves out the legend.
           * @default false
          */
@@ -18890,6 +19591,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -18929,20 +19635,11 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfLineChartCustomEvent<KeyDetail>) => void;
         /**
-          * When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfLineChartCustomEvent<{
-    index: number;
-    date: string | undefined;
-    values: Readonly<Record<string, number | null | undefined>> | undefined;
-  }>) => void;
+        "onCf-point-focus"?: (event: CfLineChartCustomEvent<ChartFocus>) => void;
         /**
-          * One reference line, with a value and a label, such as a budget limit.
-          * @default null
-         */
-        "reference"?: ChartReference | null;
-        /**
-          * Reference lines to draw across the chart, each with a value and a label.
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
         "references"?: ChartReference[];
@@ -19296,6 +19993,11 @@ declare namespace LocalJSX {
      */
     interface CfMatrixGrid {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
+        /**
           * The columns to show, as a list of { key, label }.
           * @default []
          */
@@ -19320,10 +20022,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -19350,15 +20067,14 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfMatrixGridCustomEvent<KeyDetail>) => void;
         /**
-          * When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, status, note }.
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfMatrixGridCustomEvent<{
-    index: number;
-    row: string | undefined;
-    column: string | undefined;
-    status: ChartRow[string];
-    note: ChartRow[string];
-  }>) => void;
+        "onCf-point-focus"?: (event: CfMatrixGridCustomEvent<ChartFocus>) => void;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The name of the row column in the table of the data. Without it, the text `row` of the language of the page: "Row" in English.
          */
@@ -20425,6 +21141,11 @@ declare namespace LocalJSX {
      */
     interface CfPieChart {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
+        /**
           * The name of the category column in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.
          */
         "categoryLabel"?: string;
@@ -20448,10 +21169,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -20478,14 +21214,14 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfPieChartCustomEvent<KeyDetail>) => void;
         /**
-          * When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfPieChartCustomEvent<{
-    index: number;
-    label: string | undefined;
-    value: number | undefined;
-    share: number | undefined;
-  }>) => void;
+        "onCf-point-focus"?: (event: CfPieChartCustomEvent<ChartFocus>) => void;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -20820,6 +21556,11 @@ declare namespace LocalJSX {
      */
     interface CfProgressChart {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
+        /**
           * The name of the category column in the table of the data. Without it, the text `measure` of the language of the page: "Measure" in English.
          */
         "categoryLabel"?: string;
@@ -20839,10 +21580,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -20874,14 +21630,14 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfProgressChartCustomEvent<KeyDetail>) => void;
         /**
-          * When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfProgressChartCustomEvent<{
-    index: number;
-    label: string;
-    value: number;
-    target: number;
-  }>) => void;
+        "onCf-point-focus"?: (event: CfProgressChartCustomEvent<ChartFocus>) => void;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -20913,6 +21669,11 @@ declare namespace LocalJSX {
      */
     interface CfProportionBar {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
+        /**
           * The name of the category column in the table of the data. Without it, the text `part` of the language of the page: "Part" in English.
          */
         "categoryLabel"?: string;
@@ -20937,6 +21698,11 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
           * Leaves out the legend.
           * @default false
          */
@@ -20946,6 +21712,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -20972,14 +21743,14 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfProportionBarCustomEvent<KeyDetail>) => void;
         /**
-          * When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfProportionBarCustomEvent<{
-    index: number;
-    label: string;
-    value: number;
-    share: number;
-  }>) => void;
+        "onCf-point-focus"?: (event: CfProportionBarCustomEvent<ChartFocus>) => void;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -21033,6 +21804,11 @@ declare namespace LocalJSX {
      */
     interface CfPyramidChart {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
+        /**
           * The name of the column of levels in the table of the data. Without it, the text `level` of the language of the page: "Level" in English.
          */
         "categoryLabel"?: string;
@@ -21052,10 +21828,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -21082,9 +21873,14 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfPyramidChartCustomEvent<KeyDetail>) => void;
         /**
-          * When a level becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfPyramidChartCustomEvent<PyramidPointFocus>) => void;
+        "onCf-point-focus"?: (event: CfPyramidChartCustomEvent<ChartFocus>) => void;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -21118,6 +21914,11 @@ declare namespace LocalJSX {
      */
     interface CfRadarChart {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
+        /**
           * The name of the category column in the table of the data. Without it, the text `measure` of the language of the page: "Measure" in English.
          */
         "categoryLabel"?: string;
@@ -21132,10 +21933,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -21166,13 +21982,14 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfRadarChartCustomEvent<KeyDetail>) => void;
         /**
-          * When an axis becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfRadarChartCustomEvent<{
-    index: number;
-    label: string | undefined;
-    values: Readonly<Record<string, number | null | undefined>> | undefined;
-  }>) => void;
+        "onCf-point-focus"?: (event: CfRadarChartCustomEvent<ChartFocus>) => void;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The series to draw, each with its name and the key of its values in each row.
           * @default []
@@ -21206,6 +22023,11 @@ declare namespace LocalJSX {
      */
     interface CfRadialBarChart {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
+        /**
           * The name of the column of categories in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.
          */
         "categoryLabel"?: string;
@@ -21225,10 +22047,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -21255,9 +22092,14 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfRadialBarChartCustomEvent<KeyDetail>) => void;
         /**
-          * When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfRadialBarChartCustomEvent<RadialBarPointFocus>) => void;
+        "onCf-point-focus"?: (event: CfRadialBarChartCustomEvent<ChartFocus>) => void;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -21290,6 +22132,11 @@ declare namespace LocalJSX {
      */
     interface CfRadialLineChart {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
+        /**
           * The name of the column of categories in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.
          */
         "categoryLabel"?: string;
@@ -21304,10 +22151,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -21334,9 +22196,14 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfRadialLineChartCustomEvent<KeyDetail>) => void;
         /**
-          * When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfRadialLineChartCustomEvent<RadialLinePointFocus>) => void;
+        "onCf-point-focus"?: (event: CfRadialLineChartCustomEvent<ChartFocus>) => void;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The lines to draw, each with its name and the key of its values in each row.
           * @default []
@@ -21464,9 +22331,14 @@ declare namespace LocalJSX {
     }
     /**
      * A chart that shows a low and a high value for each category, as a bar that runs from one to the other. `data` is
-     * [{ label, from, to }]. A row without both values has no bar and reads "No data".
+     * [{ label, values: { low, high } }]. A row without both values has no bar and reads "No data".
      */
     interface CfRangeBarChart {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
         /**
           * The name of the category column in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.
          */
@@ -21487,10 +22359,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The name of the column of high values in the table of the data. Without it, the text `high` of the language of the page: "High" in English.
          */
@@ -21525,9 +22412,14 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfRangeBarChartCustomEvent<KeyDetail>) => void;
         /**
-          * When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, from, to }.
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfRangeBarChartCustomEvent<RangePointFocus>) => void;
+        "onCf-point-focus"?: (event: CfRangeBarChartCustomEvent<ChartFocus>) => void;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -21687,6 +22579,11 @@ declare namespace LocalJSX {
      */
     interface CfRegionMap {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
+        /**
           * How many of the largest cities get a mark and a name.
           * @default 0
          */
@@ -21702,10 +22599,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -21741,19 +22653,19 @@ declare namespace LocalJSX {
          */
         "onCf-open"?: (event: CfRegionMapCustomEvent<OpenedRegion>) => void;
         /**
-          * When a region becomes the active reading, by pointer or keyboard. detail: { index, id, name, value }.
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfRegionMapCustomEvent<{
-    index: number;
-    id: string;
-    name: string;
-    value: number | null;
-  }>) => void;
+        "onCf-point-focus"?: (event: CfRegionMapCustomEvent<ChartFocus>) => void;
         /**
           * The id of the map that shows.
           * @default 'world'
          */
         "place"?: string;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -21816,16 +22728,16 @@ declare namespace LocalJSX {
         "value"?: number;
     }
     /**
-     * A chart that plots each item by two numbers. `data` is [{ id, label, x, y, group }]. `groups` is [{ key, label, slot }],
+     * A chart that plots each item by two numbers. `data` is [{ label, x, y, series }]. `series` is [{ key, label, slot }],
      * at most 3: each takes a color and a marker shape (circle, square, triangle). A 4th group and every group after it is
      * drawn together as "Other" in the neutral color with a diamond. Marks that share a group share a color and a shape.
      */
     interface CfScatterPlot {
         /**
-          * Notes to place on the chart, each at a data point.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "annotations"?: ScatterNote[];
+        "annotations"?: ChartNote[];
         /**
           * The data to draw, as a list of rows.
           * @default []
@@ -21850,20 +22762,30 @@ declare namespace LocalJSX {
          */
         "groupLabel"?: string;
         /**
-          * The groups of marks, each with a key, a label, and a categorical color. At most 3 are drawn apart.
-          * @default []
-         */
-        "groups"?: ScatterGroupInput[];
-        /**
           * The keys of the groups that are switched off.
           * @default []
          */
         "hidden"?: string[];
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * Lets the reader show and hide groups through the legend.
           * @default false
@@ -21899,14 +22821,19 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfScatterPlotCustomEvent<KeyDetail>) => void;
         /**
-          * When a mark becomes the active reading, by pointer or keyboard. detail: { index, ...item }, the data item with its index.
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfScatterPlotCustomEvent<RowFocus>) => void;
+        "onCf-point-focus"?: (event: CfScatterPlotCustomEvent<ChartFocus>) => void;
         /**
-          * Reference lines to draw across the chart, each with a value and a label.
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
-        "references"?: ScatterReference[];
+        "references"?: ChartReference[];
+        /**
+          * The groups of marks, each with a key, a label, and a categorical color. At most 3 are drawn apart.
+          * @default []
+         */
+        "series"?: ScatterGroupInput[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -22946,10 +23873,15 @@ declare namespace LocalJSX {
     }
     /**
      * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
-     * `data` is [{ date: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
+     * `data` is [{ label: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
      * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
      */
     interface CfStatusStrip {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
         /**
           * The data to draw, as a list of rows.
           * @default []
@@ -22970,10 +23902,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -23000,9 +23947,14 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfStatusStripCustomEvent<KeyDetail>) => void;
         /**
-          * When a day becomes the active reading, by pointer or keyboard. detail: { index, date, status, note }.
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfStatusStripCustomEvent<RowFocus>) => void;
+        "onCf-point-focus"?: (event: CfStatusStripCustomEvent<ChartFocus>) => void;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -24338,6 +25290,11 @@ declare namespace LocalJSX {
      */
     interface CfTreemap {
         /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
+        /**
           * The data to draw, as a list of rows.
           * @default []
          */
@@ -24348,10 +25305,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The name of the item column in the table of the data. Without it, the text `item` of the language of the page: "Item" in English.
          */
@@ -24382,15 +25354,14 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfTreemapCustomEvent<KeyDetail>) => void;
         /**
-          * When a tile becomes the active reading, by pointer or keyboard. detail: { index, label, group, value, share }.
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfTreemapCustomEvent<{
-    index: number;
-    label: string;
-    group: string | undefined;
-    value: number;
-    share: number;
-  }>) => void;
+        "onCf-point-focus"?: (event: CfTreemapCustomEvent<ChartFocus>) => void;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -24446,10 +25417,10 @@ declare namespace LocalJSX {
      */
     interface CfWaterfallChart {
         /**
-          * Notes to place on the chart, each at a data point.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "annotations"?: CategoryNote[];
+        "annotations"?: ChartNote[];
         /**
           * The name of the category column in the table of the data. Without it, the text `step` of the language of the page: "Step" in English.
          */
@@ -24465,10 +25436,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -24495,14 +25481,14 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfWaterfallChartCustomEvent<KeyDetail>) => void;
         /**
-          * When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value, total }.
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfWaterfallChartCustomEvent<{
-    index: number;
-    label: string;
-    value: number;
-    total: number;
-  }>) => void;
+        "onCf-point-focus"?: (event: CfWaterfallChartCustomEvent<ChartFocus>) => void;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -24549,6 +25535,9 @@ declare namespace LocalJSX {
         "unit": string;
         "size": Size;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "valueLabel": string;
     }
     interface CfAppShellAttributes {
@@ -24565,10 +25554,12 @@ declare namespace LocalJSX {
         "unit": string;
         "size": Size;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "min": number;
         "max": number;
-        "hideLegend": boolean;
-        "dateLabel": string;
+        "categoryLabel": string;
     }
     interface CfAspectRatioAttributes {
         "ratio": Ratio;
@@ -24603,6 +25594,9 @@ declare namespace LocalJSX {
         "unit": string;
         "size": Size;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "orientation": 'vertical' | 'horizontal';
         "stacked": boolean;
         "sort": 'none' | 'value';
@@ -24633,6 +25627,9 @@ declare namespace LocalJSX {
         "unit": string;
         "size": Size;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "xLabel": string;
         "yLabel": string;
         "xFormat": NumberFormat;
@@ -24713,6 +25710,9 @@ declare namespace LocalJSX {
         "unit": string;
         "size": Size;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "categoryLabel": string;
         "openLabel": string;
         "highLabel": string;
@@ -24875,6 +25875,9 @@ declare namespace LocalJSX {
         "unit": string;
         "size": Size;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "categoryLabel": string;
     }
     interface CfComboboxAttributes {
@@ -25037,6 +26040,9 @@ declare namespace LocalJSX {
         "unit": string;
         "size": Size;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "format": NumberFormat;
         "sort": 'value' | 'none';
         "categoryLabel": string;
@@ -25180,6 +26186,9 @@ declare namespace LocalJSX {
         "unit": string;
         "size": Size;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "color": number;
         "categoryLabel": string;
         "valueLabel": string;
@@ -25192,6 +26201,9 @@ declare namespace LocalJSX {
         "unit": string;
         "size": Size;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "today": string;
         "dependencies": boolean;
         "layout": 'rows' | 'lanes';
@@ -25209,6 +26221,9 @@ declare namespace LocalJSX {
         "unit": string;
         "size": Size;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "value": number;
         "min": number;
         "max": number;
@@ -25221,6 +26236,9 @@ declare namespace LocalJSX {
         "unit": string;
         "size": Size;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "scale": 'blue' | InfoScale | 'red';
         "min": number;
         "max": number;
@@ -25237,6 +26255,9 @@ declare namespace LocalJSX {
         "unit": string;
         "size": Size;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "color": number;
         "binWidth": number;
         "binCount": number;
@@ -25332,10 +26353,12 @@ declare namespace LocalJSX {
         "unit": string;
         "size": Size;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "min": number;
         "max": number;
-        "hideLegend": boolean;
-        "dateLabel": string;
+        "categoryLabel": string;
         "layout": 'auto' | 'single' | 'multiples';
         "headingLevel": number;
     }
@@ -25393,6 +26416,9 @@ declare namespace LocalJSX {
         "unit": string;
         "size": Size;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "rowLabel": string;
         "emptyHeading": string;
         "emptyText": string;
@@ -25543,6 +26569,9 @@ declare namespace LocalJSX {
         "unit": string;
         "size": Size;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "donut": boolean;
         "centerLabel": string;
         "categoryLabel": string;
@@ -25604,6 +26633,9 @@ declare namespace LocalJSX {
         "unit": string;
         "size": Size;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "max": number;
         "color": number;
         "categoryLabel": string;
@@ -25617,9 +26649,11 @@ declare namespace LocalJSX {
         "unit": string;
         "size": Size;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "form": 'tall' | 'thin';
         "dense": boolean;
-        "hideLegend": boolean;
         "categoryLabel": string;
         "valueLabel": string;
     }
@@ -25636,6 +26670,9 @@ declare namespace LocalJSX {
         "unit": string;
         "size": Size;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "color": number;
         "categoryLabel": string;
         "valueLabel": string;
@@ -25648,6 +26685,9 @@ declare namespace LocalJSX {
         "unit": string;
         "size": Size;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "max": number;
         "categoryLabel": string;
     }
@@ -25659,6 +26699,9 @@ declare namespace LocalJSX {
         "unit": string;
         "size": Size;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "color": number;
         "categoryLabel": string;
         "valueLabel": string;
@@ -25671,6 +26714,9 @@ declare namespace LocalJSX {
         "unit": string;
         "size": Size;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "categoryLabel": string;
     }
     interface CfRadioGroupAttributes {
@@ -25693,6 +26739,9 @@ declare namespace LocalJSX {
         "unit": string;
         "size": Size;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "color": number;
         "categoryLabel": string;
         "lowLabel": string;
@@ -25724,6 +26773,9 @@ declare namespace LocalJSX {
         "unit": string;
         "size": Size;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "place": string;
         "cities": number;
         "valueLabel": string;
@@ -25744,6 +26796,9 @@ declare namespace LocalJSX {
         "unit": string;
         "size": Size;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "xLabel": string;
         "yLabel": string;
         "xFormat": NumberFormat;
@@ -25923,6 +26978,9 @@ declare namespace LocalJSX {
         "unit": string;
         "size": Size;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "emptyHeading": string;
         "emptyText": string;
     }
@@ -26124,6 +27182,9 @@ declare namespace LocalJSX {
         "unit": string;
         "size": Size;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "itemLabel": string;
         "valueLabel": string;
     }
@@ -26140,6 +27201,9 @@ declare namespace LocalJSX {
         "unit": string;
         "size": Size;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "categoryLabel": string;
     }
 
@@ -26349,7 +27413,7 @@ declare module "@stencil/core" {
             /**
              * A chart that shows the size of a measure over time as a filled area. One series is one area from zero. Two or more series are parts of a total: each is a
              * band on the one before it, the first series at the bottom, and a missing value counts as 0. `series` is [{ key, label, slot? }]. `data` is
-             * [{ date: '2026-10-01', values: { [key]: number } }], in date order.
+             * [{ label, values: { [key]: number } }] in order. Labels that are days, such as 2026-10-01, are placed by date, and any others evenly.
              */
             "cf-area-chart": LocalJSX.IntrinsicElements["cf-area-chart"] & JSXBase.HTMLAttributes<HTMLCfAreaChartElement>;
             /**
@@ -26404,7 +27468,7 @@ declare module "@stencil/core" {
              */
             "cf-breadcrumb-item": LocalJSX.IntrinsicElements["cf-breadcrumb-item"] & JSXBase.HTMLAttributes<HTMLCfBreadcrumbItemElement>;
             /**
-             * A chart that plots each item by two numbers and sizes it by a third. `data` is [{ id, label, x, y, size, group }].
+             * A chart that plots each item by two numbers and sizes it by a third. `data` is [{ label, x, y, size, series }].
              * The area of a bubble is proportional to `size`, so a bubble with 4 times the value has 4 times the area and twice the
              * radius. Bubbles of at most 3 groups take the colors of the scatter plot. All other properties are the scatter plot's.
              */
@@ -26442,7 +27506,7 @@ declare module "@stencil/core" {
              */
             "cf-callout": LocalJSX.IntrinsicElements["cf-callout"] & JSXBase.HTMLAttributes<HTMLCfCalloutElement>;
             /**
-             * A chart that shows the first, highest, lowest, and last value of each period. `data` is [{ label, open, high, low, close }],
+             * A chart that shows the first, highest, lowest, and last value of each period. `data` is [{ label, values: { open, high, low, close } }],
              * oldest period first. A period that ended higher has a hollow body, and one that ended lower has a filled body. A period
              * without all four values has no candle and reads "No data".
              */
@@ -26801,9 +27865,9 @@ declare module "@stencil/core" {
              */
             "cf-funnel-chart": LocalJSX.IntrinsicElements["cf-funnel-chart"] & JSXBase.HTMLAttributes<HTMLCfFunnelChartElement>;
             /**
-             * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `tasks` is
-             * [{ id, label, phase, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
-             * start. `phases` is [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
+             * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `data` is
+             * [{ id, label, series, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
+             * start. `series` names the phases: [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
              * A wide container shows a task list column beside the bars; a narrow one shows each task name above its bar.
              * With `layout="lanes"` it is a roadmap: each phase that has a `key` is a lane, the columns are quarters or months (`period`), and a task
              * is a bar with its name inside, from the period of its start to the period of its end. Bars that do not overlap share a row of their
@@ -26817,8 +27881,8 @@ declare module "@stencil/core" {
              */
             "cf-gauge": LocalJSX.IntrinsicElements["cf-gauge"] & JSXBase.HTMLAttributes<HTMLCfGaugeElement>;
             /**
-             * A grid whose cells are tinted by value, such as spend for each account in each month. `rows` and `columns` are
-             * [{ key, label, short }]. `data` is [{ row, column, value }] by key; a pair with no item is an empty cell. The color
+             * A grid whose cells are tinted by value, such as spend for each account in each month. `data` is
+             * [{ label, values }]: one item for each row, with its values by column. `series` names the columns: [{ key, label, short }]. A missing value is an empty cell. The color
              * comes from a 9-step sequential scale (`scale`: blue, the scale of the info color, or red). The value shows in a cell when it fits, in the
              * tooltip, in the keyboard reading, and in the data table.
              */
@@ -26901,11 +27965,11 @@ declare module "@stencil/core" {
             "cf-lightbox": LocalJSX.IntrinsicElements["cf-lightbox"] & JSXBase.HTMLAttributes<HTMLCfLightboxElement>;
             /**
              * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
-             * [{ date: '2026-10-01', values: { [key]: number } }], in date order. A series takes the categorical color of its
+             * [{ label, values: { [key]: number } }] in order. Labels that are days, such as 2026-10-01, are placed by date, and any others evenly. A series takes the categorical color of its
              * position in `series`, or of its `slot` (1 to 8) when it has one, so a series keeps its color when others are removed.
              * A series with `plan: true` is a plan, a target or a forecast: its line is dashed, in a neutral color, with no label at its end.
-             * `references` is [{ value, label, variant }] and draws a reference line for each; `reference` is one of them. `annotations`
-             * is [{ date, series, text }] and labels the point of a series at a date. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
+             * `references` is [{ value, label, variant }] and draws a reference line for each. `annotations`
+             * is [{ at, series, text }] and labels the point of a series. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
              * With more than 4 series, or with `layout` set to `multiples`, each series gets a small chart of its own, with its name as a heading, and all of them share one scale.
              */
             "cf-line-chart": LocalJSX.IntrinsicElements["cf-line-chart"] & JSXBase.HTMLAttributes<HTMLCfLineChartElement>;
@@ -27152,7 +28216,7 @@ declare module "@stencil/core" {
             "cf-radio-group": LocalJSX.IntrinsicElements["cf-radio-group"] & JSXBase.HTMLAttributes<HTMLCfRadioGroupElement>;
             /**
              * A chart that shows a low and a high value for each category, as a bar that runs from one to the other. `data` is
-             * [{ label, from, to }]. A row without both values has no bar and reads "No data".
+             * [{ label, values: { low, high } }]. A row without both values has no bar and reads "No data".
              */
             "cf-range-bar-chart": LocalJSX.IntrinsicElements["cf-range-bar-chart"] & JSXBase.HTMLAttributes<HTMLCfRangeBarChartElement>;
             /**
@@ -27180,7 +28244,7 @@ declare module "@stencil/core" {
              */
             "cf-ring-progress": LocalJSX.IntrinsicElements["cf-ring-progress"] & JSXBase.HTMLAttributes<HTMLCfRingProgressElement>;
             /**
-             * A chart that plots each item by two numbers. `data` is [{ id, label, x, y, group }]. `groups` is [{ key, label, slot }],
+             * A chart that plots each item by two numbers. `data` is [{ label, x, y, series }]. `series` is [{ key, label, slot }],
              * at most 3: each takes a color and a marker shape (circle, square, triangle). A 4th group and every group after it is
              * drawn together as "Other" in the neutral color with a diamond. Marks that share a group share a color and a shape.
              */
@@ -27308,7 +28372,7 @@ declare module "@stencil/core" {
             "cf-status": LocalJSX.IntrinsicElements["cf-status"] & JSXBase.HTMLAttributes<HTMLCfStatusElement>;
             /**
              * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
-             * `data` is [{ date: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
+             * `data` is [{ label: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
              * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
              */
             "cf-status-strip": LocalJSX.IntrinsicElements["cf-status-strip"] & JSXBase.HTMLAttributes<HTMLCfStatusStripElement>;

@@ -42,7 +42,6 @@
 ## Related items
 
 - `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
-- `chart-axis`, `chart-tooltip`: the parts it reuses.
 - `bar-chart`: the same values on one straight line, for close comparison.
 - `radial-line-chart`: one cycle compared with another.
 - `heatmap`: two cycles at once, such as hours by day of the week.

@@ -2,15 +2,18 @@
 // Each chart renders its own marks and styles them with its own stylesheet; the axis, tooltip, and data table use the chart-axis,
 // chart-tooltip, and chart-data-table classes. The scales, ticks, and number formats are in chart.helpers.ts. The class is in a file of its
 // own because Stencil reads a base class only through an import.
-import { Prop, State, h } from '@stencil/core';
-import type { VNode } from '@stencil/core';
+import { Event, Prop, State, h } from '@stencil/core';
+import type { EventEmitter, VNode } from '@stencil/core';
 import { CfSkeletonElement } from './skeleton';
 import { marked } from './text-kinds';
 import { placeTooltip } from './place-tooltip';
 import type { TooltipAnchor } from './place-tooltip';
 import type { Box } from './label-boxes';
 import { HEIGHTS, formatValue, isNumberCell } from './chart.helpers';
-import type { ChartPoint, ChartReading, FormatOptions } from './chart.helpers';
+import type { ChartFocus, ChartPoint, ChartReading, FormatOptions } from './chart.helpers';
+import { isNoteAt, textsOfNotes } from './chart-notes';
+import type { ChartNote } from './chart-notes';
+import type { ChartReference } from './reference-line.types';
 import { resizeObserver } from './observers';
 import type { NumberFormat, Size } from './setting-types';
 import { readerOf, textOf } from './language/language';
@@ -34,8 +37,21 @@ export abstract class CfChartFrame extends CfSkeletonElement {
   @Prop() unit = '';
   /** The height of the chart: sm, md, or lg. */
   @Prop({ reflect: true }) size: Size = 'md';
+  /** Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several. */
+  @Prop() annotations: ChartNote[] = [];
+  /** Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values. */
+  @Prop() references: ChartReference[] = [];
   /** Leaves out the table of the data under the chart. */
   @Prop() hideTable = false;
+  /** Leaves out the tooltip at the value that the pointer or the keyboard is on. */
+  @Prop() hideTooltip = false;
+  /** Leaves out the legend. */
+  @Prop() hideLegend = false;
+  /** Leaves out the lines and the labels of the axes. */
+  @Prop() hideAxes = false;
+
+  /** When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }. */
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<ChartFocus>;
 
   // The index into `points` of the value being read, or -1.
   @State() active = -1;
@@ -80,8 +96,8 @@ export abstract class CfChartFrame extends CfSkeletonElement {
     }
   }
 
-  // True once for each change of `active` since the last call. A subclass that reacts to a new reading calls it from componentDidRender.
-  protected activeChanged(): boolean {
+  // True once for each change of `active` since the last call.
+  private activeChanged(): boolean {
     const changed = this.active !== this.seenActive;
     this.seenActive = this.active;
     return changed;
@@ -154,9 +170,34 @@ export abstract class CfChartFrame extends CfSkeletonElement {
     return { value: formatValue(p.value, this.fmt), label: p.series ? `${p.series}, ${p.label}` : p.label };
   }
 
-  // The text of the notes at each point, or an empty list. A chart that takes `annotations` overrides it.
+  // The text of the notes at each point, or an empty list.
   protected get notes(): string[] {
-    return [];
+    return textsOfNotes(this.annotations, this.points, isNoteAt);
+  }
+
+  // Whether the drawing itself shows the notes and the reference lines. What it does not show stands under it as text.
+  protected get drawsNotes(): boolean {
+    return false;
+  }
+  protected get drawsReferences(): boolean {
+    return false;
+  }
+  private renderRemarks(): VNode | null {
+    const { notes, points } = this;
+    const written = this.drawsNotes ? [] : points.flatMap(({ label }, i) => (notes[i] ? [{ name: label, text: notes[i] ?? '' }] : []));
+    const compared = this.drawsReferences
+      ? []
+      : (this.references ?? []).map(({ label, value }) => ({ name: label, text: formatValue(value, this.fmt) }));
+    const all = [...compared, ...written];
+    return all.length === 0 ? null : (
+      <ul class="cf-chart-axis__remarks" role="list">
+        {all.map(({ name, text }) => (
+          <li>
+            <strong>{name}</strong>: {text}
+          </li>
+        ))}
+      </ul>
+    );
   }
 
   // The note of the active point, as the last line of the tooltip.
@@ -188,8 +229,23 @@ export abstract class CfChartFrame extends CfSkeletonElement {
       .filter((box) => box.x1 > box.x0);
   }
 
-  // Places the tooltip next to the active mark, where it covers no label (placeTooltip). Subclasses set this.anchor = { x, y } while rendering.
   componentDidRender(): void {
+    this.setTooltip();
+    const point = this.activeChanged() ? this.points[this.active] : undefined;
+    if (point) {
+      const { label, at = label, value, key, values } = point;
+      this.cfPointFocus.emit({
+        index: this.active,
+        label: at,
+        ...(value === undefined ? {} : { value }),
+        ...(key === undefined ? {} : { series: key }),
+        ...(values ? { values } : {}),
+      });
+    }
+  }
+
+  // Places the tooltip next to the active mark, where it covers no label (placeTooltip). Subclasses set this.anchor = { x, y } while rendering.
+  protected setTooltip(): void {
     const root = this.host.shadowRoot;
     const tip = root?.querySelector<HTMLElement>('.cf-chart-tooltip');
     if (tip && this.anchor) {
@@ -258,7 +314,7 @@ export abstract class CfChartFrame extends CfSkeletonElement {
     );
   }
 
-  // Charts with 2 or more series return their legend here; it renders above the plot.
+  // Charts with 2 or more series return their legend here; it renders above the plot, unless the page left it out.
   protected renderLegend(): VNode | null {
     return null;
   }
@@ -307,7 +363,7 @@ export abstract class CfChartFrame extends CfSkeletonElement {
             {this.renderPlot(pw, ph)}
           </svg>
         ) : null}
-        {this.renderTooltip()}
+        {this.hideTooltip ? null : this.renderTooltip()}
       </div>
     );
   }
@@ -315,15 +371,16 @@ export abstract class CfChartFrame extends CfSkeletonElement {
   // What sits between the figure's start and its summary: the legend above the plot. A chart that lays the legend out
   // differently, such as beside the plot, overrides this and calls renderLegend() and renderPlotArea() itself.
   protected renderBody(): VNode[] {
-    return [this.renderLegend(), this.renderPlotArea()].filter((node): node is VNode => node !== null);
+    return [this.hideLegend ? null : this.renderLegend(), this.renderPlotArea()].filter((node): node is VNode => node !== null);
   }
 
   renderLoaded(): VNode {
     const r = this.reading();
     this.anchor = null;
     return (
-      <figure class={this.figureClass} part="figure">
+      <figure class={{ [this.figureClass]: true, 'cf-chart-axis--bare': this.hideAxes }} part="figure">
         {this.renderBody()}
+        {this.renderRemarks()}
         {this.summary ? (
           <figcaption class="cf-chart-axis__summary" id="summary">
             {this.summary}

@@ -43,4 +43,3 @@
 - `bar-chart`: ranks the parts on one axis, and with `stacked` shows several wholes.
 - `progress-chart`: one value against a limit.
 - `legend`: names the parts.
-- `chart-tooltip`: the part every chart shares.

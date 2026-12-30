@@ -4,10 +4,3 @@ export interface RadialLineSeries {
   readonly label: string;
   readonly slot?: number;
 }
-
-/** The detail of `cf-point-focus`: one category, and the value of each series by its key. */
-export interface RadialLinePointFocus {
-  readonly index: number;
-  readonly label: string;
-  readonly values: Readonly<Record<string, number | null>>;
-}

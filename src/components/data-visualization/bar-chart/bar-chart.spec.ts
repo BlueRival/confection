@@ -34,7 +34,7 @@ describe('the labels of a bar chart', () => {
   it('puts the box of a note where it lies over no bar', async () => {
     const root = await drawChart('cf-bar-chart', {
       data: DATA.map((one) => ({ ...one, value: 48 })),
-      annotations: [{ label: 'Plains', text: 'Data backfill' }],
+      annotations: [{ at: 'Plains', text: 'Data backfill' }],
     });
     expect(barsUnder(noteBox(root), barBoxes(root, '.cf-bar-chart__bar'))).toEqual([]);
   });
@@ -43,7 +43,7 @@ describe('the labels of a bar chart', () => {
     const root = await drawChart('cf-bar-chart', {
       data: DATA,
       references: [{ value: 40, label: 'Weekly target' }],
-      annotations: [{ label: 'Plains', text: 'Data backfill' }],
+      annotations: [{ at: 'Plains', text: 'Data backfill' }],
     });
     const line = Number(root.querySelector('.cf-reference-line__line')?.getAttribute('y1'));
     const box = noteBox(root);
