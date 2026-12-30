@@ -114,6 +114,7 @@
   }
 
   .cf-timeline__detail {
+    overflow-wrap: anywhere;
     max-inline-size: 60ch;
     margin-block-start: var(--cf-space-050);
     color: var(--cf-color-text-secondary);
@@ -224,7 +225,8 @@
       text-align: start;
     }
 
-    .cf-timeline__list--horizontal .cf-timeline__content {
+    /* The class of the list is named twice so that this rule also wins over the one for a list with no times, whose text would lie on the marks. */
+    .cf-timeline__list.cf-timeline__list--horizontal .cf-timeline__content {
       grid-column: 1;
       grid-row: 3;
       padding-block-end: 0;

@@ -2,7 +2,7 @@
 
 - A form or process has 3 to 7 steps in a fixed order, such as "Request a service project" in 4 steps.
 - The user needs to see how far along they are and what is left, on every step.
-- A flow such as `multi-step-form` or `approval-flow` needs the same step markers on every page.
+- A flow such as `multi-step-form` needs the same step markers on every page.
 
 ## When not to use
 
@@ -10,7 +10,7 @@
 - A process has 2 steps, or a single long step: show the text "Step 1 of 2" in an `eyebrow-label`.
 - The user switches between views of the same content: use `tabs`.
 - Only a share of work done matters, not the names of the steps: use `progress-bar`.
-- The page is a record of what already happened, such as a request history: use `approval-flow`.
+- The page is a record of what already happened, such as a request history: use `timeline`.
 
 ## Content rules
 
@@ -34,7 +34,7 @@
 
 ## Related items
 
-- `approval-flow`: the same markers on a record of a request.
+- `timeline`: a record of what happened, with a status on each event.
 - `multi-step-form`: the layout that shows a stepper at the top of each step.
 - `progress-bar`: a share of work done, with no step names.
 - `task-list`: steps in any order.

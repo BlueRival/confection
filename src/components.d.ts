@@ -8,7 +8,6 @@ import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
 import { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
 import { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
-import { ApprovalEvent, ApprovalState } from "./components/page/approval-flow/approval-flow.types";
 import { ChartRow, RowFocus } from "./shared/chart.helpers";
 import { LineSeries } from "./shared/line-chart/line-chart.types";
 import { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
@@ -80,7 +79,6 @@ import { RadioOption } from "./components/inputs/radio-group/radio-group";
 import { RangePointFocus } from "./components/data-visualization/range-bar-chart/range-bar-chart.types";
 import { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 import { MapFile, OpenedRegion } from "./components/data-visualization/region-map/region-map.types";
-import { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
 import { SearchType } from "./components/page/search-results-page/search-results-page.types";
 import { LandingCard, LandingGroup } from "./components/page/section-landing-page/section-landing-page.types";
 import { SelectItem } from "./components/inputs/select/select.types";
@@ -96,7 +94,6 @@ import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 export { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
 export { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
 export { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
-export { ApprovalEvent, ApprovalState } from "./components/page/approval-flow/approval-flow.types";
 export { ChartRow, RowFocus } from "./shared/chart.helpers";
 export { LineSeries } from "./shared/line-chart/line-chart.types";
 export { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
@@ -168,7 +165,6 @@ export { RadioOption } from "./components/inputs/radio-group/radio-group";
 export { RangePointFocus } from "./components/data-visualization/range-bar-chart/range-bar-chart.types";
 export { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 export { MapFile, OpenedRegion } from "./components/data-visualization/region-map/region-map.types";
-export { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
 export { SearchType } from "./components/page/search-results-page/search-results-page.types";
 export { LandingCard, LandingGroup } from "./components/page/section-landing-page/section-landing-page.types";
 export { SelectItem } from "./components/inputs/select/select.types";
@@ -182,63 +178,6 @@ export { TimelineEvent, TimelineStatus } from "./components/data-display/timelin
 export { TransferItem } from "./components/inputs/transfer-list/transfer-list.types";
 export { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 export namespace Components {
-    /**
-     * An access explainer page tells a reader who can use a system, what each level allows, and how to ask for access. The
-     * eyebrow, the title, the summary, and the date the rules were last reviewed are attributes. The sections are
-     * `cf-access-explainer-section` tags between the tags: the page draws each one with its heading, and builds the "On this
-     * page" list from their headings when `show-contents` is set. The breadcrumb and the Request access button have their
-     * own slots. The title is the `h1` of the page unless `heading-level` says otherwise, and the section headings are one
-     * level below it. The page does not draw the frame of the portal. Put it in a `cf-app-shell`.
-     */
-    interface CfAccessExplainerPage {
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The date the rules were last reviewed, as the text to show.
-          * @default ''
-         */
-        "reviewed": string;
-        /**
-          * Shows the list of links to the sections of the page.
-          * @default false
-         */
-        "showContents": boolean;
-        /**
-          * One or two sentences under the title that say who can get access.
-          * @default ''
-         */
-        "summary": string;
-    }
-    /**
-     * One section of a `cf-access-explainer-page`. It draws nothing itself: the page draws it with its heading. The
-     * heading is the `heading` attribute, and the body is the content between the tags: a table, a list, notices, or text.
-     * The body keeps to the reading measure. Set `wide` for a body that needs the full width of the column, such as a table.
-     */
-    interface CfAccessExplainerSection {
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * Lets the section take the full width of the column, for a table.
-          * @default false
-         */
-        "wide": boolean;
-    }
     /**
      * An accordion is a stack of `cf-accordion-item` sections that each open to show content.
      * @fires cf-toggle - An item opened or closed. Bubbles from the item. `detail.open` is the new state.
@@ -479,70 +418,6 @@ export namespace Components {
           * The text of the link that skips to the main content. Without it, the text `skipToContent` of the language of the page: "Skip to main content" in English.
          */
         "skipLabel"?: string;
-    }
-    /**
-     * An approval flow shows a request moving from submission through review to a decision, with its status, who acts
-     * next, and by when. The element owns the state of the request: `state` sets the status pill, the marker of each stage,
-     * the next-step panel, and the actions of the requester. The stages are `cf-approval-stage` tags between the tags, with
-     * the stage name and the detail line as attributes. The request number, the next step, and the activity heading are
-     * attributes, and the activity list is the `events` property: [{ date, text }]. The content between the tags is a
-     * summary beside the flow, such as the request details.
-     * The element changes its own state when the requester acts, asks for confirmation before it withdraws a request,
-     * announces the new state in a polite status region, and tells the page what happened with events.
-     * @fires cf-action - The requester selected an action. `detail.action` is `submit`, `delete`, `withdraw`, `resubmit`, or `restart`.
-     * @fires cf-state-change - The element changed its own state after an action. `detail` is `{ state, previous, action }`.
-     */
-    interface CfApprovalFlow {
-        /**
-          * The heading above the list of events. Without it, the text `activity` of the language of the page: "Activity" in English.
-         */
-        "activityHeading"?: string;
-        /**
-          * The events of the request, newest first, each with a date and a text.
-          * @default []
-         */
-        "events": ApprovalEvent[];
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel": number;
-        /**
-          * When the next step happens.
-          * @default ''
-         */
-        "nextWhen": string;
-        /**
-          * Who acts next.
-          * @default ''
-         */
-        "nextWho": string;
-        /**
-          * The number of the request.
-          * @default ''
-         */
-        "number": string;
-        /**
-          * The status of the request: Draft, Submitted, In review, Approved, Returned, or Rejected.
-          * @default 'Draft'
-         */
-        "state": ApprovalState;
-    }
-    /**
-     * One stage of a `cf-approval-flow`. It draws nothing itself: the flow draws it in the tracker, with the marker that
-     * the state of the flow gives it. The flow has 4 stages in this order: Request, Review, Decision, and Notification.
-     */
-    interface CfApprovalStage {
-        /**
-          * A line of detail under the name of the stage.
-          * @default ''
-         */
-        "detail": string;
-        /**
-          * The name of the stage.
-          * @default ''
-         */
-        "name": string;
     }
     /**
      * A chart that shows the size of a measure over time as a filled area. One series is one area from zero. Two or more series are parts of a total: each is a
@@ -8121,51 +7996,6 @@ export namespace Components {
         "valueLabel"?: string;
     }
     /**
-     * A review decision is the screen where a reviewer reads a request and its evidence, records one decision with a reason,
-     * and submits it. The element lays the three parts out and draws the evidence list and the recorded result. The summary
-     * and the decision panel are content between the tags, and the page owns the flow: the choice, the reason, the checks,
-     * and the confirmation.
-     */
-    interface CfReviewDecision {
-        /**
-          * The heading above the decision. Without it, the text `decision` of the language of the page: "Decision" in English.
-         */
-        "decisionHeading"?: string;
-        /**
-          * The checks and documents the reviewer needs, each with a name, a detail, and a result (Passed, Needs attention, Failed, Attached, or Missing). Set as a property, not an attribute.
-          * @default []
-         */
-        "evidence": ReviewCheck[];
-        /**
-          * The heading above the evidence. Without it, the text `evidence` of the language of the page: "Evidence" in English.
-         */
-        "evidenceHeading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel": number;
-        /**
-          * The decision that was recorded: approved, returned, or rejected. When set, it replaces the decision panel.
-          * @default ''
-         */
-        "result": '' | 'approved' | 'returned' | 'rejected';
-        /**
-          * The heading of the recorded decision.
-          * @default ''
-         */
-        "resultHeading": string;
-        /**
-          * The paragraph under the heading of the recorded decision.
-          * @default ''
-         */
-        "resultText": string;
-        /**
-          * The heading above the summary of the request. Without it, the text `summary` of the language of the page: "Summary" in English.
-         */
-        "summaryHeading"?: string;
-    }
-    /**
      * One value of a whole as a ring that fills clockwise from the top, with the percent in the center and the name of
      * the measure under it.
      */
@@ -10838,10 +10668,6 @@ export interface CfAppHeaderCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfAppHeaderElement;
 }
-export interface CfApprovalFlowCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfApprovalFlowElement;
-}
 export interface CfAreaChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfAreaChartElement;
@@ -11164,31 +10990,6 @@ export interface CfWaterfallChartCustomEvent<T> extends CustomEvent<T> {
 }
 declare global {
     /**
-     * An access explainer page tells a reader who can use a system, what each level allows, and how to ask for access. The
-     * eyebrow, the title, the summary, and the date the rules were last reviewed are attributes. The sections are
-     * `cf-access-explainer-section` tags between the tags: the page draws each one with its heading, and builds the "On this
-     * page" list from their headings when `show-contents` is set. The breadcrumb and the Request access button have their
-     * own slots. The title is the `h1` of the page unless `heading-level` says otherwise, and the section headings are one
-     * level below it. The page does not draw the frame of the portal. Put it in a `cf-app-shell`.
-     */
-    interface HTMLCfAccessExplainerPageElement extends Components.CfAccessExplainerPage, HTMLStencilElement {
-    }
-    var HTMLCfAccessExplainerPageElement: {
-        prototype: HTMLCfAccessExplainerPageElement;
-        new (): HTMLCfAccessExplainerPageElement;
-    };
-    /**
-     * One section of a `cf-access-explainer-page`. It draws nothing itself: the page draws it with its heading. The
-     * heading is the `heading` attribute, and the body is the content between the tags: a table, a list, notices, or text.
-     * The body keeps to the reading measure. Set `wide` for a body that needs the full width of the column, such as a table.
-     */
-    interface HTMLCfAccessExplainerSectionElement extends Components.CfAccessExplainerSection, HTMLStencilElement {
-    }
-    var HTMLCfAccessExplainerSectionElement: {
-        prototype: HTMLCfAccessExplainerSectionElement;
-        new (): HTMLCfAccessExplainerSectionElement;
-    };
-    /**
      * An accordion is a stack of `cf-accordion-item` sections that each open to show content.
      * @fires cf-toggle - An item opened or closed. Bubbles from the item. `detail.open` is the new state.
      */
@@ -11323,50 +11124,6 @@ declare global {
     var HTMLCfAppShellElement: {
         prototype: HTMLCfAppShellElement;
         new (): HTMLCfAppShellElement;
-    };
-    interface HTMLCfApprovalFlowElementEventMap {
-        "cf-action": { action: string };
-        "cf-state-change": {
-    state: ApprovalState;
-    previous: ApprovalState;
-    action: string;
-  };
-    }
-    /**
-     * An approval flow shows a request moving from submission through review to a decision, with its status, who acts
-     * next, and by when. The element owns the state of the request: `state` sets the status pill, the marker of each stage,
-     * the next-step panel, and the actions of the requester. The stages are `cf-approval-stage` tags between the tags, with
-     * the stage name and the detail line as attributes. The request number, the next step, and the activity heading are
-     * attributes, and the activity list is the `events` property: [{ date, text }]. The content between the tags is a
-     * summary beside the flow, such as the request details.
-     * The element changes its own state when the requester acts, asks for confirmation before it withdraws a request,
-     * announces the new state in a polite status region, and tells the page what happened with events.
-     * @fires cf-action - The requester selected an action. `detail.action` is `submit`, `delete`, `withdraw`, `resubmit`, or `restart`.
-     * @fires cf-state-change - The element changed its own state after an action. `detail` is `{ state, previous, action }`.
-     */
-    interface HTMLCfApprovalFlowElement extends Components.CfApprovalFlow, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfApprovalFlowElementEventMap>(type: K, listener: (this: HTMLCfApprovalFlowElement, ev: CfApprovalFlowCustomEvent<HTMLCfApprovalFlowElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfApprovalFlowElementEventMap>(type: K, listener: (this: HTMLCfApprovalFlowElement, ev: CfApprovalFlowCustomEvent<HTMLCfApprovalFlowElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfApprovalFlowElement: {
-        prototype: HTMLCfApprovalFlowElement;
-        new (): HTMLCfApprovalFlowElement;
-    };
-    /**
-     * One stage of a `cf-approval-flow`. It draws nothing itself: the flow draws it in the tracker, with the marker that
-     * the state of the flow gives it. The flow has 4 stages in this order: Request, Review, Decision, and Notification.
-     */
-    interface HTMLCfApprovalStageElement extends Components.CfApprovalStage, HTMLStencilElement {
-    }
-    var HTMLCfApprovalStageElement: {
-        prototype: HTMLCfApprovalStageElement;
-        new (): HTMLCfApprovalStageElement;
     };
     interface HTMLCfAreaChartElementEventMap {
         "cf-point-focus": {
@@ -14081,18 +13838,6 @@ declare global {
         new (): HTMLCfRegionMapElement;
     };
     /**
-     * A review decision is the screen where a reviewer reads a request and its evidence, records one decision with a reason,
-     * and submits it. The element lays the three parts out and draws the evidence list and the recorded result. The summary
-     * and the decision panel are content between the tags, and the page owns the flow: the choice, the reason, the checks,
-     * and the confirmation.
-     */
-    interface HTMLCfReviewDecisionElement extends Components.CfReviewDecision, HTMLStencilElement {
-    }
-    var HTMLCfReviewDecisionElement: {
-        prototype: HTMLCfReviewDecisionElement;
-        new (): HTMLCfReviewDecisionElement;
-    };
-    /**
      * One value of a whole as a ring that fills clockwise from the top, with the percent in the center and the name of
      * the measure under it.
      */
@@ -15000,8 +14745,6 @@ declare global {
         new (): HTMLCfWaterfallChartElement;
     };
     interface HTMLElementTagNameMap {
-        "cf-access-explainer-page": HTMLCfAccessExplainerPageElement;
-        "cf-access-explainer-section": HTMLCfAccessExplainerSectionElement;
         "cf-accordion": HTMLCfAccordionElement;
         "cf-accordion-item": HTMLCfAccordionItemElement;
         "cf-activity-item": HTMLCfActivityItemElement;
@@ -15010,8 +14753,6 @@ declare global {
         "cf-app-footer": HTMLCfAppFooterElement;
         "cf-app-header": HTMLCfAppHeaderElement;
         "cf-app-shell": HTMLCfAppShellElement;
-        "cf-approval-flow": HTMLCfApprovalFlowElement;
-        "cf-approval-stage": HTMLCfApprovalStageElement;
         "cf-area-chart": HTMLCfAreaChartElement;
         "cf-aspect-ratio": HTMLCfAspectRatioElement;
         "cf-avatar": HTMLCfAvatarElement;
@@ -15162,7 +14903,6 @@ declare global {
         "cf-ranked-bar-list": HTMLCfRankedBarListElement;
         "cf-rating-input": HTMLCfRatingInputElement;
         "cf-region-map": HTMLCfRegionMapElement;
-        "cf-review-decision": HTMLCfReviewDecisionElement;
         "cf-ring-progress": HTMLCfRingProgressElement;
         "cf-scatter-plot": HTMLCfScatterPlotElement;
         "cf-scroll-wrapper": HTMLCfScrollWrapperElement;
@@ -15223,63 +14963,6 @@ declare global {
     }
 }
 declare namespace LocalJSX {
-    /**
-     * An access explainer page tells a reader who can use a system, what each level allows, and how to ask for access. The
-     * eyebrow, the title, the summary, and the date the rules were last reviewed are attributes. The sections are
-     * `cf-access-explainer-section` tags between the tags: the page draws each one with its heading, and builds the "On this
-     * page" list from their headings when `show-contents` is set. The breadcrumb and the Request access button have their
-     * own slots. The title is the `h1` of the page unless `heading-level` says otherwise, and the section headings are one
-     * level below it. The page does not draw the frame of the portal. Put it in a `cf-app-shell`.
-     */
-    interface CfAccessExplainerPage {
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The date the rules were last reviewed, as the text to show.
-          * @default ''
-         */
-        "reviewed"?: string;
-        /**
-          * Shows the list of links to the sections of the page.
-          * @default false
-         */
-        "showContents"?: boolean;
-        /**
-          * One or two sentences under the title that say who can get access.
-          * @default ''
-         */
-        "summary"?: string;
-    }
-    /**
-     * One section of a `cf-access-explainer-page`. It draws nothing itself: the page draws it with its heading. The
-     * heading is the `heading` attribute, and the body is the content between the tags: a table, a list, notices, or text.
-     * The body keeps to the reading measure. Set `wide` for a body that needs the full width of the column, such as a table.
-     */
-    interface CfAccessExplainerSection {
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * Lets the section take the full width of the column, for a table.
-          * @default false
-         */
-        "wide"?: boolean;
-    }
     /**
      * An accordion is a stack of `cf-accordion-item` sections that each open to show content.
      * @fires cf-toggle - An item opened or closed. Bubbles from the item. `detail.open` is the new state.
@@ -15534,82 +15217,6 @@ declare namespace LocalJSX {
           * The text of the link that skips to the main content. Without it, the text `skipToContent` of the language of the page: "Skip to main content" in English.
          */
         "skipLabel"?: string;
-    }
-    /**
-     * An approval flow shows a request moving from submission through review to a decision, with its status, who acts
-     * next, and by when. The element owns the state of the request: `state` sets the status pill, the marker of each stage,
-     * the next-step panel, and the actions of the requester. The stages are `cf-approval-stage` tags between the tags, with
-     * the stage name and the detail line as attributes. The request number, the next step, and the activity heading are
-     * attributes, and the activity list is the `events` property: [{ date, text }]. The content between the tags is a
-     * summary beside the flow, such as the request details.
-     * The element changes its own state when the requester acts, asks for confirmation before it withdraws a request,
-     * announces the new state in a polite status region, and tells the page what happened with events.
-     * @fires cf-action - The requester selected an action. `detail.action` is `submit`, `delete`, `withdraw`, `resubmit`, or `restart`.
-     * @fires cf-state-change - The element changed its own state after an action. `detail` is `{ state, previous, action }`.
-     */
-    interface CfApprovalFlow {
-        /**
-          * The heading above the list of events. Without it, the text `activity` of the language of the page: "Activity" in English.
-         */
-        "activityHeading"?: string;
-        /**
-          * The events of the request, newest first, each with a date and a text.
-          * @default []
-         */
-        "events"?: ApprovalEvent[];
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel"?: number;
-        /**
-          * When the next step happens.
-          * @default ''
-         */
-        "nextWhen"?: string;
-        /**
-          * Who acts next.
-          * @default ''
-         */
-        "nextWho"?: string;
-        /**
-          * The number of the request.
-          * @default ''
-         */
-        "number"?: string;
-        /**
-          * The requester selected an action. `detail.action` is `submit`, `delete`, `withdraw`, `resubmit`, or `restart`.
-         */
-        "onCf-action"?: (event: CfApprovalFlowCustomEvent<{ action: string }>) => void;
-        /**
-          * The element changed its own state after an action. `detail` is `{ state, previous, action }`.
-         */
-        "onCf-state-change"?: (event: CfApprovalFlowCustomEvent<{
-    state: ApprovalState;
-    previous: ApprovalState;
-    action: string;
-  }>) => void;
-        /**
-          * The status of the request: Draft, Submitted, In review, Approved, Returned, or Rejected.
-          * @default 'Draft'
-         */
-        "state"?: ApprovalState;
-    }
-    /**
-     * One stage of a `cf-approval-flow`. It draws nothing itself: the flow draws it in the tracker, with the marker that
-     * the state of the flow gives it. The flow has 4 stages in this order: Request, Review, Decision, and Notification.
-     */
-    interface CfApprovalStage {
-        /**
-          * A line of detail under the name of the stage.
-          * @default ''
-         */
-        "detail"?: string;
-        /**
-          * The name of the stage.
-          * @default ''
-         */
-        "name"?: string;
     }
     /**
      * A chart that shows the size of a measure over time as a filled area. One series is one area from zero. Two or more series are parts of a total: each is a
@@ -23371,51 +22978,6 @@ declare namespace LocalJSX {
         "valueLabel"?: string;
     }
     /**
-     * A review decision is the screen where a reviewer reads a request and its evidence, records one decision with a reason,
-     * and submits it. The element lays the three parts out and draws the evidence list and the recorded result. The summary
-     * and the decision panel are content between the tags, and the page owns the flow: the choice, the reason, the checks,
-     * and the confirmation.
-     */
-    interface CfReviewDecision {
-        /**
-          * The heading above the decision. Without it, the text `decision` of the language of the page: "Decision" in English.
-         */
-        "decisionHeading"?: string;
-        /**
-          * The checks and documents the reviewer needs, each with a name, a detail, and a result (Passed, Needs attention, Failed, Attached, or Missing). Set as a property, not an attribute.
-          * @default []
-         */
-        "evidence"?: ReviewCheck[];
-        /**
-          * The heading above the evidence. Without it, the text `evidence` of the language of the page: "Evidence" in English.
-         */
-        "evidenceHeading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel"?: number;
-        /**
-          * The decision that was recorded: approved, returned, or rejected. When set, it replaces the decision panel.
-          * @default ''
-         */
-        "result"?: '' | 'approved' | 'returned' | 'rejected';
-        /**
-          * The heading of the recorded decision.
-          * @default ''
-         */
-        "resultHeading"?: string;
-        /**
-          * The paragraph under the heading of the recorded decision.
-          * @default ''
-         */
-        "resultText"?: string;
-        /**
-          * The heading above the summary of the request. Without it, the text `summary` of the language of the page: "Summary" in English.
-         */
-        "summaryHeading"?: string;
-    }
-    /**
      * One value of a whole as a ring that fills clockwise from the top, with the percent in the center and the name of
      * the measure under it.
      */
@@ -26126,18 +25688,6 @@ declare namespace LocalJSX {
         "unit"?: string;
     }
 
-    interface CfAccessExplainerPageAttributes {
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "summary": string;
-        "reviewed": string;
-        "showContents": boolean;
-    }
-    interface CfAccessExplainerSectionAttributes {
-        "heading": string;
-        "wide": boolean;
-    }
     interface CfAccordionAttributes {
         "headingLevel": number;
         "showAll": boolean;
@@ -26186,18 +25736,6 @@ declare namespace LocalJSX {
         "density": 'default' | 'compact';
         "skipLabel": string;
         "paneLabel": string;
-    }
-    interface CfApprovalFlowAttributes {
-        "state": ApprovalState;
-        "number": string;
-        "nextWho": string;
-        "nextWhen": string;
-        "activityHeading": string;
-        "headingLevel": number;
-    }
-    interface CfApprovalStageAttributes {
-        "name": string;
-        "detail": string;
     }
     interface CfAreaChartAttributes {
         "skeletonActive": boolean;
@@ -27599,15 +27137,6 @@ declare namespace LocalJSX {
         "cities": number;
         "valueLabel": string;
     }
-    interface CfReviewDecisionAttributes {
-        "summaryHeading": string;
-        "evidenceHeading": string;
-        "decisionHeading": string;
-        "headingLevel": number;
-        "result": '' | 'approved' | 'returned' | 'rejected';
-        "resultHeading": string;
-        "resultText": string;
-    }
     interface CfRingProgressAttributes {
         "value": number;
         "max": number;
@@ -28129,8 +27658,6 @@ declare namespace LocalJSX {
     }
 
     interface IntrinsicElements {
-        "cf-access-explainer-page": Omit<CfAccessExplainerPage, keyof CfAccessExplainerPageAttributes> & { [K in keyof CfAccessExplainerPage & keyof CfAccessExplainerPageAttributes]?: CfAccessExplainerPage[K] } & { [K in keyof CfAccessExplainerPage & keyof CfAccessExplainerPageAttributes as `attr:${K}`]?: CfAccessExplainerPageAttributes[K] } & { [K in keyof CfAccessExplainerPage & keyof CfAccessExplainerPageAttributes as `prop:${K}`]?: CfAccessExplainerPage[K] };
-        "cf-access-explainer-section": Omit<CfAccessExplainerSection, keyof CfAccessExplainerSectionAttributes> & { [K in keyof CfAccessExplainerSection & keyof CfAccessExplainerSectionAttributes]?: CfAccessExplainerSection[K] } & { [K in keyof CfAccessExplainerSection & keyof CfAccessExplainerSectionAttributes as `attr:${K}`]?: CfAccessExplainerSectionAttributes[K] } & { [K in keyof CfAccessExplainerSection & keyof CfAccessExplainerSectionAttributes as `prop:${K}`]?: CfAccessExplainerSection[K] };
         "cf-accordion": Omit<CfAccordion, keyof CfAccordionAttributes> & { [K in keyof CfAccordion & keyof CfAccordionAttributes]?: CfAccordion[K] } & { [K in keyof CfAccordion & keyof CfAccordionAttributes as `attr:${K}`]?: CfAccordionAttributes[K] } & { [K in keyof CfAccordion & keyof CfAccordionAttributes as `prop:${K}`]?: CfAccordion[K] };
         "cf-accordion-item": Omit<CfAccordionItem, keyof CfAccordionItemAttributes> & { [K in keyof CfAccordionItem & keyof CfAccordionItemAttributes]?: CfAccordionItem[K] } & { [K in keyof CfAccordionItem & keyof CfAccordionItemAttributes as `attr:${K}`]?: CfAccordionItemAttributes[K] } & { [K in keyof CfAccordionItem & keyof CfAccordionItemAttributes as `prop:${K}`]?: CfAccordionItem[K] };
         "cf-activity-item": Omit<CfActivityItem, keyof CfActivityItemAttributes> & { [K in keyof CfActivityItem & keyof CfActivityItemAttributes]?: CfActivityItem[K] } & { [K in keyof CfActivityItem & keyof CfActivityItemAttributes as `attr:${K}`]?: CfActivityItemAttributes[K] } & { [K in keyof CfActivityItem & keyof CfActivityItemAttributes as `prop:${K}`]?: CfActivityItem[K] };
@@ -28139,8 +27666,6 @@ declare namespace LocalJSX {
         "cf-app-footer": Omit<CfAppFooter, keyof CfAppFooterAttributes> & { [K in keyof CfAppFooter & keyof CfAppFooterAttributes]?: CfAppFooter[K] } & { [K in keyof CfAppFooter & keyof CfAppFooterAttributes as `attr:${K}`]?: CfAppFooterAttributes[K] } & { [K in keyof CfAppFooter & keyof CfAppFooterAttributes as `prop:${K}`]?: CfAppFooter[K] };
         "cf-app-header": Omit<CfAppHeader, keyof CfAppHeaderAttributes> & { [K in keyof CfAppHeader & keyof CfAppHeaderAttributes]?: CfAppHeader[K] } & { [K in keyof CfAppHeader & keyof CfAppHeaderAttributes as `attr:${K}`]?: CfAppHeaderAttributes[K] } & { [K in keyof CfAppHeader & keyof CfAppHeaderAttributes as `prop:${K}`]?: CfAppHeader[K] };
         "cf-app-shell": Omit<CfAppShell, keyof CfAppShellAttributes> & { [K in keyof CfAppShell & keyof CfAppShellAttributes]?: CfAppShell[K] } & { [K in keyof CfAppShell & keyof CfAppShellAttributes as `attr:${K}`]?: CfAppShellAttributes[K] } & { [K in keyof CfAppShell & keyof CfAppShellAttributes as `prop:${K}`]?: CfAppShell[K] };
-        "cf-approval-flow": Omit<CfApprovalFlow, keyof CfApprovalFlowAttributes> & { [K in keyof CfApprovalFlow & keyof CfApprovalFlowAttributes]?: CfApprovalFlow[K] } & { [K in keyof CfApprovalFlow & keyof CfApprovalFlowAttributes as `attr:${K}`]?: CfApprovalFlowAttributes[K] } & { [K in keyof CfApprovalFlow & keyof CfApprovalFlowAttributes as `prop:${K}`]?: CfApprovalFlow[K] };
-        "cf-approval-stage": Omit<CfApprovalStage, keyof CfApprovalStageAttributes> & { [K in keyof CfApprovalStage & keyof CfApprovalStageAttributes]?: CfApprovalStage[K] } & { [K in keyof CfApprovalStage & keyof CfApprovalStageAttributes as `attr:${K}`]?: CfApprovalStageAttributes[K] } & { [K in keyof CfApprovalStage & keyof CfApprovalStageAttributes as `prop:${K}`]?: CfApprovalStage[K] };
         "cf-area-chart": Omit<CfAreaChart, keyof CfAreaChartAttributes> & { [K in keyof CfAreaChart & keyof CfAreaChartAttributes]?: CfAreaChart[K] } & { [K in keyof CfAreaChart & keyof CfAreaChartAttributes as `attr:${K}`]?: CfAreaChartAttributes[K] } & { [K in keyof CfAreaChart & keyof CfAreaChartAttributes as `prop:${K}`]?: CfAreaChart[K] };
         "cf-aspect-ratio": Omit<CfAspectRatio, keyof CfAspectRatioAttributes> & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes]?: CfAspectRatio[K] } & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes as `attr:${K}`]?: CfAspectRatioAttributes[K] } & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes as `prop:${K}`]?: CfAspectRatio[K] };
         "cf-avatar": Omit<CfAvatar, keyof CfAvatarAttributes> & { [K in keyof CfAvatar & keyof CfAvatarAttributes]?: CfAvatar[K] } & { [K in keyof CfAvatar & keyof CfAvatarAttributes as `attr:${K}`]?: CfAvatarAttributes[K] } & { [K in keyof CfAvatar & keyof CfAvatarAttributes as `prop:${K}`]?: CfAvatar[K] };
@@ -28291,7 +27816,6 @@ declare namespace LocalJSX {
         "cf-ranked-bar-list": Omit<CfRankedBarList, keyof CfRankedBarListAttributes> & { [K in keyof CfRankedBarList & keyof CfRankedBarListAttributes]?: CfRankedBarList[K] } & { [K in keyof CfRankedBarList & keyof CfRankedBarListAttributes as `attr:${K}`]?: CfRankedBarListAttributes[K] } & { [K in keyof CfRankedBarList & keyof CfRankedBarListAttributes as `prop:${K}`]?: CfRankedBarList[K] };
         "cf-rating-input": Omit<CfRatingInput, keyof CfRatingInputAttributes> & { [K in keyof CfRatingInput & keyof CfRatingInputAttributes]?: CfRatingInput[K] } & { [K in keyof CfRatingInput & keyof CfRatingInputAttributes as `attr:${K}`]?: CfRatingInputAttributes[K] } & { [K in keyof CfRatingInput & keyof CfRatingInputAttributes as `prop:${K}`]?: CfRatingInput[K] };
         "cf-region-map": Omit<CfRegionMap, keyof CfRegionMapAttributes> & { [K in keyof CfRegionMap & keyof CfRegionMapAttributes]?: CfRegionMap[K] } & { [K in keyof CfRegionMap & keyof CfRegionMapAttributes as `attr:${K}`]?: CfRegionMapAttributes[K] } & { [K in keyof CfRegionMap & keyof CfRegionMapAttributes as `prop:${K}`]?: CfRegionMap[K] };
-        "cf-review-decision": Omit<CfReviewDecision, keyof CfReviewDecisionAttributes> & { [K in keyof CfReviewDecision & keyof CfReviewDecisionAttributes]?: CfReviewDecision[K] } & { [K in keyof CfReviewDecision & keyof CfReviewDecisionAttributes as `attr:${K}`]?: CfReviewDecisionAttributes[K] } & { [K in keyof CfReviewDecision & keyof CfReviewDecisionAttributes as `prop:${K}`]?: CfReviewDecision[K] };
         "cf-ring-progress": Omit<CfRingProgress, keyof CfRingProgressAttributes> & { [K in keyof CfRingProgress & keyof CfRingProgressAttributes]?: CfRingProgress[K] } & { [K in keyof CfRingProgress & keyof CfRingProgressAttributes as `attr:${K}`]?: CfRingProgressAttributes[K] } & { [K in keyof CfRingProgress & keyof CfRingProgressAttributes as `prop:${K}`]?: CfRingProgress[K] };
         "cf-scatter-plot": Omit<CfScatterPlot, keyof CfScatterPlotAttributes> & { [K in keyof CfScatterPlot & keyof CfScatterPlotAttributes]?: CfScatterPlot[K] } & { [K in keyof CfScatterPlot & keyof CfScatterPlotAttributes as `attr:${K}`]?: CfScatterPlotAttributes[K] } & { [K in keyof CfScatterPlot & keyof CfScatterPlotAttributes as `prop:${K}`]?: CfScatterPlot[K] };
         "cf-scroll-wrapper": Omit<CfScrollWrapper, keyof CfScrollWrapperAttributes> & { [K in keyof CfScrollWrapper & keyof CfScrollWrapperAttributes]?: CfScrollWrapper[K] } & { [K in keyof CfScrollWrapper & keyof CfScrollWrapperAttributes as `attr:${K}`]?: CfScrollWrapperAttributes[K] } & { [K in keyof CfScrollWrapper & keyof CfScrollWrapperAttributes as `prop:${K}`]?: CfScrollWrapper[K] };
@@ -28356,21 +27880,6 @@ declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
             /**
-             * An access explainer page tells a reader who can use a system, what each level allows, and how to ask for access. The
-             * eyebrow, the title, the summary, and the date the rules were last reviewed are attributes. The sections are
-             * `cf-access-explainer-section` tags between the tags: the page draws each one with its heading, and builds the "On this
-             * page" list from their headings when `show-contents` is set. The breadcrumb and the Request access button have their
-             * own slots. The title is the `h1` of the page unless `heading-level` says otherwise, and the section headings are one
-             * level below it. The page does not draw the frame of the portal. Put it in a `cf-app-shell`.
-             */
-            "cf-access-explainer-page": LocalJSX.IntrinsicElements["cf-access-explainer-page"] & JSXBase.HTMLAttributes<HTMLCfAccessExplainerPageElement>;
-            /**
-             * One section of a `cf-access-explainer-page`. It draws nothing itself: the page draws it with its heading. The
-             * heading is the `heading` attribute, and the body is the content between the tags: a table, a list, notices, or text.
-             * The body keeps to the reading measure. Set `wide` for a body that needs the full width of the column, such as a table.
-             */
-            "cf-access-explainer-section": LocalJSX.IntrinsicElements["cf-access-explainer-section"] & JSXBase.HTMLAttributes<HTMLCfAccessExplainerSectionElement>;
-            /**
              * An accordion is a stack of `cf-accordion-item` sections that each open to show content.
              * @fires cf-toggle - An item opened or closed. Bubbles from the item. `detail.open` is the new state.
              */
@@ -28416,24 +27925,6 @@ declare module "@stencil/core" {
              * The shell draws the skip link and sends focus to the main region when it is used.
              */
             "cf-app-shell": LocalJSX.IntrinsicElements["cf-app-shell"] & JSXBase.HTMLAttributes<HTMLCfAppShellElement>;
-            /**
-             * An approval flow shows a request moving from submission through review to a decision, with its status, who acts
-             * next, and by when. The element owns the state of the request: `state` sets the status pill, the marker of each stage,
-             * the next-step panel, and the actions of the requester. The stages are `cf-approval-stage` tags between the tags, with
-             * the stage name and the detail line as attributes. The request number, the next step, and the activity heading are
-             * attributes, and the activity list is the `events` property: [{ date, text }]. The content between the tags is a
-             * summary beside the flow, such as the request details.
-             * The element changes its own state when the requester acts, asks for confirmation before it withdraws a request,
-             * announces the new state in a polite status region, and tells the page what happened with events.
-             * @fires cf-action - The requester selected an action. `detail.action` is `submit`, `delete`, `withdraw`, `resubmit`, or `restart`.
-             * @fires cf-state-change - The element changed its own state after an action. `detail` is `{ state, previous, action }`.
-             */
-            "cf-approval-flow": LocalJSX.IntrinsicElements["cf-approval-flow"] & JSXBase.HTMLAttributes<HTMLCfApprovalFlowElement>;
-            /**
-             * One stage of a `cf-approval-flow`. It draws nothing itself: the flow draws it in the tracker, with the marker that
-             * the state of the flow gives it. The flow has 4 stages in this order: Request, Review, Decision, and Notification.
-             */
-            "cf-approval-stage": LocalJSX.IntrinsicElements["cf-approval-stage"] & JSXBase.HTMLAttributes<HTMLCfApprovalStageElement>;
             /**
              * A chart that shows the size of a measure over time as a filled area. One series is one area from zero. Two or more series are parts of a total: each is a
              * band on the one before it, the first series at the bottom, and a missing value counts as 0. `series` is [{ key, label, slot? }]. `data` is
@@ -29565,13 +29056,6 @@ declare module "@stencil/core" {
              * @fires cf-region-open - When a person chooses a region, by a click or the Enter key. detail: { id, name }.
              */
             "cf-region-map": LocalJSX.IntrinsicElements["cf-region-map"] & JSXBase.HTMLAttributes<HTMLCfRegionMapElement>;
-            /**
-             * A review decision is the screen where a reviewer reads a request and its evidence, records one decision with a reason,
-             * and submits it. The element lays the three parts out and draws the evidence list and the recorded result. The summary
-             * and the decision panel are content between the tags, and the page owns the flow: the choice, the reason, the checks,
-             * and the confirmation.
-             */
-            "cf-review-decision": LocalJSX.IntrinsicElements["cf-review-decision"] & JSXBase.HTMLAttributes<HTMLCfReviewDecisionElement>;
             /**
              * One value of a whole as a ring that fills clockwise from the top, with the percent in the center and the name of
              * the measure under it.

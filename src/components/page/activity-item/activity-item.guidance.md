@@ -6,7 +6,7 @@
 ## When not to use
 
 - A notice the reader must act on now: use `alert-banner`.
-- A step of a process that has not happened yet: use the steps of `approval-flow` or `multi-step-form`.
+- A step of a process that has not happened yet: use a `timeline` event with the status `upcoming`, or the steps of `multi-step-form`.
 - A list of records: use `list-page` or a `table`.
 
 ## Content rules
@@ -26,4 +26,4 @@
 
 - `detail-panel`: the panel that holds and draws the entries.
 - `detail-page`: the page of the record.
-- `approval-flow`: the history of a request that is approved in steps.
+- `timeline`: the history of a request that is approved in steps.

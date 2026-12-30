@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (280)
+## Components and layouts (277)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -215,7 +215,6 @@ each spec file.
 | inputs/password-strength                     | [elements/components/inputs/password-strength.md](elements/components/inputs/password-strength.md)                                         |
 | inputs/radio-group                           | [elements/components/inputs/radio-group.md](elements/components/inputs/radio-group.md)                                                     |
 | inputs/rating-input                          | [elements/components/inputs/rating-input.md](elements/components/inputs/rating-input.md)                                                   |
-| inputs/review-decision                       | [elements/components/inputs/review-decision.md](elements/components/inputs/review-decision.md)                                             |
 | inputs/search-input                          | [elements/components/inputs/search-input.md](elements/components/inputs/search-input.md)                                                   |
 | inputs/select                                | [elements/components/inputs/select.md](elements/components/inputs/select.md)                                                               |
 | inputs/slider                                | [elements/components/inputs/slider.md](elements/components/inputs/slider.md)                                                               |
@@ -267,9 +266,7 @@ each spec file.
 | overlays/onboarding-tour                     | [elements/components/overlays/onboarding-tour.md](elements/components/overlays/onboarding-tour.md)                                         |
 | overlays/popover                             | [elements/components/overlays/popover.md](elements/components/overlays/popover.md)                                                         |
 | overlays/tooltip                             | [elements/components/overlays/tooltip.md](elements/components/overlays/tooltip.md)                                                         |
-| page/access-explainer-page                   | [elements/components/page/access-explainer-page.md](elements/components/page/access-explainer-page.md)                                     |
 | page/activity-item                           | [elements/components/page/activity-item.md](elements/components/page/activity-item.md)                                                     |
-| page/approval-flow                           | [elements/components/page/approval-flow.md](elements/components/page/approval-flow.md)                                                     |
 | page/chart-page                              | [elements/components/page/chart-page.md](elements/components/page/chart-page.md)                                                           |
 | page/check-your-answers                      | [elements/components/page/check-your-answers.md](elements/components/page/check-your-answers.md)                                           |
 | page/confirmation-page                       | [elements/components/page/confirmation-page.md](elements/components/page/confirmation-page.md)                                             |

@@ -37,12 +37,6 @@ const REGIONS = [
     draw: (count: number) => `<${prefix}-settings-screen>${sections('settings-section', count)}</${prefix}-settings-screen>`,
   },
   {
-    element: 'access-explainer-page',
-    part: 'contents',
-    draw: (count: number) =>
-      `<${prefix}-access-explainer-page heading="Access" show-contents>${sections('access-explainer-section', count)}</${prefix}-access-explainer-page>`,
-  },
-  {
     element: 'in-page-navigation',
     part: 'host',
     draw: () => `<div style="display: flex"><${prefix}-in-page-navigation sticky></${prefix}-in-page-navigation>${TALL}</div>`,

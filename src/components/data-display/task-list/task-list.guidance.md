@@ -8,7 +8,7 @@
 
 - The tasks must be done in a fixed order and each has 1 or 2 fields: use `multi-step-form`.
 - The user fills 1 short form: use `form-page`.
-- The user tracks a request that someone else is reviewing: use `approval-flow`.
+- The user tracks a request that someone else is reviewing: use a `timeline` of its stages, as the example of an approval request does.
 - There are fewer than 5 tasks: use a single page with `form-field` groups.
 
 ## Content rules
@@ -35,7 +35,7 @@
 ## Related items
 
 - `multi-step-form`: the layout for a fixed order.
-- `approval-flow`: the layout after the user submits.
+- `timeline`: the stages of a request after the user submits.
 - `status`: the status words.
 - `breadcrumb`, `page-header-block`: page navigation.
 - `button`: the submit action.

@@ -12,7 +12,11 @@ const events = Array.from(
   { length: EVENTS },
   (_, index) => `<${TAG}-event heading="Event ${index}" time="Day ${index}">What happened</${TAG}-event>`,
 );
-const body = FORMS.map((form, index) => `<${TAG} id="form-${index}" ${form}>${events.join('')}</${TAG}>`).join('');
+// A horizontal line whose events have no time, such as the stages of a request.
+const untimed = [0, 1, 2]
+  .map((index) => `<${TAG}-event heading="Stage ${index}">A detail that takes more than one line in the column of its event</${TAG}-event>`)
+  .join('');
+const body = `${FORMS.map((form, index) => `<${TAG} id="form-${index}" ${form}>${events.join('')}</${TAG}>`).join('')}<${TAG} id="untimed" orientation="horizontal">${untimed}</${TAG}>`;
 
 /** On which side of the mark a part of an event is. */
 type Side = 'above' | 'below' | 'before' | 'after';
@@ -68,6 +72,18 @@ describe.each(ENGINE_NAMES)('the timeline in %s', (engine) => {
     expect(await sidesOf(page, 2)).toEqual(inTurns(below, below));
     expect(await sidesOf(page, 3)).toEqual(inTurns(below, above));
     expect(await isWider()).toBe(false);
+  });
+
+  it('puts the text of a horizontal line under the marks when the events have no time', async () => {
+    await page.setViewportSize({ width: 900, height: 700 });
+    const under = await page.locator('#untimed li').evaluateAll((items) =>
+      items.map((item) => {
+        const topOf = (part: string): number => item.querySelector(`[part="${part}"]`)?.getBoundingClientRect().top ?? 0;
+        const mark = item.querySelector('[part="marker"]')?.getBoundingClientRect().bottom ?? 0;
+        return topOf('title') >= mark - 1 && topOf('detail') >= mark - 1;
+      }),
+    );
+    expect(under).toEqual([true, true, true]);
   });
 
   it('goes on in a new row when the events of a horizontal line do not fit in one', async () => {
