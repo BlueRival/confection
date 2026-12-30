@@ -19,7 +19,7 @@
 5. Put a destructive item last, below a divider. It opens a `confirmation-dialog`.
 6. Keep an item that cannot be used now in its place and set `disabled`, so that people can learn where it is.
 7. `label` names what the commands act on: "Document".
-8. Headings, shortcuts and items that a person checks follow the rules of `dropdown-menu`.
+8. Each entry of `items` is a menu, and its `children` are the items. The guidance of `dropdown-menu` lists the fields of an item, and its rules for headings, shortcuts and items that a person checks hold here too.
 
 ## Accessibility
 

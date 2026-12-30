@@ -165,6 +165,7 @@ src/generated/
 .spec/
 .frameworks/
 .minify/
+.custom/
 .trial/
 trial-apps/*/design-system/
 trial-apps/*/packages/

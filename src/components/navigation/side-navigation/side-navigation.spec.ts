@@ -1,11 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './side-navigation.tsx';
+import '../dropdown-menu/dropdown-menu.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
 import { samples } from './side-navigation.samples.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { allInside, click, heardToggles, inside, press, textsOf } from '../../../../spec-support/user.ts';
+import { allInside, click, heard, heardToggles, inside, press, textsOf } from '../../../../spec-support/user.ts';
 import { present } from '../../../../spec-support/present.ts';
 
 describe('side-navigation', () => {
@@ -78,6 +79,43 @@ describe('how a person uses a side navigation', () => {
       ['#open', 'Orders'],
       ['#monthly', 'Reports'],
     ]);
+  });
+});
+
+describe('the entries of a side navigation', () => {
+  const ENTRIES = [
+    { label: 'Orders', href: '#orders', current: true, heading: 'Shop' },
+    { label: 'Forecast', href: '#forecast', disabled: true },
+    { label: 'Invite a person', value: 'invite', heading: 'Team', divider: true },
+    { label: 'Export', children: [{ label: 'Customers', value: 'export-customers' }] },
+    { label: 'Close the shop', warning: true, divider: true },
+  ];
+
+  it.each([
+    ['cf-side-navigation', '[part="link"]'],
+    ['cf-dropdown-menu', '[part="item"]'],
+  ])('are the same ones in %s: the links, the actions, the headings, the current page, and what a choice reports', async (tag, control) => {
+    const host = await mountElement(tag, { items: ENTRIES, open: true });
+    const chosen = heard(host, 'cf-select');
+    const named = (label: string): HTMLElement => present(allInside(host, control).find((one) => one.textContent.trim() === label));
+    expect(textsOf(host, '[part="heading"]')).toEqual(['Shop', 'Team']);
+    expect(textsOf(host, '[aria-current="page"]')).toEqual(['Orders']);
+    expect(textsOf(host, `a${control}`)).toEqual(['Orders']);
+    expect((await click(named('Forecast'))).defaultPrevented).toBe(true);
+    await click(named('Export'));
+    for (const label of ['Orders', 'Invite a person', 'Customers', 'Close the shop']) {
+      await click(named(label));
+    }
+    expect(chosen).toEqual([{ value: 'Orders' }, { value: 'invite' }, { value: 'export-customers' }, { value: 'Close the shop' }]);
+  });
+
+  it('opens and closes a group that leads to no page by its name', async () => {
+    const host = await mountElement('cf-side-navigation', { items: ENTRIES });
+    const name = present(allInside(host, '[part="link"]').find((one) => one.textContent.trim() === 'Export'));
+    await click(name);
+    const open = expanded(host);
+    await click(name);
+    expect([open, expanded(host)]).toEqual([['true'], ['false']]);
   });
 });
 

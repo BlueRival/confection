@@ -1,0 +1,27 @@
+{
+  "description": "A form for a question to the company. It asks for a name, an email address and the question, and says thank you when the question is sent.",
+  "settings": {
+    "heading": { "type": "text", "default": "Contact us", "description": "The words above the form." },
+    "topics": { "type": "list", "default": [], "description": "What a question can be about, as a list of `{ value, label }`. Without any, the form does not ask." }
+  },
+  "state": { "sent": false },
+  "slots": {
+    "": "Words between the heading and the fields.",
+    "thanks": "What stands in place of the form after it is sent."
+  },
+  "events": { "send": "When the visitor sends the form and every answer is fine. The detail holds the answers by name." },
+  "stopsEvents": true,
+  "samples": [
+    {
+      "name": "With topics",
+      "settings": {
+        "topics": [
+          { "value": "sales", "label": "Sales" },
+          { "value": "support", "label": "Support" }
+        ]
+      },
+      "html": "<p>We answer within one working day.</p><p slot=\"thanks\">Thank you. We have your question.</p>"
+    },
+    { "name": "With a heading of its own", "settings": { "heading": "Ask us anything" }, "html": "<p slot=\"thanks\">Thank you.</p>" }
+  ]
+}

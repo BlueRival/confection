@@ -1,2 +1,0 @@
-import{h as e}from"./p-Ba8qbIXm.js";const t=({size:t,heading:a,text:c,icon:r})=>e("cf-empty-state",{class:`cf-chart-empty cf-chart-empty--${t}`,compact:true,bordered:true,heading:a,headingLevel:3,iconName:r},c||null);export{t as C};
-//# sourceMappingURL=p-DoTKDZQl.js.map

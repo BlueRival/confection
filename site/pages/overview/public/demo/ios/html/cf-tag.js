@@ -1,2 +1,2 @@
-import{C as o,d as s}from"./p-CN3vPYYP.js";const t=o;const p=s;export{t as CfTag,p as defineCustomElement};
+import{C as o,d as s}from"./p-CommkuC4.js";const m=o;const t=s;export{m as CfTag,t as defineCustomElement};
 //# sourceMappingURL=cf-tag.js.map

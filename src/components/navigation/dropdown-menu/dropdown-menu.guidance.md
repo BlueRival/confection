@@ -9,7 +9,7 @@
 
 - There is 1 action, or 2 actions that fit on the screen: use `button` or `button-group`.
 - The user chooses a value for a form field: use `select`.
-- The items go to other pages as site navigation, and there is room to show them: use navigation links or `tabs`.
+- The items go to other pages, and there is room to show them: give the same list to `side-navigation` or `primary-navigation`.
 - The list is long, needs search, or holds more than 10 items: use a `combobox` or a dedicated page.
 - The content is not a list of actions, such as a form or a description: use `popover`.
 
@@ -27,6 +27,23 @@
 10. Use a submenu for choices of one kind, such as file formats, with at most 7 items. Name it so that the item and the choice read together: "Export as", then "PDF". A menu with a submenu does not scroll, so keep it to 10 items.
 11. Show a `shortcut` only when the page listens for those keys. The menu shows the text and does nothing with the keys.
 
+### The entries
+
+`items` is a list of entries, and it is the same list in `dropdown-menu`, `context-menu`, `menubar`, `side-navigation` and `primary-navigation`. So one list can stand at the side of a wide page and open from a button on a narrow one.
+
+| Field                         | What it does                                                                              |
+| ----------------------------- | ----------------------------------------------------------------------------------------- |
+| `label`                       | The words of the entry.                                                                   |
+| `href`                        | The address that it leads to. Without one, the entry is a button.                         |
+| `value`                       | What `cf-select` reports when a person chooses the entry. Without it, the label.          |
+| `icon`                        | An icon before the words.                                                                 |
+| `current`                     | Marks the page that is open now.                                                          |
+| `disabled`                    | Keeps the entry in its place, and lets nobody choose it.                                  |
+| `warning`                     | Marks an action that cannot be undone.                                                    |
+| `divider`, `heading`          | A line, and words, above the entry.                                                       |
+| `children`                    | The entries below this one: a submenu in a menu, and a group in a navigation.             |
+| `shortcut`, `type`, `checked` | Keys at the end of an entry, and an entry that a person checks. Only the menus draw them. |
+
 ## Accessibility
 
 - 1.4.1 Use of color: a warning item has a label that names the destructive result, and sits below a divider.
@@ -43,6 +60,7 @@
 
 - `button`: the trigger is a button.
 - `context-menu`: the menu that opens on a right click.
+- `side-navigation`: the same list of entries, which stays on the page.
 - `button-group`: related actions that stay visible.
 - `combo-button`: one action with other ways to do it in a menu.
 - `select`: the user chooses a value for a field.

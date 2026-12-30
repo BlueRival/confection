@@ -1,4 +1,5 @@
-// The spot check of the library built with minify and obfuscate (npm run test:minify). It makes its own small build. The limit on the step that builds
+// The tests that make a small build of their own with the command of the user (npm run test:minify): one with minify and obfuscate, and one with
+// components of an application. The limit on the step that builds
 // and loads the page only ends a step that hangs.
 import { defineConfig } from 'vitest/config';
 

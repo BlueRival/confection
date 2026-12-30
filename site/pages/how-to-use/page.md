@@ -751,6 +751,86 @@ npx confection build brand.json --out packages/design-system
 
 This one build updates every target. Reload the page to see the new color. The existing link gives every connected app the updated library without another npm install or a change to its code.
 
+## Make a component of your own {#own}
+
+You copy the contact form and its script from page to page. For an app in another framework, you rewrite both. Put the form in one folder and your usual build gives you one tag and one event for plain HTML and every supported framework.
+
+<h3 class="confection-step">Step 1. Define the contact form</h3>
+
+In the folder with `brand.json`, create `components/contact-us/`. Save the next three files in `contact-us/`.
+
+```javascript component.json
+{
+  "description": "A contact form for questions.",
+  "settings": {
+    "heading": { "type": "text", "default": "Contact us", "description": "Title above the fields." }
+  },
+  "state": { "sent": false },
+  "events": { "send": "The email address and question entered on the form." },
+  "stopsEvents": true,
+  "samples": [{ "name": "Support", "settings": { "heading": "Ask support" }, "html": "" }]
+}
+```
+
+<h3 class="confection-step">Step 2. Add the fields and handle Send</h3>
+
+```markup template.html
+<div class="cf-stack">
+  <h2 class="cf-section-heading">{heading}</h2>
+  <cf-form if="!sent" on-cf-submit="submit">
+    <form novalidate class="cf-stack">
+      <cf-text-input name="email" label="Email address" type="email" required></cf-text-input>
+      <cf-textarea name="question" label="Question" required></cf-textarea>
+      <cf-button type="submit">Send</cf-button>
+    </form>
+  </cf-form>
+  <p if="sent">Thank you.</p>
+</div>
+```
+
+With `stopsEvents` set to `true`, the form's `cf-submit` event stays inside the component. The handler passes the answers to the page.
+
+```javascript handlers.js
+export function submit({ event, values, send }) {
+  event.preventDefault();
+  send('send', event.detail.answers);
+  values.sent = true;
+}
+```
+
+<h3 class="confection-step">Step 3. Include the form in the build</h3>
+
+Insert this line after the opening `{` in `brand.json`.
+
+```javascript In brand.json
+  "components": ["./components"],
+```
+
+Run the build from the folder that holds `brand.json`.
+
+```shell Rebuild the library
+npx confection build brand.json --out packages/design-system
+```
+
+<h3 class="confection-step">Step 4. Use the form on a page</h3>
+
+Put this in the body of a plain HTML page that already loads the library with `loadConfection()`.
+
+```markup In the body of the page with the form
+<cf-contact-us id="contact"></cf-contact-us>
+<script>
+  document.getElementById('contact').addEventListener('cf-send', (event) => {
+    console.log(event.detail);
+  });
+</script>
+```
+
+Reload the page to see "Contact us" in your brand's colors and fonts. Fill in both fields and click Send. "Thank you." replaces the fields, and the browser console shows the email address and question.
+
+In the component library, the form's page shows the sample with the heading "Ask support".
+
+For named slots, repeated fields, styles and build checks, see the [full component reference](https://github.com/BlueRival/confection/blob/main/CUSTOM-COMPONENTS.md).
+
 ## Questions about the library folder {#questions}
 
 <h3 class="confection-step">Do I copy the output into my app?</h3>

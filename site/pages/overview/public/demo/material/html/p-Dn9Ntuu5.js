@@ -1,2 +1,0 @@
-import"./p-Ba8qbIXm.js";const t="data-cf-scroll-locked";let e=0;let n=null;const o=()=>{if(n!==null){return}n=new CSSStyleSheet;n.replaceSync(`html[${t}] { overflow: hidden; }`);document.adoptedStyleSheets=[...document.adoptedStyleSheets,n]};const l=()=>{if(e++!==0){return}o();document.documentElement.setAttribute(t,"")};const c=()=>{if(e<=0||--e!==0){return}document.documentElement.removeAttribute(t)};export{l,c as u};
-//# sourceMappingURL=p-Dn9Ntuu5.js.map

@@ -7,6 +7,7 @@ import type { Config } from './config/schema.ts';
 import { elementsSheet } from './builders/elements/elements-sheet.ts';
 import { readItemSheets } from './builders/elements/read-item-sheets.ts';
 import { classesOf } from './builders/describe/source-items.ts';
+import { CUSTOM_GROUP } from './custom/write-components.ts';
 import { readExamples, readSourceItems } from './builders/describe/read-source-items.ts';
 import { SOURCE_ITEMS_FILE } from './boundaries/library-description.ts';
 import type { SourceItems } from './boundaries/library-description.ts';
@@ -89,7 +90,8 @@ function prepareSource(at: Folders, names: Names, obfuscate: boolean): void {
   const copy = path.join(at.work, 'src');
   copySource(at.source, copy, {
     rename: (text) => (obfuscate ? hideNames(renamed(text, names)) : renamed(text, names)),
-    asIs: at.generated,
+    // The generated files and the custom components are written in the names of the config.
+    asIs: [at.generated, path.join(at.components, CUSTOM_GROUP)],
     isLeftOut: (file) => file === at.tagTypes || BESIDE_THE_SOURCE.some((end) => file.endsWith(end)),
   });
   fs.writeFileSync(at.sourceChoice, `${JSON.stringify({ srcDir: path.relative(at.root, copy), tsconfig: COPY_TSCONFIG })}\n`);
@@ -150,6 +152,7 @@ export async function buildLibrary(root: string, config: Config, references: str
     items: await readSourceItems(at.components, {
       prefix: config.prefix,
       rename: inNames,
+      asIs: CUSTOM_GROUP,
       tokens: tokenNames,
     }),
     examples: await readExamples(path.join(path.dirname(at.components), 'examples'), inNames),

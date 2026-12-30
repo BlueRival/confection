@@ -1,2 +1,2 @@
-import{C as o,d as s}from"./p-BmUv6Wy1.js";const t=o;const m=s;export{t as CfTooltip,m as defineCustomElement};
+import{C as s,d as o}from"./p-DwcilspI.js";const p=s;const t=o;export{p as CfTooltip,t as defineCustomElement};
 //# sourceMappingURL=cf-tooltip.js.map

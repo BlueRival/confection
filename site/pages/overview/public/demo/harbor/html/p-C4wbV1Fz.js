@@ -1,2 +1,0 @@
-import"./p-Ba8qbIXm.js";import{r as s}from"./p-C1PrEy0g.js";const t=(s,t,i)=>({role:s,"aria-label":t||undefined,tabindex:i?0:undefined});class i{boxOf;changed;size=s((()=>this.measure()));constructor(s,t){this.boxOf=s;this.changed=t}connect(){const s=this.boxOf();if(s){this.size.observe(s)}}disconnect(){this.size.disconnect()}measure(){const s=this.boxOf();this.changed(s!==undefined&&s.scrollWidth>s.clientWidth)}}export{i as S,t as s};
-//# sourceMappingURL=p-C4wbV1Fz.js.map

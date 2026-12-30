@@ -3,8 +3,8 @@
 import { z } from 'zod';
 import { color } from './color.ts';
 import { formats } from './formats.ts';
-import { choice, flag, pattern, text } from './kinds.ts';
-import { section, whenValid } from './structure.ts';
+import { choice, flag, pattern, reference, text } from './kinds.ts';
+import { list, section, whenValid } from './structure.ts';
 import { chart, shape, theme } from './theme.ts';
 import { type } from './type.ts';
 import { terms } from './words.ts';
@@ -23,6 +23,8 @@ const keys = {
   chart: chart.prefault({}),
   terms: terms.prefault({}),
   formats: formats.prefault({}),
+  // The folders that hold the components of the application itself, one folder for each component (builder/custom).
+  components: list(reference()).default([]),
   // Whether every compiled script comes with a source map, which shows the source of the library in the tools of a browser.
   sourceMaps: flag().default(true),
   // Whether the compiled scripts of the components and of the email module are written as short as they can be. Off, they can be read.

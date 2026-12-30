@@ -2,9 +2,9 @@
 import { Component, Element, Event, Prop, State, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
-import type { DropdownMenuEntry, DropdownMenuItem, MenuChoice } from '../../../shared/dropdown-menu/dropdown-menu.types';
+import type { Entry, EntryChoice } from '../../../shared/entry.types';
 import { choiceOf, itemsAfter } from '../../../shared/dropdown-menu/menu-choice';
-import { MENU_ITEMS, isLink, itemClasses, itemContent, itemRole, menuItems } from '../../../shared/dropdown-menu/menu-item';
+import { MENU_ITEMS, itemClasses, itemContent, itemRole, menuItems } from '../../../shared/dropdown-menu/menu-item';
 import { menuTyping, movedIndex, typesLetter } from '../../../shared/dropdown-menu/menu-keys';
 import type { MoveTarget } from '../../../shared/dropdown-menu/menu-keys';
 import { REST_MS, opensSubmenu, placeSubmenu, submenuItem } from '../../../shared/dropdown-menu/submenu';
@@ -12,14 +12,14 @@ import type { SubmenuPlace } from '../../../shared/dropdown-menu/submenu';
 import { placementWatch } from '../../../shared/placement-watch';
 import { pageRoomOf, putBeside, showOnPage } from '../../../shared/page-popup';
 import { placePopup } from '../../../shared/popup';
-import type { MenubarMenu } from './menubar.types';
+import { entryControl } from '../../../shared/entry-control';
 import { textOf } from '../../../shared/language/language';
 import { watchPresses } from '../../../shared/outside-press';
 import type { PressPath } from '../../../shared/outside-press';
 import { CfInteractive } from '../../../shared/interactive';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
-const DEFAULTS = { menus: [] as MenubarMenu[] };
+const DEFAULTS = { items: [] as Entry[] };
 const CLOSED = -1;
 const LISTS = '[role="menubar"], [role="menu"]';
 
@@ -34,8 +34,8 @@ interface Focused {
  * A row of menus that stays on the screen and holds the commands of an application, such as File, Edit and View. Follows the Menubar pattern of the WAI-ARIA
  * Authoring Practices.
  *
- * Each entry of `menus` is `{ label, items }`. Each of its items is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked,
- * items }`. An item with `items` opens a submenu. `divider: true` draws a line above the item.
+ * Each entry of `items` is one menu, `{ label, children }`. Each of its children is `{ label, value, icon, href, current, warning, disabled, divider, heading,
+ * shortcut, type, checked, children }`. An item with `children` opens a submenu. `divider: true` draws a line above the item.
  *
  * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
  * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
@@ -67,7 +67,7 @@ export class CfMenubar extends CfInteractive {
   /** The accessible name of the bar. Without it, the text `commands` of the language of the page: "Commands" in English. */
   @Prop() label?: string;
   /** The menus to show, as a list. */
-  @Prop({ mutable: true }) menus: MenubarMenu[] = [];
+  @Prop({ mutable: true }) items: Entry[] = [];
   /** The open menu and the item of it whose submenu is open, or -1 for none. */
   @State() _menu = CLOSED;
   @State() _item = CLOSED;
@@ -76,7 +76,7 @@ export class CfMenubar extends CfInteractive {
   @State() _side: SubmenuPlace['side'] = 'after';
   @State() _up = false;
   /** When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. */
-  @Event({ eventName: 'cf-select', bubbles: true, composed: true, cancelable: false }) cfSelect!: EventEmitter<MenuChoice>;
+  @Event({ eventName: 'cf-select', bubbles: true, composed: true, cancelable: false }) cfSelect!: EventEmitter<EntryChoice>;
 
   private readonly typing = menuTyping();
   private readonly placement = placementWatch(() => this.place());
@@ -211,7 +211,7 @@ export class CfMenubar extends CfInteractive {
 
   // Moves along the bar. An open menu closes, and the menu of the next name opens without taking the focus.
   private moveInBar(target: MoveTarget): void {
-    const next = movedIndex(target, this._tab, this.menus.length);
+    const next = movedIndex(target, this._tab, this.items.length);
     this._tab = next;
     this.show(this._menu === CLOSED ? CLOSED : next, CLOSED, `name-${next}`);
   }
@@ -225,12 +225,12 @@ export class CfMenubar extends CfInteractive {
   }
 
   private openFromBar(end: 'first' | 'last'): void {
-    const count = this.menus[this._tab]?.items.length ?? 0;
+    const count = this.items[this._tab]?.children?.length ?? 0;
     this.show(this._tab, CLOSED, `item-${this._tab}-${end === 'first' ? 0 : count - 1}`);
   }
 
   private goForward(at: Focused): void {
-    if (at.level === 'menu' && opensSubmenu(this.menus[this._menu]?.items[at.index])) {
+    if (at.level === 'menu' && opensSubmenu(this.items[this._menu]?.children?.[at.index])) {
       this.show(this._menu, at.index, `item-${this._menu}-${at.index}-0`);
     } else {
       this.moveInBar('next');
@@ -339,20 +339,20 @@ export class CfMenubar extends CfInteractive {
 
   // The pointer rests on an item: its submenu opens, and the submenu of another item closes. The focus leaves a submenu that closes.
   private rest(index: number): void {
-    const item = opensSubmenu(this.menus[this._menu]?.items[index]) ? index : CLOSED;
+    const item = opensSubmenu(this.items[this._menu]?.children?.[index]) ? index : CLOSED;
     if (this._menu === CLOSED || item === this._item) {
       return;
     }
     this.show(this._menu, item, this.focused()?.level === 'submenu' ? `item-${this._menu}-${this._item}` : null);
   }
 
-  private choose(event: Event, item: DropdownMenuEntry): void {
+  private choose(event: Event, item: Entry): void {
     if (item.disabled) {
       event.preventDefault();
       return;
     }
     if (item.type) {
-      this.menus = this.menus.map((menu) => ({ ...menu, items: itemsAfter(menu.items, item) }));
+      this.items = this.items.map((menu) => ({ ...menu, children: itemsAfter(menu.children ?? [], item) }));
     }
     this.cfSelect.emit(choiceOf(item));
     // A person may check several items, so a checkbox leaves the menu open.
@@ -361,8 +361,8 @@ export class CfMenubar extends CfInteractive {
     }
   }
 
-  private renderChoice(item: DropdownMenuEntry, id: string) {
-    const common = {
+  private renderChoice(item: Entry, id: string) {
+    const control = {
       id,
       part: 'item',
       ...itemRole(item),
@@ -370,18 +370,10 @@ export class CfMenubar extends CfInteractive {
       tabindex: '-1',
       onClick: (event: MouseEvent) => this.choose(event, item),
     };
-    return isLink(item) ? (
-      <a {...common} href={item.href}>
-        {itemContent(item)}
-      </a>
-    ) : (
-      <button {...common} type="button">
-        {itemContent(item)}
-      </button>
-    );
+    return entryControl(item, control, itemContent(item));
   }
 
-  private renderItem(item: DropdownMenuItem, menu: number, index: number) {
+  private renderItem(item: Entry, menu: number, index: number) {
     const id = `${menu}-${index}`;
     const enterItem = (event: PointerEvent): void => this.enterItem(event, index);
     if (!opensSubmenu(item)) {
@@ -402,7 +394,7 @@ export class CfMenubar extends CfInteractive {
     });
   }
 
-  private renderMenu({ label, items }: MenubarMenu, index: number) {
+  private renderMenu({ label, children = [] }: Entry, index: number) {
     const open = index === this._menu;
     const classes = { 'cf-menubar__menu': true, 'cf-menubar__menu--open': open };
     return (
@@ -413,7 +405,7 @@ export class CfMenubar extends CfInteractive {
           type="button"
           role="menuitem"
           class="cf-menubar__name"
-          tabindex={index === Math.min(this._tab, this.menus.length - 1) ? '0' : '-1'}
+          tabindex={index === Math.min(this._tab, this.items.length - 1) ? '0' : '-1'}
           aria-haspopup="menu"
           aria-expanded={open ? 'true' : 'false'}
           onClick={() => this.clickName(index)}
@@ -422,7 +414,7 @@ export class CfMenubar extends CfInteractive {
           {label}
         </button>
         <div part="menu" id={`menu-${index}`} class={classes} popover="manual" role="menu" aria-labelledby={`name-${index}`}>
-          {menuItems(items, (item, place) => this.renderItem(item, index, place))}
+          {menuItems(children, (item, place) => this.renderItem(item, index, place))}
         </div>
       </div>
     );
@@ -439,7 +431,7 @@ export class CfMenubar extends CfInteractive {
         onKeyDown={this.handleKeydown}
         onFocusout={this.handleFocusout}
       >
-        {this.menus.map((menu, index) => this.renderMenu(menu, index))}
+        {this.items.map((menu, index) => this.renderMenu(menu, index))}
       </div>
     );
   }

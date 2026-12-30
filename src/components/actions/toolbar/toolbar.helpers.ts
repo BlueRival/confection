@@ -1,5 +1,5 @@
 import type { ButtonChoice } from '../../../shared/setting-types';
-import type { DropdownMenuItem } from '../../../shared/dropdown-menu/dropdown-menu.types';
+import type { Entry } from '../../../shared/entry.types';
 import { isEnabled } from '../../../shared/focusable';
 
 const BUTTONS = 'button, a[href], cf-button';
@@ -83,7 +83,7 @@ const labelOf = (button: HTMLElement): string => {
   return (label || (button.textContent ?? '')).trim();
 };
 
-const stateOf = (button: HTMLElement): Pick<DropdownMenuItem, 'type' | 'checked'> => {
+const stateOf = (button: HTMLElement): Pick<Entry, 'type' | 'checked'> => {
   const choice: ButtonChoice | undefined = Reflect.get(button, 'choice');
   if (choice) {
     return { type: choice.selection === 'single' ? 'radio' : 'checkbox', checked: choice.chosen };
@@ -93,8 +93,8 @@ const stateOf = (button: HTMLElement): Pick<DropdownMenuItem, 'type' | 'checked'
 };
 
 /** The buttons of the bar as items of a menu, with a line where one part of the bar ends. The value is the place in the list. */
-export const menuItemsOf = (parts: ReadonlyArray<readonly HTMLElement[]>): DropdownMenuItem[] => {
-  const items: DropdownMenuItem[] = [];
+export const menuItemsOf = (parts: ReadonlyArray<readonly HTMLElement[]>): Entry[] => {
+  const items: Entry[] = [];
   for (const part of parts) {
     for (const [place, button] of part.entries()) {
       items.push({

@@ -1,2 +1,0 @@
-import"./p-Ba8qbIXm.js";const e=()=>{};const n=n=>typeof MutationObserver==="undefined"?{observe:e,disconnect:e,takeRecords:()=>[]}:new MutationObserver(n);const s=n=>typeof ResizeObserver==="undefined"?{observe:e,unobserve:e,disconnect:e}:new ResizeObserver(n);const r=(n,s)=>typeof IntersectionObserver==="undefined"?{observe:e,unobserve:e,disconnect:e}:new IntersectionObserver(n,s);export{r as i,n as m,s as r};
-//# sourceMappingURL=p-C1PrEy0g.js.map

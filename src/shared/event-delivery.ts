@@ -42,13 +42,29 @@ const PASSES = /-(click|key-down|key-up|focus|blur)$/;
 // root, and the page hears one event and not two. What the page puts between the tags of a component is no part of it.
 const speaksFor = (root: ShadowRoot, name: string): boolean => !PASSES.test(name) && Boolean(declared.get(root.host)?.has(name));
 
-const stops = (one: Node, name: string): boolean => (one instanceof ShadowRoot ? speaksFor(one, name) : Reflect.get(one, STOPS_EVENTS) === true);
+// The shadow roots that the component is drawn in: the one that holds it, the one that holds the host of that one, and so on. The way of an event also
+// leads through the shadow roots whose slots show the component, and those did not draw it.
+function drawnIn(host: Element): ReadonlySet<Node> {
+  const roots = new Set<Node>();
+  for (let root = host.getRootNode(); root instanceof ShadowRoot; root = root.host.getRootNode()) {
+    roots.add(root);
+  }
+  return roots;
+}
+
+const stopsEvents = (one: Node): boolean => Reflect.get(one, STOPS_EVENTS) === true;
+
+// The events of the parts that a component draws end inside it when it stops events, so it is heard with its own events alone. An event of what the page put
+// between its tags ends at the component itself, where the page can hear it.
+const stops = (one: Node, name: string, drawn: ReadonlySet<Node>): boolean =>
+  one instanceof ShadowRoot ? drawn.has(one) && (stopsEvents(one.host) || speaksFor(one, name)) : stopsEvents(one);
 
 /** Where an event of this component ends: at the first component around it that stops events or speaks for it, or at the outermost one. */
 export function endOf(host: Element, name: string): Node {
+  const drawn = drawnIn(host);
   let end: Node = host;
   for (let at = above(host); at !== null; at = above(at)) {
-    if (stops(at, name)) {
+    if (stops(at, name, drawn)) {
       return at;
     }
     if (isComponent(at)) {

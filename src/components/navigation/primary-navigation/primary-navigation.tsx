@@ -8,14 +8,16 @@ import { placementWatch } from '../../../shared/placement-watch';
 import { followAnchor, pageRoomOf, putBeside } from '../../../shared/page-popup';
 import { placePopup } from '../../../shared/popup';
 import { entriesThatFit, holdsCurrent, isGroup } from './primary-navigation.helpers';
-import type { PrimaryNavigationItem, PrimaryNavigationLink } from './primary-navigation.types';
+import { choiceOf } from '../../../shared/dropdown-menu/menu-choice';
+import { entryControl } from '../../../shared/entry-control';
+import type { Entry, EntryChoice } from '../../../shared/entry.types';
 import { textOf } from '../../../shared/language/language';
 import { watchPresses } from '../../../shared/outside-press';
 import type { PressPath } from '../../../shared/outside-press';
 import { CfInteractive } from '../../../shared/interactive';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
-const DEFAULTS = { items: [] as PrimaryNavigationItem[] };
+const DEFAULTS = { items: [] as Entry[] };
 
 // In the row the panel floats over the page. In the vertical list it is part of the list. The CSS decides which.
 const floats = (panel: HTMLElement): boolean => getComputedStyle(panel).position === 'absolute';
@@ -60,7 +62,7 @@ export class CfPrimaryNavigation extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The entries to show, as a list. An entry with `children` is a group that opens a panel of links. */
-  @Prop({ mutable: true }) items: PrimaryNavigationItem[] = [];
+  @Prop({ mutable: true }) items: Entry[] = [];
   /** The accessible name of the navigation. Without it, the text `primary` of the language of the page: "Primary" in English. */
   @Prop() label?: string;
   /** The look of the navigation: default or on-brand. */
@@ -80,6 +82,8 @@ export class CfPrimaryNavigation extends CfInteractive {
   @Event({ eventName: 'cf-open', bubbles: true, composed: true, cancelable: false }) cfOpen!: EventEmitter<void>;
   /** When the list behind the menu button closes. */
   @Event({ eventName: 'cf-close', bubbles: true, composed: true, cancelable: false }) cfClose!: EventEmitter<void>;
+  /** When the user chooses an entry. `detail.value` is its `value`, or its `label` when it has no value. */
+  @Event({ eventName: 'cf-select', bubbles: true, composed: true, cancelable: false }) cfSelect!: EventEmitter<EntryChoice>;
   /** The place of the open group in the list, or null. One group is open at a time. The group of the entries that do not fit comes after the last entry. */
   @State() openGroup: number | null = null;
   /** How many entries the row shows, or null before the first measure, when it shows all of them. */
@@ -90,7 +94,7 @@ export class CfPrimaryNavigation extends CfInteractive {
   private placed: number | null = null;
   private stopPanel?: () => void;
   private focusMoved = false;
-  private watched: readonly PrimaryNavigationItem[] | null = null;
+  private watched: readonly Entry[] | null = null;
   private readonly sizes = placementWatch(() => this.fit());
 
   connectedCallback(): void {
@@ -286,21 +290,25 @@ export class CfPrimaryNavigation extends CfInteractive {
     };
   }
 
-  private renderLink(item: PrimaryNavigationLink, child = false) {
-    return (
-      <a
-        part="link"
-        class={{ 'cf-primary-navigation__link': true, 'cf-primary-navigation__link--child': child }}
-        href={item.href}
-        aria-current={item.current ? 'page' : undefined}
-        onClick={this.handleChosen}
-      >
-        {item.label}
-      </a>
-    );
+  private readonly choose = (event: Event, item: Entry): void => {
+    if (item.disabled) {
+      event.preventDefault();
+      return;
+    }
+    this.cfSelect.emit(choiceOf(item));
+    this.handleChosen();
+  };
+
+  private renderLink(item: Entry, child = false) {
+    const control = {
+      part: 'link',
+      class: { 'cf-primary-navigation__link': true, 'cf-primary-navigation__link--child': child },
+      onClick: (event: MouseEvent) => this.choose(event, item),
+    };
+    return entryControl(item, control, [item.icon ? <Icon name={item.icon} class="cf-primary-navigation__icon" /> : null, <span>{item.label}</span>]);
   }
 
-  private renderGroup(label: string, index: number, held: readonly PrimaryNavigationItem[]) {
+  private renderGroup(label: string, index: number, held: readonly Entry[]) {
     const open = this.openGroup === index;
     const button = {
       'cf-primary-navigation__link': true,
@@ -334,7 +342,7 @@ export class CfPrimaryNavigation extends CfInteractive {
   }
 
   // One entry of a panel. A group that left the row is its name with its links below it.
-  private renderHeld(item: PrimaryNavigationItem, place: number) {
+  private renderHeld(item: Entry, place: number) {
     if (!isGroup(item)) {
       return <li>{this.renderLink(item, true)}</li>;
     }
@@ -344,7 +352,7 @@ export class CfPrimaryNavigation extends CfInteractive {
           {item.label}
         </span>
         <ul class="cf-primary-navigation__links" aria-labelledby={`heading-${place}`}>
-          {item.children.map((child) => (
+          {(item.children ?? []).map((child) => (
             <li>{this.renderLink(child, true)}</li>
           ))}
         </ul>
@@ -389,7 +397,11 @@ export class CfPrimaryNavigation extends CfInteractive {
         {this.folds() ? this.renderToggle() : null}
         <ul part="list" id="list" class="cf-primary-navigation__list">
           {this.items.map((item, index) =>
-            isGroup(item) ? this.renderGroup(item.label, index, item.children) : <li class={this.entryClass(index)}>{this.renderLink(item)}</li>,
+            isGroup(item) ? (
+              this.renderGroup(item.label, index, item.children ?? [])
+            ) : (
+              <li class={this.entryClass(index)}>{this.renderLink(item)}</li>
+            ),
           )}
           {this.overflow === 'more' &&
             this.renderGroup(this.moreLabel ?? textOf(this.host, 'more'), this.items.length, this.items.slice(this._fitting ?? this.items.length))}
