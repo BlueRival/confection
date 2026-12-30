@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (236)
+## Components and layouts (231)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -96,7 +96,6 @@ each spec file.
 | canvases/diagram-canvas                      | [elements/components/canvases/diagram-canvas.md](elements/components/canvases/diagram-canvas.md)                                           |
 | canvases/document-canvas                     | [elements/components/canvases/document-canvas.md](elements/components/canvases/document-canvas.md)                                         |
 | cards/card                                   | [elements/components/cards/card.md](elements/components/cards/card.md)                                                                     |
-| cards/metric-card                            | [elements/components/cards/metric-card.md](elements/components/cards/metric-card.md)                                                       |
 | content/block-quote                          | [elements/components/content/block-quote.md](elements/components/content/block-quote.md)                                                   |
 | content/citation-reference                   | [elements/components/content/citation-reference.md](elements/components/content/citation-reference.md)                                     |
 | content/code-block                           | [elements/components/content/code-block.md](elements/components/content/code-block.md)                                                     |
@@ -128,7 +127,6 @@ each spec file.
 | data-display/drill-down                      | [elements/components/data-display/drill-down.md](elements/components/data-display/drill-down.md)                                           |
 | data-display/legend                          | [elements/components/data-display/legend.md](elements/components/data-display/legend.md)                                                   |
 | data-display/marker                          | [elements/components/data-display/marker.md](elements/components/data-display/marker.md)                                                   |
-| data-display/meter-bar                       | [elements/components/data-display/meter-bar.md](elements/components/data-display/meter-bar.md)                                             |
 | data-display/metric-strip                    | [elements/components/data-display/metric-strip.md](elements/components/data-display/metric-strip.md)                                       |
 | data-display/ranked-bar-list                 | [elements/components/data-display/ranked-bar-list.md](elements/components/data-display/ranked-bar-list.md)                                 |
 | data-display/stat-block                      | [elements/components/data-display/stat-block.md](elements/components/data-display/stat-block.md)                                           |
@@ -155,7 +153,7 @@ each spec file.
 | data-visualization/histogram                 | [elements/components/data-visualization/histogram.md](elements/components/data-visualization/histogram.md)                                 |
 | data-visualization/line-chart                | [elements/components/data-visualization/line-chart.md](elements/components/data-visualization/line-chart.md)                               |
 | data-visualization/matrix-grid               | [elements/components/data-visualization/matrix-grid.md](elements/components/data-visualization/matrix-grid.md)                             |
-| data-visualization/meter-and-progress-chart  | [elements/components/data-visualization/meter-and-progress-chart.md](elements/components/data-visualization/meter-and-progress-chart.md)   |
+| data-visualization/progress-chart            | [elements/components/data-visualization/progress-chart.md](elements/components/data-visualization/progress-chart.md)                       |
 | data-visualization/mini-bars                 | [elements/components/data-visualization/mini-bars.md](elements/components/data-visualization/mini-bars.md)                                 |
 | data-visualization/pie-chart                 | [elements/components/data-visualization/pie-chart.md](elements/components/data-visualization/pie-chart.md)                                 |
 | data-visualization/proportion-bar            | [elements/components/data-visualization/proportion-bar.md](elements/components/data-visualization/proportion-bar.md)                       |
@@ -198,7 +196,6 @@ each spec file.
 | inputs/combobox                              | [elements/components/inputs/combobox.md](elements/components/inputs/combobox.md)                                                           |
 | inputs/date-picker                           | [elements/components/inputs/date-picker.md](elements/components/inputs/date-picker.md)                                                     |
 | inputs/date-range-picker                     | [elements/components/inputs/date-range-picker.md](elements/components/inputs/date-range-picker.md)                                         |
-| inputs/date-time-picker                      | [elements/components/inputs/date-time-picker.md](elements/components/inputs/date-time-picker.md)                                           |
 | inputs/fieldset                              | [elements/components/inputs/fieldset.md](elements/components/inputs/fieldset.md)                                                           |
 | inputs/file-upload                           | [elements/components/inputs/file-upload.md](elements/components/inputs/file-upload.md)                                                     |
 | inputs/filter-bar                            | [elements/components/inputs/filter-bar.md](elements/components/inputs/filter-bar.md)                                                       |
@@ -219,7 +216,6 @@ each spec file.
 | inputs/text-input                            | [elements/components/inputs/text-input.md](elements/components/inputs/text-input.md)                                                       |
 | inputs/textarea                              | [elements/components/inputs/textarea.md](elements/components/inputs/textarea.md)                                                           |
 | inputs/time-picker                           | [elements/components/inputs/time-picker.md](elements/components/inputs/time-picker.md)                                                     |
-| inputs/time-range-picker                     | [elements/components/inputs/time-range-picker.md](elements/components/inputs/time-range-picker.md)                                         |
 | inputs/transfer-list                         | [elements/components/inputs/transfer-list.md](elements/components/inputs/transfer-list.md)                                                 |
 | layout-primitives/aspect-ratio               | [elements/components/layout-primitives/aspect-ratio.md](elements/components/layout-primitives/aspect-ratio.md)                             |
 | layout-primitives/band                       | [elements/components/layout-primitives/band.md](elements/components/layout-primitives/band.md)                                             |
@@ -263,7 +259,6 @@ each spec file.
 | screen/app-shell                             | [elements/components/screen/app-shell.md](elements/components/screen/app-shell.md)                                                         |
 | screen/list-and-detail                       | [elements/components/screen/list-and-detail.md](elements/components/screen/list-and-detail.md)                                             |
 | screen/split-panel-screen                    | [elements/components/screen/split-panel-screen.md](elements/components/screen/split-panel-screen.md)                                       |
-| slides/big-number-block                      | [elements/components/slides/big-number-block.md](elements/components/slides/big-number-block.md)                                           |
 | slides/slide-footer                          | [elements/components/slides/slide-footer.md](elements/components/slides/slide-footer.md)                                                   |
 | slides/slide-frame                           | [elements/components/slides/slide-frame.md](elements/components/slides/slide-frame.md)                                                     |
 | status/badge                                 | [elements/components/status/badge.md](elements/components/status/badge.md)                                                                 |

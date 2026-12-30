@@ -393,11 +393,12 @@ problem continues, contact the records team.`},parameters:{confection:{tag:`cf-e
       "tag": "cf-loading-overlay"
     }
   }
-}`,...O.parameters?.docs?.source}}}})))()}var ce=e({Sample1:()=>M,Sample2:()=>N,Sample3:()=>P,__namedExportsOrder:()=>F,default:()=>j}),j,M,N,P,F;function I(){return(I=t((()=>{c(),j={render:m,id:`components-feedback-progress-bar`,title:`Components/Feedback/Progress bar: cf-progress-bar`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},label:{control:`text`,name:`label`,description:`The text that names the task.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},max:{control:`number`,name:`max`,description:`The highest value.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`100`}}},min:{control:`number`,name:`min`,description:`The lowest value.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`0`}}},size:{control:`select`,options:[`sm`,`md`],name:`size`,description:`The height of the bar: sm or md.`,table:{category:`Settings`,type:{summary:`'sm' | 'md'`},defaultValue:{summary:`"md"`}}},value:{control:`number`,name:`value`,description:"How much is done, between `min` and `max`. Leave it out when the amount is not known.",table:{category:`Settings`,type:{summary:`number | null`}}},valueText:{control:`text`,name:`valueText`,description:`The text shown beside the label. When empty, a determinate bar shows its percentage.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},variant:{control:`select`,options:[`default`,`success`,`error`],name:`variant`,description:`The kind of bar: default, success, or error.`,table:{category:`Settings`,type:{summary:`'default' | 'success' | 'error'`},defaultValue:{summary:`"default"`}}}},parameters:{layout:`fullscreen`,docs:{description:{component:"A bar that shows how much of a task is done. Leave `value` out when the amount is not known.\n\n`<cf-progress-bar>`"},story:{inline:!1,height:`320px`}},confection:{title:`Progress bar`,guidance:`## When to use
+}`,...O.parameters?.docs?.source}}}})))()}var ce=e({Sample1:()=>M,Sample2:()=>N,Sample3:()=>P,__namedExportsOrder:()=>F,default:()=>j}),j,M,N,P,F;function I(){return(I=t((()=>{c(),j={render:m,id:`components-feedback-progress-bar`,title:`Components/Feedback/Progress bar: cf-progress-bar`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},label:{control:`text`,name:`label`,description:`The text that names the task.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},max:{control:`number`,name:`max`,description:`The highest value.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`100`}}},measure:{control:`boolean`,name:`measure`,description:`The bar measures an amount against a limit, such as storage used. It is no task that advances, so a screen reader hears a meter.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},min:{control:`number`,name:`min`,description:`The lowest value.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`0`}}},size:{control:`select`,options:[`sm`,`md`],name:`size`,description:`The height of the bar: sm or md.`,table:{category:`Settings`,type:{summary:`'sm' | 'md'`},defaultValue:{summary:`"md"`}}},status:{control:`text`,name:`status`,description:`A line under the bar that names the state, such as "Close to the limit".`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},value:{control:`number`,name:`value`,description:"How much is done, between `min` and `max`. Leave it out when the amount is not known.",table:{category:`Settings`,type:{summary:`number | null`}}},valueText:{control:`text`,name:`valueText`,description:`The text shown beside the label, such as "7 of 14 workloads" or "42 GB of 100 GB". When empty, a determinate bar shows its percentage.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},variant:{control:`select`,options:[`default`,`success`,`warning`,`error`],name:`variant`,description:`The kind of bar: default, success, warning, or error.`,table:{category:`Settings`,type:{summary:`'default' | 'success' | 'warning' | 'error'`},defaultValue:{summary:`"default"`}}}},parameters:{layout:`fullscreen`,docs:{description:{component:"A bar that shows how much of a task is done, or, with `measure`, how much of a limit is used. Leave `value` out when the amount of a task is not known. The page sets the look from its own thresholds, and `status` names the state in words under the bar.\n\n`<cf-progress-bar>`"},story:{inline:!1,height:`320px`}},confection:{title:`Progress bar`,guidance:`## When to use
 
 - Show a task with a known number of steps, such as "Creating 4 of 6 resources".
 - Show a percentage for an upload, an export, or a backup.
 - Show that work is running when the length is not known, such as a permissions check.
+- Show an amount used against its limit, such as budget, quota, storage, or capacity: set \`measure\`.
 
 ## When not to use
 
@@ -405,7 +406,10 @@ problem continues, contact the records team.`},parameters:{confection:{tag:`cf-e
 - The wait is under 1 second: show nothing.
 - The wait is inside one button: use the loading state of [\`button\`](?path=/docs/components-actions-button--docs).
 - The indicator sits in a small space with no label: use [\`spinner\`](?path=/docs/components-feedback-spinner--docs).
-- The page needs a gauge of a limit, such as budget used: use \`meter\` or [\`metric-card\`](?path=/docs/components-cards-metric-card--docs).
+- A share of a whole across several parts: use [\`proportion-bar\`](?path=/docs/components-data-visualization-proportion-bar--docs).
+- Items compared with each other: use [\`ranked-bar-list\`](?path=/docs/components-data-display-ranked-bar-list--docs).
+- Several measures in rows, each with a target: use [\`progress-chart\`](?path=/docs/components-data-visualization-progress-chart--docs).
+- A value with no limit: use [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs).
 
 ## Content rules
 
@@ -414,46 +418,37 @@ problem continues, contact the records team.`},parameters:{confection:{tag:`cf-e
 3. Do not write "Loading" or "Please wait". Name what is loading.
 4. For a failed task, state the point of failure in the value text: "Failed at 62%".
 5. Use sentence case and no final period.
+6. For a measure, the label names what is measured: "Monthly budget", "Storage used". The value text states the used amount and the limit: "$412K of $500K".
+7. The status names the state and the threshold: "Over 80 percent of budget". It does not say "Warning" alone.
+8. Use the same thresholds for the same measure in every product. The page sets \`variant\` from them.
 
 ## Accessibility
 
 - 1.4.11 Non-text contrast: the fill meets 3:1 against the track in both modes.
-- 1.4.1 Use of color: success and error add a check or cross icon with an accessible name ("Complete", "Failed"), and the value text states the result.
+- 1.4.1 Use of color: for a task, success and error add a check or cross icon with an accessible name ("Complete", "Failed"), and the value text states the result. For a measure, a warning and an error have a shape and words in [\`status\`](?path=/docs/components-status-status--docs).
 - 1.4.3 Contrast (minimum): the label and value text meet 4.5:1.
 - 2.2.2 Pause, stop, hide: the indeterminate motion is part of an activity in progress. Under reduced motion it stops.
-- 4.1.2 Name, role, value: role \`progressbar\`, an accessible name from the label, and the current value or no value.
-- ARIA pattern: no APG pattern. WAI-ARIA defines the \`progressbar\` role.
+- 4.1.2 Name, role, value: role \`progressbar\`, an accessible name from the label, and the current value or no value. With \`measure\` the role is \`meter\`, because the amount does not advance toward an end.
+- In forced colors mode the track has an outline and the fill uses the highlight color.
+- ARIA pattern: no APG pattern for progress; the APG meter pattern for a measure.
 
 ## Related items
 
 - [\`spinner\`](?path=/docs/components-feedback-spinner--docs): progress with no label, in a small space.
 - [\`stepper\`](?path=/docs/components-navigation-stepper--docs): progress through the steps of a form.
 - [\`status\`](?path=/docs/components-status-status--docs): the state of one item in a list.
-- [\`toast\`](?path=/docs/components-feedback-toast--docs): announces that a task finished.`,components:{"cf-progress-bar":{attributes:{label:`label`,max:`max`,min:`min`,size:`size`,value:`value`,valueText:`value-text`,variant:`variant`},defaults:{label:``,max:100,min:0,size:`md`,valueText:``,variant:`default`}}},events:[]}}},M={name:`Half done`,args:{label:`Migration progress`,max:100,min:0,size:`md`,valueText:`7 of 14 workloads`,variant:`default`,value:50,innerHTML:``},parameters:{confection:{tag:`cf-progress-bar`}}},N={name:`Small, complete, success`,args:{label:`Upload complete`,max:100,min:0,size:`sm`,valueText:``,variant:`success`,value:100,innerHTML:``},parameters:{confection:{tag:`cf-progress-bar`}}},P={name:`Unknown length, error look`,args:{label:`Waiting for the export`,max:100,min:0,size:`md`,valueText:``,variant:`error`,innerHTML:``},parameters:{confection:{tag:`cf-progress-bar`}}},F=[`Sample1`,`Sample2`,`Sample3`],M.parameters={...M.parameters,docs:{...M.parameters?.docs,source:{originalSource:`{
-  "name": "Half done",
+- [\`toast\`](?path=/docs/components-feedback-toast--docs): announces that a task finished.
+- [\`progress-chart\`](?path=/docs/components-data-visualization-progress-chart--docs): several measures in rows, each with a target.
+- [\`ranked-bar-list\`](?path=/docs/components-data-display-ranked-bar-list--docs): bars that compare items.`,components:{"cf-progress-bar":{attributes:{label:`label`,max:`max`,measure:`measure`,min:`min`,size:`size`,status:`status`,value:`value`,valueText:`value-text`,variant:`variant`},defaults:{label:``,max:100,measure:!1,min:0,size:`md`,status:``,valueText:``,variant:`default`}}},events:[]}}},M={name:`A task that is complete, small`,args:{label:`Migration`,max:100,measure:!1,min:0,size:`sm`,status:``,valueText:`14 of 14 workloads`,variant:`success`,value:100,innerHTML:``},parameters:{confection:{tag:`cf-progress-bar`}}},N={name:`Unknown length, error look`,args:{label:`Waiting for the export`,max:100,measure:!1,min:0,size:`md`,status:``,valueText:``,variant:`error`,innerHTML:``},parameters:{confection:{tag:`cf-progress-bar`}}},P={name:`A measure of a limit, close to it`,args:{label:`Monthly budget`,max:100,measure:!0,min:0,size:`md`,status:`Close to the limit`,valueText:`$8,400 of $10,000`,variant:`warning`,value:84,innerHTML:``},parameters:{confection:{tag:`cf-progress-bar`}}},F=[`Sample1`,`Sample2`,`Sample3`],M.parameters={...M.parameters,docs:{...M.parameters?.docs,source:{originalSource:`{
+  "name": "A task that is complete, small",
   "args": {
-    "label": "Migration progress",
+    "label": "Migration",
     "max": 100,
-    "min": 0,
-    "size": "md",
-    "valueText": "7 of 14 workloads",
-    "variant": "default",
-    "value": 50,
-    "innerHTML": ""
-  },
-  "parameters": {
-    "confection": {
-      "tag": "cf-progress-bar"
-    }
-  }
-}`,...M.parameters?.docs?.source}}},N.parameters={...N.parameters,docs:{...N.parameters?.docs,source:{originalSource:`{
-  "name": "Small, complete, success",
-  "args": {
-    "label": "Upload complete",
-    "max": 100,
+    "measure": false,
     "min": 0,
     "size": "sm",
-    "valueText": "",
+    "status": "",
+    "valueText": "14 of 14 workloads",
     "variant": "success",
     "value": 100,
     "innerHTML": ""
@@ -463,15 +458,36 @@ problem continues, contact the records team.`},parameters:{confection:{tag:`cf-e
       "tag": "cf-progress-bar"
     }
   }
-}`,...N.parameters?.docs?.source}}},P.parameters={...P.parameters,docs:{...P.parameters?.docs,source:{originalSource:`{
+}`,...M.parameters?.docs?.source}}},N.parameters={...N.parameters,docs:{...N.parameters?.docs,source:{originalSource:`{
   "name": "Unknown length, error look",
   "args": {
     "label": "Waiting for the export",
     "max": 100,
+    "measure": false,
     "min": 0,
     "size": "md",
+    "status": "",
     "valueText": "",
     "variant": "error",
+    "innerHTML": ""
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-progress-bar"
+    }
+  }
+}`,...N.parameters?.docs?.source}}},P.parameters={...P.parameters,docs:{...P.parameters?.docs,source:{originalSource:`{
+  "name": "A measure of a limit, close to it",
+  "args": {
+    "label": "Monthly budget",
+    "max": 100,
+    "measure": true,
+    "min": 0,
+    "size": "md",
+    "status": "Close to the limit",
+    "valueText": "$8,400 of $10,000",
+    "variant": "warning",
+    "value": 84,
     "innerHTML": ""
   },
   "parameters": {

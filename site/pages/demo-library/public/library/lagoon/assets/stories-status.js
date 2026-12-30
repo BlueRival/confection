@@ -88,7 +88,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - A health state: use [\`status\`](?path=/docs/components-status-status--docs).
 - A severity level: use [\`status\`](?path=/docs/components-status-status--docs) with a tone.
-- A progress value: use [\`meter-bar\`](?path=/docs/components-data-display-meter-bar--docs).
+- A progress value: use [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs).
 
 ## Content rules
 
@@ -106,7 +106,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- [\`meter-bar\`](?path=/docs/components-data-display-meter-bar--docs): a value against a limit.
+- [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs): a value against a limit, with \`measure\`.
 - [\`status\`](?path=/docs/components-status-status--docs): the state of a service or a request.
 - [\`status\`](?path=/docs/components-status-status--docs): a state or a severity level in a word.`,components:{"cf-confidence-indicator":{attributes:{detail:`detail`,level:`level`},defaults:{detail:``,level:`medium`}}},events:[]}}},p={name:`High`,args:{detail:`24 months of billing data`,level:`high`,innerHTML:``},parameters:{confection:{tag:`cf-confidence-indicator`}}},m={name:`Medium`,args:{detail:`9 months of billing data`,level:`medium`,innerHTML:``},parameters:{confection:{tag:`cf-confidence-indicator`}}},h={name:`Low, with no detail`,args:{detail:``,level:`low`,innerHTML:``},parameters:{confection:{tag:`cf-confidence-indicator`}}},g=[`Sample1`,`Sample2`,`Sample3`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
   "name": "High",

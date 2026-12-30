@@ -3,7 +3,7 @@ import { fn } from '@ember/helper';
 import { renderComponent } from '@ember/renderer';
 import { trackedObject } from '@ember/reactive/collections';
 import {
-  CfAppShell, CfBarChart, CfButton, CfCallout, CfCard, CfCheckbox, CfDataTable, CfMetricCard, CfModalDialog, CfPrimaryNavigation, CfSelect, CfTextInput,
+  CfAppShell, CfBarChart, CfButton, CfCallout, CfCard, CfCheckbox, CfDataTable, CfStatBlock, CfModalDialog, CfPrimaryNavigation, CfSelect, CfTextInput,
 } from 'design-system/ember';
 import { defineCallout } from 'design-system';
 import 'design-system/styles.css';
@@ -41,9 +41,9 @@ const App = <template>
       <p class="cf-lead-paragraph">A trial app in Ember. Its components are from a library that one command built from brand.json.</p>
     </div>
     <div class="cf-grid cf-grid--cols-3">
-      <CfMetricCard @label="Spend this month" @value="$229,580" @delta="6.3%" @direction="increase" @sentiment="negative" @context="compared with September" />
-      <CfMetricCard @label="Savings found" @value="$18,200" @delta="$4,100" @direction="increase" @sentiment="positive" @context="compared with September" />
-      <CfMetricCard @label="Teams over budget" @value="1" @delta="2" @direction="decrease" @sentiment="positive" @context="compared with September" />
+      <CfCard><CfStatBlock @label="Spend this month" @value="$229,580" @delta="6.3%" @direction="increase" @sentiment="negative" @context="compared with September" /></CfCard>
+      <CfCard><CfStatBlock @label="Savings found" @value="$18,200" @delta="$4,100" @direction="increase" @sentiment="positive" @context="compared with September" /></CfCard>
+      <CfCard><CfStatBlock @label="Teams over budget" @value="1" @delta="2" @direction="decrease" @sentiment="positive" @context="compared with September" /></CfCard>
     </div>
     <div class="cf-grid cf-grid--cols-2">
       <CfBarChart @label="Spend by team" @format="currency" @data={{SPEND}} @references={{BUDGET}} @categoryLabel="Team" @valueLabel="Spend" @summary="Billing is the only team over the $60,000 monthly budget." />

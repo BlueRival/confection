@@ -1,48 +1,86 @@
 // The stat block markup. `cf-stat-block` draws it, and so does `cf-metric-strip` for each entry of its `items`.
 import { h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
+import { Icon } from '../icon/icon';
 import type { StatBlockData } from './stat-block.types';
 
 const HIDDEN: Record<string, string> = { increase: 'Increase of ', decrease: 'Decrease of ', none: 'No change, ' };
 
-// With an `href`, the label is a link that covers the whole stat block, as in a drill-down. With `cover` false, the
-// block that holds the stat block is the one that the link covers.
-export function statBlockTemplate(data: StatBlockData, cover = true): VNode {
-  const {
-    label = '',
-    value = '',
-    unit = '',
-    size = 'medium',
-    centered = false,
-    direction = 'none',
-    sentiment = 'neutral',
-    delta = '',
-    context = '',
-    href = '',
-  } = data;
+// What the block that draws the stat block adds: whether the link of the label covers this block, and whether a chart
+// was put in the `chart` slot.
+export interface StatBlockFrame {
+  readonly cover?: boolean;
+  readonly hasChart?: boolean;
+}
+
+// With an `href` and no link text, the label is a link that covers the whole stat block, as in a drill-down.
+function renderLabel({ label = '', href = '', linkText = '' }: StatBlockData): VNode {
+  return (
+    <p part="label" class="cf-stat-block__label">
+      {href && !linkText ? (
+        <a part="link" class="cf-drill-down__link" href={href}>
+          {label}
+        </a>
+      ) : (
+        label
+      )}
+    </p>
+  );
+}
+
+function renderChange({ direction = 'none', sentiment = 'neutral', delta = '', context = '' }: StatBlockData): VNode | null {
+  if (!(delta || context)) {
+    return null;
+  }
   const kind = HIDDEN[direction] ? direction : 'none';
   const classes = {
-    'cf-stat-block': true,
-    'cf-stat-block--large': size === 'large',
-    'cf-stat-block--centered': centered,
-    'cf-drill-down__item': Boolean(href) && cover,
-  };
-  const deltaClasses = {
     'cf-stat-block__delta': true,
     [`cf-stat-block__delta--${kind}`]: true,
     [`cf-stat-block__delta--${sentiment}`]: sentiment === 'positive' || sentiment === 'negative',
   };
   return (
+    <p part="footer" class="cf-stat-block__footer">
+      {delta ? (
+        <span part="delta" class={classes}>
+          <span class="cf-visually-hidden-text">{HIDDEN[kind]}</span>
+          {delta}
+        </span>
+      ) : null}
+      {context ? (
+        <span part="context" class="cf-stat-block__context">
+          {context}
+        </span>
+      ) : null}
+    </p>
+  );
+}
+
+// With link text, the link is a line of its own under the figure, and the rest of the block is plain text.
+function renderMore({ href = '', linkText = '' }: StatBlockData): VNode | null {
+  if (!linkText) {
+    return null;
+  }
+  return (
+    <a part="link" class="cf-stat-block__more" href={href || undefined}>
+      {linkText}
+      <Icon name="arrow-right" class="cf-stat-block__more-icon" />
+    </a>
+  );
+}
+
+export function statBlockTemplate(data: StatBlockData, frame: StatBlockFrame = {}): VNode {
+  const { value = '', unit = '', size = 'medium', centered = false, variant = 'default', href = '', linkText = '' } = data;
+  const classes = {
+    'cf-stat-block': true,
+    'cf-stat-block--large': size === 'large',
+    'cf-stat-block--display': size === 'display',
+    'cf-stat-block--centered': centered,
+    'cf-stat-block--on-brand': variant === 'on-brand',
+    'cf-drill-down__item': Boolean(href) && !linkText && frame.cover !== false,
+  };
+  return (
     <div part="base" class={classes}>
-      <p part="label" class="cf-stat-block__label">
-        {href ? (
-          <a part="link" class="cf-drill-down__link" href={href}>
-            {label}
-          </a>
-        ) : (
-          label
-        )}
-      </p>
+      {renderLabel(data)}
       <p part="value" class="cf-stat-block__value">
         {value}
         {unit ? (
@@ -51,21 +89,13 @@ export function statBlockTemplate(data: StatBlockData, cover = true): VNode {
           </span>
         ) : null}
       </p>
-      {delta || context ? (
-        <p part="footer" class="cf-stat-block__footer">
-          {delta ? (
-            <span part="delta" class={deltaClasses}>
-              <span class="cf-visually-hidden-text">{HIDDEN[kind]}</span>
-              {delta}
-            </span>
-          ) : null}
-          {context ? (
-            <span part="context" class="cf-stat-block__context">
-              {context}
-            </span>
-          ) : null}
-        </p>
+      {renderChange(data)}
+      {frame.hasChart ? (
+        <div part="chart" class="cf-stat-block__chart">
+          <slot name="chart"></slot>
+        </div>
       ) : null}
+      {renderMore(data)}
     </div>
   );
 }

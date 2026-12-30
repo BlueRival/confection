@@ -8,7 +8,7 @@
 
 - There are more parts: use `bar-chart` with horizontal bars. The smallest parts here fold into "Other", which hides them.
 - The reader compares similar shares, such as 24% and 27%, or ranks the parts: use `bar-chart` with horizontal bars, because people read length better than angle.
-- There are 2 parts, or 1 value against a limit: use a number, or `meter-and-progress-chart`.
+- There are 2 parts, or 1 value against a limit: use a number, or `progress-chart`.
 - The whole changes over time: use `area-chart` with several series, or `bar-chart` with `stacked`.
 - The page needs a thin split beside a figure: use `proportion-bar`.
 

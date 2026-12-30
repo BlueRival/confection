@@ -39,3 +39,4 @@
 - `date-range-picker`: a start and an end date.
 - `time-picker`: a time of day.
 - `form-field`, `text-input`: the label, hint, error, and field.
+- The example "Date and time": a date picker and a time picker that are one answer, in a `fieldset`.

@@ -13,7 +13,7 @@
 - The categories are parts of one whole: use `pie-chart` for up to 6 parts, or this chart with horizontal bars to rank them.
 - The values can be below zero and split into parts: use this chart with `series` and without `stacked`. A stack counts a value below zero as 0.
 - Each bar has a start and an end: use `range-bar-chart`.
-- One number is the story: use `metric-card`.
+- One number is the story: use `stat-block`.
 
 ## Content rules
 

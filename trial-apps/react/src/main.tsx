@@ -9,7 +9,7 @@ import {
   CfCard,
   CfCheckbox,
   CfDataTable,
-  CfMetricCard,
+  CfStatBlock,
   CfModalDialog,
   CfPrimaryNavigation,
   CfSelect,
@@ -57,23 +57,29 @@ function App() {
           <p className="cf-lead-paragraph">A trial app in React. Its components are from a library that one command built from brand.json.</p>
         </div>
         <div className="cf-grid cf-grid--cols-3">
-          <CfMetricCard
-            label="Spend this month"
-            value="$229,580"
-            delta="6.3%"
-            direction="increase"
-            sentiment="negative"
-            context="compared with September"
-          />
-          <CfMetricCard
-            label="Savings found"
-            value="$18,200"
-            delta="$4,100"
-            direction="increase"
-            sentiment="positive"
-            context="compared with September"
-          />
-          <CfMetricCard label="Teams over budget" value="1" delta="2" direction="decrease" sentiment="positive" context="compared with September" />
+          <CfCard>
+            <CfStatBlock
+              label="Spend this month"
+              value="$229,580"
+              delta="6.3%"
+              direction="increase"
+              sentiment="negative"
+              context="compared with September"
+            />
+          </CfCard>
+          <CfCard>
+            <CfStatBlock
+              label="Savings found"
+              value="$18,200"
+              delta="$4,100"
+              direction="increase"
+              sentiment="positive"
+              context="compared with September"
+            />
+          </CfCard>
+          <CfCard>
+            <CfStatBlock label="Teams over budget" value="1" delta="2" direction="decrease" sentiment="positive" context="compared with September" />
+          </CfCard>
         </div>
         <div className="cf-grid cf-grid--cols-2">
           <CfBarChart

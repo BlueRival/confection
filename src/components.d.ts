@@ -2713,116 +2713,6 @@ export namespace Components {
         "value": string;
     }
     /**
-     * A date picker and a time picker in one group, for one moment such as the start of a maintenance window. Both accept
-     * typing, and each has a popup to choose from. The control submits one value, such as `2026-10-30T09:30`, and only when
-     * both the date and the time are there and within the limits.
-     * @fires input - When the user types, or chooses a date or a time.
-     * @fires change - When the user commits a date or a time, by leaving its field or by choosing it.
-     */
-    interface CfDateTimePicker {
-        /**
-          * The label of the date field. Without it, the text `date` of the language of the page: "Date" in English.
-         */
-        "dateLabel"?: string;
-        /**
-          * Blocks the field.
-          * @default false
-         */
-        "disabled": boolean;
-        /**
-          * States the problem and the fix. Makes the field invalid.
-          * @default ''
-         */
-        "error": string;
-        /**
-          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
-         */
-        "getProblem": () => Promise<string>;
-        /**
-          * Hides the label visually. It stays available to screen readers.
-          * @default false
-         */
-        "hideLabel": boolean;
-        /**
-          * Help text under the label.
-          * @default ''
-         */
-        "hint": string;
-        /**
-          * A function that says whether a date cannot be chosen.
-          * @default null
-         */
-        "isDateDisabled": DateDisabled | null;
-        /**
-          * The text of the label.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The latest date and time that can be chosen, such as 2026-12-18T17:00.
-          * @default ''
-         */
-        "max": string;
-        /**
-          * The earliest date and time that can be chosen, such as 2026-10-30T09:00.
-          * @default ''
-         */
-        "min": string;
-        /**
-          * The name the value is sent under with a form.
-          * @default ''
-         */
-        "name": string;
-        /**
-          * Adds "(optional)" to the label.
-          * @default false
-         */
-        "optional": boolean;
-        /**
-          * Marks the field as one that must be answered.
-          * @default false
-         */
-        "required": boolean;
-        /**
-          * Shows what is wrong with the two answers, and gives it as texts. It moves no focus. A `form` asks this before it is sent.
-         */
-        "showProblems": () => Promise<string[]>;
-        /**
-          * The minutes between the times in the list: 15, 30, or 60.
-          * @default 30
-         */
-        "step": number;
-        /**
-          * The label of the time field. Without it, the text `time` of the language of the page: "Time" in English.
-         */
-        "timeLabel"?: string;
-        /**
-          * The time zone that decides which day is today, as an IANA name.
-          * @default ''
-         */
-        "timeZone": string;
-        /**
-          * The date treated as today, as year-month-day. The default is the current date.
-          * @default ''
-         */
-        "today": string;
-        /**
-          * The date and time, as 2026-10-30T09:30 with the time in 24 hours. Empty until both are chosen.
-          * @default ''
-         */
-        "value": string;
-        /**
-          * The short label of the time zone, shown in the time field, such as "UTC".
-          * @default ''
-         */
-        "zone": string;
-        /**
-          * The long name of the time zone, such as "Central European Time".
-          * @default ''
-         */
-        "zoneName": string;
-    }
-    /**
      * A delta indicator shows how a figure changed: a direction mark, the amount, and hidden text that says the direction
      * in words. The direction says where the figure went. The sentiment says whether that is good or bad.
      */
@@ -5159,164 +5049,6 @@ export namespace Components {
         "menus": MenubarMenu[];
     }
     /**
-     * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
-     * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
-     * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
-     * @fires cf-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
-     */
-    interface CfMeterAndProgressChart {
-        /**
-          * The name of the category column in the table of the data. Without it, the text `measure` of the language of the page: "Measure" in English.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The categorical color of the fills, from 1 to 8. A row may set its own.
-          * @default 1
-         */
-        "color": number;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data": ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable": boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The highest value, the end of the track. 0 lets the chart choose.
-          * @default 0
-         */
-        "max": number;
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary": string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
-        /**
-          * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
-         */
-        "valueLabel"?: string;
-    }
-    /**
-     * A meter bar shows how much of a limit is used: a label, the figures in words, a bar, and, for a warning or an error,
-     * a line that names the state. The consumer sets the state from its own thresholds.
-     */
-    interface CfMeterBar {
-        /**
-          * What is measured.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The used part of the limit, from 0 to 100.
-          * @default 0
-         */
-        "percent": number;
-        /**
-          * The size of the meter: medium or small.
-          * @default 'medium'
-         */
-        "size": 'medium' | 'small';
-        /**
-          * The state of the meter: normal, warning, or error.
-          * @default 'normal'
-         */
-        "state": 'normal' | 'warning' | 'error';
-        /**
-          * The line that names the state. It is drawn for a warning or an error.
-          * @default ''
-         */
-        "status": string;
-        /**
-          * The figures in words, such as "42 GB of 100 GB".
-          * @default ''
-         */
-        "value": string;
-    }
-    /**
-     * A metric card shows one figure with its change, an optional trend chart, and an optional link to the report the
-     * figure comes from. The label, value, change, and link text are attributes. The chart is the content of the `chart`
-     * slot.
-     */
-    interface CfMetricCard {
-        /**
-          * What the change is compared with, such as last month.
-          * @default ''
-         */
-        "context": string;
-        /**
-          * The size of the change, such as +4%.
-          * @default ''
-         */
-        "delta": string;
-        /**
-          * The direction of the change: increase, decrease, or none.
-          * @default 'none'
-         */
-        "direction": ChangeDirection;
-        /**
-          * The address the link opens.
-          * @default ''
-         */
-        "href": string;
-        /**
-          * What the figure measures.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The text of the link to the report. Without it no link is shown.
-          * @default ''
-         */
-        "linkText": string;
-        /**
-          * Whether the change is good or bad: positive, negative, or neutral.
-          * @default 'neutral'
-         */
-        "sentiment": ChangeSentiment;
-        /**
-          * The figure.
-          * @default ''
-         */
-        "value": string;
-        /**
-          * The look of the surface.
-          * @default 'outlined'
-         */
-        "variant": CardVariant;
-    }
-    /**
      * A metric strip shows 2 to 4 stat blocks in one bordered strip, with the period they share. The stat blocks are
      * `cf-stat-block` tags between the tags, or the `items` property: [{ label, value, direction, sentiment, delta,
      * context, href }]. An entry with an `href` has its label as a link that covers the whole item, as in a drill-down.
@@ -6200,7 +5932,9 @@ export namespace Components {
         "heading": string;
     }
     /**
-     * A bar that shows how much of a task is done. Leave `value` out when the amount is not known.
+     * A bar that shows how much of a task is done, or, with `measure`, how much of a limit is used. Leave `value` out when
+     * the amount of a task is not known. The page sets the look from its own thresholds, and `status` names the state in
+     * words under the bar.
      */
     interface CfProgressBar {
         /**
@@ -6214,6 +5948,11 @@ export namespace Components {
          */
         "max": number;
         /**
+          * The bar measures an amount against a limit, such as storage used. It is no task that advances, so a screen reader hears a meter.
+          * @default false
+         */
+        "measure": boolean;
+        /**
           * The lowest value.
           * @default 0
          */
@@ -6224,19 +5963,94 @@ export namespace Components {
          */
         "size": 'sm' | 'md';
         /**
+          * A line under the bar that names the state, such as "Close to the limit".
+          * @default ''
+         */
+        "status": string;
+        /**
           * How much is done, between `min` and `max`. Leave it out when the amount is not known.
          */
         "value"?: number | null;
         /**
-          * The text shown beside the label. When empty, a determinate bar shows its percentage.
+          * The text shown beside the label, such as "7 of 14 workloads" or "42 GB of 100 GB". When empty, a determinate bar shows its percentage.
           * @default ''
          */
         "valueText": string;
         /**
-          * The kind of bar: default, success, or error.
+          * The kind of bar: default, success, warning, or error.
           * @default 'default'
          */
-        "variant": 'default' | 'success' | 'error';
+        "variant": 'default' | 'success' | 'warning' | 'error';
+    }
+    /**
+     * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
+     * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
+     * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
+     * @fires cf-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
+     */
+    interface CfProgressChart {
+        /**
+          * The name of the category column in the table of the data. Without it, the text `measure` of the language of the page: "Measure" in English.
+         */
+        "categoryLabel"?: string;
+        /**
+          * The categorical color of the fills, from 1 to 8. A row may set its own.
+          * @default 1
+         */
+        "color": number;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data": ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format": NumberFormat;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable": boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The highest value, the end of the track. 0 lets the chart choose.
+          * @default 0
+         */
+        "max": number;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": Size;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit": string;
+        /**
+          * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
+         */
+        "valueLabel"?: string;
     }
     /**
      * One bar split into parts that add up to a whole. The thin form sits beside figures and prints no text. The tall form
@@ -7723,9 +7537,11 @@ export namespace Components {
         "size": number;
     }
     /**
-     * A stat block shows one number with its label, and optionally its change and what the change is compared with. The
-     * label, value, unit, change, and context are attributes. The direction says where the figure went. The sentiment says
-     * whether that is good or bad. With `href`, the label is a link that covers the whole block.
+     * A stat block shows one number with its label, and optionally its change, what the change is compared with, a trend
+     * chart and a link. The label, value, unit, change, and context are attributes. The direction says where the figure
+     * went. The sentiment says whether that is good or bad. With `href`, the label is a link that covers the whole block;
+     * with `link-text` as well, the link is a line of its own under the figure. Inside a `cf-card` it is a card of one
+     * figure. The display size is for the one figure of a slide.
      */
     interface CfStatBlock {
         /**
@@ -7759,15 +7575,20 @@ export namespace Components {
          */
         "label": string;
         /**
+          * The text of a link under the figure, such as "View the cost report". Without it, the label is the link.
+          * @default ''
+         */
+        "linkText": string;
+        /**
           * Whether the change is good or bad: positive, negative, or neutral.
           * @default 'neutral'
          */
         "sentiment": ChangeSentiment;
         /**
-          * The size of the block: medium or large.
+          * The size of the number: medium, large, or display. Display is for the one figure of a slide.
           * @default 'medium'
          */
-        "size": 'medium' | 'large';
+        "size": 'medium' | 'large' | 'display';
         /**
           * The unit after the number.
           * @default ''
@@ -7778,6 +7599,11 @@ export namespace Components {
           * @default ''
          */
         "value": string;
+        /**
+          * The look: default, or on-brand for a block that stands on the brand color.
+          * @default 'default'
+         */
+        "variant": 'default' | 'on-brand';
     }
     /**
      * Names the state of one thing, such as a service or a request, in a word with a mark in the color of the state. `form` draws it as text with an icon,
@@ -8608,116 +8434,6 @@ export namespace Components {
         "zoneName": string;
     }
     /**
-     * A start and an end time on one day, in one group, such as opening hours or a room booking. Both fields accept typing,
-     * and each has a list to choose from. The list of end times begins at the start time. The control submits two values,
-     * such as `09:30` and `17:00`.
-     * @fires input - When the user types, or chooses a time.
-     * @fires change - When the user commits a time, by leaving its field or by choosing it.
-     */
-    interface CfTimeRangePicker {
-        /**
-          * Blocks the field.
-          * @default false
-         */
-        "disabled": boolean;
-        /**
-          * The end time, as hh:mm in 24 hours, such as 17:00.
-          * @default ''
-         */
-        "end": string;
-        /**
-          * The label of the end field. Without it, the text `end` of the language of the page: "End" in English.
-         */
-        "endLabel"?: string;
-        /**
-          * The name the end time is sent under with a form. The default is the name followed by "-end".
-          * @default ''
-         */
-        "endName": string;
-        /**
-          * States the problem and the fix. Makes the field invalid.
-          * @default ''
-         */
-        "error": string;
-        /**
-          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
-         */
-        "getProblem": () => Promise<string>;
-        /**
-          * Hides the label visually. It stays available to screen readers.
-          * @default false
-         */
-        "hideLabel": boolean;
-        /**
-          * Help text under the label.
-          * @default ''
-         */
-        "hint": string;
-        /**
-          * The text of the label.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The latest time that can be chosen, as hh:mm in 24 hours.
-          * @default '23:59'
-         */
-        "max": string;
-        /**
-          * The earliest time that can be chosen, as hh:mm in 24 hours.
-          * @default '00:00'
-         */
-        "min": string;
-        /**
-          * The name the value is sent under with a form.
-          * @default ''
-         */
-        "name": string;
-        /**
-          * Adds "(optional)" to the label.
-          * @default false
-         */
-        "optional": boolean;
-        /**
-          * Marks the field as one that must be answered.
-          * @default false
-         */
-        "required": boolean;
-        /**
-          * Shows what is wrong with the two answers, and gives it as texts. It moves no focus. A `form` asks this before it is sent.
-         */
-        "showProblems": () => Promise<string[]>;
-        /**
-          * The start time, as hh:mm in 24 hours, such as 09:30.
-          * @default ''
-         */
-        "start": string;
-        /**
-          * The label of the start field. Without it, the text `start` of the language of the page: "Start" in English.
-         */
-        "startLabel"?: string;
-        /**
-          * The name the start time is sent under with a form. The default is the name followed by "-start".
-          * @default ''
-         */
-        "startName": string;
-        /**
-          * The minutes between the times in the lists: 15, 30, or 60.
-          * @default 30
-         */
-        "step": number;
-        /**
-          * The short label of the time zone, shown in both fields, such as "UTC".
-          * @default ''
-         */
-        "zone": string;
-        /**
-          * The long name of the time zone, such as "Central European Time".
-          * @default ''
-         */
-        "zoneName": string;
-    }
-    /**
      * A timeline shows events in the order they happened, joined by a line. Each event is a `cf-timeline-event` between the
      * tags, with its title as the `heading` attribute, when it happened as the `time` attribute, and its detail as the
      * content. A list of events with plain text detail can also be set with the `events` property. Where there is room, the
@@ -9298,10 +9014,6 @@ export interface CfMenubarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfMenubarElement;
 }
-export interface CfMeterAndProgressChartCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfMeterAndProgressChartElement;
-}
 export interface CfModalDialogCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfModalDialogElement;
@@ -9329,6 +9041,10 @@ export interface CfPopoverCustomEvent<T> extends CustomEvent<T> {
 export interface CfPrimaryNavigationCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfPrimaryNavigationElement;
+}
+export interface CfProgressChartCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfProgressChartElement;
 }
 export interface CfProportionBarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -10232,19 +9948,6 @@ declare global {
     var HTMLCfDateRangePickerElement: {
         prototype: HTMLCfDateRangePickerElement;
         new (): HTMLCfDateRangePickerElement;
-    };
-    /**
-     * A date picker and a time picker in one group, for one moment such as the start of a maintenance window. Both accept
-     * typing, and each has a popup to choose from. The control submits one value, such as `2026-10-30T09:30`, and only when
-     * both the date and the time are there and within the limits.
-     * @fires input - When the user types, or chooses a date or a time.
-     * @fires change - When the user commits a date or a time, by leaving its field or by choosing it.
-     */
-    interface HTMLCfDateTimePickerElement extends Components.CfDateTimePicker, HTMLStencilElement {
-    }
-    var HTMLCfDateTimePickerElement: {
-        prototype: HTMLCfDateTimePickerElement;
-        new (): HTMLCfDateTimePickerElement;
     };
     /**
      * A delta indicator shows how a figure changed: a direction mark, the amount, and hidden text that says the direction
@@ -11221,55 +10924,6 @@ declare global {
         prototype: HTMLCfMenubarElement;
         new (): HTMLCfMenubarElement;
     };
-    interface HTMLCfMeterAndProgressChartElementEventMap {
-        "cf-point-focus": {
-    index: number;
-    label: string;
-    value: number;
-    target: number;
-  };
-    }
-    /**
-     * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
-     * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
-     * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
-     * @fires cf-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
-     */
-    interface HTMLCfMeterAndProgressChartElement extends Components.CfMeterAndProgressChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfMeterAndProgressChartElementEventMap>(type: K, listener: (this: HTMLCfMeterAndProgressChartElement, ev: CfMeterAndProgressChartCustomEvent<HTMLCfMeterAndProgressChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfMeterAndProgressChartElementEventMap>(type: K, listener: (this: HTMLCfMeterAndProgressChartElement, ev: CfMeterAndProgressChartCustomEvent<HTMLCfMeterAndProgressChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfMeterAndProgressChartElement: {
-        prototype: HTMLCfMeterAndProgressChartElement;
-        new (): HTMLCfMeterAndProgressChartElement;
-    };
-    /**
-     * A meter bar shows how much of a limit is used: a label, the figures in words, a bar, and, for a warning or an error,
-     * a line that names the state. The consumer sets the state from its own thresholds.
-     */
-    interface HTMLCfMeterBarElement extends Components.CfMeterBar, HTMLStencilElement {
-    }
-    var HTMLCfMeterBarElement: {
-        prototype: HTMLCfMeterBarElement;
-        new (): HTMLCfMeterBarElement;
-    };
-    /**
-     * A metric card shows one figure with its change, an optional trend chart, and an optional link to the report the
-     * figure comes from. The label, value, change, and link text are attributes. The chart is the content of the `chart`
-     * slot.
-     */
-    interface HTMLCfMetricCardElement extends Components.CfMetricCard, HTMLStencilElement {
-    }
-    var HTMLCfMetricCardElement: {
-        prototype: HTMLCfMetricCardElement;
-        new (): HTMLCfMetricCardElement;
-    };
     /**
      * A metric strip shows 2 to 4 stat blocks in one bordered strip, with the period they share. The stat blocks are
      * `cf-stat-block` tags between the tags, or the `items` property: [{ label, value, direction, sentiment, delta,
@@ -11585,13 +11239,43 @@ declare global {
         new (): HTMLCfProcessListStepElement;
     };
     /**
-     * A bar that shows how much of a task is done. Leave `value` out when the amount is not known.
+     * A bar that shows how much of a task is done, or, with `measure`, how much of a limit is used. Leave `value` out when
+     * the amount of a task is not known. The page sets the look from its own thresholds, and `status` names the state in
+     * words under the bar.
      */
     interface HTMLCfProgressBarElement extends Components.CfProgressBar, HTMLStencilElement {
     }
     var HTMLCfProgressBarElement: {
         prototype: HTMLCfProgressBarElement;
         new (): HTMLCfProgressBarElement;
+    };
+    interface HTMLCfProgressChartElementEventMap {
+        "cf-point-focus": {
+    index: number;
+    label: string;
+    value: number;
+    target: number;
+  };
+    }
+    /**
+     * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
+     * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
+     * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
+     * @fires cf-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
+     */
+    interface HTMLCfProgressChartElement extends Components.CfProgressChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfProgressChartElementEventMap>(type: K, listener: (this: HTMLCfProgressChartElement, ev: CfProgressChartCustomEvent<HTMLCfProgressChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfProgressChartElementEventMap>(type: K, listener: (this: HTMLCfProgressChartElement, ev: CfProgressChartCustomEvent<HTMLCfProgressChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCfProgressChartElement: {
+        prototype: HTMLCfProgressChartElement;
+        new (): HTMLCfProgressChartElement;
     };
     interface HTMLCfProportionBarElementEventMap {
         "cf-point-focus": {
@@ -12081,9 +11765,11 @@ declare global {
         new (): HTMLCfSplitterElement;
     };
     /**
-     * A stat block shows one number with its label, and optionally its change and what the change is compared with. The
-     * label, value, unit, change, and context are attributes. The direction says where the figure went. The sentiment says
-     * whether that is good or bad. With `href`, the label is a link that covers the whole block.
+     * A stat block shows one number with its label, and optionally its change, what the change is compared with, a trend
+     * chart and a link. The label, value, unit, change, and context are attributes. The direction says where the figure
+     * went. The sentiment says whether that is good or bad. With `href`, the label is a link that covers the whole block;
+     * with `link-text` as well, the link is a line of its own under the figure. Inside a `cf-card` it is a card of one
+     * figure. The display size is for the one figure of a slide.
      */
     interface HTMLCfStatBlockElement extends Components.CfStatBlock, HTMLStencilElement {
     }
@@ -12319,19 +12005,6 @@ declare global {
         new (): HTMLCfTimePickerElement;
     };
     /**
-     * A start and an end time on one day, in one group, such as opening hours or a room booking. Both fields accept typing,
-     * and each has a list to choose from. The list of end times begins at the start time. The control submits two values,
-     * such as `09:30` and `17:00`.
-     * @fires input - When the user types, or chooses a time.
-     * @fires change - When the user commits a time, by leaving its field or by choosing it.
-     */
-    interface HTMLCfTimeRangePickerElement extends Components.CfTimeRangePicker, HTMLStencilElement {
-    }
-    var HTMLCfTimeRangePickerElement: {
-        prototype: HTMLCfTimeRangePickerElement;
-        new (): HTMLCfTimeRangePickerElement;
-    };
-    /**
      * A timeline shows events in the order they happened, joined by a line. Each event is a `cf-timeline-event` between the
      * tags, with its title as the `heading` attribute, when it happened as the `time` attribute, and its detail as the
      * content. A list of events with plain text detail can also be set with the `events` property. Where there is room, the
@@ -12565,7 +12238,6 @@ declare global {
         "cf-data-table": HTMLCfDataTableElement;
         "cf-date-picker": HTMLCfDatePickerElement;
         "cf-date-range-picker": HTMLCfDateRangePickerElement;
-        "cf-date-time-picker": HTMLCfDateTimePickerElement;
         "cf-delta-indicator": HTMLCfDeltaIndicatorElement;
         "cf-details": HTMLCfDetailsElement;
         "cf-diagram-canvas": HTMLCfDiagramCanvasElement;
@@ -12617,9 +12289,6 @@ declare global {
         "cf-matrix-grid": HTMLCfMatrixGridElement;
         "cf-media-player": HTMLCfMediaPlayerElement;
         "cf-menubar": HTMLCfMenubarElement;
-        "cf-meter-and-progress-chart": HTMLCfMeterAndProgressChartElement;
-        "cf-meter-bar": HTMLCfMeterBarElement;
-        "cf-metric-card": HTMLCfMetricCardElement;
         "cf-metric-strip": HTMLCfMetricStripElement;
         "cf-mini-bars": HTMLCfMiniBarsElement;
         "cf-modal-dialog": HTMLCfModalDialogElement;
@@ -12639,6 +12308,7 @@ declare global {
         "cf-process-list": HTMLCfProcessListElement;
         "cf-process-list-step": HTMLCfProcessListStepElement;
         "cf-progress-bar": HTMLCfProgressBarElement;
+        "cf-progress-chart": HTMLCfProgressChartElement;
         "cf-proportion-bar": HTMLCfProportionBarElement;
         "cf-pull-quote": HTMLCfPullQuoteElement;
         "cf-pyramid-chart": HTMLCfPyramidChartElement;
@@ -12681,7 +12351,6 @@ declare global {
         "cf-text-input": HTMLCfTextInputElement;
         "cf-textarea": HTMLCfTextareaElement;
         "cf-time-picker": HTMLCfTimePickerElement;
-        "cf-time-range-picker": HTMLCfTimeRangePickerElement;
         "cf-timeline": HTMLCfTimelineElement;
         "cf-timeline-event": HTMLCfTimelineEventElement;
         "cf-toast": HTMLCfToastElement;
@@ -15301,112 +14970,6 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
-     * A date picker and a time picker in one group, for one moment such as the start of a maintenance window. Both accept
-     * typing, and each has a popup to choose from. The control submits one value, such as `2026-10-30T09:30`, and only when
-     * both the date and the time are there and within the limits.
-     * @fires input - When the user types, or chooses a date or a time.
-     * @fires change - When the user commits a date or a time, by leaving its field or by choosing it.
-     */
-    interface CfDateTimePicker {
-        /**
-          * The label of the date field. Without it, the text `date` of the language of the page: "Date" in English.
-         */
-        "dateLabel"?: string;
-        /**
-          * Blocks the field.
-          * @default false
-         */
-        "disabled"?: boolean;
-        /**
-          * States the problem and the fix. Makes the field invalid.
-          * @default ''
-         */
-        "error"?: string;
-        /**
-          * The `id` of a `<form>` element to associate this element with.
-         */
-        "form"?: string;
-        /**
-          * Hides the label visually. It stays available to screen readers.
-          * @default false
-         */
-        "hideLabel"?: boolean;
-        /**
-          * Help text under the label.
-          * @default ''
-         */
-        "hint"?: string;
-        /**
-          * A function that says whether a date cannot be chosen.
-          * @default null
-         */
-        "isDateDisabled"?: DateDisabled | null;
-        /**
-          * The text of the label.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The latest date and time that can be chosen, such as 2026-12-18T17:00.
-          * @default ''
-         */
-        "max"?: string;
-        /**
-          * The earliest date and time that can be chosen, such as 2026-10-30T09:00.
-          * @default ''
-         */
-        "min"?: string;
-        /**
-          * The name the value is sent under with a form.
-          * @default ''
-         */
-        "name"?: string;
-        /**
-          * Adds "(optional)" to the label.
-          * @default false
-         */
-        "optional"?: boolean;
-        /**
-          * Marks the field as one that must be answered.
-          * @default false
-         */
-        "required"?: boolean;
-        /**
-          * The minutes between the times in the list: 15, 30, or 60.
-          * @default 30
-         */
-        "step"?: number;
-        /**
-          * The label of the time field. Without it, the text `time` of the language of the page: "Time" in English.
-         */
-        "timeLabel"?: string;
-        /**
-          * The time zone that decides which day is today, as an IANA name.
-          * @default ''
-         */
-        "timeZone"?: string;
-        /**
-          * The date treated as today, as year-month-day. The default is the current date.
-          * @default ''
-         */
-        "today"?: string;
-        /**
-          * The date and time, as 2026-10-30T09:30 with the time in 24 hours. Empty until both are chosen.
-          * @default ''
-         */
-        "value"?: string;
-        /**
-          * The short label of the time zone, shown in the time field, such as "UTC".
-          * @default ''
-         */
-        "zone"?: string;
-        /**
-          * The long name of the time zone, such as "Central European Time".
-          * @default ''
-         */
-        "zoneName"?: string;
-    }
-    /**
      * A delta indicator shows how a figure changed: a direction mark, the amount, and hidden text that says the direction
      * in words. The direction says where the figure went. The sentiment says whether that is good or bad.
      */
@@ -17818,169 +17381,6 @@ declare namespace LocalJSX {
         "onCf-select"?: (event: CfMenubarCustomEvent<MenuChoice>) => void;
     }
     /**
-     * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
-     * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
-     * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
-     * @fires cf-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
-     */
-    interface CfMeterAndProgressChart {
-        /**
-          * The name of the category column in the table of the data. Without it, the text `measure` of the language of the page: "Measure" in English.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The categorical color of the fills, from 1 to 8. A row may set its own.
-          * @default 1
-         */
-        "color"?: number;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data"?: ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable"?: boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The highest value, the end of the track. 0 lets the chart choose.
-          * @default 0
-         */
-        "max"?: number;
-        /**
-          * When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
-         */
-        "onCf-point-focus"?: (event: CfMeterAndProgressChartCustomEvent<{
-    index: number;
-    label: string;
-    value: number;
-    target: number;
-  }>) => void;
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary"?: string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
-        /**
-          * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
-         */
-        "valueLabel"?: string;
-    }
-    /**
-     * A meter bar shows how much of a limit is used: a label, the figures in words, a bar, and, for a warning or an error,
-     * a line that names the state. The consumer sets the state from its own thresholds.
-     */
-    interface CfMeterBar {
-        /**
-          * What is measured.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The used part of the limit, from 0 to 100.
-          * @default 0
-         */
-        "percent"?: number;
-        /**
-          * The size of the meter: medium or small.
-          * @default 'medium'
-         */
-        "size"?: 'medium' | 'small';
-        /**
-          * The state of the meter: normal, warning, or error.
-          * @default 'normal'
-         */
-        "state"?: 'normal' | 'warning' | 'error';
-        /**
-          * The line that names the state. It is drawn for a warning or an error.
-          * @default ''
-         */
-        "status"?: string;
-        /**
-          * The figures in words, such as "42 GB of 100 GB".
-          * @default ''
-         */
-        "value"?: string;
-    }
-    /**
-     * A metric card shows one figure with its change, an optional trend chart, and an optional link to the report the
-     * figure comes from. The label, value, change, and link text are attributes. The chart is the content of the `chart`
-     * slot.
-     */
-    interface CfMetricCard {
-        /**
-          * What the change is compared with, such as last month.
-          * @default ''
-         */
-        "context"?: string;
-        /**
-          * The size of the change, such as +4%.
-          * @default ''
-         */
-        "delta"?: string;
-        /**
-          * The direction of the change: increase, decrease, or none.
-          * @default 'none'
-         */
-        "direction"?: ChangeDirection;
-        /**
-          * The address the link opens.
-          * @default ''
-         */
-        "href"?: string;
-        /**
-          * What the figure measures.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The text of the link to the report. Without it no link is shown.
-          * @default ''
-         */
-        "linkText"?: string;
-        /**
-          * Whether the change is good or bad: positive, negative, or neutral.
-          * @default 'neutral'
-         */
-        "sentiment"?: ChangeSentiment;
-        /**
-          * The figure.
-          * @default ''
-         */
-        "value"?: string;
-        /**
-          * The look of the surface.
-          * @default 'outlined'
-         */
-        "variant"?: CardVariant;
-    }
-    /**
      * A metric strip shows 2 to 4 stat blocks in one bordered strip, with the period they share. The stat blocks are
      * `cf-stat-block` tags between the tags, or the `items` property: [{ label, value, direction, sentiment, delta,
      * context, href }]. An entry with an `href` has its label as a link that covers the whole item, as in a drill-down.
@@ -18876,7 +18276,9 @@ declare namespace LocalJSX {
         "heading"?: string;
     }
     /**
-     * A bar that shows how much of a task is done. Leave `value` out when the amount is not known.
+     * A bar that shows how much of a task is done, or, with `measure`, how much of a limit is used. Leave `value` out when
+     * the amount of a task is not known. The page sets the look from its own thresholds, and `status` names the state in
+     * words under the bar.
      */
     interface CfProgressBar {
         /**
@@ -18890,6 +18292,11 @@ declare namespace LocalJSX {
          */
         "max"?: number;
         /**
+          * The bar measures an amount against a limit, such as storage used. It is no task that advances, so a screen reader hears a meter.
+          * @default false
+         */
+        "measure"?: boolean;
+        /**
           * The lowest value.
           * @default 0
          */
@@ -18900,19 +18307,99 @@ declare namespace LocalJSX {
          */
         "size"?: 'sm' | 'md';
         /**
+          * A line under the bar that names the state, such as "Close to the limit".
+          * @default ''
+         */
+        "status"?: string;
+        /**
           * How much is done, between `min` and `max`. Leave it out when the amount is not known.
          */
         "value"?: number | null;
         /**
-          * The text shown beside the label. When empty, a determinate bar shows its percentage.
+          * The text shown beside the label, such as "7 of 14 workloads" or "42 GB of 100 GB". When empty, a determinate bar shows its percentage.
           * @default ''
          */
         "valueText"?: string;
         /**
-          * The kind of bar: default, success, or error.
+          * The kind of bar: default, success, warning, or error.
           * @default 'default'
          */
-        "variant"?: 'default' | 'success' | 'error';
+        "variant"?: 'default' | 'success' | 'warning' | 'error';
+    }
+    /**
+     * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
+     * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
+     * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
+     * @fires cf-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
+     */
+    interface CfProgressChart {
+        /**
+          * The name of the category column in the table of the data. Without it, the text `measure` of the language of the page: "Measure" in English.
+         */
+        "categoryLabel"?: string;
+        /**
+          * The categorical color of the fills, from 1 to 8. A row may set its own.
+          * @default 1
+         */
+        "color"?: number;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data"?: ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format"?: NumberFormat;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable"?: boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The highest value, the end of the track. 0 lets the chart choose.
+          * @default 0
+         */
+        "max"?: number;
+        /**
+          * When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
+         */
+        "onCf-point-focus"?: (event: CfProgressChartCustomEvent<{
+    index: number;
+    label: string;
+    value: number;
+    target: number;
+  }>) => void;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: Size;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit"?: string;
+        /**
+          * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
+         */
+        "valueLabel"?: string;
     }
     /**
      * One bar split into parts that add up to a whole. The thin form sits beside figures and prints no text. The tall form
@@ -20437,9 +19924,11 @@ declare namespace LocalJSX {
         "size"?: number;
     }
     /**
-     * A stat block shows one number with its label, and optionally its change and what the change is compared with. The
-     * label, value, unit, change, and context are attributes. The direction says where the figure went. The sentiment says
-     * whether that is good or bad. With `href`, the label is a link that covers the whole block.
+     * A stat block shows one number with its label, and optionally its change, what the change is compared with, a trend
+     * chart and a link. The label, value, unit, change, and context are attributes. The direction says where the figure
+     * went. The sentiment says whether that is good or bad. With `href`, the label is a link that covers the whole block;
+     * with `link-text` as well, the link is a line of its own under the figure. Inside a `cf-card` it is a card of one
+     * figure. The display size is for the one figure of a slide.
      */
     interface CfStatBlock {
         /**
@@ -20473,15 +19962,20 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * The text of a link under the figure, such as "View the cost report". Without it, the label is the link.
+          * @default ''
+         */
+        "linkText"?: string;
+        /**
           * Whether the change is good or bad: positive, negative, or neutral.
           * @default 'neutral'
          */
         "sentiment"?: ChangeSentiment;
         /**
-          * The size of the block: medium or large.
+          * The size of the number: medium, large, or display. Display is for the one figure of a slide.
           * @default 'medium'
          */
-        "size"?: 'medium' | 'large';
+        "size"?: 'medium' | 'large' | 'display';
         /**
           * The unit after the number.
           * @default ''
@@ -20492,6 +19986,11 @@ declare namespace LocalJSX {
           * @default ''
          */
         "value"?: string;
+        /**
+          * The look: default, or on-brand for a block that stands on the brand color.
+          * @default 'default'
+         */
+        "variant"?: 'default' | 'on-brand';
     }
     /**
      * Names the state of one thing, such as a service or a request, in a word with a mark in the color of the state. `form` draws it as text with an icon,
@@ -21335,112 +20834,6 @@ declare namespace LocalJSX {
         "valueLabel"?: string;
         /**
           * The short label of the time zone, shown in the field, such as "UTC".
-          * @default ''
-         */
-        "zone"?: string;
-        /**
-          * The long name of the time zone, such as "Central European Time".
-          * @default ''
-         */
-        "zoneName"?: string;
-    }
-    /**
-     * A start and an end time on one day, in one group, such as opening hours or a room booking. Both fields accept typing,
-     * and each has a list to choose from. The list of end times begins at the start time. The control submits two values,
-     * such as `09:30` and `17:00`.
-     * @fires input - When the user types, or chooses a time.
-     * @fires change - When the user commits a time, by leaving its field or by choosing it.
-     */
-    interface CfTimeRangePicker {
-        /**
-          * Blocks the field.
-          * @default false
-         */
-        "disabled"?: boolean;
-        /**
-          * The end time, as hh:mm in 24 hours, such as 17:00.
-          * @default ''
-         */
-        "end"?: string;
-        /**
-          * The label of the end field. Without it, the text `end` of the language of the page: "End" in English.
-         */
-        "endLabel"?: string;
-        /**
-          * The name the end time is sent under with a form. The default is the name followed by "-end".
-          * @default ''
-         */
-        "endName"?: string;
-        /**
-          * States the problem and the fix. Makes the field invalid.
-          * @default ''
-         */
-        "error"?: string;
-        /**
-          * The `id` of a `<form>` element to associate this element with.
-         */
-        "form"?: string;
-        /**
-          * Hides the label visually. It stays available to screen readers.
-          * @default false
-         */
-        "hideLabel"?: boolean;
-        /**
-          * Help text under the label.
-          * @default ''
-         */
-        "hint"?: string;
-        /**
-          * The text of the label.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The latest time that can be chosen, as hh:mm in 24 hours.
-          * @default '23:59'
-         */
-        "max"?: string;
-        /**
-          * The earliest time that can be chosen, as hh:mm in 24 hours.
-          * @default '00:00'
-         */
-        "min"?: string;
-        /**
-          * The name the value is sent under with a form.
-          * @default ''
-         */
-        "name"?: string;
-        /**
-          * Adds "(optional)" to the label.
-          * @default false
-         */
-        "optional"?: boolean;
-        /**
-          * Marks the field as one that must be answered.
-          * @default false
-         */
-        "required"?: boolean;
-        /**
-          * The start time, as hh:mm in 24 hours, such as 09:30.
-          * @default ''
-         */
-        "start"?: string;
-        /**
-          * The label of the start field. Without it, the text `start` of the language of the page: "Start" in English.
-         */
-        "startLabel"?: string;
-        /**
-          * The name the start time is sent under with a form. The default is the name followed by "-start".
-          * @default ''
-         */
-        "startName"?: string;
-        /**
-          * The minutes between the times in the lists: 15, 30, or 60.
-          * @default 30
-         */
-        "step"?: number;
-        /**
-          * The short label of the time zone, shown in both fields, such as "UTC".
           * @default ''
          */
         "zone"?: string;
@@ -22335,26 +21728,6 @@ declare namespace LocalJSX {
         "example": string;
         "open": boolean;
     }
-    interface CfDateTimePickerAttributes {
-        "label": string;
-        "hint": string;
-        "error": string;
-        "name": string;
-        "required": boolean;
-        "disabled": boolean;
-        "optional": boolean;
-        "hideLabel": boolean;
-        "value": string;
-        "min": string;
-        "max": string;
-        "dateLabel": string;
-        "timeLabel": string;
-        "step": number;
-        "zone": string;
-        "zoneName": string;
-        "today": string;
-        "timeZone": string;
-    }
     interface CfDeltaIndicatorAttributes {
         "direction": ChangeDirection;
         "sentiment": ChangeSentiment;
@@ -22780,38 +22153,6 @@ declare namespace LocalJSX {
     interface CfMenubarAttributes {
         "label": string;
     }
-    interface CfMeterAndProgressChartAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "summary": string;
-        "format": NumberFormat;
-        "unit": string;
-        "size": Size;
-        "hideTable": boolean;
-        "max": number;
-        "color": number;
-        "categoryLabel": string;
-        "valueLabel": string;
-    }
-    interface CfMeterBarAttributes {
-        "label": string;
-        "value": string;
-        "percent": number;
-        "state": 'normal' | 'warning' | 'error';
-        "size": 'medium' | 'small';
-        "status": string;
-    }
-    interface CfMetricCardAttributes {
-        "variant": CardVariant;
-        "label": string;
-        "value": string;
-        "direction": ChangeDirection;
-        "sentiment": ChangeSentiment;
-        "delta": string;
-        "context": string;
-        "linkText": string;
-        "href": string;
-    }
     interface CfMetricStripAttributes {
         "period": string;
     }
@@ -22984,8 +22325,23 @@ declare namespace LocalJSX {
         "value": number | null;
         "min": number;
         "max": number;
-        "variant": 'default' | 'success' | 'error';
+        "variant": 'default' | 'success' | 'warning' | 'error';
+        "measure": boolean;
+        "status": string;
         "size": 'sm' | 'md';
+    }
+    interface CfProgressChartAttributes {
+        "skeletonActive": boolean;
+        "label": string;
+        "summary": string;
+        "format": NumberFormat;
+        "unit": string;
+        "size": Size;
+        "hideTable": boolean;
+        "max": number;
+        "color": number;
+        "categoryLabel": string;
+        "valueLabel": string;
     }
     interface CfProportionBarAttributes {
         "skeletonActive": boolean;
@@ -23275,13 +22631,15 @@ declare namespace LocalJSX {
         "label": string;
         "value": string;
         "unit": string;
-        "size": 'medium' | 'large';
+        "size": 'medium' | 'large' | 'display';
+        "variant": 'default' | 'on-brand';
         "centered": boolean;
         "direction": ChangeDirection;
         "sentiment": ChangeSentiment;
         "delta": string;
         "context": string;
         "href": string;
+        "linkText": string;
     }
     interface CfStatusAttributes {
         "form": StatusForm;
@@ -23446,27 +22804,6 @@ declare namespace LocalJSX {
         "zone": string;
         "zoneName": string;
     }
-    interface CfTimeRangePickerAttributes {
-        "label": string;
-        "hint": string;
-        "error": string;
-        "name": string;
-        "required": boolean;
-        "disabled": boolean;
-        "optional": boolean;
-        "hideLabel": boolean;
-        "start": string;
-        "end": string;
-        "startLabel": string;
-        "endLabel": string;
-        "startName": string;
-        "endName": string;
-        "min": string;
-        "max": string;
-        "step": number;
-        "zone": string;
-        "zoneName": string;
-    }
     interface CfTimelineAttributes {
         "headingLevel": number;
         "orientation": 'vertical' | 'horizontal';
@@ -23586,7 +22923,6 @@ declare namespace LocalJSX {
         "cf-data-table": Omit<CfDataTable, keyof CfDataTableAttributes> & { [K in keyof CfDataTable & keyof CfDataTableAttributes]?: CfDataTable[K] } & { [K in keyof CfDataTable & keyof CfDataTableAttributes as `attr:${K}`]?: CfDataTableAttributes[K] } & { [K in keyof CfDataTable & keyof CfDataTableAttributes as `prop:${K}`]?: CfDataTable[K] };
         "cf-date-picker": Omit<CfDatePicker, keyof CfDatePickerAttributes> & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes]?: CfDatePicker[K] } & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes as `attr:${K}`]?: CfDatePickerAttributes[K] } & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes as `prop:${K}`]?: CfDatePicker[K] };
         "cf-date-range-picker": Omit<CfDateRangePicker, keyof CfDateRangePickerAttributes> & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes]?: CfDateRangePicker[K] } & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes as `attr:${K}`]?: CfDateRangePickerAttributes[K] } & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes as `prop:${K}`]?: CfDateRangePicker[K] };
-        "cf-date-time-picker": Omit<CfDateTimePicker, keyof CfDateTimePickerAttributes> & { [K in keyof CfDateTimePicker & keyof CfDateTimePickerAttributes]?: CfDateTimePicker[K] } & { [K in keyof CfDateTimePicker & keyof CfDateTimePickerAttributes as `attr:${K}`]?: CfDateTimePickerAttributes[K] } & { [K in keyof CfDateTimePicker & keyof CfDateTimePickerAttributes as `prop:${K}`]?: CfDateTimePicker[K] };
         "cf-delta-indicator": Omit<CfDeltaIndicator, keyof CfDeltaIndicatorAttributes> & { [K in keyof CfDeltaIndicator & keyof CfDeltaIndicatorAttributes]?: CfDeltaIndicator[K] } & { [K in keyof CfDeltaIndicator & keyof CfDeltaIndicatorAttributes as `attr:${K}`]?: CfDeltaIndicatorAttributes[K] } & { [K in keyof CfDeltaIndicator & keyof CfDeltaIndicatorAttributes as `prop:${K}`]?: CfDeltaIndicator[K] };
         "cf-details": Omit<CfDetails, keyof CfDetailsAttributes> & { [K in keyof CfDetails & keyof CfDetailsAttributes]?: CfDetails[K] } & { [K in keyof CfDetails & keyof CfDetailsAttributes as `attr:${K}`]?: CfDetailsAttributes[K] } & { [K in keyof CfDetails & keyof CfDetailsAttributes as `prop:${K}`]?: CfDetails[K] };
         "cf-diagram-canvas": Omit<CfDiagramCanvas, keyof CfDiagramCanvasAttributes> & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes]?: CfDiagramCanvas[K] } & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes as `attr:${K}`]?: CfDiagramCanvasAttributes[K] } & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes as `prop:${K}`]?: CfDiagramCanvas[K] };
@@ -23638,9 +22974,6 @@ declare namespace LocalJSX {
         "cf-matrix-grid": Omit<CfMatrixGrid, keyof CfMatrixGridAttributes> & { [K in keyof CfMatrixGrid & keyof CfMatrixGridAttributes]?: CfMatrixGrid[K] } & { [K in keyof CfMatrixGrid & keyof CfMatrixGridAttributes as `attr:${K}`]?: CfMatrixGridAttributes[K] } & { [K in keyof CfMatrixGrid & keyof CfMatrixGridAttributes as `prop:${K}`]?: CfMatrixGrid[K] };
         "cf-media-player": Omit<CfMediaPlayer, keyof CfMediaPlayerAttributes> & { [K in keyof CfMediaPlayer & keyof CfMediaPlayerAttributes]?: CfMediaPlayer[K] } & { [K in keyof CfMediaPlayer & keyof CfMediaPlayerAttributes as `attr:${K}`]?: CfMediaPlayerAttributes[K] } & { [K in keyof CfMediaPlayer & keyof CfMediaPlayerAttributes as `prop:${K}`]?: CfMediaPlayer[K] };
         "cf-menubar": Omit<CfMenubar, keyof CfMenubarAttributes> & { [K in keyof CfMenubar & keyof CfMenubarAttributes]?: CfMenubar[K] } & { [K in keyof CfMenubar & keyof CfMenubarAttributes as `attr:${K}`]?: CfMenubarAttributes[K] } & { [K in keyof CfMenubar & keyof CfMenubarAttributes as `prop:${K}`]?: CfMenubar[K] };
-        "cf-meter-and-progress-chart": Omit<CfMeterAndProgressChart, keyof CfMeterAndProgressChartAttributes> & { [K in keyof CfMeterAndProgressChart & keyof CfMeterAndProgressChartAttributes]?: CfMeterAndProgressChart[K] } & { [K in keyof CfMeterAndProgressChart & keyof CfMeterAndProgressChartAttributes as `attr:${K}`]?: CfMeterAndProgressChartAttributes[K] } & { [K in keyof CfMeterAndProgressChart & keyof CfMeterAndProgressChartAttributes as `prop:${K}`]?: CfMeterAndProgressChart[K] };
-        "cf-meter-bar": Omit<CfMeterBar, keyof CfMeterBarAttributes> & { [K in keyof CfMeterBar & keyof CfMeterBarAttributes]?: CfMeterBar[K] } & { [K in keyof CfMeterBar & keyof CfMeterBarAttributes as `attr:${K}`]?: CfMeterBarAttributes[K] } & { [K in keyof CfMeterBar & keyof CfMeterBarAttributes as `prop:${K}`]?: CfMeterBar[K] };
-        "cf-metric-card": Omit<CfMetricCard, keyof CfMetricCardAttributes> & { [K in keyof CfMetricCard & keyof CfMetricCardAttributes]?: CfMetricCard[K] } & { [K in keyof CfMetricCard & keyof CfMetricCardAttributes as `attr:${K}`]?: CfMetricCardAttributes[K] } & { [K in keyof CfMetricCard & keyof CfMetricCardAttributes as `prop:${K}`]?: CfMetricCard[K] };
         "cf-metric-strip": Omit<CfMetricStrip, keyof CfMetricStripAttributes> & { [K in keyof CfMetricStrip & keyof CfMetricStripAttributes]?: CfMetricStrip[K] } & { [K in keyof CfMetricStrip & keyof CfMetricStripAttributes as `attr:${K}`]?: CfMetricStripAttributes[K] } & { [K in keyof CfMetricStrip & keyof CfMetricStripAttributes as `prop:${K}`]?: CfMetricStrip[K] };
         "cf-mini-bars": Omit<CfMiniBars, keyof CfMiniBarsAttributes> & { [K in keyof CfMiniBars & keyof CfMiniBarsAttributes]?: CfMiniBars[K] } & { [K in keyof CfMiniBars & keyof CfMiniBarsAttributes as `attr:${K}`]?: CfMiniBarsAttributes[K] } & { [K in keyof CfMiniBars & keyof CfMiniBarsAttributes as `prop:${K}`]?: CfMiniBars[K] };
         "cf-modal-dialog": Omit<CfModalDialog, keyof CfModalDialogAttributes> & { [K in keyof CfModalDialog & keyof CfModalDialogAttributes]?: CfModalDialog[K] } & { [K in keyof CfModalDialog & keyof CfModalDialogAttributes as `attr:${K}`]?: CfModalDialogAttributes[K] } & { [K in keyof CfModalDialog & keyof CfModalDialogAttributes as `prop:${K}`]?: CfModalDialog[K] };
@@ -23660,6 +22993,7 @@ declare namespace LocalJSX {
         "cf-process-list": Omit<CfProcessList, keyof CfProcessListAttributes> & { [K in keyof CfProcessList & keyof CfProcessListAttributes]?: CfProcessList[K] } & { [K in keyof CfProcessList & keyof CfProcessListAttributes as `attr:${K}`]?: CfProcessListAttributes[K] } & { [K in keyof CfProcessList & keyof CfProcessListAttributes as `prop:${K}`]?: CfProcessList[K] };
         "cf-process-list-step": Omit<CfProcessListStep, keyof CfProcessListStepAttributes> & { [K in keyof CfProcessListStep & keyof CfProcessListStepAttributes]?: CfProcessListStep[K] } & { [K in keyof CfProcessListStep & keyof CfProcessListStepAttributes as `attr:${K}`]?: CfProcessListStepAttributes[K] } & { [K in keyof CfProcessListStep & keyof CfProcessListStepAttributes as `prop:${K}`]?: CfProcessListStep[K] };
         "cf-progress-bar": Omit<CfProgressBar, keyof CfProgressBarAttributes> & { [K in keyof CfProgressBar & keyof CfProgressBarAttributes]?: CfProgressBar[K] } & { [K in keyof CfProgressBar & keyof CfProgressBarAttributes as `attr:${K}`]?: CfProgressBarAttributes[K] } & { [K in keyof CfProgressBar & keyof CfProgressBarAttributes as `prop:${K}`]?: CfProgressBar[K] };
+        "cf-progress-chart": Omit<CfProgressChart, keyof CfProgressChartAttributes> & { [K in keyof CfProgressChart & keyof CfProgressChartAttributes]?: CfProgressChart[K] } & { [K in keyof CfProgressChart & keyof CfProgressChartAttributes as `attr:${K}`]?: CfProgressChartAttributes[K] } & { [K in keyof CfProgressChart & keyof CfProgressChartAttributes as `prop:${K}`]?: CfProgressChart[K] };
         "cf-proportion-bar": Omit<CfProportionBar, keyof CfProportionBarAttributes> & { [K in keyof CfProportionBar & keyof CfProportionBarAttributes]?: CfProportionBar[K] } & { [K in keyof CfProportionBar & keyof CfProportionBarAttributes as `attr:${K}`]?: CfProportionBarAttributes[K] } & { [K in keyof CfProportionBar & keyof CfProportionBarAttributes as `prop:${K}`]?: CfProportionBar[K] };
         "cf-pull-quote": Omit<CfPullQuote, keyof CfPullQuoteAttributes> & { [K in keyof CfPullQuote & keyof CfPullQuoteAttributes]?: CfPullQuote[K] } & { [K in keyof CfPullQuote & keyof CfPullQuoteAttributes as `attr:${K}`]?: CfPullQuoteAttributes[K] } & { [K in keyof CfPullQuote & keyof CfPullQuoteAttributes as `prop:${K}`]?: CfPullQuote[K] };
         "cf-pyramid-chart": Omit<CfPyramidChart, keyof CfPyramidChartAttributes> & { [K in keyof CfPyramidChart & keyof CfPyramidChartAttributes]?: CfPyramidChart[K] } & { [K in keyof CfPyramidChart & keyof CfPyramidChartAttributes as `attr:${K}`]?: CfPyramidChartAttributes[K] } & { [K in keyof CfPyramidChart & keyof CfPyramidChartAttributes as `prop:${K}`]?: CfPyramidChart[K] };
@@ -23702,7 +23036,6 @@ declare namespace LocalJSX {
         "cf-text-input": Omit<CfTextInput, keyof CfTextInputAttributes> & { [K in keyof CfTextInput & keyof CfTextInputAttributes]?: CfTextInput[K] } & { [K in keyof CfTextInput & keyof CfTextInputAttributes as `attr:${K}`]?: CfTextInputAttributes[K] } & { [K in keyof CfTextInput & keyof CfTextInputAttributes as `prop:${K}`]?: CfTextInput[K] };
         "cf-textarea": Omit<CfTextarea, keyof CfTextareaAttributes> & { [K in keyof CfTextarea & keyof CfTextareaAttributes]?: CfTextarea[K] } & { [K in keyof CfTextarea & keyof CfTextareaAttributes as `attr:${K}`]?: CfTextareaAttributes[K] } & { [K in keyof CfTextarea & keyof CfTextareaAttributes as `prop:${K}`]?: CfTextarea[K] };
         "cf-time-picker": Omit<CfTimePicker, keyof CfTimePickerAttributes> & { [K in keyof CfTimePicker & keyof CfTimePickerAttributes]?: CfTimePicker[K] } & { [K in keyof CfTimePicker & keyof CfTimePickerAttributes as `attr:${K}`]?: CfTimePickerAttributes[K] } & { [K in keyof CfTimePicker & keyof CfTimePickerAttributes as `prop:${K}`]?: CfTimePicker[K] };
-        "cf-time-range-picker": Omit<CfTimeRangePicker, keyof CfTimeRangePickerAttributes> & { [K in keyof CfTimeRangePicker & keyof CfTimeRangePickerAttributes]?: CfTimeRangePicker[K] } & { [K in keyof CfTimeRangePicker & keyof CfTimeRangePickerAttributes as `attr:${K}`]?: CfTimeRangePickerAttributes[K] } & { [K in keyof CfTimeRangePicker & keyof CfTimeRangePickerAttributes as `prop:${K}`]?: CfTimeRangePicker[K] };
         "cf-timeline": Omit<CfTimeline, keyof CfTimelineAttributes> & { [K in keyof CfTimeline & keyof CfTimelineAttributes]?: CfTimeline[K] } & { [K in keyof CfTimeline & keyof CfTimelineAttributes as `attr:${K}`]?: CfTimelineAttributes[K] } & { [K in keyof CfTimeline & keyof CfTimelineAttributes as `prop:${K}`]?: CfTimeline[K] };
         "cf-timeline-event": Omit<CfTimelineEvent, keyof CfTimelineEventAttributes> & { [K in keyof CfTimelineEvent & keyof CfTimelineEventAttributes]?: CfTimelineEvent[K] } & { [K in keyof CfTimelineEvent & keyof CfTimelineEventAttributes as `attr:${K}`]?: CfTimelineEventAttributes[K] } & { [K in keyof CfTimelineEvent & keyof CfTimelineEventAttributes as `prop:${K}`]?: CfTimelineEvent[K] };
         "cf-toast": Omit<CfToast, keyof CfToastAttributes> & { [K in keyof CfToast & keyof CfToastAttributes]?: CfToast[K] } & { [K in keyof CfToast & keyof CfToastAttributes as `attr:${K}`]?: CfToastAttributes[K] } & { [K in keyof CfToast & keyof CfToastAttributes as `prop:${K}`]?: CfToast[K] };
@@ -24055,14 +23388,6 @@ declare module "@stencil/core" {
              * @fires change - When the user commits a start or an end date, by leaving a field or by choosing dates in the calendar.
              */
             "cf-date-range-picker": LocalJSX.IntrinsicElements["cf-date-range-picker"] & JSXBase.HTMLAttributes<HTMLCfDateRangePickerElement>;
-            /**
-             * A date picker and a time picker in one group, for one moment such as the start of a maintenance window. Both accept
-             * typing, and each has a popup to choose from. The control submits one value, such as `2026-10-30T09:30`, and only when
-             * both the date and the time are there and within the limits.
-             * @fires input - When the user types, or chooses a date or a time.
-             * @fires change - When the user commits a date or a time, by leaving its field or by choosing it.
-             */
-            "cf-date-time-picker": LocalJSX.IntrinsicElements["cf-date-time-picker"] & JSXBase.HTMLAttributes<HTMLCfDateTimePickerElement>;
             /**
              * A delta indicator shows how a figure changed: a direction mark, the amount, and hidden text that says the direction
              * in words. The direction says where the figure went. The sentiment says whether that is good or bad.
@@ -24464,24 +23789,6 @@ declare module "@stencil/core" {
              */
             "cf-menubar": LocalJSX.IntrinsicElements["cf-menubar"] & JSXBase.HTMLAttributes<HTMLCfMenubarElement>;
             /**
-             * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
-             * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
-             * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
-             * @fires cf-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
-             */
-            "cf-meter-and-progress-chart": LocalJSX.IntrinsicElements["cf-meter-and-progress-chart"] & JSXBase.HTMLAttributes<HTMLCfMeterAndProgressChartElement>;
-            /**
-             * A meter bar shows how much of a limit is used: a label, the figures in words, a bar, and, for a warning or an error,
-             * a line that names the state. The consumer sets the state from its own thresholds.
-             */
-            "cf-meter-bar": LocalJSX.IntrinsicElements["cf-meter-bar"] & JSXBase.HTMLAttributes<HTMLCfMeterBarElement>;
-            /**
-             * A metric card shows one figure with its change, an optional trend chart, and an optional link to the report the
-             * figure comes from. The label, value, change, and link text are attributes. The chart is the content of the `chart`
-             * slot.
-             */
-            "cf-metric-card": LocalJSX.IntrinsicElements["cf-metric-card"] & JSXBase.HTMLAttributes<HTMLCfMetricCardElement>;
-            /**
              * A metric strip shows 2 to 4 stat blocks in one bordered strip, with the period they share. The stat blocks are
              * `cf-stat-block` tags between the tags, or the `items` property: [{ label, value, direction, sentiment, delta,
              * context, href }]. An entry with an `href` has its label as a link that covers the whole item, as in a drill-down.
@@ -24608,9 +23915,18 @@ declare module "@stencil/core" {
              */
             "cf-process-list-step": LocalJSX.IntrinsicElements["cf-process-list-step"] & JSXBase.HTMLAttributes<HTMLCfProcessListStepElement>;
             /**
-             * A bar that shows how much of a task is done. Leave `value` out when the amount is not known.
+             * A bar that shows how much of a task is done, or, with `measure`, how much of a limit is used. Leave `value` out when
+             * the amount of a task is not known. The page sets the look from its own thresholds, and `status` names the state in
+             * words under the bar.
              */
             "cf-progress-bar": LocalJSX.IntrinsicElements["cf-progress-bar"] & JSXBase.HTMLAttributes<HTMLCfProgressBarElement>;
+            /**
+             * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
+             * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
+             * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
+             * @fires cf-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
+             */
+            "cf-progress-chart": LocalJSX.IntrinsicElements["cf-progress-chart"] & JSXBase.HTMLAttributes<HTMLCfProgressChartElement>;
             /**
              * One bar split into parts that add up to a whole. The thin form sits beside figures and prints no text. The tall form
              * prints the share of each part that has room for it. More than 6 parts fold the smallest into "Other".
@@ -24810,9 +24126,11 @@ declare module "@stencil/core" {
              */
             "cf-splitter": LocalJSX.IntrinsicElements["cf-splitter"] & JSXBase.HTMLAttributes<HTMLCfSplitterElement>;
             /**
-             * A stat block shows one number with its label, and optionally its change and what the change is compared with. The
-             * label, value, unit, change, and context are attributes. The direction says where the figure went. The sentiment says
-             * whether that is good or bad. With `href`, the label is a link that covers the whole block.
+             * A stat block shows one number with its label, and optionally its change, what the change is compared with, a trend
+             * chart and a link. The label, value, unit, change, and context are attributes. The direction says where the figure
+             * went. The sentiment says whether that is good or bad. With `href`, the label is a link that covers the whole block;
+             * with `link-text` as well, the link is a line of its own under the figure. Inside a `cf-card` it is a card of one
+             * figure. The display size is for the one figure of a slide.
              */
             "cf-stat-block": LocalJSX.IntrinsicElements["cf-stat-block"] & JSXBase.HTMLAttributes<HTMLCfStatBlockElement>;
             /**
@@ -24917,14 +24235,6 @@ declare module "@stencil/core" {
              * @fires change - When the user commits a time, by choosing one or by leaving the field.
              */
             "cf-time-picker": LocalJSX.IntrinsicElements["cf-time-picker"] & JSXBase.HTMLAttributes<HTMLCfTimePickerElement>;
-            /**
-             * A start and an end time on one day, in one group, such as opening hours or a room booking. Both fields accept typing,
-             * and each has a list to choose from. The list of end times begins at the start time. The control submits two values,
-             * such as `09:30` and `17:00`.
-             * @fires input - When the user types, or chooses a time.
-             * @fires change - When the user commits a time, by leaving its field or by choosing it.
-             */
-            "cf-time-range-picker": LocalJSX.IntrinsicElements["cf-time-range-picker"] & JSXBase.HTMLAttributes<HTMLCfTimeRangePickerElement>;
             /**
              * A timeline shows events in the order they happened, joined by a line. Each event is a `cf-timeline-event` between the
              * tags, with its title as the `heading` attribute, when it happened as the `time` attribute, and its detail as the

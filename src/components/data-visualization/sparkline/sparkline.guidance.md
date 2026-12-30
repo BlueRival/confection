@@ -35,5 +35,5 @@
 - `line-chart`: the full chart with axes, tooltip, and table.
 - `mini-bars`: a tiny series of bars.
 - `ring-progress`: one percent as a ring.
-- `stat-block`, `metric-card`: tiles that hold a number and a sparkline.
+- `stat-block`: a number with a sparkline in its `chart` slot.
 - `data-table`: a sparkline may sit in a table cell.

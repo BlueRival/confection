@@ -1,3 +1,14 @@
+## 0.42.0 - 2026-12-30
+
+- Added: `cf-stat-block` has a `chart` slot for a trend chart, `link-text` for a link under the figure, `size="display"` for the one figure of a slide, and `variant="on-brand"`.
+- Added: `cf-progress-bar` has `measure` for an amount against a limit, `variant="warning"`, and `status` for a line that names the state.
+- Changed: `cf-metric-card` is removed. Upgrade: use `<cf-card><cf-stat-block ...></cf-stat-block></cf-card>` with the same settings; `variant` goes on the card, and the chart goes in the `chart` slot of the stat block. The example "Metric card" shows it.
+- Changed: the `cf-big-number-block` classes are removed. Upgrade: use `cf-stat-block`: `size="large"` for the usual block, `size="display"` for the hero, `centered`, `variant="on-brand"`; the comparison becomes `delta`, `direction`, `sentiment` and `context`.
+- Changed: `cf-meter-bar` is removed. Upgrade: use `<cf-progress-bar measure>`; `value` (the words) becomes `value-text`, `percent` becomes `value`, `state` becomes `variant` (`normal` is `default`), `size="small"` becomes `size="sm"`.
+- Changed: `cf-meter-and-progress-chart` is renamed `cf-progress-chart`. Upgrade: change the tag name; its settings are the same.
+- Changed: `cf-date-time-picker` is removed. Upgrade: put a `cf-date-picker` and a `cf-time-picker` in the `row` slot of a `cf-fieldset`, join the two values in the page, and set the error of the two together on the fieldset. The example "Date and time" shows it.
+- Changed: `cf-time-range-picker` is removed. Upgrade: put two `cf-time-picker` elements in the `row` slot of a `cf-fieldset`, and set `min` of the second to the value of the first. The example "Start and end time" shows it.
+
 ## 0.41.0 - 2026-12-30
 
 - Added: container widths `cf-container--narrow` and `cf-container--text`, the cluster kind `cf-cluster--bottom`, and a brand colored style of the `mark` tag.
