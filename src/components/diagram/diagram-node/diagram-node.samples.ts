@@ -1,8 +1,7 @@
 import type { Sample } from '../../../../spec-support/sample.ts';
+import { COINWELL } from '../../../shared/sample-logos.ts';
 
 const GRID = 'position: relative; display: grid; align-items: center; justify-items: center;';
-const LOGO =
-  '<svg slot="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="7" fill="var(--cf-color-dataviz-categorical-5)"/><circle cx="16" cy="12" r="6" fill="var(--cf-color-dataviz-categorical-2)" fill-opacity="0.8"/></svg>';
 
 export const samples: readonly Sample[] = [
   {
@@ -24,7 +23,7 @@ export const samples: readonly Sample[] = [
   <cf-diagram-node id="system-shop" label="Shop" detail="Website" icon="globe" color="1" status="success" status-text="Healthy"></cf-diagram-node>
   <cf-diagram-node id="system-orders" label="Orders" detail="Service" icon="server" color="2" emphasis="strong" status="warning" status-text="Slow"></cf-diagram-node>
   <cf-diagram-node id="system-data" shape="cylinder" label="Order data" color="5"></cf-diagram-node>
-  <cf-diagram-node id="system-pay" label="Coinwell" detail="Takes payments" emphasis="quiet" badge="New">${LOGO}</cf-diagram-node>
+  <cf-diagram-node id="system-pay" label="Coinwell" detail="Takes payments" emphasis="quiet" badge="New" src="${COINWELL}"></cf-diagram-node>
   <cf-diagram-node id="system-queue" shape="tube" label="Shipments" color="7"></cf-diagram-node>
   <cf-diagram-node id="system-old" label="Old warehouse" retired></cf-diagram-node>
   <cf-diagram-node id="system-note" shape="note" label="Note" detail="A person moves the last orders by hand." style="grid-column: 3"></cf-diagram-node>

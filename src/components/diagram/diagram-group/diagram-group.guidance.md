@@ -26,5 +26,5 @@
 
 ## Related items
 
-- `diagram-canvas`: places the groups and the nodes.
+- `diagram-canvas`: draws and places the groups and the nodes from data. A node with `nodes` of its own is a group.
 - `diagram-node`: one thing in a group.

@@ -131,7 +131,7 @@ const history = () =>
   );
 
 // The network: the row and the column of each hub, from the east at the top to the west, and the ways that trucks drive between them.
-const PLACES = { ewr: '1 / 1', atl: '1 / 2', chi: '2 / 1', dal: '2 / 2', den: '3 / 1', lax: '3 / 2' };
+const PLACES = { ewr: [1, 1], atl: [1, 2], chi: [2, 1], dal: [2, 2], den: [3, 1], lax: [3, 2] };
 const [WEST, SOUTH] = [
   { fromSide: 'bottom', toSide: 'top' },
   { fromSide: 'end', toSide: 'start' },
@@ -146,14 +146,14 @@ const WAYS = [
   { from: 'hub-den', to: 'hub-lax', ...SOUTH },
 ];
 
-const hubNode = ({ id, name, load, status }) =>
-  el('cf-diagram-node', {
-    id: `hub-${id}`,
-    style: `grid-area: ${PLACES[id]}`,
-    label: name,
-    detail: `${load}% full`,
-    ...(status === 'Operational' ? {} : { status: 'warning', statusText: 'Delayed' }),
-  });
+const hubNode = ({ id, name, load, status }) => ({
+  id: `hub-${id}`,
+  row: PLACES[id][0],
+  column: PLACES[id][1],
+  label: name,
+  detail: `${load}% full`,
+  ...(status === 'Operational' ? {} : { status: 'warning', statusText: 'Delayed' }),
+});
 
 const network = () =>
   chartCard(
@@ -162,12 +162,10 @@ const network = () =>
       heading: 'How trucks move between the hubs',
       takeaway: 'With Interstate 70 closed, parcels for the west go through Dallas.',
     },
-    el(
-      'cf-diagram-canvas',
-      { label: 'Trucks drive from Newark to Chicago and Denver, from Atlanta to Dallas and Los Angeles, and south from each northern hub.' },
-      el('cf-diagram-group', { label: 'Hubs, from east to west' }, ...hubs.map(hubNode)),
-      ...WAYS.map((way) => el('cf-connector', way)),
-    ),
+    el('cf-diagram-canvas', {
+      label: 'Trucks drive from Newark to Chicago and Denver, from Atlanta to Dallas and Los Angeles, and south from each northern hub.',
+      data: { nodes: [{ label: 'Hubs, from east to west', nodes: hubs.map(hubNode) }], links: WAYS },
+    }),
   );
 
 function live() {

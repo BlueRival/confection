@@ -5,7 +5,6 @@ import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
 import { textOf } from '../../../shared/language/language';
 import type { StatusTone } from '../../../shared/setting-types';
-import { SlotWatcher } from '../../../shared/slots';
 
 /** How many chart colors a brand has. */
 const COLORS = 8;
@@ -16,11 +15,10 @@ const isTone = (name: string): name is IconName & StatusTone => TONES.includes(n
  * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
  * kind it is, and the label names it. It grows with its text.
  *
- * Give it an `id` and join it to others with `connector`.
+ * A `diagram-canvas` draws its nodes from data. In a drawing that you lay out yourself, give a node an `id` and join it to others with `connector`.
  *
- * @slot icon - A logo or a picture in place of the icon.
  * @part base - The shape.
- * @part icon - Each icon it shows.
+ * @part icon - The icon or the logo.
  * @part label - The name.
  * @part detail - The line under the name.
  * @part status - The icon and the text of the status.
@@ -38,6 +36,8 @@ export class CfDiagramNode {
   @Prop({ reflect: true }) shape: 'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note' = 'box';
   /** The icon before the text. */
   @Prop() icon?: IconName;
+  /** The address of a logo or a picture, in place of the icon. */
+  @Prop() src = '';
   /** The color: 0 for neutral, or 1 to 8 for a chart color of the brand. */
   @Prop({ reflect: true }) color = 0;
   /** How much the node stands out: strong has a thick border, and quiet a gray surface, such as for a system of somebody else. */
@@ -51,23 +51,14 @@ export class CfDiagramNode {
   /** Marks a thing that is no longer in use. Its badge says "Retired" unless `badge` says more. */
   @Prop({ reflect: true }) retired = false;
 
-  private readonly slots = new SlotWatcher(() => this.host);
-
-  connectedCallback(): void {
-    this.slots.connect();
-  }
-
-  disconnectedCallback(): void {
-    this.slots.disconnect();
-  }
-
+  // The label names the thing, so a logo says nothing more.
   private iconBox(): VNode | null {
-    if (!this.slots.has('icon') && !this.icon) {
+    if (!this.src && !this.icon) {
       return null;
     }
     return (
       <span class="cf-diagram-node__icon">
-        <slot name="icon">{this.icon && <Icon name={this.icon} />}</slot>
+        {this.src ? <img class="cf-diagram-node__logo" part="icon" src={this.src} alt="" /> : this.icon && <Icon name={this.icon} />}
       </span>
     );
   }

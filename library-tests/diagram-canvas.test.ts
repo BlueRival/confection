@@ -1,25 +1,33 @@
 // The canvas in each engine: nodes in the order of the connectors, a parent in the middle of its children, lanes that share columns, and scrolling.
 import type { Browser, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import type { DiagramData, DiagramLink, DiagramNode } from '../src/shared/diagram/diagram-data.ts';
 import { ENGINE_NAMES, launch } from './engines.ts';
 import { openLibraryPage, readPrefix, registerLibrary } from './open-library.ts';
 
 const PREFIX = readPrefix();
 const tag = (name: string, settings: string, content = ''): string => `<${PREFIX}-${name} ${settings}>${content}</${PREFIX}-${name}>`;
-const node = (id: string): string => tag('diagram-node', `id="${id}" label="${id}"`);
-const link = (from: string, to: string): string => tag('connector', `id="${from}-${to}" from="${from}" to="${to}"`);
-const TREE = node('parent') + node('left') + node('right') + link('parent', 'left') + link('parent', 'right');
-const LANES =
-  tag('diagram-group', 'id="upper" label="Upper"', node('first') + node('third')) +
-  tag('diagram-group', 'id="lower" label="A lane with a long name"', node('second') + node('fourth')) +
-  link('first', 'second') +
-  link('second', 'third') +
-  link('third', 'fourth');
+const nodes = (...ids: string[]): DiagramNode[] => ids.map((id) => ({ id, label: id }));
+const link = (from: string, to: string): DiagramLink => ({ from, to });
+const DATA: Readonly<Record<string, DiagramData>> = {
+  tree: { nodes: nodes('parent', 'left', 'right'), links: [link('parent', 'left'), link('parent', 'right')] },
+  mixed: { nodes: nodes('drawn', 'given'), links: [link('drawn', 'given')] },
+  lanes: {
+    nodes: [
+      { id: 'upper', label: 'Upper', nodes: nodes('first', 'third') },
+      { id: 'lower', label: 'A lane with a long name', nodes: nodes('second', 'fourth') },
+    ],
+    links: [link('first', 'second'), link('second', 'third'), link('third', 'fourth')],
+  },
+  narrow: { nodes: nodes('one', 'two', 'three'), links: [link('one', 'two'), link('two', 'three')] },
+  turned: { nodes: nodes('start', 'end'), links: [link('start', 'end')] },
+};
 const BODY =
-  tag('diagram-canvas', 'id="tree" direction="down"', TREE) +
-  tag('diagram-canvas', 'id="lanes" lanes', LANES) +
-  `<div style="width: 300px">${tag('diagram-canvas', 'id="narrow" label="Narrow"', node('one') + node('two') + node('three') + link('one', 'two') + link('two', 'three'))}</div>` +
-  `<div dir="rtl">${tag('diagram-canvas', '', node('start') + node('end') + link('start', 'end'))}</div>`;
+  tag('diagram-canvas', 'id="tree" direction="down"') +
+  tag('diagram-canvas', 'id="mixed"', `<b slot="given" id="own" style="display: block; width: 180px">Our own content</b>`) +
+  tag('diagram-canvas', 'id="lanes" lanes') +
+  `<div style="width: 300px">${tag('diagram-canvas', 'id="narrow" label="Narrow"')}</div>` +
+  `<div dir="rtl">${tag('diagram-canvas', 'id="turned"')}</div>`;
 
 interface Box {
   readonly left: number;
@@ -35,11 +43,9 @@ describe.each(ENGINE_NAMES)('a diagram canvas in %s', (engine) => {
   beforeAll(async () => {
     browser = await launch(engine);
     page = await openLibraryPage(browser, BODY);
-    await registerLibrary(
-      page,
-      ['diagram-canvas', 'diagram-group', 'diagram-node', 'connector'].map((name) => `${PREFIX}-${name}`),
-    );
-    await page.locator('#start-end [part="line"]').waitFor({ state: 'attached' });
+    await registerLibrary(page, [`${PREFIX}-diagram-canvas`]);
+    await page.evaluate((all) => Object.entries(all).forEach(([id, data]) => Object.assign(document.getElementById(id) ?? {}, { data })), DATA);
+    await page.locator('#turned [part="line"]').waitFor({ state: 'attached' });
   });
   afterAll(() => browser.close());
 
@@ -55,6 +61,13 @@ describe.each(ENGINE_NAMES)('a diagram canvas in %s', (engine) => {
     expect(left?.top).toBeGreaterThan(parent?.bottom ?? 0);
     expect(left?.top).toBe(right?.top);
     expect(parent?.middle).toBeCloseTo(((left?.left ?? 0) + (right?.right ?? 0)) / 2, 0);
+  });
+
+  it('shows what the page gives for a node in the place of the node, and links lead to it', async () => {
+    const [own, given] = await boxesOf('own', 'given');
+    expect(own).toEqual(given);
+    const end = await page.locator('#mixed [part="line"]').evaluate((line) => line.getBoundingClientRect().right);
+    expect(Math.abs(end - (own?.left ?? 0))).toBeLessThan(15);
   });
 
   it('has each step of a lane further on than the step before it in any lane', async () => {

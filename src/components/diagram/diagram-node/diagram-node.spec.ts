@@ -4,9 +4,9 @@ import { allInside, inside, textsOf } from '../../../../spec-support/user.ts';
 import './diagram-node.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import type { Sample } from '../../../../spec-support/sample.ts';
+import { COINWELL } from '../../../shared/sample-logos.ts';
 
-const node = (settings: string, content = ''): Promise<HTMLElement> =>
-  mount(`<cf-diagram-node label="Orders" ${settings}>${content}</cf-diagram-node>`);
+const node = (settings: string): Promise<HTMLElement> => mount(`<cf-diagram-node label="Orders" ${settings}></cf-diagram-node>`);
 const colorOf = async (settings: string): Promise<string> => inside(await node(settings), '[part="base"]').style.getPropertyValue('--_color');
 
 describe('diagram-node', () => {
@@ -33,20 +33,22 @@ describe('diagram-node', () => {
   });
 
   it('shows a logo in place of the icon', async () => {
-    expect(allInside(await node(''), 'slot[name="icon"]')).toEqual([]);
-    expect(allInside(await node('', '<img slot="icon" alt="" />'), 'slot[name="icon"]')).toHaveLength(1);
+    expect(allInside(await node(''), '[part="icon"]')).toEqual([]);
+    const icons = allInside(await node('icon="server" src="logo.png"'), '[part="icon"]');
+    expect(icons.map((one) => [one.localName, one.getAttribute('src'), one.getAttribute('alt')])).toEqual([['img', 'logo.png', '']]);
   });
 });
 
 // The samples are drawings of several nodes. The contract reads one node at a time, so it gets one of each kind.
-const one = (settings: Sample['settings'], html = ''): Sample => ({
+const one = (settings: Sample['settings']): Sample => ({
   name: 'One node',
   tag: 'cf-diagram-node',
   settings: { label: 'Orders', ...settings },
-  html,
+  html: '',
 });
 checkContract(import.meta.dirname, [
-  one({ detail: 'Service', icon: 'server', color: 1, status: 'success', statusText: 'Healthy', badge: 'New' }, '<svg slot="icon"></svg>'),
+  one({ detail: 'Service', icon: 'server', color: 1, status: 'success', statusText: 'Healthy', badge: 'New' }),
+  one({ src: COINWELL }),
   one({ icon: 'server', retired: true }),
   one({ shape: 'pill', emphasis: 'strong', status: 'warning', statusText: 'Slow' }),
   one({ shape: 'diamond', emphasis: 'quiet', status: 'error', statusText: 'Down' }),

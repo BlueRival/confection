@@ -34,6 +34,7 @@ import { NamedSide } from "./components/diagram/connector/connector.helpers";
 import { DataColumn, DataRow, RowFilter, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
 import { DateRangePreset } from "./components/inputs/date-range-picker/date-range-picker.presets";
 import { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
+import { DiagramData } from "./shared/diagram/diagram-data";
 import { PaperMargins, PaperOrientation, PaperSize } from "./components/canvases/document-canvas/document-canvas.types";
 import { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
 import { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
@@ -100,6 +101,7 @@ export { NamedSide } from "./components/diagram/connector/connector.helpers";
 export { DataColumn, DataRow, RowFilter, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
 export { DateRangePreset } from "./components/inputs/date-range-picker/date-range-picker.presets";
 export { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
+export { DiagramData } from "./shared/diagram/diagram-data";
 export { PaperMargins, PaperOrientation, PaperSize } from "./components/canvases/document-canvas/document-canvas.types";
 export { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
 export { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
@@ -2705,9 +2707,11 @@ export namespace Components {
         "summary": string;
     }
     /**
-     * A diagram canvas is the area of a diagram: a network, a system, a process, an organization. Put the nodes, the groups and the connectors in it, in the order in
-     * which they are read. The canvas places them by itself: a node that a connector leads to comes after the node that the connector comes from.
-     * It scrolls sideways where the diagram is wider than the page. To place one thing yourself, give it the CSS property `grid-area`.
+     * A diagram canvas draws a diagram from data: a network, a system, a process, an organization. `data` holds the `nodes` and the `links` between them, in the order
+     * in which they are read. A node that holds `nodes` is a group with a frame. The canvas places everything by itself: a node that a link leads to comes after the
+     * node that the link comes from.
+     * To show something else in the place of a node, such as a card, put it in the canvas with `slot` set to the id of the node.
+     * It scrolls sideways where the diagram is wider than the page.
      */
     interface CfDiagramCanvas {
         /**
@@ -2715,6 +2719,11 @@ export namespace Components {
           * @default 'center'
          */
         "align": 'center' | 'start';
+        /**
+          * The diagram: its `nodes`, and the `links` between them by the ids of the nodes.
+          * @default { nodes: [] }
+         */
+        "data": DiagramData;
         /**
           * Which way the diagram runs: across the page, or down it, such as for an organization.
           * @default 'across'
@@ -2734,7 +2743,7 @@ export namespace Components {
     /**
      * A diagram group is a frame with a name around the nodes that belong together: a place, a network, a project, a team. A group can lie in a group. In a
      * `diagram-canvas` with `lanes` each group is one lane.
-     * Put the connectors beside the groups, in the canvas, also those between two nodes of one group.
+     * A `diagram-canvas` draws its groups from data: a node that holds `nodes` is a group.
      */
     interface CfDiagramGroup {
         /**
@@ -2761,7 +2770,7 @@ export namespace Components {
     /**
      * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
      * kind it is, and the label names it. It grows with its text.
-     * Give it an `id` and join it to others with `connector`.
+     * A `diagram-canvas` draws its nodes from data. In a drawing that you lay out yourself, give a node an `id` and join it to others with `connector`.
      */
     interface CfDiagramNode {
         /**
@@ -2803,6 +2812,11 @@ export namespace Components {
           * @default 'box'
          */
         "shape": 'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note';
+        /**
+          * The address of a logo or a picture, in place of the icon.
+          * @default ''
+         */
+        "src": string;
         /**
           * The meaning of the status. It shows with `status-text`.
           * @default 'neutral'
@@ -6951,13 +6965,19 @@ export namespace Components {
         "value": string;
     }
     /**
-     * A sequence diagram shows who sends what to whom, in the order of time. Put a `diagram-node` in it for each participant, and then a `connector` for each
-     * message, in the order in which they happen. The diagram draws the line of each participant and places every message on it.
-     * A dashed connector is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A connector from a participant to
-     * itself is a step that it does alone.
+     * A sequence diagram shows who sends what to whom, in the order of time. It draws from data: the `nodes` are the participants, and the `links` are the messages
+     * in the order in which they happen. The format is the one of `diagram-canvas`.
+     * A dashed link is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A link from a participant to itself is a step
+     * that it does alone.
+     * To show something else in the place of a participant, put it in the diagram with `slot` set to the id of the participant.
      * It scrolls sideways where it is wider than the page.
      */
     interface CfSequenceDiagram {
+        /**
+          * The diagram: the participants as `nodes`, and the messages between them as `links`, by the ids of the participants.
+          * @default { nodes: [] }
+         */
+        "data": DiagramData;
         /**
           * What the diagram shows, in one sentence. A screen reader says it before the content.
           * @default ''
@@ -10216,9 +10236,11 @@ declare global {
         new (): HTMLCfDetailsElement;
     };
     /**
-     * A diagram canvas is the area of a diagram: a network, a system, a process, an organization. Put the nodes, the groups and the connectors in it, in the order in
-     * which they are read. The canvas places them by itself: a node that a connector leads to comes after the node that the connector comes from.
-     * It scrolls sideways where the diagram is wider than the page. To place one thing yourself, give it the CSS property `grid-area`.
+     * A diagram canvas draws a diagram from data: a network, a system, a process, an organization. `data` holds the `nodes` and the `links` between them, in the order
+     * in which they are read. A node that holds `nodes` is a group with a frame. The canvas places everything by itself: a node that a link leads to comes after the
+     * node that the link comes from.
+     * To show something else in the place of a node, such as a card, put it in the canvas with `slot` set to the id of the node.
+     * It scrolls sideways where the diagram is wider than the page.
      */
     interface HTMLCfDiagramCanvasElement extends Components.CfDiagramCanvas, HTMLStencilElement {
     }
@@ -10229,7 +10251,7 @@ declare global {
     /**
      * A diagram group is a frame with a name around the nodes that belong together: a place, a network, a project, a team. A group can lie in a group. In a
      * `diagram-canvas` with `lanes` each group is one lane.
-     * Put the connectors beside the groups, in the canvas, also those between two nodes of one group.
+     * A `diagram-canvas` draws its groups from data: a node that holds `nodes` is a group.
      */
     interface HTMLCfDiagramGroupElement extends Components.CfDiagramGroup, HTMLStencilElement {
     }
@@ -10240,7 +10262,7 @@ declare global {
     /**
      * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
      * kind it is, and the label names it. It grows with its text.
-     * Give it an `id` and join it to others with `connector`.
+     * A `diagram-canvas` draws its nodes from data. In a drawing that you lay out yourself, give a node an `id` and join it to others with `connector`.
      */
     interface HTMLCfDiagramNodeElement extends Components.CfDiagramNode, HTMLStencilElement {
     }
@@ -12056,10 +12078,11 @@ declare global {
         new (): HTMLCfSelectElement;
     };
     /**
-     * A sequence diagram shows who sends what to whom, in the order of time. Put a `diagram-node` in it for each participant, and then a `connector` for each
-     * message, in the order in which they happen. The diagram draws the line of each participant and places every message on it.
-     * A dashed connector is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A connector from a participant to
-     * itself is a step that it does alone.
+     * A sequence diagram shows who sends what to whom, in the order of time. It draws from data: the `nodes` are the participants, and the `links` are the messages
+     * in the order in which they happen. The format is the one of `diagram-canvas`.
+     * A dashed link is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A link from a participant to itself is a step
+     * that it does alone.
+     * To show something else in the place of a participant, put it in the diagram with `slot` set to the id of the participant.
      * It scrolls sideways where it is wider than the page.
      */
     interface HTMLCfSequenceDiagramElement extends Components.CfSequenceDiagram, HTMLStencilElement {
@@ -16239,9 +16262,11 @@ declare namespace LocalJSX {
         "summary"?: string;
     }
     /**
-     * A diagram canvas is the area of a diagram: a network, a system, a process, an organization. Put the nodes, the groups and the connectors in it, in the order in
-     * which they are read. The canvas places them by itself: a node that a connector leads to comes after the node that the connector comes from.
-     * It scrolls sideways where the diagram is wider than the page. To place one thing yourself, give it the CSS property `grid-area`.
+     * A diagram canvas draws a diagram from data: a network, a system, a process, an organization. `data` holds the `nodes` and the `links` between them, in the order
+     * in which they are read. A node that holds `nodes` is a group with a frame. The canvas places everything by itself: a node that a link leads to comes after the
+     * node that the link comes from.
+     * To show something else in the place of a node, such as a card, put it in the canvas with `slot` set to the id of the node.
+     * It scrolls sideways where the diagram is wider than the page.
      */
     interface CfDiagramCanvas {
         /**
@@ -16249,6 +16274,11 @@ declare namespace LocalJSX {
           * @default 'center'
          */
         "align"?: 'center' | 'start';
+        /**
+          * The diagram: its `nodes`, and the `links` between them by the ids of the nodes.
+          * @default { nodes: [] }
+         */
+        "data"?: DiagramData;
         /**
           * Which way the diagram runs: across the page, or down it, such as for an organization.
           * @default 'across'
@@ -16268,7 +16298,7 @@ declare namespace LocalJSX {
     /**
      * A diagram group is a frame with a name around the nodes that belong together: a place, a network, a project, a team. A group can lie in a group. In a
      * `diagram-canvas` with `lanes` each group is one lane.
-     * Put the connectors beside the groups, in the canvas, also those between two nodes of one group.
+     * A `diagram-canvas` draws its groups from data: a node that holds `nodes` is a group.
      */
     interface CfDiagramGroup {
         /**
@@ -16295,7 +16325,7 @@ declare namespace LocalJSX {
     /**
      * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
      * kind it is, and the label names it. It grows with its text.
-     * Give it an `id` and join it to others with `connector`.
+     * A `diagram-canvas` draws its nodes from data. In a drawing that you lay out yourself, give a node an `id` and join it to others with `connector`.
      */
     interface CfDiagramNode {
         /**
@@ -16337,6 +16367,11 @@ declare namespace LocalJSX {
           * @default 'box'
          */
         "shape"?: 'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note';
+        /**
+          * The address of a logo or a picture, in place of the icon.
+          * @default ''
+         */
+        "src"?: string;
         /**
           * The meaning of the status. It shows with `status-text`.
           * @default 'neutral'
@@ -21660,13 +21695,19 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
-     * A sequence diagram shows who sends what to whom, in the order of time. Put a `diagram-node` in it for each participant, and then a `connector` for each
-     * message, in the order in which they happen. The diagram draws the line of each participant and places every message on it.
-     * A dashed connector is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A connector from a participant to
-     * itself is a step that it does alone.
+     * A sequence diagram shows who sends what to whom, in the order of time. It draws from data: the `nodes` are the participants, and the `links` are the messages
+     * in the order in which they happen. The format is the one of `diagram-canvas`.
+     * A dashed link is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A link from a participant to itself is a step
+     * that it does alone.
+     * To show something else in the place of a participant, put it in the diagram with `slot` set to the id of the participant.
      * It scrolls sideways where it is wider than the page.
      */
     interface CfSequenceDiagram {
+        /**
+          * The diagram: the participants as `nodes`, and the messages between them as `links`, by the ids of the participants.
+          * @default { nodes: [] }
+         */
+        "data"?: DiagramData;
         /**
           * What the diagram shows, in one sentence. A screen reader says it before the content.
           * @default ''
@@ -24453,6 +24494,7 @@ declare namespace LocalJSX {
         "detail": string;
         "shape": 'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note';
         "icon": IconName;
+        "src": string;
         "color": number;
         "emphasis": 'none' | 'strong' | 'quiet';
         "status": StatusTone;
@@ -26033,21 +26075,23 @@ declare module "@stencil/core" {
              */
             "cf-details": LocalJSX.IntrinsicElements["cf-details"] & JSXBase.HTMLAttributes<HTMLCfDetailsElement>;
             /**
-             * A diagram canvas is the area of a diagram: a network, a system, a process, an organization. Put the nodes, the groups and the connectors in it, in the order in
-             * which they are read. The canvas places them by itself: a node that a connector leads to comes after the node that the connector comes from.
-             * It scrolls sideways where the diagram is wider than the page. To place one thing yourself, give it the CSS property `grid-area`.
+             * A diagram canvas draws a diagram from data: a network, a system, a process, an organization. `data` holds the `nodes` and the `links` between them, in the order
+             * in which they are read. A node that holds `nodes` is a group with a frame. The canvas places everything by itself: a node that a link leads to comes after the
+             * node that the link comes from.
+             * To show something else in the place of a node, such as a card, put it in the canvas with `slot` set to the id of the node.
+             * It scrolls sideways where the diagram is wider than the page.
              */
             "cf-diagram-canvas": LocalJSX.IntrinsicElements["cf-diagram-canvas"] & JSXBase.HTMLAttributes<HTMLCfDiagramCanvasElement>;
             /**
              * A diagram group is a frame with a name around the nodes that belong together: a place, a network, a project, a team. A group can lie in a group. In a
              * `diagram-canvas` with `lanes` each group is one lane.
-             * Put the connectors beside the groups, in the canvas, also those between two nodes of one group.
+             * A `diagram-canvas` draws its groups from data: a node that holds `nodes` is a group.
              */
             "cf-diagram-group": LocalJSX.IntrinsicElements["cf-diagram-group"] & JSXBase.HTMLAttributes<HTMLCfDiagramGroupElement>;
             /**
              * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
              * kind it is, and the label names it. It grows with its text.
-             * Give it an `id` and join it to others with `connector`.
+             * A `diagram-canvas` draws its nodes from data. In a drawing that you lay out yourself, give a node an `id` and join it to others with `connector`.
              */
             "cf-diagram-node": LocalJSX.IntrinsicElements["cf-diagram-node"] & JSXBase.HTMLAttributes<HTMLCfDiagramNodeElement>;
             /**
@@ -26576,10 +26620,11 @@ declare module "@stencil/core" {
              */
             "cf-select": LocalJSX.IntrinsicElements["cf-select"] & JSXBase.HTMLAttributes<HTMLCfSelectElement>;
             /**
-             * A sequence diagram shows who sends what to whom, in the order of time. Put a `diagram-node` in it for each participant, and then a `connector` for each
-             * message, in the order in which they happen. The diagram draws the line of each participant and places every message on it.
-             * A dashed connector is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A connector from a participant to
-             * itself is a step that it does alone.
+             * A sequence diagram shows who sends what to whom, in the order of time. It draws from data: the `nodes` are the participants, and the `links` are the messages
+             * in the order in which they happen. The format is the one of `diagram-canvas`.
+             * A dashed link is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A link from a participant to itself is a step
+             * that it does alone.
+             * To show something else in the place of a participant, put it in the diagram with `slot` set to the id of the participant.
              * It scrolls sideways where it is wider than the page.
              */
             "cf-sequence-diagram": LocalJSX.IntrinsicElements["cf-sequence-diagram"] & JSXBase.HTMLAttributes<HTMLCfSequenceDiagramElement>;

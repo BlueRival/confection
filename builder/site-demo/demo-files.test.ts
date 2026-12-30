@@ -23,6 +23,10 @@ describe('the files a script loads', () => {
     expect(importsOf("import { a } from './p-D.js';")).toEqual(['p-D.js']);
   });
 
+  it('does not take a sentence of a template for an import', () => {
+    expect(importsOf('`The link from "${e.from}" to "${e.to}"`')).toEqual([]);
+  });
+
   it('refuses an import from outside the folder, which a demo could not serve', () => {
     expect(() => importsOf('import"../x.js";')).toThrow('../x.js');
   });

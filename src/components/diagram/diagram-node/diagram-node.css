@@ -163,6 +163,12 @@
     block-size: 100%;
   }
 
+  .cf-diagram-node__logo {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+  }
+
   .cf-diagram-node__text {
     position: relative;
     display: grid;
