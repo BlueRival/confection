@@ -29,6 +29,13 @@ export const RESERVED_BRAND_NAMES = ['spectrum', 'official'] as const;
 /** How the colors that the brand states meet. `none`: each stands alone. `gradient`: one runs into the next. `stripes`: they stand side by side. */
 export const BLENDS = ['none', 'gradient', 'stripes'] as const;
 
+/**
+ * The sets of colors that charts and status displays can take. `standard`: eight hues that are easy to tell apart, the same for every brand. `brand`: the colors of the
+ * brand first. `vivid` and `muted`: the standard hues, stronger and calmer. `contrast`: darker or lighter colors, at 4.5:1 or more on the page. `monochrome`: shades of
+ * the main brand color. `grayscale`: shades of gray.
+ */
+export const CHART_PALETTES = ['standard', 'brand', 'vivid', 'muted', 'contrast', 'monochrome', 'grayscale'] as const;
+
 /** The colors of the whole system that a brand can state for a theme. */
 export const PALETTE_COLORS = [
   'page',

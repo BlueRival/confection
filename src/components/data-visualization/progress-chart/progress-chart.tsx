@@ -1,9 +1,8 @@
 // Implements components/progress-chart/spec.md, spec version 0.1.0. Renders the css-elements chart axis,
 // tooltip, data table, and progress chart classes inside its shadow root.
-import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
-import type { EventEmitter } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { CfChart } from '../../../shared/chart';
+import { CfRowChart } from '../../../shared/chart';
 import { niceTicks, wrapLabel, formatValue, barPath, GLYPH } from '../../../shared/chart.helpers';
 import type { ChartReading } from '../../../shared/chart.helpers';
 import { nth } from '../../../shared/chart-parts/chart-parts.labels';
@@ -17,7 +16,6 @@ import type { TextKey } from '../../../shared/language/english';
  * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
  * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
  *
- * @fires cf-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
  * @part figure - The figure that holds the rows, the summary, and the data table.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.
@@ -29,8 +27,8 @@ import type { TextKey } from '../../../shared/language/english';
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
     'progress-chart.css',
     '../../../shared/skeleton-shape.css',
@@ -38,7 +36,7 @@ import type { TextKey } from '../../../shared/language/english';
   ],
   shadow: true,
 })
-export class CfProgressChart extends CfChart {
+export class CfProgressChart extends CfRowChart {
   @Element() host!: HTMLElement;
 
   /** The highest value, the end of the track. 0 lets the chart choose. */
@@ -49,15 +47,19 @@ export class CfProgressChart extends CfChart {
   @Prop() categoryLabel?: string;
   /** The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
   @Prop() valueLabel?: string;
-  /** When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
-    index: number;
-    label: string;
-    value: number;
-    target: number;
-  }>;
 
   protected override kind: TextKey = 'progressChart';
+
+  protected override setTooltip(): void {
+    const root = this.host.shadowRoot;
+    const tip = root?.querySelector<HTMLElement>('.cf-chart-tooltip');
+    if (tip && this.anchor) {
+      const plot = root?.querySelector('[part="plot"]');
+      const room = (plot?.clientWidth ?? this.width) - tip.offsetWidth;
+      tip.style.setProperty('inset-inline-start', `${Math.max(0, Math.min(room, this.anchor.x - tip.offsetWidth / 2))}px`);
+      tip.style.setProperty('inset-block-start', `${this.anchor.y}px`);
+    }
+  }
 
   protected override get points(): MeterPoint[] {
     return (this.data ?? []).map((d) => ({
@@ -127,21 +129,6 @@ export class CfProgressChart extends CfChart {
   }
 
   // The tooltip opens under the row, because the rows are too close to the top of the plot to hold it above. The base class placement is not used.
-  override componentDidRender(): void {
-    const root = this.host.shadowRoot;
-    const tip = root?.querySelector<HTMLElement>('.cf-chart-tooltip');
-    if (tip && this.anchor) {
-      const plot = root?.querySelector('[part="plot"]');
-      const room = (plot?.clientWidth ?? this.width) - tip.offsetWidth;
-      tip.style.setProperty('inset-inline-start', `${Math.max(0, Math.min(room, this.anchor.x - tip.offsetWidth / 2))}px`);
-      tip.style.setProperty('inset-block-start', `${this.anchor.y}px`);
-    }
-    if (this.activeChanged() && this.active >= 0) {
-      const { label, value, target } = this.points[this.active] ?? { label: '', value: 0, target: 0 };
-      this.cfPointFocus.emit({ index: this.active, label, value, target });
-    }
-  }
-
   private measure(w: number): MeterPlot {
     const pts = this.points;
     const glyph = FONT * GLYPH;

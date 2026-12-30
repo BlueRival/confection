@@ -1,6 +1,18 @@
 // The places of the lanes layout: periods, lanes, rows, and the Today line.
 import { describe, expect, it } from 'vitest';
-import { laneItems, laneRowsOf, layoutOf, orderedOf, periodOf, periodStart, rangeOf, statusOf, textBoxes, todayX } from './gantt-chart.lanes.ts';
+import {
+  NAME_LINE,
+  laneItems,
+  laneRowsOf,
+  layoutOf,
+  orderedOf,
+  periodOf,
+  periodStart,
+  rangeOf,
+  statusOf,
+  textBoxes,
+  todayX,
+} from './gantt-chart.lanes.ts';
 import type { Lane, LaneItem, LanePeriods } from './gantt-chart.lanes.types.ts';
 import type { GanttStatus, GanttTask } from './gantt-chart.types.ts';
 
@@ -8,16 +20,16 @@ const lanes: Lane[] = [
   { key: 'a', label: 'Alpha' },
   { key: 'b', label: 'Beta' },
 ];
-const item = (id: string, phase: string, start: string, end: string, status?: string): GanttTask => ({
+const item = (id: string, series: string, start: string, end: string, status?: string): GanttTask => ({
   id,
   label: id,
-  phase,
+  series,
   start,
   end,
   status: status as GanttStatus | undefined,
 });
 const byQuarter: LanePeriods = { per: 4, short: (p) => `Q${(p % 4) + 1}` };
-const itemsOf = (tasks: readonly GanttTask[]): LaneItem[] => laneItems(lanes, tasks, 4);
+const itemsOf = (data: readonly GanttTask[]): LaneItem[] => laneItems(lanes, data, 4);
 const idsOf = (items: readonly LaneItem[]): string[] => items.map((one) => one.task.id);
 
 describe('the periods of the lanes layout', () => {
@@ -37,7 +49,7 @@ describe('the periods of the lanes layout', () => {
     ];
     expect(idsOf(itemsOf(list))).toEqual(['x', 'z']);
     expect(statusOf(list[2] as GanttTask)).toBe('planned');
-    const [open] = itemsOf([{ id: 'm', label: 'm', phase: 'a', start: '2026-08-10' }]);
+    const [open] = itemsOf([{ id: 'm', label: 'm', series: 'a', start: '2026-08-10' }]);
     expect([open?.from, open?.to]).toEqual([periodOf('2026-07-01', 4), periodOf('2026-07-01', 4)]);
   });
 });
@@ -105,6 +117,17 @@ describe('a lanes layout that is narrow or wide', () => {
     expect(at(320).bars.map(({ showStatus }) => showStatus)).toEqual([false, false, false]);
     expect(at(1200).bars.map(({ showStatus }) => showStatus)).toEqual([true, true, true]);
     expect(at(700).bars.map(({ showStatus, bw }) => showStatus === bw >= 130)).toEqual([true, true, true]);
+  });
+
+  it('leaves room above and below the text of each wide bar, with a name of one line or two', () => {
+    const { bars } = at(700);
+    expect(new Set(bars.map(({ lines }) => lines.length))).toEqual(new Set([1, 2]));
+    for (const { by, bh, textTop, lines, showStatus } of bars) {
+      // The first and the last line are centered on these heights, and half a line is 6.5 px high.
+      const last = textTop + (showStatus ? lines.length * NAME_LINE + 2 : (lines.length - 1) * NAME_LINE);
+      expect(textTop - 6.5 - by).toBeGreaterThanOrEqual(6);
+      expect(by + bh - last - 6.5).toBeGreaterThanOrEqual(6);
+    }
   });
 
   it.each([320, 1200])('keeps every text inside a drawing %i px wide, with the year at the first quarter and at each January', (w) => {

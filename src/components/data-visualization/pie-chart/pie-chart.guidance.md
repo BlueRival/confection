@@ -6,10 +6,10 @@
 
 ## When not to use
 
-- There are more parts: use `bar-chart` with horizontal bars. The smallest parts here fold into "Other", which hides them.
-- The reader compares similar shares, such as 24% and 27%, or ranks the parts: use `bar-chart` with horizontal bars, because people read length better than angle.
+- There are more parts: use `chart` with horizontal bars. The smallest parts here fold into "Other", which hides them.
+- The reader compares similar shares, such as 24% and 27%, or ranks the parts: use `chart` with horizontal bars, because people read length better than angle.
 - There are 2 parts, or 1 value against a limit: use a number, or `progress-chart`.
-- The whole changes over time: use `area-chart` with several series, or `bar-chart` with `stacked`.
+- The whole changes over time: use `chart` with `stacked`.
 - The page needs a thin split beside a figure: use `proportion-bar`.
 
 ## Content rules
@@ -35,12 +35,11 @@
 - 4.1.2 Name, role, value: the plot has role `group` and a name with the chart title, its type, and how to read it.
 - 4.1.3 Status messages: the active reading is announced through a polite live region.
 - ARIA pattern: no APG pattern covers a chart. The plot is one focusable group, and arrow keys step through its values.
-- Text inside a wedge is white, or dark on the gold slot and on Other, and meets 4.5:1 against the wedge. A wedge with no room for its text has no label.
+- Text inside a wedge is light or dark, whichever reads better on the color, and meets 4.5:1 against the wedge. A wedge with no room for its text has no label.
 
 ## Related items
 
-- `bar-chart`: ranks the parts, and holds many parts or similar shares.
+- `chart`: ranks the parts, and holds many parts or similar shares.
 - `proportion-bar`: the same split as one bar.
 - `treemap`: a whole with 20 or more parts.
 - `legend`: names the parts.
-- `chart-tooltip`: the part every chart shares.

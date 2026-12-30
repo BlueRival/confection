@@ -6,7 +6,21 @@ const STORIES = path.join(import.meta.dirname, 'stories');
 /** The files of stories: those of the application, then those of the library. */
 export const stories = (existing: readonly string[] = []): readonly string[] => [
   ...existing,
-  ...['start', 'tokens', 'components/**', 'examples/**'].map((folder) => path.posix.join(STORIES.replaceAll('\\', '/'), folder, '*.stories.js')),
+  ...['start', 'events', 'tokens', 'components/**', 'examples/**'].map((folder) =>
+    path.posix.join(STORIES.replaceAll('\\', '/'), folder, '*.stories.js'),
+  ),
+];
+
+/** A folder of files that Storybook serves, and the address it serves them under. */
+export interface ServedFolder {
+  readonly from: string;
+  readonly to: string;
+}
+
+/** The files that Storybook serves: those of the application, then the small maps that the samples of the map load. */
+export const staticDirs = (existing: readonly (string | ServedFolder)[] = []): readonly (string | ServedFolder)[] => [
+  ...existing,
+  { from: path.join(import.meta.dirname, 'sample-maps'), to: '/sample-maps' },
 ];
 
 // The icon that Storybook shows when an application has none of its own.

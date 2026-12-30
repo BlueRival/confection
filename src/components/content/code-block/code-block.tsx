@@ -10,6 +10,7 @@ import { scrollBox } from '../../../shared/scroll-watch';
 import { shortenStart } from './code-block.helpers';
 import { mutationObserver, resizeObserver } from '../../../shared/observers';
 import { textOf } from '../../../shared/language/language';
+import { CfInteractive } from '../../../shared/interactive';
 
 /**
  * A code block shows code or a command as text that scrolls inside itself, with a header that names the file and the
@@ -39,7 +40,7 @@ import { textOf } from '../../../shared/language/language';
   ],
   shadow: true,
 })
-export class CfCodeBlock {
+export class CfCodeBlock extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The name of the file the code is in. */

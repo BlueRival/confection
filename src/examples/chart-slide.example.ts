@@ -18,7 +18,7 @@ export const example: Example = {
         id: 'chart-workloads',
         title: 'Production workloads grew from 6 to 47 in ten months',
         page: 5,
-        body: `<cf-bar-chart data-inner="workloads" label="Workloads in production by month, 2026" hide-table category-label="Month, 2026" value-label="Workloads in production" summary="Production workloads grew every month, from 6 in January to 47 in October."></cf-bar-chart>
+        body: `<cf-chart data-inner="workloads" label="Workloads in production by month, 2026" hide-table category-label="Month, 2026" value-label="Workloads in production" summary="Production workloads grew every month, from 6 in January to 47 in October."></cf-chart>
 <cf-callout variant="neutral" plain>The permits team moved 12 workloads in June and July.</cf-callout>`,
         source: 'Platform records, October 31, 2026',
       }),

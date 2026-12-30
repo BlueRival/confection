@@ -3,7 +3,7 @@ import type { Box } from '../../../shared/label-boxes';
 import { DAY, NAME_SHARE, clearSpans, labelBox, time, wrapOrCut } from '../../../shared/chart-parts/chart-parts';
 import { dateFormat } from '../../../shared/language/formats';
 import { textOf } from '../../../shared/language/language';
-import type { GanttLayout, GanttPhase, GanttPhaseSlot, GanttRow, GanttRowKind, GanttTask, GanttTimeline } from './gantt-chart.types';
+import type { GanttLayout, GanttPhase, GanttColoredPhase, GanttRow, GanttRowKind, GanttTask, GanttTimeline } from './gantt-chart.types';
 import { asReader } from '../../../shared/language/reader';
 import type { Audience } from '../../../shared/language/reader';
 
@@ -40,15 +40,15 @@ export const rangeOf = (t: GanttTask, reader: Audience): string =>
     ? shortDate(time(t.start), reader)
     : textOf(reader, 'fromTo', { from: shortDate(time(t.start), reader), to: shortDate(time(endOf(t)), reader) });
 
-export function phaseList(phases: readonly GanttPhase[]): GanttPhaseSlot[] {
+export function phaseList(phases: readonly GanttPhase[]): GanttColoredPhase[] {
   if (phases.length) {
-    return phases.map((p, i) => ({ ...p, slot: Math.min(8, Math.max(1, p.slot ?? i + 1)) }));
+    return phases.map((p, i) => ({ ...p, color: Math.min(8, Math.max(1, p.color ?? i + 1)) }));
   }
-  return [{ key: undefined, label: '', slot: 1 }];
+  return [{ key: undefined, label: '', color: 1 }];
 }
 
-export function phaseOf(list: readonly GanttPhaseSlot[], task: GanttTask): GanttPhaseSlot {
-  return list.find((p) => p.key === task.phase) ?? list[0] ?? { key: undefined, label: '', slot: 1 };
+export function phaseOf(list: readonly GanttColoredPhase[], task: GanttTask): GanttColoredPhase {
+  return list.find((p) => p.key === task.series) ?? list[0] ?? { key: undefined, label: '', color: 1 };
 }
 
 // Rows in drawing order: a group row for each phase (when there are phases), then its tasks.

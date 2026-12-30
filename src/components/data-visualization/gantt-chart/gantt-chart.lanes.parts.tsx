@@ -135,7 +135,7 @@ function wideBar(b: LaneBar, isActive: boolean): VNode {
       {glyph(status, boxX + 18, by + bh / 2)}
       <text class={`cf-gantt-chart__lane-name ${done ? 'cf-gantt-chart__lane-name--done' : ''}`} x={boxX + 34} y={textTop} dy="0.32em">
         {lines.map((line, n) => (
-          <tspan x={boxX + 34} dy={n ? NAME_LINE : 0}>
+          <tspan x={boxX + 34} dy={n ? NAME_LINE : undefined}>
             {line}
           </tspan>
         ))}

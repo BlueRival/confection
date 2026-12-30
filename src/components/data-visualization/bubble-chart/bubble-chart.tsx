@@ -12,11 +12,10 @@ import { textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
 
 /**
- * A chart that plots each item by two numbers and sizes it by a third. `data` is [{ id, label, x, y, size, group }].
+ * A chart that plots each item by two numbers and sizes it by a third. `data` is [{ label, x, y, size, series }].
  * The area of a bubble is proportional to `size`, so a bubble with 4 times the value has 4 times the area and twice the
  * radius. Bubbles of at most 3 groups take the colors of the scatter plot. All other properties are the scatter plot's.
  *
- * @fires cf-point-focus - When a bubble becomes the active reading, by pointer or keyboard. detail: { index, id, label, group, x, y, size }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The legend of the groups and the size key.
  * @part plot - The focusable plot area.
@@ -32,11 +31,11 @@ import type { TextKey } from '../../../shared/language/english';
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
     '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
-    '../reference-line/reference-line.css',
-    '../chart-annotation/chart-annotation.css',
+    '../../../shared/reference-line.css',
+    '../../../shared/chart-annotation.css',
     '../scatter-plot/scatter-plot.css',
     'bubble-chart.css',
     '../../../shared/skeleton-shape.css',
@@ -85,7 +84,7 @@ export class CfBubbleChart extends CfScatterPlotBase {
     const g = this.groupOf(p);
     return (
       <circle
-        class={`cf-bubble-chart__bubble cf-bubble-chart__bubble--${g.other ? 'other' : `s${g.slot}`}`}
+        class={`cf-bubble-chart__bubble cf-bubble-chart__bubble--${g.other ? 'other' : `s${g.color}`}`}
         cx={x}
         cy={y}
         r={Math.max(1, this.radius(p))}

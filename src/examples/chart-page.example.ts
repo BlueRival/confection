@@ -13,7 +13,7 @@ const SERIES = [
   { key: 'records', label: 'Records team' },
 ];
 const DAILY = Array.from({ length: 30 }, (_, i) => ({
-  date: day(i + 1),
+  label: day(i + 1),
   values: { storefront: STOREFRONT.at(i) ?? 0, booking: BOOKING.at(i) ?? 0, records: RECORDS.at(i) ?? 0 },
 }));
 const BY_SERVICE = [
@@ -43,12 +43,12 @@ const card = (heading: string, takeaway: string, chart: string, eyebrow = 'Last 
 const TREND = card(
   'Daily spend compared with the budget',
   'Daily spend stayed under the daily budget.',
-  '<cf-line-chart data-inner="daily" label="Daily spend, October 2026" format="currency" summary="Spend rose slowly through October and stayed under the daily budget."></cf-line-chart>',
+  '<cf-chart type="line" data-inner="daily" label="Daily spend, October 2026" format="currency" summary="Spend rose slowly through October and stayed under the daily budget."></cf-chart>',
 );
 const SERVICE = card(
   'Spend by service',
   'Compute is the largest service.',
-  '<cf-bar-chart orientation="horizontal" sort="value" data-inner="service" label="Spend by service" format="currency" category-label="Service" value-label="Spend, last 30 days" summary="Compute is the largest service."></cf-bar-chart>',
+  '<cf-chart orientation="horizontal" sort="value" data-inner="service" label="Spend by service" format="currency" category-label="Service" value-label="Spend, last 30 days" summary="Compute is the largest service."></cf-chart>',
 );
 const ENVIRONMENT = card(
   'Spend by environment',
@@ -82,7 +82,7 @@ export const example: Example = {
       inner: {
         period: { options: PERIODS, value: '30' },
         team: { options: TEAMS, value: 'all' },
-        daily: { series: SERIES, data: DAILY, reference: { value: 2600, label: 'Daily budget' } },
+        daily: { series: SERIES, data: DAILY, references: [{ value: 2600, label: 'Daily budget' }] },
         service: { data: BY_SERVICE },
         environment: { data: BY_ENVIRONMENT },
       },

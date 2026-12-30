@@ -30,14 +30,15 @@ const volumeCard = () =>
       asOf: '9:40 a.m. on November 20, 2026',
       source: 'Hub scanners',
     },
-    el('cf-line-chart', {
+    el('cf-chart', {
+      type: 'line',
       label: 'Parcels delivered and planned, last 30 days',
       series: [
         { key: 'delivered', label: 'Delivered' },
         { key: 'planned', label: 'Planned' },
       ],
       data: volume,
-      annotations: [{ date: '2026-11-11', series: 'delivered', text: 'Holiday' }],
+      annotations: [{ at: '2026-11-11', series: 'delivered', text: 'Holiday' }],
       summary: 'Deliveries stay within 5 percent of the plan on every day.',
     }),
   );

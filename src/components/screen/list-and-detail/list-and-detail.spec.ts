@@ -64,7 +64,7 @@ describe('list and detail behavior', () => {
 
   it('chooses the record that is clicked, opens its detail view once, and keeps the choice when it is clicked again', async () => {
     const { host, options } = await records();
-    const [picks, views] = [heard(host, 'cf-select'), heard(host, 'cf-view-change')];
+    const [picks, views] = [heard(host, 'cf-select'), heard(host, 'cf-change')];
     await click(present(options()[1]));
     expect([host.selected, host.view, picks, views]).toEqual(['b', 'detail', [{ value: 'b' }], [{ view: 'detail' }]]);
     await click(present(options()[1]));
@@ -82,7 +82,7 @@ describe('list and detail behavior', () => {
 
   it('opens the detail view with Enter and Space on the selected record without choosing again', async () => {
     const { host, list } = await records();
-    const [picks, views] = [heard(host, 'cf-select'), heard(host, 'cf-view-change')];
+    const [picks, views] = [heard(host, 'cf-select'), heard(host, 'cf-change')];
     expect((await press(list, 'Enter')).defaultPrevented).toBe(true);
     expect([host.view, picks, views]).toEqual(['detail', [], [{ view: 'detail' }]]);
     await press(list, ' ');
@@ -91,7 +91,7 @@ describe('list and detail behavior', () => {
 
   it('returns to the list with the back button and with Escape only when the list is hidden, and says so once', async () => {
     const { host, options } = await records({ view: 'detail' });
-    const views = heard(host, 'cf-view-change');
+    const views = heard(host, 'cf-change');
     await press(inside(host, 'section'), 'Escape');
     expect([host.view, views.length]).toEqual(['detail', 0]);
     inside(host, '.cf-list-and-detail__list-pane').style.display = 'none';

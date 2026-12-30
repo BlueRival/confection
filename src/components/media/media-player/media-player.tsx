@@ -16,6 +16,7 @@ import type { KeyAction } from './media-player.helpers';
 import type { MediaChapter, MediaControl, MediaItem, MediaKind, MediaPlace, MediaQuality, MediaTrack } from './media-player.types';
 import { Playback, isMedia } from './playback';
 import { canFill, canFloat, fill, float } from './screen';
+import { CfInteractive } from '../../../shared/interactive';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { tracks: [] as MediaTrack[], chapters: [] as MediaChapter[], qualities: [] as MediaQuality[], playlist: [] as MediaItem[] };
@@ -29,10 +30,6 @@ const DEFAULTS = { tracks: [] as MediaTrack[], chapters: [] as MediaChapter[], q
  *
  * @slot - A player of another site, as an `iframe`. It fills the frame and has its own controls.
  * @slot transcript - The transcript. It is folded until the reader opens it.
- * @fires cf-play - When it plays. `detail.current` is the position in the playlist, counted from 1.
- * @fires cf-pause - When it pauses.
- * @fires cf-end - When it has played to its end.
- * @fires cf-item-change - When another item of the playlist is chosen, by the reader or because the one before it ended.
  * @part base - The figure.
  * @part stage - The picture and the controls. It fills the screen in full screen.
  * @part frame - The box that sets the aspect ratio of the picture.
@@ -82,7 +79,7 @@ const DEFAULTS = { tracks: [] as MediaTrack[], chapters: [] as MediaChapter[], q
   ],
   shadow: true,
 })
-export class CfMediaPlayer {
+export class CfMediaPlayer extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** What it plays: video, audio, or tour, which is a page of its own such as a virtual walk through a building. */
@@ -143,7 +140,7 @@ export class CfMediaPlayer {
   /** When it has played to its end. */
   @Event({ eventName: 'cf-end', bubbles: true, composed: true, cancelable: false }) cfEnd!: EventEmitter<{ current: number }>;
   /** When another item of the playlist is chosen, by the reader or because the one before it ended. */
-  @Event({ eventName: 'cf-item-change', bubbles: true, composed: true, cancelable: false }) cfItemChange!: EventEmitter<{ current: number }>;
+  @Event({ eventName: 'cf-change', bubbles: true, composed: true, cancelable: false }) cfChange!: EventEmitter<{ current: number }>;
 
   private stage: HTMLElement | undefined;
   private media: HTMLMediaElement | undefined;
@@ -241,7 +238,7 @@ export class CfMediaPlayer {
   private goTo(current: number): void {
     if (current !== this.current && this.playlist?.[current - 1]) {
       this.current = current;
-      this.cfItemChange.emit({ current });
+      this.cfChange.emit({ current });
     }
   }
 
@@ -495,7 +492,7 @@ export class CfMediaPlayer {
         {this.renderDuration()}
         {this.renderStartButton(false)}
       </div>,
-      <cf-lightbox label={this.item.heading} current={this.isOpen ? 1 : 0} onCf-item-change={this.handleLightbox}>
+      <cf-lightbox label={this.item.heading} current={this.isOpen ? 1 : 0} onCf-change={this.handleLightbox}>
         {this.renderStage()}
       </cf-lightbox>,
     ];

@@ -1,0 +1,247 @@
+/* The bars, lines and areas of the chart, the labels in the parts of a stack, and the list of series in the tooltip. */
+@layer cf.elements {
+  /* A mark takes the color of its series, and a label inside a mark the label color that the palette has for it, which reaches 4.5:1 on it. */
+  .cf-chart--s1 {
+    --_color: var(--cf-color-dataviz-categorical-1);
+    --_on-color: var(--cf-color-dataviz-on-categorical-1);
+  }
+  .cf-chart--s2 {
+    --_color: var(--cf-color-dataviz-categorical-2);
+    --_on-color: var(--cf-color-dataviz-on-categorical-2);
+  }
+  .cf-chart--s3 {
+    --_color: var(--cf-color-dataviz-categorical-3);
+    --_on-color: var(--cf-color-dataviz-on-categorical-3);
+  }
+  .cf-chart--s4 {
+    --_color: var(--cf-color-dataviz-categorical-4);
+    --_on-color: var(--cf-color-dataviz-on-categorical-4);
+  }
+  .cf-chart--s5 {
+    --_color: var(--cf-color-dataviz-categorical-5);
+    --_on-color: var(--cf-color-dataviz-on-categorical-5);
+  }
+  .cf-chart--s6 {
+    --_color: var(--cf-color-dataviz-categorical-6);
+    --_on-color: var(--cf-color-dataviz-on-categorical-6);
+  }
+  .cf-chart--s7 {
+    --_color: var(--cf-color-dataviz-categorical-7);
+    --_on-color: var(--cf-color-dataviz-on-categorical-7);
+  }
+  .cf-chart--s8 {
+    --_color: var(--cf-color-dataviz-categorical-8);
+    --_on-color: var(--cf-color-dataviz-on-categorical-8);
+  }
+  .cf-chart--severity-critical {
+    --_color: var(--cf-color-severity-critical);
+    --_on-color: var(--cf-color-severity-on-critical);
+  }
+  .cf-chart--severity-high {
+    --_color: var(--cf-color-severity-high);
+    --_on-color: var(--cf-color-severity-on-high);
+  }
+  .cf-chart--severity-medium {
+    --_color: var(--cf-color-severity-medium);
+    --_on-color: var(--cf-color-severity-on-medium);
+  }
+  .cf-chart--severity-low {
+    --_color: var(--cf-color-severity-low);
+    --_on-color: var(--cf-color-severity-on-low);
+  }
+
+  /* The two colors of direction. They show the direction from zero, not good or bad. */
+  .cf-chart--positive {
+    --_color: var(--cf-color-dataviz-direction-up);
+  }
+  .cf-chart--negative {
+    --_color: var(--cf-color-dataviz-direction-down);
+  }
+
+  /* A plan is in a neutral color, and so are the bars before an emphasized last one, which still meet 3:1 against the surface. */
+  .cf-chart--plan {
+    --_color: var(--cf-color-border-strong);
+  }
+  .cf-chart--muted {
+    --_color: var(--cf-color-border-strong);
+  }
+
+  .cf-chart__bar {
+    fill: var(--_color);
+    transition: opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
+  }
+  .cf-chart__bar--active {
+    opacity: 0.8;
+  }
+
+  .cf-chart__band {
+    fill: var(--_color);
+    opacity: 0.16;
+  }
+
+  .cf-chart__line {
+    fill: none;
+    stroke: var(--_color);
+    stroke-width: var(--cf-border-width-thick);
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  /* A plan differs from the data lines by its shape too. */
+  .cf-chart__line.cf-chart--plan {
+    stroke-dasharray: var(--cf-space-150) var(--cf-space-100);
+    stroke-linecap: butt;
+  }
+
+  .cf-chart__ring {
+    fill: var(--cf-color-background-surface);
+  }
+  .cf-chart__dot {
+    fill: var(--_color);
+  }
+
+  .cf-chart__crosshair {
+    stroke: var(--cf-color-border-strong);
+    stroke-width: var(--cf-border-width-thin);
+    shape-rendering: crispEdges;
+  }
+
+  /* A value that sits across a gridline keeps a halo in the surface color, so the line does not strike it. */
+  .cf-chart__value {
+    stroke: var(--cf-color-background-surface);
+    stroke-width: var(--cf-border-width-heavy);
+    stroke-linejoin: round;
+    paint-order: stroke;
+  }
+
+  .cf-chart__label {
+    fill: var(--_on-color);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-sm-font-size);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cf-chart__swatch--plan {
+    color: var(--cf-color-border-strong);
+    border-block-start-style: dashed;
+  }
+
+  .cf-chart__tip {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-space-050);
+    margin-block-start: var(--cf-space-050);
+    padding-block-start: var(--cf-space-100);
+    border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-strong);
+  }
+  .cf-chart__tip-row {
+    display: flex;
+    align-items: center;
+    gap: var(--cf-space-100);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-size: var(--cf-type-label-sm-font-size);
+    line-height: var(--cf-type-label-sm-line-height);
+  }
+  .cf-chart__tip-value {
+    margin-inline-start: auto;
+    padding-inline-start: var(--cf-space-200);
+    font-weight: var(--cf-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The key of a series in the tooltip: a square for a bar or an area, and a short line for a line. */
+  .cf-chart__key {
+    flex: none;
+    inline-size: 0.75em;
+    block-size: 0.75em;
+    border-radius: var(--cf-radius-detail);
+    background: var(--_color);
+  }
+  .cf-chart__key--line {
+    block-size: var(--cf-border-width-thick);
+  }
+
+  /* Small charts side by side: as many columns as have room, and at most 3. */
+  .cf-chart__panels {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(14rem, (100% - 2 * var(--cf-space-400)) / 3)), 1fr));
+    gap: var(--cf-space-300) var(--cf-space-400);
+    min-inline-size: 0;
+  }
+  .cf-chart__panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-space-100);
+    min-inline-size: 0;
+  }
+  .cf-chart__title {
+    margin: 0;
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+  }
+
+  .cf-chart--spark {
+    block-size: 100%;
+  }
+  .cf-chart__svg {
+    display: block;
+    overflow: visible;
+  }
+  /* A line at each fixed end of the scale, so the height of the trend reads as a real value. */
+  .cf-chart__scale {
+    stroke: var(--cf-color-border-subtle);
+    stroke-width: var(--cf-border-width-thin);
+    shape-rendering: crispEdges;
+  }
+  .cf-chart__target,
+  .cf-chart__baseline {
+    stroke: var(--cf-color-border-strong);
+    stroke-width: var(--cf-border-width-thin);
+    shape-rendering: crispEdges;
+  }
+  .cf-chart__expand {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--cf-radius-detail);
+    background: none;
+    cursor: pointer;
+  }
+  .cf-chart__expand:hover {
+    background: var(--cf-color-state-hover);
+  }
+  .cf-chart__expand:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: var(--cf-focus-ring-offset);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cf-chart__bar {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .cf-chart__bar,
+    .cf-chart__dot {
+      fill: CanvasText;
+    }
+    .cf-chart__bar.cf-chart--positive {
+      fill: Highlight;
+    }
+    .cf-chart__line {
+      stroke: CanvasText;
+    }
+    .cf-chart__label {
+      fill: Canvas;
+    }
+    .cf-chart__scale,
+    .cf-chart__target {
+      stroke: GrayText;
+    }
+  }
+}

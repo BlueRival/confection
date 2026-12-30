@@ -4,7 +4,7 @@ import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './tree-view.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { allInside, click, heard, inside, press } from '../../../../spec-support/user.ts';
+import { allInside, click, heard, heardToggles, inside, press } from '../../../../spec-support/user.ts';
 import { present } from '../../../../spec-support/present.ts';
 import { samples } from './tree-view.samples.ts';
 
@@ -58,9 +58,9 @@ describe('tree-view', () => {
 
   it('opens a branch with ArrowRight, goes into it, and closes it or goes to the parent with ArrowLeft, and tells the page once', async () => {
     const { host, row, focused } = await tree();
-    const toggles = heard(host, 'cf-toggle');
+    const toggles = heardToggles(host);
     await press(row('a'), 'ArrowRight');
-    expect([host.expanded, row('a').getAttribute('aria-expanded'), toggles]).toEqual([['a'], 'true', [{ id: 'a', expanded: true }]]);
+    expect([host.expanded, row('a').getAttribute('aria-expanded'), toggles]).toEqual([['a'], 'true', [{ id: 'a', open: true }]]);
     await press(row('a'), 'ArrowRight');
     expect(focused()).toBe('a1');
     await press(row('a1'), 'ArrowLeft');
@@ -69,8 +69,8 @@ describe('tree-view', () => {
     expect([host.expanded, toggles]).toEqual([
       [],
       [
-        { id: 'a', expanded: true },
-        { id: 'a', expanded: false },
+        { id: 'a', open: true },
+        { id: 'a', open: false },
       ],
     ]);
     await press(row('b'), ['ArrowRight', 'ArrowLeft']);
@@ -94,10 +94,10 @@ describe('tree-view', () => {
 
   it('opens every branch of the level with the star key, and only the ones that are closed', async () => {
     const { host, row } = await tree({ expanded: ['c'] });
-    const toggles = heard(host, 'cf-toggle');
+    const toggles = heardToggles(host);
     await press(row('b'), '*');
     expect(host.expanded).toEqual(['c', 'a']);
-    expect(toggles).toEqual([{ id: 'a', expanded: true }]);
+    expect(toggles).toEqual([{ id: 'a', open: true }]);
   });
 
   it('goes to the next row that starts with the typed letters, around the end, and forgets them after a pause', async () => {
@@ -148,7 +148,7 @@ describe('tree-view', () => {
   it('leaves a key that does nothing there alone: the page keeps the key, and the tree does not change', async () => {
     const { host, row, focused } = await tree({ expanded: ['a'] });
     const selects = heard(host, 'cf-select');
-    const toggles = heard(host, 'cf-toggle');
+    const toggles = heardToggles(host);
     const plain = await press(row('a'), 'Escape');
     const shortcut = await press(row('a'), 'a', { ctrlKey: true });
     expect([plain.defaultPrevented, shortcut.defaultPrevented]).toEqual([false, false]);

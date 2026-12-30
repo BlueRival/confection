@@ -162,14 +162,16 @@ describe('the warnings of the builder for a theme as it is', () => {
 });
 
 describe('every choice of the form gives a brand file that the build accepts', () => {
-  it('each font of each list, in its use', () => {
-    const lists = FONT_USES.map(offered);
-    const rounds = Math.max(...lists.map(({ length }) => length));
+  const lists = FONT_USES.map(offered);
+
+  it('has 21 fonts for headings, 16 for text and 5 for code', () => {
     expect(lists.map(({ length }) => length)).toEqual([21, 16, 5]);
-    for (let round = 0; round < rounds; round += 1) {
-      const brand = FONT_USES.reduce((held, use, index) => withFont(held, [use, at(lists[index] ?? [], round)], fresh.fonts), NEW_BRAND);
-      expect(shown(previewOf(brand)).fonts).toEqual(valueAtFonts(brand));
-    }
+  });
+
+  it.each(lists[0] ?? [])('the font %s for headings, with a font of each other list', (font) => {
+    const round = lists[0]?.indexOf(font) ?? 0;
+    const brand = FONT_USES.reduce((held, use, index) => withFont(held, [use, at(lists[index] ?? [], round)], fresh.fonts), NEW_BRAND);
+    expect(shown(previewOf(brand)).fonts).toEqual(valueAtFonts(brand));
   });
 
   it('a font in a brand file that names no font', () => {

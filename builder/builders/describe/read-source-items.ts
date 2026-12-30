@@ -20,17 +20,15 @@ const exampleModuleSchema = z.object({ example: exampleSchema });
 export interface ItemRules {
   readonly prefix: string;
   readonly rename: (text: string) => string;
-  /** The stylesheets that the build writes for an item, beside those of the source, by the id of the item. */
-  readonly written: ReadonlyMap<string, string>;
   /** The names of the tokens, by the custom property of each. */
   readonly tokens: ReadonlyMap<string, string>;
 }
 
-async function readItem(componentsDir: string, file: string, { prefix, rename, written, tokens }: ItemRules): Promise<SourceItem> {
+async function readItem(componentsDir: string, file: string, { prefix, rename, tokens }: ItemRules): Promise<SourceItem> {
   const folder = path.dirname(file);
   const [category = '', id = ''] = path.relative(componentsDir, folder).split(path.sep);
   const sheetsOf = (accept: (one: string) => boolean): string[] => listFiles(folder, accept).map((one) => rename(fs.readFileSync(one, 'utf8')));
-  const sheets = [...sheetsOf((one) => isItemStylesheet(one, path.join(componentsDir, 'base'))), written.get(id) ?? ''];
+  const sheets = sheetsOf((one) => isItemStylesheet(one, path.join(componentsDir, 'base')));
   // The stylesheet of the host element of a component has no class of a page, and it reads tokens.
   const hostSheets = sheetsOf((one) => one.endsWith(HOST_SHEET));
   const { samples } = moduleSchema.parse(await import(pathToFileURL(file).href));

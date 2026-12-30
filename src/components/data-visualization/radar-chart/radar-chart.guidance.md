@@ -11,13 +11,13 @@ Example: a security posture score for 2 accounts across 5 domains, each scored f
 
 ## When not to use
 
-- Comparing values across categories: use `bar-chart` with several series. Bars on a common baseline are easier to compare than points around a circle, and the area of a radar shape changes with the order of the axes.
-- More than 2 series, or a comparison where each series needs its own reading: use small multiples. Draw 1 small `bar-chart` for each series, or 1 `chart-layout` for each series in a `cf-grid`.
-- More than 6 axes, or fewer than 3: use `bar-chart` with several series. The component draws a note instead of the chart.
+- Comparing values across categories: use `chart` with several series. Bars on a common baseline are easier to compare than points around a circle, and the area of a radar shape changes with the order of the axes.
+- More than 2 series, or a comparison where each series needs its own reading: use small multiples. Draw 1 small `chart` for each series, or 1 `chart-layout` for each series in a `cf-grid`.
+- More than 6 axes, or fewer than 3: use `chart` with several series. The component draws a note instead of the chart.
 - Axes with different units or different scales.
-- Exact values: use `bar-chart`. The radar chart has no value labels on the plot.
-- Change over time: use `line-chart`.
-- Parts of a whole: use `pie-chart`, `treemap`, or `bar-chart` with `stacked`.
+- Exact values: use `chart`. The radar chart has no value labels on the plot.
+- Change over time: use `chart` with `type="line"`.
+- Parts of a whole: use `pie-chart`, `treemap`, or `chart` with `stacked`.
 
 ## Content rules
 
@@ -42,8 +42,6 @@ Example: a security posture score for 2 accounts across 5 domains, each scored f
 
 ## Related items
 
-- `bar-chart`: the form to use first for comparing series across categories.
+- `chart`: the form to use first for comparing series across categories, and for change over time.
 - `chart-layout`: the title, takeaway, legend, and freshness line around the chart. One for each series in small multiples.
-- `chart-with-table-fallback`: the rules for the summary and the data table.
-- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
-- `line-chart`: change over time.
+- `legend`: the key that it draws.

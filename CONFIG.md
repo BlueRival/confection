@@ -63,6 +63,12 @@ To name every color family yourself, use `color.brand`, `color.families` and `co
 | `color.ink.description`   | text                                                                            | a standard text      | What the description of its token says.                                                                                                                                                                                                                         |
 | `color.blend`             | none, gradient, stripes                                                         | none                 | How the brand colors that you give meet wherever they appear together. `none`: each stands alone. `gradient`: one runs into the next, in the brand line and in the main button. `stripes`: they stand side by side in the brand line.                           |
 
+## Charts
+
+| Setting                | Values                                                         | Default  | What it does                                                                                                                                                                                                                                                                                                                                    |
+| ---------------------- | -------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `chart.defaultPalette` | standard, brand, vivid, muted, contrast, monochrome, grayscale | standard | The colors of every chart and status display that names no `palette` itself. `standard`: eight hues that are easy to tell apart. `brand`: your brand colors first. `vivid` and `muted`: the standard hues, stronger and calmer. `contrast`: at 4.5:1 or more on the page. `monochrome`: shades of your main color. `grayscale`: shades of gray. |
+
 ## Color roles
 
 | Setting               | Values                            | Default                                      | What it does                                                                                                                    |

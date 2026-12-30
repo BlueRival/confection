@@ -22,7 +22,7 @@ export const SOURCE: readonly string[] = [
 ];
 const COMPILED = ['stencil.config.js', 'angular-component-lib'];
 /** The packages that the source and the Stencil build import, which are installed with Confection. */
-const PACKAGES = ['@stencil/core', 'echarts', 'esbuild', 'zod'];
+const PACKAGES = ['@stencil/core', 'esbuild', 'zod'];
 /** The packages that the Angular wrappers are compiled against, which the application has. */
 const ANGULAR_PACKAGES = ['@angular/core', 'rxjs', 'tslib'];
 

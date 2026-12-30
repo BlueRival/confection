@@ -21,7 +21,6 @@ import { SlotWatcher } from '../../../shared/slots';
  * @part state - The line that says that the message is on its way, or was not sent.
  * @part icon - The icon of a message that was not sent.
  * @part retry - The button that sends the message again.
- * @fires cf-retry - The user asks to send the message again, after `state` was failed.
  */
 @Component({
   tag: 'cf-chat-message',

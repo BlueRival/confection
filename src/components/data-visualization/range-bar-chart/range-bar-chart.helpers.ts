@@ -19,6 +19,6 @@ const isEnd = <Value>(value: Value): value is Value & number => typeof value ===
 /** The rows of the chart from its data. The lower value is always the low end, whichever field holds it. */
 export const rangeRows = (data: readonly ChartRow[] | null | undefined): RangeRow[] =>
   (data ?? []).map((row) => {
-    const { label = '', from, to } = row;
-    return { label, range: isEnd(from) && isEnd(to) ? [Math.min(from, to), Math.max(from, to)] : null };
+    const { label = '', values: { low, high } = {} } = row;
+    return { label, range: isEnd(low) && isEnd(high) ? [Math.min(low, high), Math.max(low, high)] : null };
   });

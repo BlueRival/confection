@@ -1,7 +1,7 @@
 // Draws an alluvial chart, also known as a Sankey diagram. The places come from alluvial-chart.helpers.ts, and the keyboard, the tooltip and the table from
 // the base class of the charts.
-import { Component, Element, Event, Fragment, Prop, h } from '@stencil/core';
-import type { EventEmitter, VNode } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h } from '@stencil/core';
+import type { VNode } from '@stencil/core';
 import { CfChartFrame } from '../../../shared/chart-frame';
 import { colorClass, formatValue } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
@@ -40,7 +40,6 @@ const colorOf = ({ slot }: AlluvialNode): string => `cf-alluvial-chart__mark--${
  * known as a Sankey diagram. `data` is a list of flows, [{ from, to, value }]. The stage of each item follows from the flows. For items that are in several
  * stages, each flow has the number of the `stage` it starts in, from 1.
  *
- * @fires cf-point-focus - When a flow becomes the active reading, by pointer or keyboard. detail: { index, from, to, value, share }.
  * @part figure - The figure that holds the plot, the summary, and the data table.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.
@@ -52,8 +51,8 @@ const colorOf = ({ slot }: AlluvialNode): string => `cf-alluvial-chart__mark--${
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
     'alluvial-chart.css',
     '../../../shared/skeleton-shape.css',
@@ -68,16 +67,13 @@ export class CfAlluvialChart extends CfChartFrame {
   @Prop() data: Flow[] = [];
   /** The names of the stages, written above them, as a list. */
   @Prop() stages: string[] = [];
+  /**
+   * The order of the items in each stage, from the top: one list of names for each stage, such as [['Free', 'Team'], ['Team', 'Free']]. A stage with an empty
+   * list, and a name that is not in its list, take the order that the chart finds.
+   */
+  @Prop() order: string[][] = [];
   /** The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
   @Prop() valueLabel?: string;
-  /** When a flow becomes the active reading, by pointer or keyboard. detail: { index, from, to, value, share }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
-    index: number;
-    from: string;
-    to: string;
-    value: number;
-    share: number;
-  }>;
 
   protected override kind: TextKey = 'alluvialChart';
 
@@ -103,7 +99,7 @@ export class CfAlluvialChart extends CfChartFrame {
   }
 
   private get layout(): AlluvialLayout {
-    return layOut(this.flows, this.height - this.stageRow - 2 * EDGE);
+    return layOut(this.flows, this.height - this.stageRow - 2 * EDGE, this.order ?? []);
   }
 
   // The name of an item, with the name of its stage when the stages have names: "Basic (January)".
@@ -117,7 +113,7 @@ export class CfAlluvialChart extends CfChartFrame {
   }
 
   protected override get points(): ChartPoint[] {
-    return this.layout.bands.map((band) => ({ label: this.flowText(band), value: band.value }));
+    return this.layout.bands.map((band) => ({ label: this.flowText(band), at: band.from.name, key: band.to.name, value: band.value }));
   }
 
   protected override get tableColumns(): string[] {
@@ -165,14 +161,6 @@ export class CfAlluvialChart extends CfChartFrame {
         `cf-alluvial-chart: the flow from ${flow} leads back to an earlier stage, which this chart cannot draw. Give each flow a stage.`,
         this.host,
       );
-    }
-  }
-
-  override componentDidRender(): void {
-    super.componentDidRender();
-    const band = this.activeChanged() ? this.layout.bands[this.active] : undefined;
-    if (band) {
-      this.cfPointFocus.emit({ index: this.active, from: band.from.name, to: band.to.name, value: band.value, share: this.share(band) });
     }
   }
 

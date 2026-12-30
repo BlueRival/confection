@@ -5,6 +5,7 @@ import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
 import type { ToastVariant } from '../../../shared/setting-types';
+import { CfInteractive } from '../../../shared/interactive';
 
 const ICONS: Readonly<Record<string, IconName>> = { info: 'info', success: 'success', warning: 'warning', error: 'error' };
 const LABELS: Readonly<Record<string, string>> = { info: 'information', success: 'success', warning: 'warning', error: 'error' };
@@ -15,8 +16,6 @@ const DEFAULT_DURATION = 6000;
  * place `cf-toast` in a `cf-toast-region`.
  *
  * @slot - The message text.
- * @fires cf-action - When the user presses the action button.
- * @fires cf-close - When the toast starts to leave. `detail.reason` is `timeout`, `close-button`, `action`, `limit`, or `method`.
  * @part container - The toast surface.
  * @part icon - The variant icon.
  * @part message - The message text.
@@ -28,7 +27,7 @@ const DEFAULT_DURATION = 6000;
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'toast.css', 'toast.host.css'],
   shadow: true,
 })
-export class CfToast {
+export class CfToast extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The kind of message: info, success, warning, or error. An error toast never closes by itself. */

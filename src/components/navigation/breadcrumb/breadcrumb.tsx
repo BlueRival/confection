@@ -4,6 +4,7 @@ import { Icon } from '../../../shared/icon/icon';
 import type { BreadcrumbLevel } from './breadcrumb.types';
 import { mutationObserver } from '../../../shared/observers';
 import { textOf } from '../../../shared/language/language';
+import { CfInteractive } from '../../../shared/interactive';
 
 /**
  * A breadcrumb is a trail of links from the home page to the current page. Each level is a `cf-breadcrumb-item`
@@ -24,7 +25,7 @@ import { textOf } from '../../../shared/language/language';
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'breadcrumb.css', 'breadcrumb.host.css'],
   shadow: true,
 })
-export class CfBreadcrumb {
+export class CfBreadcrumb extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The accessible name of the breadcrumb, read by a screen reader. Without it, the text `breadcrumb` of the language of the page: "Breadcrumb" in English. */

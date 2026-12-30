@@ -1,10 +1,9 @@
 // Implements components/gantt-chart/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, reference line, and gantt chart classes inside its shadow root.
 import { ChartEmpty } from '../../../shared/chart-parts/chart-parts.empty';
-import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
-import type { EventEmitter } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { CfChart } from '../../../shared/chart';
+import { CfChartFrame } from '../../../shared/chart-frame';
 import { formatValue } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
 import { referenceLine, time, todayString, DAY } from '../../../shared/chart-parts/chart-parts';
@@ -27,31 +26,20 @@ import { dependency, groupRow, headerCells, headerLabels, legendOf, taskRow } fr
 import { lanesAnchor, lanesLayout, lanesOrder, lanesPick, lanesPlot, lanesReading, lanesRows } from './gantt-chart.lanes.view';
 import type { LanesSource } from './gantt-chart.lanes.view';
 import { statusKey } from './gantt-chart.lanes.parts';
-import type {
-  GanttFrame,
-  GanttLayout,
-  GanttPeriod,
-  GanttPhase,
-  GanttPhaseSlot,
-  GanttRow,
-  GanttRowKind,
-  GanttTask,
-  GanttPointFocus,
-} from './gantt-chart.types';
+import type { GanttFrame, GanttLayout, GanttPeriod, GanttPhase, GanttColoredPhase, GanttRow, GanttRowKind, GanttTask } from './gantt-chart.types';
 import { textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
 
 /**
- * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `tasks` is
- * [{ id, label, phase, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
- * start. `phases` is [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
+ * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `data` is
+ * [{ id, label, series, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
+ * start. `series` names the phases: [{ key, label, color }], and each phase takes the chart color of its position or its own `color`, from 1 to 8.
  * A wide container shows a task list column beside the bars; a narrow one shows each task name above its bar.
  *
  * With `layout="lanes"` it is a roadmap: each phase that has a `key` is a lane, the columns are quarters or months (`period`), and a task
  * is a bar with its name inside, from the period of its start to the period of its end. Bars that do not overlap share a row of their
  * lane. Each bar shows the `status` of its task (`planned`, `in-progress` or `done`) as a shape, the bar style, and a word.
  *
- * @fires cf-point-focus - When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The legend of the phases.
  * @part plot - The focusable plot area.
@@ -66,10 +54,10 @@ import type { TextKey } from '../../../shared/language/english';
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
     '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
-    '../reference-line/reference-line.css',
+    '../../../shared/reference-line.css',
     'gantt-chart.css',
     'gantt-chart.lanes.css',
     '../../../shared/skeleton-shape.css',
@@ -78,13 +66,13 @@ import type { TextKey } from '../../../shared/language/english';
   ],
   shadow: true,
 })
-export class CfGanttChart extends CfChart {
+export class CfGanttChart extends CfChartFrame {
   @Element() host!: HTMLElement;
 
   /** The tasks to show, as a list. */
-  @Prop() tasks: GanttTask[] = [];
+  @Prop() data: GanttTask[] = [];
   /** The groups of tasks, each with a key, a label, and a categorical color. */
-  @Prop() phases: GanttPhase[] = [];
+  @Prop() series: GanttPhase[] = [];
   /** The date that Today marks, as YYYY-MM-DD. The default is the current date. */
   @Prop() today = '';
   /** Draws the connectors between a task and the tasks it depends on. */
@@ -102,31 +90,28 @@ export class CfGanttChart extends CfChart {
   /** The text shown when there is nothing to show. */
   @Prop() emptyText = '';
 
-  /** When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<GanttPointFocus>;
-
   protected override kind: TextKey = 'ganttChart';
 
   private readonly onPick = (event: PointerEvent): void => this.pick(event);
 
   private get taskList(): GanttTask[] {
-    return this.tasks ?? [];
+    return this.data ?? [];
   }
-  private get phaseSlots(): GanttPhaseSlot[] {
-    return phaseList(this.phases ?? []);
+  private get phaseSlots(): GanttColoredPhase[] {
+    return phaseList(this.series ?? []);
   }
   private get inLanes(): boolean {
     return this.layout === 'lanes';
   }
   private get lanes(): LanesSource {
     const { host, reader, period, from, to, today } = this;
-    return { host, reader, tasks: this.taskList, phases: this.phases ?? [], period, from, to, today };
+    return { host, reader, tasks: this.taskList, phases: this.series ?? [], period, from, to, today };
   }
   private get hasData(): boolean {
     return this.inLanes ? lanesOrder(this.lanes).length > 0 : this.taskList.length > 0;
   }
   private get rowKinds(): GanttRowKind[] {
-    return rowList(this.taskList, this.phases ?? []);
+    return rowList(this.taskList, this.series ?? []);
   }
   private get ordered(): GanttTask[] {
     if (this.inLanes) {
@@ -134,14 +119,14 @@ export class CfGanttChart extends CfChart {
     }
     return this.rowKinds.flatMap((r) => (r.type === 'task' ? [r.task] : []));
   }
-  private phaseFor(task: GanttTask): GanttPhaseSlot {
+  private phaseFor(task: GanttTask): GanttColoredPhase {
     return phaseOf(this.phaseSlots, task);
   }
   private nameOf(id: string): string {
     return this.taskList.find((t) => t.id === id)?.label ?? id;
   }
   private rowsLayout(w: number): GanttLayout {
-    return layoutFor(this.rowKinds, w, { grouped: (this.phases ?? []).length > 0, reader: this.reader });
+    return layoutFor(this.rowKinds, w, { grouped: (this.series ?? []).length > 0, reader: this.reader });
   }
 
   override get height(): number {
@@ -152,7 +137,7 @@ export class CfGanttChart extends CfChart {
   }
 
   protected override get points(): ChartPoint[] {
-    return this.ordered.map((t) => ({ label: t.label, value: null }));
+    return this.ordered.map((t) => ({ label: t.label, at: t.id ?? t.label }));
   }
   protected override get tableColumns(): string[] {
     if (this.inLanes) {
@@ -187,13 +172,6 @@ export class CfGanttChart extends CfChart {
     return { value: describeTask(t, (id) => this.nameOf(id), this.reader), label: phase ? `${t.label}, ${phase}` : t.label };
   }
 
-  override componentDidRender(): void {
-    super.componentDidRender();
-    if (this.activeChanged() && this.active >= 0) {
-      this.cfPointFocus.emit({ index: this.active, ...this.ordered[this.active] });
-    }
-  }
-
   private pick(event: PointerEvent): void {
     const svgEl = this.host.shadowRoot?.querySelector('.cf-chart-axis__svg');
     if (!svgEl) {
@@ -219,7 +197,7 @@ export class CfGanttChart extends CfChart {
     if (this.inLanes) {
       return this.hasData ? statusKey(this.host) : null;
     }
-    const phases = (this.phases ?? []).length > 1 ? this.phaseSlots : [];
+    const phases = (this.series ?? []).length > 1 ? this.phaseSlots : [];
     return legendOf(
       phases,
       this.taskList.some((t) => t.milestone),
@@ -288,7 +266,7 @@ export class CfGanttChart extends CfChart {
   }
 
   private renderRow(g: GanttRow, f: GanttFrame): VNode {
-    return g.r.type === 'group' ? groupRow(g, f, g.r.tasks, g.r.phase.slot) : taskRow(g, f, g.r.task, g.r.phase.slot);
+    return g.r.type === 'group' ? groupRow(g, f, g.r.tasks, g.r.phase.color) : taskRow(g, f, g.r.task, g.r.phase.color);
   }
 
   private renderDependencies(f: GanttFrame): VNode[] {

@@ -20,11 +20,7 @@ describe('heatmap', () => {
   });
 
   const AXES = {
-    rows: [
-      { key: 'r1', label: 'Records' },
-      { key: 'r2', label: 'Orders' },
-    ],
-    columns: [
+    series: [
       { key: 'jan', label: 'Jan' },
       { key: 'feb', label: 'Feb' },
     ],
@@ -34,9 +30,8 @@ describe('heatmap', () => {
     const host = await mountElement('cf-heatmap', {
       ...AXES,
       data: [
-        { row: 'r1', column: 'jan', value: 5 },
-        { row: 'r1', column: 'feb', value: 0 },
-        { row: 'r2', column: 'feb', value: -3 },
+        { label: 'Records', values: { jan: 5, feb: 0 } },
+        { label: 'Orders', values: { feb: -3 } },
       ],
     });
     const plot = inside(host, '[part="plot"]');
@@ -48,41 +43,58 @@ describe('heatmap', () => {
     }
     expect(steps).toEqual(['Records, Jan: 5', 'Records, Feb: 0', 'Orders, Feb: -3', 'Orders, Jan: No data']);
     expect(told).toEqual([
-      { index: 0, row: 'r1', column: 'jan', value: 5 },
-      { index: 1, row: 'r1', column: 'feb', value: 0 },
-      { index: 3, row: 'r2', column: 'feb', value: -3 },
-      { index: 2, row: 'r2', column: 'jan', value: null },
+      { index: 0, label: 'Records', series: 'jan', value: 5 },
+      { index: 1, label: 'Records', series: 'feb', value: 0 },
+      { index: 3, label: 'Orders', series: 'feb', value: -3 },
+      { index: 2, label: 'Orders', series: 'jan', value: null },
     ]);
     await press(plot, 'ArrowLeft');
     expect(told).toHaveLength(4);
   });
 
-  it('writes the table with the row column name, one column for each column, and "No data" for a pair with no item', async () => {
-    const host = await mountElement('cf-heatmap', { ...AXES, rowLabel: 'Account', data: [{ row: 'r1', column: 'jan', value: 1200 }] });
+  it('writes the table with the row column name, one column for each column, and "No data" for a missing value', async () => {
+    const host = await mountElement('cf-heatmap', {
+      ...AXES,
+      rowLabel: 'Account',
+      data: [
+        { label: 'Records', values: { jan: 1200 } },
+        { label: 'Orders', values: {} },
+      ],
+    });
     expect(textsOf(host, 'thead th')).toEqual(['Account', 'Jan', 'Feb']);
     expect(textsOf(host, 'tbody th, tbody td')).toEqual(['Records', '1,200', 'No data', 'Orders', 'No data', 'No data']);
   });
 
   it('names the lowest and highest value on the scale, from the data or from min and max when they are set', async () => {
     const data = [
-      { row: 'r1', column: 'jan', value: -4 },
-      { row: 'r2', column: 'feb', value: 9 },
+      { label: 'Records', values: { jan: -4 } },
+      { label: 'Orders', values: { feb: 9 } },
     ];
     expect(scale(await mountElement('cf-heatmap', { ...AXES, data }))).toBe('Color scale from the lowest value, -4, to the highest value, 9.');
     expect(scale(await mountElement('cf-heatmap', { ...AXES, data, min: 0, max: 100 }))).toBe(
       'Color scale from the lowest value, 0, to the highest value, 100.',
     );
-    expect(scale(await mountElement('cf-heatmap', { ...AXES, data: [{ row: 'r1', column: 'jan', value: 7 }] }))).toBe(
-      'Color scale from the lowest value, 7, to the highest value, 7.',
-    );
+    expect(
+      scale(
+        await mountElement('cf-heatmap', {
+          ...AXES,
+          data: [
+            { label: 'Records', values: { jan: 7 } },
+            { label: 'Orders', values: {} },
+          ],
+        }),
+      ),
+    ).toBe('Color scale from the lowest value, 7, to the highest value, 7.');
   });
 
-  it('shows the empty state with its own heading and text when there is no data, no rows, or no columns', async () => {
-    const data = [{ row: 'r1', column: 'jan', value: 1 }];
+  it('shows the empty state with its own heading and text when there is no data or no columns', async () => {
+    const data = [
+      { label: 'Records', values: { jan: 1 } },
+      { label: 'Orders', values: {} },
+    ];
     const states = [
       { ...AXES, data: [] },
-      { ...AXES, rows: [], data },
-      { ...AXES, columns: [], data },
+      { ...AXES, series: [], data },
     ];
     for (const state of states) {
       const host = await mountElement('cf-heatmap', { ...state, emptyHeading: 'Nothing yet', emptyText: 'Try later.' });
@@ -97,8 +109,8 @@ describe('heatmap', () => {
     const host = await mountElement('cf-heatmap', {
       ...AXES,
       data: [
-        { row: 'r1', column: 'jan', value: 1 },
-        { row: 'r2', column: 'feb', value: 2 },
+        { label: 'Records', values: { jan: 1 } },
+        { label: 'Orders', values: { feb: 2 } },
       ],
     });
     const plot = inside(host, '[part="plot"]');
@@ -115,7 +127,13 @@ describe('heatmap', () => {
   });
 
   it('reads the cell that the pointer is over, and none when the pointer is over a label', async () => {
-    const host = await mountElement('cf-heatmap', { ...AXES, data: [{ row: 'r2', column: 'feb', value: 2 }] });
+    const host = await mountElement('cf-heatmap', {
+      ...AXES,
+      data: [
+        { label: 'Records', values: {} },
+        { label: 'Orders', values: { feb: 2 } },
+      ],
+    });
     const area = inside(host, '.cf-chart-axis__hit');
     const bottom = Number(area.getAttribute('height'));
     await point(area, 'pointermove', { clientX: 890, clientY: bottom - 5 });
@@ -133,11 +151,7 @@ describe('heatmap', () => {
       { key: 'b', label: 'Barcelona harbor south' },
       { key: 'c', label: 'Cork' },
     ];
-    const root = await drawChart(
-      'cf-heatmap',
-      { rows: [{ key: 'r', label: 'Containers received on weekdays' }], columns, data: [{ row: 'r', column: 'a', value: 1 }] },
-      360,
-    );
+    const root = await drawChart('cf-heatmap', { series: columns, data: [{ label: 'Containers received on weekdays', values: { a: 1 } }] }, 360);
     expect([...root.querySelectorAll('svg text[text-anchor="middle"].cf-chart-axis__category')].map((text) => text.textContent)).toEqual([
       'AHN',
       'Bar',
@@ -153,8 +167,11 @@ describe('the keys of heatmap', () => {
   it('leave a key that is not a grid key to the browser, and stay on the same cell', async () => {
     const host = await mountElement('cf-heatmap', {
       rows: [{ key: 'r1', label: 'Records' }],
-      columns: [{ key: 'jan', label: 'Jan' }],
-      data: [{ row: 'r1', column: 'jan', value: 5 }],
+      series: [{ key: 'jan', label: 'Jan' }],
+      data: [
+        { label: 'Records', values: { jan: 5 } },
+        { label: 'Orders', values: {} },
+      ],
     });
     const plot = inside(host, '[part="plot"]');
     await press(plot, 'ArrowRight');
@@ -165,21 +182,23 @@ describe('the keys of heatmap', () => {
 
 describe('heatmap when the data changes under the reader', () => {
   const AXES = {
-    rows: [
-      { key: 'r1', label: 'Records' },
-      { key: 'r2', label: 'Orders' },
-    ],
-    columns: [{ key: 'jan', label: 'Jan' }],
+    series: [{ key: 'jan', label: 'Jan' }],
   };
 
   it('reads no cell when the cell the reader was on is gone after a row is taken away, and does not tell the page', async () => {
-    const host = await mountElement('cf-heatmap', { ...AXES, data: [{ row: 'r2', column: 'jan', value: 2 }] });
+    const host = await mountElement('cf-heatmap', {
+      ...AXES,
+      data: [
+        { label: 'Records', values: {} },
+        { label: 'Orders', values: { jan: 2 } },
+      ],
+    });
     const plot = inside(host, '[part="plot"]');
     await press(plot, ['ArrowRight', 'ArrowDown']);
     expect(live(host)).toBe('Orders, Jan: 2');
     const told = heard(host, 'cf-point-focus');
     const before = told.length;
-    Reflect.set(host, 'rows', [{ key: 'r1', label: 'Records' }]);
+    Reflect.set(host, 'data', [{ label: 'Records', values: {} }]);
     await rendered();
     expect(live(host)).toBe('');
     expect(told).toHaveLength(before);
@@ -188,7 +207,13 @@ describe('heatmap when the data changes under the reader', () => {
   it('ignores a pointer move that arrives after the drawing was taken away because the chart has no width', async () => {
     const resize = mockResizes();
     try {
-      const host = await mountElement('cf-heatmap', { ...AXES, data: [{ row: 'r2', column: 'jan', value: 2 }] });
+      const host = await mountElement('cf-heatmap', {
+        ...AXES,
+        data: [
+          { label: 'Records', values: {} },
+          { label: 'Orders', values: { jan: 2 } },
+        ],
+      });
       await resize(900);
       const area = inside(host, '.cf-chart-axis__hit');
       await resize(0);

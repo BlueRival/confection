@@ -11,6 +11,7 @@ import { SliderPair } from './slider.pair';
 import { readerOf, textOf } from '../../../shared/language/language';
 import { numberFormat, readNumber } from '../../../shared/language/numbers';
 import { fieldText, targetOf } from '../../../shared/event-target';
+import type { FieldAnswer } from '../../../shared/field.types';
 
 /**
  * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
@@ -91,6 +92,10 @@ export class CfSlider extends CfFormControl {
   // The number the thumb sits on: the value, kept inside the range and on a step. With no value it is the midpoint.
   get number(): number {
     return onTrack(numberOf(this.value, (this.min + this.max) / 2), this);
+  }
+
+  protected override get answer(): FieldAnswer {
+    return { value: this.range ? [this.start, this.end] : this.value };
   }
 
   override get formValue(): FormData | string | null {

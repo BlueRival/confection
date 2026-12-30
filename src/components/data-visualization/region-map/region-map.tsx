@@ -1,6 +1,6 @@
 import { Component, Element, Event, Fragment, Prop, State, Watch, h } from '@stencil/core';
 import type { EventEmitter, VNode } from '@stencil/core';
-import { CfChart } from '../../../shared/chart';
+import { CfRowChart } from '../../../shared/chart';
 import { formatValue } from '../../../shared/chart.helpers';
 import type { ChartPoint } from '../../../shared/chart.helpers';
 import { textOf } from '../../../shared/language/language';
@@ -8,6 +8,7 @@ import type { TextKey } from '../../../shared/language/english';
 import { classLegend, classesOf, stepOf } from '../../../shared/value-classes';
 import type { ValueClasses } from '../../../shared/value-classes';
 import { drawMap } from './region-map.drawing';
+import { fileOf, loadMap } from './region-map.folder';
 import type { DrawnCity, DrawnMap, DrawnRegion, MapFile, OpenedRegion } from './region-map.types';
 
 // The greatest height of a map for each size. A map that is wide and low takes less.
@@ -16,11 +17,9 @@ const NOTHING: DrawnMap = { height: 0, frames: [], regions: [], cities: [] };
 
 /**
  * A map with true outlines, colored by value: the world by country, a country by state or province with its largest cities, or any other place that the page has a map of, such as a state by county. A click on a region opens the
- * map of that region, and a button leads back. The page loads the maps and gives them to the component in `maps`. Map files for every country are at
- * https://github.com/BlueRival/confection-geography: copy those you need into your own project.
+ * map of that region, and a button leads back. Map files of the world and of every country are at https://github.com/BlueRival/confection-geography: copy them
+ * into a folder of your own site and name that folder in `folder`. The component loads the map of a country when a person opens it.
  *
- * @fires cf-point-focus - When a region becomes the active reading, by pointer or keyboard. detail: { index, id, name, value }.
- * @fires cf-region-open - When a person chooses a region, by a click or the Enter key. detail: { id, name }.
  * @part figure - The figure that holds everything.
  * @part legend - The color classes and their ranges.
  * @part back - The button that leads back to the map before this one.
@@ -37,8 +36,8 @@ const NOTHING: DrawnMap = { height: 0, frames: [], regions: [], cities: [] };
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
     '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
     'region-map.css',
     '../../../shared/skeleton-shape.css',
@@ -46,10 +45,15 @@ const NOTHING: DrawnMap = { height: 0, frames: [], regions: [], cities: [] };
   ],
   shadow: true,
 })
-export class CfRegionMap extends CfChart {
+export class CfRegionMap extends CfRowChart {
   @Element() host!: HTMLElement;
 
-  /** The maps by id: `world`, and the code of each country, such as `US`. Each one is the content of a map file. */
+  /**
+   * The address of the folder with the map files, such as `/maps`: `world.json`, and one file for each country, such as `us.json`. Each file loads when its map
+   * first shows, so every country opens and the page loads only what a person looks at.
+   */
+  @Prop() folder?: string;
+  /** Maps that the page loads itself, by id, such as the counties of a state under `US-AZ`. Each one is the content of a map file. A map here goes before the file in `folder`. */
   @Prop() maps: Readonly<Record<string, MapFile>> = {};
   /** The id of the map that shows. */
   @Prop({ mutable: true, reflect: true }) place = 'world';
@@ -58,18 +62,14 @@ export class CfRegionMap extends CfChart {
   /** The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
   @Prop() valueLabel?: string;
 
-  /** When a region becomes the active reading, by pointer or keyboard. detail: { index, id, name, value }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
-    index: number;
-    id: string;
-    name: string;
-    value: number | null;
-  }>;
-  /** When a person chooses a region, by a click or the Enter key. An application can load the map of that region then. detail: { id, name }. */
-  @Event({ eventName: 'cf-region-open', bubbles: true, composed: true, cancelable: false }) cfRegionOpen!: EventEmitter<OpenedRegion>;
+  /** When a person chooses a region, by a click or the Enter key. An application can load a map that is not in `folder` then. detail: { id, name }. */
+  @Event({ eventName: 'cf-open', bubbles: true, composed: true, cancelable: false }) cfOpen!: EventEmitter<OpenedRegion>;
 
   // The maps that lead to this one, the first one first.
   @State() trail: readonly string[] = [];
+  // The maps that came from the folder, and the place whose map is on its way or did not come.
+  @State() loaded: Readonly<Record<string, MapFile>> = {};
+  @State() next: { id: string; name: string; failed: boolean } | null = null;
 
   protected override kind: TextKey = 'regionMap';
   private drawn: { of: readonly [MapFile | undefined, ...number[]]; map: DrawnMap } = { of: [undefined], map: NOTHING };
@@ -80,6 +80,42 @@ export class CfRegionMap extends CfChart {
     this.active = -1;
     const at = this.trail.indexOf(now);
     this.trail = at < 0 ? [...this.trail, before] : this.trail.slice(0, at);
+    const region = this.mapOf(before)?.features.find(({ properties }) => properties.id === now);
+    void this.bring({ id: now, name: region?.properties.name ?? '' });
+  }
+
+  componentDidLoad(): void {
+    void this.bring({ id: this.place, name: '' });
+  }
+  @Watch('folder')
+  onFolder(): void {
+    this.loaded = {};
+    void this.bring({ id: this.place, name: '' });
+  }
+
+  private mapOf(id: string): MapFile | undefined {
+    return this.maps?.[id] ?? this.loaded[id];
+  }
+  private opens(id: string): boolean {
+    return this.mapOf(id) !== undefined || (this.folder !== undefined && fileOf(id) !== undefined);
+  }
+
+  // Gets the map of a place from the folder, when the page gave none. Tells whether the map is there, and still the one that is wanted.
+  private async bring({ id, name }: OpenedRegion): Promise<boolean> {
+    const [{ folder }, file] = [this, fileOf(id)];
+    if (this.mapOf(id) || folder === undefined || file === undefined) {
+      this.next = null;
+      return this.mapOf(id) !== undefined;
+    }
+    const wanted = { id, name, failed: false };
+    this.next = wanted;
+    const map = await loadMap(folder, file);
+    if (this.next !== wanted) {
+      return false;
+    }
+    this.next = map ? null : { ...wanted, failed: true };
+    this.loaded = map ? { ...this.loaded, [id]: map } : this.loaded;
+    return map !== undefined;
   }
 
   private get tallest(): number {
@@ -87,7 +123,7 @@ export class CfRegionMap extends CfChart {
   }
   // The drawing changes with the map and the width, and not with the active region, so a move of the pointer does not project the map again.
   private get drawing(): DrawnMap {
-    const map = this.maps?.[this.place];
+    const map = this.mapOf(this.place);
     const of: typeof this.drawn.of = [map, this.width, this.tallest, this.cities];
     if (of.some((one, i) => one !== this.drawn.of[i])) {
       this.drawn = { of, map: map ? drawMap(map, { width: this.width, tallest: this.tallest, cities: this.cities }) : NOTHING };
@@ -95,7 +131,7 @@ export class CfRegionMap extends CfChart {
     return this.drawn.map;
   }
   override get height(): number {
-    return this.width ? this.drawing.height : this.tallest;
+    return this.drawing.height || (this.width && !this.next ? 0 : this.tallest);
   }
 
   private get values(): ReadonlyMap<string, number> {
@@ -107,7 +143,14 @@ export class CfRegionMap extends CfChart {
   }
   protected override get points(): ChartPoint[] {
     const { values } = this;
-    return this.drawing.regions.map(({ id, name }) => ({ label: name, value: values.get(id) ?? null }));
+    return this.drawing.regions.map(({ id, name }) => ({ label: name, at: id, value: values.get(id) ?? null }));
+  }
+  override componentDidRender(): void {
+    super.componentDidRender();
+    if (this.movesFocus) {
+      this.movesFocus = false;
+      this.host.shadowRoot?.querySelector<HTMLElement>('[part="plot"]')?.focus();
+    }
   }
   protected override get readUnit(): TextKey {
     return 'unitRegion';
@@ -129,11 +172,16 @@ export class CfRegionMap extends CfChart {
     super.handleKey(event);
   }
 
+  // The map stays until the next one is there.
   private open({ id, name }: DrawnRegion): void {
-    if (this.maps?.[id]) {
+    this.cfOpen.emit({ id, name });
+    if (this.mapOf(id)) {
       this.place = id;
+    } else {
+      void this.bring({ id, name }).then((there) => {
+        this.place = there ? id : this.place;
+      });
     }
-    this.cfRegionOpen.emit({ id, name });
   }
 
   // The button is gone after the way back to the first map, so the focus moves to the map.
@@ -141,18 +189,6 @@ export class CfRegionMap extends CfChart {
     this.movesFocus = true;
     this.place = this.trail.at(-1) ?? this.place;
   };
-
-  override componentDidRender(): void {
-    super.componentDidRender();
-    const region = this.activeChanged() ? this.drawing.regions[this.active] : undefined;
-    if (region) {
-      this.cfPointFocus.emit({ index: this.active, id: region.id, name: region.name, value: this.values.get(region.id) ?? null });
-    }
-    if (this.movesFocus) {
-      this.movesFocus = false;
-      this.host.shadowRoot?.querySelector<HTMLElement>('[part="plot"]')?.focus();
-    }
-  }
 
   protected override renderLegend(): VNode | null {
     return classLegend(
@@ -164,8 +200,10 @@ export class CfRegionMap extends CfChart {
   }
 
   private renderWay(): VNode | null {
-    const before = this.maps?.[this.trail.at(-1) ?? ''];
-    const name = this.maps?.[this.place]?.name ?? '';
+    const before = this.mapOf(this.trail.at(-1) ?? '');
+    const { next } = this;
+    const name = this.mapOf(this.place)?.name ?? '';
+    const news = next && textOf(this.host, next.failed ? 'mapNotLoaded' : 'loadingMap', { name: next.name || (this.label ?? '') });
     return (
       <div class="cf-region-map__way">
         {before ? (
@@ -176,7 +214,9 @@ export class CfRegionMap extends CfChart {
         <p class="cf-region-map__name" role="status">
           {name}
         </p>
-        {this.drawing.regions.some(({ id }) => this.maps?.[id]) ? <p class="cf-region-map__hint">{textOf(this.host, 'chooseRegion')}</p> : null}
+        <p class="cf-region-map__hint" role="status">
+          {news ?? (this.drawing.regions.some(({ id }) => this.opens(id)) ? textOf(this.host, 'chooseRegion') : '')}
+        </p>
       </div>
     );
   }
@@ -215,7 +255,7 @@ export class CfRegionMap extends CfChart {
         class={{
           [color]: true,
           'cf-region-map__region': true,
-          'cf-region-map__region--opens': Boolean(this.maps?.[region.id]),
+          'cf-region-map__region--opens': this.opens(region.id),
         }}
         part="region"
         d={region.path}

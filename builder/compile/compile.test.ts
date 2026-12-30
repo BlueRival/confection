@@ -53,8 +53,14 @@ describe('what is compiled once for every library', () => {
   });
 
   it('has the license of every package with code in a library', () => {
-    expect(text('THIRD-PARTY-LICENSES.txt').match(/^=+\n(\S+)\n=+$/gm)).toHaveLength(8);
-    expect(text('THIRD-PARTY-LICENSES.txt')).toContain('Apache License');
+    const names = [...text('THIRD-PARTY-LICENSES.txt').matchAll(/^=+\n(\S+)\n=+$/gm)].map(([, name]) => name);
+    expect(names).toEqual([
+      '@stencil/core',
+      '@stencil/react-output-target',
+      '@stencil/vue-output-target',
+      '@stencil/angular-output-target',
+      '@lit/react',
+    ]);
   });
 
   it('stops when a text that it replaces is not there any more', () => {

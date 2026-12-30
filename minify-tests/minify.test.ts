@@ -17,7 +17,7 @@ import { readSheet } from '../framework-tests/sheet.ts';
 import type { Sheet } from '../framework-tests/sheet.ts';
 
 // An action, a form field, a window and a chart.
-const ELEMENTS = ['button', 'select', 'modal-dialog', 'bar-chart'];
+const ELEMENTS = ['button', 'select', 'modal-dialog', 'chart'];
 
 const PROJECT = path.resolve(import.meta.dirname, '..');
 const ROOT = path.join(PROJECT, '.minify');

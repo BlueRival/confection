@@ -33,9 +33,14 @@ describe.each(ENGINE_NAMES)('the menus in %s', (engine) => {
           ],
         });
       }
-      document.addEventListener('cf-select', (event) => {
-        document.body.dataset['chosen'] = `${(event.target as Element).id}: ${(event as CustomEvent<{ value: string }>).detail.value}`;
-      });
+      // The event ends at the menu, so the document hears it on its way down.
+      document.addEventListener(
+        'cf-select',
+        (event) => {
+          document.body.dataset['chosen'] = `${(event.target as Element).id}: ${(event as CustomEvent<{ value: string }>).detail.value}`;
+        },
+        true,
+      );
     });
     await registerLibrary(page, [MENU, CONTEXT].map(String));
     return () => page.close();

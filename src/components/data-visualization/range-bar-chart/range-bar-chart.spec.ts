@@ -24,18 +24,18 @@ describe('range-bar-chart', () => {
   it('reads both ends of each range, and tells the page the row and its ends once for each move', async () => {
     const host = await mountElement(TAG, {
       data: [
-        { label: 'One', from: 12, to: 48 },
-        { label: 'Two', from: -5, to: 3 },
-        { label: 'Three', from: 7 },
+        { label: 'One', values: { low: 12, high: 48 } },
+        { label: 'Two', values: { low: -5, high: 3 } },
+        { label: 'Three', values: { low: 7 } },
       ],
       format: 'percent',
     });
     const { texts, told } = await readKeys(host, ['ArrowRight', 'ArrowRight', 'ArrowRight', 'End']);
     expect(texts).toEqual(['One: 12% to 48%', 'Two: -5% to 3%', 'Three: No data', 'Three: No data']);
     expect(told).toEqual([
-      { index: 0, label: 'One', from: 12, to: 48 },
-      { index: 1, label: 'Two', from: -5, to: 3 },
-      { index: 2, label: 'Three', from: null, to: null },
+      { index: 0, label: 'One', values: { low: 12, high: 48 } },
+      { index: 1, label: 'Two', values: { low: -5, high: 3 } },
+      { index: 2, label: 'Three', values: { low: null, high: null } },
     ]);
     Reflect.set(host, 'color', 2);
     await rendered();
@@ -47,9 +47,9 @@ describe('range-bar-chart', () => {
       TAG,
       {
         data: [
-          { label: 'A', from: 100, to: 200 },
-          { label: 'B', from: 150, to: 200 },
-          { label: 'C', from: 100, to: 150 },
+          { label: 'A', values: { low: 100, high: 200 } },
+          { label: 'B', values: { low: 150, high: 200 } },
+          { label: 'C', values: { low: 100, high: 150 } },
         ],
       },
       [600, 300],
@@ -62,7 +62,7 @@ describe('range-bar-chart', () => {
   });
 
   it('starts its axis near the lowest value, not at zero', async () => {
-    const root = await drawn(TAG, { data: [{ label: 'A', from: 900, to: 1000 }] }, [600, 300]);
+    const root = await drawn(TAG, { data: [{ label: 'A', values: { low: 900, high: 1000 } }] }, [600, 300]);
     expect(root.querySelector('.cf-chart-axis__tick')?.textContent).toBe('900');
   });
 
@@ -71,8 +71,8 @@ describe('range-bar-chart', () => {
       TAG,
       {
         data: [
-          { label: 'A', from: 200, to: 100 },
-          { label: 'B', from: 100, to: 200 },
+          { label: 'A', values: { low: 200, high: 100 } },
+          { label: 'B', values: { low: 100, high: 200 } },
         ],
       },
       [600, 300],
@@ -87,8 +87,8 @@ describe('range-bar-chart', () => {
       TAG,
       {
         data: [
-          { label: 'A', from: 5, to: 5 },
-          { label: 'B', from: 0, to: 10 },
+          { label: 'A', values: { low: 5, high: 5 } },
+          { label: 'B', values: { low: 0, high: 10 } },
         ],
       },
       [600, 300],
@@ -100,9 +100,9 @@ describe('range-bar-chart', () => {
 
   it('says No data in place of a bar when an end is missing or is not a number, also when no row has a range', async () => {
     const data = [
-      { label: 'A', from: null, to: 5 },
-      { label: 'B', from: 'low', to: 5 },
-      { label: 'C', from: 1, to: Number.POSITIVE_INFINITY },
+      { label: 'A', values: { low: null, high: 5 } },
+      { label: 'B', values: { low: 'low', high: 5 } },
+      { label: 'C', values: { low: 1, high: Number.POSITIVE_INFINITY } },
     ];
     const root = await drawn(TAG, { data }, [600, 300]);
     expect(barsOf(root)).toEqual([]);
@@ -112,7 +112,7 @@ describe('range-bar-chart', () => {
 
   it('lists the low and the high value of every row in the table, under the names the page gives', async () => {
     const host = await mountElement(TAG, {
-      data: [{ label: 'A', from: 9, to: 2 }, { label: 'B' }],
+      data: [{ label: 'A', values: { low: 9, high: 2 } }, { label: 'B' }],
       categoryLabel: 'Role',
       lowLabel: 'Least',
       highLabel: 'Most',

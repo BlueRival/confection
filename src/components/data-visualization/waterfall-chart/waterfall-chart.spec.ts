@@ -45,7 +45,7 @@ describe('waterfall-chart by a person', () => {
       'End, total: 120',
       'Start, total: 100',
     ]);
-    expect(told[2]).toEqual({ index: 2, label: 'Down', value: -30, total: 120 });
+    expect(told[2]).toEqual({ index: 2, label: 'Down', value: -30 });
   });
 
   it('draws bars in proportion, each step starting where the one before ended, and the final total at 100 + 50 - 30', async () => {

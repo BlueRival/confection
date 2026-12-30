@@ -73,7 +73,7 @@ async function workflow(settings: Record<string, SettingValue> = {}, html = CONT
 describe('a stepper whose steps hold content', () => {
   it('shows the content of the current step alone, with Continue, and Back from the second step on', async () => {
     const { host, go, shown, button } = await workflow();
-    const [continues, changes] = [heard(host, 'cf-continue'), heard(host, 'cf-step-change')];
+    const [continues, changes] = [heard(host, 'cf-continue'), heard(host, 'cf-change')];
     expect([shown(), host.shadowRoot?.querySelector('.cf-stepper__back')]).toEqual(['step-0', null]);
     expect(inside(host, '[part="panel"]').getAttribute('aria-label')).toBe('Step 1 of 3: One');
     await go();
@@ -85,7 +85,7 @@ describe('a stepper whose steps hold content', () => {
 
   it('names the last button for the end, tells the page that the steps are finished, and shows the content for the end', async () => {
     const { host, go, button } = await workflow({ current: 3, finishLabel: 'Place order' }, `${CONTENT}<p slot="done">All done</p>`);
-    const finished = heard(host, 'cf-finish');
+    const finished = heard(host, 'cf-complete');
     expect(button('continue').textContent).toBe('Place order');
     await go();
     expect([host.current, finished.length, inside(host, '[part="panel"] slot').getAttribute('name')]).toEqual([4, 1, 'done']);

@@ -4,6 +4,7 @@ import type { EventEmitter, VNode } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
 import { textOf } from '../../../shared/language/language';
+import { CfInteractive } from '../../../shared/interactive';
 
 /**
  * A tag names the category of an item, such as a service or an owner, or its stage, such as a beta. The label, the variant, the palette color, and
@@ -11,8 +12,6 @@ import { textOf } from '../../../shared/language/language';
  * makes it a link. `removable` adds a button that asks the page to remove the tag: the page takes the tag away and
  * moves the focus to the next tag.
  *
- * @fires click - Native click.
- * @fires cf-remove - When the user presses the remove button. `detail.label` is the label of the tag.
  * @part base - The outlined label.
  * @part control - The button or the link around the label, with `clickable` or `href`.
  * @part remove - The button that removes the tag, with `removable`.
@@ -24,7 +23,7 @@ import { textOf } from '../../../shared/language/language';
   styleUrls: ['../../../shared/shadow-base.css', 'tag.css', '../../../generated/palette-shadow.css', 'tag.host.css'],
   shadow: true,
 })
-export class CfTag {
+export class CfTag extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The category name. */

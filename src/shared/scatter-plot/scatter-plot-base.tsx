@@ -2,38 +2,31 @@
 // through an import. Renders the css-elements chart axis, tooltip, data table, legend, reference line, chart annotation, and scatter plot
 // classes inside the shadow root.
 import { ChartEmpty } from '../chart-parts/chart-parts.empty';
-import { Fragment, Prop, h, Event, getElement } from '@stencil/core';
-import type { EventEmitter } from '@stencil/core';
+import { Fragment, Prop, h, getElement } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { CfChart } from '../chart';
+import { CfRowChart } from '../chart';
 import { formatValue, linearScale, niceTicks, tickFormat } from '../chart.helpers';
-import type { ChartPoint, ChartReading, FormatOptions, RowFocus } from '../chart.helpers';
+import type { ChartPoint, ChartReading, FormatOptions } from '../chart.helpers';
 import { applyDefaults } from '../defaults';
-import { textsOfNotes } from '../chart-notes';
 import { AXIS_GLYPH, chartAnnotation, labelBox, referenceLabelAt, referenceLine, tickColumn } from '../chart-parts/chart-parts';
 import type { Box } from '../chart-parts/chart-parts.labels';
 import { MARK_REACH, groupFor, groupListOf, itemsOf, legendItemsOf, nearestMark } from './scatter-plot.helpers';
 import { groupLegend, scatterMark } from './scatter-plot.parts';
-import type { MarkAt, ScatterFrame, ScatterGroup, ScatterGroupInput, ScatterItem, ScatterNote, ScatterReference } from './scatter-plot.types';
+import type { ChartReference } from '../reference-line.types';
+import type { MarkAt, ScatterFrame, ScatterGroup, ScatterGroupInput, ScatterItem } from './scatter-plot.types';
 import type { NumberFormat } from '../setting-types';
 import { textOf } from '../language/language';
 import type { TextKey } from '../language/english';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = {
-  groups: [] as ScatterGroupInput[],
-  references: [] as ScatterReference[],
-  annotations: [] as ScatterNote[],
+  series: [] as ScatterGroupInput[],
   hidden: [] as string[],
 };
 
-export abstract class CfScatterPlotBase extends CfChart {
+export abstract class CfScatterPlotBase extends CfRowChart {
   /** The groups of marks, each with a key, a label, and a categorical color. At most 3 are drawn apart. */
-  @Prop({ mutable: true }) groups: ScatterGroupInput[] = [];
-  /** Reference lines to draw across the chart, each with a value and a label. */
-  @Prop({ mutable: true }) references: ScatterReference[] = [];
-  /** Notes to place on the chart, each at a data point. */
-  @Prop({ mutable: true }) annotations: ScatterNote[] = [];
+  @Prop({ mutable: true }) series: ScatterGroupInput[] = [];
   /** The keys of the groups that are switched off. */
   @Prop({ mutable: true }) hidden: string[] = [];
   /** The name of the horizontal axis. Without it, the text `xAxis` of the language of the page: "X" in English. */
@@ -54,8 +47,6 @@ export abstract class CfScatterPlotBase extends CfChart {
   @Prop() emptyHeading?: string;
   /** The text shown when there is nothing to show. */
   @Prop() emptyText = '';
-  /** When a mark becomes the active reading, by pointer or keyboard. detail: { index, ...item }, the data item with its index. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<RowFocus>;
 
   protected override kind: TextKey = 'scatterPlot';
 
@@ -73,7 +64,7 @@ export abstract class CfScatterPlotBase extends CfChart {
   }
 
   protected get groupList(): ScatterGroup[] {
-    return groupListOf(this.groups ?? [], { all: this.groupLabel ?? textOf(getElement(this), 'group'), other: textOf(getElement(this), 'other') });
+    return groupListOf(this.series ?? [], { all: this.groupLabel ?? textOf(getElement(this), 'group'), other: textOf(getElement(this), 'other') });
   }
   protected groupOf(p: ScatterItem): ScatterGroup {
     return groupFor(this.groupList, p.group);
@@ -88,16 +79,25 @@ export abstract class CfScatterPlotBase extends CfChart {
   protected get hasData(): boolean {
     return (this.data ?? []).length > 0;
   }
-  protected override get notes(): string[] {
-    return textsOfNotes(this.annotations, this.visible, (note, { id }) => note.id === id);
-  }
   // Extra readings for a mark, as [label, text]; the text is empty for the header. The bubble chart adds its size here.
   protected extras(_p: ScatterItem | null): [string, string][] {
     return [];
   }
 
   protected override get points(): ChartPoint[] {
-    return this.visible.map((p) => ({ label: p.label, value: p.y, series: this.groupOf(p).label }));
+    return this.visible.map((p) => ({
+      label: p.label,
+      value: p.y,
+      series: this.groupOf(p).label,
+      key: this.groupOf(p).key,
+      values: { x: p.x, y: p.y, size: p.size },
+    }));
+  }
+  protected override get drawsNotes(): boolean {
+    return true;
+  }
+  protected override get drawsReferences(): boolean {
+    return true;
   }
   protected override get tableColumns(): string[] {
     return [
@@ -129,13 +129,6 @@ export abstract class CfScatterPlotBase extends CfChart {
       ...this.extras(p).map(([l, v]) => `${l} ${v}`),
     ];
     return { value: parts.join(', '), label: `${p.label}, ${this.groupOf(p).label}` };
-  }
-
-  override componentDidRender(): void {
-    super.componentDidRender();
-    if (this.activeChanged() && this.active >= 0) {
-      this.cfPointFocus.emit({ index: this.active, ...this.visible[this.active]?.row });
-    }
   }
 
   // The nearest mark within reach becomes the active reading.
@@ -177,7 +170,7 @@ export abstract class CfScatterPlotBase extends CfChart {
             label={`${this.groupLabel ?? textOf(getElement(this), 'group')}s`}
             items={legendItemsOf(groups)}
             {...hiddenGroups}
-            onCf-series-toggle={this.onToggleGroup}
+            onCf-change={this.onToggleGroup}
           ></cf-legend>
           {key}
         </div>
@@ -293,7 +286,7 @@ export abstract class CfScatterPlotBase extends CfChart {
     );
   }
 
-  private renderReference(r: ScatterReference, f: ScatterFrame, taken: readonly Box[]): VNode {
+  private renderReference(r: ChartReference, f: ScatterFrame, taken: readonly Box[]): VNode {
     return r.axis === 'x'
       ? referenceLine({
           axis: 'x',
@@ -312,14 +305,14 @@ export abstract class CfScatterPlotBase extends CfChart {
     pts: readonly ScatterItem[],
     f: ScatterFrame,
     tickBoxes: readonly Box[],
-    refs: readonly ScatterReference[],
+    refs: readonly ChartReference[],
     taken: readonly Box[],
   ): VNode {
     // The box of the label of each horizontal reference line, where referenceLine puts it, so a callout keeps clear of it. The label of a vertical line is above the plot.
     const referenceBoxes = refs
       .filter((r) => r.axis !== 'x' && r.label)
       .map((r) => referenceLabelAt({ at: Math.round(f.y(r.value)) + 0.5, from: f.left, to: f.w - f.right, text: r.label, taken }).box);
-    const notes = (this.annotations ?? []).map((a) => ({ a, i: pts.findIndex((p) => p.id === a.id) })).filter(({ i }) => i >= 0);
+    const notes = (this.annotations ?? []).map((a) => ({ a, i: pts.findIndex((p) => p.label === a.at) })).filter(({ i }) => i >= 0);
     return (
       <g class="cf-scatter-plot__annotations">
         {notes.map(({ a, i }) => {

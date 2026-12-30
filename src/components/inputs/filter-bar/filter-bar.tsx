@@ -8,6 +8,7 @@ import { countsOf, FilteredTable } from './filter-bar.table';
 import { resizeObserver } from '../../../shared/observers';
 import { textOf } from '../../../shared/language/language';
 import type { Printable } from '../../../shared/printable';
+import { CfInteractive } from '../../../shared/interactive';
 
 // The container width, in pixels, from which the filters sit in the bar. This is the `container.wide` token value.
 const WIDE = 800;
@@ -72,7 +73,7 @@ const named = (el: Element): Element[] => (el.matches('[name]') ? [el] : Array.f
  * little room.
  *
  * With `table`, the bar also filters a `cf-data-table` by itself and counts its rows: the `name` of each field is the key of a column, and the search
- * looks in all columns. Without `table`, the page decides which records match: it listens to `cf-filters-change` and sets `count` and `total`.
+ * looks in all columns. Without `table`, the page decides which records match: it listens to `cf-change` and sets `count` and `total`.
  *
  * The controls are `cf-select`, `cf-combobox`, `cf-multiselect`, `cf-text-input`, or a native control. A filter is
  * active when its value is not empty. A `cf-multiselect` makes one tag for each chosen value. The bar listens to the
@@ -80,8 +81,6 @@ const named = (el: Element): Element[] => (el.matches('[name]') ? [el] : Array.f
  *
  * @slot search - The search field.
  * @slot - The filter controls.
- * @fires cf-filters-change - When a control changes, or the user removes a tag or chooses Clear all. `detail.filters`
- *   lists the active filters as `{ name, label, value, text, search }`.
  * @part bar - The block around the bar and what is under it.
  * @part search - The search slot.
  * @part filters - The filters slot, in the bar.
@@ -104,7 +103,7 @@ const named = (el: Element): Element[] => (el.matches('[name]') ? [el] : Array.f
   ],
   shadow: true,
 })
-export class CfFilterBar {
+export class CfFilterBar extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The table that the bar filters, as a CSS selector such as `#projects`. The bar then counts the results too. */
@@ -124,7 +123,7 @@ export class CfFilterBar {
   // What the filtered table counts, or nothing without one.
   @State() _counts: { count?: number; total?: number } = {};
   /** When a control changes, or the user removes a tag or chooses Clear all. `detail.filters` lists the active filters as `{ name, label, value, text, search }`. */
-  @Event({ eventName: 'cf-filters-change', bubbles: true, composed: true, cancelable: false }) cfFiltersChange!: EventEmitter<{
+  @Event({ eventName: 'cf-change', bubbles: true, composed: true, cancelable: false }) cfChange!: EventEmitter<{
     filters: FilterDetail[];
   }>;
 
@@ -217,7 +216,7 @@ export class CfFilterBar {
 
   private fire(): void {
     const filters: FilterDetail[] = this._filters.map(({ name, label, value, text, search }) => ({ name, label, value, text, search }));
-    this.cfFiltersChange.emit({ filters });
+    this.cfChange.emit({ filters });
   }
 
   // Sets a control back to no filter and tells the page through the control's own events.

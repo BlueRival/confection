@@ -4,7 +4,7 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { placeBoxes } from '../../../../spec-support/layout.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
-import { allInside, click, heard, inside, leave, point, press, textsOf } from '../../../../spec-support/user.ts';
+import { allInside, click, heardToggles, inside, leave, point, press, textsOf } from '../../../../spec-support/user.ts';
 import './primary-navigation.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './primary-navigation.samples.ts';
@@ -276,7 +276,7 @@ describe('a primary navigation that folds behind a menu button', () => {
 
   it('opens and closes the list from the menu button, tells the page, and tells a screen reader', async () => {
     const host = await folding();
-    const toggles = heard(host, 'cf-toggle');
+    const toggles = heardToggles(host);
     const button = inside(host, TOGGLE);
     expect([button.getAttribute('aria-expanded'), button.textContent.trim()]).toEqual(['false', 'Menu']);
     expect(inside(host, `#${button.getAttribute('aria-controls')}`).localName).toBe('ul');
@@ -314,7 +314,7 @@ describe('a primary navigation that folds behind a menu button', () => {
 
   it('closes on a press outside and when the focus leaves, and stays open for what is inside', async () => {
     const host = await folding({ open: true });
-    const toggles = heard(host, 'cf-toggle');
+    const toggles = heardToggles(host);
     await point(inside(host, 'nav'), 'pointerdown');
     await leave(inside(host, 'a'), inside(host, GROUP));
     expect(host.open).toBe(true);

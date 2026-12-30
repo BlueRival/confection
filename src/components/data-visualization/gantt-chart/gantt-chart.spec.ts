@@ -22,13 +22,13 @@ describe('gantt-chart', () => {
 
 describe('gantt-chart by a person', () => {
   const TASKS = [
-    { id: 't1', label: 'Task one', phase: 'P1', start: '2026-10-01', end: '2026-10-11', progress: 50 },
-    { id: 't2', label: 'Ship', phase: 'P1', start: '2026-10-20', milestone: true },
+    { id: 't1', label: 'Task one', series: 'P1', start: '2026-10-01', end: '2026-10-11', progress: 50 },
+    { id: 't2', label: 'Ship', series: 'P1', start: '2026-10-20', milestone: true },
   ];
   const PHASES = [{ label: 'P1' }];
 
   it('reads each task with its dates and progress, a milestone with one date, goes round at the end, and tells the page once for each move', async () => {
-    const host = await mountElement('cf-gantt-chart', { tasks: TASKS, phases: PHASES });
+    const host = await mountElement('cf-gantt-chart', { data: TASKS, series: PHASES });
     const { texts, told } = await readKeys(host, ['ArrowRight', 'ArrowRight', 'ArrowRight', 'End', 'Home']);
     expect(texts).toEqual([
       'Task one, P1: October 1, 2026 to October 11, 2026, 50% complete',
@@ -37,13 +37,13 @@ describe('gantt-chart by a person', () => {
       'Ship, P1: Milestone, October 20, 2026',
       'Task one, P1: October 1, 2026 to October 11, 2026, 50% complete',
     ]);
-    expect(told.map((t) => Reflect.get(t as object, 'id'))).toEqual(['t1', 't2', 't1', 't2', 't1']);
+    expect(told.map((t) => Reflect.get(t as object, 'label'))).toEqual(['t1', 't2', 't1', 't2', 't1']);
   });
 
   it('shows its own empty state with no tasks, and writes the table with one row for each task', async () => {
-    const host = await mountElement('cf-gantt-chart', { tasks: TASKS, phases: PHASES });
+    const host = await mountElement('cf-gantt-chart', { data: TASKS, series: PHASES });
     expect(textsOf(host, 'tbody tr')).toEqual(['Task oneP1October 1, 2026October 11, 202650%None', 'ShipP1October 20, 2026MilestoneNoneNone']);
-    const empty = await mountElement('cf-gantt-chart', { tasks: [], emptyHeading: 'No plan' });
+    const empty = await mountElement('cf-gantt-chart', { data: [], emptyHeading: 'No plan' });
     expect(Reflect.get(empty.shadowRoot?.querySelector('cf-empty-state') as object, 'heading')).toBe('No plan');
   });
 });
@@ -57,7 +57,7 @@ describe('gantt-chart compact layout', () => {
   ];
 
   it('under 560 px draws every task with its name and range, and bars inside the drawing that follow the dates', async () => {
-    const root = await drawChart('cf-gantt-chart', { tasks: TASKS }, WIDTH);
+    const root = await drawChart('cf-gantt-chart', { data: TASKS }, WIDTH);
     const plot = root.querySelector('[part="plot"] svg') as Element;
     expect([...plot.querySelectorAll('.cf-gantt-chart__task-label--outside')].map((t) => t.textContent)).toEqual(['Design', 'Build', 'Launch']);
     expect([...plot.querySelectorAll('.cf-gantt-chart__range--outside')].map((t) => t.textContent)).toEqual([
@@ -82,11 +82,11 @@ describe('gantt-chart compact layout', () => {
 
   it.each([
     ['no phases and no milestones', [], [{ id: 'a', label: 'A', start: '2026-10-01' }], null],
-    ['one phase and no milestones', [{ label: 'One' }], [{ id: 'a', label: 'A', phase: 'One', start: '2026-10-01' }], null],
-    ['phases and no milestones', [{ label: 'One' }, { label: 'Two' }], [{ id: 'a', label: 'A', phase: 'One', start: '2026-10-01' }], ['One', 'Two']],
+    ['one phase and no milestones', [{ label: 'One' }], [{ id: 'a', label: 'A', series: 'One', start: '2026-10-01' }], null],
+    ['phases and no milestones', [{ label: 'One' }, { label: 'Two' }], [{ id: 'a', label: 'A', series: 'One', start: '2026-10-01' }], ['One', 'Two']],
     ['milestones and no phases', [], [{ id: 'a', label: 'A', start: '2026-10-01', milestone: true }], ['Milestone']],
   ])('lists only what is drawn in the legend: %s', async (_name, phases, tasks, expected) => {
-    const root = await drawChart('cf-gantt-chart', { tasks, phases }, 400);
+    const root = await drawChart('cf-gantt-chart', { data: tasks, series: phases }, 400);
     const legend = root.querySelector('[part="legend"]');
     if (expected === null) {
       expect(legend).toBeNull();
@@ -96,7 +96,7 @@ describe('gantt-chart compact layout', () => {
   });
 
   it('reads the task in the row under the pointer, and none above the first row', async () => {
-    const host = (await drawChart('cf-gantt-chart', { tasks: TASKS }, WIDTH)).host as HTMLElement;
+    const host = (await drawChart('cf-gantt-chart', { data: TASKS }, WIDTH)).host as HTMLElement;
     const hit = inside(host, '.cf-chart-axis__hit');
     const over = async (clientY: number): Promise<string> => {
       await point(hit, 'pointermove', { clientX: 50, clientY });
@@ -112,7 +112,7 @@ describe('gantt-chart compact layout', () => {
 
   it('marks today with a line in its place, whose label stays in the drawing at both ends, and draws none for a day outside the plan', async () => {
     const chip = async (today: string): Promise<[number, number] | null> => {
-      const box = (await drawChart('cf-gantt-chart', { tasks: TASKS, today }, WIDTH)).querySelector('.cf-reference-line__chip');
+      const box = (await drawChart('cf-gantt-chart', { data: TASKS, today }, WIDTH)).querySelector('.cf-reference-line__chip');
       return box && [Number(box.getAttribute('x')), Number(box.getAttribute('x')) + Number(box.getAttribute('width'))];
     };
     expect([(await chip('2026-10-01'))?.[0], (await chip('2026-10-31'))?.[1], await chip('2026-12-01')]).toEqual([0, WIDTH, null]);
@@ -124,7 +124,7 @@ describe('gantt-chart compact layout', () => {
 
 describe('the top of a bar of gantt-chart', () => {
   const row: GanttRow = {
-    r: { type: 'task', task: { id: 't', label: 'one', start: '2026-10-01' }, phase: { label: 'P', slot: 1 } },
+    r: { type: 'task', task: { id: 't', label: 'one', start: '2026-10-01' }, phase: { label: 'P', color: 1 } },
     top: 100,
     height: 40,
     lines: ['one', 'two'],
@@ -145,7 +145,7 @@ describe('gantt-chart without width', () => {
     const resize = mockResizes();
     try {
       const host = await mountElement('cf-gantt-chart', {
-        tasks: [{ id: 't1', label: 'Task one', start: '2026-10-01', end: '2026-10-11' }],
+        data: [{ id: 't1', label: 'Task one', start: '2026-10-01', end: '2026-10-11' }],
       });
       await resize(900);
       const area = inside(host, '.cf-chart-axis__hit');
@@ -162,21 +162,21 @@ describe('gantt-chart without width', () => {
 describe('the lanes layout by a person', () => {
   const LANES = [{ key: 'l', label: 'Lane' }];
   const ITEMS = [
-    { id: 'i1', label: 'First', phase: 'l', start: '2026-07-01', end: '2026-12-31', status: 'done' },
-    { id: 'i2', label: 'Second', phase: 'l', start: '2027-01-01', end: '2027-03-31' },
+    { id: 'i1', label: 'First', series: 'l', start: '2026-07-01', end: '2026-12-31', status: 'done' },
+    { id: 'i2', label: 'Second', series: 'l', start: '2027-01-01', end: '2027-03-31' },
   ];
 
   it('reads each task with its lane, status and quarters, a missing status as Planned, and tells the page once for each move', async () => {
-    const host = await mountElement('cf-gantt-chart', { layout: 'lanes', phases: LANES, tasks: ITEMS });
+    const host = await mountElement('cf-gantt-chart', { layout: 'lanes', series: LANES, data: ITEMS });
     const { texts, told } = await readKeys(host, ['ArrowRight', 'ArrowRight', 'ArrowLeft']);
     expect(texts).toEqual(['First, Lane: Done, Q3 2026 to Q4 2026', 'Second, Lane: Planned, Q1 2027', 'First, Lane: Done, Q3 2026 to Q4 2026']);
-    expect(told.map((t) => Reflect.get(t as object, 'id'))).toEqual(['i1', 'i2', 'i1']);
+    expect(told.map((t) => Reflect.get(t as object, 'label'))).toEqual(['i1', 'i2', 'i1']);
   });
 
   it('writes the table with one row for each task, and shows its own empty state with none', async () => {
-    const host = await mountElement('cf-gantt-chart', { layout: 'lanes', phases: LANES, tasks: ITEMS });
+    const host = await mountElement('cf-gantt-chart', { layout: 'lanes', series: LANES, data: ITEMS });
     expect(textsOf(host, 'tbody tr')).toEqual(['FirstLaneQ3 2026Q4 2026Done', 'SecondLaneQ1 2027Q1 2027Planned']);
-    const empty = await mountElement('cf-gantt-chart', { layout: 'lanes', phases: LANES, tasks: [], emptyHeading: 'Nothing planned' });
+    const empty = await mountElement('cf-gantt-chart', { layout: 'lanes', series: LANES, data: [], emptyHeading: 'Nothing planned' });
     expect(Reflect.get(empty.shadowRoot?.querySelector('cf-empty-state') as object, 'heading')).toBe('Nothing planned');
   });
 });
@@ -189,14 +189,14 @@ describe('the lanes layout in a narrow container', () => {
     { key: 'b', label: 'Beta' },
   ];
   const ITEMS = [
-    { id: 'i1', label: 'Build', phase: 'a', start: '2026-01-01', end: '2026-09-30', status: 'done' },
-    { id: 'i2', label: 'Test', phase: 'a', start: '2026-04-01', end: '2026-12-31', status: 'in-progress' },
-    { id: 'i3', label: 'Ship', phase: 'b', start: '2026-10-01', end: '2026-12-31' },
+    { id: 'i1', label: 'Build', series: 'a', start: '2026-01-01', end: '2026-09-30', status: 'done' },
+    { id: 'i2', label: 'Test', series: 'a', start: '2026-04-01', end: '2026-12-31', status: 'in-progress' },
+    { id: 'i3', label: 'Ship', series: 'b', start: '2026-10-01', end: '2026-12-31' },
   ];
   const WIDTH = 400;
 
   it('under 560 px draws every lane and task with its name and status, inside the drawing, one under the other', async () => {
-    const root = await drawChart('cf-gantt-chart', { layout: 'lanes', phases: LANES, tasks: ITEMS }, WIDTH);
+    const root = await drawChart('cf-gantt-chart', { layout: 'lanes', series: LANES, data: ITEMS }, WIDTH);
     const plot = root.querySelector('[part="plot"] svg') as Element;
     expect([...plot.querySelectorAll('.cf-gantt-chart__lane-label--band')].map((t) => t.textContent)).toEqual(['Alpha', 'Beta']);
     expect([...plot.querySelectorAll('.cf-gantt-chart__lane-name--outside')].map((t) => t.textContent)).toEqual(['Build', 'Test', 'Ship']);
@@ -216,7 +216,7 @@ describe('the lanes layout in a narrow container', () => {
   });
 
   it('puts each name at the left and each status word at the right edge, and sets bars by quarter', async () => {
-    const root = await drawChart('cf-gantt-chart', { layout: 'lanes', phases: LANES, tasks: ITEMS, from: '2026-01-01', to: '2026-12-31' }, WIDTH);
+    const root = await drawChart('cf-gantt-chart', { layout: 'lanes', series: LANES, data: ITEMS, from: '2026-01-01', to: '2026-12-31' }, WIDTH);
     const plot = root.querySelector('[part="plot"] svg') as Element;
     for (const name of plot.querySelectorAll('.cf-gantt-chart__lane-name--outside')) {
       expect(name.getAttribute('x')).toBe('8');
@@ -232,7 +232,7 @@ describe('the lanes layout in a narrow container', () => {
   });
 
   it('draws a ring around the bar of the task being read, and a today line only in the quarters shown', async () => {
-    const settings = { layout: 'lanes', phases: LANES, tasks: ITEMS, from: '2026-01-01', to: '2026-12-31' };
+    const settings = { layout: 'lanes', series: LANES, data: ITEMS, from: '2026-01-01', to: '2026-12-31' };
     const root = await drawChart('cf-gantt-chart', { ...settings, today: '2026-05-01' }, WIDTH);
     expect([root.querySelectorAll('.cf-gantt-chart__lane-bar--active').length, root.querySelectorAll('[part="reference-line"]').length]).toEqual([
       0, 1,
@@ -248,12 +248,12 @@ describe('the lanes layout in a narrow container', () => {
 
 describe('a lanes layout that loses its width', () => {
   const LANES = [{ key: 'l', label: 'Lane' }];
-  const ITEMS = [{ id: 'i1', label: 'First', phase: 'l', start: '2026-07-01', end: '2026-12-31' }];
+  const ITEMS = [{ id: 'i1', label: 'First', series: 'l', start: '2026-07-01', end: '2026-12-31' }];
 
   it('ignores a pointer move that arrives after the drawing was taken away because the chart has no width', async () => {
     const resize = mockResizes();
     try {
-      const host = await mountElement('cf-gantt-chart', { layout: 'lanes', phases: LANES, tasks: ITEMS });
+      const host = await mountElement('cf-gantt-chart', { layout: 'lanes', series: LANES, data: ITEMS });
       await resize(600);
       const area = inside(host, '.cf-chart-axis__hit');
       await resize(0);
@@ -269,13 +269,13 @@ describe('a lanes layout that loses its width', () => {
 describe('the lanes layout by month', () => {
   const LANES = [{ key: 'l', label: 'Lane' }];
   const ITEMS = [
-    { id: 'i1', label: 'First', phase: 'l', start: '2026-11-10', end: '2027-01-20', status: 'in-progress' },
-    { id: 'i2', label: 'Second', phase: 'l', start: '2027-02-01', end: '2027-02-14' },
+    { id: 'i1', label: 'First', series: 'l', start: '2026-11-10', end: '2027-01-20', status: 'in-progress' },
+    { id: 'i2', label: 'Second', series: 'l', start: '2027-02-01', end: '2027-02-14' },
     { id: 'i3', label: 'Not in a lane', start: '2027-02-01', end: '2027-02-14' },
   ];
 
   it('has a column for each month with its short name, the year at the first month and at January, and reads the months of a task', async () => {
-    const root = await drawChart('cf-gantt-chart', { layout: 'lanes', period: 'month', phases: LANES, tasks: ITEMS }, 900);
+    const root = await drawChart('cf-gantt-chart', { layout: 'lanes', period: 'month', series: LANES, data: ITEMS }, 900);
     expect([...root.querySelectorAll('.cf-gantt-chart__lane-period')].map((t) => t.textContent)).toEqual(['Nov', 'Dec', 'Jan', 'Feb']);
     expect([...root.querySelectorAll('.cf-gantt-chart__lane-year')].map((t) => t.textContent)).toEqual(['2026', '2027']);
     const { texts } = await readKeys(root.host as HTMLElement, ['ArrowRight', 'ArrowRight', 'ArrowRight']);
@@ -289,7 +289,7 @@ describe('the lanes layout by month', () => {
   it('limits the columns to the periods of from and to', async () => {
     const root = await drawChart(
       'cf-gantt-chart',
-      { layout: 'lanes', period: 'month', from: '2026-12-15', to: '2027-03-01', phases: LANES, tasks: ITEMS },
+      { layout: 'lanes', period: 'month', from: '2026-12-15', to: '2027-03-01', series: LANES, data: ITEMS },
       900,
     );
     expect([...root.querySelectorAll('.cf-gantt-chart__lane-period')].map((t) => t.textContent)).toEqual(['Dec', 'Jan', 'Feb', 'Mar']);

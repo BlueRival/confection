@@ -13,6 +13,7 @@ import { textOf } from '../../../shared/language/language';
 import { fieldChecked } from '../../../shared/event-target';
 import { watchPresses } from '../../../shared/outside-press';
 import type { PressPath } from '../../../shared/outside-press';
+import { CfInteractive } from '../../../shared/interactive';
 
 let nextId = 0;
 
@@ -29,7 +30,6 @@ const DEFAULTS = {
  *
  * `columns` is an array of `{ key, label, locked }`. `hidden` is the array of hidden column keys.
  *
- * @fires cf-columns-change - A column was shown or hidden. `detail.hidden` lists the hidden keys and `detail.visible` lists the shown keys, in table order.
  * @part trigger - The button that opens the panel.
  * @part panel - The popover with the checkboxes.
  * @part option - One checkbox row.
@@ -49,7 +49,7 @@ const DEFAULTS = {
   ],
   shadow: true,
 })
-export class CfColumnChooser {
+export class CfColumnChooser extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The columns to show, as a list. */
@@ -70,7 +70,7 @@ export class CfColumnChooser {
   @State() _end = false;
 
   /** A column was shown or hidden. `detail.hidden` lists the hidden keys and `detail.visible` lists the shown keys, in table order. */
-  @Event({ eventName: 'cf-columns-change', bubbles: true, composed: true, cancelable: false }) cfColumnsChange!: EventEmitter<{
+  @Event({ eventName: 'cf-change', bubbles: true, composed: true, cancelable: false }) cfChange!: EventEmitter<{
     hidden: string[];
     visible: string[];
   }>;
@@ -134,7 +134,7 @@ export class CfColumnChooser {
   private change(hidden: string[]): void {
     this.hidden = hidden;
     const visible = this.visibleKeys();
-    this.cfColumnsChange.emit({ hidden: [...hidden], visible });
+    this.cfChange.emit({ hidden: [...hidden], visible });
   }
 
   private toggle(column: ChooserColumn, shown: boolean): void {

@@ -17,7 +17,7 @@ async function laidOut(settings: Record<string, SettingValue> = {}): Promise<{ h
   vi.spyOn(globalThis, 'getComputedStyle').mockReturnValue(Object.assign(document.createElement('i').style, styles, rules));
   vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({ ...box, toJSON: () => box });
   const host = await open(settings);
-  const counts = heard(host, 'cf-pages-change');
+  const counts = heard(host, 'cf-change');
   await send(inside(host, 'slot:not([name])'), new Event('slotchange'));
   return { host, counts };
 }

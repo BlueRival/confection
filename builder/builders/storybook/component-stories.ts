@@ -30,6 +30,9 @@ const GUIDANCE: readonly (readonly [keyof Guidance, string, Manner])[] = [
   ['relatedItems', 'Related items', 'use'],
 ];
 
+// The events that nearly every component has.
+const COMMON_EVENT = /-(?:click|key-down|key-up|focus|blur)$/;
+
 /** What a page takes from the rest of the library: the names of the icons, every component, and the links to the other pages. */
 export interface Surroundings {
   readonly components: readonly Component[];
@@ -47,9 +50,33 @@ function introduction({ description, components, classes }: Item, describe: Desc
 }
 
 // What it says under the first sample and its controls: the guidance of the authors.
+// How a page listens to the events of one component, and what it hears from inside it.
+function listeningTo({ tag, events, slots, stopsEvents }: Component): string {
+  const own = events.find(({ name }) => !COMMON_EVENT.test(name)) ?? events[0];
+  if (own === undefined) {
+    return '';
+  }
+  const inside = [
+    ...(stopsEvents ? ['The events of the components inside it end at it. A listener on an element around it does not hear them.'] : []),
+    ...(slots.length > 0
+      ? ['A listener on it also hears the events of the components that you put inside it. `event.target` is the one that sent the event.']
+      : []),
+  ];
+  const code = `document.querySelector('${tag}').addEventListener('${own.name}', (event) => console.log(event.detail));`;
+  return [`Listen on the \`<${tag}>\` itself:`, `\`\`\`js\n${code}\n\`\`\``, ...inside].join('\n\n');
+}
+
+function eventsText({ components }: Item): readonly string[] {
+  const texts = components.map(listeningTo).filter((text) => text !== '');
+  const more =
+    'The table of settings above lists every event it sends. The page [Events](?path=/story/events--events) says what each event carries and where it goes.';
+  return texts.length === 0 ? [] : [['## Events', ...texts, more].join('\n\n')];
+}
+
 const guidanceText = (item: Item, link: Linker): string => {
   const { guidance } = item;
-  return guidance === undefined ? '' : GUIDANCE.map(([key, heading, manner]) => `## ${heading}\n\n${link(guidance[key], item, manner)}`).join('\n\n');
+  const sections = guidance === undefined ? [] : GUIDANCE.map(([key, heading, manner]) => `## ${heading}\n\n${link(guidance[key], item, manner)}`);
+  return [...sections.slice(0, -1), ...eventsText(item), ...sections.slice(-1)].join('\n\n');
 };
 
 // The type of a setting, with the declarations of the types it names.

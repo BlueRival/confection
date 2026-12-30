@@ -6,11 +6,11 @@
 
 ## When not to use
 
-- The reader compares the sizes of the parts with each other: use `bar-chart` with horizontal bars, which ranks them on one axis.
+- The reader compares the sizes of the parts with each other: use `chart` with horizontal bars, which ranks them on one axis.
 - The reader needs the exact values of the parts: use `pie-chart` with `donut` and its legend, or `data-table`.
 - There is 1 value against a limit: use `progress-chart`.
-- The whole changes over time: use `area-chart` with several series, or `bar-chart` with `stacked`.
-- There are several wholes to compare on one axis: use `bar-chart` with `stacked`.
+- The whole changes over time: use `chart` with `stacked`.
+- There are several wholes to compare on one axis: use `chart` with `stacked`.
 
 ## Content rules
 
@@ -35,12 +35,11 @@
 - 4.1.2 Name, role, value: the plot has role `group` and a name with the chart title, its type, and how to read it.
 - 4.1.3 Status messages: the active reading is announced through a polite live region.
 - ARIA pattern: no APG pattern covers a chart. The plot is one focusable group, and arrow keys step through its values.
-- Text inside a block is white, or dark on the gold slot and on Other, and meets 4.5:1 against the block. A block with no room for its text has no label.
+- Text inside a block is light or dark, whichever reads better on the color, and meets 4.5:1 against the block. A block with no room for its text has no label.
 
 ## Related items
 
 - `pie-chart`: the same split as a circle or a ring, with values and shares in the legend.
-- `bar-chart`: ranks the parts on one axis, and with `stacked` shows several wholes.
+- `chart`: ranks the parts on one axis, and with `stacked` shows several wholes.
 - `progress-chart`: one value against a limit.
 - `legend`: names the parts.
-- `chart-tooltip`: the part every chart shares.

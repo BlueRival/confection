@@ -11,8 +11,6 @@ import { textOf } from '../../../shared/language/language';
  *
  * @fires input - Native input event, on each change to the text. Use it to filter as the user types.
  * @fires change - When the user commits a change.
- * @fires cf-search - When the user presses Enter. The detail is `{ value }`. Cancel it to stop the form submitting.
- * @fires cf-clear - When the user clears the field with the clear button or Escape.
  * @part field - The form field around the label, hint, error, and search box.
  * @part search - The box that holds the icon, the input, and the clear button.
  * @part input - The native input.

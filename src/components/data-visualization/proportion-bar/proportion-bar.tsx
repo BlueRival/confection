@@ -1,9 +1,8 @@
 // Implements components/proportion-bar/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, and proportion bar classes inside its shadow root.
-import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
-import type { EventEmitter } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { CfChart } from '../../../shared/chart';
+import { CfRowChart } from '../../../shared/chart';
 import { colorClass, swatchClass, isSeverity, formatValue, GLYPH } from '../../../shared/chart.helpers';
 import type { ChartReading } from '../../../shared/chart.helpers';
 import { MAX_PARTS, GAP, FONT, TALL, THIN, DENSE, MIN_TARGET, pct, block } from './proportion-bar.helpers';
@@ -15,7 +14,6 @@ import type { TextKey } from '../../../shared/language/english';
  * One bar split into parts that add up to a whole. The thin form sits beside figures and prints no text. The tall form
  * prints the share of each part that has room for it. More than 6 parts fold the smallest into "Other".
  *
- * @fires cf-point-focus - When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
  * @part figure - The figure that holds the legend, the bar, the summary, and the data table.
  * @part legend - The list of part names.
  * @part plot - The focusable bar.
@@ -29,8 +27,8 @@ import type { TextKey } from '../../../shared/language/english';
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
     '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
     'proportion-bar.css',
     '../../../shared/skeleton-shape.css',
@@ -38,26 +36,17 @@ import type { TextKey } from '../../../shared/language/english';
   ],
   shadow: true,
 })
-export class CfProportionBar extends CfChart {
+export class CfProportionBar extends CfRowChart {
   @Element() host!: HTMLElement;
 
   /** The form of the bar: tall (prints the share of each part) or thin (prints no text). */
   @Prop({ reflect: true }) form: 'tall' | 'thin' = 'tall';
   /** Makes the thin form thinner. */
   @Prop({ reflect: true }) dense = false;
-  /** Leaves out the legend. */
-  @Prop() hideLegend = false;
   /** The name of the category column in the table of the data. Without it, the text `part` of the language of the page: "Part" in English. */
   @Prop() categoryLabel?: string;
   /** The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
   @Prop() valueLabel?: string;
-  /** When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
-    index: number;
-    label: string;
-    value: number;
-    share: number;
-  }>;
 
   protected override kind: TextKey = 'proportionBar';
 
@@ -76,6 +65,17 @@ export class CfProportionBar extends CfChart {
   }
 
   // The parts in the order of the data. Past 6 parts the smallest become one "Other" part, last, in the neutral color.
+  protected override setTooltip(): void {
+    const root = this.host.shadowRoot;
+    const tip = root?.querySelector<HTMLElement>('.cf-chart-tooltip');
+    if (tip && this.anchor) {
+      const plot = root?.querySelector('[part="plot"]');
+      const room = (plot?.clientWidth ?? this.width) - tip.offsetWidth;
+      tip.style.setProperty('inset-inline-start', `${Math.max(0, Math.min(room, this.anchor.x - tip.offsetWidth / 2))}px`);
+      tip.style.setProperty('inset-block-start', `${this.anchor.y + 6}px`);
+    }
+  }
+
   protected override get points(): ProportionPart[] {
     type Row = Omit<ProportionPart, 'share'>;
     let rows: Row[] = (this.data ?? []).map((d, i) => ({
@@ -117,24 +117,9 @@ export class CfProportionBar extends CfChart {
   }
 
   // The tooltip opens under the bar, because the bar is too thin to hold it above. The base class placement is not used.
-  override componentDidRender(): void {
-    const root = this.host.shadowRoot;
-    const tip = root?.querySelector<HTMLElement>('.cf-chart-tooltip');
-    if (tip && this.anchor) {
-      const plot = root?.querySelector('[part="plot"]');
-      const room = (plot?.clientWidth ?? this.width) - tip.offsetWidth;
-      tip.style.setProperty('inset-inline-start', `${Math.max(0, Math.min(room, this.anchor.x - tip.offsetWidth / 2))}px`);
-      tip.style.setProperty('inset-block-start', `${this.anchor.y + 6}px`);
-    }
-    const p = this.activeChanged() ? this.points[this.active] : undefined;
-    if (p) {
-      this.cfPointFocus.emit({ index: this.active, label: p.label, value: p.value, share: p.share });
-    }
-  }
-
   protected override renderLegend(): VNode | null {
     const pts = this.points;
-    if (pts.length < 2 || this.hideLegend) {
+    if (pts.length < 2) {
       return null;
     }
     return (

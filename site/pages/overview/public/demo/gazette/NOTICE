@@ -1,2 +1,5 @@
 confection
 Copyright (c) 2026 BlueRival Software
+
+The maps in builder/stock/sample-maps are simplified copies of the files of https://github.com/BlueRival/confection-geography. Each file names its sources and
+their licenses: Natural Earth, geoBoundaries, the United States Census Bureau and GeoNames (CC BY 4.0).

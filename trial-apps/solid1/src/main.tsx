@@ -2,7 +2,7 @@ import { createSignal, For, Show } from 'solid-js';
 import { render } from 'solid-js/web';
 import {
   CfAppShell,
-  CfBarChart,
+  CfChart,
   CfButton,
   CfCallout,
   CfCard,
@@ -80,7 +80,7 @@ function App() {
           </For>
         </div>
         <div class="cf-grid cf-grid--cols-2">
-          <CfBarChart {...CHART} />
+          <CfChart {...CHART} />
           <CfDataTable caption="Largest projects" columns={COLUMNS} rows={PROJECTS} />
         </div>
         <CfCard>

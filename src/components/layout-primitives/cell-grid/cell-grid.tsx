@@ -3,6 +3,7 @@ import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { ChildItems, SlotWatcher, itemText } from '../../../shared/slots';
 import { textOf } from '../../../shared/language/language';
+import { CfInteractive } from '../../../shared/interactive';
 
 const range = (n: number): number[] => Array.from({ length: Math.max(0, Math.floor(n) || 0) }, (_, i) => i);
 const flag = (element: Element, name: string): boolean => Reflect.get(element, name) === true || element.hasAttribute(name);
@@ -48,7 +49,7 @@ interface CellInfo {
   ],
   shadow: true,
 })
-export class CfCellGrid {
+export class CfCellGrid extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** How many rows of cells the grid has. */

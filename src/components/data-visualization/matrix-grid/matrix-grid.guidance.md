@@ -36,5 +36,4 @@
 - `heatmap`: a grid with a number in each cell.
 - `status`: one status with text and a shape.
 - `empty-state`: the display when there is no data.
-- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
-- `chart-with-table-fallback`: the rules for the summary and the data table.
+- `legend`: the key that it draws.

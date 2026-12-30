@@ -18,6 +18,9 @@ export interface ButtonChoice {
 /** How a value is written: as a number, as a percent, or as an amount of money. */
 export type NumberFormat = 'number' | 'percent' | 'currency';
 
+/** A set of colors for charts and status displays. */
+export type ChartPalette = 'standard' | 'brand' | 'vivid' | 'muted' | 'contrast' | 'monochrome' | 'grayscale';
+
 /** The edge of the trigger that a menu lines up with. */
 export type MenuAlign = 'start' | 'end';
 

@@ -1,8 +1,8 @@
 // Implements components/pie-chart/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data table, legend, and pie chart classes inside its
 // shadow root.
-import { Component, Element, Event, Fragment, Prop, getElement, h } from '@stencil/core';
-import type { EventEmitter, VNode } from '@stencil/core';
-import { CfChart } from '../../../shared/chart';
+import { Component, Element, Fragment, Prop, getElement, h } from '@stencil/core';
+import type { VNode } from '@stencil/core';
+import { CfRowChart } from '../../../shared/chart';
 import { GLYPH, formatValue } from '../../../shared/chart.helpers';
 import type { ChartReading } from '../../../shared/chart.helpers';
 import type { TextKey } from '../../../shared/language/english';
@@ -31,7 +31,6 @@ import type { PiePart, Span } from './pie-chart.types';
  * A chart that shows the parts of a whole as wedges of a circle, or with `donut` as a ring with the total in the middle. A legend lists the name, the value and
  * the share of each part. A circle prints the share on each wedge that has room and holds at most 5 parts; a ring holds 6. The smallest of more parts become "Other".
  *
- * @fires cf-point-focus - When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
  * @part figure - The figure that holds the drawing, the legend, the summary, and the data table.
  * @part plot - The focusable circle or ring.
  * @part legend - The list of parts with values and shares.
@@ -45,8 +44,8 @@ import type { PiePart, Span } from './pie-chart.types';
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
     '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
     'pie-chart.css',
     '../../../shared/skeleton-shape.css',
@@ -54,7 +53,7 @@ import type { PiePart, Span } from './pie-chart.types';
   ],
   shadow: true,
 })
-export class CfPieChart extends CfChart {
+export class CfPieChart extends CfRowChart {
   @Element() host!: HTMLElement;
 
   /** Draws a ring with the total in the middle in place of a full circle. */
@@ -65,14 +64,6 @@ export class CfPieChart extends CfChart {
   @Prop() categoryLabel?: string;
   /** The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
   @Prop() valueLabel?: string;
-
-  /** When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
-    index: number;
-    label: string | undefined;
-    value: number | undefined;
-    share: number | undefined;
-  }>;
 
   override componentWillRender(): void {
     this.kind = this.donut ? 'donutChart' : 'pieChart';
@@ -118,14 +109,6 @@ export class CfPieChart extends CfChart {
       value: formatValue(p.value, this.fmt),
       label: textOf(this.host, 'shareOfWhole', { label: p.label, share: pct(p.share), total: this.fmtTotal() }),
     };
-  }
-
-  override componentDidRender(): void {
-    super.componentDidRender();
-    if (this.activeChanged() && this.active >= 0) {
-      const { label, value, share } = this.points[this.active] ?? {};
-      this.cfPointFocus.emit({ index: this.active, label, value, share });
-    }
   }
 
   // The outline of one part between its angles, or null for a part too thin to show beside the gap of a ring.
@@ -261,7 +244,7 @@ export class CfPieChart extends CfChart {
     return [
       <div class="cf-pie-chart__body">
         {this.renderPlotArea()}
-        {this.renderLegend()}
+        {this.hideLegend ? null : this.renderLegend()}
       </div>,
     ];
   }

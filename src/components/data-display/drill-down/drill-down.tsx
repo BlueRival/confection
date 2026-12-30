@@ -7,6 +7,7 @@ import { headingTag } from '../../../shared/heading';
 import type { DrillChange, DrillFilter, DrillLevel } from './drill-down.types';
 import { textOf } from '../../../shared/language/language';
 import { fieldText } from '../../../shared/event-target';
+import { CfInteractive } from '../../../shared/interactive';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = {
@@ -21,16 +22,13 @@ const DEFAULTS = {
  * title. The breadcrumb and the browser Back button return to a level, with its filter and its scroll position.
  *
  * A block with `data-filter`, the value of a filter, is shown only while that filter is chosen. A level without a block is
- * one that the page loads later: on `cf-drill-open` the page adds its block, or changes the content that is in no block,
+ * one that the page loads later: on `cf-open` the page adds its block, or changes the content that is in no block,
  * which every level shows.
  *
  * `trail` is the levels above the current one, [{ id, title }]. `filters` is [{ value, label, text }]: the choices of the
  * filter that every level carries. `text` is the words in the context line and defaults to the label.
  *
  * @slot - The blocks of the levels, each with `data-level` and `data-title`, or the figures of the level that is shown.
- * @fires cf-drill-open - A link in the figures opened a level. detail: { level, title, trail, filter }.
- * @fires cf-drill-back - The user returned to a level above. detail: { level, title, trail, filter }.
- * @fires cf-filter-change - The user changed the filter. detail: { filter }. The change applies to this level and below.
  * @part header - The eyebrow and the title.
  * @part breadcrumb - The breadcrumb of the levels. Drawn below the first level.
  * @part eyebrow - The category line above the title.
@@ -51,7 +49,7 @@ const DEFAULTS = {
   ],
   shadow: true,
 })
-export class CfDrillDown {
+export class CfDrillDown extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The title of the level that is shown. Without it, the `data-title` of its block. */
@@ -76,11 +74,11 @@ export class CfDrillDown {
   @Prop({ mutable: true }) trail: DrillLevel[] = [];
 
   /** A link in the figures opened a level. detail: { level, title, trail, filter }. */
-  @Event({ eventName: 'cf-drill-open', bubbles: true, composed: true, cancelable: false }) cfDrillOpen!: EventEmitter<DrillChange>;
+  @Event({ eventName: 'cf-open', bubbles: true, composed: true, cancelable: false }) cfOpen!: EventEmitter<DrillChange>;
   /** The user returned to a level above. detail: { level, title, trail, filter }. */
-  @Event({ eventName: 'cf-drill-back', bubbles: true, composed: true, cancelable: false }) cfDrillBack!: EventEmitter<DrillChange>;
+  @Event({ eventName: 'cf-close', bubbles: true, composed: true, cancelable: false }) cfClose!: EventEmitter<DrillChange>;
   /** The user changed the filter. detail: { filter }. The change applies to this level and below. */
-  @Event({ eventName: 'cf-filter-change', bubbles: true, composed: true, cancelable: false }) cfFilterChange!: EventEmitter<{ filter: string }>;
+  @Event({ eventName: 'cf-change', bubbles: true, composed: true, cancelable: false }) cfChange!: EventEmitter<{ filter: string }>;
 
   private focusTitle = false;
   private scrollTo: number | null = null;
@@ -170,7 +168,7 @@ export class CfDrillDown {
     this.focusTitle = true;
     this.scrollTo = 0;
     history.pushState({ depth: this.trail.length }, '');
-    this.cfDrillOpen.emit(this.levelDetail);
+    this.cfOpen.emit(this.levelDetail);
   }
 
   private back(index: number, push = true): void {
@@ -187,7 +185,7 @@ export class CfDrillDown {
     if (push) {
       history.pushState({ depth: this.trail.length }, '');
     }
-    this.cfDrillBack.emit(this.levelDetail);
+    this.cfClose.emit(this.levelDetail);
   }
 
   private readonly handleCrumbClick = (event: Event): void => {
@@ -202,7 +200,7 @@ export class CfDrillDown {
 
   private readonly handleFilterChange = (event: Event): void => {
     this.filter = fieldText(event);
-    this.cfFilterChange.emit({ filter: this.filter });
+    this.cfChange.emit({ filter: this.filter });
   };
 
   private renderContext(chosen: DrillFilter | undefined): VNode | null {

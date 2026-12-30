@@ -5,7 +5,7 @@
 
 ## When not to use
 
-- A measured value for each day: use `bar-chart` or `line-chart`.
+- A measured value for each day: use `chart`.
 - The status of the service right now: use `status`.
 - Parts of a whole: use `proportion-bar`.
 - Several services in one chart: use one status strip for each service, each with its own heading.
@@ -34,4 +34,4 @@
 - `status`: the status right now.
 - `proportion-bar`: parts of a whole in one bar.
 - `empty-state`: the display when there is no history.
-- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
+- `legend`: the key that it draws.

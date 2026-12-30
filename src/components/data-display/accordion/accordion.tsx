@@ -4,6 +4,7 @@ import type { VNode } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import { mutationObserver } from '../../../shared/observers';
 import { textOf } from '../../../shared/language/language';
+import { CfInteractive } from '../../../shared/interactive';
 
 // The item element as this accordion uses it: its open state and its method.
 interface ItemElement extends HTMLElement {
@@ -17,7 +18,6 @@ const isItem = (node: Node): node is ItemElement => node instanceof HTMLElement 
  * An accordion is a stack of `cf-accordion-item` sections that each open to show content.
  *
  * @slot - The `cf-accordion-item` children.
- * @fires cf-toggle - An item opened or closed. Bubbles from the item. `detail.open` is the new state.
  * @part base - The list that holds the items.
  * @part controls - The row that holds the show all control.
  * @part toggle-all - The show all and hide all button.
@@ -28,7 +28,7 @@ const isItem = (node: Node): node is ItemElement => node instanceof HTMLElement 
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'accordion.css', 'accordion.host.css'],
   shadow: true,
 })
-export class CfAccordion {
+export class CfAccordion extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The heading level of the items, from 1 to 6, that fits the outline of the page. */

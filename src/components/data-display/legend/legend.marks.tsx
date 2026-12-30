@@ -15,10 +15,10 @@ const isIcon = (name: string | undefined): name is IconName => name !== undefine
 const isChartColor = (value: number | string | undefined): boolean =>
   Number.isInteger(Number(value)) && Number(value) >= 1 && Number(value) <= COLORS;
 
-// The color of a tag as a `slot`: a chart color from 1 to 8 as a number, or a severity level. Any other color is the name of a palette color.
-const slotOf = (color: string | undefined): number | string | undefined => {
-  if (isChartColor(color)) {
-    return Number(color);
+// The color of an entry when it is one of a chart: a number from 1 to 8, or a severity level. Any other name is a palette color.
+const chartColorOf = (color: number | string | undefined): number | string | undefined => {
+  if (typeof color === 'number' || isChartColor(color)) {
+    return Math.min(COLORS, Math.max(1, Number(color)));
   }
   return color?.startsWith('severity-') ? color : undefined;
 };
@@ -26,14 +26,12 @@ const slotOf = (color: string | undefined): number | string | undefined => {
 // The entry of a tag between the tags of the legend.
 export function entryOf(tag: Element): LegendEntry {
   const text = (name: string): string | undefined => itemText(tag, name) || undefined;
-  const color = text('color');
   return {
     label: itemText(tag, 'label'),
     value: text('value'),
     section: text('section'),
     symbol: text('symbol'),
-    slot: slotOf(color),
-    color: slotOf(color) === undefined ? color : undefined,
+    color: text('color'),
     shape: text('shape'),
     icon: text('icon'),
     emphasis: text('emphasis'),
@@ -49,20 +47,21 @@ const swatchColor = (entry: LegendEntry, index: number): number | string => {
   if (entry.tone === 'neutral') {
     return 'neutral';
   }
-  return typeof entry.slot === 'number' ? Math.min(COLORS, Math.max(1, entry.slot)) : (entry.slot ?? Math.min(index + 1, COLORS));
+  return chartColorOf(entry.color) ?? Math.min(index + 1, COLORS);
 };
 
 // The swatch of an entry: its color in its shape, or else in the shape of the legend, or its icon in that color.
 export function swatchOf(entry: LegendEntry, index: number, shape: string): VNode {
   const own = entry.shape && SWATCH_SHAPES.has(entry.shape) ? entry.shape : shape;
   const look = isIcon(entry.icon) ? 'icon' : own;
+  const named = chartColorOf(entry.color) === undefined ? entry.color : undefined;
   const classes = {
     'cf-legend__swatch': true,
     [`cf-legend__swatch--${swatchColor(entry, index)}`]: true,
     [`cf-legend__swatch--${look}`]: look !== 'square',
   };
   return (
-    <span part="swatch" class={classes} aria-hidden="true" data-color={entry.color || undefined}>
+    <span part="swatch" class={classes} aria-hidden="true" data-color={named || undefined}>
       {isIcon(entry.icon) ? <Icon name={entry.icon} /> : null}
     </span>
   );
@@ -70,7 +69,7 @@ export function swatchOf(entry: LegendEntry, index: number, shape: string): VNod
 
 // The chart color of a symbol, as the custom property that the styles of the diagram read.
 const colorOf = (entry: LegendEntry): Record<string, string> =>
-  isChartColor(entry.slot) ? { '--_color': `var(--cf-color-dataviz-categorical-${Number(entry.slot)})` } : {};
+  isChartColor(entry.color) ? { '--_color': `var(--cf-color-dataviz-categorical-${Number(entry.color)})` } : {};
 
 function nodeSymbol(entry: LegendEntry): VNode {
   const { shape, emphasis, icon } = entry;
@@ -80,7 +79,7 @@ function nodeSymbol(entry: LegendEntry): VNode {
         'cf-legend__shape cf-diagram-node': true,
         [`cf-diagram-node--${shape || 'box'}`]: true,
         [`cf-diagram-node--${emphasis}`]: emphasis === 'strong' || emphasis === 'quiet',
-        'cf-diagram-node--colored': isChartColor(entry.slot),
+        'cf-diagram-node--colored': isChartColor(entry.color),
       }}
       style={colorOf(entry)}
     >
@@ -104,7 +103,7 @@ function groupSymbol(entry: LegendEntry): VNode {
       class={{
         'cf-legend__shape cf-diagram-group': true,
         'cf-diagram-group--dashed': entry.border === 'dashed',
-        'cf-diagram-group--colored': isChartColor(entry.slot),
+        'cf-diagram-group--colored': isChartColor(entry.color),
       }}
       style={colorOf(entry)}
     />

@@ -3,7 +3,7 @@ import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './details.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { heard, inside, send } from '../../../../spec-support/user.ts';
+import { heardToggles, inside, send } from '../../../../spec-support/user.ts';
 import { samples } from './details.samples.ts';
 
 describe('details', () => {
@@ -14,7 +14,7 @@ describe('details', () => {
 
   it('opens and closes with the details element, says the new state in its event once, and keeps open in step', async () => {
     const host = await mountElement<HTMLElement & { open: boolean }>('cf-details', { summary: 'More' }, 'Body');
-    const toggles = heard(host, 'toggle');
+    const toggles = heardToggles(host);
     const details = inside<HTMLDetailsElement>(host, 'details');
     details.open = true;
     await send(details, new Event('toggle'));

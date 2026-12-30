@@ -5,6 +5,7 @@ import { known } from '../../pipeline/known.ts';
 import { z } from 'zod';
 import { stockFileName } from '../../pipeline/stock-file-name.ts';
 import { ownInk } from './own-ink.ts';
+import { addPalettes, decideSerious } from './chart-palette-values.ts';
 import { stopLead } from './descriptions.ts';
 import type { NormalizedConfig } from './config.ts';
 import { setPath } from './tokens.ts';
@@ -91,6 +92,8 @@ function expandGroup(group: Group, ctx: Context): Entry[] {
       return divergingEntries(group, ctx);
     case 'band':
       return bandEntries(ctx);
+    case 'palettes':
+      return [];
   }
 }
 
@@ -141,8 +144,11 @@ function textOnFills(on: OnSpec, mode: Mode, { values, ctx }: { readonly values:
   return own === undefined ? pickOn(ctx, [light, dark], fills) : { light, dark }[own];
 }
 
+// The tokens of the table, and whether it asks for the sets of chart colors.
+type Table = { readonly entries: readonly Entry[]; readonly hasPalettes: boolean };
+
 // Returns the nested token object of one mode.
-function buildMode(mode: Mode, entries: readonly Entry[], ctx: Context): Record<string, Token | TokenTree> {
+function buildMode(mode: Mode, { entries, hasPalettes }: Table, ctx: Context): Record<string, Token | TokenTree> {
   const values = new Map<string, Value>();
   const texts: { readonly path: string; readonly on: OnSpec }[] = [];
   for (const e of entries) {
@@ -156,9 +162,13 @@ function buildMode(mode: Mode, entries: readonly Entry[], ctx: Context): Record<
   for (const { path, on } of texts) {
     values.set(path, textOnFills(on, mode, { values, ctx }));
   }
+  const palettes = hasPalettes ? addPalettes(values, mode, ctx) : [];
   const root: Record<string, Token | TokenTree> = {};
   for (const e of entries) {
     setPath(root, e.path, { $type: 'color', $value: settled(values, e.path), $description: describe(e, mode, ctx) });
+  }
+  for (const { path, desc } of palettes) {
+    setPath(root, path, { $type: 'color', $value: settled(values, path), $description: desc });
   }
   return root;
 }
@@ -175,10 +185,11 @@ export function buildSemanticColor(cfg: NormalizedConfig, palette: Palette, from
   ctx.decided['$brandTint'] = decideBrandTint(ctx, brandFill, 'light');
   ctx.decided['$brandTintDark'] = decideBrandTint(ctx, brandFill, 'dark');
   ctx.decided['$warningBrand'] = decideWarning(ctx, byPath);
-  Object.assign(ctx.decided, decideActions(ctx));
+  const hasPalettes = registry.tokens.some((token) => 'group' in token && token.group === 'palettes');
+  Object.assign(ctx.decided, decideActions(ctx), hasPalettes ? decideSerious(ctx, byPath) : {});
   ctx.decided['$accentFill'] = decideAccentFill(ctx, byPath);
-  const entries = expandTable(registry.tokens, ctx);
-  const light = buildMode('light', entries, ctx);
-  const dark = buildMode('dark', entries, ctx);
+  const table = { entries: expandTable(registry.tokens, ctx), hasPalettes };
+  const light = buildMode('light', table, ctx);
+  const dark = buildMode('dark', table, ctx);
   return { light: { color: light['color'] }, dark: { color: dark['color'] }, notes: ctx.notes };
 }

@@ -50,7 +50,6 @@ function blockOf(element: HTMLElement): Block {
  * properties `break-before: page` and `break-after: page` on a block start a sheet, and `page-break-rule` has classes for them.
  *
  * @slot - The blocks of the document, one after another: headings, paragraphs, figures and tables.
- * @fires cf-pages-change - The document has another number of pages. detail: { pages }.
  * @part canvas - The surface behind the sheets.
  * @part sheet - One sheet of paper.
  * @part header - The running header of a sheet.
@@ -90,7 +89,7 @@ export class CfDocumentCanvas {
   @State() _scale = 1;
 
   /** The document has another number of pages. detail: { pages }. */
-  @Event({ eventName: 'cf-pages-change', bubbles: true, composed: true, cancelable: false }) cfPagesChange!: EventEmitter<{ pages: number }>;
+  @Event({ eventName: 'cf-change', bubbles: true, composed: true, cancelable: false }) cfChange!: EventEmitter<{ pages: number }>;
 
   private readonly resize = resizeObserver(() => this.split());
   private told = 0;
@@ -122,7 +121,7 @@ export class CfDocumentCanvas {
     });
     if (this.told !== this.pages && this._layout.places.length > 0) {
       this.told = this.pages;
-      this.cfPagesChange.emit({ pages: this.pages });
+      this.cfChange.emit({ pages: this.pages });
     }
   }
 

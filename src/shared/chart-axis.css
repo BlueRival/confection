@@ -1,0 +1,109 @@
+/* Implements components/chart-axis/spec.md, spec version 0.1.0. */
+/** A chart axis draws the tick labels, gridlines, baseline, category labels, and value labels that a chart shares. */
+@layer cf.elements {
+  .cf-chart-axis {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-space-150);
+    min-inline-size: 0;
+    margin: 0;
+  }
+
+  /* The block size is --chart-axis-plot-block-size, the height of the drawing, set on the plot before the drawing exists. */
+  .cf-chart-axis__plot {
+    position: relative;
+    block-size: var(--chart-axis-plot-block-size, auto);
+    min-inline-size: 0;
+    border-radius: var(--cf-radius-container);
+  }
+
+  .cf-chart-axis__plot:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: var(--cf-space-100);
+  }
+
+  .cf-chart-axis__svg {
+    display: block;
+    overflow: visible;
+  }
+
+  .cf-chart-axis__grid {
+    stroke: var(--cf-color-border-subtle);
+    stroke-width: var(--cf-border-width-thin);
+    shape-rendering: crispEdges;
+  }
+
+  .cf-chart-axis__baseline {
+    stroke: var(--cf-color-border-strong);
+    stroke-width: var(--cf-border-width-thin);
+    shape-rendering: crispEdges;
+  }
+
+  .cf-chart-axis__tick {
+    fill: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-size: var(--cf-type-label-sm-font-size);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cf-chart-axis__category {
+    fill: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-size: var(--cf-type-label-sm-font-size);
+  }
+
+  .cf-chart-axis__category--active {
+    fill: var(--cf-color-text-primary);
+    font-weight: var(--cf-font-weight-semibold);
+  }
+
+  .cf-chart-axis__value {
+    fill: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-md-font-size);
+  }
+
+  /* The short line from the end of a data line to its end label, drawn when the label was moved apart from another end label. */
+  .cf-chart-axis__leader {
+    fill: none;
+    stroke: var(--cf-color-border-strong);
+    stroke-width: var(--cf-border-width-thin);
+  }
+
+  .cf-chart-axis__hit {
+    fill: transparent;
+    cursor: crosshair;
+  }
+
+  .cf-chart-axis__hit--active {
+    fill: color-mix(in srgb, var(--cf-color-text-primary) calc(var(--cf-opacity-state-hover) * 100%), transparent);
+  }
+
+  /* The notes and the reference values that the drawing itself does not show. */
+  .cf-chart-axis__remarks {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-space-050);
+    max-inline-size: 72ch;
+    margin: 0;
+    padding: 0;
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
+    list-style: none;
+  }
+
+  .cf-chart-axis--bare :is(.cf-chart-axis__grid, .cf-chart-axis__baseline, .cf-chart-axis__tick, .cf-chart-axis__category) {
+    display: none;
+  }
+
+  .cf-chart-axis__summary {
+    max-inline-size: 72ch;
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
+  }
+}

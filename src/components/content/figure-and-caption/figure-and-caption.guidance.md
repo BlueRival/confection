@@ -33,4 +33,4 @@
 - `caption-text`: the text style of the caption.
 - `image`: the image on its own.
 - `table`: it has a caption of its own.
-- `chart-with-table-fallback`: a chart with a data table for readers who cannot see the chart.
+- `chart`: a chart that has its own summary and a table of its data.

@@ -21,24 +21,24 @@ describe('scatter-plot', () => {
     { key: 'b', label: 'Beta' },
   ];
   const DATA = [
-    { id: '1', label: 'One', x: 10, y: 5, group: 'a' },
-    { id: '2', label: 'Two', x: 20, y: 9, group: 'b' },
-    { id: '3', label: 'Three', x: 30, y: 2, group: 'a' },
+    { label: 'One', x: 10, y: 5, series: 'a' },
+    { label: 'Two', x: 20, y: 9, series: 'b' },
+    { label: 'Three', x: 30, y: 2, series: 'a' },
   ];
 
   it('leaves a group that the legend hides out of the drawing, the table, and the reading, and ends the reading', async () => {
-    const host = await mountElement('cf-scatter-plot', { groups: GROUPS, data: DATA, interactiveLegend: true });
+    const host = await mountElement('cf-scatter-plot', { series: GROUPS, data: DATA, interactiveLegend: true });
     await press(inside(host, '[part="plot"]'), 'ArrowRight');
     const names = (): string[] => textsOf(host, 'tbody th');
     expect(names()).toEqual(['One', 'Two', 'Three']);
-    await send(inside(host, 'cf-legend'), new CustomEvent('cf-series-toggle', { detail: { hidden: ['a'] } }));
+    await send(inside(host, 'cf-legend'), new CustomEvent('cf-change', { detail: { hidden: ['a'] } }));
     expect([names(), textsOf(host, '[aria-live="polite"]').join('')]).toEqual([['Two'], '']);
     await press(inside(host, '[part="plot"]'), 'End');
     expect(textsOf(host, '[part="tooltip"] .cf-chart-tooltip__value')).toEqual(['Two']);
   });
 
   it('says the note of a mark in its tooltip, its reading, and the table', async () => {
-    const host = await mountElement('cf-scatter-plot', { groups: GROUPS, data: DATA, annotations: [{ id: '2', text: 'Moved in June' }] });
+    const host = await mountElement('cf-scatter-plot', { series: GROUPS, data: DATA, annotations: [{ at: 'Two', text: 'Moved in June' }] });
     await press(inside(host, '[part="plot"]'), ['ArrowRight', 'ArrowRight']);
     expect(textsOf(host, '[part="tooltip"] .cf-chart-tooltip__label').at(-1)).toBe('Moved in June');
     expect(textsOf(host, '[aria-live="polite"]').join('')).toContain('Moved in June');
@@ -46,10 +46,10 @@ describe('scatter-plot', () => {
   });
 
   it('keeps the note of a mark whole and inside the drawing when marks fill the plot and no clear place is left', async () => {
-    const data = Array.from({ length: 600 }, (_, i) => ({ id: String(i), label: `Mark ${i}`, x: i % 30, y: Math.floor(i / 30), group: 'a' }));
+    const data = Array.from({ length: 600 }, (_, i) => ({ label: `Mark ${i}`, x: i % 30, y: Math.floor(i / 30), series: 'a' }));
     const root = await drawChart(
       'cf-scatter-plot',
-      { groups: GROUPS, data, annotations: [{ id: '29', text: 'Moved to the new site in June' }] },
+      { series: GROUPS, data, annotations: [{ at: 'Mark 29', text: 'Moved to the new site in June' }] },
       600,
     );
     const box = noteBox(root);
@@ -68,8 +68,8 @@ describe('a scatter plot that loses its width', () => {
     const resize = mockResizes();
     try {
       const host = await mountElement('cf-scatter-plot', {
-        groups: [{ key: 'a', label: 'Alpha' }],
-        data: [{ id: '1', label: 'One', x: 10, y: 5, group: 'a' }],
+        series: [{ key: 'a', label: 'Alpha' }],
+        data: [{ label: 'One', x: 10, y: 5, series: 'a' }],
       });
       await resize(900);
       const area = inside(host, '.cf-chart-axis__hit');
@@ -86,17 +86,17 @@ describe('a scatter plot that loses its width', () => {
 describe('a scatter plot whose groups are all hidden', () => {
   it('draws no marks, and reads no value, while the data stays in the table', async () => {
     const host = await mountElement('cf-scatter-plot', {
-      groups: [
+      series: [
         { key: 'a', label: 'Alpha' },
         { key: 'b', label: 'Beta' },
       ],
       data: [
-        { id: '1', label: 'One', x: 10, y: 5, group: 'a' },
-        { id: '2', label: 'Two', x: 20, y: 9, group: 'b' },
+        { label: 'One', x: 10, y: 5, series: 'a' },
+        { label: 'Two', x: 20, y: 9, series: 'b' },
       ],
       interactiveLegend: true,
     });
-    await send(inside(host, 'cf-legend'), new CustomEvent('cf-series-toggle', { detail: { hidden: ['a', 'b'] } }));
+    await send(inside(host, 'cf-legend'), new CustomEvent('cf-change', { detail: { hidden: ['a', 'b'] } }));
     await press(inside(host, '[part="plot"]'), 'ArrowRight');
     expect([allInside(host, '.cf-chart-axis__svg circle').length, textsOf(host, '[aria-live="polite"]').join('')]).toEqual([0, '']);
   });

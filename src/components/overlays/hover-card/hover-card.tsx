@@ -21,8 +21,6 @@ const isKeyboardFocus = (event: FocusEvent): boolean => {
  *
  * @slot trigger - The link that the card is about.
  * @slot - The preview: a few lines, and at most 2 links or buttons.
- * @fires cf-open - When the card has opened. A page can load the preview then.
- * @fires cf-close - When the card has closed.
  * @part card - The card with the space between it and the link.
  * @part surface - The surface of the card.
  */

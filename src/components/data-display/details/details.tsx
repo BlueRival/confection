@@ -1,17 +1,17 @@
 // Implements components/details/spec.md, spec version 0.1.0. Renders the css-elements details inside its shadow
 // root and adds the animation.
-import { Component, Element, Prop, h } from '@stencil/core';
-import type { VNode } from '@stencil/core';
+import { Component, Element, Event, Prop, h } from '@stencil/core';
+import type { EventEmitter, VNode } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import { SlotWatcher } from '../../../shared/slots';
 import { targetOf } from '../../../shared/event-target';
+import { CfInteractive } from '../../../shared/interactive';
 
 /**
  * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
  * animation.
  *
  * @slot - The content that shows when it is open.
- * @fires toggle - It opened or closed. `detail.open` is the new state.
  * @part base - The native details element.
  * @part summary - The summary that opens and closes it.
  * @part icon - The chevron.
@@ -22,17 +22,22 @@ import { targetOf } from '../../../shared/event-target';
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'details.css', 'details.host.css'],
   shadow: true,
 })
-export class CfDetails {
+export class CfDetails extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The text of the heading that opens and closes the content. */
   @Prop() summary = '';
-  /** Whether the content is shown. It fires `toggle` when it opens or closes. */
+  /** Whether the content is shown.  */
   @Prop({ mutable: true, reflect: true }) open = false;
   /** Draws it inside a box. */
   @Prop({ reflect: true }) boxed = false;
   /** A name that several share, of which only one is open at a time. */
   @Prop() name = '';
+
+  /** When the content opens. */
+  @Event({ eventName: 'cf-open', bubbles: true, composed: true, cancelable: false }) cfOpen!: EventEmitter<void>;
+  /** When the content closes. */
+  @Event({ eventName: 'cf-close', bubbles: true, composed: true, cancelable: false }) cfClose!: EventEmitter<void>;
 
   private readonly slots = new SlotWatcher(() => this.host);
 
@@ -44,14 +49,13 @@ export class CfDetails {
     this.slots.disconnect();
   }
 
-  // Fires `toggle` with `detail.open` as the new state.
   private readonly handleToggle = (event: Event): void => {
     const open = targetOf(event, HTMLDetailsElement).open;
     if (open === this.open) {
       return;
     }
     this.open = open;
-    this.host.dispatchEvent(new CustomEvent('toggle', { detail: { open }, bubbles: true, composed: true }));
+    (open ? this.cfOpen : this.cfClose).emit();
   };
 
   render(): VNode {

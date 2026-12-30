@@ -6,6 +6,7 @@ import { Icon } from '../../../shared/icon/icon';
 import { SplitHandle } from '../../../shared/split-handle/split-handle';
 import { DEFAULT, MAX, MIN, clamp, openerOf } from './split-panel-screen.helpers';
 import { textOf } from '../../../shared/language/language';
+import { CfInteractive } from '../../../shared/interactive';
 
 /**
  * A split panel screen shows a panel beside the main content, so a reader works in the main content while the panel
@@ -18,8 +19,6 @@ import { textOf } from '../../../shared/language/language';
  *
  * @slot - The main content, normally a table of records.
  * @slot panel - The body of the panel. Not drawn while `loading` is set.
- * @fires cf-close - The reader closed the panel, with the close button, the back button, or Escape.
- * @fires cf-resize - The panel size changed. The detail holds `size`, in percent.
  * @part base - The screen.
  * @part body - The grid that holds the main content, the divider, and the panel.
  * @part main - The region of the main content.
@@ -43,7 +42,7 @@ import { textOf } from '../../../shared/language/language';
   ],
   shadow: true,
 })
-export class CfSplitPanelScreen {
+export class CfSplitPanelScreen extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The reader closed the panel, with the close button, the back button, or Escape. */

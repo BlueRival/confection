@@ -4,11 +4,10 @@ import { Component, Element } from '@stencil/core';
 import { CfScatterPlotBase } from '../../../shared/scatter-plot/scatter-plot-base';
 
 /**
- * A chart that plots each item by two numbers. `data` is [{ id, label, x, y, group }]. `groups` is [{ key, label, slot }],
+ * A chart that plots each item by two numbers. `data` is [{ label, x, y, series }]. `series` is [{ key, label, color }],
  * at most 3: each takes a color and a marker shape (circle, square, triangle). A 4th group and every group after it is
  * drawn together as "Other" in the neutral color with a diamond. Marks that share a group share a color and a shape.
  *
- * @fires cf-point-focus - When a mark becomes the active reading, by pointer or keyboard. detail: { index, ...item }, the data item with its index.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The legend of 2 or more groups.
  * @part plot - The focusable plot area.
@@ -24,11 +23,11 @@ import { CfScatterPlotBase } from '../../../shared/scatter-plot/scatter-plot-bas
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
     '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
-    '../reference-line/reference-line.css',
-    '../chart-annotation/chart-annotation.css',
+    '../../../shared/reference-line.css',
+    '../../../shared/chart-annotation.css',
     'scatter-plot.css',
     '../../../shared/skeleton-shape.css',
     '../../../shared/chart-empty.css',

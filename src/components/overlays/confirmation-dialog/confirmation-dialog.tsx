@@ -12,9 +12,6 @@ import { fieldText } from '../../../shared/event-target';
  * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true
  * or false.
  *
- * @fires cf-confirm - When the user presses the confirm button.
- * @fires cf-cancel - When the user cancels with the cancel button, Escape, the close button, or the backdrop.
- * @fires cf-close - When the dialog has closed. Comes from the modal dialog inside.
  * @part dialog - The modal dialog.
  * @part message - The message text.
  * @part confirm-text - The field for the required text.

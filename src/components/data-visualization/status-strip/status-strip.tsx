@@ -1,11 +1,10 @@
 // Implements components/status-strip/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, and status strip classes inside its shadow root.
 import { ChartEmpty } from '../../../shared/chart-parts/chart-parts.empty';
-import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
-import type { EventEmitter } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { CfChart } from '../../../shared/chart';
-import type { ChartPoint, ChartReading, ChartRow, RowFocus } from '../../../shared/chart.helpers';
+import { CfRowChart } from '../../../shared/chart';
+import type { ChartPoint, ChartReading, ChartRow } from '../../../shared/chart.helpers';
 import { time } from '../../../shared/chart-parts/chart-parts';
 import { dateFormat } from '../../../shared/language/formats';
 import { BLOCK, GAP, PITCH, STRIDE, STATUS, statusOf, statusLabel } from './status-strip.helpers';
@@ -16,10 +15,9 @@ import type { TextKey } from '../../../shared/language/english';
 
 /**
  * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
- * `data` is [{ date: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
+ * `data` is [{ label: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
  * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
  *
- * @fires cf-point-focus - When a day becomes the active reading, by pointer or keyboard. detail: { index, date, status, note }.
  * @part figure - The figure that holds the legend, the strip, the summary, and the data table.
  * @part legend - The key of the statuses.
  * @part plot - The focusable strip.
@@ -33,8 +31,8 @@ import type { TextKey } from '../../../shared/language/english';
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
     '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
     'status-strip.css',
     '../../../shared/skeleton-shape.css',
@@ -43,15 +41,13 @@ import type { TextKey } from '../../../shared/language/english';
   ],
   shadow: true,
 })
-export class CfStatusStrip extends CfChart {
+export class CfStatusStrip extends CfRowChart {
   @Element() host!: HTMLElement;
 
   /** The heading shown when there is nothing to show. Without it, the text `noStatusHistory` of the language of the page: "No status history yet" in English. */
   @Prop() emptyHeading?: string;
   /** The text shown when there is nothing to show. */
   @Prop() emptyText = '';
-  /** When a day becomes the active reading, by pointer or keyboard. detail: { index, date, status, note }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<RowFocus>;
 
   protected override kind: TextKey = 'statusStrip';
 
@@ -76,14 +72,14 @@ export class CfStatusStrip extends CfChart {
   }
 
   protected override get points(): ChartPoint[] {
-    return this.days.map((d) => ({ label: dateFormat(this.reader, 'long').format(time(d.date)), value: null }));
+    return this.days.map((d) => ({ label: dateFormat(this.reader, 'long').format(time(d.label)), at: d.label, value: null }));
   }
   protected override get tableColumns(): string[] {
     return [textOf(this.host, 'date'), textOf(this.host, 'status'), textOf(this.host, 'note')];
   }
   protected override get tableRows(): string[][] {
     return this.days.map((d) => [
-      dateFormat(this.reader, 'long').format(time(d.date)),
+      dateFormat(this.reader, 'long').format(time(d.label)),
       textOf(this.host, statusLabel(d)),
       written(d.note || textOf(this.host, 'none')),
     ]);
@@ -96,7 +92,7 @@ export class CfStatusStrip extends CfChart {
     }
     return {
       value: `${textOf(this.host, statusLabel(d))}${d.note ? `. ${written(d.note)}` : ''}`,
-      label: dateFormat(this.reader, 'long').format(time(d.date)),
+      label: dateFormat(this.reader, 'long').format(time(d.label)),
     };
   }
 
@@ -117,20 +113,12 @@ export class CfStatusStrip extends CfChart {
       this.active = 0;
     } else if (event.key === 'End') {
       this.active = n - 1;
-    } else if (event.key === 'Escape') {
+    } else if (event.key === 'Escape' && this.active >= 0) {
       this.active = -1;
     } else {
       return;
     }
     event.preventDefault();
-  }
-
-  override componentDidRender(): void {
-    super.componentDidRender();
-    if (this.activeChanged() && this.active >= 0) {
-      const d = this.days[this.active];
-      this.cfPointFocus.emit({ index: this.active, ...d });
-    }
   }
 
   // The day under the pointer, from its place in the strip.
@@ -182,7 +170,7 @@ export class CfStatusStrip extends CfChart {
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
         <span class="cf-chart-tooltip__value">{textOf(this.host, statusLabel(d))}</span>
-        <span class="cf-chart-tooltip__label">{dateFormat(this.reader, 'long').format(time(d.date))}</span>
+        <span class="cf-chart-tooltip__label">{dateFormat(this.reader, 'long').format(time(d.label))}</span>
         {d.note ? <span class="cf-chart-tooltip__label">{written(d.note)}</span> : null}
       </div>
     );
@@ -257,7 +245,7 @@ export class CfStatusStrip extends CfChart {
     return (
       <Fragment>
         <text class="cf-chart-axis__category" x="0" y={r * STRIDE + BLOCK + 20}>
-          {dateFormat(this.reader, 'short').format(time(first?.date))}
+          {dateFormat(this.reader, 'short').format(time(first?.label))}
         </text>
         <text
           class="cf-chart-axis__category"
@@ -265,7 +253,7 @@ export class CfStatusStrip extends CfChart {
           y={r * STRIDE + BLOCK + 20}
           text-anchor="end"
         >
-          {dateFormat(this.reader, 'short').format(time(last?.date))}
+          {dateFormat(this.reader, 'short').format(time(last?.label))}
         </text>
       </Fragment>
     );

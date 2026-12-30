@@ -1,9 +1,8 @@
 // Implements components/radar-chart/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, and radar chart classes inside its shadow root.
-import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
-import type { EventEmitter } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { CfChart } from '../../../shared/chart';
+import { CfRowChart } from '../../../shared/chart';
 import { niceTicks, formatValue, tickFormat } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading, ChartRow } from '../../../shared/chart.helpers';
 import { applyDefaults } from '../../../shared/defaults';
@@ -27,7 +26,6 @@ const RING_VALUE_START = 10;
  * outer ring (default: the next clean number above the highest value). A chart with more than 6 axes or 2 series draws
  * a note that names the better form; its data table still lists every value.
  *
- * @fires cf-point-focus - When an axis becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The series.
  * @part plot - The focusable plot area.
@@ -41,8 +39,8 @@ const RING_VALUE_START = 10;
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
     '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
     'radar-chart.css',
     '../../../shared/skeleton-shape.css',
@@ -50,7 +48,7 @@ const RING_VALUE_START = 10;
   ],
   shadow: true,
 })
-export class CfRadarChart extends CfChart {
+export class CfRadarChart extends CfRowChart {
   @Element() host!: HTMLElement;
 
   /** The series to draw, each with its name and the key of its values in each row. */
@@ -59,12 +57,6 @@ export class CfRadarChart extends CfChart {
   @Prop() max?: number;
   /** The name of the category column in the table of the data. Without it, the text `measure` of the language of the page: "Measure" in English. */
   @Prop() categoryLabel?: string;
-  /** When an axis becomes the active reading, by pointer or keyboard. detail: { index, label, values }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
-    index: number;
-    label: string | undefined;
-    values: Readonly<Record<string, number | null | undefined>> | undefined;
-  }>;
 
   protected override kind: TextKey = 'radarChart';
 
@@ -79,8 +71,12 @@ export class CfRadarChart extends CfChart {
   private get axes(): ChartRow[] {
     return this.data ?? [];
   }
-  private slotOf(s: RadarSeries, i: number): number {
-    return Math.min(2, Math.max(1, s.slot ?? i + 1));
+  private colorOf(s: RadarSeries, i: number): number {
+    return Math.min(8, Math.max(1, s.color ?? i + 1));
+  }
+  // The color of a series, as the custom property that the styles read.
+  private inkOf(s: RadarSeries, i: number): Record<string, string> {
+    return { '--_color': `var(--cf-color-dataviz-categorical-${this.colorOf(s, i)})` };
   }
   private get valid(): boolean {
     return this.axes.length >= 3 && this.axes.length <= MAX_AXES && this.series.length >= 1 && this.series.length <= MAX_SERIES;
@@ -90,7 +86,7 @@ export class CfRadarChart extends CfChart {
   }
 
   protected override get points(): ChartPoint[] {
-    return this.axes.map((r) => ({ label: r.label ?? '', value: null }));
+    return this.axes.map((r) => ({ label: r.label ?? '', values: r.values }));
   }
   protected override get tableColumns(): string[] {
     return [this.categoryLabel ?? textOf(this.host, 'measure'), ...this.series.map((s) => s.label)];
@@ -107,14 +103,6 @@ export class CfRadarChart extends CfChart {
     return { value: this.series.map((s) => `${s.label} ${formatValue(this.cellOf(r, s), this.fmt)}`).join(', '), label: r.label ?? '' };
   }
 
-  override componentDidRender(): void {
-    super.componentDidRender();
-    const r = this.activeChanged() ? this.axes[this.active] : undefined;
-    if (r) {
-      this.cfPointFocus.emit({ index: this.active, label: r.label, values: r.values });
-    }
-  }
-
   protected override renderLegend(): VNode | null {
     if (this.series.length < 2) {
       return null;
@@ -123,7 +111,7 @@ export class CfRadarChart extends CfChart {
       <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'series')}>
         {this.series.map((s, i) => (
           <li class="cf-legend__item">
-            <span class={`cf-legend__swatch cf-legend__swatch--${this.slotOf(s, i)}`} aria-hidden="true"></span>
+            <span class={`cf-legend__swatch cf-legend__swatch--${this.colorOf(s, i)}`} aria-hidden="true"></span>
             <span class="cf-legend__label">{s.label}</span>
           </li>
         ))}
@@ -141,7 +129,7 @@ export class CfRadarChart extends CfChart {
         <span class="cf-chart-tooltip__label">{r.label}</span>
         {this.series.map((s, i) => (
           <div class="cf-radar-chart__tooltip-row">
-            <span class={`cf-chart-tooltip__key cf-radar-chart__key--s${this.slotOf(s, i)}`}></span>
+            <span class="cf-chart-tooltip__key cf-radar-chart__key" style={this.inkOf(s, i)}></span>
             <span class="cf-chart-tooltip__value">{formatValue(this.cellOf(r, s), this.fmt)}</span>
             <span class="cf-chart-tooltip__label">{s.label}</span>
           </div>
@@ -278,9 +266,9 @@ export class CfRadarChart extends CfChart {
           ></line>
         ))}
         {this.series.map((s, i) => (
-          <path class={`cf-radar-chart__area cf-radar-chart__area--s${this.slotOf(s, i)}`} d={shape(s)} pointer-events="none"></path>
+          <path class="cf-radar-chart__area" style={this.inkOf(s, i)} d={shape(s)} pointer-events="none"></path>
         ))}
-        {this.series.map((s, k) => rows.map((r, i) => this.renderDot([at(i, radius(r.values?.[s.key] ?? 0)), this.slotOf(s, k)])))}
+        {this.series.map((s, k) => rows.map((r, i) => this.renderDot([at(i, radius(r.values?.[s.key] ?? 0)), this.inkOf(s, k)])))}
         {m.scale.map(({ t, shown }) =>
           shown ? (
             <text class="cf-radar-chart__tick" x={cx + RING_VALUE_START} y={cy - radius(t)} dy="0.32em" text-anchor="start" pointer-events="none">
@@ -302,11 +290,11 @@ export class CfRadarChart extends CfChart {
     );
   }
 
-  private renderDot([[x, y], slot]: [[number, number], number]): VNode {
+  private renderDot([[x, y], ink]: [[number, number], Record<string, string>]): VNode {
     return (
       <Fragment>
         <circle class="cf-radar-chart__ring-dot" cx={x} cy={y} r="6" pointer-events="none"></circle>
-        <circle class={`cf-radar-chart__dot cf-radar-chart__dot--s${slot}`} cx={x} cy={y} r="4" pointer-events="none"></circle>
+        <circle class="cf-radar-chart__dot" style={ink} cx={x} cy={y} r="4" pointer-events="none"></circle>
       </Fragment>
     );
   }

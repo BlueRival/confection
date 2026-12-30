@@ -9,6 +9,7 @@ import { angularOutputTarget } from '@stencil/angular-output-target';
 import { reactOutputTarget } from '@stencil/react-output-target';
 import { vueOutputTarget } from '@stencil/vue-output-target';
 import { keepEarlyValues } from './builder/builders/register/early-values';
+import { deliverEvents } from './builder/builders/register/event-delivery';
 
 // The name consumers import the library by, which is the name of the package that is built, and where the source of the wrappers of each framework is
 // written before it is compiled.
@@ -69,9 +70,9 @@ const minifyCss = {
 
 // The part of Stencil that is in the built library.
 const RUNTIME = /@stencil\/core\/internal\/client\/index\.js$/;
-const earlyValues = {
-  name: 'early-values',
-  transform: (sourceText: string, id: string) => (RUNTIME.test(id) ? { code: keepEarlyValues(sourceText), map: null } : null),
+const runtimeEdits = {
+  name: 'runtime-edits',
+  transform: (sourceText: string, id: string) => (RUNTIME.test(id) ? { code: deliverEvents(keepEarlyValues(sourceText)), map: null } : null),
 };
 
 export const config: Config = {
@@ -102,6 +103,6 @@ export const config: Config = {
       customElementsDir: COMPONENTS,
     }),
   ],
-  plugins: [minifyCss, earlyValues],
+  plugins: [minifyCss, runtimeEdits],
   extras: { additionalTagTransformers: true },
 };

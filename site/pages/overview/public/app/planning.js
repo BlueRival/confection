@@ -24,15 +24,15 @@ const plan = () =>
       label: 'Plan for the holiday season 2026',
       today: TODAY,
       dependencies: true,
-      phases: [
+      series: [
         { key: 'staff', label: 'Staff' },
         { key: 'fleet', label: 'Fleet' },
         { key: 'hubs', label: 'Hubs' },
         { key: 'peak', label: 'Peak' },
       ],
-      tasks: TASKS.map(([id, phase, label, start, end, progress, dependsOn]) => ({
+      data: TASKS.map(([id, phase, label, start, end, progress, dependsOn]) => ({
         id,
-        phase,
+        series: phase,
         label,
         start,
         end,
@@ -106,7 +106,7 @@ const calendar = () =>
   el(
     'cf-card',
     { heading: 'Calendar', headingLevel: 2 },
-    el('cf-calendar', { value: '2026-12-01', today: TODAY, view: '2026-12-01', on: { 'cf-select': () => undefined } }),
+    el('cf-calendar', { value: '2026-12-01', today: TODAY, view: '2026-12-01', on: { 'cf-change': () => undefined } }),
   );
 
 export const planning = () => [

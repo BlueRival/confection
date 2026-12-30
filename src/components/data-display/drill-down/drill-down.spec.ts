@@ -58,7 +58,7 @@ describe('drill-down', () => {
 
   it('opens the level of a link in the figures, keeps the trail and the filter, moves the focus to the title, and tells the page once', async () => {
     const { host, link } = await drill({ eyebrow: 'Costs' });
-    const opens = heard(host, 'cf-drill-open');
+    const opens = heard(host, 'cf-open');
     const open = await click(link('open-data'));
     expect(open.defaultPrevented).toBe(true);
     expect([host.level, host.heading, host.getAttribute('level')]).toEqual(['data', 'Data team', 'data']);
@@ -71,7 +71,7 @@ describe('drill-down', () => {
 
   it('leaves links that are not a level, and other clicks, alone', async () => {
     const { host, link } = await drill();
-    const opens = heard(host, 'cf-drill-open');
+    const opens = heard(host, 'cf-open');
     for (const id of ['plain', 'bare', 'b']) {
       await click(link(id));
     }
@@ -85,7 +85,7 @@ describe('drill-down', () => {
       { id: 'data', title: 'Data team', filter: 'data' },
     ];
     const { host } = await drill({ heading: 'Compute', level: 'compute', filter: 'data', trail });
-    const backs = heard(host, 'cf-drill-back');
+    const backs = heard(host, 'cf-close');
     const crumb = inside(inside(host, 'cf-breadcrumb'), 'a[href="#level-0"]');
     const event = await click(crumb);
     expect(event.defaultPrevented).toBe(true);
@@ -96,7 +96,7 @@ describe('drill-down', () => {
 
   it('returns one level with the browser Back button, and does nothing at the top', async () => {
     const { host, link } = await drill();
-    const backs = heard(host, 'cf-drill-back');
+    const backs = heard(host, 'cf-close');
     await send(window, new PopStateEvent('popstate'));
     expect(backs).toHaveLength(0);
     await click(link('open-data'));
@@ -134,7 +134,7 @@ describe('drill-down', () => {
 
   it('tells the page the new filter, and shows no field for it when it is fixed or has no choices', async () => {
     const { host } = await drill();
-    const changes = heard(host, 'cf-filter-change');
+    const changes = heard(host, 'cf-change');
     const select = inside(host, 'cf-select');
     Reflect.set(select, 'value', 'data');
     await send(select, new Event('change', { bubbles: true }));
@@ -190,14 +190,14 @@ describe('drill-down', () => {
 
   it('does nothing when a click is on the breadcrumb but not on a link to a level', async () => {
     const { host } = await drill({ trail: [{ id: 'top', title: 'Top', filter: 'all' }] });
-    const backs = heard(host, 'cf-drill-back');
+    const backs = heard(host, 'cf-close');
     const event = await click(inside(host, 'cf-breadcrumb'));
     expect([event.defaultPrevented, backs.length, host.level, host.trail.length]).toEqual([false, 0, 'teams', 1]);
   });
 
   it('does nothing when the level of a link on the breadcrumb is gone from the trail before the click', async () => {
     const { host } = await drill({ trail: [{ id: 'top', title: 'Top', filter: 'all' }] });
-    const backs = heard(host, 'cf-drill-back');
+    const backs = heard(host, 'cf-close');
     const crumb = inside(inside(host, 'cf-breadcrumb'), 'a[href="#level-0"]');
     host.trail = [];
     await click(crumb);

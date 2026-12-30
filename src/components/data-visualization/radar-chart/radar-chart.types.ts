@@ -1,8 +1,8 @@
-// One series of a radar chart: the key of its values in each row, its name, and its color slot (1 or 2).
+// One series of a radar chart: the key of its values in each row, its name, and its color, from 1 to 8.
 export interface RadarSeries {
   key: string;
   label: string;
-  slot?: number;
+  color?: number;
 }
 
 // Where the lines of the label of one axis go: the x of the anchor, the baseline of the first line, and the text anchor.

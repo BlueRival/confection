@@ -8,7 +8,7 @@
 ## When not to use
 
 - A short list of dated events: use `timeline` or an ordered list.
-- Work remaining over time: use `line-chart` with a plan series.
+- Work remaining over time: use `chart` with lines and a plan series.
 - More than 40 tasks: show one gantt chart for each phase.
 
 ## Content rules
@@ -34,8 +34,6 @@
 
 ## Related items
 
-- `reference-line`: the today line.
 - `empty-state`: the display when there are no tasks.
-- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
+- `legend`: the key that it draws.
 - `timeline`: a short list of dated events.
-- `chart-with-table-fallback`: the rules for the summary and the data table.

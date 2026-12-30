@@ -7,7 +7,7 @@
 ## When not to use
 
 - Status or compliance for each pair, with named states: use `matrix-grid`.
-- A few values that must be compared exactly: use `bar-chart` or a table.
+- A few values that must be compared exactly: use `chart` or a table.
 - More than 12 rows or 24 columns on a narrow screen: use `data-table`.
 - A measure that runs away from a middle, such as a change above or below a target: use a diverging scale chart.
 
@@ -36,5 +36,3 @@
 
 - `matrix-grid`: a grid with a named status in each cell.
 - `empty-state`: the display when there is no data.
-- `chart-axis`, `chart-tooltip`: the parts it reuses.
-- `chart-with-table-fallback`: the rules for the summary and the data table.

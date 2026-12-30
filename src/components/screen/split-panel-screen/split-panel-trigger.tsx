@@ -1,6 +1,7 @@
-import { Component, Prop, h, getElement } from '@stencil/core';
+import { Component, Element, Prop, h, getElement } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { textOf } from '../../../shared/language/language';
+import { CfInteractive } from '../../../shared/interactive';
 
 /**
  * The control in the main content of a split panel screen that opens the panel, such as a project name in a table. It
@@ -22,7 +23,9 @@ import { textOf } from '../../../shared/language/language';
   ],
   shadow: { delegatesFocus: true },
 })
-export class CfSplitPanelTrigger {
+export class CfSplitPanelTrigger extends CfInteractive {
+  @Element() host!: HTMLElement;
+
   /** Marks the trigger whose record the panel shows. */
   @Prop({ reflect: true }) expanded = false;
   /** The words read after the name of the trigger. Without it, the text `showDetails` of the language of the page: "Show details" in English. */

@@ -3,7 +3,7 @@
 - Name the series of a chart when direct labels on the chart do not fit.
 - Show the value of each series next to its name, such as spend by service.
 - Explain a map or a diagram that uses color to separate categories.
-- Let a reader switch the series of a chart off and on: set `interactive`. Each entry is then a button, and the chart listens for `cf-series-toggle`.
+- Let a reader switch the series of a chart off and on: set `interactive`. Each entry is then a button, and the chart listens for `cf-change`.
 - Say what the shapes, the lines and the frames of a diagram mean: give each entry the `symbol` and the settings of the node, the connector or the group that it explains, and group the entries in sections.
 
 ## When not to use

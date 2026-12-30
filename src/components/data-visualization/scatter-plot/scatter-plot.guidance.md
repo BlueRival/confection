@@ -6,8 +6,8 @@
 
 ## When not to use
 
-- Values for categories with one measure: use `bar-chart`.
-- Values over time: use `line-chart`.
+- Values for categories with one measure: use `chart`.
+- Values over time: use `chart` with `type="line"`.
 - A third measure that sets the size of each item: use `bubble-chart`.
 - More than 3 groups that need to be told apart: filter to 3 groups, or show one scatter plot for each group.
 
@@ -34,8 +34,6 @@
 ## Related items
 
 - `bubble-chart`: the same plot with a third value that sets the mark size.
-- `reference-line`, `chart-annotation`: the parts it reuses.
 - `legend`: with `interactive`, the legend that switches groups.
 - `empty-state`: the display when there is no data.
-- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
-- `chart-with-table-fallback`: the rules for the summary and the data table.
+- `legend`: the key that it draws.

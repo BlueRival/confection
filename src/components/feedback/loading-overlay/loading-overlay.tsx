@@ -2,6 +2,7 @@ import { Component, Element, Prop, State, Watch, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { deepActiveElement } from '../../../shared/focus';
 import { textOf } from '../../../shared/language/language';
+import { CfInteractive } from '../../../shared/interactive';
 
 const CLEAR_MS = 2000;
 
@@ -23,7 +24,7 @@ const CLEAR_MS = 2000;
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'loading-overlay.css', 'loading-overlay.host.css'],
   shadow: true,
 })
-export class CfLoadingOverlay {
+export class CfLoadingOverlay extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** Lays the overlay over the content. */

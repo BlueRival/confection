@@ -27,11 +27,64 @@ function placesIn(host: HTMLElement, plot: string): Array<{ mark: HTMLElement; c
   return allInside(host, `${plot} svg, ${plot} svg *`).flatMap((mark) => places.map((place) => ({ mark, ...place })));
 }
 
-/** Three tests: the first sample of a chart is read with the keyboard, and with a pointer, and every sample is drawn with unusual data. */
+const TOLD = z.strictObject({
+  index: z.number(),
+  label: z.string(),
+  series: z.string().optional(),
+  value: z.number().nullable().optional(),
+  values: z.record(z.string(), z.number().nullable().optional()).optional(),
+});
+
+/** The interface that every chart has, whatever its type: the event with one shape, and a setting for each thing that may be shown or left out. */
+function checkInterface(samples: readonly Sample[], plot: string): void {
+  it('takes notes, reference lines and the settings that leave a part out, and tells the page a value, as every other chart does', async () => {
+    const [sample] = samples;
+    if (sample === undefined) {
+      throw new Error('The chart has no sample');
+    }
+    const host = await mountSample({ ...sample, settings: { ...sample.settings, annotations: [], references: [] } });
+    const told = heard(host, 'cf-point-focus');
+    await press(inside(host, plot), 'ArrowRight');
+    const reached = TOLD.parse(told[0]);
+    expect(allInside(host, '[part="tooltip"]')).toHaveLength(1);
+    const read = textsOf(host, '[aria-live="polite"]').join('');
+    const set = async (settings: Readonly<Record<string, SettingValue>>): Promise<void> => {
+      for (const [name, value] of Object.entries(settings)) {
+        Reflect.set(host, name, value);
+      }
+      await rendered();
+    };
+    await set({ hideTooltip: true });
+    expect([allInside(host, '[part="tooltip"]').length, textsOf(host, '[aria-live="polite"]').join('')]).toEqual([0, read]);
+    await set({ hideTable: true, hideLegend: true, hideAxes: true });
+    expect(allInside(host, '[part="table"], [part="legend"]')).toHaveLength(0);
+    expect(allInside(host, '.cf-chart-axis--bare')).toHaveLength(1);
+    await press(inside(host, plot), 'Escape');
+    const value = reached.value ?? Object.values(reached.values ?? {}).find((one) => typeof one === 'number') ?? 1;
+    await set({
+      annotations: [{ at: reached.label, ...(reached.series === undefined ? {} : { series: reached.series }), text: 'Launch' }],
+      references: [{ value, label: 'Goal' }],
+    });
+    const shown = textsOf(host, 'figure').join('');
+    expect([shown.includes('Launch'), shown.includes('Goal')]).toEqual([true, true]);
+  });
+}
+
+/** Five tests: the interface of every chart, the first sample of a chart is read with the keyboard, and with a pointer, and every sample is drawn with unusual data. */
 export function checkReading(
   samples: readonly Sample[],
   { plot = '[part="plot"]', atEnd = 'starts again', keepsPlaces = false }: Reading = {},
 ): void {
+  checkInterface(samples, plot);
+
+  it('draws the first line of each text where the text is placed', async () => {
+    for (const sample of samples) {
+      const host = await mountSample(sample);
+      // A `dy` on the first line replaces the `dy` of the text around it, which then stands too high.
+      expect(allInside(host, 'text[dy] > tspan[dy="0"]:first-child')).toEqual([]);
+    }
+  });
+
   it('reads its values with the arrow keys, and shows none after Escape or when the value is gone', async () => {
     const [sample] = samples;
     if (sample === undefined) {

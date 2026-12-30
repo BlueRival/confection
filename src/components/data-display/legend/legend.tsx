@@ -1,13 +1,16 @@
 // Implements components/legend/spec.md, spec version 0.3.0. Renders the css-elements legend inside its shadow root.
 import { Component, Element, Event, Prop, State, h } from '@stencil/core';
 import type { EventEmitter, VNode } from '@stencil/core';
+import { paletteStyle } from '../../../shared/chart-palette';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon/icon';
 import { textOf } from '../../../shared/language/language';
+import type { ChartPalette } from '../../../shared/setting-types';
 import { ChildItems } from '../../../shared/slots';
 import { entryOf, markOf, sectionsOf } from './legend.marks';
 import type { LegendSection } from './legend.marks';
 import type { LegendEntry, LegendItem, SeriesToggleDetail } from './legend.types';
+import { CfInteractive } from '../../../shared/interactive';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { items: [] as LegendItem[], hidden: [] as string[] };
@@ -15,9 +18,9 @@ const keyOf = (entry: LegendEntry): string => entry.key ?? entry.label;
 
 /**
  * A legend says what the marks of a chart or a diagram mean: a mark and its label. The entries are a property, tags between the tags of
- * the legend, or both. `items` is [{ label, value, slot, color, shape, icon, section, key }]. `slot` is the chart color from 1 to 8, or a
- * severity level (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of
- * its position. `color` is a palette color name, for a category that is not a chart series. A `cf-legend-item` tag takes the same
+ * the legend, or both. `items` is [{ label, value, color, shape, icon, section, key }]. `color` is a chart color from 1 to 8, a severity level
+ * (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`), or the name of a palette color, for a category that is not
+ * a chart series. An entry without a `color` takes the chart color of its position. A `cf-legend-item` tag takes the same
  * settings.
  *
  * A mark is a swatch of a color in a shape, an icon, or the symbol of a diagram: a node, a connector, a group or a step (`symbol`).
@@ -25,7 +28,6 @@ const keyOf = (entry: LegendEntry): string => entry.key ?? entry.label;
  * off and on: `hidden` holds the keys that are off, and a series keeps its color while it is hidden.
  *
  * @slot - The entries: `cf-legend-item` elements. They come after the entries of `items`.
- * @fires cf-series-toggle - When an entry is switched or Show all is chosen. detail: { key, visible, hidden }.
  * @part frame - What holds the heading and the sections. Drawn with a heading, a frame or a section.
  * @part heading - The heading of the legend.
  * @part section - One section: its title and its list.
@@ -55,7 +57,7 @@ const keyOf = (entry: LegendEntry): string => entry.key ?? entry.label;
   ],
   shadow: true,
 })
-export class CfLegend {
+export class CfLegend extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** How the entries lie: in a row that wraps, one below the other, or in columns of one width. */
@@ -76,13 +78,15 @@ export class CfLegend {
   @Prop({ mutable: true }) hidden: string[] = [];
   /** The fewest entries that must stay on. */
   @Prop() minVisible = 1;
+  /** The set of colors of the marks: the one of the chart that the legend explains. Without one, it takes `chart.defaultPalette` of the config. */
+  @Prop() palette?: ChartPalette;
   /** The entries to show, as a list. */
   @Prop({ mutable: true }) items: LegendItem[] = [];
 
   // The sentence that a screen reader announces after a change.
   @State() note = '';
   /** When an entry is switched or Show all is chosen. detail: { key, visible, hidden }. */
-  @Event({ eventName: 'cf-series-toggle', bubbles: true, composed: true, cancelable: false }) cfSeriesToggle!: EventEmitter<SeriesToggleDetail>;
+  @Event({ eventName: 'cf-change', bubbles: true, composed: true, cancelable: false }) cfChange!: EventEmitter<SeriesToggleDetail>;
 
   private readonly tags = new ChildItems(() => this.host, 'cf-legend-item');
 
@@ -123,13 +127,13 @@ export class CfLegend {
       visible: this.visibleCount,
       total: this.entries.length,
     });
-    this.cfSeriesToggle.emit({ key: keyOf(entry), visible: wasOff, hidden: [...this.hidden] });
+    this.cfChange.emit({ key: keyOf(entry), visible: wasOff, hidden: [...this.hidden] });
   }
 
   private readonly showAll = (): void => {
     this.hidden = [];
     this.note = textOf(this.host, 'allSeriesShowing', { count: this.entries.length });
-    this.cfSeriesToggle.emit({ key: null, visible: true, hidden: [] });
+    this.cfChange.emit({ key: null, visible: true, hidden: [] });
   };
 
   // The mark, the label and the value of an entry.
@@ -184,6 +188,7 @@ export class CfLegend {
       <ul
         part="base"
         class={classes}
+        style={paletteStyle(this.palette)}
         role="list"
         aria-labelledby={titled ? `title-${place}` : byHeading ? 'heading' : undefined}
         aria-label={titled || byHeading ? undefined : this.label || textOf(this.host, 'chartLegend')}

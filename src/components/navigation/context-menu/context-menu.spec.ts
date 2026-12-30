@@ -67,7 +67,7 @@ afterEach(() => {
 describe('how a person opens a context menu', () => {
   it('opens by right click at the pointer, tells the page the context first, and puts the focus on the first item', async () => {
     const { host, row, list, focused } = await rows();
-    const opening = heard(host, 'cf-context-open');
+    const opening = heard(host, 'cf-open');
     const event = await rightClick(host, row);
     expect([event.defaultPrevented, host.open, opening, focused()]).toEqual([true, true, [{ context: 'file-1' }], 'Open']);
     expect(list.style).toMatchObject({ left: '40px', top: '60px' });
@@ -96,9 +96,9 @@ describe('how a person opens a context menu', () => {
     expect(host.open).toBe(true);
   });
 
-  it('stays closed when the page cancels cf-context-open, and leaves the browser menu for a selection and for a text field', async () => {
+  it('stays closed when the page cancels cf-open, and leaves the browser menu for a selection and for a text field', async () => {
     const { host, row, plain } = await rows();
-    host.addEventListener('cf-context-open', (event) => event.preventDefault(), { once: true });
+    host.addEventListener('cf-open', (event) => event.preventDefault(), { once: true });
     await rightClick(host, row);
     expect(host.open).toBe(false);
     const field = light(host, 'input');
@@ -110,7 +110,7 @@ describe('how a person opens a context menu', () => {
       selected.mockRestore();
     }
     expect(host.open).toBe(false);
-    const context = heard(host, 'cf-context-open');
+    const context = heard(host, 'cf-open');
     await rightClick(host, plain);
     expect([host.open, context]).toEqual([true, [{ context: '' }]]);
   });

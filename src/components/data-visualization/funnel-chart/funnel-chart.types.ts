@@ -20,10 +20,3 @@ export interface FunnelPlot {
   readonly width: (i: number) => number | null;
   readonly text: (v: number | null) => string;
 }
-
-/** The detail of the event that tells which stage is read: its number, its name, and its value (null when it has none). */
-export interface FunnelPointFocus {
-  readonly index: number;
-  readonly label: string;
-  readonly value: number | null;
-}

@@ -20,9 +20,9 @@ describe('status-strip', () => {
 
 describe('status-strip by a person', () => {
   const DATA = [
-    { date: '2026-10-01', status: 'operational', note: '' },
-    { date: '2026-10-02', status: 'outage', note: 'Database down' },
-    { date: '2026-10-03', status: 'unknown-word' },
+    { label: '2026-10-01', status: 'operational', note: '' },
+    { label: '2026-10-02', status: 'outage', note: 'Database down' },
+    { label: '2026-10-03', status: 'unknown-word' },
   ];
 
   it('reads each day with its status and note, an unknown status as "No data", and tells the page once for each move', async () => {
@@ -43,7 +43,7 @@ describe('status-strip by a person', () => {
   });
 
   it('goes to more rows when one row would put the days closer than 8 px, and reads them by the row with the arrows and the pointer', async () => {
-    const days = Array.from({ length: 25 }, (_, i) => ({ date: `2026-10-${String(i + 1).padStart(2, '0')}`, status: 'operational' }));
+    const days = Array.from({ length: 25 }, (_, i) => ({ label: `2026-10-${String(i + 1).padStart(2, '0')}`, status: 'operational' }));
     const host = (await drawChart('cf-status-strip', { data: days }, 100)).host as HTMLElement;
     const reading = (): string => textsOf(host, '[aria-live="polite"]').join('');
     const hit = inside(host, '.cf-chart-axis__hit');
@@ -72,7 +72,7 @@ describe('status-strip by a person', () => {
 const reading = (host: HTMLElement): string => textsOf(host, '[aria-live="polite"]').join('');
 
 describe('a status strip that has no width', () => {
-  const days = [1, 2, 3].map((d) => ({ date: `2026-10-0${d}`, status: 'operational' }));
+  const days = [1, 2, 3].map((d) => ({ label: `2026-10-0${d}`, status: 'operational' }));
 
   it('draws no strip when its width is zero, and ignores a pointer move that arrives after the drawing was taken away', async () => {
     const resize = mockResizes();

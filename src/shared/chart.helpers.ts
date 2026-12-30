@@ -220,18 +220,21 @@ export const HEIGHTS: { readonly [size: string]: number | undefined; readonly md
 
 // ---- types the charts share ----------------------------------------------------------------------------------------
 
-// One row of the data of a chart. Each chart reads the fields it uses: a bar has `label` and `value`, a line has `date` and `values`.
+// One row of the data of a chart: a name or a day (`2026-10-14`), with one value, or with a value for each series by its key.
 export interface ChartRow {
   label?: string;
   value?: number | null;
-  date?: string;
   values?: Readonly<Record<string, number | null | undefined>>;
   [field: string]: FieldValue;
 }
 
-/** The row of the data that became the active reading, with its place in the data. */
-export interface RowFocus extends ChartRow {
+/** The value that became the active reading: its place in the order of reading, its label in the data, and its value, or its values by series. */
+export interface ChartFocus {
   index: number;
+  label: string;
+  value?: number | null;
+  series?: string;
+  values?: ChartRow['values'];
 }
 
 // One readable value of a chart, in reading order.
@@ -239,7 +242,11 @@ export interface ChartPoint {
   label: string;
   value?: number | null;
   series?: string;
-  date?: string;
+  // The label as the data has it, when the reader sees another text, such as a date in words.
+  at?: string;
+  // The key of the series that the value belongs to, and the values of every series when one reading holds them all.
+  key?: string;
+  values?: ChartRow['values'];
 }
 
 // The reading of the active point: the text of its value and its label.

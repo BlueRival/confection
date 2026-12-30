@@ -40,12 +40,12 @@ describe('the arguments of a component', () => {
   it('hear an event with one handler at a time', () => {
     const { element, use } = component();
     const [first, second] = [vi.fn<EventListener>(), vi.fn<EventListener>()];
-    const send = () => element.dispatchEvent(new Event('cf-page-change'));
-    use({ onCfPageChange: first });
+    const send = () => element.dispatchEvent(new Event('cf-before-close'));
+    use({ onCfBeforeClose: first });
     send();
-    use({ onCfPageChange: second });
+    use({ onCfBeforeClose: second });
     send();
-    use({ onCfPageChange: undefined });
+    use({ onCfBeforeClose: undefined });
     send();
     expect([first.mock.calls.length, second.mock.calls.length]).toEqual([1, 1]);
   });

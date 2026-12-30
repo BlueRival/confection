@@ -7,8 +7,8 @@
 ## When not to use
 
 - One amount that gets smaller in each step: use `funnel-chart`.
-- Parts of a whole with no flow between them: use `treemap` or `bar-chart` with `stacked`.
-- Amounts that must be compared exactly: use `bar-chart`. A band is harder to compare than a bar.
+- Parts of a whole with no flow between them: use `treemap` or `chart` with `stacked`.
+- Amounts that must be compared exactly: use `chart`. A band is harder to compare than a bar.
 - Steps of a process, with no amounts: use `diagram-canvas`.
 - A flow that leads back to an earlier stage. The chart cannot show it. It draws nothing and writes the flow to the console.
 
@@ -42,6 +42,21 @@ the number of the stage in each flow. The flow then goes from that stage to the 
 An item that is in several stages has the same color in all of them. In a chart without such items, each stage has one color. A flow has the color of the item it comes
 from.
 
+### The order in each stage
+
+Without the setting `order`, the chart puts the items of a stage next to what they are joined to, so that few bands cross. Items that are in several stages keep the
+order in which the data names them.
+
+State the `order` when the reader expects one, such as plans from the smallest to the largest. It is one list of names for each stage, from the top. A stage with an
+empty list is left to the chart. A name that is missing from its list comes after the others:
+
+```js
+chart.stages = ['Source', 'Fund', 'Use'];
+chart.order = [[], ['Projects fund', 'General fund'], ['Schools', 'Parks', 'Roads', 'Public safety', 'Offices']];
+```
+
+A stated order can make more bands cross. The colors stay the same.
+
 ## Accessibility
 
 - 1.1.1 Non-text content: the plot is `aria-hidden`. The `summary` states the finding, and the data table holds every flow.
@@ -58,6 +73,4 @@ from.
 
 - `funnel-chart`: one amount through the steps of a process.
 - `treemap`: parts of a whole.
-- `bar-chart`: parts of a few wholes.
-- `echart`: a Sankey chart with options of its own.
-- `chart-axis`, `chart-tooltip`: the parts it reuses.
+- `chart`: parts of a few wholes.

@@ -267,7 +267,7 @@ describe('a playlist', () => {
 
   it('goes on to the next item by itself, and stops after the last one', async () => {
     const { host, media } = await player({ kind: 'audio', playlist, current: 2 });
-    const changes = heard(host, 'cf-item-change');
+    const changes = heard(host, 'cf-change');
     await host.play();
     await send(media(), new Event('ended'));
     expect([host.current, media().getAttribute('src'), textsOf(host, '[aria-current="true"]')]).toEqual([3, '/3.mp3', ['Part 30:30']]);
@@ -303,12 +303,12 @@ describe('the other things a player holds', () => {
 
   it('opens in a lightbox, and tells the page nothing of it', async () => {
     const host = await mountElement('cf-media-player', { ...VIDEO, place: 'lightbox' });
-    const changes = heard(host, 'cf-item-change');
+    const changes = heard(host, 'cf-change');
     const lightbox = inside<HTMLElement & { current: number }>(host, 'cf-lightbox');
     expect(lightbox.current).toBe(0);
     await click(inside(host, '[part="start-button"]'));
     expect(lightbox.current).toBe(1);
-    await send(lightbox, new CustomEvent('cf-item-change', { bubbles: true, detail: { current: 0 } }));
+    await send(lightbox, new CustomEvent('cf-change', { bubbles: true, detail: { current: 0 } }));
     expect([lightbox.current, changes]).toEqual([0, []]);
   });
 

@@ -36,7 +36,7 @@ async function tour(
   document.body.insertAdjacentHTML('beforeend', '<button id="find">Find</button>');
   return {
     host,
-    steps: heard(host, 'cf-step-change'),
+    steps: heard(host, 'cf-change'),
     completes: heard(host, 'cf-complete'),
     skips: heard(host, 'cf-skip'),
     button: (part) => inside(host, `[part="${part}"]`),

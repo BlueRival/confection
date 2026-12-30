@@ -32,6 +32,31 @@
     fill: var(--cf-color-status-neutral-solid);
   }
 
+  .cf-treemap__tile--opens {
+    cursor: pointer;
+  }
+
+  .cf-treemap__way {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--cf-space-050) var(--cf-space-200);
+    min-block-size: var(--cf-size-control-md);
+  }
+
+  .cf-treemap__way cf-breadcrumb {
+    flex: 1 1 20rem;
+  }
+
+  .cf-treemap__hint {
+    margin: 0;
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-lg-font-family);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
+  }
+
   .cf-treemap__tile--active {
     opacity: 0.8;
   }

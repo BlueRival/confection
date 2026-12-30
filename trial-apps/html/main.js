@@ -40,7 +40,7 @@ const saved = find('#saved');
 const form = find('form');
 
 find('cf-primary-navigation').items = NAVIGATION;
-Object.assign(find('cf-bar-chart'), { data: SPEND, references: BUDGET });
+Object.assign(find('cf-chart'), { data: SPEND, references: BUDGET });
 Object.assign(find('cf-data-table'), { columns: COLUMNS, rows: PROJECTS });
 find('cf-select').options = TEAMS;
 defineCallout('alert-saved', { color: 'success', icon: 'bell', heading: 'Alert saved' });

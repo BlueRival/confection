@@ -6,7 +6,8 @@ import type { GanttPeriod, GanttStatus, GanttTask } from './gantt-chart.types';
 import type { Lane, LaneBar, LaneBlock, LaneItem, LaneLayout, LanePeriods, LaneRows, LaneWords } from './gantt-chart.lanes.types';
 export const FONT = 13;
 export const HEADER = 64;
-const BAR = 56;
+// The height of a bar: a name of two lines, a status under it, and room above and below.
+const BAR = 62;
 export const PAD = 8;
 const COMPACT = 560;
 const COMPACT_ROW = 56;
@@ -39,8 +40,8 @@ export const yearOfPeriod = (p: number, per: number): number => Math.floor(p / p
 // readings and the table all take them from here.
 export const laneItems = (lanes: readonly Lane[], tasks: readonly GanttTask[], per: number): LaneItem[] =>
   tasks.flatMap((task) =>
-    lanes.some((l) => l.key === task.phase)
-      ? [{ task, lane: task.phase ?? '', from: periodOf(task.start, per), to: periodOf(endOf(task), per) }]
+    lanes.some((l) => l.key === task.series)
+      ? [{ task, lane: task.series ?? '', from: periodOf(task.start, per), to: periodOf(endOf(task), per) }]
       : [],
   );
 // The status a task is drawn with: one that is not known is planned.

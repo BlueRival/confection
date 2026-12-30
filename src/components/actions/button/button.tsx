@@ -10,6 +10,7 @@ import type { ButtonFacts } from './button.helpers';
 import { copyText } from '../../../shared/clipboard';
 import { RESULT_ICONS, RESULT_MS, isCopier, textToCopy } from './button.copy';
 import type { CopyState } from './button.copy';
+import { CfInteractive } from '../../../shared/interactive';
 
 export type ButtonType = 'button' | 'submit' | 'reset';
 
@@ -19,10 +20,6 @@ export type ButtonType = 'button' | 'submit' | 'reset';
  * `pressed`. With `copyValue` or `copyFrom` it copies text to the clipboard and shows whether that worked.
  *
  * @slot - The text of the button. It takes the place of `label` on the button.
- * @fires click - Native click. Not fired while disabled or loading.
- * @fires cf-toggle - When the user changes a toggle button. `detail.pressed` is the new state.
- * @fires cf-copy - After the text reaches the clipboard. `detail.value` is the copied text.
- * @fires cf-copy-error - When the copy fails. `detail.value` is the text that was not copied.
  * @part button - The native button or link.
  * @part icon - Each icon it shows.
  * @part badge - The count or the dot on the corner of the button.
@@ -33,7 +30,7 @@ export type ButtonType = 'button' | 'submit' | 'reset';
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class CfButton {
+export class CfButton extends CfInteractive {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -92,7 +89,7 @@ export class CfButton {
   @Prop() choice?: ButtonChoice;
 
   /** When the user changes a toggle button. `detail.pressed` is the new state. */
-  @Event({ eventName: 'cf-toggle', bubbles: true, composed: true, cancelable: false }) cfToggle!: EventEmitter<{ pressed: boolean }>;
+  @Event({ eventName: 'cf-change', bubbles: true, composed: true, cancelable: false }) cfChange!: EventEmitter<{ pressed: boolean }>;
 
   /** After the text reaches the clipboard. `detail.value` is the copied text. */
   @Event({ eventName: 'cf-copy', bubbles: true, composed: true, cancelable: false }) cfCopy!: EventEmitter<{ value: string }>;
@@ -146,7 +143,7 @@ export class CfButton {
     }
     if (this.toggle) {
       this.pressed = !this.pressed;
-      this.cfToggle.emit({ pressed: this.pressed });
+      this.cfChange.emit({ pressed: this.pressed });
     }
     void this.copy();
     this.actOnForm();

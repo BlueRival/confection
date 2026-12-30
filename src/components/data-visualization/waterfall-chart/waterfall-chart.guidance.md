@@ -6,10 +6,10 @@
 
 ## When not to use
 
-- The values have no running order: use `bar-chart`.
-- A value changes over time and the reader needs the trend: use `line-chart` or `bar-chart`.
-- The values are parts of a whole: use `treemap`, or `bar-chart` with `stacked`.
-- The changes are compared across categories and do not add up to an end value: use `diverging-bar-chart`.
+- The values have no running order: use `chart`.
+- A value changes over time and the reader needs the trend: use `chart`.
+- The values are parts of a whole: use `treemap`, or `chart` with `stacked`.
+- The changes are compared across categories and do not add up to an end value: use `chart` with `color="sign"`.
 - There are more than about 10 steps: group the smaller steps as "Other", or split the chart in 2.
 
 ## Content rules
@@ -41,8 +41,6 @@
 ## Related items
 
 - `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
-- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
-- `bar-chart`: values with no running order, and with `stacked` parts of a whole.
-- `line-chart`: a trend over time.
+- `legend`: the key that it draws.
+- `chart`: values with no running order. `stacked` shows parts of a whole, and `color="sign"` changes across categories.
 - `treemap`: parts of a whole with many parts.
-- `diverging-bar-chart`: changes compared across categories.

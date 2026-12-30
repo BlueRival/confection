@@ -183,6 +183,10 @@
       { "fg": "color.dataviz.status.good", "bg": "color.background.canvas", "min": 3 },
       { "fg": "color.dataviz.status.caution", "bg": "color.background.canvas", "min": 3 },
       { "fg": "color.dataviz.status.bad", "bg": "color.background.canvas", "min": 3 },
+      { "fg": "color.dataviz.status.serious", "bg": "color.background.canvas", "min": 3 },
+      { "fg": "color.dataviz.status.info", "bg": "color.background.canvas", "min": 3 },
+      { "fg": "color.dataviz.direction.up", "bg": "color.background.canvas", "min": 3 },
+      { "fg": "color.dataviz.direction.down", "bg": "color.background.canvas", "min": 3 },
       { "fg": "color.dataviz.status.neutral", "bg": "color.background.canvas", "min": 3 }
     ]
   }

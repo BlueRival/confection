@@ -5,7 +5,7 @@ import './data-table.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
-import { allInside, click, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
+import { allInside, click, heard, heardToggles, inside, send, textsOf } from '../../../../spec-support/user.ts';
 import { present } from '../../../../spec-support/present.ts';
 import { defineLanguage } from '../../../shared/language/define-language.ts';
 import { spanish } from '../../../shared/language/spanish.ts';
@@ -93,7 +93,7 @@ describe('data-table', () => {
 
   it('selects rows and all rows with the checkboxes, tells the page each time, and shows the state of the all checkbox', async () => {
     const { host, live } = await table({ selectable: true });
-    const changes = heard(host, 'cf-selection-change');
+    const changes = heard(host, 'cf-change');
     const all = (): HTMLInputElement => inside<HTMLInputElement>(host, '.cf-data-table__select-head input');
     const boxes = (): HTMLInputElement[] => allInside(host, 'tbody input[type="checkbox"]') as HTMLInputElement[];
     expect(all().disabled).toBe(false);
@@ -132,7 +132,7 @@ describe('data-table', () => {
 
   it('shows the bar of actions while rows are selected, and clears the selection from its button and from the method, with the focus on the all checkbox', async () => {
     const { host } = await table({ selectable: true, selectedIds: ['r1', 'r2'] });
-    const changes = heard(host, 'cf-selection-change');
+    const changes = heard(host, 'cf-change');
     expect(textsOf(host, '[part="bulk-bar"] .cf-data-table__bulk-count')).toEqual(['2 selected']);
     await click(inside(host, '.cf-data-table__bulk-clear'));
     expect([host.selectedIds, host.shadowRoot?.querySelector('[part="bulk-bar"]'), changes]).toEqual([[], null, [{ ids: [] }]]);
@@ -155,7 +155,7 @@ describe('data-table', () => {
 
   it('drops a selected row that leaves the rows, and tells the page once', async () => {
     const { host } = await table({ selectable: true, selectedIds: ['r1', 'r4'] });
-    const changes = heard(host, 'cf-selection-change');
+    const changes = heard(host, 'cf-change');
     host.rows = ROWS.filter((row) => row.id !== 'r4');
     await send(host, new Event('x'));
     expect([host.selectedIds, changes]).toEqual([['r1'], [{ ids: ['r1'] }]]);
@@ -193,7 +193,7 @@ describe('data-table', () => {
   it('opens the detail of a row under it and closes it again, says so to a screen reader, and tells the page', async () => {
     const { host } = await table({ expandable: true, selectable: true });
     host.insertAdjacentHTML('beforeend', '<p slot="detail-r2">More</p>');
-    const toggles = heard(host, 'cf-row-toggle');
+    const toggles = heardToggles(host);
     const button = (): HTMLElement => present(allInside(host, 'tbody button')[1]);
     expect([button().getAttribute('aria-label'), button().getAttribute('aria-expanded'), button().hasAttribute('aria-controls')]).toEqual([
       'Details of Alpha',

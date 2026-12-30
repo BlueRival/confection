@@ -4,7 +4,7 @@ import './side-navigation.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './side-navigation.samples.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { allInside, click, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
+import { allInside, click, heardToggles, inside, press, textsOf } from '../../../../spec-support/user.ts';
 import { present } from '../../../../spec-support/present.ts';
 
 describe('side-navigation', () => {
@@ -31,7 +31,7 @@ const shownLists = (host: HTMLElement): boolean[] => allInside(host, '.cf-side-n
 describe('how a person uses a side navigation', () => {
   it('starts with the group of the current page open, and opens and closes a group by its chevron', async () => {
     const host = await mountElement('cf-side-navigation', { items: ITEMS });
-    const toggles = heard(host, 'cf-toggle');
+    const toggles = heardToggles(host);
     expect([expanded(host), shownLists(host)]).toEqual([
       ['true', 'false'],
       [true, false],
@@ -57,7 +57,7 @@ describe('how a person uses a side navigation', () => {
 
   it('opens the narrow list by its button, and closes it with Escape, which puts the focus on the button', async () => {
     const host = await mountElement('cf-side-navigation', { items: ITEMS });
-    const toggles = heard(host, 'cf-toggle');
+    const toggles = heardToggles(host);
     const toggle = inside(host, '[part="toggle"]');
     const closed = await press(inside(host, '[part="link"]'), 'Escape');
     expect([closed.defaultPrevented, host.shadowRoot?.activeElement === toggle]).toEqual([false, false]);

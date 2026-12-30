@@ -6,6 +6,9 @@ export interface Flow {
   stage?: number;
 }
 
+/** The names of the items of each stage, from the top: one list for each stage. */
+export type Order = readonly (readonly string[])[];
+
 /** A color of the chart: one of the 8 series colors, or the neutral color of everything after them. */
 export type Slot = number | 'other';
 

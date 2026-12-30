@@ -5,31 +5,30 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
+import { HeldKeys, KeyDetail } from "./shared/interactive.types";
+import { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ChartPalette, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
+import { ChartNote } from "./shared/chart-notes";
+import { ChartReference } from "./shared/reference-line.types";
 import { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
-import { ChartRow, RowFocus } from "./shared/chart.helpers";
-import { LineSeries } from "./shared/line-chart/line-chart.types";
-import { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
-import { CategoryNote, DateNote } from "./shared/chart-notes";
+import { ChartFocus, ChartRow } from "./shared/chart.helpers";
 import { Ratio } from "./shared/ratio";
 import { GroupPerson } from "./components/media/avatar-group/avatar-group.types";
-import { BarFocus, BarSeries } from "./components/data-visualization/bar-chart/bar-chart.types";
 import { BottomNavigationItem } from "./components/navigation/bottom-navigation/bottom-navigation.types";
 import { BreadcrumbLevel } from "./components/navigation/breadcrumb/breadcrumb.types";
-import { ScatterGroupInput, ScatterNote, ScatterReference } from "./shared/scatter-plot/scatter-plot.types";
+import { ScatterGroupInput } from "./shared/scatter-plot/scatter-plot.types";
 import { ButtonType } from "./components/actions/button/button";
 import { IconName } from "./shared/icon/icon-paths";
 import { CopyState } from "./components/actions/button/button.copy";
 import { CalendarSelectDetail, DateDisabled } from "./components/inputs/calendar/calendar.types";
 import { CalloutColor, CalloutVariant } from "./components/callouts/callout/callout.types";
-import { CandlePointFocus } from "./components/data-visualization/candlestick-chart/candlestick-chart.types";
 import { CollectionCard, SortOption } from "./components/data-display/card-collection/card-collection.types";
+import { ChartSeries, SeriesType } from "./components/data-visualization/chart/chart.types";
+import { FieldAnswer, FieldProblem } from "./shared/field.types";
 import { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
 import { ClockFaceSelectDetail, MinuteStep } from "./components/inputs/clock-face/clock-face.types";
 import { ColorChoice } from "./components/inputs/color-picker/color-picker.types";
 import { ChooserColumn } from "./components/data-display/column-chooser/column-chooser.types";
 import { DropdownMenuItem, MenuChoice } from "./shared/dropdown-menu/dropdown-menu.types";
-import { BarLineSeries } from "./shared/combo-chart/combo-chart.types";
 import { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
 import { NamedSide } from "./components/diagram/connector/connector.helpers";
 import { DataColumn, DataRow, RowFilter, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
@@ -37,14 +36,11 @@ import { DateRangePreset } from "./components/inputs/date-range-picker/date-rang
 import { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
 import { PaperMargins, PaperOrientation, PaperSize } from "./components/canvases/document-canvas/document-canvas.types";
 import { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
-import { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
 import { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
 import { Answers, FormRules } from "./shared/form-rules/form-rules.types";
-import { FunnelPointFocus } from "./components/data-visualization/funnel-chart/funnel-chart.types";
-import { GanttPeriod, GanttPhase, GanttPointFocus, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
+import { GanttPeriod, GanttPhase, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
 import { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
 import { HeatLine } from "./components/data-visualization/heatmap/heatmap.types";
-import { InfoScale } from "./generated/values";
 import { GalleryPicture } from "./components/media/image-gallery/image-gallery.types";
 import { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
 import { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
@@ -56,53 +52,48 @@ import { MatrixLine, MatrixStatus } from "./components/data-visualization/matrix
 import { MediaChapter, MediaItem, MediaKind, MediaPlace, MediaQuality, MediaTrack } from "./components/media/media-player/media-player.types";
 import { MenubarMenu } from "./components/navigation/menubar/menubar.types";
 import { StatBlockData } from "./shared/stat-block/stat-block.types";
-import { MiniBarInput } from "./components/data-visualization/mini-bars/mini-bars.types";
 import { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
 import { CodeCharacters } from "./components/inputs/one-time-code-input/one-time-code-input.helpers";
 import { PasswordRule } from "./components/inputs/password-strength/password-strength.types";
 import { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 import { ProcessListStep } from "./components/content/process-list/process-list.types";
-import { PyramidPointFocus } from "./components/data-visualization/pyramid-chart/pyramid-chart.types";
 import { RadarSeries } from "./components/data-visualization/radar-chart/radar-chart.types";
-import { RadialBarPointFocus } from "./components/data-visualization/radial-bar-chart/radial-bar-chart.types";
-import { RadialLinePointFocus, RadialLineSeries } from "./components/data-visualization/radial-line-chart/radial-line-chart.types";
+import { RadialSeries, RadialType } from "./components/data-visualization/radial-chart/radial-chart.types";
 import { RadioOption } from "./components/inputs/radio-group/radio-group";
-import { RangePointFocus } from "./components/data-visualization/range-bar-chart/range-bar-chart.types";
 import { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 import { MapFile, OpenedRegion } from "./components/data-visualization/region-map/region-map.types";
 import { SelectItem } from "./components/inputs/select/select.types";
 import { SideNavigationItem } from "./components/navigation/side-navigation/side-navigation.types";
-import { SparkValue } from "./components/data-visualization/sparkline/sparkline.types";
 import { StepperStep } from "./components/navigation/stepper/stepper.types";
 import { TableCell, TableColumn } from "./components/data-display/table/table.types";
 import { TimelineEvent, TimelineStatus } from "./components/data-display/timeline/timeline.types";
 import { TransferItem } from "./components/inputs/transfer-list/transfer-list.types";
 import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
-export { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
+import { TreemapPath } from "./components/data-visualization/treemap/treemap.types";
+export { HeldKeys, KeyDetail } from "./shared/interactive.types";
+export { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ChartPalette, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
+export { ChartNote } from "./shared/chart-notes";
+export { ChartReference } from "./shared/reference-line.types";
 export { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
-export { ChartRow, RowFocus } from "./shared/chart.helpers";
-export { LineSeries } from "./shared/line-chart/line-chart.types";
-export { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
-export { CategoryNote, DateNote } from "./shared/chart-notes";
+export { ChartFocus, ChartRow } from "./shared/chart.helpers";
 export { Ratio } from "./shared/ratio";
 export { GroupPerson } from "./components/media/avatar-group/avatar-group.types";
-export { BarFocus, BarSeries } from "./components/data-visualization/bar-chart/bar-chart.types";
 export { BottomNavigationItem } from "./components/navigation/bottom-navigation/bottom-navigation.types";
 export { BreadcrumbLevel } from "./components/navigation/breadcrumb/breadcrumb.types";
-export { ScatterGroupInput, ScatterNote, ScatterReference } from "./shared/scatter-plot/scatter-plot.types";
+export { ScatterGroupInput } from "./shared/scatter-plot/scatter-plot.types";
 export { ButtonType } from "./components/actions/button/button";
 export { IconName } from "./shared/icon/icon-paths";
 export { CopyState } from "./components/actions/button/button.copy";
 export { CalendarSelectDetail, DateDisabled } from "./components/inputs/calendar/calendar.types";
 export { CalloutColor, CalloutVariant } from "./components/callouts/callout/callout.types";
-export { CandlePointFocus } from "./components/data-visualization/candlestick-chart/candlestick-chart.types";
 export { CollectionCard, SortOption } from "./components/data-display/card-collection/card-collection.types";
+export { ChartSeries, SeriesType } from "./components/data-visualization/chart/chart.types";
+export { FieldAnswer, FieldProblem } from "./shared/field.types";
 export { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
 export { ClockFaceSelectDetail, MinuteStep } from "./components/inputs/clock-face/clock-face.types";
 export { ColorChoice } from "./components/inputs/color-picker/color-picker.types";
 export { ChooserColumn } from "./components/data-display/column-chooser/column-chooser.types";
 export { DropdownMenuItem, MenuChoice } from "./shared/dropdown-menu/dropdown-menu.types";
-export { BarLineSeries } from "./shared/combo-chart/combo-chart.types";
 export { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
 export { NamedSide } from "./components/diagram/connector/connector.helpers";
 export { DataColumn, DataRow, RowFilter, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
@@ -110,14 +101,11 @@ export { DateRangePreset } from "./components/inputs/date-range-picker/date-rang
 export { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
 export { PaperMargins, PaperOrientation, PaperSize } from "./components/canvases/document-canvas/document-canvas.types";
 export { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
-export { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
 export { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
 export { Answers, FormRules } from "./shared/form-rules/form-rules.types";
-export { FunnelPointFocus } from "./components/data-visualization/funnel-chart/funnel-chart.types";
-export { GanttPeriod, GanttPhase, GanttPointFocus, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
+export { GanttPeriod, GanttPhase, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
 export { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
 export { HeatLine } from "./components/data-visualization/heatmap/heatmap.types";
-export { InfoScale } from "./generated/values";
 export { GalleryPicture } from "./components/media/image-gallery/image-gallery.types";
 export { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
 export { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
@@ -129,32 +117,27 @@ export { MatrixLine, MatrixStatus } from "./components/data-visualization/matrix
 export { MediaChapter, MediaItem, MediaKind, MediaPlace, MediaQuality, MediaTrack } from "./components/media/media-player/media-player.types";
 export { MenubarMenu } from "./components/navigation/menubar/menubar.types";
 export { StatBlockData } from "./shared/stat-block/stat-block.types";
-export { MiniBarInput } from "./components/data-visualization/mini-bars/mini-bars.types";
 export { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
 export { CodeCharacters } from "./components/inputs/one-time-code-input/one-time-code-input.helpers";
 export { PasswordRule } from "./components/inputs/password-strength/password-strength.types";
 export { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 export { ProcessListStep } from "./components/content/process-list/process-list.types";
-export { PyramidPointFocus } from "./components/data-visualization/pyramid-chart/pyramid-chart.types";
 export { RadarSeries } from "./components/data-visualization/radar-chart/radar-chart.types";
-export { RadialBarPointFocus } from "./components/data-visualization/radial-bar-chart/radial-bar-chart.types";
-export { RadialLinePointFocus, RadialLineSeries } from "./components/data-visualization/radial-line-chart/radial-line-chart.types";
+export { RadialSeries, RadialType } from "./components/data-visualization/radial-chart/radial-chart.types";
 export { RadioOption } from "./components/inputs/radio-group/radio-group";
-export { RangePointFocus } from "./components/data-visualization/range-bar-chart/range-bar-chart.types";
 export { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 export { MapFile, OpenedRegion } from "./components/data-visualization/region-map/region-map.types";
 export { SelectItem } from "./components/inputs/select/select.types";
 export { SideNavigationItem } from "./components/navigation/side-navigation/side-navigation.types";
-export { SparkValue } from "./components/data-visualization/sparkline/sparkline.types";
 export { StepperStep } from "./components/navigation/stepper/stepper.types";
 export { TableCell, TableColumn } from "./components/data-display/table/table.types";
 export { TimelineEvent, TimelineStatus } from "./components/data-display/timeline/timeline.types";
 export { TransferItem } from "./components/inputs/transfer-list/transfer-list.types";
 export { TreeNode } from "./components/data-display/tree-view/tree-view.types";
+export { TreemapPath } from "./components/data-visualization/treemap/treemap.types";
 export namespace Components {
     /**
      * An accordion is a stack of `cf-accordion-item` sections that each open to show content.
-     * @fires cf-toggle - An item opened or closed. Bubbles from the item. `detail.open` is the new state.
      */
     interface CfAccordion {
         /**
@@ -175,7 +158,6 @@ export namespace Components {
     }
     /**
      * An accordion item is a heading that opens and closes one section of content. Use it inside `cf-accordion`.
-     * @fires cf-toggle - The section opened or closed. `detail.open` is the new state.
      */
     interface CfAccordionItem {
         /**
@@ -189,13 +171,12 @@ export namespace Components {
          */
         "open": boolean;
         /**
-          * Opens or closes the section. Pass `emit` to fire `cf-toggle`.
+          * Opens or closes the section. Pass `emit` to send `cf-open` or `cf-close`.
          */
         "setOpen": (open: boolean, emit?: boolean) => Promise<void>;
     }
     /**
      * A message for a whole page or service, full width at the top of the content.
-     * @fires cf-close - When the user dismisses the banner. Cancelable. `detail.reason` is `close-button`.
      */
     interface CfAlertBanner {
         /**
@@ -228,9 +209,13 @@ export namespace Components {
      * A chart that shows how amounts flow from one stage to the next, such as where the budget of a year goes, or how customers move between plans. It is also
      * known as a Sankey diagram. `data` is a list of flows, [{ from, to, value }]. The stage of each item follows from the flows. For items that are in several
      * stages, each flow has the number of the `stage` it starts in, from 1.
-     * @fires cf-point-focus - When a flow becomes the active reading, by pointer or keyboard. detail: { index, from, to, value, share }.
      */
     interface CfAlluvialChart {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
         /**
           * The flows to draw, as a list: where each one comes from, where it goes, and its value. `stage` is the stage it starts in, from 1, for items that are in more than one stage.
           * @default []
@@ -242,15 +227,44 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
         /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
+        /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label": string;
+        /**
+          * The order of the items in each stage, from the top: one list of names for each stage, such as [['Free', 'Team'], ['Team', 'Free']]. A stage with an empty list, and a name that is not in its list, take the order that the chart finds.
+          * @default []
+         */
+        "order": string[][];
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -312,95 +326,6 @@ export namespace Components {
           * The text of the link that skips to the main content. Without it, the text `skipToContent` of the language of the page: "Skip to main content" in English.
          */
         "skipLabel"?: string;
-    }
-    /**
-     * A chart that shows the size of a measure over time as a filled area. One series is one area from zero. Two or more series are parts of a total: each is a
-     * band on the one before it, the first series at the bottom, and a missing value counts as 0. `series` is [{ key, label, slot? }]. `data` is
-     * [{ date: '2026-10-01', values: { [key]: number } }], in date order.
-     * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-     */
-    interface CfAreaChart {
-        /**
-          * Notes to place on the chart, each at a data point.
-          * @default []
-         */
-        "annotations": DateNote[];
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data": ChartRow[];
-        /**
-          * The name of the date column in the table of the data. Without it, the text `date` of the language of the page: "Date" in English.
-         */
-        "dateLabel"?: string;
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * Leaves out the legend.
-          * @default false
-         */
-        "hideLegend": boolean;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable": boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The highest value of the value axis.
-         */
-        "max"?: number;
-        /**
-          * The lowest value of the value axis.
-         */
-        "min"?: number;
-        /**
-          * One reference line, with a value and a label, such as a budget limit.
-          * @default null
-         */
-        "reference": ChartReference | null;
-        /**
-          * Reference lines to draw across the chart, each with a value and a label.
-          * @default []
-         */
-        "references": ChartReference[];
-        /**
-          * The series to draw, each with its name and values.
-          * @default []
-         */
-        "series": LineSeries[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary": string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
     }
     /**
      * A box that keeps its shape at every width, whatever is in it: a map, a frame from another site, a video, or a picture. The page does not move when the
@@ -519,106 +444,6 @@ export namespace Components {
         "tone": BadgeTone;
     }
     /**
-     * A chart that compares values across categories as bars. `data` is [{ label, value }]. With `series`, [{ key, label, color }], a row is
-     * [{ label, values: { [key]: number } }], and its bars are side by side, or in one stack with `stacked`. A label that is a day, such as 2026-10-01, is written
-     * as a date.
-     * @fires cf-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value, values }.
-     */
-    interface CfBarChart {
-        /**
-          * Notes to place on the chart, each at a category, and at one of its series.
-          * @default []
-         */
-        "annotations": CategoryNote[];
-        /**
-          * The name of the category column in the table of the data. Without it, the text `category` of the language of the page, or `date` when the labels are days.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The color of the bars of a chart without series, from 1 to 8.
-          * @default 1
-         */
-        "color": number;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data": ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable": boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * Which values show at the bars: auto (all where they fit, or the highest), all, or none.
-          * @default 'auto'
-         */
-        "labels": 'auto' | 'all' | 'none';
-        /**
-          * Whether the bars stand (vertical) or lie, with the names of the categories at the left (horizontal).
-          * @default 'vertical'
-         */
-        "orientation": 'vertical' | 'horizontal';
-        /**
-          * Reference lines to draw across the chart, each with a value and a label.
-          * @default []
-         */
-        "references": ChartReference[];
-        /**
-          * The series to draw, each with its key in the values of a row, its name and its color. Without series, each row has one value.
-          * @default []
-         */
-        "series": BarSeries[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * The order of the categories: none (the order of the data) or value (the largest first).
-          * @default 'none'
-         */
-        "sort": 'none' | 'value';
-        /**
-          * Puts the series of a category in one bar, one on the other, and shows their total.
-          * @default false
-         */
-        "stacked": boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary": string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
-        /**
-          * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
-         */
-        "valueLabel"?: string;
-    }
-    /**
      * A block quote sets a passage from another source apart from the text around it. The quote is the content between
      * the tags. The name, the detail, and the source label are attributes. A quote with no `name` has no attribution.
      */
@@ -683,17 +508,16 @@ export namespace Components {
         "href": string;
     }
     /**
-     * A chart that plots each item by two numbers and sizes it by a third. `data` is [{ id, label, x, y, size, group }].
+     * A chart that plots each item by two numbers and sizes it by a third. `data` is [{ label, x, y, size, series }].
      * The area of a bubble is proportional to `size`, so a bubble with 4 times the value has 4 times the area and twice the
      * radius. Bubbles of at most 3 groups take the colors of the scatter plot. All other properties are the scatter plot's.
-     * @fires cf-point-focus - When a bubble becomes the active reading, by pointer or keyboard. detail: { index, id, label, group, x, y, size }.
      */
     interface CfBubbleChart {
         /**
-          * Notes to place on the chart, each at a data point.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "annotations": ScatterNote[];
+        "annotations": ChartNote[];
         /**
           * The data to draw, as a list of rows.
           * @default []
@@ -718,20 +542,30 @@ export namespace Components {
          */
         "groupLabel"?: string;
         /**
-          * The groups of marks, each with a key, a label, and a categorical color. At most 3 are drawn apart.
-          * @default []
-         */
-        "groups": ScatterGroupInput[];
-        /**
           * The keys of the groups that are switched off.
           * @default []
          */
         "hidden": string[];
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
         /**
           * Lets the reader show and hide groups through the legend.
           * @default false
@@ -747,10 +581,19 @@ export namespace Components {
          */
         "nameLabel"?: string;
         /**
-          * Reference lines to draw across the chart, each with a value and a label.
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
-        "references": ScatterReference[];
+        "references": ChartReference[];
+        /**
+          * The groups of marks, each with a key, a label, and a categorical color. At most 3 are drawn apart.
+          * @default []
+         */
+        "series": ScatterGroupInput[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -812,10 +655,6 @@ export namespace Components {
      * A button starts an action. With `href` it renders a link that looks like a button. With `show="icon"` only its icon
      * shows, and its label is the accessible name and the text of a tooltip. With `toggle` it keeps an on and off state in
      * `pressed`. With `copyValue` or `copyFrom` it copies text to the clipboard and shows whether that worked.
-     * @fires click - Native click. Not fired while disabled or loading.
-     * @fires cf-toggle - When the user changes a toggle button. `detail.pressed` is the new state.
-     * @fires cf-copy - After the text reaches the clipboard. `detail.value` is the copied text.
-     * @fires cf-copy-error - When the copy fails. `detail.value` is the text that was not copied.
      */
     interface CfButton {
         /**
@@ -1003,8 +842,6 @@ export namespace Components {
      * `value` holds the chosen date in single mode. `start` and `end` hold the range when `range` is set. Dates are ISO
      * strings such as `2026-10-30`. The title of a month opens a choice of months and years, so a date many years away is a few clicks. `isDateDisabled` is a function that takes an ISO date and returns true when the date
      * cannot be chosen.
-     * @fires cf-select - When the user chooses a date. `detail.value` in single mode. `detail.start` and `detail.end` in
-     * range mode, where `end` is empty after the first click of a range.
      */
     interface CfCalendar {
         /**
@@ -1116,17 +953,16 @@ export namespace Components {
         "variant": CalloutVariant;
     }
     /**
-     * A chart that shows the first, highest, lowest, and last value of each period. `data` is [{ label, open, high, low, close }],
+     * A chart that shows the first, highest, lowest, and last value of each period. `data` is [{ label, values: { open, high, low, close } }],
      * oldest period first. A period that ended higher has a hollow body, and one that ended lower has a filled body. A period
      * without all four values has no candle and reads "No data".
-     * @fires cf-point-focus - When a candle becomes the active reading, by pointer or keyboard. detail: { index, label, open, high, low, close }.
      */
     interface CfCandlestickChart {
         /**
-          * Notes to place on the chart, each at a data point.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "annotations": CategoryNote[];
+        "annotations": ChartNote[];
         /**
           * The name of the column of periods in the table of the data. Without it, the text `period` of the language of the page: "Period" in English.
          */
@@ -1146,10 +982,25 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
         /**
           * The name of the highest value of a period. Without it, the text `high` of the language of the page: "High" in English.
          */
@@ -1167,6 +1018,15 @@ export namespace Components {
           * The name of the first value of a period. Without it, the text `openingPrice` of the language of the page: "Open" in English.
          */
         "openLabel"?: string;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -1261,7 +1121,6 @@ export namespace Components {
      * A responsive grid of summary or link cards with a count and an optional sort.
      * `cards` is an array of `{ id, title, description, href, eyebrow, meta, status }`, where `status` is `{ label, tone }`.
      * `sortOptions` is an array of `{ value, label, key, direction }`.
-     * @fires cf-sort - The user chose a sort option. `detail` is `{ value, key, direction }`.
      */
     interface CfCardCollection {
         /**
@@ -1306,7 +1165,6 @@ export namespace Components {
     /**
      * One row of items of equal width that scrolls sideways. The reader swipes or scrolls the row, or uses the two buttons, which
      * go to the items before and after the ones that show. It never moves on its own. The buttons are left out when every item fits.
-     * @fires cf-items-change - When other items show. `detail.first` and `detail.last` are the positions of the first and the last item that show whole, counted from 1.
      */
     interface CfCarousel {
         /**
@@ -1444,6 +1302,167 @@ export namespace Components {
         "row"?: number;
     }
     /**
+     * A chart of bars, lines and areas on one axis of values. `data` is [{ label, value }]. With `series`, [{ key, label, type, color }], a row is
+     * [{ label, values: { [key]: number } }], and each series is drawn as its `type` says: bar, line or area. A label that is a day, such as 2026-10-01, is written as a
+     * date. With `display="spark"` the chart is as high as a line of text and has no axes.
+     */
+    interface CfChart {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
+        /**
+          * The name of the category column in the table of the data. Without it, the text `category` of the language of the page, or `date` when the labels are days.
+         */
+        "categoryLabel"?: string;
+        /**
+          * The color of a chart without series, from 1 to 8, or sign: one color for bars above zero, another for those below, and a sign at each value.
+          * @default 1
+         */
+        "color": number | 'sign';
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data": ChartRow[];
+        /**
+          * With `display="spark"`: hides the chart from assistive technology, for one beside a number that says the same.
+          * @default false
+         */
+        "decorative": boolean;
+        /**
+          * The full chart, or spark: a small one for a line of text, a table cell or a card, with no axes, legend or table.
+          * @default 'full'
+         */
+        "display": 'full' | 'spark';
+        /**
+          * Draws every bar but the last in a quiet color.
+          * @default false
+         */
+        "emphasizeLast": boolean;
+        /**
+          * With `display="spark"`: a press on the small chart opens the full one in a dialog.
+          * @default false
+         */
+        "expandable": boolean;
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format": NumberFormat;
+        /**
+          * The level of the headings of the small charts, from 1 to 6, that fits the outline of the page.
+          * @default 3
+         */
+        "headingLevel": number;
+        /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Which values show at the bars: auto (all where they fit, or the highest), all, or none.
+          * @default 'auto'
+         */
+        "labels": 'auto' | 'all' | 'none';
+        /**
+          * One chart with all series, or a small chart for each: auto (small charts for more than 4 lines), single, or multiples.
+          * @default 'auto'
+         */
+        "layout": 'auto' | 'single' | 'multiples';
+        /**
+          * The highest value of the value axis.
+         */
+        "max"?: number;
+        /**
+          * The lowest value of the value axis. A chart with a bar or an area always holds zero.
+         */
+        "min"?: number;
+        /**
+          * The direction of the bars: vertical, or horizontal with the names of the categories at the left. A chart with a line or an area is always vertical.
+          * @default 'vertical'
+         */
+        "orientation": 'vertical' | 'horizontal';
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
+        /**
+          * The series to draw, each with its key in the values of a row, its name, its type (bar, line, or area) and its color (1 to 8, or a severity). One with `plan` is a dashed line. Without series, each row has one value.
+          * @default []
+         */
+        "series": ChartSeries[];
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": Size;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * The order of the categories: none (the order of the data) or value (the largest first).
+          * @default 'none'
+         */
+        "sort": 'none' | 'value';
+        /**
+          * Puts the bars of a category in one bar, one on the other, or the areas in bands, and shows their total.
+          * @default false
+         */
+        "stacked": boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * How a series is drawn that does not say it itself, and the values of a chart without series: bar, line, or area.
+          * @default 'bar'
+         */
+        "type": SeriesType;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit": string;
+        /**
+          * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
+         */
+        "valueLabel"?: string;
+    }
+    /**
      * The arrangement around one chart: its title, a one-sentence takeaway, a legend, the date of the data, and actions. It has no frame of its
      * own. Put it in a `cf-card`, on a slide, in a report, or on the page.
      */
@@ -1494,7 +1513,6 @@ export namespace Components {
     /**
      * One message of a `cf-chat`, with who wrote it, when, and whether it was sent. The user's own messages are at the end of the
      * line, and those of others at the start.
-     * @fires cf-retry - The user asks to send the message again, after `state` was failed.
      */
     interface CfChatMessage {
         /**
@@ -1676,7 +1694,6 @@ export namespace Components {
      * `role="listbox"` with one tab stop, and the arrow keys move around the dial.
      * `value` holds the time as hh:mm in 24 hours, such as `14:30`. It stays empty until both the hour and the minute are
      * chosen.
-     * @fires cf-select - When the user chooses a time. `detail.value` is the time as hh:mm in 24 hours.
      */
     interface CfClockFace {
         /**
@@ -1850,7 +1867,6 @@ export namespace Components {
      * A button that opens a list of checkboxes that show and hide the columns of a data table. It does not change the
      * table: the page passes the visible columns to the table's `columns`.
      * `columns` is an array of `{ key, label, locked }`. `hidden` is the array of hidden column keys.
-     * @fires cf-columns-change - A column was shown or hidden. `detail.hidden` lists the hidden keys and `detail.visible` lists the shown keys, in table order.
      */
     interface CfColumnChooser {
         /**
@@ -1892,9 +1908,6 @@ export namespace Components {
      * A button with other ways to do the same action in a menu, such as Save with Save as draft, or Export with a list of file
      * formats. The main part acts at once and the arrow beside it opens the menu. With `menuOnly` the whole button opens the menu.
      * Each entry of `items` is an entry of the dropdown menu: `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`.
-     * @fires click - Native click on the main part. Not fired while disabled or loading, or with `menuOnly`. Clicks on the arrow and in the menu do not
-     * reach the host.
-     * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
      */
     interface CfComboButton {
         /**
@@ -1956,72 +1969,6 @@ export namespace Components {
         "variant": MenuButtonVariant;
     }
     /**
-     * A chart that shows bars and lines on one value scale, such as monthly spend as bars and the budget as a line. It has
-     * one value axis and never a second one. `series` is [{ key, label, type: 'bar' | 'line', slot }]. `data` is
-     * [{ label, values: { [key]: number } }].
-     * @fires cf-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
-     */
-    interface CfComboChart {
-        /**
-          * Notes to place on the chart, each at a data point.
-          * @default []
-         */
-        "annotations": CategoryNote[];
-        /**
-          * The name of the category column in the table of the data. Without it, the text `period` of the language of the page: "Period" in English.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data": ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable": boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The series to draw, each with its name and values.
-          * @default []
-         */
-        "series": BarLineSeries[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary": string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
-    }
-    /**
      * An editable combobox with a list of suggestions. The user types, the list narrows to the matching options, and the
      * user chooses one. The control submits the value of the chosen option. Follows the Editable Combobox With List
      * Autocomplete pattern of the WAI-ARIA Authoring Practices.
@@ -2037,7 +1984,6 @@ export namespace Components {
      * suggestions: Enter sends the typed text, and an arrow key goes into the suggestions.
      * @fires input - When the chosen option changes.
      * @fires change - When the user chooses an option, or clears the field.
-     * @fires cf-filter-error - When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
      */
     interface CfCombobox {
         /**
@@ -2176,9 +2122,6 @@ export namespace Components {
     /**
      * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true
      * or false.
-     * @fires cf-confirm - When the user presses the confirm button.
-     * @fires cf-cancel - When the user cancels with the cancel button, Escape, the close button, or the backdrop.
-     * @fires cf-close - When the dialog has closed. Comes from the modal dialog inside.
      */
     interface CfConfirmationDialog {
         /**
@@ -2287,8 +2230,6 @@ export namespace Components {
      * submenu. Mark the rows or items that open the menu with a `data-context` attribute: its value comes back in `detail.context`.
      * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
      * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
-     * @fires cf-context-open - Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target.
-     * @fires cf-select - The user chose an item. `detail.value` is the item's value and `detail.context` is the context.
      */
     interface CfContextMenu {
         /**
@@ -2311,9 +2252,6 @@ export namespace Components {
      * `columns` is an array of `{ key, label, sortable, align: 'start' | 'end', numeric, width, render }`. `render` is an
      * optional function `(value, row) => markup` for status pills, links, and badges. `rows` is an array of
      * objects, each with a unique `id`.
-     * @fires cf-sort - The user changed the sort. `detail.key` is the column key and `detail.direction` is `ascending`, `descending`, or `none`. With `server-side`, the consumer replaces `rows`.
-     * @fires cf-selection-change - The selection changed. `detail.ids` lists the selected row ids.
-     * @fires cf-row-toggle - The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
      */
     interface CfDataTable {
         /**
@@ -2322,7 +2260,7 @@ export namespace Components {
          */
         "caption": string;
         /**
-          * Clears the selection, fires `cf-selection-change`, and moves focus to the select all checkbox.
+          * Clears the selection, fires `cf-change`, and moves focus to the select all checkbox.
          */
         "clearSelection": () => Promise<void>;
         /**
@@ -2741,7 +2679,6 @@ export namespace Components {
     /**
      * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
      * animation.
-     * @fires toggle - It opened or closed. `detail.open` is the new state.
      */
     interface CfDetails {
         /**
@@ -2755,7 +2692,7 @@ export namespace Components {
          */
         "name": string;
         /**
-          * Whether the content is shown. It fires `toggle` when it opens or closes.
+          * Whether the content is shown.
           * @default false
          */
         "open": boolean;
@@ -2876,78 +2813,6 @@ export namespace Components {
         "statusText": string;
     }
     /**
-     * A chart that compares a change across categories as horizontal bars that run right (increase) or left (decrease) from
-     * a zero line. `data` is [{ label, value }].
-     * @fires cf-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
-     */
-    interface CfDivergingBarChart {
-        /**
-          * The name of the category column in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data": ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'percent'
-         */
-        "format": NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable": boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The name of the bars below zero. Without it, the text `decrease` of the language of the page: "Decrease" in English.
-         */
-        "negativeLabel"?: string;
-        /**
-          * The name of the bars above zero. Without it, the text `increase` of the language of the page: "Increase" in English.
-         */
-        "positiveLabel"?: string;
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * The order of the bars: value (largest increase first) or none (the order of the data).
-          * @default 'value'
-         */
-        "sort": 'value' | 'none';
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary": string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
-        /**
-          * The name of the value column in the table of the data. Without it, the text `change` of the language of the page: "Change" in English.
-         */
-        "valueLabel"?: string;
-    }
-    /**
      * A document canvas shows the content between its tags as a document on paper. It splits the content into sheets by itself,
      * repeats the running header and footer on each, and counts the pages. When the content changes, it splits it again. Printed,
      * each sheet is one page.
@@ -2955,7 +2820,6 @@ export namespace Components {
      * sheet goes on on the next one, between two rows or items, and a table shows its header row again there. A heading stays with the
      * block after it. The CSS
      * properties `break-before: page` and `break-after: page` on a block start a sheet, and `page-break-rule` has classes for them.
-     * @fires cf-pages-change - The document has another number of pages. detail: { pages }.
      */
     interface CfDocumentCanvas {
         /**
@@ -3002,8 +2866,6 @@ export namespace Components {
     /**
      * A side panel that slides in from the start or end edge and blocks the page until it closes. It uses the native
      * dialog element and `showModal()`.
-     * @fires cf-open - When the drawer has opened and focus has moved inside.
-     * @fires cf-close - When the drawer has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
      */
     interface CfDrawer {
         /**
@@ -3046,13 +2908,10 @@ export namespace Components {
      * opens that level: the drill-down shows its block, adds the level left to the breadcrumb, and moves the focus to the new
      * title. The breadcrumb and the browser Back button return to a level, with its filter and its scroll position.
      * A block with `data-filter`, the value of a filter, is shown only while that filter is chosen. A level without a block is
-     * one that the page loads later: on `cf-drill-open` the page adds its block, or changes the content that is in no block,
+     * one that the page loads later: on `cf-open` the page adds its block, or changes the content that is in no block,
      * which every level shows.
      * `trail` is the levels above the current one, [{ id, title }]. `filters` is [{ value, label, text }]: the choices of the
      * filter that every level carries. `text` is the words in the context line and defaults to the label.
-     * @fires cf-drill-open - A link in the figures opened a level. detail: { level, title, trail, filter }.
-     * @fires cf-drill-back - The user returned to a level above. detail: { level, title, trail, filter }.
-     * @fires cf-filter-change - The user changed the filter. detail: { filter }. The change applies to this level and below.
      */
     interface CfDrillDown {
         /**
@@ -3116,8 +2975,6 @@ export namespace Components {
      * What opens the menu can be anything: an element with `slot="trigger"` takes the place of the label, the icon and the chevron inside the button, such as an
      * avatar and a name. `variant="plain"` then takes the frame, the fill and the padding of a button away, so the element is all that shows. An element with
      * `slot="header"` shows above the items, such as the name and the account of the person who is signed in.
-     * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has
-     * no value.
      */
     interface CfDropdownMenu {
         /**
@@ -3165,57 +3022,10 @@ export namespace Components {
         "variant": MenuButtonVariant | 'plain';
     }
     /**
-     * A chart drawn with Apache ECharts for large zoomable data, flows (Sankey), calendar heatmaps, and graphs. The
-     * engineer sets `option`, the ECharts option object, and never sets color or font. Series take the 8 categorical
-     * chart colors in their fixed order, starting at `color-start`. Colors, fonts, and sizes come from the design tokens
-     * and are applied again, on the same chart, when the page theme changes. A new `option` or `color-start` is drawn on the
-     * same chart too. `table` is `{ columns: string[], rows: (string | number)[][] }` and fills the data table under the chart. To change the data, set a new `table`: the data table is built again only when
-     * `table` or `heading` is a new value, so a table that is edited in place is not drawn again.
-     */
-    interface CfEchart {
-        /**
-          * The categorical color the series start at, from 1 to 8.
-          * @default 1
-         */
-        "colorStart": number;
-        /**
-          * One sentence that says what the chart shows. It is part of the accessible name.
-          * @default ''
-         */
-        "description": string;
-        /**
-          * The heading of the chart. It names the chart and the data table.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "height": Size;
-        /**
-          * Leaves out the heading. It stays in the accessible name.
-          * @default false
-         */
-        "hideHeading": boolean;
-        /**
-          * The chart to draw, as an ECharts option. The element sets the colors and the fonts.
-          * @default null
-         */
-        "option": OptionObject | null;
-        /**
-          * The table of the data under the chart: its columns and its rows.
-          * @default null
-         */
-        "table": EchartTable | null;
-    }
-    /**
      * Says why a list, a region or a page has nothing to show, and what to do next. The title is `heading`, the text is the content between the tags, and the
      * buttons go in the `actions` slot.
      * With `kind="no-results"` it writes the title, the text, up to 3 suggestions and the Clear button itself, from `noun`, `query` and `filters`. With
      * `kind="error"` it draws the Try again button, a link to the status of the service, and a line with a reference code, and a screen reader hears it at once.
-     * @fires clear - The user pressed Clear search or Clear filters. The page resets the search and the filters.
-     * @fires retry - The user pressed Try again. The page repeats the request and sets `retrying` while it runs.
      */
     interface CfEmptyState {
         /**
@@ -3437,12 +3247,10 @@ export namespace Components {
      * filtered now as tags that can be removed, with a "Clear all" button and the number of results, and it moves the fields into a drawer when there is
      * little room.
      * With `table`, the bar also filters a `cf-data-table` by itself and counts its rows: the `name` of each field is the key of a column, and the search
-     * looks in all columns. Without `table`, the page decides which records match: it listens to `cf-filters-change` and sets `count` and `total`.
+     * looks in all columns. Without `table`, the page decides which records match: it listens to `cf-change` and sets `count` and `total`.
      * The controls are `cf-select`, `cf-combobox`, `cf-multiselect`, `cf-text-input`, or a native control. A filter is
      * active when its value is not empty. A `cf-multiselect` makes one tag for each chosen value. The bar listens to the
      * `input` and `change` events of the controls.
-     * @fires cf-filters-change - When a control changes, or the user removes a tag or chooses Clear all. `detail.filters`
-     * lists the active filters as `{ name, label, value, text, search }`.
      */
     interface CfFilterBar {
         /**
@@ -3564,7 +3372,8 @@ export namespace Components {
      * `disabled` work for.
      * A field is checked when the person leaves it after a change, and on every key while it shows an error. Sending the form checks all of them, lists the
      * problems at the top, and moves the focus there. A field that is hidden or blocked is not checked and not sent.
-     * @fires cf-form-invalid - When the form was sent and has problems. Detail: `{ errors }`, the messages by field name.
+     * Events from inside the form end at it. What is around the form hears only what the form itself says.
+     * @stopsEvents 
      */
     interface CfForm {
         /**
@@ -3646,9 +3455,13 @@ export namespace Components {
      * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
      * [{ label, value }], first stage first. Each stage also shows its share of the first stage. A stage without a value has no bar and
      * reads "No data".
-     * @fires cf-point-focus - When a stage becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
      */
     interface CfFunnelChart {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
         /**
           * The name of the column of stages in the table of the data. Without it, the text `stage` of the language of the page: "Stage" in English.
          */
@@ -3669,15 +3482,39 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
         /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
+        /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label": string;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -3708,21 +3545,25 @@ export namespace Components {
         "valueLabel"?: string;
     }
     /**
-     * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `tasks` is
-     * [{ id, label, phase, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
-     * start. `phases` is [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
+     * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `data` is
+     * [{ id, label, series, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
+     * start. `series` names the phases: [{ key, label, color }], and each phase takes the chart color of its position or its own `color`, from 1 to 8.
      * A wide container shows a task list column beside the bars; a narrow one shows each task name above its bar.
      * With `layout="lanes"` it is a roadmap: each phase that has a `key` is a lane, the columns are quarters or months (`period`), and a task
      * is a bar with its name inside, from the period of its start to the period of its end. Bars that do not overlap share a row of their
      * lane. Each bar shows the `status` of its task (`planned`, `in-progress` or `done`) as a shape, the bar style, and a word.
-     * @fires cf-point-focus - When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }.
      */
     interface CfGanttChart {
         /**
-          * The data to draw, as a list of rows.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "data": ChartRow[];
+        "annotations": ChartNote[];
+        /**
+          * The tasks to show, as a list.
+          * @default []
+         */
+        "data": GanttTask[];
         /**
           * Draws the connectors between a task and the tasks it depends on.
           * @default true
@@ -3748,10 +3589,25 @@ export namespace Components {
          */
         "from": string;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -3763,15 +3619,24 @@ export namespace Components {
          */
         "layout": 'rows' | 'lanes';
         /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
           * The columns of the lanes layout: quarters or months.
           * @default 'quarter'
          */
         "period": GanttPeriod;
         /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
+        /**
           * The groups of tasks, each with a key, a label, and a categorical color.
           * @default []
          */
-        "phases": GanttPhase[];
+        "series": GanttPhase[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -3792,11 +3657,6 @@ export namespace Components {
          */
         "summary": string;
         /**
-          * The tasks to show, as a list.
-          * @default []
-         */
-        "tasks": GanttTask[];
-        /**
           * A date in the last period that the lanes layout shows, as YYYY-MM-DD. The default is the latest end.
           * @default ''
          */
@@ -3816,9 +3676,13 @@ export namespace Components {
      * A semicircular dial that shows one value against ranges. `value` is the number, `min` and `max` set the ends of the
      * dial, and `bands` is [{ from, to, label, tone }] where `tone` is good, caution, bad, or neutral. The bands should cover
      * the whole range from `min` to `max`.
-     * @fires cf-point-focus - When the value or a band becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
      */
     interface CfGauge {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
         /**
           * The named ranges of the dial, each with a start, an end, a label, and a tone.
           * @default []
@@ -3835,10 +3699,25 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -3854,6 +3733,15 @@ export namespace Components {
           * @default 0
          */
         "min": number;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -3885,18 +3773,17 @@ export namespace Components {
         "value": number;
     }
     /**
-     * A grid whose cells are tinted by value, such as spend for each account in each month. `rows` and `columns` are
-     * [{ key, label, short }]. `data` is [{ row, column, value }] by key; a pair with no item is an empty cell. The color
-     * comes from a 9-step sequential scale (`scale`: blue, the scale of the info color, or red). The value shows in a cell when it fits, in the
+     * A grid whose cells are tinted by value, such as spend for each account in each month. `data` is
+     * [{ label, values }]: one item for each row, with its values by column. `series` names the columns: [{ key, label, short }]. A missing value is an empty cell. The color
+     * comes from a 9-step sequential scale (`scale`: the scale of the palette, or shades of the error color). The value shows in a cell when it fits, in the
      * tooltip, in the keyboard reading, and in the data table.
-     * @fires cf-point-focus - When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, value }.
      */
     interface CfHeatmap {
         /**
-          * The columns to show, as a list of { key, label, short }.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "columns": HeatLine[];
+        "annotations": ChartNote[];
         /**
           * The data to draw, as a list of rows.
           * @default []
@@ -3917,10 +3804,25 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -3935,19 +3837,28 @@ export namespace Components {
          */
         "min"?: number;
         /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
+        /**
           * The name of the row column in the table of the data. Without it, the text `row` of the language of the page: "Row" in English.
          */
         "rowLabel"?: string;
         /**
-          * The rows to show, as a list of { key, label, short }.
+          * The color of the amounts: that of the palette, or the color of errors for things that are bad, such as faults.
+          * @default 'default'
+         */
+        "scale": 'default' | 'error';
+        /**
+          * The columns to show, as a list of { key, label, short }.
           * @default []
          */
-        "rows": HeatLine[];
-        /**
-          * The color scale: blue, the scale of the info color, or red.
-          * @default 'blue'
-         */
-        "scale": 'blue' | InfoScale | 'red';
+        "series": HeatLine[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -3978,94 +3889,9 @@ export namespace Components {
         "valueLabel"?: string;
     }
     /**
-     * A chart that shows how many values fall into each range. `data` is an array of numbers. The chart picks clean bin
-     * edges, or uses `bin-width` or `bin-count`. `format` and `unit` describe the measured values, and the vertical axis
-     * counts them.
-     * @fires cf-point-focus - When a bin becomes the active reading, by pointer or keyboard. detail: { index, from, to, count }.
-     */
-    interface CfHistogram {
-        /**
-          * The number of bins. 0 lets the chart choose.
-          * @default 0
-         */
-        "binCount": number;
-        /**
-          * The width of a bin, in the unit of the data. 0 lets the chart choose.
-          * @default 0
-         */
-        "binWidth": number;
-        /**
-          * The categorical color of the bars, from 1 to 8.
-          * @default 1
-         */
-        "color": number;
-        /**
-          * The name of the count column in the table of the data. Without it, the text `count` of the language of the page: "Count" in English.
-         */
-        "countLabel"?: string;
-        /**
-          * The numbers to count, in any order.
-          * @default []
-         */
-        "data": number[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable": boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The highest value, the end of the last bin. Left out, the highest value of the data.
-         */
-        "max"?: number;
-        /**
-          * The lowest value, the start of the first bin. Left out, the lowest value of the data.
-         */
-        "min"?: number;
-        /**
-          * The name of the range column in the table of the data. Without it, the text `range` of the language of the page: "Range" in English.
-         */
-        "rangeLabel"?: string;
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary": string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
-    }
-    /**
      * A card with a preview of what a link leads to. It opens when a mouse rests on the link or the keyboard focus reaches
      * it, and stays open while the pointer or the focus is on the link or the card. Escape closes it. A touch does not open
      * it: the touch follows the link. Everything in the card is therefore also on the page that the link leads to.
-     * @fires cf-open - When the card has opened. A page can load the preview then.
-     * @fires cf-close - When the card has closed.
      */
     interface CfHoverCard {
         /**
@@ -4122,7 +3948,6 @@ export namespace Components {
     /**
      * A set of small pictures in a grid. A press on one opens it in a lightbox, where the buttons, the arrow keys and a swipe go to the picture before and after
      * it, and where it can be made larger.
-     * @fires cf-picture-change - When another picture is shown large, and when the lightbox closes. `detail.current` is the position of the picture, counted from 1, or 0 when none is shown.
      */
     interface CfImageGallery {
         /**
@@ -4155,7 +3980,6 @@ export namespace Components {
      * A list titled "On this page" that links to the sections of the page and marks the section in view.
      * `items` is an array of `{ id, label, level }`. `id` is the id of the section heading. `level` is 2 (default) or 3.
      * With `sticky`, the list stays at the top of its column. Put it in a column as tall as the content.
-     * @fires cf-section-change - The section in view changed. `detail.id` is the id of the section, or empty before the first one.
      */
     interface CfInPageNavigation {
         /**
@@ -4188,8 +4012,6 @@ export namespace Components {
      * are attributes. The control that changes the value is the content of the `editor` slot. The element opens and closes
      * the editor, saves on Enter, cancels on Escape, and moves focus. The page applies the rule of the field: it listens
      * for `cf-save`, then sets `error`, `saving`, `value`, and `editing`.
-     * @fires cf-save - The user chose Save or pressed Enter in the editor. `detail.value` is the text in the editor.
-     * @fires cf-cancel - The user chose Cancel or pressed Escape. The element has closed the editor and restored the text.
      */
     interface CfInlineEdit {
         /**
@@ -4333,14 +4155,13 @@ export namespace Components {
     }
     /**
      * A legend says what the marks of a chart or a diagram mean: a mark and its label. The entries are a property, tags between the tags of
-     * the legend, or both. `items` is [{ label, value, slot, color, shape, icon, section, key }]. `slot` is the chart color from 1 to 8, or a
-     * severity level (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of
-     * its position. `color` is a palette color name, for a category that is not a chart series. A `cf-legend-item` tag takes the same
+     * the legend, or both. `items` is [{ label, value, color, shape, icon, section, key }]. `color` is a chart color from 1 to 8, a severity level
+     * (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`), or the name of a palette color, for a category that is not
+     * a chart series. An entry without a `color` takes the chart color of its position. A `cf-legend-item` tag takes the same
      * settings.
      * A mark is a swatch of a color in a shape, an icon, or the symbol of a diagram: a node, a connector, a group or a step (`symbol`).
      * Entries with the same `section` stand together under that title. With `interactive`, each entry is a button that switches its series
      * off and on: `hidden` holds the keys that are off, and a series keeps its color while it is hidden.
-     * @fires cf-series-toggle - When an entry is switched or Show all is chosen. detail: { key, visible, hidden }.
      */
     interface CfLegend {
         /**
@@ -4382,6 +4203,10 @@ export namespace Components {
           * @default 1
          */
         "minVisible": number;
+        /**
+          * The set of colors of the marks: the one of the chart that the legend explains. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * The shape of the swatches: square, line, or dot. An entry with a shape of its own keeps it.
           * @default 'square'
@@ -4460,7 +4285,6 @@ export namespace Components {
     /**
      * A lightbox opens anything of a page large over it: a picture, a video, a map, a chart. Each element between its tags is one item, and none of them shows
      * until the lightbox opens. With more than one item, buttons, the arrow keys and a swipe go to the one before and after. A picture can be made larger.
-     * @fires cf-item-change - When another item shows, and when the lightbox closes. `detail.current` is the position of the item, counted from 1, or 0 when it is closed.
      */
     interface CfLightbox {
         /**
@@ -4486,109 +4310,6 @@ export namespace Components {
           * @default ''
          */
         "trigger": string;
-    }
-    /**
-     * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
-     * [{ date: '2026-10-01', values: { [key]: number } }], in date order. A series takes the categorical color of its
-     * position in `series`, or of its `slot` (1 to 8) when it has one, so a series keeps its color when others are removed.
-     * A series with `plan: true` is a plan, a target or a forecast: its line is dashed, in a neutral color, with no label at its end.
-     * `references` is [{ value, label, variant }] and draws a reference line for each; `reference` is one of them. `annotations`
-     * is [{ date, series, text }] and labels the point of a series at a date. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
-     * With more than 4 series, or with `layout` set to `multiples`, each series gets a small chart of its own, with its name as a heading, and all of them share one scale.
-     * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-     */
-    interface CfLineChart {
-        /**
-          * Notes to place on the chart, each at a data point.
-          * @default []
-         */
-        "annotations": DateNote[];
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data": ChartRow[];
-        /**
-          * The name of the date column in the table of the data. Without it, the text `date` of the language of the page: "Date" in English.
-         */
-        "dateLabel"?: string;
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * The level of the headings of the small charts, from 1 to 6, that fits the outline of the page.
-          * @default 3
-         */
-        "headingLevel": number;
-        /**
-          * Leaves out the legend.
-          * @default false
-         */
-        "hideLegend": boolean;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable": boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * One chart with all series, or a small chart for each: auto (one chart for up to 4 series), single, or multiples.
-          * @default 'auto'
-         */
-        "layout": 'auto' | 'single' | 'multiples';
-        /**
-          * The highest value of the value axis.
-         */
-        "max"?: number;
-        /**
-          * The lowest value of the value axis.
-         */
-        "min"?: number;
-        /**
-          * One reference line, with a value and a label, such as a budget limit.
-          * @default null
-         */
-        "reference": ChartReference | null;
-        /**
-          * Reference lines to draw across the chart, each with a value and a label.
-          * @default []
-         */
-        "references": ChartReference[];
-        /**
-          * The series to draw, each with its name and values.
-          * @default []
-         */
-        "series": LineSeries[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary": string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
     }
     /**
      * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
@@ -4679,8 +4400,6 @@ export namespace Components {
      * `cf-list-and-detail-item` tags between the tags. The detail of the selected record is the content of the default slot,
      * the status next to its title is the `status` slot, and its actions are the `actions` slot. The consumer puts in the
      * detail of the record that `selected` names, and changes it when `cf-select` fires.
-     * @fires cf-select - The reader chose a record, with the pointer or the keyboard. The detail holds `value`.
-     * @fires cf-view-change - The view changed below the wide range. The detail holds `view`, `list` or `detail`.
      */
     interface CfListAndDetail {
         /**
@@ -4757,7 +4476,6 @@ export namespace Components {
     /**
      * Announces short messages to screen readers through two visually hidden live regions. Place one on the page, near the
      * end of the body, or call the `announce` function of `live-region-announcer.helpers` and the first call places it.
-     * @fires cf-announce - When a message is written to a region. `detail.message` and `detail.politeness`.
      */
     interface CfLiveRegionAnnouncer {
         /**
@@ -4823,9 +4541,13 @@ export namespace Components {
      * in each project. `rows` and `columns` are [{ key, label }]. `data` is [{ row, column, status, note }] by key.
      * `statuses` is [{ key, label, short, tone, shape }]; the default is Implemented, Partly implemented, Not implemented,
      * and Not applicable. Each status has a color and its own shape, and the cell shows its name when the column is wide enough.
-     * @fires cf-point-focus - When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, status, note }.
      */
     interface CfMatrixGrid {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
         /**
           * The columns to show, as a list of { key, label }.
           * @default []
@@ -4851,15 +4573,39 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
         /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
+        /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label": string;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The name of the row column in the table of the data. Without it, the text `row` of the language of the page: "Row" in English.
          */
@@ -4904,10 +4650,6 @@ export namespace Components {
      * it shows. Nothing plays before the reader asks for it, and only one player of a page plays at a time.
      * With the focus in the player, Space or K plays and pauses, Left and Right go 5 seconds, J and L 10 seconds, Up and Down change the volume, M turns the
      * sound off, C shows captions, F fills the screen, and 0 to 9 go to a tenth of the length.
-     * @fires cf-play - When it plays. `detail.current` is the position in the playlist, counted from 1.
-     * @fires cf-pause - When it pauses.
-     * @fires cf-end - When it has played to its end.
-     * @fires cf-item-change - When another item of the playlist is chosen, by the reader or because the one before it ended.
      */
     interface CfMediaPlayer {
         /**
@@ -5035,7 +4777,6 @@ export namespace Components {
      * items }`. An item with `items` opens a submenu. `divider: true` draws a line above the item.
      * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
      * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
-     * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
      */
     interface CfMenubar {
         /**
@@ -5066,60 +4807,7 @@ export namespace Components {
         "period": string;
     }
     /**
-     * A tiny bar series with no axes, for a table cell or a tile. Its size comes from its container: the height is 1.5em of
-     * the text around it, and the width is 6em unless the container sets it. `data` is an array of numbers or of
-     * { label, value }.
-     */
-    interface CfMiniBars {
-        /**
-          * The categorical color of the bars, from 1 to 8.
-          * @default 1
-         */
-        "color": number;
-        /**
-          * The data to draw: a list of numbers, or of { label, value }.
-          * @default []
-         */
-        "data": MiniBarInput[];
-        /**
-          * Hides the drawing from assistive technology, for bars that sit beside a number that says the same.
-          * @default false
-         */
-        "decorative": boolean;
-        /**
-          * Draws every bar but the last one in a muted color.
-          * @default false
-         */
-        "emphasizeLast": boolean;
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
-    }
-    /**
      * A window that blocks the page until the user responds. It uses the native dialog element and `showModal()`.
-     * @fires cf-open - When the dialog has opened and focus has moved inside.
-     * @fires cf-close - When the dialog has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
      */
     interface CfModalDialog {
         /**
@@ -5388,11 +5076,6 @@ export namespace Components {
      * or on a first visit with a dismissal that the consumer stores. Each step is
      * `{ target, heading, body, placement }`. `target` is a CSS selector or an element and is optional: a step without a
      * target is centered. `placement` is `bottom` (default), `top`, `start`, or `end`.
-     * @fires cf-step-change - When a step is shown. `detail` has `index`, `previousIndex` (-1 for the first step), `count`,
-     * and `step`.
-     * @fires cf-complete - When the user chooses Done on the last step.
-     * @fires cf-skip - When the user ends the tour early. `detail.reason` is `button` or `escape`, and `detail.index` is the
-     * step shown.
      */
     interface CfOnboardingTour {
         /**
@@ -5444,7 +5127,6 @@ export namespace Components {
      * message, a whole code can be pasted, and a screen reader reads one field. Spaces, hyphens, and characters the code cannot have are taken out.
      * @fires input - Native input event, on each change to the code.
      * @fires change - When the user commits a change.
-     * @fires cf-complete - When the last character of the code is filled in. `detail.value` is the code.
      */
     interface CfOneTimeCodeInput {
         /**
@@ -5532,10 +5214,7 @@ export namespace Components {
     }
     /**
      * Controls that move between pages of a long list. With `href-template` the controls are links. Without it they are
-     * buttons, and the component fires `cf-page-change`.
-     * @fires cf-page-change - When the user selects a page in button mode. `detail.page` is the new page, starting at 1.
-     * @fires cf-page-size-change - When the user picks a page size. `detail.pageSize` is the new size and `detail.page`
-     * is the page that keeps the first visible item in view.
+     * buttons, and the component fires `cf-change`.
      */
     interface CfPagination {
         /**
@@ -5683,9 +5362,13 @@ export namespace Components {
     /**
      * A chart that shows the parts of a whole as wedges of a circle, or with `donut` as a ring with the total in the middle. A legend lists the name, the value and
      * the share of each part. A circle prints the share on each wedge that has room and holds at most 5 parts; a ring holds 6. The smallest of more parts become "Other".
-     * @fires cf-point-focus - When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
      */
     interface CfPieChart {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
         /**
           * The name of the category column in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.
          */
@@ -5710,15 +5393,39 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
         /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
+        /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label": string;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -5773,9 +5480,6 @@ export namespace Components {
     /**
      * A floating panel anchored to a trigger. It holds interactive content, does not trap focus, and closes on Escape, on
      * a click outside, and when focus leaves. Follows the Dialog (Non-Modal) pattern of the WAI-ARIA Authoring Practices.
-     * @fires cf-open - When the popover has opened and focus has moved inside.
-     * @fires cf-close - When the popover has closed. `detail.reason` is `escape`, `close-button`, `outside`, `focus-out`,
-     * `trigger`, or `method`.
      */
     interface CfPopover {
         /**
@@ -5853,7 +5557,6 @@ export namespace Components {
      * It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices. With `overflow="more"` the entries
      * that do not fit in the row move into a group of their own at its end. With `collapsible` the list below the wide range
      * waits behind a menu button: Escape, a press outside, focus that leaves, and a chosen link close it again.
-     * @fires cf-toggle - When the list behind the menu button opens or closes. The detail holds `open`.
      */
     interface CfPrimaryNavigation {
         /**
@@ -5986,9 +5689,13 @@ export namespace Components {
      * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
      * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
      * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
-     * @fires cf-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
      */
     interface CfProgressChart {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
         /**
           * The name of the category column in the table of the data. Without it, the text `measure` of the language of the page: "Measure" in English.
          */
@@ -6009,10 +5716,25 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -6023,6 +5745,15 @@ export namespace Components {
           * @default 0
          */
         "max": number;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -6055,9 +5786,13 @@ export namespace Components {
     /**
      * One bar split into parts that add up to a whole. The thin form sits beside figures and prints no text. The tall form
      * prints the share of each part that has room for it. More than 6 parts fold the smallest into "Other".
-     * @fires cf-point-focus - When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
      */
     interface CfProportionBar {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
         /**
           * The name of the category column in the table of the data. Without it, the text `part` of the language of the page: "Part" in English.
          */
@@ -6083,6 +5818,11 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
           * Leaves out the legend.
           * @default false
          */
@@ -6093,10 +5833,24 @@ export namespace Components {
          */
         "hideTable": boolean;
         /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
+        /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label": string;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -6151,9 +5905,13 @@ export namespace Components {
     /**
      * A chart that shows the levels of an order as a pyramid, with the top level first. The area of each level follows its value. `data` is
      * [{ label, value }]. A level without a value has no shape and reads "No data".
-     * @fires cf-point-focus - When a level becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
      */
     interface CfPyramidChart {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
         /**
           * The name of the column of levels in the table of the data. Without it, the text `level` of the language of the page: "Level" in English.
          */
@@ -6174,15 +5932,39 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
         /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
+        /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label": string;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -6217,9 +5999,13 @@ export namespace Components {
      * `series` is [{ key, label }]. `data` is [{ label, values: { [key]: number } }], one row for each axis. `max` sets the
      * outer ring (default: the next clean number above the highest value). A chart with more than 6 axes or 2 series draws
      * a note that names the better form; its data table still lists every value.
-     * @fires cf-point-focus - When an axis becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
      */
     interface CfRadarChart {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
         /**
           * The name of the category column in the table of the data. Without it, the text `measure` of the language of the page: "Measure" in English.
          */
@@ -6235,10 +6021,25 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -6248,6 +6049,15 @@ export namespace Components {
           * The highest value, the outer ring. Left out, the next clean number above the highest value.
          */
         "max"?: number;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The series to draw, each with its name and the key of its values in each row.
           * @default []
@@ -6279,18 +6089,22 @@ export namespace Components {
         "unit": string;
     }
     /**
-     * A chart of one value for each part of a cycle, such as the hours of a day or the months of a year, with bars that go outward from an inner circle.
-     * The first category is at the top, and the others follow clockwise. `data` is [{ label, value }]. A category without a value has no bar and reads
-     * "No data".
-     * @fires cf-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+     * A chart of a cycle, such as the hours of a day or the months of a year, with bars and lines around a circle. The first category is at the top, and the others
+     * follow clockwise. `data` is [{ label, value }]. With `series`, [{ key, label, type, color }], a row is [{ label, values: { [key]: number } }], and each series is
+     * drawn as its `type` says: bar or line. A bar is left out and a line is broken where a value is missing.
      */
-    interface CfRadialBarChart {
+    interface CfRadialChart {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
         /**
           * The name of the column of categories in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.
          */
         "categoryLabel"?: string;
         /**
-          * The categorical color of the bars, from 1 to 8.
+          * The color of a chart without series, from 1 to 8.
           * @default 1
          */
         "color": number;
@@ -6305,15 +6119,44 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
         /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
+        /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label": string;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
+        /**
+          * The series to draw, each with its key in the values of a row, its name, its type (bar or line) and its color (1 to 8). Without series, each row has one value.
+          * @default []
+         */
+        "series": RadialSeries[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -6334,75 +6177,19 @@ export namespace Components {
          */
         "summary": string;
         /**
+          * How a series is drawn that does not say it itself, and the values of a chart without series: bar or line.
+          * @default 'bar'
+         */
+        "type": RadialType;
+        /**
           * The unit written after a value.
           * @default ''
          */
         "unit": string;
         /**
-          * The name of the column of values in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
+          * The name of the column of values in the table of a chart without series. Without it, the text `value` of the language of the page: "Value" in English.
          */
         "valueLabel"?: string;
-    }
-    /**
-     * A chart that compares cycles, such as the months of this year and of last year, with one closed line for each around a circle. The first category
-     * is at the top, and the others follow clockwise. `series` is [{ key, label }], and `data` is [{ label, values: { [key]: number } }], one row for each
-     * category. A line is broken where a value is missing.
-     * @fires cf-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
-     */
-    interface CfRadialLineChart {
-        /**
-          * The name of the column of categories in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data": ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable": boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The lines to draw, each with its name and the key of its values in each row.
-          * @default []
-         */
-        "series": RadialLineSeries[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary": string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
     }
     /**
      * A group of options of which exactly one is chosen. The group is a fieldset with a legend, and each option is a
@@ -6473,10 +6260,14 @@ export namespace Components {
     }
     /**
      * A chart that shows a low and a high value for each category, as a bar that runs from one to the other. `data` is
-     * [{ label, from, to }]. A row without both values has no bar and reads "No data".
-     * @fires cf-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, from, to }.
+     * [{ label, values: { low, high } }]. A row without both values has no bar and reads "No data".
      */
     interface CfRangeBarChart {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
         /**
           * The name of the category column in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.
          */
@@ -6497,10 +6288,25 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
         /**
           * The name of the column of high values in the table of the data. Without it, the text `high` of the language of the page: "High" in English.
          */
@@ -6514,6 +6320,15 @@ export namespace Components {
           * The name of the column of low values in the table of the data. Without it, the text `low` of the language of the page: "Low" in English.
          */
         "lowLabel"?: string;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -6640,12 +6455,15 @@ export namespace Components {
     }
     /**
      * A map with true outlines, colored by value: the world by country, a country by state or province with its largest cities, or any other place that the page has a map of, such as a state by county. A click on a region opens the
-     * map of that region, and a button leads back. The page loads the maps and gives them to the component in `maps`. Map files for every country are at
-     * https://github.com/BlueRival/confection-geography: copy those you need into your own project.
-     * @fires cf-point-focus - When a region becomes the active reading, by pointer or keyboard. detail: { index, id, name, value }.
-     * @fires cf-region-open - When a person chooses a region, by a click or the Enter key. detail: { id, name }.
+     * map of that region, and a button leads back. Map files of the world and of every country are at https://github.com/BlueRival/confection-geography: copy them
+     * into a folder of your own site and name that folder in `folder`. The component loads the map of a country when a person opens it.
      */
     interface CfRegionMap {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
         /**
           * How many of the largest cities get a mark and a name.
           * @default 0
@@ -6657,30 +6475,58 @@ export namespace Components {
          */
         "data": ChartRow[];
         /**
+          * The address of the folder with the map files, such as `/maps`: `world.json`, and one file for each country, such as `us.json`. Each file loads when its map first shows, so every country opens and the page loads only what a person looks at.
+         */
+        "folder"?: string;
+        /**
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
         "format": NumberFormat;
+        /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
         /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
+        /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label": string;
         /**
-          * The maps by id: `world`, and the code of each country, such as `US`. Each one is the content of a map file.
+          * Maps that the page loads itself, by id, such as the counties of a state under `US-AZ`. Each one is the content of a map file. A map here goes before the file in `folder`.
           * @default {}
          */
         "maps": Readonly<Record<string, MapFile>>;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * The id of the map that shows.
           * @default 'world'
          */
         "place": string;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -6721,7 +6567,7 @@ export namespace Components {
          */
         "caption": string;
         /**
-          * The color slot of the ring, from 1 to 8.
+          * The color of the ring, from 1 to 8.
           * @default 1
          */
         "color": number;
@@ -6736,6 +6582,10 @@ export namespace Components {
          */
         "max": number;
         /**
+          * The set of colors that the ring takes its color from. Without one, it is `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
           * The size of the ring: sm, md, or lg.
           * @default 'md'
          */
@@ -6747,17 +6597,16 @@ export namespace Components {
         "value": number;
     }
     /**
-     * A chart that plots each item by two numbers. `data` is [{ id, label, x, y, group }]. `groups` is [{ key, label, slot }],
+     * A chart that plots each item by two numbers. `data` is [{ label, x, y, series }]. `series` is [{ key, label, color }],
      * at most 3: each takes a color and a marker shape (circle, square, triangle). A 4th group and every group after it is
      * drawn together as "Other" in the neutral color with a diamond. Marks that share a group share a color and a shape.
-     * @fires cf-point-focus - When a mark becomes the active reading, by pointer or keyboard. detail: { index, ...item }, the data item with its index.
      */
     interface CfScatterPlot {
         /**
-          * Notes to place on the chart, each at a data point.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "annotations": ScatterNote[];
+        "annotations": ChartNote[];
         /**
           * The data to draw, as a list of rows.
           * @default []
@@ -6782,20 +6631,30 @@ export namespace Components {
          */
         "groupLabel"?: string;
         /**
-          * The groups of marks, each with a key, a label, and a categorical color. At most 3 are drawn apart.
-          * @default []
-         */
-        "groups": ScatterGroupInput[];
-        /**
           * The keys of the groups that are switched off.
           * @default []
          */
         "hidden": string[];
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
         /**
           * Lets the reader show and hide groups through the legend.
           * @default false
@@ -6811,10 +6670,19 @@ export namespace Components {
          */
         "nameLabel"?: string;
         /**
-          * Reference lines to draw across the chart, each with a value and a label.
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
-        "references": ScatterReference[];
+        "references": ChartReference[];
+        /**
+          * The groups of marks, each with a key, a label, and a categorical color. At most 3 are drawn apart.
+          * @default []
+         */
+        "series": ScatterGroupInput[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -6885,8 +6753,6 @@ export namespace Components {
      * A single-line field for a search query, with a search icon and a button that clears the text. Enter runs the search.
      * @fires input - Native input event, on each change to the text. Use it to filter as the user types.
      * @fires change - When the user commits a change.
-     * @fires cf-search - When the user presses Enter. The detail is `{ value }`. Cancel it to stop the form submitting.
-     * @fires cf-clear - When the user clears the field with the clear button or Escape.
      */
     interface CfSearchInput {
         /**
@@ -7100,7 +6966,6 @@ export namespace Components {
      * The links for the pages of one section of an application. At the wide range it is a list of fixed width, or a rail
      * of icons when `collapsed` is set. Below the wide range it is one button, "In this section", that opens the list.
      * It responds to the width of the nearest container, so place it in a layout where that container spans the page.
-     * @fires cf-toggle - When a group or the narrow list opens or closes. The detail holds `open` and, for a group, `label`.
      */
     interface CfSideNavigation {
         /**
@@ -7335,75 +7200,6 @@ export namespace Components {
         "value": string;
     }
     /**
-     * A tiny line with no axes that shows a trend beside a number. Its size comes from its container: the height is
-     * 1.5em of the text around it, and the width is 6em unless the container sets it. The large size is 3em by 12em.
-     * The line fills the height between its lowest and highest value. With `min` and `max` the scale is fixed, such as 0 to 100
-     * for a percent, so sparklines can be compared with each other. `target` draws a line at a value to reach.
-     */
-    interface CfSparkline {
-        /**
-          * Fills the area under the line.
-          * @default false
-         */
-        "area": boolean;
-        /**
-          * The categorical color of the line, from 1 to 8.
-          * @default 1
-         */
-        "color": number;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data": SparkValue[];
-        /**
-          * Hides the drawing from assistive technology, for a sparkline that sits beside a number that says the same.
-          * @default false
-         */
-        "decorative": boolean;
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The value at the top of the scale, drawn as a line. Without it, the scale ends at the highest value.
-         */
-        "max"?: number;
-        /**
-          * The value at the bottom of the scale, drawn as a line. Without it, the scale starts at the lowest value.
-         */
-        "min"?: number;
-        /**
-          * The size of the sparkline: md, or lg for 3em by 12em.
-          * @default 'md'
-         */
-        "size": 'md' | 'lg';
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * A target to draw as a line across the scale.
-         */
-        "target"?: number;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
-    }
-    /**
      * A turning ring that shows work in progress in a button-sized or small region. The host has `role="status"`.
      */
     interface CfSpinner {
@@ -7430,8 +7226,6 @@ export namespace Components {
      * the main content, and a back button returns to it. The consumer opens the panel by setting `open` and `panel-heading`
      * when the reader chooses a record, and puts `aria-expanded` on the control that opened it. When the panel closes,
      * focus returns to the control the reader last used in the main content.
-     * @fires cf-close - The reader closed the panel, with the close button, the back button, or Escape.
-     * @fires cf-resize - The panel size changed. The detail holds `size`, in percent.
      */
     interface CfSplitPanelScreen {
         /**
@@ -7508,7 +7302,6 @@ export namespace Components {
      * Two panes that share a space, and a handle that the user moves to give one of them more of it: with a mouse, a finger, or the
      * keyboard. Each pane scrolls by itself. Panes side by side come one under the other, without the handle, where the element is
      * narrower than 480 pixels. Three or more panes are a splitter inside a pane of another one.
-     * @fires cf-resize - The user moved the handle. The detail holds `size`, in percent.
      */
     interface CfSplitter {
         /**
@@ -7644,11 +7437,15 @@ export namespace Components {
     }
     /**
      * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
-     * `data` is [{ date: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
+     * `data` is [{ label: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
      * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
-     * @fires cf-point-focus - When a day becomes the active reading, by pointer or keyboard. detail: { index, date, status, note }.
      */
     interface CfStatusStrip {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
         /**
           * The data to draw, as a list of rows.
           * @default []
@@ -7669,15 +7466,39 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
         /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
+        /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label": string;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -7710,14 +7531,11 @@ export namespace Components {
      * A step may hold content: the fields of a form, text, a table, anything. Then the stepper is a workflow. It shows the
      * content of the current step, under the steps when they run across and inside the step when they run down, with a
      * Continue and a Back button. Continue sends `cf-continue`, which the page cancels to stay on the step. A step that holds
-     * a `cf-form` goes on only when that form finds nothing wrong. After the last step the stepper sends `cf-finish` and shows
+     * a `cf-form` goes on only when that form finds nothing wrong. After the last step the stepper sends `cf-complete` and shows
      * the `done` slot. A completed step is a way back to it, until the steps are finished. Focus moves to the content of the new step. With `no-actions` the stepper draws no buttons, and the page
      * moves through the steps by setting `current`.
      * Without content the stepper only shows the position, for a process whose steps are pages of their own: a completed step
      * with an `href` is a link back to it.
-     * @fires cf-continue - The user chose Continue. Cancelable: the page checks the step and cancels the event to stay. The detail holds `step`, counted from 1.
-     * @fires cf-step-change - The stepper moved to another step. The detail holds `step`, counted from 1.
-     * @fires cf-finish - The user went on from the last step.
      */
     interface CfStepper {
         /**
@@ -7972,7 +7790,6 @@ export namespace Components {
     }
     /**
      * A set of tabs that switch between panels of related content. Put one `cf-tabs-panel` for each tab inside it.
-     * @fires cf-tab-change - When the user selects a tab. `detail.index` is the zero-based index of the new tab.
      */
     interface CfTabs {
         /**
@@ -8028,8 +7845,6 @@ export namespace Components {
      * the icon are attributes. A tag has no content between the tags. `clickable` makes the label a button, and `href`
      * makes it a link. `removable` adds a button that asks the page to remove the tag: the page takes the tag away and
      * moves the focus to the next tag.
-     * @fires click - Native click.
-     * @fires cf-remove - When the user presses the remove button. `detail.label` is the label of the tag.
      */
     interface CfTag {
         /**
@@ -8490,8 +8305,6 @@ export namespace Components {
     /**
      * A short message about an action that just happened. Create one with the `showToast` function of `toast.helpers`, or
      * place `cf-toast` in a `cf-toast-region`.
-     * @fires cf-action - When the user presses the action button.
-     * @fires cf-close - When the toast starts to leave. `detail.reason` is `timeout`, `close-button`, `action`, `limit`, or `method`.
      */
     interface CfToast {
         /**
@@ -8665,8 +8478,6 @@ export namespace Components {
      * A nested list that expands and collapses to browse a hierarchy, such as the folders and projects of the service
      * organization. It follows the Tree View pattern of the WAI-ARIA Authoring Practices, with single selection.
      * `nodes` is an array of `{ id, label, detail, icon, children }`. `detail` is optional text beside the label, such as "12 files" or "4.2 GB". `expanded` is the array of expanded node ids.
-     * @fires cf-select - The user selected a node. `detail.id` is its id and `detail.node` is the node.
-     * @fires cf-toggle - The user expanded or collapsed a branch. `detail.id` is its id and `detail.expanded` is the new state.
      */
     interface CfTreeView {
         /**
@@ -8690,12 +8501,17 @@ export namespace Components {
         "selected": string;
     }
     /**
-     * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a list of
-     * groups, [{ label, children: [{ label, value }] }], or a flat list of [{ label, value }]. Each group has one color and
-     * a legend entry. More than 8 groups are combined: the 7 largest stay and the rest become "Other".
-     * @fires cf-point-focus - When a tile becomes the active reading, by pointer or keyboard. detail: { index, label, group, value, share }.
+     * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a flat list, [{ label, value }], or a list of
+     * groups, [{ label, children: [...] }], where a child can have children of its own, to any depth. The chart shows two levels at a time: the groups, each with one
+     * color and a legend entry, and the tiles inside them. A click or the Enter key on a tile opens its group, and the breadcrumb leads back. More than 8 groups are
+     * combined: the 7 largest stay and the rest become "Other", which opens too.
      */
     interface CfTreemap {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
         /**
           * The data to draw, as a list of rows.
           * @default []
@@ -8707,10 +8523,25 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
         /**
           * The name of the item column in the table of the data. Without it, the text `item` of the language of the page: "Item" in English.
          */
@@ -8720,6 +8551,20 @@ export namespace Components {
           * @default ''
          */
         "label": string;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * The group that is open, as the labels that lead to it: `['Storefront', 'Databases']`. An empty list shows the whole, and an empty label is the group "Other".
+          * @default []
+         */
+        "path": string[];
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -8776,14 +8621,13 @@ export namespace Components {
      * A chart that shows how a starting value changes to an ending value through increases and decreases. `data` is
      * [{ label, value, total }]. An item with `total: true` is a total drawn from zero (its `value` is the level, and when
      * it is left out the running total is used). Every other item is a change that is added to the running total.
-     * @fires cf-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value, total }.
      */
     interface CfWaterfallChart {
         /**
-          * Notes to place on the chart, each at a data point.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "annotations": CategoryNote[];
+        "annotations": ChartNote[];
         /**
           * The name of the category column in the table of the data. Without it, the text `step` of the language of the page: "Step" in English.
          */
@@ -8799,15 +8643,39 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable": boolean;
         /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
+        /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label": string;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -8834,6 +8702,10 @@ export namespace Components {
         "unit": string;
     }
 }
+export interface CfAccordionCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfAccordionElement;
+}
 export interface CfAccordionItemCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfAccordionItemElement;
@@ -8846,13 +8718,17 @@ export interface CfAlluvialChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfAlluvialChartElement;
 }
-export interface CfAreaChartCustomEvent<T> extends CustomEvent<T> {
+export interface CfAppShellCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLCfAreaChartElement;
+    target: HTMLCfAppShellElement;
 }
-export interface CfBarChartCustomEvent<T> extends CustomEvent<T> {
+export interface CfBottomNavigationCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLCfBarChartElement;
+    target: HTMLCfBottomNavigationElement;
+}
+export interface CfBreadcrumbCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfBreadcrumbElement;
 }
 export interface CfBubbleChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -8870,6 +8746,10 @@ export interface CfCandlestickChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfCandlestickChartElement;
 }
+export interface CfCardCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfCardElement;
+}
 export interface CfCardCollectionCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfCardCollectionElement;
@@ -8878,13 +8758,41 @@ export interface CfCarouselCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfCarouselElement;
 }
+export interface CfCellGridCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfCellGridElement;
+}
+export interface CfChartCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfChartElement;
+}
+export interface CfChatCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfChatElement;
+}
 export interface CfChatMessageCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfChatMessageElement;
 }
+export interface CfCheckboxCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfCheckboxElement;
+}
+export interface CfCheckboxGroupCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfCheckboxGroupElement;
+}
 export interface CfClockFaceCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfClockFaceElement;
+}
+export interface CfCodeBlockCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfCodeBlockElement;
+}
+export interface CfColorPickerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfColorPickerElement;
 }
 export interface CfColumnChooserCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -8893,10 +8801,6 @@ export interface CfColumnChooserCustomEvent<T> extends CustomEvent<T> {
 export interface CfComboButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfComboButtonElement;
-}
-export interface CfComboChartCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfComboChartElement;
 }
 export interface CfComboboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -8914,9 +8818,17 @@ export interface CfDataTableCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfDataTableElement;
 }
-export interface CfDivergingBarChartCustomEvent<T> extends CustomEvent<T> {
+export interface CfDatePickerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLCfDivergingBarChartElement;
+    target: HTMLCfDatePickerElement;
+}
+export interface CfDateRangePickerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfDateRangePickerElement;
+}
+export interface CfDetailsCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfDetailsElement;
 }
 export interface CfDocumentCanvasCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -8938,9 +8850,25 @@ export interface CfEmptyStateCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfEmptyStateElement;
 }
+export interface CfFileUploadCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfFileUploadElement;
+}
 export interface CfFilterBarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfFilterBarElement;
+}
+export interface CfFloatingButtonGroupCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfFloatingButtonGroupElement;
+}
+export interface CfFootnoteItemCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfFootnoteItemElement;
+}
+export interface CfFootnoteRefCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfFootnoteRefElement;
 }
 export interface CfFormCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -8962,10 +8890,6 @@ export interface CfHeatmapCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfHeatmapElement;
 }
-export interface CfHistogramCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfHistogramElement;
-}
 export interface CfHoverCardCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfHoverCardElement;
@@ -8982,6 +8906,14 @@ export interface CfInlineEditCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfInlineEditElement;
 }
+export interface CfInlineMessageCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfInlineMessageElement;
+}
+export interface CfKeyValueListCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfKeyValueListElement;
+}
 export interface CfLegendCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfLegendElement;
@@ -8990,9 +8922,13 @@ export interface CfLightboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfLightboxElement;
 }
-export interface CfLineChartCustomEvent<T> extends CustomEvent<T> {
+export interface CfLinkCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLCfLineChartElement;
+    target: HTMLCfLinkElement;
+}
+export interface CfLinkListCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfLinkListElement;
 }
 export interface CfListAndDetailCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -9001,6 +8937,10 @@ export interface CfListAndDetailCustomEvent<T> extends CustomEvent<T> {
 export interface CfLiveRegionAnnouncerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfLiveRegionAnnouncerElement;
+}
+export interface CfLoadingOverlayCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfLoadingOverlayElement;
 }
 export interface CfMatrixGridCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -9022,13 +8962,25 @@ export interface CfMultiselectCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfMultiselectElement;
 }
+export interface CfNumberInputCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfNumberInputElement;
+}
 export interface CfOnboardingTourCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfOnboardingTourElement;
 }
+export interface CfOneTimeCodeInputCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfOneTimeCodeInputElement;
+}
 export interface CfPaginationCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfPaginationElement;
+}
+export interface CfPasswordInputCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfPasswordInputElement;
 }
 export interface CfPieChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -9037,6 +8989,10 @@ export interface CfPieChartCustomEvent<T> extends CustomEvent<T> {
 export interface CfPopoverCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfPopoverElement;
+}
+export interface CfPreviousAndNextPagerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfPreviousAndNextPagerElement;
 }
 export interface CfPrimaryNavigationCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -9058,17 +9014,21 @@ export interface CfRadarChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfRadarChartElement;
 }
-export interface CfRadialBarChartCustomEvent<T> extends CustomEvent<T> {
+export interface CfRadialChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLCfRadialBarChartElement;
+    target: HTMLCfRadialChartElement;
 }
-export interface CfRadialLineChartCustomEvent<T> extends CustomEvent<T> {
+export interface CfRadioGroupCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLCfRadialLineChartElement;
+    target: HTMLCfRadioGroupElement;
 }
 export interface CfRangeBarChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfRangeBarChartElement;
+}
+export interface CfRatingInputCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfRatingInputElement;
 }
 export interface CfRegionMapCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -9078,17 +9038,33 @@ export interface CfScatterPlotCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfScatterPlotElement;
 }
+export interface CfScrollWrapperCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfScrollWrapperElement;
+}
 export interface CfSearchInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfSearchInputElement;
+}
+export interface CfSelectCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfSelectElement;
 }
 export interface CfSideNavigationCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfSideNavigationElement;
 }
+export interface CfSliderCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfSliderElement;
+}
 export interface CfSplitPanelScreenCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfSplitPanelScreenElement;
+}
+export interface CfSplitPanelTriggerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfSplitPanelTriggerElement;
 }
 export interface CfSplitterCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -9102,6 +9078,18 @@ export interface CfStepperCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfStepperElement;
 }
+export interface CfSwitchCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfSwitchElement;
+}
+export interface CfTableCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfTableElement;
+}
+export interface CfTableOfContentsCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfTableOfContentsElement;
+}
 export interface CfTabsCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfTabsElement;
@@ -9110,6 +9098,14 @@ export interface CfTagCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfTagElement;
 }
+export interface CfTextInputCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfTextInputElement;
+}
+export interface CfTextareaCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfTextareaElement;
+}
 export interface CfTimePickerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfTimePickerElement;
@@ -9117,6 +9113,10 @@ export interface CfTimePickerCustomEvent<T> extends CustomEvent<T> {
 export interface CfToastCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfToastElement;
+}
+export interface CfTransferListCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfTransferListElement;
 }
 export interface CfTreeViewCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -9131,22 +9131,41 @@ export interface CfWaterfallChartCustomEvent<T> extends CustomEvent<T> {
     target: HTMLCfWaterfallChartElement;
 }
 declare global {
+    interface HTMLCfAccordionElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+    }
     /**
      * An accordion is a stack of `cf-accordion-item` sections that each open to show content.
-     * @fires cf-toggle - An item opened or closed. Bubbles from the item. `detail.open` is the new state.
      */
     interface HTMLCfAccordionElement extends Components.CfAccordion, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfAccordionElementEventMap>(type: K, listener: (this: HTMLCfAccordionElement, ev: CfAccordionCustomEvent<HTMLCfAccordionElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfAccordionElementEventMap>(type: K, listener: (this: HTMLCfAccordionElement, ev: CfAccordionCustomEvent<HTMLCfAccordionElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfAccordionElement: {
         prototype: HTMLCfAccordionElement;
         new (): HTMLCfAccordionElement;
     };
     interface HTMLCfAccordionItemElementEventMap {
-        "cf-toggle": { open: boolean };
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-open": void;
+        "cf-close": void;
     }
     /**
      * An accordion item is a heading that opens and closes one section of content. Use it inside `cf-accordion`.
-     * @fires cf-toggle - The section opened or closed. `detail.open` is the new state.
      */
     interface HTMLCfAccordionItemElement extends Components.CfAccordionItem, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfAccordionItemElementEventMap>(type: K, listener: (this: HTMLCfAccordionItemElement, ev: CfAccordionItemCustomEvent<HTMLCfAccordionItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -9163,11 +9182,16 @@ declare global {
         new (): HTMLCfAccordionItemElement;
     };
     interface HTMLCfAlertBannerElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-before-close": { reason: 'close-button' };
         "cf-close": { reason: 'close-button' };
     }
     /**
      * A message for a whole page or service, full width at the top of the content.
-     * @fires cf-close - When the user dismisses the banner. Cancelable. `detail.reason` is `close-button`.
      */
     interface HTMLCfAlertBannerElement extends Components.CfAlertBanner, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfAlertBannerElementEventMap>(type: K, listener: (this: HTMLCfAlertBannerElement, ev: CfAlertBannerCustomEvent<HTMLCfAlertBannerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -9184,19 +9208,17 @@ declare global {
         new (): HTMLCfAlertBannerElement;
     };
     interface HTMLCfAlluvialChartElementEventMap {
-        "cf-point-focus": {
-    index: number;
-    from: string;
-    to: string;
-    value: number;
-    share: number;
-  };
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A chart that shows how amounts flow from one stage to the next, such as where the budget of a year goes, or how customers move between plans. It is also
      * known as a Sankey diagram. `data` is a list of flows, [{ from, to, value }]. The stage of each item follows from the flows. For items that are in several
      * stages, each flow has the number of the `stage` it starts in, from 1.
-     * @fires cf-point-focus - When a flow becomes the active reading, by pointer or keyboard. detail: { index, from, to, value, share }.
      */
     interface HTMLCfAlluvialChartElement extends Components.CfAlluvialChart, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfAlluvialChartElementEventMap>(type: K, listener: (this: HTMLCfAlluvialChartElement, ev: CfAlluvialChartCustomEvent<HTMLCfAlluvialChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -9212,6 +9234,13 @@ declare global {
         prototype: HTMLCfAlluvialChartElement;
         new (): HTMLCfAlluvialChartElement;
     };
+    interface HTMLCfAppShellElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+    }
     /**
      * The app shell is the frame of an application screen: the skip link, a banner, the header region, the side
      * navigation, the main region, a supporting pane, and the footer region. Each region is a named slot. The header and the
@@ -9221,37 +9250,18 @@ declare global {
      * The shell draws the skip link and sends focus to the main region when it is used.
      */
     interface HTMLCfAppShellElement extends Components.CfAppShell, HTMLStencilElement {
-    }
-    var HTMLCfAppShellElement: {
-        prototype: HTMLCfAppShellElement;
-        new (): HTMLCfAppShellElement;
-    };
-    interface HTMLCfAreaChartElementEventMap {
-        "cf-point-focus": {
-    index: number;
-    date: string | undefined;
-    values: Readonly<Record<string, number | null | undefined>> | undefined;
-  };
-    }
-    /**
-     * A chart that shows the size of a measure over time as a filled area. One series is one area from zero. Two or more series are parts of a total: each is a
-     * band on the one before it, the first series at the bottom, and a missing value counts as 0. `series` is [{ key, label, slot? }]. `data` is
-     * [{ date: '2026-10-01', values: { [key]: number } }], in date order.
-     * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-     */
-    interface HTMLCfAreaChartElement extends Components.CfAreaChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfAreaChartElementEventMap>(type: K, listener: (this: HTMLCfAreaChartElement, ev: CfAreaChartCustomEvent<HTMLCfAreaChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLCfAppShellElementEventMap>(type: K, listener: (this: HTMLCfAppShellElement, ev: CfAppShellCustomEvent<HTMLCfAppShellElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfAreaChartElementEventMap>(type: K, listener: (this: HTMLCfAreaChartElement, ev: CfAreaChartCustomEvent<HTMLCfAreaChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfAppShellElementEventMap>(type: K, listener: (this: HTMLCfAppShellElement, ev: CfAppShellCustomEvent<HTMLCfAppShellElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLCfAreaChartElement: {
-        prototype: HTMLCfAreaChartElement;
-        new (): HTMLCfAreaChartElement;
+    var HTMLCfAppShellElement: {
+        prototype: HTMLCfAppShellElement;
+        new (): HTMLCfAppShellElement;
     };
     /**
      * A box that keeps its shape at every width, whatever is in it: a map, a frame from another site, a video, or a picture. The page does not move when the
@@ -9296,29 +9306,6 @@ declare global {
         prototype: HTMLCfBadgeElement;
         new (): HTMLCfBadgeElement;
     };
-    interface HTMLCfBarChartElementEventMap {
-        "cf-point-focus": BarFocus;
-    }
-    /**
-     * A chart that compares values across categories as bars. `data` is [{ label, value }]. With `series`, [{ key, label, color }], a row is
-     * [{ label, values: { [key]: number } }], and its bars are side by side, or in one stack with `stacked`. A label that is a day, such as 2026-10-01, is written
-     * as a date.
-     * @fires cf-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value, values }.
-     */
-    interface HTMLCfBarChartElement extends Components.CfBarChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfBarChartElementEventMap>(type: K, listener: (this: HTMLCfBarChartElement, ev: CfBarChartCustomEvent<HTMLCfBarChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfBarChartElementEventMap>(type: K, listener: (this: HTMLCfBarChartElement, ev: CfBarChartCustomEvent<HTMLCfBarChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfBarChartElement: {
-        prototype: HTMLCfBarChartElement;
-        new (): HTMLCfBarChartElement;
-    };
     /**
      * A block quote sets a passage from another source apart from the text around it. The quote is the content between
      * the tags. The name, the detail, and the source label are attributes. A quote with no `name` has no attribution.
@@ -9329,23 +9316,53 @@ declare global {
         prototype: HTMLCfBlockQuoteElement;
         new (): HTMLCfBlockQuoteElement;
     };
+    interface HTMLCfBottomNavigationElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+    }
     /**
      * Links to the 3 to 5 main sections of an application on a phone, each with an icon and a name. The bar stays at the bottom edge of the window while the
      * page scrolls, and it takes its own room at the end of the page, so it never hides the last lines. Place it last in the page.
      * Each item is `{ label, href, icon, current }`.
      */
     interface HTMLCfBottomNavigationElement extends Components.CfBottomNavigation, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfBottomNavigationElementEventMap>(type: K, listener: (this: HTMLCfBottomNavigationElement, ev: CfBottomNavigationCustomEvent<HTMLCfBottomNavigationElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfBottomNavigationElementEventMap>(type: K, listener: (this: HTMLCfBottomNavigationElement, ev: CfBottomNavigationCustomEvent<HTMLCfBottomNavigationElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfBottomNavigationElement: {
         prototype: HTMLCfBottomNavigationElement;
         new (): HTMLCfBottomNavigationElement;
     };
+    interface HTMLCfBreadcrumbElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+    }
     /**
      * A breadcrumb is a trail of links from the home page to the current page. Each level is a `cf-breadcrumb-item`
      * between the tags. The last item has no `href`: it is the current page. A narrow container shows one link back to the
      * parent page instead of the trail.
      */
     interface HTMLCfBreadcrumbElement extends Components.CfBreadcrumb, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfBreadcrumbElementEventMap>(type: K, listener: (this: HTMLCfBreadcrumbElement, ev: CfBreadcrumbCustomEvent<HTMLCfBreadcrumbElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfBreadcrumbElementEventMap>(type: K, listener: (this: HTMLCfBreadcrumbElement, ev: CfBreadcrumbCustomEvent<HTMLCfBreadcrumbElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfBreadcrumbElement: {
         prototype: HTMLCfBreadcrumbElement;
@@ -9362,13 +9379,17 @@ declare global {
         new (): HTMLCfBreadcrumbItemElement;
     };
     interface HTMLCfBubbleChartElementEventMap {
-        "cf-point-focus": RowFocus;
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-point-focus": ChartFocus;
     }
     /**
-     * A chart that plots each item by two numbers and sizes it by a third. `data` is [{ id, label, x, y, size, group }].
+     * A chart that plots each item by two numbers and sizes it by a third. `data` is [{ label, x, y, size, series }].
      * The area of a bubble is proportional to `size`, so a bubble with 4 times the value has 4 times the area and twice the
      * radius. Bubbles of at most 3 groups take the colors of the scatter plot. All other properties are the scatter plot's.
-     * @fires cf-point-focus - When a bubble becomes the active reading, by pointer or keyboard. detail: { index, id, label, group, x, y, size }.
      */
     interface HTMLCfBubbleChartElement extends Components.CfBubbleChart, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfBubbleChartElementEventMap>(type: K, listener: (this: HTMLCfBubbleChartElement, ev: CfBubbleChartCustomEvent<HTMLCfBubbleChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -9385,7 +9406,12 @@ declare global {
         new (): HTMLCfBubbleChartElement;
     };
     interface HTMLCfButtonElementEventMap {
-        "cf-toggle": { pressed: boolean };
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-change": { pressed: boolean };
         "cf-copy": { value: string };
         "cf-copy-error": { value: string };
     }
@@ -9393,10 +9419,6 @@ declare global {
      * A button starts an action. With `href` it renders a link that looks like a button. With `show="icon"` only its icon
      * shows, and its label is the accessible name and the text of a tooltip. With `toggle` it keeps an on and off state in
      * `pressed`. With `copyValue` or `copyFrom` it copies text to the clipboard and shows whether that worked.
-     * @fires click - Native click. Not fired while disabled or loading.
-     * @fires cf-toggle - When the user changes a toggle button. `detail.pressed` is the new state.
-     * @fires cf-copy - After the text reaches the clipboard. `detail.value` is the copied text.
-     * @fires cf-copy-error - When the copy fails. `detail.value` is the text that was not copied.
      */
     interface HTMLCfButtonElement extends Components.CfButton, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfButtonElementEventMap>(type: K, listener: (this: HTMLCfButtonElement, ev: CfButtonCustomEvent<HTMLCfButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -9430,7 +9452,12 @@ declare global {
         new (): HTMLCfButtonGroupElement;
     };
     interface HTMLCfCalendarElementEventMap {
-        "cf-select": CalendarSelectDetail;
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-change": CalendarSelectDetail;
     }
     /**
      * A month grid for choosing one date or a range of dates. Follows the Date Picker Dialog pattern of the WAI-ARIA
@@ -9438,8 +9465,6 @@ declare global {
      * `value` holds the chosen date in single mode. `start` and `end` hold the range when `range` is set. Dates are ISO
      * strings such as `2026-10-30`. The title of a month opens a choice of months and years, so a date many years away is a few clicks. `isDateDisabled` is a function that takes an ISO date and returns true when the date
      * cannot be chosen.
-     * @fires cf-select - When the user chooses a date. `detail.value` in single mode. `detail.start` and `detail.end` in
-     * range mode, where `end` is empty after the first click of a range.
      */
     interface HTMLCfCalendarElement extends Components.CfCalendar, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfCalendarElementEventMap>(type: K, listener: (this: HTMLCfCalendarElement, ev: CfCalendarCustomEvent<HTMLCfCalendarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -9467,13 +9492,17 @@ declare global {
         new (): HTMLCfCalloutElement;
     };
     interface HTMLCfCandlestickChartElementEventMap {
-        "cf-point-focus": CandlePointFocus;
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-point-focus": ChartFocus;
     }
     /**
-     * A chart that shows the first, highest, lowest, and last value of each period. `data` is [{ label, open, high, low, close }],
+     * A chart that shows the first, highest, lowest, and last value of each period. `data` is [{ label, values: { open, high, low, close } }],
      * oldest period first. A period that ended higher has a hollow body, and one that ended lower has a filled body. A period
      * without all four values has no candle and reads "No data".
-     * @fires cf-point-focus - When a candle becomes the active reading, by pointer or keyboard. detail: { index, label, open, high, low, close }.
      */
     interface HTMLCfCandlestickChartElement extends Components.CfCandlestickChart, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfCandlestickChartElementEventMap>(type: K, listener: (this: HTMLCfCandlestickChartElement, ev: CfCandlestickChartCustomEvent<HTMLCfCandlestickChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -9489,6 +9518,13 @@ declare global {
         prototype: HTMLCfCandlestickChartElement;
         new (): HTMLCfCandlestickChartElement;
     };
+    interface HTMLCfCardElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+    }
     /**
      * A card groups the content about one subject inside a bounded surface. The heading, eyebrow, and meta line are
      * attributes. The body is the content between the tags.
@@ -9499,12 +9535,25 @@ declare global {
      * With `skeleton="cascade"`, every component inside the card that takes the flag is a skeleton too.
      */
     interface HTMLCfCardElement extends Components.CfCard, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfCardElementEventMap>(type: K, listener: (this: HTMLCfCardElement, ev: CfCardCustomEvent<HTMLCfCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfCardElementEventMap>(type: K, listener: (this: HTMLCfCardElement, ev: CfCardCustomEvent<HTMLCfCardElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfCardElement: {
         prototype: HTMLCfCardElement;
         new (): HTMLCfCardElement;
     };
     interface HTMLCfCardCollectionElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
         "cf-sort": {
     value: string;
     key: string | undefined;
@@ -9515,7 +9564,6 @@ declare global {
      * A responsive grid of summary or link cards with a count and an optional sort.
      * `cards` is an array of `{ id, title, description, href, eyebrow, meta, status }`, where `status` is `{ label, tone }`.
      * `sortOptions` is an array of `{ value, label, key, direction }`.
-     * @fires cf-sort - The user chose a sort option. `detail` is `{ value, key, direction }`.
      */
     interface HTMLCfCardCollectionElement extends Components.CfCardCollection, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfCardCollectionElementEventMap>(type: K, listener: (this: HTMLCfCardCollectionElement, ev: CfCardCollectionCustomEvent<HTMLCfCardCollectionElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -9532,7 +9580,12 @@ declare global {
         new (): HTMLCfCardCollectionElement;
     };
     interface HTMLCfCarouselElementEventMap {
-        "cf-items-change": {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-change": {
     first: number;
     last: number;
   };
@@ -9540,7 +9593,6 @@ declare global {
     /**
      * One row of items of equal width that scrolls sideways. The reader swipes or scrolls the row, or uses the two buttons, which
      * go to the items before and after the ones that show. It never moves on its own. The buttons are left out when every item fits.
-     * @fires cf-items-change - When other items show. `detail.first` and `detail.last` are the positions of the first and the last item that show whole, counted from 1.
      */
     interface HTMLCfCarouselElement extends Components.CfCarousel, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfCarouselElementEventMap>(type: K, listener: (this: HTMLCfCarouselElement, ev: CfCarouselCustomEvent<HTMLCfCarouselElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -9556,6 +9608,13 @@ declare global {
         prototype: HTMLCfCarouselElement;
         new (): HTMLCfCarouselElement;
     };
+    interface HTMLCfCellGridElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+    }
     /**
      * A cell grid is a plot of square cells in rows or columns, such as a map of the slots of a resource. The `rows` and
      * `columns` attributes set its size, and the element draws every cell. A cell that needs a name, a state, or content is
@@ -9564,6 +9623,14 @@ declare global {
      * limit it with a layout primitive.
      */
     interface HTMLCfCellGridElement extends Components.CfCellGrid, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfCellGridElementEventMap>(type: K, listener: (this: HTMLCfCellGridElement, ev: CfCellGridCustomEvent<HTMLCfCellGridElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfCellGridElementEventMap>(type: K, listener: (this: HTMLCfCellGridElement, ev: CfCellGridCustomEvent<HTMLCfCellGridElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfCellGridElement: {
         prototype: HTMLCfCellGridElement;
@@ -9579,6 +9646,33 @@ declare global {
         prototype: HTMLCfCellGridCellElement;
         new (): HTMLCfCellGridCellElement;
     };
+    interface HTMLCfChartElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-point-focus": ChartFocus;
+    }
+    /**
+     * A chart of bars, lines and areas on one axis of values. `data` is [{ label, value }]. With `series`, [{ key, label, type, color }], a row is
+     * [{ label, values: { [key]: number } }], and each series is drawn as its `type` says: bar, line or area. A label that is a day, such as 2026-10-01, is written as a
+     * date. With `display="spark"` the chart is as high as a line of text and has no axes.
+     */
+    interface HTMLCfChartElement extends Components.CfChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfChartElementEventMap>(type: K, listener: (this: HTMLCfChartElement, ev: CfChartCustomEvent<HTMLCfChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfChartElementEventMap>(type: K, listener: (this: HTMLCfChartElement, ev: CfChartCustomEvent<HTMLCfChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCfChartElement: {
+        prototype: HTMLCfChartElement;
+        new (): HTMLCfChartElement;
+    };
     /**
      * The arrangement around one chart: its title, a one-sentence takeaway, a legend, the date of the data, and actions. It has no frame of its
      * own. Put it in a `cf-card`, on a slide, in a report, or on the page.
@@ -9589,6 +9683,13 @@ declare global {
         prototype: HTMLCfChartLayoutElement;
         new (): HTMLCfChartLayoutElement;
     };
+    interface HTMLCfChatElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+    }
     /**
      * The messages of a conversation, oldest first: `cf-chat-message` elements between the tags. It stays at the newest message as
      * messages arrive and grow, until the user scrolls up. Then a button says that there are new ones. A screen reader reads
@@ -9596,6 +9697,14 @@ declare global {
      * It scrolls when it has a height. The field for a new message is not part of it.
      */
     interface HTMLCfChatElement extends Components.CfChat, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfChatElementEventMap>(type: K, listener: (this: HTMLCfChatElement, ev: CfChatCustomEvent<HTMLCfChatElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfChatElementEventMap>(type: K, listener: (this: HTMLCfChatElement, ev: CfChatCustomEvent<HTMLCfChatElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfChatElement: {
         prototype: HTMLCfChatElement;
@@ -9607,7 +9716,6 @@ declare global {
     /**
      * One message of a `cf-chat`, with who wrote it, when, and whether it was sent. The user's own messages are at the end of the
      * line, and those of others at the start.
-     * @fires cf-retry - The user asks to send the message again, after `state` was failed.
      */
     interface HTMLCfChatMessageElement extends Components.CfChatMessage, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfChatMessageElementEventMap>(type: K, listener: (this: HTMLCfChatMessageElement, ev: CfChatMessageCustomEvent<HTMLCfChatMessageElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -9623,6 +9731,16 @@ declare global {
         prototype: HTMLCfChatMessageElement;
         new (): HTMLCfChatMessageElement;
     };
+    interface HTMLCfCheckboxElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-input": FieldAnswer;
+        "cf-change": FieldAnswer;
+        "cf-invalid": FieldProblem;
+    }
     /**
      * One option that is turned on or off, with its label to the right and an optional hint under the label. It submits
      * its value when it is checked.
@@ -9630,11 +9748,29 @@ declare global {
      * @fires change - When the user checks or unchecks the box.
      */
     interface HTMLCfCheckboxElement extends Components.CfCheckbox, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfCheckboxElementEventMap>(type: K, listener: (this: HTMLCfCheckboxElement, ev: CfCheckboxCustomEvent<HTMLCfCheckboxElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfCheckboxElementEventMap>(type: K, listener: (this: HTMLCfCheckboxElement, ev: CfCheckboxCustomEvent<HTMLCfCheckboxElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfCheckboxElement: {
         prototype: HTMLCfCheckboxElement;
         new (): HTMLCfCheckboxElement;
     };
+    interface HTMLCfCheckboxGroupElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-input": FieldAnswer;
+        "cf-change": FieldAnswer;
+        "cf-invalid": FieldProblem;
+    }
     /**
      * A group of options of which any number are chosen. The group is a fieldset with a legend, each option is a native
      * checkbox, and the group submits every chosen value under its one `name`.
@@ -9642,20 +9778,32 @@ declare global {
      * @fires change - When the user checks or unchecks an option.
      */
     interface HTMLCfCheckboxGroupElement extends Components.CfCheckboxGroup, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfCheckboxGroupElementEventMap>(type: K, listener: (this: HTMLCfCheckboxGroupElement, ev: CfCheckboxGroupCustomEvent<HTMLCfCheckboxGroupElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfCheckboxGroupElementEventMap>(type: K, listener: (this: HTMLCfCheckboxGroupElement, ev: CfCheckboxGroupCustomEvent<HTMLCfCheckboxGroupElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfCheckboxGroupElement: {
         prototype: HTMLCfCheckboxGroupElement;
         new (): HTMLCfCheckboxGroupElement;
     };
     interface HTMLCfClockFaceElementEventMap {
-        "cf-select": ClockFaceSelectDetail;
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-change": ClockFaceSelectDetail;
     }
     /**
      * A clock for choosing a time of day. The person chooses the hour on the dial, then the minute. The numbers are a
      * `role="listbox"` with one tab stop, and the arrow keys move around the dial.
      * `value` holds the time as hh:mm in 24 hours, such as `14:30`. It stays empty until both the hour and the minute are
      * chosen.
-     * @fires cf-select - When the user chooses a time. `detail.value` is the time as hh:mm in 24 hours.
      */
     interface HTMLCfClockFaceElement extends Components.CfClockFace, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfClockFaceElementEventMap>(type: K, listener: (this: HTMLCfClockFaceElement, ev: CfClockFaceCustomEvent<HTMLCfClockFaceElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -9671,17 +9819,42 @@ declare global {
         prototype: HTMLCfClockFaceElement;
         new (): HTMLCfClockFaceElement;
     };
+    interface HTMLCfCodeBlockElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+    }
     /**
      * A code block shows code or a command as text that scrolls inside itself, with a header that names the file and the
      * language and a button that copies the code. The code is the text between the tags. The file name, the language (the
      * word shown), and the syntax (what colors the code) are attributes. With no syntax the code has no color.
      */
     interface HTMLCfCodeBlockElement extends Components.CfCodeBlock, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfCodeBlockElementEventMap>(type: K, listener: (this: HTMLCfCodeBlockElement, ev: CfCodeBlockCustomEvent<HTMLCfCodeBlockElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfCodeBlockElementEventMap>(type: K, listener: (this: HTMLCfCodeBlockElement, ev: CfCodeBlockCustomEvent<HTMLCfCodeBlockElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfCodeBlockElement: {
         prototype: HTMLCfCodeBlockElement;
         new (): HTMLCfCodeBlockElement;
     };
+    interface HTMLCfColorPickerElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-input": FieldAnswer;
+        "cf-change": FieldAnswer;
+        "cf-invalid": FieldProblem;
+    }
     /**
      * A field for a color. The user types or pastes a code, such as `#3366cc` or `rgb(51 102 204)`, or opens a popup with an area for how strong and
      * how bright the color is, a slider for its hue, and colors to choose from. With `opacity` a second slider sets how opaque the color is. The control
@@ -9690,13 +9863,26 @@ declare global {
      * @fires change - When the user commits a color, by leaving the field, letting go of a control, or choosing one of the colors.
      */
     interface HTMLCfColorPickerElement extends Components.CfColorPicker, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfColorPickerElementEventMap>(type: K, listener: (this: HTMLCfColorPickerElement, ev: CfColorPickerCustomEvent<HTMLCfColorPickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfColorPickerElementEventMap>(type: K, listener: (this: HTMLCfColorPickerElement, ev: CfColorPickerCustomEvent<HTMLCfColorPickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfColorPickerElement: {
         prototype: HTMLCfColorPickerElement;
         new (): HTMLCfColorPickerElement;
     };
     interface HTMLCfColumnChooserElementEventMap {
-        "cf-columns-change": {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-change": {
     hidden: string[];
     visible: string[];
   };
@@ -9705,7 +9891,6 @@ declare global {
      * A button that opens a list of checkboxes that show and hide the columns of a data table. It does not change the
      * table: the page passes the visible columns to the table's `columns`.
      * `columns` is an array of `{ key, label, locked }`. `hidden` is the array of hidden column keys.
-     * @fires cf-columns-change - A column was shown or hidden. `detail.hidden` lists the hidden keys and `detail.visible` lists the shown keys, in table order.
      */
     interface HTMLCfColumnChooserElement extends Components.CfColumnChooser, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfColumnChooserElementEventMap>(type: K, listener: (this: HTMLCfColumnChooserElement, ev: CfColumnChooserCustomEvent<HTMLCfColumnChooserElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -9722,15 +9907,17 @@ declare global {
         new (): HTMLCfColumnChooserElement;
     };
     interface HTMLCfComboButtonElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
         "cf-select": MenuChoice;
     }
     /**
      * A button with other ways to do the same action in a menu, such as Save with Save as draft, or Export with a list of file
      * formats. The main part acts at once and the arrow beside it opens the menu. With `menuOnly` the whole button opens the menu.
      * Each entry of `items` is an entry of the dropdown menu: `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`.
-     * @fires click - Native click on the main part. Not fired while disabled or loading, or with `menuOnly`. Clicks on the arrow and in the menu do not
-     * reach the host.
-     * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
      */
     interface HTMLCfComboButtonElement extends Components.CfComboButton, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfComboButtonElementEventMap>(type: K, listener: (this: HTMLCfComboButtonElement, ev: CfComboButtonCustomEvent<HTMLCfComboButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -9746,34 +9933,15 @@ declare global {
         prototype: HTMLCfComboButtonElement;
         new (): HTMLCfComboButtonElement;
     };
-    interface HTMLCfComboChartElementEventMap {
-        "cf-point-focus": {
-    index: number;
-    label: string | undefined;
-    values: Readonly<Record<string, number | null | undefined>> | undefined;
-  };
-    }
-    /**
-     * A chart that shows bars and lines on one value scale, such as monthly spend as bars and the budget as a line. It has
-     * one value axis and never a second one. `series` is [{ key, label, type: 'bar' | 'line', slot }]. `data` is
-     * [{ label, values: { [key]: number } }].
-     * @fires cf-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
-     */
-    interface HTMLCfComboChartElement extends Components.CfComboChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfComboChartElementEventMap>(type: K, listener: (this: HTMLCfComboChartElement, ev: CfComboChartCustomEvent<HTMLCfComboChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfComboChartElementEventMap>(type: K, listener: (this: HTMLCfComboChartElement, ev: CfComboChartCustomEvent<HTMLCfComboChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfComboChartElement: {
-        prototype: HTMLCfComboChartElement;
-        new (): HTMLCfComboChartElement;
-    };
     interface HTMLCfComboboxElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-input": FieldAnswer;
+        "cf-change": FieldAnswer;
+        "cf-invalid": FieldProblem;
         "cf-filter-error": {
     text: string;
     error: Error;
@@ -9795,7 +9963,6 @@ declare global {
      * suggestions: Enter sends the typed text, and an arrow key goes into the suggestions.
      * @fires input - When the chosen option changes.
      * @fires change - When the user chooses an option, or clears the field.
-     * @fires cf-filter-error - When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
      */
     interface HTMLCfComboboxElement extends Components.CfCombobox, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfComboboxElementEventMap>(type: K, listener: (this: HTMLCfComboboxElement, ev: CfComboboxCustomEvent<HTMLCfComboboxElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -9829,9 +9996,6 @@ declare global {
     /**
      * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true
      * or false.
-     * @fires cf-confirm - When the user presses the confirm button.
-     * @fires cf-cancel - When the user cancels with the cancel button, Escape, the close button, or the backdrop.
-     * @fires cf-close - When the dialog has closed. Comes from the modal dialog inside.
      */
     interface HTMLCfConfirmationDialogElement extends Components.CfConfirmationDialog, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfConfirmationDialogElementEventMap>(type: K, listener: (this: HTMLCfConfirmationDialogElement, ev: CfConfirmationDialogCustomEvent<HTMLCfConfirmationDialogElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -9860,7 +10024,7 @@ declare global {
         new (): HTMLCfConnectorElement;
     };
     interface HTMLCfContextMenuElementEventMap {
-        "cf-context-open": { context: string };
+        "cf-open": { context: string };
         "cf-select": MenuChoice & { context: string };
     }
     /**
@@ -9870,8 +10034,6 @@ declare global {
      * submenu. Mark the rows or items that open the menu with a `data-context` attribute: its value comes back in `detail.context`.
      * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
      * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
-     * @fires cf-context-open - Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target.
-     * @fires cf-select - The user chose an item. `detail.value` is the item's value and `detail.context` is the context.
      */
     interface HTMLCfContextMenuElement extends Components.CfContextMenu, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfContextMenuElementEventMap>(type: K, listener: (this: HTMLCfContextMenuElement, ev: CfContextMenuCustomEvent<HTMLCfContextMenuElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -9888,23 +10050,23 @@ declare global {
         new (): HTMLCfContextMenuElement;
     };
     interface HTMLCfDataTableElementEventMap {
-        "cf-selection-change": {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-change": {
     ids: SelectedIds;
   };
         "cf-sort": { key: string; direction: SortDirection };
-        "cf-row-toggle": {
-    id: string | number;
-    open: boolean;
-  };
+        "cf-open": { id: string | number };
+        "cf-close": { id: string | number };
     }
     /**
      * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
      * `columns` is an array of `{ key, label, sortable, align: 'start' | 'end', numeric, width, render }`. `render` is an
      * optional function `(value, row) => markup` for status pills, links, and badges. `rows` is an array of
      * objects, each with a unique `id`.
-     * @fires cf-sort - The user changed the sort. `detail.key` is the column key and `detail.direction` is `ascending`, `descending`, or `none`. With `server-side`, the consumer replaces `rows`.
-     * @fires cf-selection-change - The selection changed. `detail.ids` lists the selected row ids.
-     * @fires cf-row-toggle - The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
      */
     interface HTMLCfDataTableElement extends Components.CfDataTable, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfDataTableElementEventMap>(type: K, listener: (this: HTMLCfDataTableElement, ev: CfDataTableCustomEvent<HTMLCfDataTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -9920,6 +10082,16 @@ declare global {
         prototype: HTMLCfDataTableElement;
         new (): HTMLCfDataTableElement;
     };
+    interface HTMLCfDatePickerElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-input": FieldAnswer;
+        "cf-change": FieldAnswer;
+        "cf-invalid": FieldProblem;
+    }
     /**
      * A text field for a date, with a button that opens a calendar. It reads a date in any common form: `10/30/2026`,
      * `30 October 2026`, `Oct 30 2026`, `2026-10-30`, `103026`, `today`. When the user leaves the field, it writes the date in the
@@ -9930,11 +10102,29 @@ declare global {
      * @fires change - When the user commits a date, by leaving the field or by choosing a date in the calendar.
      */
     interface HTMLCfDatePickerElement extends Components.CfDatePicker, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfDatePickerElementEventMap>(type: K, listener: (this: HTMLCfDatePickerElement, ev: CfDatePickerCustomEvent<HTMLCfDatePickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfDatePickerElementEventMap>(type: K, listener: (this: HTMLCfDatePickerElement, ev: CfDatePickerCustomEvent<HTMLCfDatePickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfDatePickerElement: {
         prototype: HTMLCfDatePickerElement;
         new (): HTMLCfDatePickerElement;
     };
+    interface HTMLCfDateRangePickerElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-input": FieldAnswer;
+        "cf-change": FieldAnswer;
+        "cf-invalid": FieldProblem;
+    }
     /**
      * Two date fields, Start and End, and one calendar that shows 2 months and highlights the range. Typing is always
      * allowed and checked. The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`, or under
@@ -9944,6 +10134,14 @@ declare global {
      * @fires change - When the user commits a start or an end date, by leaving a field or by choosing dates in the calendar.
      */
     interface HTMLCfDateRangePickerElement extends Components.CfDateRangePicker, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfDateRangePickerElementEventMap>(type: K, listener: (this: HTMLCfDateRangePickerElement, ev: CfDateRangePickerCustomEvent<HTMLCfDateRangePickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfDateRangePickerElementEventMap>(type: K, listener: (this: HTMLCfDateRangePickerElement, ev: CfDateRangePickerCustomEvent<HTMLCfDateRangePickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfDateRangePickerElement: {
         prototype: HTMLCfDateRangePickerElement;
@@ -9959,12 +10157,28 @@ declare global {
         prototype: HTMLCfDeltaIndicatorElement;
         new (): HTMLCfDeltaIndicatorElement;
     };
+    interface HTMLCfDetailsElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-open": void;
+        "cf-close": void;
+    }
     /**
      * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
      * animation.
-     * @fires toggle - It opened or closed. `detail.open` is the new state.
      */
     interface HTMLCfDetailsElement extends Components.CfDetails, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfDetailsElementEventMap>(type: K, listener: (this: HTMLCfDetailsElement, ev: CfDetailsCustomEvent<HTMLCfDetailsElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfDetailsElementEventMap>(type: K, listener: (this: HTMLCfDetailsElement, ev: CfDetailsCustomEvent<HTMLCfDetailsElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfDetailsElement: {
         prototype: HTMLCfDetailsElement;
@@ -10003,34 +10217,8 @@ declare global {
         prototype: HTMLCfDiagramNodeElement;
         new (): HTMLCfDiagramNodeElement;
     };
-    interface HTMLCfDivergingBarChartElementEventMap {
-        "cf-point-focus": {
-    index: number;
-    label: string;
-    value: number | null | undefined;
-  };
-    }
-    /**
-     * A chart that compares a change across categories as horizontal bars that run right (increase) or left (decrease) from
-     * a zero line. `data` is [{ label, value }].
-     * @fires cf-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
-     */
-    interface HTMLCfDivergingBarChartElement extends Components.CfDivergingBarChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfDivergingBarChartElementEventMap>(type: K, listener: (this: HTMLCfDivergingBarChartElement, ev: CfDivergingBarChartCustomEvent<HTMLCfDivergingBarChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfDivergingBarChartElementEventMap>(type: K, listener: (this: HTMLCfDivergingBarChartElement, ev: CfDivergingBarChartCustomEvent<HTMLCfDivergingBarChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfDivergingBarChartElement: {
-        prototype: HTMLCfDivergingBarChartElement;
-        new (): HTMLCfDivergingBarChartElement;
-    };
     interface HTMLCfDocumentCanvasElementEventMap {
-        "cf-pages-change": { pages: number };
+        "cf-change": { pages: number };
     }
     /**
      * A document canvas shows the content between its tags as a document on paper. It splits the content into sheets by itself,
@@ -10040,7 +10228,6 @@ declare global {
      * sheet goes on on the next one, between two rows or items, and a table shows its header row again there. A heading stays with the
      * block after it. The CSS
      * properties `break-before: page` and `break-after: page` on a block start a sheet, and `page-break-rule` has classes for them.
-     * @fires cf-pages-change - The document has another number of pages. detail: { pages }.
      */
     interface HTMLCfDocumentCanvasElement extends Components.CfDocumentCanvas, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfDocumentCanvasElementEventMap>(type: K, listener: (this: HTMLCfDocumentCanvasElement, ev: CfDocumentCanvasCustomEvent<HTMLCfDocumentCanvasElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10057,14 +10244,18 @@ declare global {
         new (): HTMLCfDocumentCanvasElement;
     };
     interface HTMLCfDrawerElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
         "cf-open": void;
+        "cf-before-close": { reason: string };
         "cf-close": { reason: string };
     }
     /**
      * A side panel that slides in from the start or end edge and blocks the page until it closes. It uses the native
      * dialog element and `showModal()`.
-     * @fires cf-open - When the drawer has opened and focus has moved inside.
-     * @fires cf-close - When the drawer has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
      */
     interface HTMLCfDrawerElement extends Components.CfDrawer, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfDrawerElementEventMap>(type: K, listener: (this: HTMLCfDrawerElement, ev: CfDrawerCustomEvent<HTMLCfDrawerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10081,9 +10272,14 @@ declare global {
         new (): HTMLCfDrawerElement;
     };
     interface HTMLCfDrillDownElementEventMap {
-        "cf-drill-open": DrillChange;
-        "cf-drill-back": DrillChange;
-        "cf-filter-change": { filter: string };
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-open": DrillChange;
+        "cf-close": DrillChange;
+        "cf-change": { filter: string };
     }
     /**
      * A drill-down goes from a figure to the figures behind it, one level at a time. Put each level between the tags as a block
@@ -10091,13 +10287,10 @@ declare global {
      * opens that level: the drill-down shows its block, adds the level left to the breadcrumb, and moves the focus to the new
      * title. The breadcrumb and the browser Back button return to a level, with its filter and its scroll position.
      * A block with `data-filter`, the value of a filter, is shown only while that filter is chosen. A level without a block is
-     * one that the page loads later: on `cf-drill-open` the page adds its block, or changes the content that is in no block,
+     * one that the page loads later: on `cf-open` the page adds its block, or changes the content that is in no block,
      * which every level shows.
      * `trail` is the levels above the current one, [{ id, title }]. `filters` is [{ value, label, text }]: the choices of the
      * filter that every level carries. `text` is the words in the context line and defaults to the label.
-     * @fires cf-drill-open - A link in the figures opened a level. detail: { level, title, trail, filter }.
-     * @fires cf-drill-back - The user returned to a level above. detail: { level, title, trail, filter }.
-     * @fires cf-filter-change - The user changed the filter. detail: { filter }. The change applies to this level and below.
      */
     interface HTMLCfDrillDownElement extends Components.CfDrillDown, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfDrillDownElementEventMap>(type: K, listener: (this: HTMLCfDrillDownElement, ev: CfDrillDownCustomEvent<HTMLCfDrillDownElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10114,6 +10307,11 @@ declare global {
         new (): HTMLCfDrillDownElement;
     };
     interface HTMLCfDropdownMenuElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
         "cf-select": MenuChoice;
     }
     /**
@@ -10127,8 +10325,6 @@ declare global {
      * What opens the menu can be anything: an element with `slot="trigger"` takes the place of the label, the icon and the chevron inside the button, such as an
      * avatar and a name. `variant="plain"` then takes the frame, the fill and the padding of a button away, so the element is all that shows. An element with
      * `slot="header"` shows above the items, such as the name and the account of the person who is signed in.
-     * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has
-     * no value.
      */
     interface HTMLCfDropdownMenuElement extends Components.CfDropdownMenu, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfDropdownMenuElementEventMap>(type: K, listener: (this: HTMLCfDropdownMenuElement, ev: CfDropdownMenuCustomEvent<HTMLCfDropdownMenuElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10144,31 +10340,15 @@ declare global {
         prototype: HTMLCfDropdownMenuElement;
         new (): HTMLCfDropdownMenuElement;
     };
-    /**
-     * A chart drawn with Apache ECharts for large zoomable data, flows (Sankey), calendar heatmaps, and graphs. The
-     * engineer sets `option`, the ECharts option object, and never sets color or font. Series take the 8 categorical
-     * chart colors in their fixed order, starting at `color-start`. Colors, fonts, and sizes come from the design tokens
-     * and are applied again, on the same chart, when the page theme changes. A new `option` or `color-start` is drawn on the
-     * same chart too. `table` is `{ columns: string[], rows: (string | number)[][] }` and fills the data table under the chart. To change the data, set a new `table`: the data table is built again only when
-     * `table` or `heading` is a new value, so a table that is edited in place is not drawn again.
-     */
-    interface HTMLCfEchartElement extends Components.CfEchart, HTMLStencilElement {
-    }
-    var HTMLCfEchartElement: {
-        prototype: HTMLCfEchartElement;
-        new (): HTMLCfEchartElement;
-    };
     interface HTMLCfEmptyStateElementEventMap {
-        "clear": void;
-        "retry": void;
+        "cf-clear": void;
+        "cf-retry": void;
     }
     /**
      * Says why a list, a region or a page has nothing to show, and what to do next. The title is `heading`, the text is the content between the tags, and the
      * buttons go in the `actions` slot.
      * With `kind="no-results"` it writes the title, the text, up to 3 suggestions and the Clear button itself, from `noun`, `query` and `filters`. With
      * `kind="error"` it draws the Try again button, a link to the status of the service, and a line with a reference code, and a screen reader hears it at once.
-     * @fires clear - The user pressed Clear search or Clear filters. The page resets the search and the filters.
-     * @fires retry - The user pressed Try again. The page repeats the request and sets `retrying` while it runs.
      */
     interface HTMLCfEmptyStateElement extends Components.CfEmptyState, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfEmptyStateElementEventMap>(type: K, listener: (this: HTMLCfEmptyStateElement, ev: CfEmptyStateCustomEvent<HTMLCfEmptyStateElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10208,19 +10388,42 @@ declare global {
         prototype: HTMLCfFigureAndCaptionElement;
         new (): HTMLCfFigureAndCaptionElement;
     };
+    interface HTMLCfFileUploadElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-input": FieldAnswer;
+        "cf-change": FieldAnswer;
+        "cf-invalid": FieldProblem;
+    }
     /**
      * A control that attaches one or more files. A drop zone holds the native file button. Each chosen file is listed with
      * its size, a Remove button, and an error when its type or size is not accepted. Only files with no error submit.
      * @fires change - When a file is added or removed.
      */
     interface HTMLCfFileUploadElement extends Components.CfFileUpload, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfFileUploadElementEventMap>(type: K, listener: (this: HTMLCfFileUploadElement, ev: CfFileUploadCustomEvent<HTMLCfFileUploadElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfFileUploadElementEventMap>(type: K, listener: (this: HTMLCfFileUploadElement, ev: CfFileUploadCustomEvent<HTMLCfFileUploadElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfFileUploadElement: {
         prototype: HTMLCfFileUploadElement;
         new (): HTMLCfFileUploadElement;
     };
     interface HTMLCfFilterBarElementEventMap {
-        "cf-filters-change": {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-change": {
     filters: FilterDetail[];
   };
     }
@@ -10229,12 +10432,10 @@ declare global {
      * filtered now as tags that can be removed, with a "Clear all" button and the number of results, and it moves the fields into a drawer when there is
      * little room.
      * With `table`, the bar also filters a `cf-data-table` by itself and counts its rows: the `name` of each field is the key of a column, and the search
-     * looks in all columns. Without `table`, the page decides which records match: it listens to `cf-filters-change` and sets `count` and `total`.
+     * looks in all columns. Without `table`, the page decides which records match: it listens to `cf-change` and sets `count` and `total`.
      * The controls are `cf-select`, `cf-combobox`, `cf-multiselect`, `cf-text-input`, or a native control. A filter is
      * active when its value is not empty. A `cf-multiselect` makes one tag for each chosen value. The bar listens to the
      * `input` and `change` events of the controls.
-     * @fires cf-filters-change - When a control changes, or the user removes a tag or chooses Clear all. `detail.filters`
-     * lists the active filters as `{ name, label, value, text, search }`.
      */
     interface HTMLCfFilterBarElement extends Components.CfFilterBar, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfFilterBarElementEventMap>(type: K, listener: (this: HTMLCfFilterBarElement, ev: CfFilterBarCustomEvent<HTMLCfFilterBarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10250,6 +10451,13 @@ declare global {
         prototype: HTMLCfFilterBarElement;
         new (): HTMLCfFilterBarElement;
     };
+    interface HTMLCfFloatingButtonGroupElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+    }
     /**
      * One button or a few that float above the page in a corner. Put `cf-button` inside it, or one `cf-button-group` for buttons that are joined.
      * The group stays in a corner of the window while the page scrolls. Place it last in the page for a bottom corner, where it takes its own room at the end, so it
@@ -10258,6 +10466,14 @@ declare global {
      * With `collapsible` one button shows the others and hides them again, so several actions take the room of one.
      */
     interface HTMLCfFloatingButtonGroupElement extends Components.CfFloatingButtonGroup, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfFloatingButtonGroupElementEventMap>(type: K, listener: (this: HTMLCfFloatingButtonGroupElement, ev: CfFloatingButtonGroupCustomEvent<HTMLCfFloatingButtonGroupElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfFloatingButtonGroupElementEventMap>(type: K, listener: (this: HTMLCfFloatingButtonGroupElement, ev: CfFloatingButtonGroupCustomEvent<HTMLCfFloatingButtonGroupElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfFloatingButtonGroupElement: {
         prototype: HTMLCfFloatingButtonGroupElement;
@@ -10274,30 +10490,61 @@ declare global {
         prototype: HTMLCfFootnoteElement;
         new (): HTMLCfFootnoteElement;
     };
+    interface HTMLCfFootnoteItemElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+    }
     /**
      * One note of a `cf-footnote`. Give it an `id` that its reference mark points to, and a `reference` that is the `id` of
      * that reference mark, so the backlink returns the reader to the sentence. The note is the content between the tags.
      */
     interface HTMLCfFootnoteItemElement extends Components.CfFootnoteItem, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfFootnoteItemElementEventMap>(type: K, listener: (this: HTMLCfFootnoteItemElement, ev: CfFootnoteItemCustomEvent<HTMLCfFootnoteItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfFootnoteItemElementEventMap>(type: K, listener: (this: HTMLCfFootnoteItemElement, ev: CfFootnoteItemCustomEvent<HTMLCfFootnoteItemElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfFootnoteItemElement: {
         prototype: HTMLCfFootnoteItemElement;
         new (): HTMLCfFootnoteItemElement;
     };
+    interface HTMLCfFootnoteRefElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+    }
     /**
      * A reference mark in the running text. It is a raised number that links to its note. The number is the content between
      * the tags. Give it an `id` that the backlink of the note points to, and a `note` that is the `id` of the note.
      */
     interface HTMLCfFootnoteRefElement extends Components.CfFootnoteRef, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfFootnoteRefElementEventMap>(type: K, listener: (this: HTMLCfFootnoteRefElement, ev: CfFootnoteRefCustomEvent<HTMLCfFootnoteRefElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfFootnoteRefElementEventMap>(type: K, listener: (this: HTMLCfFootnoteRefElement, ev: CfFootnoteRefCustomEvent<HTMLCfFootnoteRefElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfFootnoteRefElement: {
         prototype: HTMLCfFootnoteRefElement;
         new (): HTMLCfFootnoteRefElement;
     };
     interface HTMLCfFormElementEventMap {
-        "cf-form-invalid": {
+        "cf-invalid": {
     errors: Readonly<Record<string, string>>;
   };
+        "cf-submit": { answers: Answers };
     }
     /**
      * A form that checks its answers, shows or hides fields by what was entered, and says what to fix. Put it around a `form` or inside one, around the
@@ -10308,7 +10555,8 @@ declare global {
      * `disabled` work for.
      * A field is checked when the person leaves it after a change, and on every key while it shows an error. Sending the form checks all of them, lists the
      * problems at the top, and moves the focus there. A field that is hidden or blocked is not checked and not sent.
-     * @fires cf-form-invalid - When the form was sent and has problems. Detail: `{ errors }`, the messages by field name.
+     * Events from inside the form end at it. What is around the form hears only what the form itself says.
+     * @stopsEvents 
      */
     interface HTMLCfFormElement extends Components.CfForm, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfFormElementEventMap>(type: K, listener: (this: HTMLCfFormElement, ev: CfFormCustomEvent<HTMLCfFormElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10350,13 +10598,17 @@ declare global {
         new (): HTMLCfFormLayoutElement;
     };
     interface HTMLCfFunnelChartElementEventMap {
-        "cf-point-focus": FunnelPointFocus;
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
      * [{ label, value }], first stage first. Each stage also shows its share of the first stage. A stage without a value has no bar and
      * reads "No data".
-     * @fires cf-point-focus - When a stage becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
      */
     interface HTMLCfFunnelChartElement extends Components.CfFunnelChart, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfFunnelChartElementEventMap>(type: K, listener: (this: HTMLCfFunnelChartElement, ev: CfFunnelChartCustomEvent<HTMLCfFunnelChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10373,17 +10625,21 @@ declare global {
         new (): HTMLCfFunnelChartElement;
     };
     interface HTMLCfGanttChartElementEventMap {
-        "cf-point-focus": GanttPointFocus;
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-point-focus": ChartFocus;
     }
     /**
-     * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `tasks` is
-     * [{ id, label, phase, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
-     * start. `phases` is [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
+     * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `data` is
+     * [{ id, label, series, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
+     * start. `series` names the phases: [{ key, label, color }], and each phase takes the chart color of its position or its own `color`, from 1 to 8.
      * A wide container shows a task list column beside the bars; a narrow one shows each task name above its bar.
      * With `layout="lanes"` it is a roadmap: each phase that has a `key` is a lane, the columns are quarters or months (`period`), and a task
      * is a bar with its name inside, from the period of its start to the period of its end. Bars that do not overlap share a row of their
      * lane. Each bar shows the `status` of its task (`planned`, `in-progress` or `done`) as a shape, the bar style, and a word.
-     * @fires cf-point-focus - When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }.
      */
     interface HTMLCfGanttChartElement extends Components.CfGanttChart, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfGanttChartElementEventMap>(type: K, listener: (this: HTMLCfGanttChartElement, ev: CfGanttChartCustomEvent<HTMLCfGanttChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10400,17 +10656,17 @@ declare global {
         new (): HTMLCfGanttChartElement;
     };
     interface HTMLCfGaugeElementEventMap {
-        "cf-point-focus": {
-    index: number;
-    label: string | undefined;
-    value: number | undefined;
-  };
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A semicircular dial that shows one value against ranges. `value` is the number, `min` and `max` set the ends of the
      * dial, and `bands` is [{ from, to, label, tone }] where `tone` is good, caution, bad, or neutral. The bands should cover
      * the whole range from `min` to `max`.
-     * @fires cf-point-focus - When the value or a band becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
      */
     interface HTMLCfGaugeElement extends Components.CfGauge, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfGaugeElementEventMap>(type: K, listener: (this: HTMLCfGaugeElement, ev: CfGaugeCustomEvent<HTMLCfGaugeElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10427,19 +10683,18 @@ declare global {
         new (): HTMLCfGaugeElement;
     };
     interface HTMLCfHeatmapElementEventMap {
-        "cf-point-focus": {
-    index: number;
-    row: string;
-    column: string;
-    value: number | null | undefined;
-  };
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-point-focus": ChartFocus;
     }
     /**
-     * A grid whose cells are tinted by value, such as spend for each account in each month. `rows` and `columns` are
-     * [{ key, label, short }]. `data` is [{ row, column, value }] by key; a pair with no item is an empty cell. The color
-     * comes from a 9-step sequential scale (`scale`: blue, the scale of the info color, or red). The value shows in a cell when it fits, in the
+     * A grid whose cells are tinted by value, such as spend for each account in each month. `data` is
+     * [{ label, values }]: one item for each row, with its values by column. `series` names the columns: [{ key, label, short }]. A missing value is an empty cell. The color
+     * comes from a 9-step sequential scale (`scale`: the scale of the palette, or shades of the error color). The value shows in a cell when it fits, in the
      * tooltip, in the keyboard reading, and in the data table.
-     * @fires cf-point-focus - When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, value }.
      */
     interface HTMLCfHeatmapElement extends Components.CfHeatmap, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfHeatmapElementEventMap>(type: K, listener: (this: HTMLCfHeatmapElement, ev: CfHeatmapCustomEvent<HTMLCfHeatmapElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10455,34 +10710,6 @@ declare global {
         prototype: HTMLCfHeatmapElement;
         new (): HTMLCfHeatmapElement;
     };
-    interface HTMLCfHistogramElementEventMap {
-        "cf-point-focus": {
-    index: number;
-    from: number;
-    to: number;
-    count: number;
-  };
-    }
-    /**
-     * A chart that shows how many values fall into each range. `data` is an array of numbers. The chart picks clean bin
-     * edges, or uses `bin-width` or `bin-count`. `format` and `unit` describe the measured values, and the vertical axis
-     * counts them.
-     * @fires cf-point-focus - When a bin becomes the active reading, by pointer or keyboard. detail: { index, from, to, count }.
-     */
-    interface HTMLCfHistogramElement extends Components.CfHistogram, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfHistogramElementEventMap>(type: K, listener: (this: HTMLCfHistogramElement, ev: CfHistogramCustomEvent<HTMLCfHistogramElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfHistogramElementEventMap>(type: K, listener: (this: HTMLCfHistogramElement, ev: CfHistogramCustomEvent<HTMLCfHistogramElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfHistogramElement: {
-        prototype: HTMLCfHistogramElement;
-        new (): HTMLCfHistogramElement;
-    };
     interface HTMLCfHoverCardElementEventMap {
         "cf-open": void;
         "cf-close": void;
@@ -10491,8 +10718,6 @@ declare global {
      * A card with a preview of what a link leads to. It opens when a mouse rests on the link or the keyboard focus reaches
      * it, and stays open while the pointer or the focus is on the link or the card. Escape closes it. A touch does not open
      * it: the touch follows the link. Everything in the card is therefore also on the page that the link leads to.
-     * @fires cf-open - When the card has opened. A page can load the preview then.
-     * @fires cf-close - When the card has closed.
      */
     interface HTMLCfHoverCardElement extends Components.CfHoverCard, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfHoverCardElementEventMap>(type: K, listener: (this: HTMLCfHoverCardElement, ev: CfHoverCardCustomEvent<HTMLCfHoverCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10520,12 +10745,16 @@ declare global {
         new (): HTMLCfImageElement;
     };
     interface HTMLCfImageGalleryElementEventMap {
-        "cf-picture-change": { current: number };
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-change": { current: number };
     }
     /**
      * A set of small pictures in a grid. A press on one opens it in a lightbox, where the buttons, the arrow keys and a swipe go to the picture before and after
      * it, and where it can be made larger.
-     * @fires cf-picture-change - When another picture is shown large, and when the lightbox closes. `detail.current` is the position of the picture, counted from 1, or 0 when none is shown.
      */
     interface HTMLCfImageGalleryElement extends Components.CfImageGallery, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfImageGalleryElementEventMap>(type: K, listener: (this: HTMLCfImageGalleryElement, ev: CfImageGalleryCustomEvent<HTMLCfImageGalleryElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10542,13 +10771,17 @@ declare global {
         new (): HTMLCfImageGalleryElement;
     };
     interface HTMLCfInPageNavigationElementEventMap {
-        "cf-section-change": { id: string };
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-change": { id: string };
     }
     /**
      * A list titled "On this page" that links to the sections of the page and marks the section in view.
      * `items` is an array of `{ id, label, level }`. `id` is the id of the section heading. `level` is 2 (default) or 3.
      * With `sticky`, the list stays at the top of its column. Put it in a column as tall as the content.
-     * @fires cf-section-change - The section in view changed. `detail.id` is the id of the section, or empty before the first one.
      */
     interface HTMLCfInPageNavigationElement extends Components.CfInPageNavigation, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfInPageNavigationElementEventMap>(type: K, listener: (this: HTMLCfInPageNavigationElement, ev: CfInPageNavigationCustomEvent<HTMLCfInPageNavigationElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10573,8 +10806,6 @@ declare global {
      * are attributes. The control that changes the value is the content of the `editor` slot. The element opens and closes
      * the editor, saves on Enter, cancels on Escape, and moves focus. The page applies the rule of the field: it listens
      * for `cf-save`, then sets `error`, `saving`, `value`, and `editing`.
-     * @fires cf-save - The user chose Save or pressed Enter in the editor. `detail.value` is the text in the editor.
-     * @fires cf-cancel - The user chose Cancel or pressed Escape. The element has closed the editor and restored the text.
      */
     interface HTMLCfInlineEditElement extends Components.CfInlineEdit, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfInlineEditElementEventMap>(type: K, listener: (this: HTMLCfInlineEditElement, ev: CfInlineEditCustomEvent<HTMLCfInlineEditElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10590,6 +10821,13 @@ declare global {
         prototype: HTMLCfInlineEditElement;
         new (): HTMLCfInlineEditElement;
     };
+    interface HTMLCfInlineMessageElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+    }
     /**
      * An inline message states one short fact or result inside a card, a panel, or a table cell. The sentence is the
      * content between the tags. The optional action is a link: its text is `action` and its target is `action-href`. Set
@@ -10597,11 +10835,26 @@ declare global {
      * with no surface, as the fields draw their errors: give the tag an `id` and name it in the `aria-describedby` of the control.
      */
     interface HTMLCfInlineMessageElement extends Components.CfInlineMessage, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfInlineMessageElementEventMap>(type: K, listener: (this: HTMLCfInlineMessageElement, ev: CfInlineMessageCustomEvent<HTMLCfInlineMessageElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfInlineMessageElementEventMap>(type: K, listener: (this: HTMLCfInlineMessageElement, ev: CfInlineMessageCustomEvent<HTMLCfInlineMessageElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfInlineMessageElement: {
         prototype: HTMLCfInlineMessageElement;
         new (): HTMLCfInlineMessageElement;
     };
+    interface HTMLCfKeyValueListElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+    }
     /**
      * A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a
      * `cf-key-value-list-row` between the tags, with the label as an attribute and the value as its content. A list of plain
@@ -10610,6 +10863,14 @@ declare global {
      * indented, and it is a group that has the label as its name.
      */
     interface HTMLCfKeyValueListElement extends Components.CfKeyValueList, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfKeyValueListElementEventMap>(type: K, listener: (this: HTMLCfKeyValueListElement, ev: CfKeyValueListCustomEvent<HTMLCfKeyValueListElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfKeyValueListElementEventMap>(type: K, listener: (this: HTMLCfKeyValueListElement, ev: CfKeyValueListCustomEvent<HTMLCfKeyValueListElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfKeyValueListElement: {
         prototype: HTMLCfKeyValueListElement;
@@ -10625,18 +10886,22 @@ declare global {
         new (): HTMLCfKeyValueListRowElement;
     };
     interface HTMLCfLegendElementEventMap {
-        "cf-series-toggle": SeriesToggleDetail;
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-change": SeriesToggleDetail;
     }
     /**
      * A legend says what the marks of a chart or a diagram mean: a mark and its label. The entries are a property, tags between the tags of
-     * the legend, or both. `items` is [{ label, value, slot, color, shape, icon, section, key }]. `slot` is the chart color from 1 to 8, or a
-     * severity level (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of
-     * its position. `color` is a palette color name, for a category that is not a chart series. A `cf-legend-item` tag takes the same
+     * the legend, or both. `items` is [{ label, value, color, shape, icon, section, key }]. `color` is a chart color from 1 to 8, a severity level
+     * (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`), or the name of a palette color, for a category that is not
+     * a chart series. An entry without a `color` takes the chart color of its position. A `cf-legend-item` tag takes the same
      * settings.
      * A mark is a swatch of a color in a shape, an icon, or the symbol of a diagram: a node, a connector, a group or a step (`symbol`).
      * Entries with the same `section` stand together under that title. With `interactive`, each entry is a button that switches its series
      * off and on: `hidden` holds the keys that are off, and a series keeps its color while it is hidden.
-     * @fires cf-series-toggle - When an entry is switched or Show all is chosen. detail: { key, visible, hidden }.
      */
     interface HTMLCfLegendElement extends Components.CfLegend, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfLegendElementEventMap>(type: K, listener: (this: HTMLCfLegendElement, ev: CfLegendCustomEvent<HTMLCfLegendElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10663,12 +10928,16 @@ declare global {
         new (): HTMLCfLegendItemElement;
     };
     interface HTMLCfLightboxElementEventMap {
-        "cf-item-change": { current: number };
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-change": { current: number };
     }
     /**
      * A lightbox opens anything of a page large over it: a picture, a video, a map, a chart. Each element between its tags is one item, and none of them shows
      * until the lightbox opens. With more than one item, buttons, the arrow keys and a swipe go to the one before and after. A picture can be made larger.
-     * @fires cf-item-change - When another item shows, and when the lightbox closes. `detail.current` is the position of the item, counted from 1, or 0 when it is closed.
      */
     interface HTMLCfLightboxElement extends Components.CfLightbox, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfLightboxElementEventMap>(type: K, listener: (this: HTMLCfLightboxElement, ev: CfLightboxCustomEvent<HTMLCfLightboxElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10684,37 +10953,13 @@ declare global {
         prototype: HTMLCfLightboxElement;
         new (): HTMLCfLightboxElement;
     };
-    interface HTMLCfLineChartElementEventMap {
-        "cf-point-focus": {
-    index: number;
-    date: string | undefined;
-    values: Readonly<Record<string, number | null | undefined>> | undefined;
-  };
+    interface HTMLCfLinkElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
     }
-    /**
-     * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
-     * [{ date: '2026-10-01', values: { [key]: number } }], in date order. A series takes the categorical color of its
-     * position in `series`, or of its `slot` (1 to 8) when it has one, so a series keeps its color when others are removed.
-     * A series with `plan: true` is a plan, a target or a forecast: its line is dashed, in a neutral color, with no label at its end.
-     * `references` is [{ value, label, variant }] and draws a reference line for each; `reference` is one of them. `annotations`
-     * is [{ date, series, text }] and labels the point of a series at a date. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
-     * With more than 4 series, or with `layout` set to `multiples`, each series gets a small chart of its own, with its name as a heading, and all of them share one scale.
-     * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-     */
-    interface HTMLCfLineChartElement extends Components.CfLineChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfLineChartElementEventMap>(type: K, listener: (this: HTMLCfLineChartElement, ev: CfLineChartCustomEvent<HTMLCfLineChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfLineChartElementEventMap>(type: K, listener: (this: HTMLCfLineChartElement, ev: CfLineChartCustomEvent<HTMLCfLineChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfLineChartElement: {
-        prototype: HTMLCfLineChartElement;
-        new (): HTMLCfLineChartElement;
-    };
     /**
      * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
      * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
@@ -10726,11 +10971,26 @@ declare global {
      * the page layouts with a header bring this link themselves.
      */
     interface HTMLCfLinkElement extends Components.CfLink, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfLinkElementEventMap>(type: K, listener: (this: HTMLCfLinkElement, ev: CfLinkCustomEvent<HTMLCfLinkElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfLinkElementEventMap>(type: K, listener: (this: HTMLCfLinkElement, ev: CfLinkCustomEvent<HTMLCfLinkElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfLinkElement: {
         prototype: HTMLCfLinkElement;
         new (): HTMLCfLinkElement;
     };
+    interface HTMLCfLinkListElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+    }
     /**
      * A link list shows several links to related pages under a heading. Each link is a `cf-link-list-item` between the
      * tags, with the address as `href`, the link text as its content, and an optional `description`. A list of links with
@@ -10738,6 +10998,14 @@ declare global {
      * shows the external-site icon in place of the arrow, and names that in hidden text, as the link does.
      */
     interface HTMLCfLinkListElement extends Components.CfLinkList, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfLinkListElementEventMap>(type: K, listener: (this: HTMLCfLinkListElement, ev: CfLinkListCustomEvent<HTMLCfLinkListElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfLinkListElementEventMap>(type: K, listener: (this: HTMLCfLinkListElement, ev: CfLinkListCustomEvent<HTMLCfLinkListElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfLinkListElement: {
         prototype: HTMLCfLinkListElement;
@@ -10753,8 +11021,13 @@ declare global {
         new (): HTMLCfLinkListItemElement;
     };
     interface HTMLCfListAndDetailElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
         "cf-select": { value: string };
-        "cf-view-change": { view: ListAndDetailView };
+        "cf-change": { view: ListAndDetailView };
     }
     /**
      * A list and a detail side by side: a list of records on one side and the selected record on the other. Below the wide
@@ -10762,8 +11035,6 @@ declare global {
      * `cf-list-and-detail-item` tags between the tags. The detail of the selected record is the content of the default slot,
      * the status next to its title is the `status` slot, and its actions are the `actions` slot. The consumer puts in the
      * detail of the record that `selected` names, and changes it when `cf-select` fires.
-     * @fires cf-select - The reader chose a record, with the pointer or the keyboard. The detail holds `value`.
-     * @fires cf-view-change - The view changed below the wide range. The detail holds `view`, `list` or `detail`.
      */
     interface HTMLCfListAndDetailElement extends Components.CfListAndDetail, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfListAndDetailElementEventMap>(type: K, listener: (this: HTMLCfListAndDetailElement, ev: CfListAndDetailCustomEvent<HTMLCfListAndDetailElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10799,7 +11070,6 @@ declare global {
     /**
      * Announces short messages to screen readers through two visually hidden live regions. Place one on the page, near the
      * end of the body, or call the `announce` function of `live-region-announcer.helpers` and the first call places it.
-     * @fires cf-announce - When a message is written to a region. `detail.message` and `detail.politeness`.
      */
     interface HTMLCfLiveRegionAnnouncerElement extends Components.CfLiveRegionAnnouncer, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfLiveRegionAnnouncerElementEventMap>(type: K, listener: (this: HTMLCfLiveRegionAnnouncerElement, ev: CfLiveRegionAnnouncerCustomEvent<HTMLCfLiveRegionAnnouncerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10815,12 +11085,27 @@ declare global {
         prototype: HTMLCfLiveRegionAnnouncerElement;
         new (): HTMLCfLiveRegionAnnouncerElement;
     };
+    interface HTMLCfLoadingOverlayElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+    }
     /**
      * A loading overlay lies over content that loads again or is being saved. The old content stays in sight behind a veil, and
      * nothing in it takes a click, a key or the focus until `loading` ends. Then the focus goes back to the control that had it.
      * It blocks the content at once. The veil comes only after a moment, so a fast answer does not flicker.
      */
     interface HTMLCfLoadingOverlayElement extends Components.CfLoadingOverlay, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfLoadingOverlayElementEventMap>(type: K, listener: (this: HTMLCfLoadingOverlayElement, ev: CfLoadingOverlayCustomEvent<HTMLCfLoadingOverlayElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfLoadingOverlayElementEventMap>(type: K, listener: (this: HTMLCfLoadingOverlayElement, ev: CfLoadingOverlayCustomEvent<HTMLCfLoadingOverlayElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfLoadingOverlayElement: {
         prototype: HTMLCfLoadingOverlayElement;
@@ -10839,20 +11124,18 @@ declare global {
         new (): HTMLCfMasonryElement;
     };
     interface HTMLCfMatrixGridElementEventMap {
-        "cf-point-focus": {
-    index: number;
-    row: string | undefined;
-    column: string | undefined;
-    status: ChartRow[string];
-    note: ChartRow[string];
-  };
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A grid of rows and columns with a symbol and a status name in each cell, such as the state of each compliance control
      * in each project. `rows` and `columns` are [{ key, label }]. `data` is [{ row, column, status, note }] by key.
      * `statuses` is [{ key, label, short, tone, shape }]; the default is Implemented, Partly implemented, Not implemented,
      * and Not applicable. Each status has a color and its own shape, and the cell shows its name when the column is wide enough.
-     * @fires cf-point-focus - When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, status, note }.
      */
     interface HTMLCfMatrixGridElement extends Components.CfMatrixGrid, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfMatrixGridElementEventMap>(type: K, listener: (this: HTMLCfMatrixGridElement, ev: CfMatrixGridCustomEvent<HTMLCfMatrixGridElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10869,20 +11152,21 @@ declare global {
         new (): HTMLCfMatrixGridElement;
     };
     interface HTMLCfMediaPlayerElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
         "cf-play": { current: number };
         "cf-pause": { current: number };
         "cf-end": { current: number };
-        "cf-item-change": { current: number };
+        "cf-change": { current: number };
     }
     /**
      * A player for a video, a sound, or a virtual tour. Its controls stand under the picture and always show. `controls` chooses how many there are, and `place` where
      * it shows. Nothing plays before the reader asks for it, and only one player of a page plays at a time.
      * With the focus in the player, Space or K plays and pauses, Left and Right go 5 seconds, J and L 10 seconds, Up and Down change the volume, M turns the
      * sound off, C shows captions, F fills the screen, and 0 to 9 go to a tenth of the length.
-     * @fires cf-play - When it plays. `detail.current` is the position in the playlist, counted from 1.
-     * @fires cf-pause - When it pauses.
-     * @fires cf-end - When it has played to its end.
-     * @fires cf-item-change - When another item of the playlist is chosen, by the reader or because the one before it ended.
      */
     interface HTMLCfMediaPlayerElement extends Components.CfMediaPlayer, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfMediaPlayerElementEventMap>(type: K, listener: (this: HTMLCfMediaPlayerElement, ev: CfMediaPlayerCustomEvent<HTMLCfMediaPlayerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10899,6 +11183,11 @@ declare global {
         new (): HTMLCfMediaPlayerElement;
     };
     interface HTMLCfMenubarElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
         "cf-select": MenuChoice;
     }
     /**
@@ -10908,7 +11197,6 @@ declare global {
      * items }`. An item with `items` opens a submenu. `divider: true` draws a line above the item.
      * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
      * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
-     * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
      */
     interface HTMLCfMenubarElement extends Components.CfMenubar, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfMenubarElementEventMap>(type: K, listener: (this: HTMLCfMenubarElement, ev: CfMenubarCustomEvent<HTMLCfMenubarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10935,25 +11223,18 @@ declare global {
         prototype: HTMLCfMetricStripElement;
         new (): HTMLCfMetricStripElement;
     };
-    /**
-     * A tiny bar series with no axes, for a table cell or a tile. Its size comes from its container: the height is 1.5em of
-     * the text around it, and the width is 6em unless the container sets it. `data` is an array of numbers or of
-     * { label, value }.
-     */
-    interface HTMLCfMiniBarsElement extends Components.CfMiniBars, HTMLStencilElement {
-    }
-    var HTMLCfMiniBarsElement: {
-        prototype: HTMLCfMiniBarsElement;
-        new (): HTMLCfMiniBarsElement;
-    };
     interface HTMLCfModalDialogElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
         "cf-open": void;
+        "cf-before-close": { reason: string };
         "cf-close": { reason: string };
     }
     /**
      * A window that blocks the page until the user responds. It uses the native dialog element and `showModal()`.
-     * @fires cf-open - When the dialog has opened and focus has moved inside.
-     * @fires cf-close - When the dialog has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
      */
     interface HTMLCfModalDialogElement extends Components.CfModalDialog, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfModalDialogElementEventMap>(type: K, listener: (this: HTMLCfModalDialogElement, ev: CfModalDialogCustomEvent<HTMLCfModalDialogElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10970,6 +11251,14 @@ declare global {
         new (): HTMLCfModalDialogElement;
     };
     interface HTMLCfMultiselectElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-input": FieldAnswer;
+        "cf-change": FieldAnswer;
+        "cf-invalid": FieldProblem;
         "cf-filter-error": {
     text: string;
     error: Error;
@@ -10998,6 +11287,16 @@ declare global {
         prototype: HTMLCfMultiselectElement;
         new (): HTMLCfMultiselectElement;
     };
+    interface HTMLCfNumberInputElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-input": FieldAnswer;
+        "cf-change": FieldAnswer;
+        "cf-invalid": FieldProblem;
+    }
     /**
      * A single-line field for a number, with an optional prefix and suffix. It is a text field with a numeric keyboard
      * and checks the number when the user leaves the field.
@@ -11005,13 +11304,26 @@ declare global {
      * @fires change - When the user commits a change.
      */
     interface HTMLCfNumberInputElement extends Components.CfNumberInput, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfNumberInputElementEventMap>(type: K, listener: (this: HTMLCfNumberInputElement, ev: CfNumberInputCustomEvent<HTMLCfNumberInputElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfNumberInputElementEventMap>(type: K, listener: (this: HTMLCfNumberInputElement, ev: CfNumberInputCustomEvent<HTMLCfNumberInputElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfNumberInputElement: {
         prototype: HTMLCfNumberInputElement;
         new (): HTMLCfNumberInputElement;
     };
     interface HTMLCfOnboardingTourElementEventMap {
-        "cf-step-change": {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-change": {
     index: number;
     previousIndex: number;
     count: number;
@@ -11025,11 +11337,6 @@ declare global {
      * or on a first visit with a dismissal that the consumer stores. Each step is
      * `{ target, heading, body, placement }`. `target` is a CSS selector or an element and is optional: a step without a
      * target is centered. `placement` is `bottom` (default), `top`, `start`, or `end`.
-     * @fires cf-step-change - When a step is shown. `detail` has `index`, `previousIndex` (-1 for the first step), `count`,
-     * and `step`.
-     * @fires cf-complete - When the user chooses Done on the last step.
-     * @fires cf-skip - When the user ends the tour early. `detail.reason` is `button` or `escape`, and `detail.index` is the
-     * step shown.
      */
     interface HTMLCfOnboardingTourElement extends Components.CfOnboardingTour, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfOnboardingTourElementEventMap>(type: K, listener: (this: HTMLCfOnboardingTourElement, ev: CfOnboardingTourCustomEvent<HTMLCfOnboardingTourElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -11045,14 +11352,32 @@ declare global {
         prototype: HTMLCfOnboardingTourElement;
         new (): HTMLCfOnboardingTourElement;
     };
+    interface HTMLCfOneTimeCodeInputElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-input": FieldAnswer;
+        "cf-change": FieldAnswer;
+        "cf-invalid": FieldProblem;
+        "cf-complete": { value: string };
+    }
     /**
      * A field for a security code that is sent to a person, with one box for each character. It is one native input, so a phone can fill it from a
      * message, a whole code can be pasted, and a screen reader reads one field. Spaces, hyphens, and characters the code cannot have are taken out.
      * @fires input - Native input event, on each change to the code.
      * @fires change - When the user commits a change.
-     * @fires cf-complete - When the last character of the code is filled in. `detail.value` is the code.
      */
     interface HTMLCfOneTimeCodeInputElement extends Components.CfOneTimeCodeInput, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfOneTimeCodeInputElementEventMap>(type: K, listener: (this: HTMLCfOneTimeCodeInputElement, ev: CfOneTimeCodeInputCustomEvent<HTMLCfOneTimeCodeInputElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfOneTimeCodeInputElementEventMap>(type: K, listener: (this: HTMLCfOneTimeCodeInputElement, ev: CfOneTimeCodeInputCustomEvent<HTMLCfOneTimeCodeInputElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfOneTimeCodeInputElement: {
         prototype: HTMLCfOneTimeCodeInputElement;
@@ -11071,18 +11396,16 @@ declare global {
         new (): HTMLCfOrderedListElement;
     };
     interface HTMLCfPaginationElementEventMap {
-        "cf-page-change": { page: number };
-        "cf-page-size-change": {
-    pageSize: number;
-    page: number;
-  };
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-change": { page: number; pageSize?: number };
     }
     /**
      * Controls that move between pages of a long list. With `href-template` the controls are links. Without it they are
-     * buttons, and the component fires `cf-page-change`.
-     * @fires cf-page-change - When the user selects a page in button mode. `detail.page` is the new page, starting at 1.
-     * @fires cf-page-size-change - When the user picks a page size. `detail.pageSize` is the new size and `detail.page`
-     * is the page that keeps the first visible item in view.
+     * buttons, and the component fires `cf-change`.
      */
     interface HTMLCfPaginationElement extends Components.CfPagination, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfPaginationElementEventMap>(type: K, listener: (this: HTMLCfPaginationElement, ev: CfPaginationCustomEvent<HTMLCfPaginationElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -11098,12 +11421,30 @@ declare global {
         prototype: HTMLCfPaginationElement;
         new (): HTMLCfPaginationElement;
     };
+    interface HTMLCfPasswordInputElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-input": FieldAnswer;
+        "cf-change": FieldAnswer;
+        "cf-invalid": FieldProblem;
+    }
     /**
      * A single-line field for a password. It hides the typed characters, and a Show button reveals them.
      * @fires input - Native input event, on each change to the text.
      * @fires change - When the user commits a change.
      */
     interface HTMLCfPasswordInputElement extends Components.CfPasswordInput, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfPasswordInputElementEventMap>(type: K, listener: (this: HTMLCfPasswordInputElement, ev: CfPasswordInputCustomEvent<HTMLCfPasswordInputElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfPasswordInputElementEventMap>(type: K, listener: (this: HTMLCfPasswordInputElement, ev: CfPasswordInputCustomEvent<HTMLCfPasswordInputElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfPasswordInputElement: {
         prototype: HTMLCfPasswordInputElement;
@@ -11120,17 +11461,16 @@ declare global {
         new (): HTMLCfPasswordStrengthElement;
     };
     interface HTMLCfPieChartElementEventMap {
-        "cf-point-focus": {
-    index: number;
-    label: string | undefined;
-    value: number | undefined;
-    share: number | undefined;
-  };
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A chart that shows the parts of a whole as wedges of a circle, or with `donut` as a ring with the total in the middle. A legend lists the name, the value and
      * the share of each part. A circle prints the share on each wedge that has room and holds at most 5 parts; a ring holds 6. The smallest of more parts become "Other".
-     * @fires cf-point-focus - When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
      */
     interface HTMLCfPieChartElement extends Components.CfPieChart, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfPieChartElementEventMap>(type: K, listener: (this: HTMLCfPieChartElement, ev: CfPieChartCustomEvent<HTMLCfPieChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -11158,15 +11498,18 @@ declare global {
         new (): HTMLCfPlainTextElement;
     };
     interface HTMLCfPopoverElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
         "cf-open": void;
+        "cf-before-close": { reason: string };
         "cf-close": { reason: string };
     }
     /**
      * A floating panel anchored to a trigger. It holds interactive content, does not trap focus, and closes on Escape, on
      * a click outside, and when focus leaves. Follows the Dialog (Non-Modal) pattern of the WAI-ARIA Authoring Practices.
-     * @fires cf-open - When the popover has opened and focus has moved inside.
-     * @fires cf-close - When the popover has closed. `detail.reason` is `escape`, `close-button`, `outside`, `focus-out`,
-     * `trigger`, or `method`.
      */
     interface HTMLCfPopoverElement extends Components.CfPopover, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfPopoverElementEventMap>(type: K, listener: (this: HTMLCfPopoverElement, ev: CfPopoverCustomEvent<HTMLCfPopoverElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -11182,18 +11525,39 @@ declare global {
         prototype: HTMLCfPopoverElement;
         new (): HTMLCfPopoverElement;
     };
+    interface HTMLCfPreviousAndNextPagerElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+    }
     /**
      * A previous and next pager moves along a sequence of pages. The titles of the target pages are attributes. A side
      * with no title is not drawn.
      */
     interface HTMLCfPreviousAndNextPagerElement extends Components.CfPreviousAndNextPager, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfPreviousAndNextPagerElementEventMap>(type: K, listener: (this: HTMLCfPreviousAndNextPagerElement, ev: CfPreviousAndNextPagerCustomEvent<HTMLCfPreviousAndNextPagerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfPreviousAndNextPagerElementEventMap>(type: K, listener: (this: HTMLCfPreviousAndNextPagerElement, ev: CfPreviousAndNextPagerCustomEvent<HTMLCfPreviousAndNextPagerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfPreviousAndNextPagerElement: {
         prototype: HTMLCfPreviousAndNextPagerElement;
         new (): HTMLCfPreviousAndNextPagerElement;
     };
     interface HTMLCfPrimaryNavigationElementEventMap {
-        "cf-toggle": { open: boolean };
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-open": void;
+        "cf-close": void;
     }
     /**
      * The main sections of an application. It is a horizontal row at the wide range and a vertical list below it. It
@@ -11202,7 +11566,6 @@ declare global {
      * It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices. With `overflow="more"` the entries
      * that do not fit in the row move into a group of their own at its end. With `collapsible` the list below the wide range
      * waits behind a menu button: Escape, a press outside, focus that leaves, and a chosen link close it again.
-     * @fires cf-toggle - When the list behind the menu button opens or closes. The detail holds `open`.
      */
     interface HTMLCfPrimaryNavigationElement extends Components.CfPrimaryNavigation, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfPrimaryNavigationElementEventMap>(type: K, listener: (this: HTMLCfPrimaryNavigationElement, ev: CfPrimaryNavigationCustomEvent<HTMLCfPrimaryNavigationElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -11250,18 +11613,17 @@ declare global {
         new (): HTMLCfProgressBarElement;
     };
     interface HTMLCfProgressChartElementEventMap {
-        "cf-point-focus": {
-    index: number;
-    label: string;
-    value: number;
-    target: number;
-  };
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
      * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
      * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
-     * @fires cf-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
      */
     interface HTMLCfProgressChartElement extends Components.CfProgressChart, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfProgressChartElementEventMap>(type: K, listener: (this: HTMLCfProgressChartElement, ev: CfProgressChartCustomEvent<HTMLCfProgressChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -11278,17 +11640,16 @@ declare global {
         new (): HTMLCfProgressChartElement;
     };
     interface HTMLCfProportionBarElementEventMap {
-        "cf-point-focus": {
-    index: number;
-    label: string;
-    value: number;
-    share: number;
-  };
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-point-focus": ChartFocus;
     }
     /**
      * One bar split into parts that add up to a whole. The thin form sits beside figures and prints no text. The tall form
      * prints the share of each part that has room for it. More than 6 parts fold the smallest into "Other".
-     * @fires cf-point-focus - When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
      */
     interface HTMLCfProportionBarElement extends Components.CfProportionBar, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfProportionBarElementEventMap>(type: K, listener: (this: HTMLCfProportionBarElement, ev: CfProportionBarCustomEvent<HTMLCfProportionBarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -11316,12 +11677,16 @@ declare global {
         new (): HTMLCfPullQuoteElement;
     };
     interface HTMLCfPyramidChartElementEventMap {
-        "cf-point-focus": PyramidPointFocus;
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A chart that shows the levels of an order as a pyramid, with the top level first. The area of each level follows its value. `data` is
      * [{ label, value }]. A level without a value has no shape and reads "No data".
-     * @fires cf-point-focus - When a level becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
      */
     interface HTMLCfPyramidChartElement extends Components.CfPyramidChart, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfPyramidChartElementEventMap>(type: K, listener: (this: HTMLCfPyramidChartElement, ev: CfPyramidChartCustomEvent<HTMLCfPyramidChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -11338,18 +11703,18 @@ declare global {
         new (): HTMLCfPyramidChartElement;
     };
     interface HTMLCfRadarChartElementEventMap {
-        "cf-point-focus": {
-    index: number;
-    label: string | undefined;
-    values: Readonly<Record<string, number | null | undefined>> | undefined;
-  };
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A chart that plots up to 2 series on up to 6 axes that share one scale, drawn as filled shapes around a center.
      * `series` is [{ key, label }]. `data` is [{ label, values: { [key]: number } }], one row for each axis. `max` sets the
      * outer ring (default: the next clean number above the highest value). A chart with more than 6 axes or 2 series draws
      * a note that names the better form; its data table still lists every value.
-     * @fires cf-point-focus - When an axis becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
      */
     interface HTMLCfRadarChartElement extends Components.CfRadarChart, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfRadarChartElementEventMap>(type: K, listener: (this: HTMLCfRadarChartElement, ev: CfRadarChartCustomEvent<HTMLCfRadarChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -11365,52 +11730,43 @@ declare global {
         prototype: HTMLCfRadarChartElement;
         new (): HTMLCfRadarChartElement;
     };
-    interface HTMLCfRadialBarChartElementEventMap {
-        "cf-point-focus": RadialBarPointFocus;
+    interface HTMLCfRadialChartElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-point-focus": ChartFocus;
     }
     /**
-     * A chart of one value for each part of a cycle, such as the hours of a day or the months of a year, with bars that go outward from an inner circle.
-     * The first category is at the top, and the others follow clockwise. `data` is [{ label, value }]. A category without a value has no bar and reads
-     * "No data".
-     * @fires cf-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+     * A chart of a cycle, such as the hours of a day or the months of a year, with bars and lines around a circle. The first category is at the top, and the others
+     * follow clockwise. `data` is [{ label, value }]. With `series`, [{ key, label, type, color }], a row is [{ label, values: { [key]: number } }], and each series is
+     * drawn as its `type` says: bar or line. A bar is left out and a line is broken where a value is missing.
      */
-    interface HTMLCfRadialBarChartElement extends Components.CfRadialBarChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfRadialBarChartElementEventMap>(type: K, listener: (this: HTMLCfRadialBarChartElement, ev: CfRadialBarChartCustomEvent<HTMLCfRadialBarChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLCfRadialChartElement extends Components.CfRadialChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfRadialChartElementEventMap>(type: K, listener: (this: HTMLCfRadialChartElement, ev: CfRadialChartCustomEvent<HTMLCfRadialChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfRadialBarChartElementEventMap>(type: K, listener: (this: HTMLCfRadialBarChartElement, ev: CfRadialBarChartCustomEvent<HTMLCfRadialBarChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfRadialChartElementEventMap>(type: K, listener: (this: HTMLCfRadialChartElement, ev: CfRadialChartCustomEvent<HTMLCfRadialChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLCfRadialBarChartElement: {
-        prototype: HTMLCfRadialBarChartElement;
-        new (): HTMLCfRadialBarChartElement;
+    var HTMLCfRadialChartElement: {
+        prototype: HTMLCfRadialChartElement;
+        new (): HTMLCfRadialChartElement;
     };
-    interface HTMLCfRadialLineChartElementEventMap {
-        "cf-point-focus": RadialLinePointFocus;
+    interface HTMLCfRadioGroupElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-input": FieldAnswer;
+        "cf-change": FieldAnswer;
+        "cf-invalid": FieldProblem;
     }
-    /**
-     * A chart that compares cycles, such as the months of this year and of last year, with one closed line for each around a circle. The first category
-     * is at the top, and the others follow clockwise. `series` is [{ key, label }], and `data` is [{ label, values: { [key]: number } }], one row for each
-     * category. A line is broken where a value is missing.
-     * @fires cf-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
-     */
-    interface HTMLCfRadialLineChartElement extends Components.CfRadialLineChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfRadialLineChartElementEventMap>(type: K, listener: (this: HTMLCfRadialLineChartElement, ev: CfRadialLineChartCustomEvent<HTMLCfRadialLineChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfRadialLineChartElementEventMap>(type: K, listener: (this: HTMLCfRadialLineChartElement, ev: CfRadialLineChartCustomEvent<HTMLCfRadialLineChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfRadialLineChartElement: {
-        prototype: HTMLCfRadialLineChartElement;
-        new (): HTMLCfRadialLineChartElement;
-    };
     /**
      * A group of options of which exactly one is chosen. The group is a fieldset with a legend, and each option is a
      * native radio button, so the arrow keys move and select as they do in any browser.
@@ -11418,18 +11774,30 @@ declare global {
      * @fires change - When the user chooses an option.
      */
     interface HTMLCfRadioGroupElement extends Components.CfRadioGroup, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfRadioGroupElementEventMap>(type: K, listener: (this: HTMLCfRadioGroupElement, ev: CfRadioGroupCustomEvent<HTMLCfRadioGroupElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfRadioGroupElementEventMap>(type: K, listener: (this: HTMLCfRadioGroupElement, ev: CfRadioGroupCustomEvent<HTMLCfRadioGroupElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfRadioGroupElement: {
         prototype: HTMLCfRadioGroupElement;
         new (): HTMLCfRadioGroupElement;
     };
     interface HTMLCfRangeBarChartElementEventMap {
-        "cf-point-focus": RangePointFocus;
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A chart that shows a low and a high value for each category, as a bar that runs from one to the other. `data` is
-     * [{ label, from, to }]. A row without both values has no bar and reads "No data".
-     * @fires cf-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, from, to }.
+     * [{ label, values: { low, high } }]. A row without both values has no bar and reads "No data".
      */
     interface HTMLCfRangeBarChartElement extends Components.CfRangeBarChart, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfRangeBarChartElementEventMap>(type: K, listener: (this: HTMLCfRangeBarChartElement, ev: CfRangeBarChartCustomEvent<HTMLCfRangeBarChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -11456,6 +11824,16 @@ declare global {
         prototype: HTMLCfRankedBarListElement;
         new (): HTMLCfRankedBarListElement;
     };
+    interface HTMLCfRatingInputElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-input": FieldAnswer;
+        "cf-change": FieldAnswer;
+        "cf-invalid": FieldProblem;
+    }
     /**
      * A rating in stars. Each star is a native radio button, so the arrow keys move and select as they do in any browser.
      * With `readonly` it shows a rating, such as the average of many, and takes no answer.
@@ -11463,26 +11841,32 @@ declare global {
      * @fires change - When the user chooses or clears a rating.
      */
     interface HTMLCfRatingInputElement extends Components.CfRatingInput, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfRatingInputElementEventMap>(type: K, listener: (this: HTMLCfRatingInputElement, ev: CfRatingInputCustomEvent<HTMLCfRatingInputElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfRatingInputElementEventMap>(type: K, listener: (this: HTMLCfRatingInputElement, ev: CfRatingInputCustomEvent<HTMLCfRatingInputElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfRatingInputElement: {
         prototype: HTMLCfRatingInputElement;
         new (): HTMLCfRatingInputElement;
     };
     interface HTMLCfRegionMapElementEventMap {
-        "cf-point-focus": {
-    index: number;
-    id: string;
-    name: string;
-    value: number | null;
-  };
-        "cf-region-open": OpenedRegion;
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-point-focus": ChartFocus;
+        "cf-open": OpenedRegion;
     }
     /**
      * A map with true outlines, colored by value: the world by country, a country by state or province with its largest cities, or any other place that the page has a map of, such as a state by county. A click on a region opens the
-     * map of that region, and a button leads back. The page loads the maps and gives them to the component in `maps`. Map files for every country are at
-     * https://github.com/BlueRival/confection-geography: copy those you need into your own project.
-     * @fires cf-point-focus - When a region becomes the active reading, by pointer or keyboard. detail: { index, id, name, value }.
-     * @fires cf-region-open - When a person chooses a region, by a click or the Enter key. detail: { id, name }.
+     * map of that region, and a button leads back. Map files of the world and of every country are at https://github.com/BlueRival/confection-geography: copy them
+     * into a folder of your own site and name that folder in `folder`. The component loads the map of a country when a person opens it.
      */
     interface HTMLCfRegionMapElement extends Components.CfRegionMap, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfRegionMapElementEventMap>(type: K, listener: (this: HTMLCfRegionMapElement, ev: CfRegionMapCustomEvent<HTMLCfRegionMapElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -11509,13 +11893,17 @@ declare global {
         new (): HTMLCfRingProgressElement;
     };
     interface HTMLCfScatterPlotElementEventMap {
-        "cf-point-focus": RowFocus;
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-point-focus": ChartFocus;
     }
     /**
-     * A chart that plots each item by two numbers. `data` is [{ id, label, x, y, group }]. `groups` is [{ key, label, slot }],
+     * A chart that plots each item by two numbers. `data` is [{ label, x, y, series }]. `series` is [{ key, label, color }],
      * at most 3: each takes a color and a marker shape (circle, square, triangle). A 4th group and every group after it is
      * drawn together as "Other" in the neutral color with a diamond. Marks that share a group share a color and a shape.
-     * @fires cf-point-focus - When a mark becomes the active reading, by pointer or keyboard. detail: { index, ...item }, the data item with its index.
      */
     interface HTMLCfScatterPlotElement extends Components.CfScatterPlot, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfScatterPlotElementEventMap>(type: K, listener: (this: HTMLCfScatterPlotElement, ev: CfScatterPlotCustomEvent<HTMLCfScatterPlotElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -11531,6 +11919,13 @@ declare global {
         prototype: HTMLCfScatterPlotElement;
         new (): HTMLCfScatterPlotElement;
     };
+    interface HTMLCfScrollWrapperElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+    }
     /**
      * A scroll wrapper lets content that is wider than the page, such as a table or a code sample, scroll sideways inside
      * its own region, so the page does not scroll sideways. The content is what is between the tags. The region has a
@@ -11538,12 +11933,28 @@ declare global {
      * lies past an edge.
      */
     interface HTMLCfScrollWrapperElement extends Components.CfScrollWrapper, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfScrollWrapperElementEventMap>(type: K, listener: (this: HTMLCfScrollWrapperElement, ev: CfScrollWrapperCustomEvent<HTMLCfScrollWrapperElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfScrollWrapperElementEventMap>(type: K, listener: (this: HTMLCfScrollWrapperElement, ev: CfScrollWrapperCustomEvent<HTMLCfScrollWrapperElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfScrollWrapperElement: {
         prototype: HTMLCfScrollWrapperElement;
         new (): HTMLCfScrollWrapperElement;
     };
     interface HTMLCfSearchInputElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-input": FieldAnswer;
+        "cf-change": FieldAnswer;
+        "cf-invalid": FieldProblem;
         "cf-search": { value: string };
         "cf-clear": void;
     }
@@ -11551,8 +11962,6 @@ declare global {
      * A single-line field for a search query, with a search icon and a button that clears the text. Enter runs the search.
      * @fires input - Native input event, on each change to the text. Use it to filter as the user types.
      * @fires change - When the user commits a change.
-     * @fires cf-search - When the user presses Enter. The detail is `{ value }`. Cancel it to stop the form submitting.
-     * @fires cf-clear - When the user clears the field with the clear button or Escape.
      */
     interface HTMLCfSearchInputElement extends Components.CfSearchInput, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfSearchInputElementEventMap>(type: K, listener: (this: HTMLCfSearchInputElement, ev: CfSearchInputCustomEvent<HTMLCfSearchInputElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -11580,6 +11989,16 @@ declare global {
         prototype: HTMLCfSectionElement;
         new (): HTMLCfSectionElement;
     };
+    interface HTMLCfSelectElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-input": FieldAnswer;
+        "cf-change": FieldAnswer;
+        "cf-invalid": FieldProblem;
+    }
     /**
      * A control that picks one value from a list of options, with its label, hint, and error message. It shows the chosen
      * option and a chevron, and a press anywhere on it opens the list. The list opens under the control, as wide as the control,
@@ -11592,6 +12011,14 @@ declare global {
      * @fires change - When the user chooses another option, after `input`.
      */
     interface HTMLCfSelectElement extends Components.CfSelect, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfSelectElementEventMap>(type: K, listener: (this: HTMLCfSelectElement, ev: CfSelectCustomEvent<HTMLCfSelectElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfSelectElementEventMap>(type: K, listener: (this: HTMLCfSelectElement, ev: CfSelectCustomEvent<HTMLCfSelectElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfSelectElement: {
         prototype: HTMLCfSelectElement;
@@ -11611,13 +12038,18 @@ declare global {
         new (): HTMLCfSequenceDiagramElement;
     };
     interface HTMLCfSideNavigationElementEventMap {
-        "cf-toggle": { open: boolean; label?: string };
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-open": { label?: string };
+        "cf-close": { label?: string };
     }
     /**
      * The links for the pages of one section of an application. At the wide range it is a list of fixed width, or a rail
      * of icons when `collapsed` is set. Below the wide range it is one button, "In this section", that opens the list.
      * It responds to the width of the nearest container, so place it in a layout where that container spans the page.
-     * @fires cf-toggle - When a group or the narrow list opens or closes. The detail holds `open` and, for a group, `label`.
      */
     interface HTMLCfSideNavigationElement extends Components.CfSideNavigation, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfSideNavigationElementEventMap>(type: K, listener: (this: HTMLCfSideNavigationElement, ev: CfSideNavigationCustomEvent<HTMLCfSideNavigationElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -11665,6 +12097,16 @@ declare global {
         prototype: HTMLCfSkeletonElement;
         new (): HTMLCfSkeletonElement;
     };
+    interface HTMLCfSliderElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-input": FieldAnswer;
+        "cf-change": FieldAnswer;
+        "cf-invalid": FieldProblem;
+    }
     /**
      * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
      * show a number field beside the track for an exact entry.
@@ -11674,22 +12116,18 @@ declare global {
      * @fires change - When the user commits a value.
      */
     interface HTMLCfSliderElement extends Components.CfSlider, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfSliderElementEventMap>(type: K, listener: (this: HTMLCfSliderElement, ev: CfSliderCustomEvent<HTMLCfSliderElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfSliderElementEventMap>(type: K, listener: (this: HTMLCfSliderElement, ev: CfSliderCustomEvent<HTMLCfSliderElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfSliderElement: {
         prototype: HTMLCfSliderElement;
         new (): HTMLCfSliderElement;
-    };
-    /**
-     * A tiny line with no axes that shows a trend beside a number. Its size comes from its container: the height is
-     * 1.5em of the text around it, and the width is 6em unless the container sets it. The large size is 3em by 12em.
-     * The line fills the height between its lowest and highest value. With `min` and `max` the scale is fixed, such as 0 to 100
-     * for a percent, so sparklines can be compared with each other. `target` draws a line at a value to reach.
-     */
-    interface HTMLCfSparklineElement extends Components.CfSparkline, HTMLStencilElement {
-    }
-    var HTMLCfSparklineElement: {
-        prototype: HTMLCfSparklineElement;
-        new (): HTMLCfSparklineElement;
     };
     /**
      * A turning ring that shows work in progress in a button-sized or small region. The host has `role="status"`.
@@ -11701,6 +12139,11 @@ declare global {
         new (): HTMLCfSpinnerElement;
     };
     interface HTMLCfSplitPanelScreenElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
         "cf-close": void;
         "cf-resize": { size: number };
     }
@@ -11712,8 +12155,6 @@ declare global {
      * the main content, and a back button returns to it. The consumer opens the panel by setting `open` and `panel-heading`
      * when the reader chooses a record, and puts `aria-expanded` on the control that opened it. When the panel closes,
      * focus returns to the control the reader last used in the main content.
-     * @fires cf-close - The reader closed the panel, with the close button, the back button, or Escape.
-     * @fires cf-resize - The panel size changed. The detail holds `size`, in percent.
      */
     interface HTMLCfSplitPanelScreenElement extends Components.CfSplitPanelScreen, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfSplitPanelScreenElementEventMap>(type: K, listener: (this: HTMLCfSplitPanelScreenElement, ev: CfSplitPanelScreenCustomEvent<HTMLCfSplitPanelScreenElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -11729,6 +12170,13 @@ declare global {
         prototype: HTMLCfSplitPanelScreenElement;
         new (): HTMLCfSplitPanelScreenElement;
     };
+    interface HTMLCfSplitPanelTriggerElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+    }
     /**
      * The control in the main content of a split panel screen that opens the panel, such as a project name in a table. It
      * draws a button that looks like a link. Set `expanded` while the panel shows this record: the button then has
@@ -11736,6 +12184,14 @@ declare global {
      * "Show details", and is not drawn.
      */
     interface HTMLCfSplitPanelTriggerElement extends Components.CfSplitPanelTrigger, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfSplitPanelTriggerElementEventMap>(type: K, listener: (this: HTMLCfSplitPanelTriggerElement, ev: CfSplitPanelTriggerCustomEvent<HTMLCfSplitPanelTriggerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfSplitPanelTriggerElementEventMap>(type: K, listener: (this: HTMLCfSplitPanelTriggerElement, ev: CfSplitPanelTriggerCustomEvent<HTMLCfSplitPanelTriggerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfSplitPanelTriggerElement: {
         prototype: HTMLCfSplitPanelTriggerElement;
@@ -11748,7 +12204,6 @@ declare global {
      * Two panes that share a space, and a handle that the user moves to give one of them more of it: with a mouse, a finger, or the
      * keyboard. Each pane scrolls by itself. Panes side by side come one under the other, without the handle, where the element is
      * narrower than 480 pixels. Three or more panes are a splitter inside a pane of another one.
-     * @fires cf-resize - The user moved the handle. The detail holds `size`, in percent.
      */
     interface HTMLCfSplitterElement extends Components.CfSplitter, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfSplitterElementEventMap>(type: K, listener: (this: HTMLCfSplitterElement, ev: CfSplitterCustomEvent<HTMLCfSplitterElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -11790,13 +12245,17 @@ declare global {
         new (): HTMLCfStatusElement;
     };
     interface HTMLCfStatusStripElementEventMap {
-        "cf-point-focus": RowFocus;
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
-     * `data` is [{ date: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
+     * `data` is [{ label: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
      * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
-     * @fires cf-point-focus - When a day becomes the active reading, by pointer or keyboard. detail: { index, date, status, note }.
      */
     interface HTMLCfStatusStripElement extends Components.CfStatusStrip, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfStatusStripElementEventMap>(type: K, listener: (this: HTMLCfStatusStripElement, ev: CfStatusStripCustomEvent<HTMLCfStatusStripElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -11813,9 +12272,14 @@ declare global {
         new (): HTMLCfStatusStripElement;
     };
     interface HTMLCfStepperElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
         "cf-continue": { step: number };
-        "cf-step-change": { step: number };
-        "cf-finish": void;
+        "cf-change": { step: number };
+        "cf-complete": void;
     }
     /**
      * A stepper shows the steps of a process and where the user is. Each step is a `cf-stepper-step` between the tags, with its
@@ -11824,14 +12288,11 @@ declare global {
      * A step may hold content: the fields of a form, text, a table, anything. Then the stepper is a workflow. It shows the
      * content of the current step, under the steps when they run across and inside the step when they run down, with a
      * Continue and a Back button. Continue sends `cf-continue`, which the page cancels to stay on the step. A step that holds
-     * a `cf-form` goes on only when that form finds nothing wrong. After the last step the stepper sends `cf-finish` and shows
+     * a `cf-form` goes on only when that form finds nothing wrong. After the last step the stepper sends `cf-complete` and shows
      * the `done` slot. A completed step is a way back to it, until the steps are finished. Focus moves to the content of the new step. With `no-actions` the stepper draws no buttons, and the page
      * moves through the steps by setting `current`.
      * Without content the stepper only shows the position, for a process whose steps are pages of their own: a completed step
      * with an `href` is a link back to it.
-     * @fires cf-continue - The user chose Continue. Cancelable: the page checks the step and cancels the event to stay. The detail holds `step`, counted from 1.
-     * @fires cf-step-change - The stepper moved to another step. The detail holds `step`, counted from 1.
-     * @fires cf-finish - The user went on from the last step.
      */
     interface HTMLCfStepperElement extends Components.CfStepper, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfStepperElementEventMap>(type: K, listener: (this: HTMLCfStepperElement, ev: CfStepperCustomEvent<HTMLCfStepperElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -11858,6 +12319,16 @@ declare global {
         prototype: HTMLCfStepperStepElement;
         new (): HTMLCfStepperStepElement;
     };
+    interface HTMLCfSwitchElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-input": FieldAnswer;
+        "cf-change": FieldAnswer;
+        "cf-invalid": FieldProblem;
+    }
     /**
      * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
      * "On" or "Off" word. It submits its value while it is on.
@@ -11865,11 +12336,26 @@ declare global {
      * @fires change - When the user turns the switch on or off.
      */
     interface HTMLCfSwitchElement extends Components.CfSwitch, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfSwitchElementEventMap>(type: K, listener: (this: HTMLCfSwitchElement, ev: CfSwitchCustomEvent<HTMLCfSwitchElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfSwitchElementEventMap>(type: K, listener: (this: HTMLCfSwitchElement, ev: CfSwitchCustomEvent<HTMLCfSwitchElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfSwitchElement: {
         prototype: HTMLCfSwitchElement;
         new (): HTMLCfSwitchElement;
     };
+    interface HTMLCfTableElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+    }
     /**
      * A table shows rows and columns of read-only data under a header row. The caption, its note, and the label of the
      * totals row are attributes. The column names, the rows, and the values of the totals row are properties.
@@ -11885,27 +12371,54 @@ declare global {
      * are chosen by the author, so the element declares no named slot.
      */
     interface HTMLCfTableElement extends Components.CfTable, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfTableElementEventMap>(type: K, listener: (this: HTMLCfTableElement, ev: CfTableCustomEvent<HTMLCfTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfTableElementEventMap>(type: K, listener: (this: HTMLCfTableElement, ev: CfTableCustomEvent<HTMLCfTableElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfTableElement: {
         prototype: HTMLCfTableElement;
         new (): HTMLCfTableElement;
     };
+    interface HTMLCfTableOfContentsElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+    }
     /**
      * A table of contents lists the sections of the page (`cf-section`) with their numbers, in their order, and links to them. It follows when a section is added,
      * moved, renamed or removed. With `pages` it shows the sheet of paper (`document-page`) on which each section starts; the first sheet of the page is 1.
      */
     interface HTMLCfTableOfContentsElement extends Components.CfTableOfContents, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfTableOfContentsElementEventMap>(type: K, listener: (this: HTMLCfTableOfContentsElement, ev: CfTableOfContentsCustomEvent<HTMLCfTableOfContentsElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfTableOfContentsElementEventMap>(type: K, listener: (this: HTMLCfTableOfContentsElement, ev: CfTableOfContentsCustomEvent<HTMLCfTableOfContentsElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfTableOfContentsElement: {
         prototype: HTMLCfTableOfContentsElement;
         new (): HTMLCfTableOfContentsElement;
     };
     interface HTMLCfTabsElementEventMap {
-        "cf-tab-change": { index: number };
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-change": { index: number };
     }
     /**
      * A set of tabs that switch between panels of related content. Put one `cf-tabs-panel` for each tab inside it.
-     * @fires cf-tab-change - When the user selects a tab. `detail.index` is the zero-based index of the new tab.
      */
     interface HTMLCfTabsElement extends Components.CfTabs, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfTabsElementEventMap>(type: K, listener: (this: HTMLCfTabsElement, ev: CfTabsCustomEvent<HTMLCfTabsElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -11932,6 +12445,11 @@ declare global {
         new (): HTMLCfTabsPanelElement;
     };
     interface HTMLCfTagElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
         "cf-remove": { label: string };
     }
     /**
@@ -11939,8 +12457,6 @@ declare global {
      * the icon are attributes. A tag has no content between the tags. `clickable` makes the label a button, and `href`
      * makes it a link. `removable` adds a button that asks the page to remove the tag: the page takes the tag away and
      * moves the focus to the next tag.
-     * @fires click - Native click.
-     * @fires cf-remove - When the user presses the remove button. `detail.label` is the label of the tag.
      */
     interface HTMLCfTagElement extends Components.CfTag, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfTagElementEventMap>(type: K, listener: (this: HTMLCfTagElement, ev: CfTagCustomEvent<HTMLCfTagElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -11956,27 +12472,71 @@ declare global {
         prototype: HTMLCfTagElement;
         new (): HTMLCfTagElement;
     };
+    interface HTMLCfTextInputElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-input": FieldAnswer;
+        "cf-change": FieldAnswer;
+        "cf-invalid": FieldProblem;
+    }
     /**
      * A single-line field for typed text, with its label, hint, and error message.
      */
     interface HTMLCfTextInputElement extends Components.CfTextInput, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfTextInputElementEventMap>(type: K, listener: (this: HTMLCfTextInputElement, ev: CfTextInputCustomEvent<HTMLCfTextInputElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfTextInputElementEventMap>(type: K, listener: (this: HTMLCfTextInputElement, ev: CfTextInputCustomEvent<HTMLCfTextInputElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfTextInputElement: {
         prototype: HTMLCfTextInputElement;
         new (): HTMLCfTextInputElement;
     };
+    interface HTMLCfTextareaElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-input": FieldAnswer;
+        "cf-change": FieldAnswer;
+        "cf-invalid": FieldProblem;
+    }
     /**
      * A multi-line field for longer text, with its label, hint, error message, and an optional character count.
      * @fires input - Native input event, on each change to the text.
      * @fires change - When the user commits a change.
      */
     interface HTMLCfTextareaElement extends Components.CfTextarea, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfTextareaElementEventMap>(type: K, listener: (this: HTMLCfTextareaElement, ev: CfTextareaCustomEvent<HTMLCfTextareaElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfTextareaElementEventMap>(type: K, listener: (this: HTMLCfTextareaElement, ev: CfTextareaCustomEvent<HTMLCfTextareaElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfTextareaElement: {
         prototype: HTMLCfTextareaElement;
         new (): HTMLCfTextareaElement;
     };
     interface HTMLCfTimePickerElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-input": FieldAnswer;
+        "cf-change": FieldAnswer;
+        "cf-invalid": FieldProblem;
         "cf-filter-error": {
     text: string;
     error: Error;
@@ -12027,14 +12587,17 @@ declare global {
         new (): HTMLCfTimelineEventElement;
     };
     interface HTMLCfToastElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
         "cf-action": void;
         "cf-close": { reason: string };
     }
     /**
      * A short message about an action that just happened. Create one with the `showToast` function of `toast.helpers`, or
      * place `cf-toast` in a `cf-toast-region`.
-     * @fires cf-action - When the user presses the action button.
-     * @fires cf-close - When the toast starts to leave. `detail.reason` is `timeout`, `close-button`, `action`, `limit`, or `method`.
      */
     interface HTMLCfToastElement extends Components.CfToast, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfToastElementEventMap>(type: K, listener: (this: HTMLCfToastElement, ev: CfToastCustomEvent<HTMLCfToastElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -12086,6 +12649,16 @@ declare global {
         prototype: HTMLCfTooltipElement;
         new (): HTMLCfTooltipElement;
     };
+    interface HTMLCfTransferListElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-input": FieldAnswer;
+        "cf-change": FieldAnswer;
+        "cf-invalid": FieldProblem;
+    }
     /**
      * Two lists: what the user can choose from, and what is chosen. The user checks items in one list and moves them to
      * the other with a button. Nothing has to be dragged. The control submits every chosen value under its one `name`.
@@ -12093,21 +12666,33 @@ declare global {
      * @fires change - When items move from one list to the other.
      */
     interface HTMLCfTransferListElement extends Components.CfTransferList, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfTransferListElementEventMap>(type: K, listener: (this: HTMLCfTransferListElement, ev: CfTransferListCustomEvent<HTMLCfTransferListElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfTransferListElementEventMap>(type: K, listener: (this: HTMLCfTransferListElement, ev: CfTransferListCustomEvent<HTMLCfTransferListElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfTransferListElement: {
         prototype: HTMLCfTransferListElement;
         new (): HTMLCfTransferListElement;
     };
     interface HTMLCfTreeViewElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
         "cf-select": { id: string; node: TreeNode };
-        "cf-toggle": { id: string; expanded: boolean };
+        "cf-open": { id: string };
+        "cf-close": { id: string };
     }
     /**
      * A nested list that expands and collapses to browse a hierarchy, such as the folders and projects of the service
      * organization. It follows the Tree View pattern of the WAI-ARIA Authoring Practices, with single selection.
      * `nodes` is an array of `{ id, label, detail, icon, children }`. `detail` is optional text beside the label, such as "12 files" or "4.2 GB". `expanded` is the array of expanded node ids.
-     * @fires cf-select - The user selected a node. `detail.id` is its id and `detail.node` is the node.
-     * @fires cf-toggle - The user expanded or collapsed a branch. `detail.id` is its id and `detail.expanded` is the new state.
      */
     interface HTMLCfTreeViewElement extends Components.CfTreeView, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfTreeViewElementEventMap>(type: K, listener: (this: HTMLCfTreeViewElement, ev: CfTreeViewCustomEvent<HTMLCfTreeViewElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -12124,19 +12709,19 @@ declare global {
         new (): HTMLCfTreeViewElement;
     };
     interface HTMLCfTreemapElementEventMap {
-        "cf-point-focus": {
-    index: number;
-    label: string;
-    group: string | undefined;
-    value: number;
-    share: number;
-  };
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-point-focus": ChartFocus;
+        "cf-open": TreemapPath;
     }
     /**
-     * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a list of
-     * groups, [{ label, children: [{ label, value }] }], or a flat list of [{ label, value }]. Each group has one color and
-     * a legend entry. More than 8 groups are combined: the 7 largest stay and the rest become "Other".
-     * @fires cf-point-focus - When a tile becomes the active reading, by pointer or keyboard. detail: { index, label, group, value, share }.
+     * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a flat list, [{ label, value }], or a list of
+     * groups, [{ label, children: [...] }], where a child can have children of its own, to any depth. The chart shows two levels at a time: the groups, each with one
+     * color and a legend entry, and the tiles inside them. A click or the Enter key on a tile opens its group, and the breadcrumb leads back. More than 8 groups are
+     * combined: the 7 largest stay and the rest become "Other", which opens too.
      */
     interface HTMLCfTreemapElement extends Components.CfTreemap, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfTreemapElementEventMap>(type: K, listener: (this: HTMLCfTreemapElement, ev: CfTreemapCustomEvent<HTMLCfTreemapElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -12165,18 +12750,17 @@ declare global {
         new (): HTMLCfUnorderedListElement;
     };
     interface HTMLCfWaterfallChartElementEventMap {
-        "cf-point-focus": {
-    index: number;
-    label: string;
-    value: number;
-    total: number;
-  };
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-point-focus": ChartFocus;
     }
     /**
      * A chart that shows how a starting value changes to an ending value through increases and decreases. `data` is
      * [{ label, value, total }]. An item with `total: true` is a total drawn from zero (its `value` is the level, and when
      * it is left out the running total is used). Every other item is a change that is added to the running total.
-     * @fires cf-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value, total }.
      */
     interface HTMLCfWaterfallChartElement extends Components.CfWaterfallChart, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfWaterfallChartElementEventMap>(type: K, listener: (this: HTMLCfWaterfallChartElement, ev: CfWaterfallChartCustomEvent<HTMLCfWaterfallChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -12198,12 +12782,10 @@ declare global {
         "cf-alert-banner": HTMLCfAlertBannerElement;
         "cf-alluvial-chart": HTMLCfAlluvialChartElement;
         "cf-app-shell": HTMLCfAppShellElement;
-        "cf-area-chart": HTMLCfAreaChartElement;
         "cf-aspect-ratio": HTMLCfAspectRatioElement;
         "cf-avatar": HTMLCfAvatarElement;
         "cf-avatar-group": HTMLCfAvatarGroupElement;
         "cf-badge": HTMLCfBadgeElement;
-        "cf-bar-chart": HTMLCfBarChartElement;
         "cf-block-quote": HTMLCfBlockQuoteElement;
         "cf-bottom-navigation": HTMLCfBottomNavigationElement;
         "cf-breadcrumb": HTMLCfBreadcrumbElement;
@@ -12219,6 +12801,7 @@ declare global {
         "cf-carousel": HTMLCfCarouselElement;
         "cf-cell-grid": HTMLCfCellGridElement;
         "cf-cell-grid-cell": HTMLCfCellGridCellElement;
+        "cf-chart": HTMLCfChartElement;
         "cf-chart-layout": HTMLCfChartLayoutElement;
         "cf-chat": HTMLCfChatElement;
         "cf-chat-message": HTMLCfChatMessageElement;
@@ -12229,7 +12812,6 @@ declare global {
         "cf-color-picker": HTMLCfColorPickerElement;
         "cf-column-chooser": HTMLCfColumnChooserElement;
         "cf-combo-button": HTMLCfComboButtonElement;
-        "cf-combo-chart": HTMLCfComboChartElement;
         "cf-combobox": HTMLCfComboboxElement;
         "cf-confidence-indicator": HTMLCfConfidenceIndicatorElement;
         "cf-confirmation-dialog": HTMLCfConfirmationDialogElement;
@@ -12243,12 +12825,10 @@ declare global {
         "cf-diagram-canvas": HTMLCfDiagramCanvasElement;
         "cf-diagram-group": HTMLCfDiagramGroupElement;
         "cf-diagram-node": HTMLCfDiagramNodeElement;
-        "cf-diverging-bar-chart": HTMLCfDivergingBarChartElement;
         "cf-document-canvas": HTMLCfDocumentCanvasElement;
         "cf-drawer": HTMLCfDrawerElement;
         "cf-drill-down": HTMLCfDrillDownElement;
         "cf-dropdown-menu": HTMLCfDropdownMenuElement;
-        "cf-echart": HTMLCfEchartElement;
         "cf-empty-state": HTMLCfEmptyStateElement;
         "cf-fieldset": HTMLCfFieldsetElement;
         "cf-figure-and-caption": HTMLCfFigureAndCaptionElement;
@@ -12265,7 +12845,6 @@ declare global {
         "cf-gantt-chart": HTMLCfGanttChartElement;
         "cf-gauge": HTMLCfGaugeElement;
         "cf-heatmap": HTMLCfHeatmapElement;
-        "cf-histogram": HTMLCfHistogramElement;
         "cf-hover-card": HTMLCfHoverCardElement;
         "cf-image": HTMLCfImageElement;
         "cf-image-gallery": HTMLCfImageGalleryElement;
@@ -12277,7 +12856,6 @@ declare global {
         "cf-legend": HTMLCfLegendElement;
         "cf-legend-item": HTMLCfLegendItemElement;
         "cf-lightbox": HTMLCfLightboxElement;
-        "cf-line-chart": HTMLCfLineChartElement;
         "cf-link": HTMLCfLinkElement;
         "cf-link-list": HTMLCfLinkListElement;
         "cf-link-list-item": HTMLCfLinkListItemElement;
@@ -12290,7 +12868,6 @@ declare global {
         "cf-media-player": HTMLCfMediaPlayerElement;
         "cf-menubar": HTMLCfMenubarElement;
         "cf-metric-strip": HTMLCfMetricStripElement;
-        "cf-mini-bars": HTMLCfMiniBarsElement;
         "cf-modal-dialog": HTMLCfModalDialogElement;
         "cf-multiselect": HTMLCfMultiselectElement;
         "cf-number-input": HTMLCfNumberInputElement;
@@ -12313,8 +12890,7 @@ declare global {
         "cf-pull-quote": HTMLCfPullQuoteElement;
         "cf-pyramid-chart": HTMLCfPyramidChartElement;
         "cf-radar-chart": HTMLCfRadarChartElement;
-        "cf-radial-bar-chart": HTMLCfRadialBarChartElement;
-        "cf-radial-line-chart": HTMLCfRadialLineChartElement;
+        "cf-radial-chart": HTMLCfRadialChartElement;
         "cf-radio-group": HTMLCfRadioGroupElement;
         "cf-range-bar-chart": HTMLCfRangeBarChartElement;
         "cf-ranked-bar-list": HTMLCfRankedBarListElement;
@@ -12332,7 +12908,6 @@ declare global {
         "cf-signature-block-signer": HTMLCfSignatureBlockSignerElement;
         "cf-skeleton": HTMLCfSkeletonElement;
         "cf-slider": HTMLCfSliderElement;
-        "cf-sparkline": HTMLCfSparklineElement;
         "cf-spinner": HTMLCfSpinnerElement;
         "cf-split-panel-screen": HTMLCfSplitPanelScreenElement;
         "cf-split-panel-trigger": HTMLCfSplitPanelTriggerElement;
@@ -12367,7 +12942,6 @@ declare global {
 declare namespace LocalJSX {
     /**
      * An accordion is a stack of `cf-accordion-item` sections that each open to show content.
-     * @fires cf-toggle - An item opened or closed. Bubbles from the item. `detail.open` is the new state.
      */
     interface CfAccordion {
         /**
@@ -12375,6 +12949,26 @@ declare namespace LocalJSX {
           * @default 3
          */
         "headingLevel"?: number;
+        /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfAccordionCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfAccordionCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfAccordionCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfAccordionCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfAccordionCustomEvent<KeyDetail>) => void;
         /**
           * Shows a button that opens or closes every item.
           * @default false
@@ -12388,7 +12982,6 @@ declare namespace LocalJSX {
     }
     /**
      * An accordion item is a heading that opens and closes one section of content. Use it inside `cf-accordion`.
-     * @fires cf-toggle - The section opened or closed. `detail.open` is the new state.
      */
     interface CfAccordionItem {
         /**
@@ -12397,9 +12990,33 @@ declare namespace LocalJSX {
          */
         "heading"?: string;
         /**
-          * The section opened or closed. `detail.open` is the new state.
+          * After it loses the focus.
          */
-        "onCf-toggle"?: (event: CfAccordionItemCustomEvent<{ open: boolean }>) => void;
+        "onCf-blur"?: (event: CfAccordionItemCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfAccordionItemCustomEvent<HeldKeys>) => void;
+        /**
+          * When the section closes.
+         */
+        "onCf-close"?: (event: CfAccordionItemCustomEvent<void>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfAccordionItemCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfAccordionItemCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfAccordionItemCustomEvent<KeyDetail>) => void;
+        /**
+          * When the section opens.
+         */
+        "onCf-open"?: (event: CfAccordionItemCustomEvent<void>) => void;
         /**
           * Whether the item is open.
           * @default false
@@ -12408,7 +13025,6 @@ declare namespace LocalJSX {
     }
     /**
      * A message for a whole page or service, full width at the top of the content.
-     * @fires cf-close - When the user dismisses the banner. Cancelable. `detail.reason` is `close-button`.
      */
     interface CfAlertBanner {
         /**
@@ -12432,9 +13048,33 @@ declare namespace LocalJSX {
          */
         "live"?: boolean;
         /**
-          * When the user dismisses the banner. Cancelable.
+          * When the user is about to dismiss the banner. `preventDefault()` keeps it.
+         */
+        "onCf-before-close"?: (event: CfAlertBannerCustomEvent<{ reason: 'close-button' }>) => void;
+        /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfAlertBannerCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfAlertBannerCustomEvent<HeldKeys>) => void;
+        /**
+          * When the user has dismissed the banner.
          */
         "onCf-close"?: (event: CfAlertBannerCustomEvent<{ reason: 'close-button' }>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfAlertBannerCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfAlertBannerCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfAlertBannerCustomEvent<KeyDetail>) => void;
         /**
           * The kind of message: info, success, warning, error, or emergency.
           * @default 'info'
@@ -12445,9 +13085,13 @@ declare namespace LocalJSX {
      * A chart that shows how amounts flow from one stage to the next, such as where the budget of a year goes, or how customers move between plans. It is also
      * known as a Sankey diagram. `data` is a list of flows, [{ from, to, value }]. The stage of each item follows from the flows. For items that are in several
      * stages, each flow has the number of the `stage` it starts in, from 1.
-     * @fires cf-point-focus - When a flow becomes the active reading, by pointer or keyboard. detail: { index, from, to, value, share }.
      */
     interface CfAlluvialChart {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
         /**
           * The flows to draw, as a list: where each one comes from, where it goes, and its value. `stage` is the stage it starts in, from 1, for items that are in more than one stage.
           * @default []
@@ -12459,25 +13103,68 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label"?: string;
         /**
-          * When a flow becomes the active reading, by pointer or keyboard. detail: { index, from, to, value, share }.
+          * After it loses the focus.
          */
-        "onCf-point-focus"?: (event: CfAlluvialChartCustomEvent<{
-    index: number;
-    from: string;
-    to: string;
-    value: number;
-    share: number;
-  }>) => void;
+        "onCf-blur"?: (event: CfAlluvialChartCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfAlluvialChartCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfAlluvialChartCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfAlluvialChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfAlluvialChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
+         */
+        "onCf-point-focus"?: (event: CfAlluvialChartCustomEvent<ChartFocus>) => void;
+        /**
+          * The order of the items in each stage, from the top: one list of names for each stage, such as [['Free', 'Team'], ['Team', 'Free']]. A stage with an empty list, and a name that is not in its list, take the order that the chart finds.
+          * @default []
+         */
+        "order"?: string[][];
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -12528,6 +13215,26 @@ declare namespace LocalJSX {
          */
         "header"?: 'fixed' | 'static';
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfAppShellCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfAppShellCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfAppShellCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfAppShellCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfAppShellCustomEvent<KeyDetail>) => void;
+        /**
           * The accessible name of the supporting pane. Without it, the text `supportingInformation` of the language of the page: "Supporting information" in English.
          */
         "paneLabel"?: string;
@@ -12535,99 +13242,6 @@ declare namespace LocalJSX {
           * The text of the link that skips to the main content. Without it, the text `skipToContent` of the language of the page: "Skip to main content" in English.
          */
         "skipLabel"?: string;
-    }
-    /**
-     * A chart that shows the size of a measure over time as a filled area. One series is one area from zero. Two or more series are parts of a total: each is a
-     * band on the one before it, the first series at the bottom, and a missing value counts as 0. `series` is [{ key, label, slot? }]. `data` is
-     * [{ date: '2026-10-01', values: { [key]: number } }], in date order.
-     * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-     */
-    interface CfAreaChart {
-        /**
-          * Notes to place on the chart, each at a data point.
-          * @default []
-         */
-        "annotations"?: DateNote[];
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data"?: ChartRow[];
-        /**
-          * The name of the date column in the table of the data. Without it, the text `date` of the language of the page: "Date" in English.
-         */
-        "dateLabel"?: string;
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * Leaves out the legend.
-          * @default false
-         */
-        "hideLegend"?: boolean;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable"?: boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The highest value of the value axis.
-         */
-        "max"?: number;
-        /**
-          * The lowest value of the value axis.
-         */
-        "min"?: number;
-        /**
-          * When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-         */
-        "onCf-point-focus"?: (event: CfAreaChartCustomEvent<{
-    index: number;
-    date: string | undefined;
-    values: Readonly<Record<string, number | null | undefined>> | undefined;
-  }>) => void;
-        /**
-          * One reference line, with a value and a label, such as a budget limit.
-          * @default null
-         */
-        "reference"?: ChartReference | null;
-        /**
-          * Reference lines to draw across the chart, each with a value and a label.
-          * @default []
-         */
-        "references"?: ChartReference[];
-        /**
-          * The series to draw, each with its name and values.
-          * @default []
-         */
-        "series"?: LineSeries[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary"?: string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
     }
     /**
      * A box that keeps its shape at every width, whatever is in it: a map, a frame from another site, a video, or a picture. The page does not move when the
@@ -12746,106 +13360,6 @@ declare namespace LocalJSX {
         "tone"?: BadgeTone;
     }
     /**
-     * A chart that compares values across categories as bars. `data` is [{ label, value }]. With `series`, [{ key, label, color }], a row is
-     * [{ label, values: { [key]: number } }], and its bars are side by side, or in one stack with `stacked`. A label that is a day, such as 2026-10-01, is written
-     * as a date.
-     * @fires cf-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value, values }.
-     */
-    interface CfBarChart {
-        /**
-          * Notes to place on the chart, each at a category, and at one of its series.
-          * @default []
-         */
-        "annotations"?: CategoryNote[];
-        /**
-          * The name of the category column in the table of the data. Without it, the text `category` of the language of the page, or `date` when the labels are days.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The color of the bars of a chart without series, from 1 to 8.
-          * @default 1
-         */
-        "color"?: number;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data"?: ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable"?: boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * Which values show at the bars: auto (all where they fit, or the highest), all, or none.
-          * @default 'auto'
-         */
-        "labels"?: 'auto' | 'all' | 'none';
-        /**
-          * When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value, values }.
-         */
-        "onCf-point-focus"?: (event: CfBarChartCustomEvent<BarFocus>) => void;
-        /**
-          * Whether the bars stand (vertical) or lie, with the names of the categories at the left (horizontal).
-          * @default 'vertical'
-         */
-        "orientation"?: 'vertical' | 'horizontal';
-        /**
-          * Reference lines to draw across the chart, each with a value and a label.
-          * @default []
-         */
-        "references"?: ChartReference[];
-        /**
-          * The series to draw, each with its key in the values of a row, its name and its color. Without series, each row has one value.
-          * @default []
-         */
-        "series"?: BarSeries[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * The order of the categories: none (the order of the data) or value (the largest first).
-          * @default 'none'
-         */
-        "sort"?: 'none' | 'value';
-        /**
-          * Puts the series of a category in one bar, one on the other, and shows their total.
-          * @default false
-         */
-        "stacked"?: boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary"?: string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
-        /**
-          * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
-         */
-        "valueLabel"?: string;
-    }
-    /**
      * A block quote sets a passage from another source apart from the text around it. The quote is the content between
      * the tags. The name, the detail, and the source label are attributes. A quote with no `name` has no attribution.
      */
@@ -12881,6 +13395,26 @@ declare namespace LocalJSX {
           * The accessible name of the navigation. Without it, the text `main` of the language of the page: "Main" in English.
          */
         "label"?: string;
+        /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfBottomNavigationCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfBottomNavigationCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfBottomNavigationCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfBottomNavigationCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfBottomNavigationCustomEvent<KeyDetail>) => void;
     }
     /**
      * A breadcrumb is a trail of links from the home page to the current page. Each level is a `cf-breadcrumb-item`
@@ -12892,6 +13426,26 @@ declare namespace LocalJSX {
           * The accessible name of the breadcrumb, read by a screen reader. Without it, the text `breadcrumb` of the language of the page: "Breadcrumb" in English.
          */
         "label"?: string;
+        /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfBreadcrumbCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfBreadcrumbCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfBreadcrumbCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfBreadcrumbCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfBreadcrumbCustomEvent<KeyDetail>) => void;
         /**
           * Set this array of { text, href } instead of the child tags. The last entry has no href.
           * @default []
@@ -12910,17 +13464,16 @@ declare namespace LocalJSX {
         "href"?: string;
     }
     /**
-     * A chart that plots each item by two numbers and sizes it by a third. `data` is [{ id, label, x, y, size, group }].
+     * A chart that plots each item by two numbers and sizes it by a third. `data` is [{ label, x, y, size, series }].
      * The area of a bubble is proportional to `size`, so a bubble with 4 times the value has 4 times the area and twice the
      * radius. Bubbles of at most 3 groups take the colors of the scatter plot. All other properties are the scatter plot's.
-     * @fires cf-point-focus - When a bubble becomes the active reading, by pointer or keyboard. detail: { index, id, label, group, x, y, size }.
      */
     interface CfBubbleChart {
         /**
-          * Notes to place on the chart, each at a data point.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "annotations"?: ScatterNote[];
+        "annotations"?: ChartNote[];
         /**
           * The data to draw, as a list of rows.
           * @default []
@@ -12945,20 +13498,30 @@ declare namespace LocalJSX {
          */
         "groupLabel"?: string;
         /**
-          * The groups of marks, each with a key, a label, and a categorical color. At most 3 are drawn apart.
-          * @default []
-         */
-        "groups"?: ScatterGroupInput[];
-        /**
           * The keys of the groups that are switched off.
           * @default []
          */
         "hidden"?: string[];
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * Lets the reader show and hide groups through the legend.
           * @default false
@@ -12974,14 +13537,43 @@ declare namespace LocalJSX {
          */
         "nameLabel"?: string;
         /**
-          * When a mark becomes the active reading, by pointer or keyboard. detail: { index, ...item }, the data item with its index.
+          * After it loses the focus.
          */
-        "onCf-point-focus"?: (event: CfBubbleChartCustomEvent<RowFocus>) => void;
+        "onCf-blur"?: (event: CfBubbleChartCustomEvent<void>) => void;
         /**
-          * Reference lines to draw across the chart, each with a value and a label.
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfBubbleChartCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfBubbleChartCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfBubbleChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfBubbleChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
+         */
+        "onCf-point-focus"?: (event: CfBubbleChartCustomEvent<ChartFocus>) => void;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
-        "references"?: ScatterReference[];
+        "references"?: ChartReference[];
+        /**
+          * The groups of marks, each with a key, a label, and a categorical color. At most 3 are drawn apart.
+          * @default []
+         */
+        "series"?: ScatterGroupInput[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -13039,10 +13631,6 @@ declare namespace LocalJSX {
      * A button starts an action. With `href` it renders a link that looks like a button. With `show="icon"` only its icon
      * shows, and its label is the accessible name and the text of a tooltip. With `toggle` it keeps an on and off state in
      * `pressed`. With `copyValue` or `copyFrom` it copies text to the clipboard and shows whether that worked.
-     * @fires click - Native click. Not fired while disabled or loading.
-     * @fires cf-toggle - When the user changes a toggle button. `detail.pressed` is the new state.
-     * @fires cf-copy - After the text reaches the clipboard. `detail.value` is the copied text.
-     * @fires cf-copy-error - When the copy fails. `detail.value` is the text that was not copied.
      */
     interface CfButton {
         /**
@@ -13120,6 +13708,18 @@ declare namespace LocalJSX {
          */
         "noTooltip"?: boolean;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfButtonCustomEvent<void>) => void;
+        /**
+          * When the user changes a toggle button. `detail.pressed` is the new state.
+         */
+        "onCf-change"?: (event: CfButtonCustomEvent<{ pressed: boolean }>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfButtonCustomEvent<HeldKeys>) => void;
+        /**
           * After the text reaches the clipboard. `detail.value` is the copied text.
          */
         "onCf-copy"?: (event: CfButtonCustomEvent<{ value: string }>) => void;
@@ -13128,9 +13728,17 @@ declare namespace LocalJSX {
          */
         "onCf-copy-error"?: (event: CfButtonCustomEvent<{ value: string }>) => void;
         /**
-          * When the user changes a toggle button. `detail.pressed` is the new state.
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
          */
-        "onCf-toggle"?: (event: CfButtonCustomEvent<{ pressed: boolean }>) => void;
+        "onCf-focus"?: (event: CfButtonCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfButtonCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfButtonCustomEvent<KeyDetail>) => void;
         /**
           * Whether a toggle button is on.
           * @default false
@@ -13246,8 +13854,6 @@ declare namespace LocalJSX {
      * `value` holds the chosen date in single mode. `start` and `end` hold the range when `range` is set. Dates are ISO
      * strings such as `2026-10-30`. The title of a month opens a choice of months and years, so a date many years away is a few clicks. `isDateDisabled` is a function that takes an ISO date and returns true when the date
      * cannot be chosen.
-     * @fires cf-select - When the user chooses a date. `detail.value` in single mode. `detail.start` and `detail.end` in
-     * range mode, where `end` is empty after the first click of a range.
      */
     interface CfCalendar {
         /**
@@ -13276,9 +13882,29 @@ declare namespace LocalJSX {
          */
         "months"?: number;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfCalendarCustomEvent<void>) => void;
+        /**
           * When the user chooses a date. `detail.value` in single mode. `detail.start` and `detail.end` in range mode, where `end` is empty after the first click of a range.
          */
-        "onCf-select"?: (event: CfCalendarCustomEvent<CalendarSelectDetail>) => void;
+        "onCf-change"?: (event: CfCalendarCustomEvent<CalendarSelectDetail>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfCalendarCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfCalendarCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfCalendarCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfCalendarCustomEvent<KeyDetail>) => void;
         /**
           * Draws the calendar without its own border and padding, for use inside a popup.
           * @default false
@@ -13355,17 +13981,16 @@ declare namespace LocalJSX {
         "variant"?: CalloutVariant;
     }
     /**
-     * A chart that shows the first, highest, lowest, and last value of each period. `data` is [{ label, open, high, low, close }],
+     * A chart that shows the first, highest, lowest, and last value of each period. `data` is [{ label, values: { open, high, low, close } }],
      * oldest period first. A period that ended higher has a hollow body, and one that ended lower has a filled body. A period
      * without all four values has no candle and reads "No data".
-     * @fires cf-point-focus - When a candle becomes the active reading, by pointer or keyboard. detail: { index, label, open, high, low, close }.
      */
     interface CfCandlestickChart {
         /**
-          * Notes to place on the chart, each at a data point.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "annotations"?: CategoryNote[];
+        "annotations"?: ChartNote[];
         /**
           * The name of the column of periods in the table of the data. Without it, the text `period` of the language of the page: "Period" in English.
          */
@@ -13385,10 +14010,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The name of the highest value of a period. Without it, the text `high` of the language of the page: "High" in English.
          */
@@ -13403,13 +14043,42 @@ declare namespace LocalJSX {
          */
         "lowLabel"?: string;
         /**
-          * When a candle becomes the active reading, by pointer or keyboard. detail: { index, label, open, high, low, close }.
+          * After it loses the focus.
          */
-        "onCf-point-focus"?: (event: CfCandlestickChartCustomEvent<CandlePointFocus>) => void;
+        "onCf-blur"?: (event: CfCandlestickChartCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfCandlestickChartCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfCandlestickChartCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfCandlestickChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfCandlestickChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
+         */
+        "onCf-point-focus"?: (event: CfCandlestickChartCustomEvent<ChartFocus>) => void;
         /**
           * The name of the first value of a period. Without it, the text `openingPrice` of the language of the page: "Open" in English.
          */
         "openLabel"?: string;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -13482,6 +14151,26 @@ declare namespace LocalJSX {
          */
         "meta"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfCardCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfCardCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfCardCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfCardCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfCardCustomEvent<KeyDetail>) => void;
+        /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
          */
@@ -13496,7 +14185,6 @@ declare namespace LocalJSX {
      * A responsive grid of summary or link cards with a count and an optional sort.
      * `cards` is an array of `{ id, title, description, href, eyebrow, meta, status }`, where `status` is `{ label, tone }`.
      * `sortOptions` is an array of `{ value, label, key, direction }`.
-     * @fires cf-sort - The user chose a sort option. `detail` is `{ value, key, direction }`.
      */
     interface CfCardCollection {
         /**
@@ -13522,6 +14210,26 @@ declare namespace LocalJSX {
           * @default ''
          */
         "nounSingular"?: string;
+        /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfCardCollectionCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfCardCollectionCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfCardCollectionCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfCardCollectionCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfCardCollectionCustomEvent<KeyDetail>) => void;
         /**
           * The user chose a sort option. `detail` is `{ value, key, direction }`.
          */
@@ -13549,7 +14257,6 @@ declare namespace LocalJSX {
     /**
      * One row of items of equal width that scrolls sideways. The reader swipes or scrolls the row, or uses the two buttons, which
      * go to the items before and after the ones that show. It never moves on its own. The buttons are left out when every item fits.
-     * @fires cf-items-change - When other items show. `detail.first` and `detail.last` are the positions of the first and the last item that show whole, counted from 1.
      */
     interface CfCarousel {
         /**
@@ -13573,12 +14280,32 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfCarouselCustomEvent<void>) => void;
+        /**
           * When other items show. `detail.first` and `detail.last` are positions counted from 1.
          */
-        "onCf-items-change"?: (event: CfCarouselCustomEvent<{
+        "onCf-change"?: (event: CfCarouselCustomEvent<{
     first: number;
     last: number;
   }>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfCarouselCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfCarouselCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfCarouselCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfCarouselCustomEvent<KeyDetail>) => void;
     }
     /**
      * A cell grid is a plot of square cells in rows or columns, such as a map of the slots of a resource. The `rows` and
@@ -13637,6 +14364,26 @@ declare namespace LocalJSX {
          */
         "mini"?: boolean;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfCellGridCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfCellGridCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfCellGridCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfCellGridCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfCellGridCustomEvent<KeyDetail>) => void;
+        /**
           * Draws the cells as circles.
           * @default false
          */
@@ -13694,6 +14441,187 @@ declare namespace LocalJSX {
         "row"?: number;
     }
     /**
+     * A chart of bars, lines and areas on one axis of values. `data` is [{ label, value }]. With `series`, [{ key, label, type, color }], a row is
+     * [{ label, values: { [key]: number } }], and each series is drawn as its `type` says: bar, line or area. A label that is a day, such as 2026-10-01, is written as a
+     * date. With `display="spark"` the chart is as high as a line of text and has no axes.
+     */
+    interface CfChart {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
+        /**
+          * The name of the category column in the table of the data. Without it, the text `category` of the language of the page, or `date` when the labels are days.
+         */
+        "categoryLabel"?: string;
+        /**
+          * The color of a chart without series, from 1 to 8, or sign: one color for bars above zero, another for those below, and a sign at each value.
+          * @default 1
+         */
+        "color"?: number | 'sign';
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data"?: ChartRow[];
+        /**
+          * With `display="spark"`: hides the chart from assistive technology, for one beside a number that says the same.
+          * @default false
+         */
+        "decorative"?: boolean;
+        /**
+          * The full chart, or spark: a small one for a line of text, a table cell or a card, with no axes, legend or table.
+          * @default 'full'
+         */
+        "display"?: 'full' | 'spark';
+        /**
+          * Draws every bar but the last in a quiet color.
+          * @default false
+         */
+        "emphasizeLast"?: boolean;
+        /**
+          * With `display="spark"`: a press on the small chart opens the full one in a dialog.
+          * @default false
+         */
+        "expandable"?: boolean;
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format"?: NumberFormat;
+        /**
+          * The level of the headings of the small charts, from 1 to 6, that fits the outline of the page.
+          * @default 3
+         */
+        "headingLevel"?: number;
+        /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Which values show at the bars: auto (all where they fit, or the highest), all, or none.
+          * @default 'auto'
+         */
+        "labels"?: 'auto' | 'all' | 'none';
+        /**
+          * One chart with all series, or a small chart for each: auto (small charts for more than 4 lines), single, or multiples.
+          * @default 'auto'
+         */
+        "layout"?: 'auto' | 'single' | 'multiples';
+        /**
+          * The highest value of the value axis.
+         */
+        "max"?: number;
+        /**
+          * The lowest value of the value axis. A chart with a bar or an area always holds zero.
+         */
+        "min"?: number;
+        /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfChartCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfChartCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfChartCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
+         */
+        "onCf-point-focus"?: (event: CfChartCustomEvent<ChartFocus>) => void;
+        /**
+          * The direction of the bars: vertical, or horizontal with the names of the categories at the left. A chart with a line or an area is always vertical.
+          * @default 'vertical'
+         */
+        "orientation"?: 'vertical' | 'horizontal';
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
+        /**
+          * The series to draw, each with its key in the values of a row, its name, its type (bar, line, or area) and its color (1 to 8, or a severity). One with `plan` is a dashed line. Without series, each row has one value.
+          * @default []
+         */
+        "series"?: ChartSeries[];
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: Size;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * The order of the categories: none (the order of the data) or value (the largest first).
+          * @default 'none'
+         */
+        "sort"?: 'none' | 'value';
+        /**
+          * Puts the bars of a category in one bar, one on the other, or the areas in bands, and shows their total.
+          * @default false
+         */
+        "stacked"?: boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * How a series is drawn that does not say it itself, and the values of a chart without series: bar, line, or area.
+          * @default 'bar'
+         */
+        "type"?: SeriesType;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit"?: string;
+        /**
+          * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
+         */
+        "valueLabel"?: string;
+    }
+    /**
      * The arrangement around one chart: its title, a one-sentence takeaway, a legend, the date of the data, and actions. It has no frame of its
      * own. Put it in a `cf-card`, on a slide, in a report, or on the page.
      */
@@ -13740,11 +14668,30 @@ declare namespace LocalJSX {
           * Who or what the conversation is with, for screen readers, such as "Conversation with Mara Lind". Without it, the text `conversation` of the language of the page: "Conversation" in English.
          */
         "label"?: string;
+        /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfChatCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfChatCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfChatCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfChatCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfChatCustomEvent<KeyDetail>) => void;
     }
     /**
      * One message of a `cf-chat`, with who wrote it, when, and whether it was sent. The user's own messages are at the end of the
      * line, and those of others at the start.
-     * @fires cf-retry - The user asks to send the message again, after `state` was failed.
      */
     interface CfChatMessage {
         /**
@@ -13834,6 +14781,38 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfCheckboxCustomEvent<void>) => void;
+        /**
+          * When a change is finished: the user leaves a text field, or makes a choice. `detail.value` is the answer.
+         */
+        "onCf-change"?: (event: CfCheckboxCustomEvent<FieldAnswer>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfCheckboxCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfCheckboxCustomEvent<void>) => void;
+        /**
+          * At every step of a change, such as each letter. `detail.value` is the answer so far.
+         */
+        "onCf-input"?: (event: CfCheckboxCustomEvent<FieldAnswer>) => void;
+        /**
+          * When a check finds the answer wrong or missing. `detail.message` says what is wrong.
+         */
+        "onCf-invalid"?: (event: CfCheckboxCustomEvent<FieldProblem>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfCheckboxCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfCheckboxCustomEvent<KeyDetail>) => void;
+        /**
           * Adds "(optional)" to the label.
           * @default false
          */
@@ -13896,6 +14875,38 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfCheckboxGroupCustomEvent<void>) => void;
+        /**
+          * When a change is finished: the user leaves a text field, or makes a choice. `detail.value` is the answer.
+         */
+        "onCf-change"?: (event: CfCheckboxGroupCustomEvent<FieldAnswer>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfCheckboxGroupCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfCheckboxGroupCustomEvent<void>) => void;
+        /**
+          * At every step of a change, such as each letter. `detail.value` is the answer so far.
+         */
+        "onCf-input"?: (event: CfCheckboxGroupCustomEvent<FieldAnswer>) => void;
+        /**
+          * When a check finds the answer wrong or missing. `detail.message` says what is wrong.
+         */
+        "onCf-invalid"?: (event: CfCheckboxGroupCustomEvent<FieldProblem>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfCheckboxGroupCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfCheckboxGroupCustomEvent<KeyDetail>) => void;
+        /**
           * Adds "(optional)" to the label.
           * @default false
          */
@@ -13930,7 +14941,6 @@ declare namespace LocalJSX {
      * `role="listbox"` with one tab stop, and the arrow keys move around the dial.
      * `value` holds the time as hh:mm in 24 hours, such as `14:30`. It stays empty until both the hour and the minute are
      * chosen.
-     * @fires cf-select - When the user chooses a time. `detail.value` is the time as hh:mm in 24 hours.
      */
     interface CfClockFace {
         /**
@@ -13948,9 +14958,29 @@ declare namespace LocalJSX {
          */
         "min"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfClockFaceCustomEvent<void>) => void;
+        /**
           * When the user chooses a time. `detail.value` is the time as hh:mm in 24 hours.
          */
-        "onCf-select"?: (event: CfClockFaceCustomEvent<ClockFaceSelectDetail>) => void;
+        "onCf-change"?: (event: CfClockFaceCustomEvent<ClockFaceSelectDetail>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfClockFaceCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfClockFaceCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfClockFaceCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfClockFaceCustomEvent<KeyDetail>) => void;
         /**
           * Draws the clock without its own border and padding, for use inside a popup.
           * @default false
@@ -13998,6 +15028,26 @@ declare namespace LocalJSX {
           * @default false
          */
         "noCopy"?: boolean;
+        /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfCodeBlockCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfCodeBlockCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfCodeBlockCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfCodeBlockCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfCodeBlockCustomEvent<KeyDetail>) => void;
         /**
           * The kind of code, which decides the colors of the text.
           * @default ''
@@ -14067,6 +15117,38 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfColorPickerCustomEvent<void>) => void;
+        /**
+          * When a change is finished: the user leaves a text field, or makes a choice. `detail.value` is the answer.
+         */
+        "onCf-change"?: (event: CfColorPickerCustomEvent<FieldAnswer>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfColorPickerCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfColorPickerCustomEvent<void>) => void;
+        /**
+          * At every step of a change, such as each letter. `detail.value` is the answer so far.
+         */
+        "onCf-input"?: (event: CfColorPickerCustomEvent<FieldAnswer>) => void;
+        /**
+          * When a check finds the answer wrong or missing. `detail.message` says what is wrong.
+         */
+        "onCf-invalid"?: (event: CfColorPickerCustomEvent<FieldProblem>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfColorPickerCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfColorPickerCustomEvent<KeyDetail>) => void;
+        /**
           * Adds a slider for how opaque the color is. Without it a code of a transparent color is refused.
           * @default false
          */
@@ -14096,7 +15178,6 @@ declare namespace LocalJSX {
      * A button that opens a list of checkboxes that show and hide the columns of a data table. It does not change the
      * table: the page passes the visible columns to the table's `columns`.
      * `columns` is an array of `{ key, label, locked }`. `hidden` is the array of hidden column keys.
-     * @fires cf-columns-change - A column was shown or hidden. `detail.hidden` lists the hidden keys and `detail.visible` lists the shown keys, in table order.
      */
     interface CfColumnChooser {
         /**
@@ -14124,12 +15205,32 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfColumnChooserCustomEvent<void>) => void;
+        /**
           * A column was shown or hidden. `detail.hidden` lists the hidden keys and `detail.visible` lists the shown keys, in table order.
          */
-        "onCf-columns-change"?: (event: CfColumnChooserCustomEvent<{
+        "onCf-change"?: (event: CfColumnChooserCustomEvent<{
     hidden: string[];
     visible: string[];
   }>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfColumnChooserCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfColumnChooserCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfColumnChooserCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfColumnChooserCustomEvent<KeyDetail>) => void;
         /**
           * Whether the panel is open.
           * @default false
@@ -14145,9 +15246,6 @@ declare namespace LocalJSX {
      * A button with other ways to do the same action in a menu, such as Save with Save as draft, or Export with a list of file
      * formats. The main part acts at once and the arrow beside it opens the menu. With `menuOnly` the whole button opens the menu.
      * Each entry of `items` is an entry of the dropdown menu: `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`.
-     * @fires click - Native click on the main part. Not fired while disabled or loading, or with `menuOnly`. Clicks on the arrow and in the menu do not
-     * reach the host.
-     * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
      */
     interface CfComboButton {
         /**
@@ -14193,6 +15291,26 @@ declare namespace LocalJSX {
          */
         "menuOnly"?: boolean;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfComboButtonCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfComboButtonCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfComboButtonCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfComboButtonCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfComboButtonCustomEvent<KeyDetail>) => void;
+        /**
           * When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. `detail.checked` says whether an item with a `type` is now checked.
          */
         "onCf-select"?: (event: CfComboButtonCustomEvent<MenuChoice>) => void;
@@ -14213,76 +15331,6 @@ declare namespace LocalJSX {
         "variant"?: MenuButtonVariant;
     }
     /**
-     * A chart that shows bars and lines on one value scale, such as monthly spend as bars and the budget as a line. It has
-     * one value axis and never a second one. `series` is [{ key, label, type: 'bar' | 'line', slot }]. `data` is
-     * [{ label, values: { [key]: number } }].
-     * @fires cf-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
-     */
-    interface CfComboChart {
-        /**
-          * Notes to place on the chart, each at a data point.
-          * @default []
-         */
-        "annotations"?: CategoryNote[];
-        /**
-          * The name of the category column in the table of the data. Without it, the text `period` of the language of the page: "Period" in English.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data"?: ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable"?: boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
-         */
-        "onCf-point-focus"?: (event: CfComboChartCustomEvent<{
-    index: number;
-    label: string | undefined;
-    values: Readonly<Record<string, number | null | undefined>> | undefined;
-  }>) => void;
-        /**
-          * The series to draw, each with its name and values.
-          * @default []
-         */
-        "series"?: BarLineSeries[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary"?: string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
-    }
-    /**
      * An editable combobox with a list of suggestions. The user types, the list narrows to the matching options, and the
      * user chooses one. The control submits the value of the chosen option. Follows the Editable Combobox With List
      * Autocomplete pattern of the WAI-ARIA Authoring Practices.
@@ -14298,7 +15346,6 @@ declare namespace LocalJSX {
      * suggestions: Enter sends the typed text, and an arrow key goes into the suggestions.
      * @fires input - When the chosen option changes.
      * @fires change - When the user chooses an option, or clears the field.
-     * @fires cf-filter-error - When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
      */
     interface CfCombobox {
         /**
@@ -14382,12 +15429,44 @@ declare namespace LocalJSX {
          */
         "noResultsText"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfComboboxCustomEvent<void>) => void;
+        /**
+          * When a change is finished: the user leaves a text field, or makes a choice. `detail.value` is the answer.
+         */
+        "onCf-change"?: (event: CfComboboxCustomEvent<FieldAnswer>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfComboboxCustomEvent<HeldKeys>) => void;
+        /**
           * When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
          */
         "onCf-filter-error"?: (event: CfComboboxCustomEvent<{
     text: string;
     error: Error;
   }>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfComboboxCustomEvent<void>) => void;
+        /**
+          * At every step of a change, such as each letter. `detail.value` is the answer so far.
+         */
+        "onCf-input"?: (event: CfComboboxCustomEvent<FieldAnswer>) => void;
+        /**
+          * When a check finds the answer wrong or missing. `detail.message` says what is wrong.
+         */
+        "onCf-invalid"?: (event: CfComboboxCustomEvent<FieldProblem>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfComboboxCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfComboboxCustomEvent<KeyDetail>) => void;
         /**
           * Whether the item is open.
           * @default false
@@ -14444,9 +15523,6 @@ declare namespace LocalJSX {
     /**
      * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true
      * or false.
-     * @fires cf-confirm - When the user presses the confirm button.
-     * @fires cf-cancel - When the user cancels with the cancel button, Escape, the close button, or the backdrop.
-     * @fires cf-close - When the dialog has closed. Comes from the modal dialog inside.
      */
     interface CfConfirmationDialog {
         /**
@@ -14555,8 +15631,6 @@ declare namespace LocalJSX {
      * submenu. Mark the rows or items that open the menu with a `data-context` attribute: its value comes back in `detail.context`.
      * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
      * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
-     * @fires cf-context-open - Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target.
-     * @fires cf-select - The user chose an item. `detail.value` is the item's value and `detail.context` is the context.
      */
     interface CfContextMenu {
         /**
@@ -14571,7 +15645,7 @@ declare namespace LocalJSX {
         /**
           * Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target.
          */
-        "onCf-context-open"?: (event: CfContextMenuCustomEvent<{ context: string }>) => void;
+        "onCf-open"?: (event: CfContextMenuCustomEvent<{ context: string }>) => void;
         /**
           * The user chose an item. `detail.value` is the item's value and `detail.context` is the context.
          */
@@ -14587,9 +15661,6 @@ declare namespace LocalJSX {
      * `columns` is an array of `{ key, label, sortable, align: 'start' | 'end', numeric, width, render }`. `render` is an
      * optional function `(value, row) => markup` for status pills, links, and badges. `rows` is an array of
      * objects, each with a unique `id`.
-     * @fires cf-sort - The user changed the sort. `detail.key` is the column key and `detail.direction` is `ascending`, `descending`, or `none`. With `server-side`, the consumer replaces `rows`.
-     * @fires cf-selection-change - The selection changed. `detail.ids` lists the selected row ids.
-     * @fires cf-row-toggle - The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
      */
     interface CfDataTable {
         /**
@@ -14637,18 +15708,39 @@ declare namespace LocalJSX {
          */
         "loading"?: boolean;
         /**
-          * The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
+          * After it loses the focus.
          */
-        "onCf-row-toggle"?: (event: CfDataTableCustomEvent<{
-    id: string | number;
-    open: boolean;
-  }>) => void;
+        "onCf-blur"?: (event: CfDataTableCustomEvent<void>) => void;
         /**
           * The selection changed. `detail.ids` lists the selected row ids.
          */
-        "onCf-selection-change"?: (event: CfDataTableCustomEvent<{
+        "onCf-change"?: (event: CfDataTableCustomEvent<{
     ids: SelectedIds;
   }>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfDataTableCustomEvent<HeldKeys>) => void;
+        /**
+          * When the detail of a row closes. `detail.id` is the id of the row.
+         */
+        "onCf-close"?: (event: CfDataTableCustomEvent<{ id: string | number }>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfDataTableCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfDataTableCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfDataTableCustomEvent<KeyDetail>) => void;
+        /**
+          * When the detail of a row opens. `detail.id` is the id of the row.
+         */
+        "onCf-open"?: (event: CfDataTableCustomEvent<{ id: string | number }>) => void;
         /**
           * The user changed the sort. `detail.key` is the column key and `detail.direction` is `ascending`, `descending`, or `none`. With `server-side`, the consumer replaces `rows`.
          */
@@ -14798,6 +15890,38 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfDatePickerCustomEvent<void>) => void;
+        /**
+          * When a change is finished: the user leaves a text field, or makes a choice. `detail.value` is the answer.
+         */
+        "onCf-change"?: (event: CfDatePickerCustomEvent<FieldAnswer>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfDatePickerCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfDatePickerCustomEvent<void>) => void;
+        /**
+          * At every step of a change, such as each letter. `detail.value` is the answer so far.
+         */
+        "onCf-input"?: (event: CfDatePickerCustomEvent<FieldAnswer>) => void;
+        /**
+          * When a check finds the answer wrong or missing. `detail.message` says what is wrong.
+         */
+        "onCf-invalid"?: (event: CfDatePickerCustomEvent<FieldProblem>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfDatePickerCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfDatePickerCustomEvent<KeyDetail>) => void;
+        /**
           * Whether the item is open.
           * @default false
          */
@@ -14915,6 +16039,38 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfDateRangePickerCustomEvent<void>) => void;
+        /**
+          * When a change is finished: the user leaves a text field, or makes a choice. `detail.value` is the answer.
+         */
+        "onCf-change"?: (event: CfDateRangePickerCustomEvent<FieldAnswer>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfDateRangePickerCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfDateRangePickerCustomEvent<void>) => void;
+        /**
+          * At every step of a change, such as each letter. `detail.value` is the answer so far.
+         */
+        "onCf-input"?: (event: CfDateRangePickerCustomEvent<FieldAnswer>) => void;
+        /**
+          * When a check finds the answer wrong or missing. `detail.message` says what is wrong.
+         */
+        "onCf-invalid"?: (event: CfDateRangePickerCustomEvent<FieldProblem>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfDateRangePickerCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfDateRangePickerCustomEvent<KeyDetail>) => void;
+        /**
           * Whether the item is open.
           * @default false
          */
@@ -14998,7 +16154,6 @@ declare namespace LocalJSX {
     /**
      * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
      * animation.
-     * @fires toggle - It opened or closed. `detail.open` is the new state.
      */
     interface CfDetails {
         /**
@@ -15012,7 +16167,35 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
-          * Whether the content is shown. It fires `toggle` when it opens or closes.
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfDetailsCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfDetailsCustomEvent<HeldKeys>) => void;
+        /**
+          * When the content closes.
+         */
+        "onCf-close"?: (event: CfDetailsCustomEvent<void>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfDetailsCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfDetailsCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfDetailsCustomEvent<KeyDetail>) => void;
+        /**
+          * When the content opens.
+         */
+        "onCf-open"?: (event: CfDetailsCustomEvent<void>) => void;
+        /**
+          * Whether the content is shown.
           * @default false
          */
         "open"?: boolean;
@@ -15133,82 +16316,6 @@ declare namespace LocalJSX {
         "statusText"?: string;
     }
     /**
-     * A chart that compares a change across categories as horizontal bars that run right (increase) or left (decrease) from
-     * a zero line. `data` is [{ label, value }].
-     * @fires cf-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
-     */
-    interface CfDivergingBarChart {
-        /**
-          * The name of the category column in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data"?: ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'percent'
-         */
-        "format"?: NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable"?: boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The name of the bars below zero. Without it, the text `decrease` of the language of the page: "Decrease" in English.
-         */
-        "negativeLabel"?: string;
-        /**
-          * When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
-         */
-        "onCf-point-focus"?: (event: CfDivergingBarChartCustomEvent<{
-    index: number;
-    label: string;
-    value: number | null | undefined;
-  }>) => void;
-        /**
-          * The name of the bars above zero. Without it, the text `increase` of the language of the page: "Increase" in English.
-         */
-        "positiveLabel"?: string;
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * The order of the bars: value (largest increase first) or none (the order of the data).
-          * @default 'value'
-         */
-        "sort"?: 'value' | 'none';
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary"?: string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
-        /**
-          * The name of the value column in the table of the data. Without it, the text `change` of the language of the page: "Change" in English.
-         */
-        "valueLabel"?: string;
-    }
-    /**
      * A document canvas shows the content between its tags as a document on paper. It splits the content into sheets by itself,
      * repeats the running header and footer on each, and counts the pages. When the content changes, it splits it again. Printed,
      * each sheet is one page.
@@ -15216,7 +16323,6 @@ declare namespace LocalJSX {
      * sheet goes on on the next one, between two rows or items, and a table shows its header row again there. A heading stays with the
      * block after it. The CSS
      * properties `break-before: page` and `break-after: page` on a block start a sheet, and `page-break-rule` has classes for them.
-     * @fires cf-pages-change - The document has another number of pages. detail: { pages }.
      */
     interface CfDocumentCanvas {
         /**
@@ -15252,7 +16358,7 @@ declare namespace LocalJSX {
         /**
           * The document has another number of pages. detail: { pages }.
          */
-        "onCf-pages-change"?: (event: CfDocumentCanvasCustomEvent<{ pages: number }>) => void;
+        "onCf-change"?: (event: CfDocumentCanvasCustomEvent<{ pages: number }>) => void;
         /**
           * How the paper is turned: portrait or landscape.
           * @default 'portrait'
@@ -15267,8 +16373,6 @@ declare namespace LocalJSX {
     /**
      * A side panel that slides in from the start or end edge and blocks the page until it closes. It uses the native
      * dialog element and `showModal()`.
-     * @fires cf-open - When the drawer has opened and focus has moved inside.
-     * @fires cf-close - When the drawer has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
      */
     interface CfDrawer {
         /**
@@ -15277,9 +16381,33 @@ declare namespace LocalJSX {
          */
         "heading"?: string;
         /**
+          * When the user is about to close it. `detail.reason` is the reason of `cf-close`. `preventDefault()` keeps it open, for example while there is unsaved work. The method `close` does not ask.
+         */
+        "onCf-before-close"?: (event: CfDrawerCustomEvent<{ reason: string }>) => void;
+        /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfDrawerCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfDrawerCustomEvent<HeldKeys>) => void;
+        /**
           * When the drawer has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
          */
         "onCf-close"?: (event: CfDrawerCustomEvent<{ reason: string }>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfDrawerCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfDrawerCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfDrawerCustomEvent<KeyDetail>) => void;
         /**
           * When the drawer has opened and focus has moved inside.
          */
@@ -15311,13 +16439,10 @@ declare namespace LocalJSX {
      * opens that level: the drill-down shows its block, adds the level left to the breadcrumb, and moves the focus to the new
      * title. The breadcrumb and the browser Back button return to a level, with its filter and its scroll position.
      * A block with `data-filter`, the value of a filter, is shown only while that filter is chosen. A level without a block is
-     * one that the page loads later: on `cf-drill-open` the page adds its block, or changes the content that is in no block,
+     * one that the page loads later: on `cf-open` the page adds its block, or changes the content that is in no block,
      * which every level shows.
      * `trail` is the levels above the current one, [{ id, title }]. `filters` is [{ value, label, text }]: the choices of the
      * filter that every level carries. `text` is the words in the context line and defaults to the label.
-     * @fires cf-drill-open - A link in the figures opened a level. detail: { level, title, trail, filter }.
-     * @fires cf-drill-back - The user returned to a level above. detail: { level, title, trail, filter }.
-     * @fires cf-filter-change - The user changed the filter. detail: { filter }. The change applies to this level and below.
      */
     interface CfDrillDown {
         /**
@@ -15360,17 +16485,37 @@ declare namespace LocalJSX {
          */
         "level"?: string;
         /**
-          * The user returned to a level above. detail: { level, title, trail, filter }.
+          * After it loses the focus.
          */
-        "onCf-drill-back"?: (event: CfDrillDownCustomEvent<DrillChange>) => void;
-        /**
-          * A link in the figures opened a level. detail: { level, title, trail, filter }.
-         */
-        "onCf-drill-open"?: (event: CfDrillDownCustomEvent<DrillChange>) => void;
+        "onCf-blur"?: (event: CfDrillDownCustomEvent<void>) => void;
         /**
           * The user changed the filter. detail: { filter }. The change applies to this level and below.
          */
-        "onCf-filter-change"?: (event: CfDrillDownCustomEvent<{ filter: string }>) => void;
+        "onCf-change"?: (event: CfDrillDownCustomEvent<{ filter: string }>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfDrillDownCustomEvent<HeldKeys>) => void;
+        /**
+          * The user returned to a level above. detail: { level, title, trail, filter }.
+         */
+        "onCf-close"?: (event: CfDrillDownCustomEvent<DrillChange>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfDrillDownCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfDrillDownCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfDrillDownCustomEvent<KeyDetail>) => void;
+        /**
+          * A link in the figures opened a level. detail: { level, title, trail, filter }.
+         */
+        "onCf-open"?: (event: CfDrillDownCustomEvent<DrillChange>) => void;
         /**
           * The period, shown at the start of the context line.
           * @default ''
@@ -15393,8 +16538,6 @@ declare namespace LocalJSX {
      * What opens the menu can be anything: an element with `slot="trigger"` takes the place of the label, the icon and the chevron inside the button, such as an
      * avatar and a name. `variant="plain"` then takes the frame, the fill and the padding of a button away, so the element is all that shows. An element with
      * `slot="header"` shows above the items, such as the name and the account of the person who is signed in.
-     * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has
-     * no value.
      */
     interface CfDropdownMenu {
         /**
@@ -15421,6 +16564,26 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfDropdownMenuCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfDropdownMenuCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfDropdownMenuCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfDropdownMenuCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfDropdownMenuCustomEvent<KeyDetail>) => void;
+        /**
           * When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. `detail.checked` says whether an item with a `type` is now checked.
          */
         "onCf-select"?: (event: CfDropdownMenuCustomEvent<MenuChoice>) => void;
@@ -15446,57 +16609,10 @@ declare namespace LocalJSX {
         "variant"?: MenuButtonVariant | 'plain';
     }
     /**
-     * A chart drawn with Apache ECharts for large zoomable data, flows (Sankey), calendar heatmaps, and graphs. The
-     * engineer sets `option`, the ECharts option object, and never sets color or font. Series take the 8 categorical
-     * chart colors in their fixed order, starting at `color-start`. Colors, fonts, and sizes come from the design tokens
-     * and are applied again, on the same chart, when the page theme changes. A new `option` or `color-start` is drawn on the
-     * same chart too. `table` is `{ columns: string[], rows: (string | number)[][] }` and fills the data table under the chart. To change the data, set a new `table`: the data table is built again only when
-     * `table` or `heading` is a new value, so a table that is edited in place is not drawn again.
-     */
-    interface CfEchart {
-        /**
-          * The categorical color the series start at, from 1 to 8.
-          * @default 1
-         */
-        "colorStart"?: number;
-        /**
-          * One sentence that says what the chart shows. It is part of the accessible name.
-          * @default ''
-         */
-        "description"?: string;
-        /**
-          * The heading of the chart. It names the chart and the data table.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "height"?: Size;
-        /**
-          * Leaves out the heading. It stays in the accessible name.
-          * @default false
-         */
-        "hideHeading"?: boolean;
-        /**
-          * The chart to draw, as an ECharts option. The element sets the colors and the fonts.
-          * @default null
-         */
-        "option"?: OptionObject | null;
-        /**
-          * The table of the data under the chart: its columns and its rows.
-          * @default null
-         */
-        "table"?: EchartTable | null;
-    }
-    /**
      * Says why a list, a region or a page has nothing to show, and what to do next. The title is `heading`, the text is the content between the tags, and the
      * buttons go in the `actions` slot.
      * With `kind="no-results"` it writes the title, the text, up to 3 suggestions and the Clear button itself, from `noun`, `query` and `filters`. With
      * `kind="error"` it draws the Try again button, a link to the status of the service, and a line with a reference code, and a screen reader hears it at once.
-     * @fires clear - The user pressed Clear search or Clear filters. The page resets the search and the filters.
-     * @fires retry - The user pressed Try again. The page repeats the request and sets `retrying` while it runs.
      */
     interface CfEmptyState {
         /**
@@ -15539,11 +16655,11 @@ declare namespace LocalJSX {
         /**
           * The user pressed Clear search or Clear filters. The page resets the search and the filters.
          */
-        "onClear"?: (event: CfEmptyStateCustomEvent<void>) => void;
+        "onCf-clear"?: (event: CfEmptyStateCustomEvent<void>) => void;
         /**
           * The user pressed Try again. The page repeats the request and sets `retrying` while it runs.
          */
-        "onRetry"?: (event: CfEmptyStateCustomEvent<void>) => void;
+        "onCf-retry"?: (event: CfEmptyStateCustomEvent<void>) => void;
         /**
           * It stands for the whole page and not for a region of it: there is more room around it, the heading is of level 1, and an error is no alert.
           * @default false
@@ -15702,6 +16818,38 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfFileUploadCustomEvent<void>) => void;
+        /**
+          * When a change is finished: the user leaves a text field, or makes a choice. `detail.value` is the answer.
+         */
+        "onCf-change"?: (event: CfFileUploadCustomEvent<FieldAnswer>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfFileUploadCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfFileUploadCustomEvent<void>) => void;
+        /**
+          * At every step of a change, such as each letter. `detail.value` is the answer so far.
+         */
+        "onCf-input"?: (event: CfFileUploadCustomEvent<FieldAnswer>) => void;
+        /**
+          * When a check finds the answer wrong or missing. `detail.message` says what is wrong.
+         */
+        "onCf-invalid"?: (event: CfFileUploadCustomEvent<FieldProblem>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfFileUploadCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfFileUploadCustomEvent<KeyDetail>) => void;
+        /**
           * Adds "(optional)" to the label.
           * @default false
          */
@@ -15722,12 +16870,10 @@ declare namespace LocalJSX {
      * filtered now as tags that can be removed, with a "Clear all" button and the number of results, and it moves the fields into a drawer when there is
      * little room.
      * With `table`, the bar also filters a `cf-data-table` by itself and counts its rows: the `name` of each field is the key of a column, and the search
-     * looks in all columns. Without `table`, the page decides which records match: it listens to `cf-filters-change` and sets `count` and `total`.
+     * looks in all columns. Without `table`, the page decides which records match: it listens to `cf-change` and sets `count` and `total`.
      * The controls are `cf-select`, `cf-combobox`, `cf-multiselect`, `cf-text-input`, or a native control. A filter is
      * active when its value is not empty. A `cf-multiselect` makes one tag for each chosen value. The bar listens to the
      * `input` and `change` events of the controls.
-     * @fires cf-filters-change - When a control changes, or the user removes a tag or chooses Clear all. `detail.filters`
-     * lists the active filters as `{ name, label, value, text, search }`.
      */
     interface CfFilterBar {
         /**
@@ -15744,11 +16890,31 @@ declare namespace LocalJSX {
          */
         "noun"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfFilterBarCustomEvent<void>) => void;
+        /**
           * When a control changes, or the user removes a tag or chooses Clear all. `detail.filters` lists the active filters as `{ name, label, value, text, search }`.
          */
-        "onCf-filters-change"?: (event: CfFilterBarCustomEvent<{
+        "onCf-change"?: (event: CfFilterBarCustomEvent<{
     filters: FilterDetail[];
   }>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfFilterBarCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfFilterBarCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfFilterBarCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfFilterBarCustomEvent<KeyDetail>) => void;
         /**
           * The table that the bar filters, as a CSS selector such as `#projects`. The bar then counts the results too.
          */
@@ -15786,6 +16952,26 @@ declare namespace LocalJSX {
           * @default ''
          */
         "label"?: string;
+        /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfFloatingButtonGroupCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfFloatingButtonGroupCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfFloatingButtonGroupCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfFloatingButtonGroupCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfFloatingButtonGroupCustomEvent<KeyDetail>) => void;
         /**
           * Whether the buttons of a collapsible group are shown.
           * @default false
@@ -15830,6 +17016,26 @@ declare namespace LocalJSX {
          */
         "number"?: number;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfFootnoteItemCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfFootnoteItemCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfFootnoteItemCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfFootnoteItemCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfFootnoteItemCustomEvent<KeyDetail>) => void;
+        /**
           * The `id` of the reference mark in the running text. The backlink returns the reader to it.
           * @default ''
          */
@@ -15845,6 +17051,26 @@ declare namespace LocalJSX {
           * @default ''
          */
         "note"?: string;
+        /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfFootnoteRefCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfFootnoteRefCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfFootnoteRefCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfFootnoteRefCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfFootnoteRefCustomEvent<KeyDetail>) => void;
     }
     /**
      * A form that checks its answers, shows or hides fields by what was entered, and says what to fix. Put it around a `form` or inside one, around the
@@ -15855,7 +17081,8 @@ declare namespace LocalJSX {
      * `disabled` work for.
      * A field is checked when the person leaves it after a change, and on every key while it shows an error. Sending the form checks all of them, lists the
      * problems at the top, and moves the focus there. A field that is hidden or blocked is not checked and not sent.
-     * @fires cf-form-invalid - When the form was sent and has problems. Detail: `{ errors }`, the messages by field name.
+     * Events from inside the form end at it. What is around the form hears only what the form itself says.
+     * @stopsEvents 
      */
     interface CfForm {
         /**
@@ -15866,9 +17093,13 @@ declare namespace LocalJSX {
         /**
           * When the form was sent and has problems. Detail: `{ errors }`, the messages by field name.
          */
-        "onCf-form-invalid"?: (event: CfFormCustomEvent<{
+        "onCf-invalid"?: (event: CfFormCustomEvent<{
     errors: Readonly<Record<string, string>>;
   }>) => void;
+        /**
+          * When the form is sent and every answer is fine. `detail.answers` holds the answers by name. `preventDefault()` keeps the browser from sending them, for a page that sends them itself.
+         */
+        "onCf-submit"?: (event: CfFormCustomEvent<{ answers: Answers }>) => void;
         /**
           * The rules by field name, as an object or as its JSON text.
           * @default ''
@@ -15935,9 +17166,13 @@ declare namespace LocalJSX {
      * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
      * [{ label, value }], first stage first. Each stage also shows its share of the first stage. A stage without a value has no bar and
      * reads "No data".
-     * @fires cf-point-focus - When a stage becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
      */
     interface CfFunnelChart {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
         /**
           * The name of the column of stages in the table of the data. Without it, the text `stage` of the language of the page: "Stage" in English.
          */
@@ -15958,19 +17193,63 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label"?: string;
         /**
-          * When a stage becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+          * After it loses the focus.
          */
-        "onCf-point-focus"?: (event: CfFunnelChartCustomEvent<FunnelPointFocus>) => void;
+        "onCf-blur"?: (event: CfFunnelChartCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfFunnelChartCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfFunnelChartCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfFunnelChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfFunnelChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
+         */
+        "onCf-point-focus"?: (event: CfFunnelChartCustomEvent<ChartFocus>) => void;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -15997,21 +17276,25 @@ declare namespace LocalJSX {
         "valueLabel"?: string;
     }
     /**
-     * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `tasks` is
-     * [{ id, label, phase, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
-     * start. `phases` is [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
+     * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `data` is
+     * [{ id, label, series, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
+     * start. `series` names the phases: [{ key, label, color }], and each phase takes the chart color of its position or its own `color`, from 1 to 8.
      * A wide container shows a task list column beside the bars; a narrow one shows each task name above its bar.
      * With `layout="lanes"` it is a roadmap: each phase that has a `key` is a lane, the columns are quarters or months (`period`), and a task
      * is a bar with its name inside, from the period of its start to the period of its end. Bars that do not overlap share a row of their
      * lane. Each bar shows the `status` of its task (`planned`, `in-progress` or `done`) as a shape, the bar style, and a word.
-     * @fires cf-point-focus - When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }.
      */
     interface CfGanttChart {
         /**
-          * The data to draw, as a list of rows.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "data"?: ChartRow[];
+        "annotations"?: ChartNote[];
+        /**
+          * The tasks to show, as a list.
+          * @default []
+         */
+        "data"?: GanttTask[];
         /**
           * Draws the connectors between a task and the tasks it depends on.
           * @default true
@@ -16037,10 +17320,25 @@ declare namespace LocalJSX {
          */
         "from"?: string;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -16052,19 +17350,48 @@ declare namespace LocalJSX {
          */
         "layout"?: 'rows' | 'lanes';
         /**
-          * When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }.
+          * After it loses the focus.
          */
-        "onCf-point-focus"?: (event: CfGanttChartCustomEvent<GanttPointFocus>) => void;
+        "onCf-blur"?: (event: CfGanttChartCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfGanttChartCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfGanttChartCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfGanttChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfGanttChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
+         */
+        "onCf-point-focus"?: (event: CfGanttChartCustomEvent<ChartFocus>) => void;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * The columns of the lanes layout: quarters or months.
           * @default 'quarter'
          */
         "period"?: GanttPeriod;
         /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
+        /**
           * The groups of tasks, each with a key, a label, and a categorical color.
           * @default []
          */
-        "phases"?: GanttPhase[];
+        "series"?: GanttPhase[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -16080,11 +17407,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "summary"?: string;
-        /**
-          * The tasks to show, as a list.
-          * @default []
-         */
-        "tasks"?: GanttTask[];
         /**
           * A date in the last period that the lanes layout shows, as YYYY-MM-DD. The default is the latest end.
           * @default ''
@@ -16105,9 +17427,13 @@ declare namespace LocalJSX {
      * A semicircular dial that shows one value against ranges. `value` is the number, `min` and `max` set the ends of the
      * dial, and `bands` is [{ from, to, label, tone }] where `tone` is good, caution, bad, or neutral. The bands should cover
      * the whole range from `min` to `max`.
-     * @fires cf-point-focus - When the value or a band becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
      */
     interface CfGauge {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
         /**
           * The named ranges of the dial, each with a start, an end, a label, and a tone.
           * @default []
@@ -16124,10 +17450,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -16144,13 +17485,38 @@ declare namespace LocalJSX {
          */
         "min"?: number;
         /**
-          * When the value or a band becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+          * After it loses the focus.
          */
-        "onCf-point-focus"?: (event: CfGaugeCustomEvent<{
-    index: number;
-    label: string | undefined;
-    value: number | undefined;
-  }>) => void;
+        "onCf-blur"?: (event: CfGaugeCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfGaugeCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfGaugeCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfGaugeCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfGaugeCustomEvent<KeyDetail>) => void;
+        /**
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
+         */
+        "onCf-point-focus"?: (event: CfGaugeCustomEvent<ChartFocus>) => void;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -16178,18 +17544,17 @@ declare namespace LocalJSX {
         "value"?: number;
     }
     /**
-     * A grid whose cells are tinted by value, such as spend for each account in each month. `rows` and `columns` are
-     * [{ key, label, short }]. `data` is [{ row, column, value }] by key; a pair with no item is an empty cell. The color
-     * comes from a 9-step sequential scale (`scale`: blue, the scale of the info color, or red). The value shows in a cell when it fits, in the
+     * A grid whose cells are tinted by value, such as spend for each account in each month. `data` is
+     * [{ label, values }]: one item for each row, with its values by column. `series` names the columns: [{ key, label, short }]. A missing value is an empty cell. The color
+     * comes from a 9-step sequential scale (`scale`: the scale of the palette, or shades of the error color). The value shows in a cell when it fits, in the
      * tooltip, in the keyboard reading, and in the data table.
-     * @fires cf-point-focus - When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, value }.
      */
     interface CfHeatmap {
         /**
-          * The columns to show, as a list of { key, label, short }.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "columns"?: HeatLine[];
+        "annotations"?: ChartNote[];
         /**
           * The data to draw, as a list of rows.
           * @default []
@@ -16210,10 +17575,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -16228,28 +17608,52 @@ declare namespace LocalJSX {
          */
         "min"?: number;
         /**
-          * When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, value }.
+          * After it loses the focus.
          */
-        "onCf-point-focus"?: (event: CfHeatmapCustomEvent<{
-    index: number;
-    row: string;
-    column: string;
-    value: number | null | undefined;
-  }>) => void;
+        "onCf-blur"?: (event: CfHeatmapCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfHeatmapCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfHeatmapCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfHeatmapCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfHeatmapCustomEvent<KeyDetail>) => void;
+        /**
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
+         */
+        "onCf-point-focus"?: (event: CfHeatmapCustomEvent<ChartFocus>) => void;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The name of the row column in the table of the data. Without it, the text `row` of the language of the page: "Row" in English.
          */
         "rowLabel"?: string;
         /**
-          * The rows to show, as a list of { key, label, short }.
+          * The color of the amounts: that of the palette, or the color of errors for things that are bad, such as faults.
+          * @default 'default'
+         */
+        "scale"?: 'default' | 'error';
+        /**
+          * The columns to show, as a list of { key, label, short }.
           * @default []
          */
-        "rows"?: HeatLine[];
-        /**
-          * The color scale: blue, the scale of the info color, or red.
-          * @default 'blue'
-         */
-        "scale"?: 'blue' | InfoScale | 'red';
+        "series"?: HeatLine[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -16276,99 +17680,9 @@ declare namespace LocalJSX {
         "valueLabel"?: string;
     }
     /**
-     * A chart that shows how many values fall into each range. `data` is an array of numbers. The chart picks clean bin
-     * edges, or uses `bin-width` or `bin-count`. `format` and `unit` describe the measured values, and the vertical axis
-     * counts them.
-     * @fires cf-point-focus - When a bin becomes the active reading, by pointer or keyboard. detail: { index, from, to, count }.
-     */
-    interface CfHistogram {
-        /**
-          * The number of bins. 0 lets the chart choose.
-          * @default 0
-         */
-        "binCount"?: number;
-        /**
-          * The width of a bin, in the unit of the data. 0 lets the chart choose.
-          * @default 0
-         */
-        "binWidth"?: number;
-        /**
-          * The categorical color of the bars, from 1 to 8.
-          * @default 1
-         */
-        "color"?: number;
-        /**
-          * The name of the count column in the table of the data. Without it, the text `count` of the language of the page: "Count" in English.
-         */
-        "countLabel"?: string;
-        /**
-          * The numbers to count, in any order.
-          * @default []
-         */
-        "data"?: number[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable"?: boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The highest value, the end of the last bin. Left out, the highest value of the data.
-         */
-        "max"?: number;
-        /**
-          * The lowest value, the start of the first bin. Left out, the lowest value of the data.
-         */
-        "min"?: number;
-        /**
-          * When a bin becomes the active reading, by pointer or keyboard. detail: { index, from, to, count }.
-         */
-        "onCf-point-focus"?: (event: CfHistogramCustomEvent<{
-    index: number;
-    from: number;
-    to: number;
-    count: number;
-  }>) => void;
-        /**
-          * The name of the range column in the table of the data. Without it, the text `range` of the language of the page: "Range" in English.
-         */
-        "rangeLabel"?: string;
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary"?: string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
-    }
-    /**
      * A card with a preview of what a link leads to. It opens when a mouse rests on the link or the keyboard focus reaches
      * it, and stays open while the pointer or the focus is on the link or the card. Escape closes it. A touch does not open
      * it: the touch follows the link. Everything in the card is therefore also on the page that the link leads to.
-     * @fires cf-open - When the card has opened. A page can load the preview then.
-     * @fires cf-close - When the card has closed.
      */
     interface CfHoverCard {
         /**
@@ -16425,7 +17739,6 @@ declare namespace LocalJSX {
     /**
      * A set of small pictures in a grid. A press on one opens it in a lightbox, where the buttons, the arrow keys and a swipe go to the picture before and after
      * it, and where it can be made larger.
-     * @fires cf-picture-change - When another picture is shown large, and when the lightbox closes. `detail.current` is the position of the picture, counted from 1, or 0 when none is shown.
      */
     interface CfImageGallery {
         /**
@@ -16444,9 +17757,29 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfImageGalleryCustomEvent<void>) => void;
+        /**
           * When another picture is shown large, and when the lightbox closes.
          */
-        "onCf-picture-change"?: (event: CfImageGalleryCustomEvent<{ current: number }>) => void;
+        "onCf-change"?: (event: CfImageGalleryCustomEvent<{ current: number }>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfImageGalleryCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfImageGalleryCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfImageGalleryCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfImageGalleryCustomEvent<KeyDetail>) => void;
         /**
           * The pictures: a list of `{ src, alt, caption, thumbnail }`. `alt` says what the picture shows. `thumbnail` is a smaller file for the list.
           * @default []
@@ -16462,7 +17795,6 @@ declare namespace LocalJSX {
      * A list titled "On this page" that links to the sections of the page and marks the section in view.
      * `items` is an array of `{ id, label, level }`. `id` is the id of the section heading. `level` is 2 (default) or 3.
      * With `sticky`, the list stays at the top of its column. Put it in a column as tall as the content.
-     * @fires cf-section-change - The section in view changed. `detail.id` is the id of the section, or empty before the first one.
      */
     interface CfInPageNavigation {
         /**
@@ -16485,9 +17817,29 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfInPageNavigationCustomEvent<void>) => void;
+        /**
           * The section in view changed. `detail.id` is the id of the section, or empty before the first one.
          */
-        "onCf-section-change"?: (event: CfInPageNavigationCustomEvent<{ id: string }>) => void;
+        "onCf-change"?: (event: CfInPageNavigationCustomEvent<{ id: string }>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfInPageNavigationCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfInPageNavigationCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfInPageNavigationCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfInPageNavigationCustomEvent<KeyDetail>) => void;
         /**
           * Keeps the list at the top of its column while the page scrolls.
           * @default false
@@ -16499,8 +17851,6 @@ declare namespace LocalJSX {
      * are attributes. The control that changes the value is the content of the `editor` slot. The element opens and closes
      * the editor, saves on Enter, cancels on Escape, and moves focus. The page applies the rule of the field: it listens
      * for `cf-save`, then sets `error`, `saving`, `value`, and `editing`.
-     * @fires cf-save - The user chose Save or pressed Enter in the editor. `detail.value` is the text in the editor.
-     * @fires cf-cancel - The user chose Cancel or pressed Escape. The element has closed the editor and restored the text.
      */
     interface CfInlineEdit {
         /**
@@ -16585,6 +17935,26 @@ declare namespace LocalJSX {
          */
         "live"?: '' | 'status' | 'alert';
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfInlineMessageCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfInlineMessageCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfInlineMessageCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfInlineMessageCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfInlineMessageCustomEvent<KeyDetail>) => void;
+        /**
           * Draws the message as a line in the color of its kind, with no surface and no frame: the form of the error under a field.
           * @default false
          */
@@ -16603,6 +17973,26 @@ declare namespace LocalJSX {
      * indented, and it is a group that has the label as its name.
      */
     interface CfKeyValueList {
+        /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfKeyValueListCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfKeyValueListCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfKeyValueListCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfKeyValueListCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfKeyValueListCustomEvent<KeyDetail>) => void;
         /**
           * The rows to show, as a list.
           * @default []
@@ -16636,14 +18026,13 @@ declare namespace LocalJSX {
     }
     /**
      * A legend says what the marks of a chart or a diagram mean: a mark and its label. The entries are a property, tags between the tags of
-     * the legend, or both. `items` is [{ label, value, slot, color, shape, icon, section, key }]. `slot` is the chart color from 1 to 8, or a
-     * severity level (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of
-     * its position. `color` is a palette color name, for a category that is not a chart series. A `cf-legend-item` tag takes the same
+     * the legend, or both. `items` is [{ label, value, color, shape, icon, section, key }]. `color` is a chart color from 1 to 8, a severity level
+     * (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`), or the name of a palette color, for a category that is not
+     * a chart series. An entry without a `color` takes the chart color of its position. A `cf-legend-item` tag takes the same
      * settings.
      * A mark is a swatch of a color in a shape, an icon, or the symbol of a diagram: a node, a connector, a group or a step (`symbol`).
      * Entries with the same `section` stand together under that title. With `interactive`, each entry is a button that switches its series
      * off and on: `hidden` holds the keys that are off, and a series keeps its color while it is hidden.
-     * @fires cf-series-toggle - When an entry is switched or Show all is chosen. detail: { key, visible, hidden }.
      */
     interface CfLegend {
         /**
@@ -16686,9 +18075,33 @@ declare namespace LocalJSX {
          */
         "minVisible"?: number;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfLegendCustomEvent<void>) => void;
+        /**
           * When an entry is switched or Show all is chosen. detail: { key, visible, hidden }.
          */
-        "onCf-series-toggle"?: (event: CfLegendCustomEvent<SeriesToggleDetail>) => void;
+        "onCf-change"?: (event: CfLegendCustomEvent<SeriesToggleDetail>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfLegendCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfLegendCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfLegendCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfLegendCustomEvent<KeyDetail>) => void;
+        /**
+          * The set of colors of the marks: the one of the chart that the legend explains. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * The shape of the swatches: square, line, or dot. An entry with a shape of its own keeps it.
           * @default 'square'
@@ -16767,7 +18180,6 @@ declare namespace LocalJSX {
     /**
      * A lightbox opens anything of a page large over it: a picture, a video, a map, a chart. Each element between its tags is one item, and none of them shows
      * until the lightbox opens. With more than one item, buttons, the arrow keys and a swipe go to the one before and after. A picture can be made larger.
-     * @fires cf-item-change - When another item shows, and when the lightbox closes. `detail.current` is the position of the item, counted from 1, or 0 when it is closed.
      */
     interface CfLightbox {
         /**
@@ -16781,121 +18193,34 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfLightboxCustomEvent<void>) => void;
+        /**
           * When another item shows, and when the lightbox closes.
          */
-        "onCf-item-change"?: (event: CfLightboxCustomEvent<{ current: number }>) => void;
+        "onCf-change"?: (event: CfLightboxCustomEvent<{ current: number }>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfLightboxCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfLightboxCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfLightboxCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfLightboxCustomEvent<KeyDetail>) => void;
         /**
           * A CSS selector of the elements of the page that open the lightbox: a press on the first one opens the first item, and so on.
           * @default ''
          */
         "trigger"?: string;
-    }
-    /**
-     * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
-     * [{ date: '2026-10-01', values: { [key]: number } }], in date order. A series takes the categorical color of its
-     * position in `series`, or of its `slot` (1 to 8) when it has one, so a series keeps its color when others are removed.
-     * A series with `plan: true` is a plan, a target or a forecast: its line is dashed, in a neutral color, with no label at its end.
-     * `references` is [{ value, label, variant }] and draws a reference line for each; `reference` is one of them. `annotations`
-     * is [{ date, series, text }] and labels the point of a series at a date. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
-     * With more than 4 series, or with `layout` set to `multiples`, each series gets a small chart of its own, with its name as a heading, and all of them share one scale.
-     * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-     */
-    interface CfLineChart {
-        /**
-          * Notes to place on the chart, each at a data point.
-          * @default []
-         */
-        "annotations"?: DateNote[];
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data"?: ChartRow[];
-        /**
-          * The name of the date column in the table of the data. Without it, the text `date` of the language of the page: "Date" in English.
-         */
-        "dateLabel"?: string;
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * The level of the headings of the small charts, from 1 to 6, that fits the outline of the page.
-          * @default 3
-         */
-        "headingLevel"?: number;
-        /**
-          * Leaves out the legend.
-          * @default false
-         */
-        "hideLegend"?: boolean;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable"?: boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * One chart with all series, or a small chart for each: auto (one chart for up to 4 series), single, or multiples.
-          * @default 'auto'
-         */
-        "layout"?: 'auto' | 'single' | 'multiples';
-        /**
-          * The highest value of the value axis.
-         */
-        "max"?: number;
-        /**
-          * The lowest value of the value axis.
-         */
-        "min"?: number;
-        /**
-          * When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-         */
-        "onCf-point-focus"?: (event: CfLineChartCustomEvent<{
-    index: number;
-    date: string | undefined;
-    values: Readonly<Record<string, number | null | undefined>> | undefined;
-  }>) => void;
-        /**
-          * One reference line, with a value and a label, such as a budget limit.
-          * @default null
-         */
-        "reference"?: ChartReference | null;
-        /**
-          * Reference lines to draw across the chart, each with a value and a label.
-          * @default []
-         */
-        "references"?: ChartReference[];
-        /**
-          * The series to draw, each with its name and values.
-          * @default []
-         */
-        "series"?: LineSeries[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary"?: string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
     }
     /**
      * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
@@ -16922,6 +18247,26 @@ declare namespace LocalJSX {
           * @default ''
          */
         "href"?: string;
+        /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfLinkCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfLinkCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfLinkCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfLinkCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfLinkCustomEvent<KeyDetail>) => void;
         /**
           * What a link to a section of the page says about it, after its own text: the number, the heading, or both. `href` holds the id of the section.
          */
@@ -16959,6 +18304,26 @@ declare namespace LocalJSX {
           * @default []
          */
         "links"?: LinkListLink[];
+        /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfLinkListCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfLinkListCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfLinkListCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfLinkListCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfLinkListCustomEvent<KeyDetail>) => void;
     }
     /**
      * One link of a `cf-link-list`. It draws nothing itself: the list draws it.
@@ -16986,8 +18351,6 @@ declare namespace LocalJSX {
      * `cf-list-and-detail-item` tags between the tags. The detail of the selected record is the content of the default slot,
      * the status next to its title is the `status` slot, and its actions are the `actions` slot. The consumer puts in the
      * detail of the record that `selected` names, and changes it when `cf-select` fires.
-     * @fires cf-select - The reader chose a record, with the pointer or the keyboard. The detail holds `value`.
-     * @fires cf-view-change - The view changed below the wide range. The detail holds `view`, `list` or `detail`.
      */
     interface CfListAndDetail {
         /**
@@ -17019,13 +18382,33 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
-          * The reader chose a record, with the pointer or the keyboard. The detail holds `value`.
+          * After it loses the focus.
          */
-        "onCf-select"?: (event: CfListAndDetailCustomEvent<{ value: string }>) => void;
+        "onCf-blur"?: (event: CfListAndDetailCustomEvent<void>) => void;
         /**
           * The view changed below the wide range. The detail holds `view`, `list` or `detail`.
          */
-        "onCf-view-change"?: (event: CfListAndDetailCustomEvent<{ view: ListAndDetailView }>) => void;
+        "onCf-change"?: (event: CfListAndDetailCustomEvent<{ view: ListAndDetailView }>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfListAndDetailCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfListAndDetailCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfListAndDetailCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfListAndDetailCustomEvent<KeyDetail>) => void;
+        /**
+          * The reader chose a record, with the pointer or the keyboard. The detail holds `value`.
+         */
+        "onCf-select"?: (event: CfListAndDetailCustomEvent<{ value: string }>) => void;
         /**
           * The value of the selected item.
           * @default ''
@@ -17072,7 +18455,6 @@ declare namespace LocalJSX {
     /**
      * Announces short messages to screen readers through two visually hidden live regions. Place one on the page, near the
      * end of the body, or call the `announce` function of `live-region-announcer.helpers` and the first call places it.
-     * @fires cf-announce - When a message is written to a region. `detail.message` and `detail.politeness`.
      */
     interface CfLiveRegionAnnouncer {
         /**
@@ -17107,6 +18489,26 @@ declare namespace LocalJSX {
           * @default false
          */
         "loading"?: boolean;
+        /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfLoadingOverlayCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfLoadingOverlayCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfLoadingOverlayCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfLoadingOverlayCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfLoadingOverlayCustomEvent<KeyDetail>) => void;
     }
     /**
      * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
@@ -17141,9 +18543,13 @@ declare namespace LocalJSX {
      * in each project. `rows` and `columns` are [{ key, label }]. `data` is [{ row, column, status, note }] by key.
      * `statuses` is [{ key, label, short, tone, shape }]; the default is Implemented, Partly implemented, Not implemented,
      * and Not applicable. Each status has a color and its own shape, and the cell shows its name when the column is wide enough.
-     * @fires cf-point-focus - When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, status, note }.
      */
     interface CfMatrixGrid {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
         /**
           * The columns to show, as a list of { key, label }.
           * @default []
@@ -17169,25 +18575,63 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label"?: string;
         /**
-          * When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, status, note }.
+          * After it loses the focus.
          */
-        "onCf-point-focus"?: (event: CfMatrixGridCustomEvent<{
-    index: number;
-    row: string | undefined;
-    column: string | undefined;
-    status: ChartRow[string];
-    note: ChartRow[string];
-  }>) => void;
+        "onCf-blur"?: (event: CfMatrixGridCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfMatrixGridCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfMatrixGridCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfMatrixGridCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfMatrixGridCustomEvent<KeyDetail>) => void;
+        /**
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
+         */
+        "onCf-point-focus"?: (event: CfMatrixGridCustomEvent<ChartFocus>) => void;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The name of the row column in the table of the data. Without it, the text `row` of the language of the page: "Row" in English.
          */
@@ -17228,10 +18672,6 @@ declare namespace LocalJSX {
      * it shows. Nothing plays before the reader asks for it, and only one player of a page plays at a time.
      * With the focus in the player, Space or K plays and pauses, Left and Right go 5 seconds, J and L 10 seconds, Up and Down change the volume, M turns the
      * sound off, C shows captions, F fills the screen, and 0 to 9 go to a tenth of the length.
-     * @fires cf-play - When it plays. `detail.current` is the position in the playlist, counted from 1.
-     * @fires cf-pause - When it pauses.
-     * @fires cf-end - When it has played to its end.
-     * @fires cf-item-change - When another item of the playlist is chosen, by the reader or because the one before it ended.
      */
     interface CfMediaPlayer {
         /**
@@ -17285,13 +18725,33 @@ declare namespace LocalJSX {
          */
         "muted"?: boolean;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfMediaPlayerCustomEvent<void>) => void;
+        /**
+          * When another item of the playlist is chosen, by the reader or because the one before it ended.
+         */
+        "onCf-change"?: (event: CfMediaPlayerCustomEvent<{ current: number }>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfMediaPlayerCustomEvent<HeldKeys>) => void;
+        /**
           * When it has played to its end.
          */
         "onCf-end"?: (event: CfMediaPlayerCustomEvent<{ current: number }>) => void;
         /**
-          * When another item of the playlist is chosen, by the reader or because the one before it ended.
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
          */
-        "onCf-item-change"?: (event: CfMediaPlayerCustomEvent<{ current: number }>) => void;
+        "onCf-focus"?: (event: CfMediaPlayerCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfMediaPlayerCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfMediaPlayerCustomEvent<KeyDetail>) => void;
         /**
           * When it pauses.
          */
@@ -17363,7 +18823,6 @@ declare namespace LocalJSX {
      * items }`. An item with `items` opens a submenu. `divider: true` draws a line above the item.
      * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
      * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
-     * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
      */
     interface CfMenubar {
         /**
@@ -17375,6 +18834,26 @@ declare namespace LocalJSX {
           * @default []
          */
         "menus"?: MenubarMenu[];
+        /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfMenubarCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfMenubarCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfMenubarCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfMenubarCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfMenubarCustomEvent<KeyDetail>) => void;
         /**
           * When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
          */
@@ -17398,56 +18877,7 @@ declare namespace LocalJSX {
         "period"?: string;
     }
     /**
-     * A tiny bar series with no axes, for a table cell or a tile. Its size comes from its container: the height is 1.5em of
-     * the text around it, and the width is 6em unless the container sets it. `data` is an array of numbers or of
-     * { label, value }.
-     */
-    interface CfMiniBars {
-        /**
-          * The categorical color of the bars, from 1 to 8.
-          * @default 1
-         */
-        "color"?: number;
-        /**
-          * The data to draw: a list of numbers, or of { label, value }.
-          * @default []
-         */
-        "data"?: MiniBarInput[];
-        /**
-          * Hides the drawing from assistive technology, for bars that sit beside a number that says the same.
-          * @default false
-         */
-        "decorative"?: boolean;
-        /**
-          * Draws every bar but the last one in a muted color.
-          * @default false
-         */
-        "emphasizeLast"?: boolean;
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
-    }
-    /**
      * A window that blocks the page until the user responds. It uses the native dialog element and `showModal()`.
-     * @fires cf-open - When the dialog has opened and focus has moved inside.
-     * @fires cf-close - When the dialog has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
      */
     interface CfModalDialog {
         /**
@@ -17461,9 +18891,33 @@ declare namespace LocalJSX {
          */
         "heading"?: string;
         /**
+          * When the user is about to close it. `detail.reason` is the reason of `cf-close`. `preventDefault()` keeps it open, for example while there is unsaved work. The method `close` does not ask.
+         */
+        "onCf-before-close"?: (event: CfModalDialogCustomEvent<{ reason: string }>) => void;
+        /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfModalDialogCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfModalDialogCustomEvent<HeldKeys>) => void;
+        /**
           * When the dialog has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
          */
         "onCf-close"?: (event: CfModalDialogCustomEvent<{ reason: string }>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfModalDialogCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfModalDialogCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfModalDialogCustomEvent<KeyDetail>) => void;
         /**
           * When the dialog has opened and focus has moved inside.
          */
@@ -17566,12 +19020,44 @@ declare namespace LocalJSX {
          */
         "nounOne"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfMultiselectCustomEvent<void>) => void;
+        /**
+          * When a change is finished: the user leaves a text field, or makes a choice. `detail.value` is the answer.
+         */
+        "onCf-change"?: (event: CfMultiselectCustomEvent<FieldAnswer>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfMultiselectCustomEvent<HeldKeys>) => void;
+        /**
           * When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
          */
         "onCf-filter-error"?: (event: CfMultiselectCustomEvent<{
     text: string;
     error: Error;
   }>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfMultiselectCustomEvent<void>) => void;
+        /**
+          * At every step of a change, such as each letter. `detail.value` is the answer so far.
+         */
+        "onCf-input"?: (event: CfMultiselectCustomEvent<FieldAnswer>) => void;
+        /**
+          * When a check finds the answer wrong or missing. `detail.message` says what is wrong.
+         */
+        "onCf-invalid"?: (event: CfMultiselectCustomEvent<FieldProblem>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfMultiselectCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfMultiselectCustomEvent<KeyDetail>) => void;
         /**
           * Whether the item is open.
           * @default false
@@ -17677,6 +19163,38 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfNumberInputCustomEvent<void>) => void;
+        /**
+          * When a change is finished: the user leaves a text field, or makes a choice. `detail.value` is the answer.
+         */
+        "onCf-change"?: (event: CfNumberInputCustomEvent<FieldAnswer>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfNumberInputCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfNumberInputCustomEvent<void>) => void;
+        /**
+          * At every step of a change, such as each letter. `detail.value` is the answer so far.
+         */
+        "onCf-input"?: (event: CfNumberInputCustomEvent<FieldAnswer>) => void;
+        /**
+          * When a check finds the answer wrong or missing. `detail.message` says what is wrong.
+         */
+        "onCf-invalid"?: (event: CfNumberInputCustomEvent<FieldProblem>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfNumberInputCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfNumberInputCustomEvent<KeyDetail>) => void;
+        /**
           * Adds "(optional)" to the label.
           * @default false
          */
@@ -17723,11 +19241,6 @@ declare namespace LocalJSX {
      * or on a first visit with a dismissal that the consumer stores. Each step is
      * `{ target, heading, body, placement }`. `target` is a CSS selector or an element and is optional: a step without a
      * target is centered. `placement` is `bottom` (default), `top`, `start`, or `end`.
-     * @fires cf-step-change - When a step is shown. `detail` has `index`, `previousIndex` (-1 for the first step), `count`,
-     * and `step`.
-     * @fires cf-complete - When the user chooses Done on the last step.
-     * @fires cf-skip - When the user ends the tour early. `detail.reason` is `button` or `escape`, and `detail.index` is the
-     * step shown.
      */
     interface CfOnboardingTour {
         /**
@@ -17736,22 +19249,42 @@ declare namespace LocalJSX {
          */
         "index"?: number;
         /**
-          * When the user chooses Done on the last step.
+          * After it loses the focus.
          */
-        "onCf-complete"?: (event: CfOnboardingTourCustomEvent<{ count: number }>) => void;
-        /**
-          * When the user ends the tour early. `detail.reason` is `button` or `escape`, and `detail.index` is the step shown.
-         */
-        "onCf-skip"?: (event: CfOnboardingTourCustomEvent<{ reason: string; index: number }>) => void;
+        "onCf-blur"?: (event: CfOnboardingTourCustomEvent<void>) => void;
         /**
           * When a step is shown. `detail` has `index`, `previousIndex` (-1 for the first step), `count`, and `step`.
          */
-        "onCf-step-change"?: (event: CfOnboardingTourCustomEvent<{
+        "onCf-change"?: (event: CfOnboardingTourCustomEvent<{
     index: number;
     previousIndex: number;
     count: number;
     step: TourStep | undefined;
   }>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfOnboardingTourCustomEvent<HeldKeys>) => void;
+        /**
+          * When the user chooses Done on the last step.
+         */
+        "onCf-complete"?: (event: CfOnboardingTourCustomEvent<{ count: number }>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfOnboardingTourCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfOnboardingTourCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfOnboardingTourCustomEvent<KeyDetail>) => void;
+        /**
+          * When the user ends the tour early. `detail.reason` is `button` or `escape`, and `detail.index` is the step shown.
+         */
+        "onCf-skip"?: (event: CfOnboardingTourCustomEvent<{ reason: string; index: number }>) => void;
         /**
           * Whether the tour is showing.
           * @default false
@@ -17768,7 +19301,6 @@ declare namespace LocalJSX {
      * message, a whole code can be pasted, and a screen reader reads one field. Spaces, hyphens, and characters the code cannot have are taken out.
      * @fires input - Native input event, on each change to the code.
      * @fires change - When the user commits a change.
-     * @fires cf-complete - When the last character of the code is filled in. `detail.value` is the code.
      */
     interface CfOneTimeCodeInput {
         /**
@@ -17816,6 +19348,42 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfOneTimeCodeInputCustomEvent<void>) => void;
+        /**
+          * When a change is finished: the user leaves a text field, or makes a choice. `detail.value` is the answer.
+         */
+        "onCf-change"?: (event: CfOneTimeCodeInputCustomEvent<FieldAnswer>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfOneTimeCodeInputCustomEvent<HeldKeys>) => void;
+        /**
+          * When the last character of the code is filled in. `detail.value` is the code.
+         */
+        "onCf-complete"?: (event: CfOneTimeCodeInputCustomEvent<{ value: string }>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfOneTimeCodeInputCustomEvent<void>) => void;
+        /**
+          * At every step of a change, such as each letter. `detail.value` is the answer so far.
+         */
+        "onCf-input"?: (event: CfOneTimeCodeInputCustomEvent<FieldAnswer>) => void;
+        /**
+          * When a check finds the answer wrong or missing. `detail.message` says what is wrong.
+         */
+        "onCf-invalid"?: (event: CfOneTimeCodeInputCustomEvent<FieldProblem>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfOneTimeCodeInputCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfOneTimeCodeInputCustomEvent<KeyDetail>) => void;
+        /**
           * Adds "(optional)" to the label.
           * @default false
          */
@@ -17856,10 +19424,7 @@ declare namespace LocalJSX {
     }
     /**
      * Controls that move between pages of a long list. With `href-template` the controls are links. Without it they are
-     * buttons, and the component fires `cf-page-change`.
-     * @fires cf-page-change - When the user selects a page in button mode. `detail.page` is the new page, starting at 1.
-     * @fires cf-page-size-change - When the user picks a page size. `detail.pageSize` is the new size and `detail.page`
-     * is the page that keeps the first visible item in view.
+     * buttons, and the component fires `cf-change`.
      */
     interface CfPagination {
         /**
@@ -17880,16 +19445,29 @@ declare namespace LocalJSX {
          */
         "noun"?: string;
         /**
-          * When the user selects a page in button mode. `detail.page` is the new page, starting at 1.
+          * After it loses the focus.
          */
-        "onCf-page-change"?: (event: CfPaginationCustomEvent<{ page: number }>) => void;
+        "onCf-blur"?: (event: CfPaginationCustomEvent<void>) => void;
         /**
-          * When the user picks a page size. `detail.pageSize` is the new size and `detail.page` is the page that keeps the first visible item in view.
+          * When the user selects a page in button mode, or another page size. `detail.page` is the page now shown, starting at 1. `detail.pageSize` is the size, when the page set one. After a change of the size, the page is the one that keeps the first visible item in view.
          */
-        "onCf-page-size-change"?: (event: CfPaginationCustomEvent<{
-    pageSize: number;
-    page: number;
-  }>) => void;
+        "onCf-change"?: (event: CfPaginationCustomEvent<{ page: number; pageSize?: number }>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfPaginationCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfPaginationCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfPaginationCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfPaginationCustomEvent<KeyDetail>) => void;
         /**
           * The current page, starting at 1.
           * @default 1
@@ -17976,6 +19554,38 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfPasswordInputCustomEvent<void>) => void;
+        /**
+          * When a change is finished: the user leaves a text field, or makes a choice. `detail.value` is the answer.
+         */
+        "onCf-change"?: (event: CfPasswordInputCustomEvent<FieldAnswer>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfPasswordInputCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfPasswordInputCustomEvent<void>) => void;
+        /**
+          * At every step of a change, such as each letter. `detail.value` is the answer so far.
+         */
+        "onCf-input"?: (event: CfPasswordInputCustomEvent<FieldAnswer>) => void;
+        /**
+          * When a check finds the answer wrong or missing. `detail.message` says what is wrong.
+         */
+        "onCf-invalid"?: (event: CfPasswordInputCustomEvent<FieldProblem>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfPasswordInputCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfPasswordInputCustomEvent<KeyDetail>) => void;
+        /**
           * Adds "(optional)" to the label.
           * @default false
          */
@@ -18018,9 +19628,13 @@ declare namespace LocalJSX {
     /**
      * A chart that shows the parts of a whole as wedges of a circle, or with `donut` as a ring with the total in the middle. A legend lists the name, the value and
      * the share of each part. A circle prints the share on each wedge that has room and holds at most 5 parts; a ring holds 6. The smallest of more parts become "Other".
-     * @fires cf-point-focus - When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
      */
     interface CfPieChart {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
         /**
           * The name of the category column in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.
          */
@@ -18045,24 +19659,63 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label"?: string;
         /**
-          * When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
+          * After it loses the focus.
          */
-        "onCf-point-focus"?: (event: CfPieChartCustomEvent<{
-    index: number;
-    label: string | undefined;
-    value: number | undefined;
-    share: number | undefined;
-  }>) => void;
+        "onCf-blur"?: (event: CfPieChartCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfPieChartCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfPieChartCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfPieChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfPieChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
+         */
+        "onCf-point-focus"?: (event: CfPieChartCustomEvent<ChartFocus>) => void;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -18113,9 +19766,6 @@ declare namespace LocalJSX {
     /**
      * A floating panel anchored to a trigger. It holds interactive content, does not trap focus, and closes on Escape, on
      * a click outside, and when focus leaves. Follows the Dialog (Non-Modal) pattern of the WAI-ARIA Authoring Practices.
-     * @fires cf-open - When the popover has opened and focus has moved inside.
-     * @fires cf-close - When the popover has closed. `detail.reason` is `escape`, `close-button`, `outside`, `focus-out`,
-     * `trigger`, or `method`.
      */
     interface CfPopover {
         /**
@@ -18134,9 +19784,33 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * When the user is about to close it. `detail.reason` is the reason of `cf-close`. `preventDefault()` keeps it open, for example while there is unsaved work. The method `close` does not ask.
+         */
+        "onCf-before-close"?: (event: CfPopoverCustomEvent<{ reason: string }>) => void;
+        /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfPopoverCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfPopoverCustomEvent<HeldKeys>) => void;
+        /**
           * When the popover has closed. `detail.reason` is `escape`, `close-button`, `outside`, `focus-out`, `trigger`, or `method`.
          */
         "onCf-close"?: (event: CfPopoverCustomEvent<{ reason: string }>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfPopoverCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfPopoverCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfPopoverCustomEvent<KeyDetail>) => void;
         /**
           * When the popover has opened and focus has moved inside.
          */
@@ -18176,6 +19850,26 @@ declare namespace LocalJSX {
          */
         "nextHref"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfPreviousAndNextPagerCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfPreviousAndNextPagerCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfPreviousAndNextPagerCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfPreviousAndNextPagerCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfPreviousAndNextPagerCustomEvent<KeyDetail>) => void;
+        /**
           * The title of the previous page. With no title the previous link is not drawn.
           * @default ''
          */
@@ -18193,7 +19887,6 @@ declare namespace LocalJSX {
      * It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices. With `overflow="more"` the entries
      * that do not fit in the row move into a group of their own at its end. With `collapsible` the list below the wide range
      * waits behind a menu button: Escape, a press outside, focus that leaves, and a chosen link close it again.
-     * @fires cf-toggle - When the list behind the menu button opens or closes. The detail holds `open`.
      */
     interface CfPrimaryNavigation {
         /**
@@ -18215,9 +19908,33 @@ declare namespace LocalJSX {
          */
         "moreLabel"?: string;
         /**
-          * When the list behind the menu button opens or closes. The detail holds `open`.
+          * After it loses the focus.
          */
-        "onCf-toggle"?: (event: CfPrimaryNavigationCustomEvent<{ open: boolean }>) => void;
+        "onCf-blur"?: (event: CfPrimaryNavigationCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfPrimaryNavigationCustomEvent<HeldKeys>) => void;
+        /**
+          * When the list behind the menu button closes.
+         */
+        "onCf-close"?: (event: CfPrimaryNavigationCustomEvent<void>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfPrimaryNavigationCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfPrimaryNavigationCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfPrimaryNavigationCustomEvent<KeyDetail>) => void;
+        /**
+          * When the list behind the menu button opens.
+         */
+        "onCf-open"?: (event: CfPrimaryNavigationCustomEvent<void>) => void;
         /**
           * Whether the list behind the menu button is open.
           * @default false
@@ -18330,9 +20047,13 @@ declare namespace LocalJSX {
      * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
      * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
      * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
-     * @fires cf-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
      */
     interface CfProgressChart {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
         /**
           * The name of the category column in the table of the data. Without it, the text `measure` of the language of the page: "Measure" in English.
          */
@@ -18353,10 +20074,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -18368,14 +20104,38 @@ declare namespace LocalJSX {
          */
         "max"?: number;
         /**
-          * When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
+          * After it loses the focus.
          */
-        "onCf-point-focus"?: (event: CfProgressChartCustomEvent<{
-    index: number;
-    label: string;
-    value: number;
-    target: number;
-  }>) => void;
+        "onCf-blur"?: (event: CfProgressChartCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfProgressChartCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfProgressChartCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfProgressChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfProgressChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
+         */
+        "onCf-point-focus"?: (event: CfProgressChartCustomEvent<ChartFocus>) => void;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -18404,9 +20164,13 @@ declare namespace LocalJSX {
     /**
      * One bar split into parts that add up to a whole. The thin form sits beside figures and prints no text. The tall form
      * prints the share of each part that has room for it. More than 6 parts fold the smallest into "Other".
-     * @fires cf-point-focus - When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
      */
     interface CfProportionBar {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
         /**
           * The name of the category column in the table of the data. Without it, the text `part` of the language of the page: "Part" in English.
          */
@@ -18432,6 +20196,11 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
           * Leaves out the legend.
           * @default false
          */
@@ -18442,19 +20211,48 @@ declare namespace LocalJSX {
          */
         "hideTable"?: boolean;
         /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
+        /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label"?: string;
         /**
-          * When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
+          * After it loses the focus.
          */
-        "onCf-point-focus"?: (event: CfProportionBarCustomEvent<{
-    index: number;
-    label: string;
-    value: number;
-    share: number;
-  }>) => void;
+        "onCf-blur"?: (event: CfProportionBarCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfProportionBarCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfProportionBarCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfProportionBarCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfProportionBarCustomEvent<KeyDetail>) => void;
+        /**
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
+         */
+        "onCf-point-focus"?: (event: CfProportionBarCustomEvent<ChartFocus>) => void;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -18505,9 +20303,13 @@ declare namespace LocalJSX {
     /**
      * A chart that shows the levels of an order as a pyramid, with the top level first. The area of each level follows its value. `data` is
      * [{ label, value }]. A level without a value has no shape and reads "No data".
-     * @fires cf-point-focus - When a level becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
      */
     interface CfPyramidChart {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
         /**
           * The name of the column of levels in the table of the data. Without it, the text `level` of the language of the page: "Level" in English.
          */
@@ -18528,19 +20330,63 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label"?: string;
         /**
-          * When a level becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+          * After it loses the focus.
          */
-        "onCf-point-focus"?: (event: CfPyramidChartCustomEvent<PyramidPointFocus>) => void;
+        "onCf-blur"?: (event: CfPyramidChartCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfPyramidChartCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfPyramidChartCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfPyramidChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfPyramidChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
+         */
+        "onCf-point-focus"?: (event: CfPyramidChartCustomEvent<ChartFocus>) => void;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -18571,9 +20417,13 @@ declare namespace LocalJSX {
      * `series` is [{ key, label }]. `data` is [{ label, values: { [key]: number } }], one row for each axis. `max` sets the
      * outer ring (default: the next clean number above the highest value). A chart with more than 6 axes or 2 series draws
      * a note that names the better form; its data table still lists every value.
-     * @fires cf-point-focus - When an axis becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
      */
     interface CfRadarChart {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
         /**
           * The name of the category column in the table of the data. Without it, the text `measure` of the language of the page: "Measure" in English.
          */
@@ -18589,10 +20439,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -18603,13 +20468,38 @@ declare namespace LocalJSX {
          */
         "max"?: number;
         /**
-          * When an axis becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
+          * After it loses the focus.
          */
-        "onCf-point-focus"?: (event: CfRadarChartCustomEvent<{
-    index: number;
-    label: string | undefined;
-    values: Readonly<Record<string, number | null | undefined>> | undefined;
-  }>) => void;
+        "onCf-blur"?: (event: CfRadarChartCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfRadarChartCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfRadarChartCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfRadarChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfRadarChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
+         */
+        "onCf-point-focus"?: (event: CfRadarChartCustomEvent<ChartFocus>) => void;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The series to draw, each with its name and the key of its values in each row.
           * @default []
@@ -18637,18 +20527,22 @@ declare namespace LocalJSX {
         "unit"?: string;
     }
     /**
-     * A chart of one value for each part of a cycle, such as the hours of a day or the months of a year, with bars that go outward from an inner circle.
-     * The first category is at the top, and the others follow clockwise. `data` is [{ label, value }]. A category without a value has no bar and reads
-     * "No data".
-     * @fires cf-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+     * A chart of a cycle, such as the hours of a day or the months of a year, with bars and lines around a circle. The first category is at the top, and the others
+     * follow clockwise. `data` is [{ label, value }]. With `series`, [{ key, label, type, color }], a row is [{ label, values: { [key]: number } }], and each series is
+     * drawn as its `type` says: bar or line. A bar is left out and a line is broken where a value is missing.
      */
-    interface CfRadialBarChart {
+    interface CfRadialChart {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
         /**
           * The name of the column of categories in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.
          */
         "categoryLabel"?: string;
         /**
-          * The categorical color of the bars, from 1 to 8.
+          * The color of a chart without series, from 1 to 8.
           * @default 1
          */
         "color"?: number;
@@ -18663,19 +20557,68 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label"?: string;
         /**
-          * When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+          * After it loses the focus.
          */
-        "onCf-point-focus"?: (event: CfRadialBarChartCustomEvent<RadialBarPointFocus>) => void;
+        "onCf-blur"?: (event: CfRadialChartCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfRadialChartCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfRadialChartCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfRadialChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfRadialChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
+         */
+        "onCf-point-focus"?: (event: CfRadialChartCustomEvent<ChartFocus>) => void;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
+        /**
+          * The series to draw, each with its key in the values of a row, its name, its type (bar or line) and its color (1 to 8). Without series, each row has one value.
+          * @default []
+         */
+        "series"?: RadialSeries[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -18692,75 +20635,19 @@ declare namespace LocalJSX {
          */
         "summary"?: string;
         /**
+          * How a series is drawn that does not say it itself, and the values of a chart without series: bar or line.
+          * @default 'bar'
+         */
+        "type"?: RadialType;
+        /**
           * The unit written after a value.
           * @default ''
          */
         "unit"?: string;
         /**
-          * The name of the column of values in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
+          * The name of the column of values in the table of a chart without series. Without it, the text `value` of the language of the page: "Value" in English.
          */
         "valueLabel"?: string;
-    }
-    /**
-     * A chart that compares cycles, such as the months of this year and of last year, with one closed line for each around a circle. The first category
-     * is at the top, and the others follow clockwise. `series` is [{ key, label }], and `data` is [{ label, values: { [key]: number } }], one row for each
-     * category. A line is broken where a value is missing.
-     * @fires cf-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
-     */
-    interface CfRadialLineChart {
-        /**
-          * The name of the column of categories in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data"?: ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable"?: boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
-         */
-        "onCf-point-focus"?: (event: CfRadialLineChartCustomEvent<RadialLinePointFocus>) => void;
-        /**
-          * The lines to draw, each with its name and the key of its values in each row.
-          * @default []
-         */
-        "series"?: RadialLineSeries[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary"?: string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
     }
     /**
      * A group of options of which exactly one is chosen. The group is a fieldset with a legend, and each option is a
@@ -18809,6 +20696,38 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfRadioGroupCustomEvent<void>) => void;
+        /**
+          * When a change is finished: the user leaves a text field, or makes a choice. `detail.value` is the answer.
+         */
+        "onCf-change"?: (event: CfRadioGroupCustomEvent<FieldAnswer>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfRadioGroupCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfRadioGroupCustomEvent<void>) => void;
+        /**
+          * At every step of a change, such as each letter. `detail.value` is the answer so far.
+         */
+        "onCf-input"?: (event: CfRadioGroupCustomEvent<FieldAnswer>) => void;
+        /**
+          * When a check finds the answer wrong or missing. `detail.message` says what is wrong.
+         */
+        "onCf-invalid"?: (event: CfRadioGroupCustomEvent<FieldProblem>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfRadioGroupCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfRadioGroupCustomEvent<KeyDetail>) => void;
+        /**
           * Adds "(optional)" to the label.
           * @default false
          */
@@ -18831,10 +20750,14 @@ declare namespace LocalJSX {
     }
     /**
      * A chart that shows a low and a high value for each category, as a bar that runs from one to the other. `data` is
-     * [{ label, from, to }]. A row without both values has no bar and reads "No data".
-     * @fires cf-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, from, to }.
+     * [{ label, values: { low, high } }]. A row without both values has no bar and reads "No data".
      */
     interface CfRangeBarChart {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
         /**
           * The name of the category column in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.
          */
@@ -18855,10 +20778,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The name of the column of high values in the table of the data. Without it, the text `high` of the language of the page: "High" in English.
          */
@@ -18873,9 +20811,38 @@ declare namespace LocalJSX {
          */
         "lowLabel"?: string;
         /**
-          * When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, from, to }.
+          * After it loses the focus.
          */
-        "onCf-point-focus"?: (event: CfRangeBarChartCustomEvent<RangePointFocus>) => void;
+        "onCf-blur"?: (event: CfRangeBarChartCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfRangeBarChartCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfRangeBarChartCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfRangeBarChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfRangeBarChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
+         */
+        "onCf-point-focus"?: (event: CfRangeBarChartCustomEvent<ChartFocus>) => void;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -18971,6 +20938,38 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfRatingInputCustomEvent<void>) => void;
+        /**
+          * When a change is finished: the user leaves a text field, or makes a choice. `detail.value` is the answer.
+         */
+        "onCf-change"?: (event: CfRatingInputCustomEvent<FieldAnswer>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfRatingInputCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfRatingInputCustomEvent<void>) => void;
+        /**
+          * At every step of a change, such as each letter. `detail.value` is the answer so far.
+         */
+        "onCf-input"?: (event: CfRatingInputCustomEvent<FieldAnswer>) => void;
+        /**
+          * When a check finds the answer wrong or missing. `detail.message` says what is wrong.
+         */
+        "onCf-invalid"?: (event: CfRatingInputCustomEvent<FieldProblem>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfRatingInputCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfRatingInputCustomEvent<KeyDetail>) => void;
+        /**
           * Adds "(optional)" to the label.
           * @default false
          */
@@ -18998,12 +20997,15 @@ declare namespace LocalJSX {
     }
     /**
      * A map with true outlines, colored by value: the world by country, a country by state or province with its largest cities, or any other place that the page has a map of, such as a state by county. A click on a region opens the
-     * map of that region, and a button leads back. The page loads the maps and gives them to the component in `maps`. Map files for every country are at
-     * https://github.com/BlueRival/confection-geography: copy those you need into your own project.
-     * @fires cf-point-focus - When a region becomes the active reading, by pointer or keyboard. detail: { index, id, name, value }.
-     * @fires cf-region-open - When a person chooses a region, by a click or the Enter key. detail: { id, name }.
+     * map of that region, and a button leads back. Map files of the world and of every country are at https://github.com/BlueRival/confection-geography: copy them
+     * into a folder of your own site and name that folder in `folder`. The component loads the map of a country when a person opens it.
      */
     interface CfRegionMap {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
         /**
           * How many of the largest cities get a mark and a name.
           * @default 0
@@ -19015,43 +21017,86 @@ declare namespace LocalJSX {
          */
         "data"?: ChartRow[];
         /**
+          * The address of the folder with the map files, such as `/maps`: `world.json`, and one file for each country, such as `us.json`. Each file loads when its map first shows, so every country opens and the page loads only what a person looks at.
+         */
+        "folder"?: string;
+        /**
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
         "format"?: NumberFormat;
+        /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
         /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
+        /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label"?: string;
         /**
-          * The maps by id: `world`, and the code of each country, such as `US`. Each one is the content of a map file.
+          * Maps that the page loads itself, by id, such as the counties of a state under `US-AZ`. Each one is the content of a map file. A map here goes before the file in `folder`.
           * @default {}
          */
         "maps"?: Readonly<Record<string, MapFile>>;
         /**
-          * When a region becomes the active reading, by pointer or keyboard. detail: { index, id, name, value }.
+          * After it loses the focus.
          */
-        "onCf-point-focus"?: (event: CfRegionMapCustomEvent<{
-    index: number;
-    id: string;
-    name: string;
-    value: number | null;
-  }>) => void;
+        "onCf-blur"?: (event: CfRegionMapCustomEvent<void>) => void;
         /**
-          * When a person chooses a region, by a click or the Enter key. An application can load the map of that region then. detail: { id, name }.
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
          */
-        "onCf-region-open"?: (event: CfRegionMapCustomEvent<OpenedRegion>) => void;
+        "onCf-click"?: (event: CfRegionMapCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfRegionMapCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfRegionMapCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfRegionMapCustomEvent<KeyDetail>) => void;
+        /**
+          * When a person chooses a region, by a click or the Enter key. An application can load a map that is not in `folder` then. detail: { id, name }.
+         */
+        "onCf-open"?: (event: CfRegionMapCustomEvent<OpenedRegion>) => void;
+        /**
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
+         */
+        "onCf-point-focus"?: (event: CfRegionMapCustomEvent<ChartFocus>) => void;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * The id of the map that shows.
           * @default 'world'
          */
         "place"?: string;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -19088,7 +21133,7 @@ declare namespace LocalJSX {
          */
         "caption"?: string;
         /**
-          * The color slot of the ring, from 1 to 8.
+          * The color of the ring, from 1 to 8.
           * @default 1
          */
         "color"?: number;
@@ -19103,6 +21148,10 @@ declare namespace LocalJSX {
          */
         "max"?: number;
         /**
+          * The set of colors that the ring takes its color from. Without one, it is `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
           * The size of the ring: sm, md, or lg.
           * @default 'md'
          */
@@ -19114,17 +21163,16 @@ declare namespace LocalJSX {
         "value"?: number;
     }
     /**
-     * A chart that plots each item by two numbers. `data` is [{ id, label, x, y, group }]. `groups` is [{ key, label, slot }],
+     * A chart that plots each item by two numbers. `data` is [{ label, x, y, series }]. `series` is [{ key, label, color }],
      * at most 3: each takes a color and a marker shape (circle, square, triangle). A 4th group and every group after it is
      * drawn together as "Other" in the neutral color with a diamond. Marks that share a group share a color and a shape.
-     * @fires cf-point-focus - When a mark becomes the active reading, by pointer or keyboard. detail: { index, ...item }, the data item with its index.
      */
     interface CfScatterPlot {
         /**
-          * Notes to place on the chart, each at a data point.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "annotations"?: ScatterNote[];
+        "annotations"?: ChartNote[];
         /**
           * The data to draw, as a list of rows.
           * @default []
@@ -19149,20 +21197,30 @@ declare namespace LocalJSX {
          */
         "groupLabel"?: string;
         /**
-          * The groups of marks, each with a key, a label, and a categorical color. At most 3 are drawn apart.
-          * @default []
-         */
-        "groups"?: ScatterGroupInput[];
-        /**
           * The keys of the groups that are switched off.
           * @default []
          */
         "hidden"?: string[];
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * Lets the reader show and hide groups through the legend.
           * @default false
@@ -19178,14 +21236,43 @@ declare namespace LocalJSX {
          */
         "nameLabel"?: string;
         /**
-          * When a mark becomes the active reading, by pointer or keyboard. detail: { index, ...item }, the data item with its index.
+          * After it loses the focus.
          */
-        "onCf-point-focus"?: (event: CfScatterPlotCustomEvent<RowFocus>) => void;
+        "onCf-blur"?: (event: CfScatterPlotCustomEvent<void>) => void;
         /**
-          * Reference lines to draw across the chart, each with a value and a label.
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfScatterPlotCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfScatterPlotCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfScatterPlotCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfScatterPlotCustomEvent<KeyDetail>) => void;
+        /**
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
+         */
+        "onCf-point-focus"?: (event: CfScatterPlotCustomEvent<ChartFocus>) => void;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
-        "references"?: ScatterReference[];
+        "references"?: ChartReference[];
+        /**
+          * The groups of marks, each with a key, a label, and a categorical color. At most 3 are drawn apart.
+          * @default []
+         */
+        "series"?: ScatterGroupInput[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -19247,13 +21334,31 @@ declare namespace LocalJSX {
           * @default ''
          */
         "label"?: string;
+        /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfScrollWrapperCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfScrollWrapperCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfScrollWrapperCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfScrollWrapperCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfScrollWrapperCustomEvent<KeyDetail>) => void;
     }
     /**
      * A single-line field for a search query, with a search icon and a button that clears the text. Enter runs the search.
      * @fires input - Native input event, on each change to the text. Use it to filter as the user types.
      * @fires change - When the user commits a change.
-     * @fires cf-search - When the user presses Enter. The detail is `{ value }`. Cancel it to stop the form submitting.
-     * @fires cf-clear - When the user clears the field with the clear button or Escape.
      */
     interface CfSearchInput {
         /**
@@ -19299,9 +21404,41 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfSearchInputCustomEvent<void>) => void;
+        /**
+          * When a change is finished: the user leaves a text field, or makes a choice. `detail.value` is the answer.
+         */
+        "onCf-change"?: (event: CfSearchInputCustomEvent<FieldAnswer>) => void;
+        /**
           * When the user clears the field with the clear button or Escape.
          */
         "onCf-clear"?: (event: CfSearchInputCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfSearchInputCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfSearchInputCustomEvent<void>) => void;
+        /**
+          * At every step of a change, such as each letter. `detail.value` is the answer so far.
+         */
+        "onCf-input"?: (event: CfSearchInputCustomEvent<FieldAnswer>) => void;
+        /**
+          * When a check finds the answer wrong or missing. `detail.message` says what is wrong.
+         */
+        "onCf-invalid"?: (event: CfSearchInputCustomEvent<FieldProblem>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfSearchInputCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfSearchInputCustomEvent<KeyDetail>) => void;
         /**
           * When the user presses Enter. The detail is `{ value }`. Cancel it to stop the form submitting.
          */
@@ -19422,6 +21559,38 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfSelectCustomEvent<void>) => void;
+        /**
+          * When a change is finished: the user leaves a text field, or makes a choice. `detail.value` is the answer.
+         */
+        "onCf-change"?: (event: CfSelectCustomEvent<FieldAnswer>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfSelectCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfSelectCustomEvent<void>) => void;
+        /**
+          * At every step of a change, such as each letter. `detail.value` is the answer so far.
+         */
+        "onCf-input"?: (event: CfSelectCustomEvent<FieldAnswer>) => void;
+        /**
+          * When a check finds the answer wrong or missing. `detail.message` says what is wrong.
+         */
+        "onCf-invalid"?: (event: CfSelectCustomEvent<FieldProblem>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfSelectCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfSelectCustomEvent<KeyDetail>) => void;
+        /**
           * Whether the item is open.
           * @default false
          */
@@ -19475,7 +21644,6 @@ declare namespace LocalJSX {
      * The links for the pages of one section of an application. At the wide range it is a list of fixed width, or a rail
      * of icons when `collapsed` is set. Below the wide range it is one button, "In this section", that opens the list.
      * It responds to the width of the nearest container, so place it in a layout where that container spans the page.
-     * @fires cf-toggle - When a group or the narrow list opens or closes. The detail holds `open` and, for a group, `label`.
      */
     interface CfSideNavigation {
         /**
@@ -19493,9 +21661,33 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
-          * When a group or the narrow list opens or closes. The detail holds `open` and, for a group, `label`.
+          * After it loses the focus.
          */
-        "onCf-toggle"?: (event: CfSideNavigationCustomEvent<{ open: boolean; label?: string }>) => void;
+        "onCf-blur"?: (event: CfSideNavigationCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfSideNavigationCustomEvent<HeldKeys>) => void;
+        /**
+          * When a group or the narrow list closes. `detail.label` is the label of the group.
+         */
+        "onCf-close"?: (event: CfSideNavigationCustomEvent<{ label?: string }>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfSideNavigationCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfSideNavigationCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfSideNavigationCustomEvent<KeyDetail>) => void;
+        /**
+          * When a group or the narrow list opens. `detail.label` is the label of the group.
+         */
+        "onCf-open"?: (event: CfSideNavigationCustomEvent<{ label?: string }>) => void;
         /**
           * Whether the list is open in the narrow range.
           * @default false
@@ -19664,6 +21856,38 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfSliderCustomEvent<void>) => void;
+        /**
+          * When a change is finished: the user leaves a text field, or makes a choice. `detail.value` is the answer.
+         */
+        "onCf-change"?: (event: CfSliderCustomEvent<FieldAnswer>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfSliderCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfSliderCustomEvent<void>) => void;
+        /**
+          * At every step of a change, such as each letter. `detail.value` is the answer so far.
+         */
+        "onCf-input"?: (event: CfSliderCustomEvent<FieldAnswer>) => void;
+        /**
+          * When a check finds the answer wrong or missing. `detail.message` says what is wrong.
+         */
+        "onCf-invalid"?: (event: CfSliderCustomEvent<FieldProblem>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfSliderCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfSliderCustomEvent<KeyDetail>) => void;
+        /**
           * Adds "(optional)" to the label.
           * @default false
          */
@@ -19714,71 +21938,6 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
-     * A tiny line with no axes that shows a trend beside a number. Its size comes from its container: the height is
-     * 1.5em of the text around it, and the width is 6em unless the container sets it. The large size is 3em by 12em.
-     * The line fills the height between its lowest and highest value. With `min` and `max` the scale is fixed, such as 0 to 100
-     * for a percent, so sparklines can be compared with each other. `target` draws a line at a value to reach.
-     */
-    interface CfSparkline {
-        /**
-          * Fills the area under the line.
-          * @default false
-         */
-        "area"?: boolean;
-        /**
-          * The categorical color of the line, from 1 to 8.
-          * @default 1
-         */
-        "color"?: number;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data"?: SparkValue[];
-        /**
-          * Hides the drawing from assistive technology, for a sparkline that sits beside a number that says the same.
-          * @default false
-         */
-        "decorative"?: boolean;
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The value at the top of the scale, drawn as a line. Without it, the scale ends at the highest value.
-         */
-        "max"?: number;
-        /**
-          * The value at the bottom of the scale, drawn as a line. Without it, the scale starts at the lowest value.
-         */
-        "min"?: number;
-        /**
-          * The size of the sparkline: md, or lg for 3em by 12em.
-          * @default 'md'
-         */
-        "size"?: 'md' | 'lg';
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * A target to draw as a line across the scale.
-         */
-        "target"?: number;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
-    }
-    /**
      * A turning ring that shows work in progress in a button-sized or small region. The host has `role="status"`.
      */
     interface CfSpinner {
@@ -19805,8 +21964,6 @@ declare namespace LocalJSX {
      * the main content, and a back button returns to it. The consumer opens the panel by setting `open` and `panel-heading`
      * when the reader chooses a record, and puts `aria-expanded` on the control that opened it. When the panel closes,
      * focus returns to the control the reader last used in the main content.
-     * @fires cf-close - The reader closed the panel, with the close button, the back button, or Escape.
-     * @fires cf-resize - The panel size changed. The detail holds `size`, in percent.
      */
     interface CfSplitPanelScreen {
         /**
@@ -19837,9 +21994,29 @@ declare namespace LocalJSX {
          */
         "loadingLabel"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfSplitPanelScreenCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfSplitPanelScreenCustomEvent<HeldKeys>) => void;
+        /**
           * The reader closed the panel, with the close button, the back button, or Escape.
          */
         "onCf-close"?: (event: CfSplitPanelScreenCustomEvent<void>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfSplitPanelScreenCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfSplitPanelScreenCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfSplitPanelScreenCustomEvent<KeyDetail>) => void;
         /**
           * The panel size changed. The detail holds `size`, in percent.
          */
@@ -19886,12 +22063,31 @@ declare namespace LocalJSX {
           * @default false
          */
         "expanded"?: boolean;
+        /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfSplitPanelTriggerCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfSplitPanelTriggerCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfSplitPanelTriggerCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfSplitPanelTriggerCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfSplitPanelTriggerCustomEvent<KeyDetail>) => void;
     }
     /**
      * Two panes that share a space, and a handle that the user moves to give one of them more of it: with a mouse, a finger, or the
      * keyboard. Each pane scrolls by itself. Panes side by side come one under the other, without the handle, where the element is
      * narrower than 480 pixels. Three or more panes are a splitter inside a pane of another one.
-     * @fires cf-resize - The user moved the handle. The detail holds `size`, in percent.
      */
     interface CfSplitter {
         /**
@@ -20031,11 +22227,15 @@ declare namespace LocalJSX {
     }
     /**
      * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
-     * `data` is [{ date: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
+     * `data` is [{ label: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
      * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
-     * @fires cf-point-focus - When a day becomes the active reading, by pointer or keyboard. detail: { index, date, status, note }.
      */
     interface CfStatusStrip {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
         /**
           * The data to draw, as a list of rows.
           * @default []
@@ -20056,19 +22256,63 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label"?: string;
         /**
-          * When a day becomes the active reading, by pointer or keyboard. detail: { index, date, status, note }.
+          * After it loses the focus.
          */
-        "onCf-point-focus"?: (event: CfStatusStripCustomEvent<RowFocus>) => void;
+        "onCf-blur"?: (event: CfStatusStripCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfStatusStripCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfStatusStripCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfStatusStripCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfStatusStripCustomEvent<KeyDetail>) => void;
+        /**
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
+         */
+        "onCf-point-focus"?: (event: CfStatusStripCustomEvent<ChartFocus>) => void;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -20097,14 +22341,11 @@ declare namespace LocalJSX {
      * A step may hold content: the fields of a form, text, a table, anything. Then the stepper is a workflow. It shows the
      * content of the current step, under the steps when they run across and inside the step when they run down, with a
      * Continue and a Back button. Continue sends `cf-continue`, which the page cancels to stay on the step. A step that holds
-     * a `cf-form` goes on only when that form finds nothing wrong. After the last step the stepper sends `cf-finish` and shows
+     * a `cf-form` goes on only when that form finds nothing wrong. After the last step the stepper sends `cf-complete` and shows
      * the `done` slot. A completed step is a way back to it, until the steps are finished. Focus moves to the content of the new step. With `no-actions` the stepper draws no buttons, and the page
      * moves through the steps by setting `current`.
      * Without content the stepper only shows the position, for a process whose steps are pages of their own: a completed step
      * with an `href` is a link back to it.
-     * @fires cf-continue - The user chose Continue. Cancelable: the page checks the step and cancels the event to stay. The detail holds `step`, counted from 1.
-     * @fires cf-step-change - The stepper moved to another step. The detail holds `step`, counted from 1.
-     * @fires cf-finish - The user went on from the last step.
      */
     interface CfStepper {
         /**
@@ -20144,17 +22385,37 @@ declare namespace LocalJSX {
          */
         "noLinks"?: boolean;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfStepperCustomEvent<void>) => void;
+        /**
+          * The stepper moved to another step. The detail holds `step`, counted from 1.
+         */
+        "onCf-change"?: (event: CfStepperCustomEvent<{ step: number }>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfStepperCustomEvent<HeldKeys>) => void;
+        /**
+          * The user went on from the last step.
+         */
+        "onCf-complete"?: (event: CfStepperCustomEvent<void>) => void;
+        /**
           * The user chose Continue. Cancelable: the page checks the step and cancels the event to stay. The detail holds `step`, counted from 1.
          */
         "onCf-continue"?: (event: CfStepperCustomEvent<{ step: number }>) => void;
         /**
-          * The user went on from the last step.
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
          */
-        "onCf-finish"?: (event: CfStepperCustomEvent<void>) => void;
+        "onCf-focus"?: (event: CfStepperCustomEvent<void>) => void;
         /**
-          * The stepper moved to another step. The detail holds `step`, counted from 1.
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
          */
-        "onCf-step-change"?: (event: CfStepperCustomEvent<{ step: number }>) => void;
+        "onCf-key-down"?: (event: CfStepperCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfStepperCustomEvent<KeyDetail>) => void;
         /**
           * Set this array of { label, href } instead of the child tags, for steps without content.
           * @default []
@@ -20230,6 +22491,38 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfSwitchCustomEvent<void>) => void;
+        /**
+          * When a change is finished: the user leaves a text field, or makes a choice. `detail.value` is the answer.
+         */
+        "onCf-change"?: (event: CfSwitchCustomEvent<FieldAnswer>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfSwitchCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfSwitchCustomEvent<void>) => void;
+        /**
+          * At every step of a change, such as each letter. `detail.value` is the answer so far.
+         */
+        "onCf-input"?: (event: CfSwitchCustomEvent<FieldAnswer>) => void;
+        /**
+          * When a check finds the answer wrong or missing. `detail.message` says what is wrong.
+         */
+        "onCf-invalid"?: (event: CfSwitchCustomEvent<FieldProblem>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfSwitchCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfSwitchCustomEvent<KeyDetail>) => void;
+        /**
           * Adds "(optional)" to the label.
           * @default false
          */
@@ -20296,6 +22589,26 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfTableCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfTableCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfTableCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfTableCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfTableCustomEvent<KeyDetail>) => void;
+        /**
           * The rows to show, as a list.
           * @default []
          */
@@ -20360,6 +22673,26 @@ declare namespace LocalJSX {
          */
         "headingLevel"?: number;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfTableOfContentsCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfTableOfContentsCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfTableOfContentsCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfTableOfContentsCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfTableOfContentsCustomEvent<KeyDetail>) => void;
+        /**
           * Shows the number of the sheet of paper on which each section starts.
           * @default false
          */
@@ -20367,7 +22700,6 @@ declare namespace LocalJSX {
     }
     /**
      * A set of tabs that switch between panels of related content. Put one `cf-tabs-panel` for each tab inside it.
-     * @fires cf-tab-change - When the user selects a tab. `detail.index` is the zero-based index of the new tab.
      */
     interface CfTabs {
         /**
@@ -20375,9 +22707,29 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfTabsCustomEvent<void>) => void;
+        /**
           * When the user selects a tab. `detail.index` is the zero-based index of the new tab.
          */
-        "onCf-tab-change"?: (event: CfTabsCustomEvent<{ index: number }>) => void;
+        "onCf-change"?: (event: CfTabsCustomEvent<{ index: number }>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfTabsCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfTabsCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfTabsCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfTabsCustomEvent<KeyDetail>) => void;
         /**
           * Where the tabs stand: horizontal, in a row above the panel, or vertical, in a column beside it. In a narrow space the column stands above the panel.
           * @default 'horizontal'
@@ -20427,8 +22779,6 @@ declare namespace LocalJSX {
      * the icon are attributes. A tag has no content between the tags. `clickable` makes the label a button, and `href`
      * makes it a link. `removable` adds a button that asks the page to remove the tag: the page takes the tag away and
      * moves the focus to the next tag.
-     * @fires click - Native click.
-     * @fires cf-remove - When the user presses the remove button. `detail.label` is the label of the tag.
      */
     interface CfTag {
         /**
@@ -20455,6 +22805,26 @@ declare namespace LocalJSX {
           * @default ''
          */
         "label"?: string;
+        /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfTagCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfTagCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfTagCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfTagCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfTagCustomEvent<KeyDetail>) => void;
         /**
           * When the user presses the remove button. `detail.label` is the label of the tag.
          */
@@ -20548,6 +22918,38 @@ declare namespace LocalJSX {
           * @default ''
          */
         "name"?: string;
+        /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfTextInputCustomEvent<void>) => void;
+        /**
+          * When a change is finished: the user leaves a text field, or makes a choice. `detail.value` is the answer.
+         */
+        "onCf-change"?: (event: CfTextInputCustomEvent<FieldAnswer>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfTextInputCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfTextInputCustomEvent<void>) => void;
+        /**
+          * At every step of a change, such as each letter. `detail.value` is the answer so far.
+         */
+        "onCf-input"?: (event: CfTextInputCustomEvent<FieldAnswer>) => void;
+        /**
+          * When a check finds the answer wrong or missing. `detail.message` says what is wrong.
+         */
+        "onCf-invalid"?: (event: CfTextInputCustomEvent<FieldProblem>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfTextInputCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfTextInputCustomEvent<KeyDetail>) => void;
         /**
           * Adds "(optional)" to the label.
           * @default false
@@ -20666,6 +23068,38 @@ declare namespace LocalJSX {
           * @default ''
          */
         "name"?: string;
+        /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfTextareaCustomEvent<void>) => void;
+        /**
+          * When a change is finished: the user leaves a text field, or makes a choice. `detail.value` is the answer.
+         */
+        "onCf-change"?: (event: CfTextareaCustomEvent<FieldAnswer>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfTextareaCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfTextareaCustomEvent<void>) => void;
+        /**
+          * At every step of a change, such as each letter. `detail.value` is the answer so far.
+         */
+        "onCf-input"?: (event: CfTextareaCustomEvent<FieldAnswer>) => void;
+        /**
+          * When a check finds the answer wrong or missing. `detail.message` says what is wrong.
+         */
+        "onCf-invalid"?: (event: CfTextareaCustomEvent<FieldProblem>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfTextareaCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfTextareaCustomEvent<KeyDetail>) => void;
         /**
           * Adds "(optional)" to the label.
           * @default false
@@ -20786,12 +23220,44 @@ declare namespace LocalJSX {
          */
         "noResultsText"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfTimePickerCustomEvent<void>) => void;
+        /**
+          * When a change is finished: the user leaves a text field, or makes a choice. `detail.value` is the answer.
+         */
+        "onCf-change"?: (event: CfTimePickerCustomEvent<FieldAnswer>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfTimePickerCustomEvent<HeldKeys>) => void;
+        /**
           * When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
          */
         "onCf-filter-error"?: (event: CfTimePickerCustomEvent<{
     text: string;
     error: Error;
   }>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfTimePickerCustomEvent<void>) => void;
+        /**
+          * At every step of a change, such as each letter. `detail.value` is the answer so far.
+         */
+        "onCf-input"?: (event: CfTimePickerCustomEvent<FieldAnswer>) => void;
+        /**
+          * When a check finds the answer wrong or missing. `detail.message` says what is wrong.
+         */
+        "onCf-invalid"?: (event: CfTimePickerCustomEvent<FieldProblem>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfTimePickerCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfTimePickerCustomEvent<KeyDetail>) => void;
         /**
           * Whether the item is open.
           * @default false
@@ -20900,8 +23366,6 @@ declare namespace LocalJSX {
     /**
      * A short message about an action that just happened. Create one with the `showToast` function of `toast.helpers`, or
      * place `cf-toast` in a `cf-toast-region`.
-     * @fires cf-action - When the user presses the action button.
-     * @fires cf-close - When the toast starts to leave. `detail.reason` is `timeout`, `close-button`, `action`, `limit`, or `method`.
      */
     interface CfToast {
         /**
@@ -20924,9 +23388,29 @@ declare namespace LocalJSX {
          */
         "onCf-action"?: (event: CfToastCustomEvent<void>) => void;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfToastCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfToastCustomEvent<HeldKeys>) => void;
+        /**
           * When the toast starts to leave. `detail.reason` is `timeout`, `close-button`, `action`, `limit`, or `method`.
          */
         "onCf-close"?: (event: CfToastCustomEvent<{ reason: string }>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfToastCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfToastCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfToastCustomEvent<KeyDetail>) => void;
         /**
           * The kind of message: info, success, warning, or error. An error toast never closes by itself.
           * @default 'info'
@@ -21052,6 +23536,38 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfTransferListCustomEvent<void>) => void;
+        /**
+          * When a change is finished: the user leaves a text field, or makes a choice. `detail.value` is the answer.
+         */
+        "onCf-change"?: (event: CfTransferListCustomEvent<FieldAnswer>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfTransferListCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfTransferListCustomEvent<void>) => void;
+        /**
+          * At every step of a change, such as each letter. `detail.value` is the answer so far.
+         */
+        "onCf-input"?: (event: CfTransferListCustomEvent<FieldAnswer>) => void;
+        /**
+          * When a check finds the answer wrong or missing. `detail.message` says what is wrong.
+         */
+        "onCf-invalid"?: (event: CfTransferListCustomEvent<FieldProblem>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfTransferListCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfTransferListCustomEvent<KeyDetail>) => void;
+        /**
           * Adds "(optional)" to the label.
           * @default false
          */
@@ -21071,8 +23587,6 @@ declare namespace LocalJSX {
      * A nested list that expands and collapses to browse a hierarchy, such as the folders and projects of the service
      * organization. It follows the Tree View pattern of the WAI-ARIA Authoring Practices, with single selection.
      * `nodes` is an array of `{ id, label, detail, icon, children }`. `detail` is optional text beside the label, such as "12 files" or "4.2 GB". `expanded` is the array of expanded node ids.
-     * @fires cf-select - The user selected a node. `detail.id` is its id and `detail.node` is the node.
-     * @fires cf-toggle - The user expanded or collapsed a branch. `detail.id` is its id and `detail.expanded` is the new state.
      */
     interface CfTreeView {
         /**
@@ -21090,13 +23604,37 @@ declare namespace LocalJSX {
          */
         "nodes"?: TreeNode[];
         /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfTreeViewCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfTreeViewCustomEvent<HeldKeys>) => void;
+        /**
+          * When a branch closes. `detail.id` is its id.
+         */
+        "onCf-close"?: (event: CfTreeViewCustomEvent<{ id: string }>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfTreeViewCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfTreeViewCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfTreeViewCustomEvent<KeyDetail>) => void;
+        /**
+          * When a branch opens. `detail.id` is its id.
+         */
+        "onCf-open"?: (event: CfTreeViewCustomEvent<{ id: string }>) => void;
+        /**
           * The user selected a node. `detail.id` is its id and `detail.node` is the node.
          */
         "onCf-select"?: (event: CfTreeViewCustomEvent<{ id: string; node: TreeNode }>) => void;
-        /**
-          * The user expanded or collapsed a branch. `detail.id` is its id and `detail.expanded` is the new state.
-         */
-        "onCf-toggle"?: (event: CfTreeViewCustomEvent<{ id: string; expanded: boolean }>) => void;
         /**
           * The id of the selected node.
           * @default ''
@@ -21104,12 +23642,17 @@ declare namespace LocalJSX {
         "selected"?: string;
     }
     /**
-     * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a list of
-     * groups, [{ label, children: [{ label, value }] }], or a flat list of [{ label, value }]. Each group has one color and
-     * a legend entry. More than 8 groups are combined: the 7 largest stay and the rest become "Other".
-     * @fires cf-point-focus - When a tile becomes the active reading, by pointer or keyboard. detail: { index, label, group, value, share }.
+     * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a flat list, [{ label, value }], or a list of
+     * groups, [{ label, children: [...] }], where a child can have children of its own, to any depth. The chart shows two levels at a time: the groups, each with one
+     * color and a legend entry, and the tiles inside them. A click or the Enter key on a tile opens its group, and the breadcrumb leads back. More than 8 groups are
+     * combined: the 7 largest stay and the rest become "Other", which opens too.
      */
     interface CfTreemap {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
         /**
           * The data to draw, as a list of rows.
           * @default []
@@ -21121,10 +23664,25 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The name of the item column in the table of the data. Without it, the text `item` of the language of the page: "Item" in English.
          */
@@ -21135,15 +23693,47 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
-          * When a tile becomes the active reading, by pointer or keyboard. detail: { index, label, group, value, share }.
+          * After it loses the focus.
          */
-        "onCf-point-focus"?: (event: CfTreemapCustomEvent<{
-    index: number;
-    label: string;
-    group: string | undefined;
-    value: number;
-    share: number;
-  }>) => void;
+        "onCf-blur"?: (event: CfTreemapCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfTreemapCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfTreemapCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfTreemapCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfTreemapCustomEvent<KeyDetail>) => void;
+        /**
+          * When a person opens a group, or goes back to one. detail: { path }.
+         */
+        "onCf-open"?: (event: CfTreemapCustomEvent<TreemapPath>) => void;
+        /**
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
+         */
+        "onCf-point-focus"?: (event: CfTreemapCustomEvent<ChartFocus>) => void;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * The group that is open, as the labels that lead to it: `['Storefront', 'Databases']`. An empty list shows the whole, and an empty label is the group "Other".
+          * @default []
+         */
+        "path"?: string[];
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -21196,14 +23786,13 @@ declare namespace LocalJSX {
      * A chart that shows how a starting value changes to an ending value through increases and decreases. `data` is
      * [{ label, value, total }]. An item with `total: true` is a total drawn from zero (its `value` is the level, and when
      * it is left out the running total is used). Every other item is a change that is added to the running total.
-     * @fires cf-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value, total }.
      */
     interface CfWaterfallChart {
         /**
-          * Notes to place on the chart, each at a data point.
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
          */
-        "annotations"?: CategoryNote[];
+        "annotations"?: ChartNote[];
         /**
           * The name of the category column in the table of the data. Without it, the text `step` of the language of the page: "Step" in English.
          */
@@ -21219,24 +23808,63 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
         "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
          */
         "label"?: string;
         /**
-          * When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value, total }.
+          * After it loses the focus.
          */
-        "onCf-point-focus"?: (event: CfWaterfallChartCustomEvent<{
-    index: number;
-    label: string;
-    value: number;
-    total: number;
-  }>) => void;
+        "onCf-blur"?: (event: CfWaterfallChartCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfWaterfallChartCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfWaterfallChartCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfWaterfallChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfWaterfallChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
+         */
+        "onCf-point-focus"?: (event: CfWaterfallChartCustomEvent<ChartFocus>) => void;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -21282,7 +23910,11 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "valueLabel": string;
     }
     interface CfAppShellAttributes {
@@ -21290,19 +23922,6 @@ declare namespace LocalJSX {
         "header": 'fixed' | 'static';
         "skipLabel": string;
         "paneLabel": string;
-    }
-    interface CfAreaChartAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "summary": string;
-        "format": NumberFormat;
-        "unit": string;
-        "size": Size;
-        "hideTable": boolean;
-        "min": number;
-        "max": number;
-        "hideLegend": boolean;
-        "dateLabel": string;
     }
     interface CfAspectRatioAttributes {
         "ratio": Ratio;
@@ -21329,22 +23948,6 @@ declare namespace LocalJSX {
         "tone": BadgeTone;
         "solid": boolean;
     }
-    interface CfBarChartAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "summary": string;
-        "format": NumberFormat;
-        "unit": string;
-        "size": Size;
-        "hideTable": boolean;
-        "orientation": 'vertical' | 'horizontal';
-        "stacked": boolean;
-        "sort": 'none' | 'value';
-        "color": number;
-        "labels": 'auto' | 'all' | 'none';
-        "categoryLabel": string;
-        "valueLabel": string;
-    }
     interface CfBlockQuoteAttributes {
         "name": string;
         "detail": string;
@@ -21366,7 +23969,11 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "xLabel": string;
         "yLabel": string;
         "xFormat": NumberFormat;
@@ -21446,7 +24053,11 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "categoryLabel": string;
         "openLabel": string;
         "highLabel": string;
@@ -21503,6 +24114,35 @@ declare namespace LocalJSX {
         "current": boolean;
         "emphasis": boolean;
         "participant": number;
+    }
+    interface CfChartAttributes {
+        "skeletonActive": boolean;
+        "label": string;
+        "summary": string;
+        "format": NumberFormat;
+        "unit": string;
+        "size": Size;
+        "palette": ChartPalette;
+        "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
+        "type": SeriesType;
+        "stacked": boolean;
+        "orientation": 'vertical' | 'horizontal';
+        "sort": 'none' | 'value';
+        "color": string;
+        "labels": 'auto' | 'all' | 'none';
+        "emphasizeLast": boolean;
+        "min": number;
+        "max": number;
+        "categoryLabel": string;
+        "valueLabel": string;
+        "layout": 'auto' | 'single' | 'multiples';
+        "headingLevel": number;
+        "display": 'full' | 'spark';
+        "expandable": boolean;
+        "decorative": boolean;
     }
     interface CfChartLayoutAttributes {
         "eyebrow": string;
@@ -21600,16 +24240,6 @@ declare namespace LocalJSX {
         "disabled": boolean;
         "loading": boolean;
         "loadingLabel": string;
-    }
-    interface CfComboChartAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "summary": string;
-        "format": NumberFormat;
-        "unit": string;
-        "size": Size;
-        "hideTable": boolean;
-        "categoryLabel": string;
     }
     interface CfComboboxAttributes {
         "label": string;
@@ -21764,20 +24394,6 @@ declare namespace LocalJSX {
         "badge": string;
         "retired": boolean;
     }
-    interface CfDivergingBarChartAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "summary": string;
-        "unit": string;
-        "size": Size;
-        "hideTable": boolean;
-        "format": NumberFormat;
-        "sort": 'value' | 'none';
-        "categoryLabel": string;
-        "valueLabel": string;
-        "positiveLabel": string;
-        "negativeLabel": string;
-    }
     interface CfDocumentCanvasAttributes {
         "size": PaperSize;
         "orientation": PaperOrientation;
@@ -21814,13 +24430,6 @@ declare namespace LocalJSX {
         "disabled": boolean;
         "show": ButtonShow;
         "iconStart": IconName;
-    }
-    interface CfEchartAttributes {
-        "heading": string;
-        "description": string;
-        "colorStart": number;
-        "height": Size;
-        "hideHeading": boolean;
     }
     interface CfEmptyStateAttributes {
         "kind": EmptyKind;
@@ -21913,7 +24522,11 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "color": number;
         "categoryLabel": string;
         "valueLabel": string;
@@ -21925,7 +24538,11 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "today": string;
         "dependencies": boolean;
         "layout": 'rows' | 'lanes';
@@ -21942,7 +24559,11 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "value": number;
         "min": number;
         "max": number;
@@ -21954,30 +24575,18 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
-        "scale": 'blue' | InfoScale | 'red';
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
+        "scale": 'default' | 'error';
         "min": number;
         "max": number;
         "valueLabel": string;
         "rowLabel": string;
         "emptyHeading": string;
         "emptyText": string;
-    }
-    interface CfHistogramAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "summary": string;
-        "format": NumberFormat;
-        "unit": string;
-        "size": Size;
-        "hideTable": boolean;
-        "color": number;
-        "binWidth": number;
-        "binCount": number;
-        "min": number;
-        "max": number;
-        "countLabel": string;
-        "rangeLabel": string;
     }
     interface CfHoverCardAttributes {
         "label": string;
@@ -22038,6 +24647,7 @@ declare namespace LocalJSX {
         "framed": boolean;
         "interactive": boolean;
         "minVisible": number;
+        "palette": ChartPalette;
     }
     interface CfLegendItemAttributes {
         "label": string;
@@ -22057,21 +24667,6 @@ declare namespace LocalJSX {
         "current": number;
         "label": string;
         "trigger": string;
-    }
-    interface CfLineChartAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "summary": string;
-        "format": NumberFormat;
-        "unit": string;
-        "size": Size;
-        "hideTable": boolean;
-        "min": number;
-        "max": number;
-        "hideLegend": boolean;
-        "dateLabel": string;
-        "layout": 'auto' | 'single' | 'multiples';
-        "headingLevel": number;
     }
     interface CfLinkAttributes {
         "href": string;
@@ -22126,7 +24721,11 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "rowLabel": string;
         "emptyHeading": string;
         "emptyText": string;
@@ -22155,15 +24754,6 @@ declare namespace LocalJSX {
     }
     interface CfMetricStripAttributes {
         "period": string;
-    }
-    interface CfMiniBarsAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "format": NumberFormat;
-        "unit": string;
-        "color": number;
-        "emphasizeLast": boolean;
-        "decorative": boolean;
     }
     interface CfModalDialogAttributes {
         "open": boolean;
@@ -22276,7 +24866,11 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "donut": boolean;
         "centerLabel": string;
         "categoryLabel": string;
@@ -22337,7 +24931,11 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "max": number;
         "color": number;
         "categoryLabel": string;
@@ -22350,10 +24948,13 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "form": 'tall' | 'thin';
         "dense": boolean;
-        "hideLegend": boolean;
         "categoryLabel": string;
         "valueLabel": string;
     }
@@ -22369,7 +24970,11 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "color": number;
         "categoryLabel": string;
         "valueLabel": string;
@@ -22381,31 +24986,30 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "max": number;
         "categoryLabel": string;
     }
-    interface CfRadialBarChartAttributes {
+    interface CfRadialChartAttributes {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
+        "type": RadialType;
         "color": number;
         "categoryLabel": string;
         "valueLabel": string;
-    }
-    interface CfRadialLineChartAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "summary": string;
-        "format": NumberFormat;
-        "unit": string;
-        "size": Size;
-        "hideTable": boolean;
-        "categoryLabel": string;
     }
     interface CfRadioGroupAttributes {
         "label": string;
@@ -22426,7 +25030,11 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "color": number;
         "categoryLabel": string;
         "lowLabel": string;
@@ -22457,7 +25065,12 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
+        "folder": string;
         "place": string;
         "cities": number;
         "valueLabel": string;
@@ -22468,6 +25081,7 @@ declare namespace LocalJSX {
         "label": string;
         "caption": string;
         "size": Size;
+        "palette": ChartPalette;
         "color": number;
     }
     interface CfScatterPlotAttributes {
@@ -22477,7 +25091,11 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "xLabel": string;
         "yLabel": string;
         "xFormat": NumberFormat;
@@ -22585,19 +25203,6 @@ declare namespace LocalJSX {
         "showInput": boolean;
         "hideScale": boolean;
     }
-    interface CfSparklineAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "format": NumberFormat;
-        "unit": string;
-        "color": number;
-        "area": boolean;
-        "decorative": boolean;
-        "min": number;
-        "max": number;
-        "target": number;
-        "size": 'md' | 'lg';
-    }
     interface CfSpinnerAttributes {
         "label": string;
         "size": Size;
@@ -22656,7 +25261,11 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "emptyHeading": string;
         "emptyText": string;
     }
@@ -22857,7 +25466,11 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "itemLabel": string;
         "valueLabel": string;
     }
@@ -22873,7 +25486,11 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
         "categoryLabel": string;
     }
 
@@ -22883,12 +25500,10 @@ declare namespace LocalJSX {
         "cf-alert-banner": Omit<CfAlertBanner, keyof CfAlertBannerAttributes> & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes]?: CfAlertBanner[K] } & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes as `attr:${K}`]?: CfAlertBannerAttributes[K] } & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes as `prop:${K}`]?: CfAlertBanner[K] };
         "cf-alluvial-chart": Omit<CfAlluvialChart, keyof CfAlluvialChartAttributes> & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes]?: CfAlluvialChart[K] } & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes as `attr:${K}`]?: CfAlluvialChartAttributes[K] } & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes as `prop:${K}`]?: CfAlluvialChart[K] };
         "cf-app-shell": Omit<CfAppShell, keyof CfAppShellAttributes> & { [K in keyof CfAppShell & keyof CfAppShellAttributes]?: CfAppShell[K] } & { [K in keyof CfAppShell & keyof CfAppShellAttributes as `attr:${K}`]?: CfAppShellAttributes[K] } & { [K in keyof CfAppShell & keyof CfAppShellAttributes as `prop:${K}`]?: CfAppShell[K] };
-        "cf-area-chart": Omit<CfAreaChart, keyof CfAreaChartAttributes> & { [K in keyof CfAreaChart & keyof CfAreaChartAttributes]?: CfAreaChart[K] } & { [K in keyof CfAreaChart & keyof CfAreaChartAttributes as `attr:${K}`]?: CfAreaChartAttributes[K] } & { [K in keyof CfAreaChart & keyof CfAreaChartAttributes as `prop:${K}`]?: CfAreaChart[K] };
         "cf-aspect-ratio": Omit<CfAspectRatio, keyof CfAspectRatioAttributes> & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes]?: CfAspectRatio[K] } & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes as `attr:${K}`]?: CfAspectRatioAttributes[K] } & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes as `prop:${K}`]?: CfAspectRatio[K] };
         "cf-avatar": Omit<CfAvatar, keyof CfAvatarAttributes> & { [K in keyof CfAvatar & keyof CfAvatarAttributes]?: CfAvatar[K] } & { [K in keyof CfAvatar & keyof CfAvatarAttributes as `attr:${K}`]?: CfAvatarAttributes[K] } & { [K in keyof CfAvatar & keyof CfAvatarAttributes as `prop:${K}`]?: CfAvatar[K] };
         "cf-avatar-group": Omit<CfAvatarGroup, keyof CfAvatarGroupAttributes> & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes]?: CfAvatarGroup[K] } & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes as `attr:${K}`]?: CfAvatarGroupAttributes[K] } & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes as `prop:${K}`]?: CfAvatarGroup[K] };
         "cf-badge": Omit<CfBadge, keyof CfBadgeAttributes> & { [K in keyof CfBadge & keyof CfBadgeAttributes]?: CfBadge[K] } & { [K in keyof CfBadge & keyof CfBadgeAttributes as `attr:${K}`]?: CfBadgeAttributes[K] } & { [K in keyof CfBadge & keyof CfBadgeAttributes as `prop:${K}`]?: CfBadge[K] };
-        "cf-bar-chart": Omit<CfBarChart, keyof CfBarChartAttributes> & { [K in keyof CfBarChart & keyof CfBarChartAttributes]?: CfBarChart[K] } & { [K in keyof CfBarChart & keyof CfBarChartAttributes as `attr:${K}`]?: CfBarChartAttributes[K] } & { [K in keyof CfBarChart & keyof CfBarChartAttributes as `prop:${K}`]?: CfBarChart[K] };
         "cf-block-quote": Omit<CfBlockQuote, keyof CfBlockQuoteAttributes> & { [K in keyof CfBlockQuote & keyof CfBlockQuoteAttributes]?: CfBlockQuote[K] } & { [K in keyof CfBlockQuote & keyof CfBlockQuoteAttributes as `attr:${K}`]?: CfBlockQuoteAttributes[K] } & { [K in keyof CfBlockQuote & keyof CfBlockQuoteAttributes as `prop:${K}`]?: CfBlockQuote[K] };
         "cf-bottom-navigation": Omit<CfBottomNavigation, keyof CfBottomNavigationAttributes> & { [K in keyof CfBottomNavigation & keyof CfBottomNavigationAttributes]?: CfBottomNavigation[K] } & { [K in keyof CfBottomNavigation & keyof CfBottomNavigationAttributes as `attr:${K}`]?: CfBottomNavigationAttributes[K] } & { [K in keyof CfBottomNavigation & keyof CfBottomNavigationAttributes as `prop:${K}`]?: CfBottomNavigation[K] };
         "cf-breadcrumb": Omit<CfBreadcrumb, keyof CfBreadcrumbAttributes> & { [K in keyof CfBreadcrumb & keyof CfBreadcrumbAttributes]?: CfBreadcrumb[K] } & { [K in keyof CfBreadcrumb & keyof CfBreadcrumbAttributes as `attr:${K}`]?: CfBreadcrumbAttributes[K] } & { [K in keyof CfBreadcrumb & keyof CfBreadcrumbAttributes as `prop:${K}`]?: CfBreadcrumb[K] };
@@ -22904,6 +25519,7 @@ declare namespace LocalJSX {
         "cf-carousel": Omit<CfCarousel, keyof CfCarouselAttributes> & { [K in keyof CfCarousel & keyof CfCarouselAttributes]?: CfCarousel[K] } & { [K in keyof CfCarousel & keyof CfCarouselAttributes as `attr:${K}`]?: CfCarouselAttributes[K] } & { [K in keyof CfCarousel & keyof CfCarouselAttributes as `prop:${K}`]?: CfCarousel[K] };
         "cf-cell-grid": Omit<CfCellGrid, keyof CfCellGridAttributes> & { [K in keyof CfCellGrid & keyof CfCellGridAttributes]?: CfCellGrid[K] } & { [K in keyof CfCellGrid & keyof CfCellGridAttributes as `attr:${K}`]?: CfCellGridAttributes[K] } & { [K in keyof CfCellGrid & keyof CfCellGridAttributes as `prop:${K}`]?: CfCellGrid[K] };
         "cf-cell-grid-cell": Omit<CfCellGridCell, keyof CfCellGridCellAttributes> & { [K in keyof CfCellGridCell & keyof CfCellGridCellAttributes]?: CfCellGridCell[K] } & { [K in keyof CfCellGridCell & keyof CfCellGridCellAttributes as `attr:${K}`]?: CfCellGridCellAttributes[K] } & { [K in keyof CfCellGridCell & keyof CfCellGridCellAttributes as `prop:${K}`]?: CfCellGridCell[K] };
+        "cf-chart": Omit<CfChart, keyof CfChartAttributes> & { [K in keyof CfChart & keyof CfChartAttributes]?: CfChart[K] } & { [K in keyof CfChart & keyof CfChartAttributes as `attr:${K}`]?: CfChartAttributes[K] } & { [K in keyof CfChart & keyof CfChartAttributes as `prop:${K}`]?: CfChart[K] };
         "cf-chart-layout": Omit<CfChartLayout, keyof CfChartLayoutAttributes> & { [K in keyof CfChartLayout & keyof CfChartLayoutAttributes]?: CfChartLayout[K] } & { [K in keyof CfChartLayout & keyof CfChartLayoutAttributes as `attr:${K}`]?: CfChartLayoutAttributes[K] } & { [K in keyof CfChartLayout & keyof CfChartLayoutAttributes as `prop:${K}`]?: CfChartLayout[K] };
         "cf-chat": Omit<CfChat, keyof CfChatAttributes> & { [K in keyof CfChat & keyof CfChatAttributes]?: CfChat[K] } & { [K in keyof CfChat & keyof CfChatAttributes as `attr:${K}`]?: CfChatAttributes[K] } & { [K in keyof CfChat & keyof CfChatAttributes as `prop:${K}`]?: CfChat[K] };
         "cf-chat-message": Omit<CfChatMessage, keyof CfChatMessageAttributes> & { [K in keyof CfChatMessage & keyof CfChatMessageAttributes]?: CfChatMessage[K] } & { [K in keyof CfChatMessage & keyof CfChatMessageAttributes as `attr:${K}`]?: CfChatMessageAttributes[K] } & { [K in keyof CfChatMessage & keyof CfChatMessageAttributes as `prop:${K}`]?: CfChatMessage[K] };
@@ -22914,7 +25530,6 @@ declare namespace LocalJSX {
         "cf-color-picker": Omit<CfColorPicker, keyof CfColorPickerAttributes> & { [K in keyof CfColorPicker & keyof CfColorPickerAttributes]?: CfColorPicker[K] } & { [K in keyof CfColorPicker & keyof CfColorPickerAttributes as `attr:${K}`]?: CfColorPickerAttributes[K] } & { [K in keyof CfColorPicker & keyof CfColorPickerAttributes as `prop:${K}`]?: CfColorPicker[K] };
         "cf-column-chooser": Omit<CfColumnChooser, keyof CfColumnChooserAttributes> & { [K in keyof CfColumnChooser & keyof CfColumnChooserAttributes]?: CfColumnChooser[K] } & { [K in keyof CfColumnChooser & keyof CfColumnChooserAttributes as `attr:${K}`]?: CfColumnChooserAttributes[K] } & { [K in keyof CfColumnChooser & keyof CfColumnChooserAttributes as `prop:${K}`]?: CfColumnChooser[K] };
         "cf-combo-button": Omit<CfComboButton, keyof CfComboButtonAttributes> & { [K in keyof CfComboButton & keyof CfComboButtonAttributes]?: CfComboButton[K] } & { [K in keyof CfComboButton & keyof CfComboButtonAttributes as `attr:${K}`]?: CfComboButtonAttributes[K] } & { [K in keyof CfComboButton & keyof CfComboButtonAttributes as `prop:${K}`]?: CfComboButton[K] };
-        "cf-combo-chart": Omit<CfComboChart, keyof CfComboChartAttributes> & { [K in keyof CfComboChart & keyof CfComboChartAttributes]?: CfComboChart[K] } & { [K in keyof CfComboChart & keyof CfComboChartAttributes as `attr:${K}`]?: CfComboChartAttributes[K] } & { [K in keyof CfComboChart & keyof CfComboChartAttributes as `prop:${K}`]?: CfComboChart[K] };
         "cf-combobox": Omit<CfCombobox, keyof CfComboboxAttributes> & { [K in keyof CfCombobox & keyof CfComboboxAttributes]?: CfCombobox[K] } & { [K in keyof CfCombobox & keyof CfComboboxAttributes as `attr:${K}`]?: CfComboboxAttributes[K] } & { [K in keyof CfCombobox & keyof CfComboboxAttributes as `prop:${K}`]?: CfCombobox[K] };
         "cf-confidence-indicator": Omit<CfConfidenceIndicator, keyof CfConfidenceIndicatorAttributes> & { [K in keyof CfConfidenceIndicator & keyof CfConfidenceIndicatorAttributes]?: CfConfidenceIndicator[K] } & { [K in keyof CfConfidenceIndicator & keyof CfConfidenceIndicatorAttributes as `attr:${K}`]?: CfConfidenceIndicatorAttributes[K] } & { [K in keyof CfConfidenceIndicator & keyof CfConfidenceIndicatorAttributes as `prop:${K}`]?: CfConfidenceIndicator[K] };
         "cf-confirmation-dialog": Omit<CfConfirmationDialog, keyof CfConfirmationDialogAttributes> & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes]?: CfConfirmationDialog[K] } & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes as `attr:${K}`]?: CfConfirmationDialogAttributes[K] } & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes as `prop:${K}`]?: CfConfirmationDialog[K] };
@@ -22928,12 +25543,10 @@ declare namespace LocalJSX {
         "cf-diagram-canvas": Omit<CfDiagramCanvas, keyof CfDiagramCanvasAttributes> & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes]?: CfDiagramCanvas[K] } & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes as `attr:${K}`]?: CfDiagramCanvasAttributes[K] } & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes as `prop:${K}`]?: CfDiagramCanvas[K] };
         "cf-diagram-group": Omit<CfDiagramGroup, keyof CfDiagramGroupAttributes> & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes]?: CfDiagramGroup[K] } & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes as `attr:${K}`]?: CfDiagramGroupAttributes[K] } & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes as `prop:${K}`]?: CfDiagramGroup[K] };
         "cf-diagram-node": Omit<CfDiagramNode, keyof CfDiagramNodeAttributes> & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes]?: CfDiagramNode[K] } & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes as `attr:${K}`]?: CfDiagramNodeAttributes[K] } & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes as `prop:${K}`]?: CfDiagramNode[K] };
-        "cf-diverging-bar-chart": Omit<CfDivergingBarChart, keyof CfDivergingBarChartAttributes> & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes]?: CfDivergingBarChart[K] } & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes as `attr:${K}`]?: CfDivergingBarChartAttributes[K] } & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes as `prop:${K}`]?: CfDivergingBarChart[K] };
         "cf-document-canvas": Omit<CfDocumentCanvas, keyof CfDocumentCanvasAttributes> & { [K in keyof CfDocumentCanvas & keyof CfDocumentCanvasAttributes]?: CfDocumentCanvas[K] } & { [K in keyof CfDocumentCanvas & keyof CfDocumentCanvasAttributes as `attr:${K}`]?: CfDocumentCanvasAttributes[K] } & { [K in keyof CfDocumentCanvas & keyof CfDocumentCanvasAttributes as `prop:${K}`]?: CfDocumentCanvas[K] };
         "cf-drawer": Omit<CfDrawer, keyof CfDrawerAttributes> & { [K in keyof CfDrawer & keyof CfDrawerAttributes]?: CfDrawer[K] } & { [K in keyof CfDrawer & keyof CfDrawerAttributes as `attr:${K}`]?: CfDrawerAttributes[K] } & { [K in keyof CfDrawer & keyof CfDrawerAttributes as `prop:${K}`]?: CfDrawer[K] };
         "cf-drill-down": Omit<CfDrillDown, keyof CfDrillDownAttributes> & { [K in keyof CfDrillDown & keyof CfDrillDownAttributes]?: CfDrillDown[K] } & { [K in keyof CfDrillDown & keyof CfDrillDownAttributes as `attr:${K}`]?: CfDrillDownAttributes[K] } & { [K in keyof CfDrillDown & keyof CfDrillDownAttributes as `prop:${K}`]?: CfDrillDown[K] };
         "cf-dropdown-menu": Omit<CfDropdownMenu, keyof CfDropdownMenuAttributes> & { [K in keyof CfDropdownMenu & keyof CfDropdownMenuAttributes]?: CfDropdownMenu[K] } & { [K in keyof CfDropdownMenu & keyof CfDropdownMenuAttributes as `attr:${K}`]?: CfDropdownMenuAttributes[K] } & { [K in keyof CfDropdownMenu & keyof CfDropdownMenuAttributes as `prop:${K}`]?: CfDropdownMenu[K] };
-        "cf-echart": Omit<CfEchart, keyof CfEchartAttributes> & { [K in keyof CfEchart & keyof CfEchartAttributes]?: CfEchart[K] } & { [K in keyof CfEchart & keyof CfEchartAttributes as `attr:${K}`]?: CfEchartAttributes[K] } & { [K in keyof CfEchart & keyof CfEchartAttributes as `prop:${K}`]?: CfEchart[K] };
         "cf-empty-state": Omit<CfEmptyState, keyof CfEmptyStateAttributes> & { [K in keyof CfEmptyState & keyof CfEmptyStateAttributes]?: CfEmptyState[K] } & { [K in keyof CfEmptyState & keyof CfEmptyStateAttributes as `attr:${K}`]?: CfEmptyStateAttributes[K] } & { [K in keyof CfEmptyState & keyof CfEmptyStateAttributes as `prop:${K}`]?: CfEmptyState[K] };
         "cf-fieldset": Omit<CfFieldset, keyof CfFieldsetAttributes> & { [K in keyof CfFieldset & keyof CfFieldsetAttributes]?: CfFieldset[K] } & { [K in keyof CfFieldset & keyof CfFieldsetAttributes as `attr:${K}`]?: CfFieldsetAttributes[K] } & { [K in keyof CfFieldset & keyof CfFieldsetAttributes as `prop:${K}`]?: CfFieldset[K] };
         "cf-figure-and-caption": Omit<CfFigureAndCaption, keyof CfFigureAndCaptionAttributes> & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes]?: CfFigureAndCaption[K] } & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes as `attr:${K}`]?: CfFigureAndCaptionAttributes[K] } & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes as `prop:${K}`]?: CfFigureAndCaption[K] };
@@ -22950,7 +25563,6 @@ declare namespace LocalJSX {
         "cf-gantt-chart": Omit<CfGanttChart, keyof CfGanttChartAttributes> & { [K in keyof CfGanttChart & keyof CfGanttChartAttributes]?: CfGanttChart[K] } & { [K in keyof CfGanttChart & keyof CfGanttChartAttributes as `attr:${K}`]?: CfGanttChartAttributes[K] } & { [K in keyof CfGanttChart & keyof CfGanttChartAttributes as `prop:${K}`]?: CfGanttChart[K] };
         "cf-gauge": Omit<CfGauge, keyof CfGaugeAttributes> & { [K in keyof CfGauge & keyof CfGaugeAttributes]?: CfGauge[K] } & { [K in keyof CfGauge & keyof CfGaugeAttributes as `attr:${K}`]?: CfGaugeAttributes[K] } & { [K in keyof CfGauge & keyof CfGaugeAttributes as `prop:${K}`]?: CfGauge[K] };
         "cf-heatmap": Omit<CfHeatmap, keyof CfHeatmapAttributes> & { [K in keyof CfHeatmap & keyof CfHeatmapAttributes]?: CfHeatmap[K] } & { [K in keyof CfHeatmap & keyof CfHeatmapAttributes as `attr:${K}`]?: CfHeatmapAttributes[K] } & { [K in keyof CfHeatmap & keyof CfHeatmapAttributes as `prop:${K}`]?: CfHeatmap[K] };
-        "cf-histogram": Omit<CfHistogram, keyof CfHistogramAttributes> & { [K in keyof CfHistogram & keyof CfHistogramAttributes]?: CfHistogram[K] } & { [K in keyof CfHistogram & keyof CfHistogramAttributes as `attr:${K}`]?: CfHistogramAttributes[K] } & { [K in keyof CfHistogram & keyof CfHistogramAttributes as `prop:${K}`]?: CfHistogram[K] };
         "cf-hover-card": Omit<CfHoverCard, keyof CfHoverCardAttributes> & { [K in keyof CfHoverCard & keyof CfHoverCardAttributes]?: CfHoverCard[K] } & { [K in keyof CfHoverCard & keyof CfHoverCardAttributes as `attr:${K}`]?: CfHoverCardAttributes[K] } & { [K in keyof CfHoverCard & keyof CfHoverCardAttributes as `prop:${K}`]?: CfHoverCard[K] };
         "cf-image": Omit<CfImage, keyof CfImageAttributes> & { [K in keyof CfImage & keyof CfImageAttributes]?: CfImage[K] } & { [K in keyof CfImage & keyof CfImageAttributes as `attr:${K}`]?: CfImageAttributes[K] } & { [K in keyof CfImage & keyof CfImageAttributes as `prop:${K}`]?: CfImage[K] };
         "cf-image-gallery": Omit<CfImageGallery, keyof CfImageGalleryAttributes> & { [K in keyof CfImageGallery & keyof CfImageGalleryAttributes]?: CfImageGallery[K] } & { [K in keyof CfImageGallery & keyof CfImageGalleryAttributes as `attr:${K}`]?: CfImageGalleryAttributes[K] } & { [K in keyof CfImageGallery & keyof CfImageGalleryAttributes as `prop:${K}`]?: CfImageGallery[K] };
@@ -22962,7 +25574,6 @@ declare namespace LocalJSX {
         "cf-legend": Omit<CfLegend, keyof CfLegendAttributes> & { [K in keyof CfLegend & keyof CfLegendAttributes]?: CfLegend[K] } & { [K in keyof CfLegend & keyof CfLegendAttributes as `attr:${K}`]?: CfLegendAttributes[K] } & { [K in keyof CfLegend & keyof CfLegendAttributes as `prop:${K}`]?: CfLegend[K] };
         "cf-legend-item": Omit<CfLegendItem, keyof CfLegendItemAttributes> & { [K in keyof CfLegendItem & keyof CfLegendItemAttributes]?: CfLegendItem[K] } & { [K in keyof CfLegendItem & keyof CfLegendItemAttributes as `attr:${K}`]?: CfLegendItemAttributes[K] } & { [K in keyof CfLegendItem & keyof CfLegendItemAttributes as `prop:${K}`]?: CfLegendItem[K] };
         "cf-lightbox": Omit<CfLightbox, keyof CfLightboxAttributes> & { [K in keyof CfLightbox & keyof CfLightboxAttributes]?: CfLightbox[K] } & { [K in keyof CfLightbox & keyof CfLightboxAttributes as `attr:${K}`]?: CfLightboxAttributes[K] } & { [K in keyof CfLightbox & keyof CfLightboxAttributes as `prop:${K}`]?: CfLightbox[K] };
-        "cf-line-chart": Omit<CfLineChart, keyof CfLineChartAttributes> & { [K in keyof CfLineChart & keyof CfLineChartAttributes]?: CfLineChart[K] } & { [K in keyof CfLineChart & keyof CfLineChartAttributes as `attr:${K}`]?: CfLineChartAttributes[K] } & { [K in keyof CfLineChart & keyof CfLineChartAttributes as `prop:${K}`]?: CfLineChart[K] };
         "cf-link": Omit<CfLink, keyof CfLinkAttributes> & { [K in keyof CfLink & keyof CfLinkAttributes]?: CfLink[K] } & { [K in keyof CfLink & keyof CfLinkAttributes as `attr:${K}`]?: CfLinkAttributes[K] } & { [K in keyof CfLink & keyof CfLinkAttributes as `prop:${K}`]?: CfLink[K] };
         "cf-link-list": Omit<CfLinkList, keyof CfLinkListAttributes> & { [K in keyof CfLinkList & keyof CfLinkListAttributes]?: CfLinkList[K] } & { [K in keyof CfLinkList & keyof CfLinkListAttributes as `attr:${K}`]?: CfLinkListAttributes[K] } & { [K in keyof CfLinkList & keyof CfLinkListAttributes as `prop:${K}`]?: CfLinkList[K] };
         "cf-link-list-item": Omit<CfLinkListItem, keyof CfLinkListItemAttributes> & { [K in keyof CfLinkListItem & keyof CfLinkListItemAttributes]?: CfLinkListItem[K] } & { [K in keyof CfLinkListItem & keyof CfLinkListItemAttributes as `attr:${K}`]?: CfLinkListItemAttributes[K] } & { [K in keyof CfLinkListItem & keyof CfLinkListItemAttributes as `prop:${K}`]?: CfLinkListItem[K] };
@@ -22975,7 +25586,6 @@ declare namespace LocalJSX {
         "cf-media-player": Omit<CfMediaPlayer, keyof CfMediaPlayerAttributes> & { [K in keyof CfMediaPlayer & keyof CfMediaPlayerAttributes]?: CfMediaPlayer[K] } & { [K in keyof CfMediaPlayer & keyof CfMediaPlayerAttributes as `attr:${K}`]?: CfMediaPlayerAttributes[K] } & { [K in keyof CfMediaPlayer & keyof CfMediaPlayerAttributes as `prop:${K}`]?: CfMediaPlayer[K] };
         "cf-menubar": Omit<CfMenubar, keyof CfMenubarAttributes> & { [K in keyof CfMenubar & keyof CfMenubarAttributes]?: CfMenubar[K] } & { [K in keyof CfMenubar & keyof CfMenubarAttributes as `attr:${K}`]?: CfMenubarAttributes[K] } & { [K in keyof CfMenubar & keyof CfMenubarAttributes as `prop:${K}`]?: CfMenubar[K] };
         "cf-metric-strip": Omit<CfMetricStrip, keyof CfMetricStripAttributes> & { [K in keyof CfMetricStrip & keyof CfMetricStripAttributes]?: CfMetricStrip[K] } & { [K in keyof CfMetricStrip & keyof CfMetricStripAttributes as `attr:${K}`]?: CfMetricStripAttributes[K] } & { [K in keyof CfMetricStrip & keyof CfMetricStripAttributes as `prop:${K}`]?: CfMetricStrip[K] };
-        "cf-mini-bars": Omit<CfMiniBars, keyof CfMiniBarsAttributes> & { [K in keyof CfMiniBars & keyof CfMiniBarsAttributes]?: CfMiniBars[K] } & { [K in keyof CfMiniBars & keyof CfMiniBarsAttributes as `attr:${K}`]?: CfMiniBarsAttributes[K] } & { [K in keyof CfMiniBars & keyof CfMiniBarsAttributes as `prop:${K}`]?: CfMiniBars[K] };
         "cf-modal-dialog": Omit<CfModalDialog, keyof CfModalDialogAttributes> & { [K in keyof CfModalDialog & keyof CfModalDialogAttributes]?: CfModalDialog[K] } & { [K in keyof CfModalDialog & keyof CfModalDialogAttributes as `attr:${K}`]?: CfModalDialogAttributes[K] } & { [K in keyof CfModalDialog & keyof CfModalDialogAttributes as `prop:${K}`]?: CfModalDialog[K] };
         "cf-multiselect": Omit<CfMultiselect, keyof CfMultiselectAttributes> & { [K in keyof CfMultiselect & keyof CfMultiselectAttributes]?: CfMultiselect[K] } & { [K in keyof CfMultiselect & keyof CfMultiselectAttributes as `attr:${K}`]?: CfMultiselectAttributes[K] } & { [K in keyof CfMultiselect & keyof CfMultiselectAttributes as `prop:${K}`]?: CfMultiselect[K] };
         "cf-number-input": Omit<CfNumberInput, keyof CfNumberInputAttributes> & { [K in keyof CfNumberInput & keyof CfNumberInputAttributes]?: CfNumberInput[K] } & { [K in keyof CfNumberInput & keyof CfNumberInputAttributes as `attr:${K}`]?: CfNumberInputAttributes[K] } & { [K in keyof CfNumberInput & keyof CfNumberInputAttributes as `prop:${K}`]?: CfNumberInput[K] };
@@ -22998,8 +25608,7 @@ declare namespace LocalJSX {
         "cf-pull-quote": Omit<CfPullQuote, keyof CfPullQuoteAttributes> & { [K in keyof CfPullQuote & keyof CfPullQuoteAttributes]?: CfPullQuote[K] } & { [K in keyof CfPullQuote & keyof CfPullQuoteAttributes as `attr:${K}`]?: CfPullQuoteAttributes[K] } & { [K in keyof CfPullQuote & keyof CfPullQuoteAttributes as `prop:${K}`]?: CfPullQuote[K] };
         "cf-pyramid-chart": Omit<CfPyramidChart, keyof CfPyramidChartAttributes> & { [K in keyof CfPyramidChart & keyof CfPyramidChartAttributes]?: CfPyramidChart[K] } & { [K in keyof CfPyramidChart & keyof CfPyramidChartAttributes as `attr:${K}`]?: CfPyramidChartAttributes[K] } & { [K in keyof CfPyramidChart & keyof CfPyramidChartAttributes as `prop:${K}`]?: CfPyramidChart[K] };
         "cf-radar-chart": Omit<CfRadarChart, keyof CfRadarChartAttributes> & { [K in keyof CfRadarChart & keyof CfRadarChartAttributes]?: CfRadarChart[K] } & { [K in keyof CfRadarChart & keyof CfRadarChartAttributes as `attr:${K}`]?: CfRadarChartAttributes[K] } & { [K in keyof CfRadarChart & keyof CfRadarChartAttributes as `prop:${K}`]?: CfRadarChart[K] };
-        "cf-radial-bar-chart": Omit<CfRadialBarChart, keyof CfRadialBarChartAttributes> & { [K in keyof CfRadialBarChart & keyof CfRadialBarChartAttributes]?: CfRadialBarChart[K] } & { [K in keyof CfRadialBarChart & keyof CfRadialBarChartAttributes as `attr:${K}`]?: CfRadialBarChartAttributes[K] } & { [K in keyof CfRadialBarChart & keyof CfRadialBarChartAttributes as `prop:${K}`]?: CfRadialBarChart[K] };
-        "cf-radial-line-chart": Omit<CfRadialLineChart, keyof CfRadialLineChartAttributes> & { [K in keyof CfRadialLineChart & keyof CfRadialLineChartAttributes]?: CfRadialLineChart[K] } & { [K in keyof CfRadialLineChart & keyof CfRadialLineChartAttributes as `attr:${K}`]?: CfRadialLineChartAttributes[K] } & { [K in keyof CfRadialLineChart & keyof CfRadialLineChartAttributes as `prop:${K}`]?: CfRadialLineChart[K] };
+        "cf-radial-chart": Omit<CfRadialChart, keyof CfRadialChartAttributes> & { [K in keyof CfRadialChart & keyof CfRadialChartAttributes]?: CfRadialChart[K] } & { [K in keyof CfRadialChart & keyof CfRadialChartAttributes as `attr:${K}`]?: CfRadialChartAttributes[K] } & { [K in keyof CfRadialChart & keyof CfRadialChartAttributes as `prop:${K}`]?: CfRadialChart[K] };
         "cf-radio-group": Omit<CfRadioGroup, keyof CfRadioGroupAttributes> & { [K in keyof CfRadioGroup & keyof CfRadioGroupAttributes]?: CfRadioGroup[K] } & { [K in keyof CfRadioGroup & keyof CfRadioGroupAttributes as `attr:${K}`]?: CfRadioGroupAttributes[K] } & { [K in keyof CfRadioGroup & keyof CfRadioGroupAttributes as `prop:${K}`]?: CfRadioGroup[K] };
         "cf-range-bar-chart": Omit<CfRangeBarChart, keyof CfRangeBarChartAttributes> & { [K in keyof CfRangeBarChart & keyof CfRangeBarChartAttributes]?: CfRangeBarChart[K] } & { [K in keyof CfRangeBarChart & keyof CfRangeBarChartAttributes as `attr:${K}`]?: CfRangeBarChartAttributes[K] } & { [K in keyof CfRangeBarChart & keyof CfRangeBarChartAttributes as `prop:${K}`]?: CfRangeBarChart[K] };
         "cf-ranked-bar-list": Omit<CfRankedBarList, keyof CfRankedBarListAttributes> & { [K in keyof CfRankedBarList & keyof CfRankedBarListAttributes]?: CfRankedBarList[K] } & { [K in keyof CfRankedBarList & keyof CfRankedBarListAttributes as `attr:${K}`]?: CfRankedBarListAttributes[K] } & { [K in keyof CfRankedBarList & keyof CfRankedBarListAttributes as `prop:${K}`]?: CfRankedBarList[K] };
@@ -23017,7 +25626,6 @@ declare namespace LocalJSX {
         "cf-signature-block-signer": Omit<CfSignatureBlockSigner, keyof CfSignatureBlockSignerAttributes> & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes]?: CfSignatureBlockSigner[K] } & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes as `attr:${K}`]?: CfSignatureBlockSignerAttributes[K] } & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes as `prop:${K}`]?: CfSignatureBlockSigner[K] };
         "cf-skeleton": Omit<CfSkeleton, keyof CfSkeletonAttributes> & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes]?: CfSkeleton[K] } & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes as `attr:${K}`]?: CfSkeletonAttributes[K] } & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes as `prop:${K}`]?: CfSkeleton[K] };
         "cf-slider": Omit<CfSlider, keyof CfSliderAttributes> & { [K in keyof CfSlider & keyof CfSliderAttributes]?: CfSlider[K] } & { [K in keyof CfSlider & keyof CfSliderAttributes as `attr:${K}`]?: CfSliderAttributes[K] } & { [K in keyof CfSlider & keyof CfSliderAttributes as `prop:${K}`]?: CfSlider[K] };
-        "cf-sparkline": Omit<CfSparkline, keyof CfSparklineAttributes> & { [K in keyof CfSparkline & keyof CfSparklineAttributes]?: CfSparkline[K] } & { [K in keyof CfSparkline & keyof CfSparklineAttributes as `attr:${K}`]?: CfSparklineAttributes[K] } & { [K in keyof CfSparkline & keyof CfSparklineAttributes as `prop:${K}`]?: CfSparkline[K] };
         "cf-spinner": Omit<CfSpinner, keyof CfSpinnerAttributes> & { [K in keyof CfSpinner & keyof CfSpinnerAttributes]?: CfSpinner[K] } & { [K in keyof CfSpinner & keyof CfSpinnerAttributes as `attr:${K}`]?: CfSpinnerAttributes[K] } & { [K in keyof CfSpinner & keyof CfSpinnerAttributes as `prop:${K}`]?: CfSpinner[K] };
         "cf-split-panel-screen": Omit<CfSplitPanelScreen, keyof CfSplitPanelScreenAttributes> & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes]?: CfSplitPanelScreen[K] } & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes as `attr:${K}`]?: CfSplitPanelScreenAttributes[K] } & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes as `prop:${K}`]?: CfSplitPanelScreen[K] };
         "cf-split-panel-trigger": Omit<CfSplitPanelTrigger, keyof CfSplitPanelTriggerAttributes> & { [K in keyof CfSplitPanelTrigger & keyof CfSplitPanelTriggerAttributes]?: CfSplitPanelTrigger[K] } & { [K in keyof CfSplitPanelTrigger & keyof CfSplitPanelTriggerAttributes as `attr:${K}`]?: CfSplitPanelTriggerAttributes[K] } & { [K in keyof CfSplitPanelTrigger & keyof CfSplitPanelTriggerAttributes as `prop:${K}`]?: CfSplitPanelTrigger[K] };
@@ -23055,24 +25663,20 @@ declare module "@stencil/core" {
         interface IntrinsicElements {
             /**
              * An accordion is a stack of `cf-accordion-item` sections that each open to show content.
-             * @fires cf-toggle - An item opened or closed. Bubbles from the item. `detail.open` is the new state.
              */
             "cf-accordion": LocalJSX.IntrinsicElements["cf-accordion"] & JSXBase.HTMLAttributes<HTMLCfAccordionElement>;
             /**
              * An accordion item is a heading that opens and closes one section of content. Use it inside `cf-accordion`.
-             * @fires cf-toggle - The section opened or closed. `detail.open` is the new state.
              */
             "cf-accordion-item": LocalJSX.IntrinsicElements["cf-accordion-item"] & JSXBase.HTMLAttributes<HTMLCfAccordionItemElement>;
             /**
              * A message for a whole page or service, full width at the top of the content.
-             * @fires cf-close - When the user dismisses the banner. Cancelable. `detail.reason` is `close-button`.
              */
             "cf-alert-banner": LocalJSX.IntrinsicElements["cf-alert-banner"] & JSXBase.HTMLAttributes<HTMLCfAlertBannerElement>;
             /**
              * A chart that shows how amounts flow from one stage to the next, such as where the budget of a year goes, or how customers move between plans. It is also
              * known as a Sankey diagram. `data` is a list of flows, [{ from, to, value }]. The stage of each item follows from the flows. For items that are in several
              * stages, each flow has the number of the `stage` it starts in, from 1.
-             * @fires cf-point-focus - When a flow becomes the active reading, by pointer or keyboard. detail: { index, from, to, value, share }.
              */
             "cf-alluvial-chart": LocalJSX.IntrinsicElements["cf-alluvial-chart"] & JSXBase.HTMLAttributes<HTMLCfAlluvialChartElement>;
             /**
@@ -23084,13 +25688,6 @@ declare module "@stencil/core" {
              * The shell draws the skip link and sends focus to the main region when it is used.
              */
             "cf-app-shell": LocalJSX.IntrinsicElements["cf-app-shell"] & JSXBase.HTMLAttributes<HTMLCfAppShellElement>;
-            /**
-             * A chart that shows the size of a measure over time as a filled area. One series is one area from zero. Two or more series are parts of a total: each is a
-             * band on the one before it, the first series at the bottom, and a missing value counts as 0. `series` is [{ key, label, slot? }]. `data` is
-             * [{ date: '2026-10-01', values: { [key]: number } }], in date order.
-             * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-             */
-            "cf-area-chart": LocalJSX.IntrinsicElements["cf-area-chart"] & JSXBase.HTMLAttributes<HTMLCfAreaChartElement>;
             /**
              * A box that keeps its shape at every width, whatever is in it: a map, a frame from another site, a video, or a picture. The page does not move when the
              * content arrives, because the box has its height from the start. The content fills the box, also when it has a width and a height of its own.
@@ -23115,13 +25712,6 @@ declare module "@stencil/core" {
              */
             "cf-badge": LocalJSX.IntrinsicElements["cf-badge"] & JSXBase.HTMLAttributes<HTMLCfBadgeElement>;
             /**
-             * A chart that compares values across categories as bars. `data` is [{ label, value }]. With `series`, [{ key, label, color }], a row is
-             * [{ label, values: { [key]: number } }], and its bars are side by side, or in one stack with `stacked`. A label that is a day, such as 2026-10-01, is written
-             * as a date.
-             * @fires cf-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value, values }.
-             */
-            "cf-bar-chart": LocalJSX.IntrinsicElements["cf-bar-chart"] & JSXBase.HTMLAttributes<HTMLCfBarChartElement>;
-            /**
              * A block quote sets a passage from another source apart from the text around it. The quote is the content between
              * the tags. The name, the detail, and the source label are attributes. A quote with no `name` has no attribution.
              */
@@ -23144,20 +25734,15 @@ declare module "@stencil/core" {
              */
             "cf-breadcrumb-item": LocalJSX.IntrinsicElements["cf-breadcrumb-item"] & JSXBase.HTMLAttributes<HTMLCfBreadcrumbItemElement>;
             /**
-             * A chart that plots each item by two numbers and sizes it by a third. `data` is [{ id, label, x, y, size, group }].
+             * A chart that plots each item by two numbers and sizes it by a third. `data` is [{ label, x, y, size, series }].
              * The area of a bubble is proportional to `size`, so a bubble with 4 times the value has 4 times the area and twice the
              * radius. Bubbles of at most 3 groups take the colors of the scatter plot. All other properties are the scatter plot's.
-             * @fires cf-point-focus - When a bubble becomes the active reading, by pointer or keyboard. detail: { index, id, label, group, x, y, size }.
              */
             "cf-bubble-chart": LocalJSX.IntrinsicElements["cf-bubble-chart"] & JSXBase.HTMLAttributes<HTMLCfBubbleChartElement>;
             /**
              * A button starts an action. With `href` it renders a link that looks like a button. With `show="icon"` only its icon
              * shows, and its label is the accessible name and the text of a tooltip. With `toggle` it keeps an on and off state in
              * `pressed`. With `copyValue` or `copyFrom` it copies text to the clipboard and shows whether that worked.
-             * @fires click - Native click. Not fired while disabled or loading.
-             * @fires cf-toggle - When the user changes a toggle button. `detail.pressed` is the new state.
-             * @fires cf-copy - After the text reaches the clipboard. `detail.value` is the copied text.
-             * @fires cf-copy-error - When the copy fails. `detail.value` is the text that was not copied.
              */
             "cf-button": LocalJSX.IntrinsicElements["cf-button"] & JSXBase.HTMLAttributes<HTMLCfButtonElement>;
             /**
@@ -23178,8 +25763,6 @@ declare module "@stencil/core" {
              * `value` holds the chosen date in single mode. `start` and `end` hold the range when `range` is set. Dates are ISO
              * strings such as `2026-10-30`. The title of a month opens a choice of months and years, so a date many years away is a few clicks. `isDateDisabled` is a function that takes an ISO date and returns true when the date
              * cannot be chosen.
-             * @fires cf-select - When the user chooses a date. `detail.value` in single mode. `detail.start` and `detail.end` in
-             * range mode, where `end` is empty after the first click of a range.
              */
             "cf-calendar": LocalJSX.IntrinsicElements["cf-calendar"] & JSXBase.HTMLAttributes<HTMLCfCalendarElement>;
             /**
@@ -23189,10 +25772,9 @@ declare module "@stencil/core" {
              */
             "cf-callout": LocalJSX.IntrinsicElements["cf-callout"] & JSXBase.HTMLAttributes<HTMLCfCalloutElement>;
             /**
-             * A chart that shows the first, highest, lowest, and last value of each period. `data` is [{ label, open, high, low, close }],
+             * A chart that shows the first, highest, lowest, and last value of each period. `data` is [{ label, values: { open, high, low, close } }],
              * oldest period first. A period that ended higher has a hollow body, and one that ended lower has a filled body. A period
              * without all four values has no candle and reads "No data".
-             * @fires cf-point-focus - When a candle becomes the active reading, by pointer or keyboard. detail: { index, label, open, high, low, close }.
              */
             "cf-candlestick-chart": LocalJSX.IntrinsicElements["cf-candlestick-chart"] & JSXBase.HTMLAttributes<HTMLCfCandlestickChartElement>;
             /**
@@ -23209,13 +25791,11 @@ declare module "@stencil/core" {
              * A responsive grid of summary or link cards with a count and an optional sort.
              * `cards` is an array of `{ id, title, description, href, eyebrow, meta, status }`, where `status` is `{ label, tone }`.
              * `sortOptions` is an array of `{ value, label, key, direction }`.
-             * @fires cf-sort - The user chose a sort option. `detail` is `{ value, key, direction }`.
              */
             "cf-card-collection": LocalJSX.IntrinsicElements["cf-card-collection"] & JSXBase.HTMLAttributes<HTMLCfCardCollectionElement>;
             /**
              * One row of items of equal width that scrolls sideways. The reader swipes or scrolls the row, or uses the two buttons, which
              * go to the items before and after the ones that show. It never moves on its own. The buttons are left out when every item fits.
-             * @fires cf-items-change - When other items show. `detail.first` and `detail.last` are the positions of the first and the last item that show whole, counted from 1.
              */
             "cf-carousel": LocalJSX.IntrinsicElements["cf-carousel"] & JSXBase.HTMLAttributes<HTMLCfCarouselElement>;
             /**
@@ -23232,6 +25812,12 @@ declare module "@stencil/core" {
              */
             "cf-cell-grid-cell": LocalJSX.IntrinsicElements["cf-cell-grid-cell"] & JSXBase.HTMLAttributes<HTMLCfCellGridCellElement>;
             /**
+             * A chart of bars, lines and areas on one axis of values. `data` is [{ label, value }]. With `series`, [{ key, label, type, color }], a row is
+             * [{ label, values: { [key]: number } }], and each series is drawn as its `type` says: bar, line or area. A label that is a day, such as 2026-10-01, is written as a
+             * date. With `display="spark"` the chart is as high as a line of text and has no axes.
+             */
+            "cf-chart": LocalJSX.IntrinsicElements["cf-chart"] & JSXBase.HTMLAttributes<HTMLCfChartElement>;
+            /**
              * The arrangement around one chart: its title, a one-sentence takeaway, a legend, the date of the data, and actions. It has no frame of its
              * own. Put it in a `cf-card`, on a slide, in a report, or on the page.
              */
@@ -23246,7 +25832,6 @@ declare module "@stencil/core" {
             /**
              * One message of a `cf-chat`, with who wrote it, when, and whether it was sent. The user's own messages are at the end of the
              * line, and those of others at the start.
-             * @fires cf-retry - The user asks to send the message again, after `state` was failed.
              */
             "cf-chat-message": LocalJSX.IntrinsicElements["cf-chat-message"] & JSXBase.HTMLAttributes<HTMLCfChatMessageElement>;
             /**
@@ -23268,7 +25853,6 @@ declare module "@stencil/core" {
              * `role="listbox"` with one tab stop, and the arrow keys move around the dial.
              * `value` holds the time as hh:mm in 24 hours, such as `14:30`. It stays empty until both the hour and the minute are
              * chosen.
-             * @fires cf-select - When the user chooses a time. `detail.value` is the time as hh:mm in 24 hours.
              */
             "cf-clock-face": LocalJSX.IntrinsicElements["cf-clock-face"] & JSXBase.HTMLAttributes<HTMLCfClockFaceElement>;
             /**
@@ -23289,25 +25873,14 @@ declare module "@stencil/core" {
              * A button that opens a list of checkboxes that show and hide the columns of a data table. It does not change the
              * table: the page passes the visible columns to the table's `columns`.
              * `columns` is an array of `{ key, label, locked }`. `hidden` is the array of hidden column keys.
-             * @fires cf-columns-change - A column was shown or hidden. `detail.hidden` lists the hidden keys and `detail.visible` lists the shown keys, in table order.
              */
             "cf-column-chooser": LocalJSX.IntrinsicElements["cf-column-chooser"] & JSXBase.HTMLAttributes<HTMLCfColumnChooserElement>;
             /**
              * A button with other ways to do the same action in a menu, such as Save with Save as draft, or Export with a list of file
              * formats. The main part acts at once and the arrow beside it opens the menu. With `menuOnly` the whole button opens the menu.
              * Each entry of `items` is an entry of the dropdown menu: `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`.
-             * @fires click - Native click on the main part. Not fired while disabled or loading, or with `menuOnly`. Clicks on the arrow and in the menu do not
-             * reach the host.
-             * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
              */
             "cf-combo-button": LocalJSX.IntrinsicElements["cf-combo-button"] & JSXBase.HTMLAttributes<HTMLCfComboButtonElement>;
-            /**
-             * A chart that shows bars and lines on one value scale, such as monthly spend as bars and the budget as a line. It has
-             * one value axis and never a second one. `series` is [{ key, label, type: 'bar' | 'line', slot }]. `data` is
-             * [{ label, values: { [key]: number } }].
-             * @fires cf-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
-             */
-            "cf-combo-chart": LocalJSX.IntrinsicElements["cf-combo-chart"] & JSXBase.HTMLAttributes<HTMLCfComboChartElement>;
             /**
              * An editable combobox with a list of suggestions. The user types, the list narrows to the matching options, and the
              * user chooses one. The control submits the value of the chosen option. Follows the Editable Combobox With List
@@ -23324,7 +25897,6 @@ declare module "@stencil/core" {
              * suggestions: Enter sends the typed text, and an arrow key goes into the suggestions.
              * @fires input - When the chosen option changes.
              * @fires change - When the user chooses an option, or clears the field.
-             * @fires cf-filter-error - When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
              */
             "cf-combobox": LocalJSX.IntrinsicElements["cf-combobox"] & JSXBase.HTMLAttributes<HTMLCfComboboxElement>;
             /**
@@ -23336,9 +25908,6 @@ declare module "@stencil/core" {
             /**
              * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true
              * or false.
-             * @fires cf-confirm - When the user presses the confirm button.
-             * @fires cf-cancel - When the user cancels with the cancel button, Escape, the close button, or the backdrop.
-             * @fires cf-close - When the dialog has closed. Comes from the modal dialog inside.
              */
             "cf-confirmation-dialog": LocalJSX.IntrinsicElements["cf-confirmation-dialog"] & JSXBase.HTMLAttributes<HTMLCfConfirmationDialogElement>;
             /**
@@ -23355,8 +25924,6 @@ declare module "@stencil/core" {
              * submenu. Mark the rows or items that open the menu with a `data-context` attribute: its value comes back in `detail.context`.
              * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
              * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
-             * @fires cf-context-open - Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target.
-             * @fires cf-select - The user chose an item. `detail.value` is the item's value and `detail.context` is the context.
              */
             "cf-context-menu": LocalJSX.IntrinsicElements["cf-context-menu"] & JSXBase.HTMLAttributes<HTMLCfContextMenuElement>;
             /**
@@ -23364,9 +25931,6 @@ declare module "@stencil/core" {
              * `columns` is an array of `{ key, label, sortable, align: 'start' | 'end', numeric, width, render }`. `render` is an
              * optional function `(value, row) => markup` for status pills, links, and badges. `rows` is an array of
              * objects, each with a unique `id`.
-             * @fires cf-sort - The user changed the sort. `detail.key` is the column key and `detail.direction` is `ascending`, `descending`, or `none`. With `server-side`, the consumer replaces `rows`.
-             * @fires cf-selection-change - The selection changed. `detail.ids` lists the selected row ids.
-             * @fires cf-row-toggle - The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
              */
             "cf-data-table": LocalJSX.IntrinsicElements["cf-data-table"] & JSXBase.HTMLAttributes<HTMLCfDataTableElement>;
             /**
@@ -23396,7 +25960,6 @@ declare module "@stencil/core" {
             /**
              * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
              * animation.
-             * @fires toggle - It opened or closed. `detail.open` is the new state.
              */
             "cf-details": LocalJSX.IntrinsicElements["cf-details"] & JSXBase.HTMLAttributes<HTMLCfDetailsElement>;
             /**
@@ -23418,12 +25981,6 @@ declare module "@stencil/core" {
              */
             "cf-diagram-node": LocalJSX.IntrinsicElements["cf-diagram-node"] & JSXBase.HTMLAttributes<HTMLCfDiagramNodeElement>;
             /**
-             * A chart that compares a change across categories as horizontal bars that run right (increase) or left (decrease) from
-             * a zero line. `data` is [{ label, value }].
-             * @fires cf-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
-             */
-            "cf-diverging-bar-chart": LocalJSX.IntrinsicElements["cf-diverging-bar-chart"] & JSXBase.HTMLAttributes<HTMLCfDivergingBarChartElement>;
-            /**
              * A document canvas shows the content between its tags as a document on paper. It splits the content into sheets by itself,
              * repeats the running header and footer on each, and counts the pages. When the content changes, it splits it again. Printed,
              * each sheet is one page.
@@ -23431,14 +25988,11 @@ declare module "@stencil/core" {
              * sheet goes on on the next one, between two rows or items, and a table shows its header row again there. A heading stays with the
              * block after it. The CSS
              * properties `break-before: page` and `break-after: page` on a block start a sheet, and `page-break-rule` has classes for them.
-             * @fires cf-pages-change - The document has another number of pages. detail: { pages }.
              */
             "cf-document-canvas": LocalJSX.IntrinsicElements["cf-document-canvas"] & JSXBase.HTMLAttributes<HTMLCfDocumentCanvasElement>;
             /**
              * A side panel that slides in from the start or end edge and blocks the page until it closes. It uses the native
              * dialog element and `showModal()`.
-             * @fires cf-open - When the drawer has opened and focus has moved inside.
-             * @fires cf-close - When the drawer has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
              */
             "cf-drawer": LocalJSX.IntrinsicElements["cf-drawer"] & JSXBase.HTMLAttributes<HTMLCfDrawerElement>;
             /**
@@ -23447,13 +26001,10 @@ declare module "@stencil/core" {
              * opens that level: the drill-down shows its block, adds the level left to the breadcrumb, and moves the focus to the new
              * title. The breadcrumb and the browser Back button return to a level, with its filter and its scroll position.
              * A block with `data-filter`, the value of a filter, is shown only while that filter is chosen. A level without a block is
-             * one that the page loads later: on `cf-drill-open` the page adds its block, or changes the content that is in no block,
+             * one that the page loads later: on `cf-open` the page adds its block, or changes the content that is in no block,
              * which every level shows.
              * `trail` is the levels above the current one, [{ id, title }]. `filters` is [{ value, label, text }]: the choices of the
              * filter that every level carries. `text` is the words in the context line and defaults to the label.
-             * @fires cf-drill-open - A link in the figures opened a level. detail: { level, title, trail, filter }.
-             * @fires cf-drill-back - The user returned to a level above. detail: { level, title, trail, filter }.
-             * @fires cf-filter-change - The user changed the filter. detail: { filter }. The change applies to this level and below.
              */
             "cf-drill-down": LocalJSX.IntrinsicElements["cf-drill-down"] & JSXBase.HTMLAttributes<HTMLCfDrillDownElement>;
             /**
@@ -23467,26 +26018,13 @@ declare module "@stencil/core" {
              * What opens the menu can be anything: an element with `slot="trigger"` takes the place of the label, the icon and the chevron inside the button, such as an
              * avatar and a name. `variant="plain"` then takes the frame, the fill and the padding of a button away, so the element is all that shows. An element with
              * `slot="header"` shows above the items, such as the name and the account of the person who is signed in.
-             * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has
-             * no value.
              */
             "cf-dropdown-menu": LocalJSX.IntrinsicElements["cf-dropdown-menu"] & JSXBase.HTMLAttributes<HTMLCfDropdownMenuElement>;
-            /**
-             * A chart drawn with Apache ECharts for large zoomable data, flows (Sankey), calendar heatmaps, and graphs. The
-             * engineer sets `option`, the ECharts option object, and never sets color or font. Series take the 8 categorical
-             * chart colors in their fixed order, starting at `color-start`. Colors, fonts, and sizes come from the design tokens
-             * and are applied again, on the same chart, when the page theme changes. A new `option` or `color-start` is drawn on the
-             * same chart too. `table` is `{ columns: string[], rows: (string | number)[][] }` and fills the data table under the chart. To change the data, set a new `table`: the data table is built again only when
-             * `table` or `heading` is a new value, so a table that is edited in place is not drawn again.
-             */
-            "cf-echart": LocalJSX.IntrinsicElements["cf-echart"] & JSXBase.HTMLAttributes<HTMLCfEchartElement>;
             /**
              * Says why a list, a region or a page has nothing to show, and what to do next. The title is `heading`, the text is the content between the tags, and the
              * buttons go in the `actions` slot.
              * With `kind="no-results"` it writes the title, the text, up to 3 suggestions and the Clear button itself, from `noun`, `query` and `filters`. With
              * `kind="error"` it draws the Try again button, a link to the status of the service, and a line with a reference code, and a screen reader hears it at once.
-             * @fires clear - The user pressed Clear search or Clear filters. The page resets the search and the filters.
-             * @fires retry - The user pressed Try again. The page repeats the request and sets `retrying` while it runs.
              */
             "cf-empty-state": LocalJSX.IntrinsicElements["cf-empty-state"] & JSXBase.HTMLAttributes<HTMLCfEmptyStateElement>;
             /**
@@ -23514,12 +26052,10 @@ declare module "@stencil/core" {
              * filtered now as tags that can be removed, with a "Clear all" button and the number of results, and it moves the fields into a drawer when there is
              * little room.
              * With `table`, the bar also filters a `cf-data-table` by itself and counts its rows: the `name` of each field is the key of a column, and the search
-             * looks in all columns. Without `table`, the page decides which records match: it listens to `cf-filters-change` and sets `count` and `total`.
+             * looks in all columns. Without `table`, the page decides which records match: it listens to `cf-change` and sets `count` and `total`.
              * The controls are `cf-select`, `cf-combobox`, `cf-multiselect`, `cf-text-input`, or a native control. A filter is
              * active when its value is not empty. A `cf-multiselect` makes one tag for each chosen value. The bar listens to the
              * `input` and `change` events of the controls.
-             * @fires cf-filters-change - When a control changes, or the user removes a tag or chooses Clear all. `detail.filters`
-             * lists the active filters as `{ name, label, value, text, search }`.
              */
             "cf-filter-bar": LocalJSX.IntrinsicElements["cf-filter-bar"] & JSXBase.HTMLAttributes<HTMLCfFilterBarElement>;
             /**
@@ -23555,7 +26091,8 @@ declare module "@stencil/core" {
              * `disabled` work for.
              * A field is checked when the person leaves it after a change, and on every key while it shows an error. Sending the form checks all of them, lists the
              * problems at the top, and moves the focus there. A field that is hidden or blocked is not checked and not sent.
-             * @fires cf-form-invalid - When the form was sent and has problems. Detail: `{ errors }`, the messages by field name.
+             * Events from inside the form end at it. What is around the form hears only what the form itself says.
+             * @stopsEvents 
              */
             "cf-form": LocalJSX.IntrinsicElements["cf-form"] & JSXBase.HTMLAttributes<HTMLCfFormElement>;
             /**
@@ -23577,48 +26114,35 @@ declare module "@stencil/core" {
              * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
              * [{ label, value }], first stage first. Each stage also shows its share of the first stage. A stage without a value has no bar and
              * reads "No data".
-             * @fires cf-point-focus - When a stage becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
              */
             "cf-funnel-chart": LocalJSX.IntrinsicElements["cf-funnel-chart"] & JSXBase.HTMLAttributes<HTMLCfFunnelChartElement>;
             /**
-             * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `tasks` is
-             * [{ id, label, phase, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
-             * start. `phases` is [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
+             * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `data` is
+             * [{ id, label, series, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
+             * start. `series` names the phases: [{ key, label, color }], and each phase takes the chart color of its position or its own `color`, from 1 to 8.
              * A wide container shows a task list column beside the bars; a narrow one shows each task name above its bar.
              * With `layout="lanes"` it is a roadmap: each phase that has a `key` is a lane, the columns are quarters or months (`period`), and a task
              * is a bar with its name inside, from the period of its start to the period of its end. Bars that do not overlap share a row of their
              * lane. Each bar shows the `status` of its task (`planned`, `in-progress` or `done`) as a shape, the bar style, and a word.
-             * @fires cf-point-focus - When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }.
              */
             "cf-gantt-chart": LocalJSX.IntrinsicElements["cf-gantt-chart"] & JSXBase.HTMLAttributes<HTMLCfGanttChartElement>;
             /**
              * A semicircular dial that shows one value against ranges. `value` is the number, `min` and `max` set the ends of the
              * dial, and `bands` is [{ from, to, label, tone }] where `tone` is good, caution, bad, or neutral. The bands should cover
              * the whole range from `min` to `max`.
-             * @fires cf-point-focus - When the value or a band becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
              */
             "cf-gauge": LocalJSX.IntrinsicElements["cf-gauge"] & JSXBase.HTMLAttributes<HTMLCfGaugeElement>;
             /**
-             * A grid whose cells are tinted by value, such as spend for each account in each month. `rows` and `columns` are
-             * [{ key, label, short }]. `data` is [{ row, column, value }] by key; a pair with no item is an empty cell. The color
-             * comes from a 9-step sequential scale (`scale`: blue, the scale of the info color, or red). The value shows in a cell when it fits, in the
+             * A grid whose cells are tinted by value, such as spend for each account in each month. `data` is
+             * [{ label, values }]: one item for each row, with its values by column. `series` names the columns: [{ key, label, short }]. A missing value is an empty cell. The color
+             * comes from a 9-step sequential scale (`scale`: the scale of the palette, or shades of the error color). The value shows in a cell when it fits, in the
              * tooltip, in the keyboard reading, and in the data table.
-             * @fires cf-point-focus - When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, value }.
              */
             "cf-heatmap": LocalJSX.IntrinsicElements["cf-heatmap"] & JSXBase.HTMLAttributes<HTMLCfHeatmapElement>;
-            /**
-             * A chart that shows how many values fall into each range. `data` is an array of numbers. The chart picks clean bin
-             * edges, or uses `bin-width` or `bin-count`. `format` and `unit` describe the measured values, and the vertical axis
-             * counts them.
-             * @fires cf-point-focus - When a bin becomes the active reading, by pointer or keyboard. detail: { index, from, to, count }.
-             */
-            "cf-histogram": LocalJSX.IntrinsicElements["cf-histogram"] & JSXBase.HTMLAttributes<HTMLCfHistogramElement>;
             /**
              * A card with a preview of what a link leads to. It opens when a mouse rests on the link or the keyboard focus reaches
              * it, and stays open while the pointer or the focus is on the link or the card. Escape closes it. A touch does not open
              * it: the touch follows the link. Everything in the card is therefore also on the page that the link leads to.
-             * @fires cf-open - When the card has opened. A page can load the preview then.
-             * @fires cf-close - When the card has closed.
              */
             "cf-hover-card": LocalJSX.IntrinsicElements["cf-hover-card"] & JSXBase.HTMLAttributes<HTMLCfHoverCardElement>;
             /**
@@ -23630,14 +26154,12 @@ declare module "@stencil/core" {
             /**
              * A set of small pictures in a grid. A press on one opens it in a lightbox, where the buttons, the arrow keys and a swipe go to the picture before and after
              * it, and where it can be made larger.
-             * @fires cf-picture-change - When another picture is shown large, and when the lightbox closes. `detail.current` is the position of the picture, counted from 1, or 0 when none is shown.
              */
             "cf-image-gallery": LocalJSX.IntrinsicElements["cf-image-gallery"] & JSXBase.HTMLAttributes<HTMLCfImageGalleryElement>;
             /**
              * A list titled "On this page" that links to the sections of the page and marks the section in view.
              * `items` is an array of `{ id, label, level }`. `id` is the id of the section heading. `level` is 2 (default) or 3.
              * With `sticky`, the list stays at the top of its column. Put it in a column as tall as the content.
-             * @fires cf-section-change - The section in view changed. `detail.id` is the id of the section, or empty before the first one.
              */
             "cf-in-page-navigation": LocalJSX.IntrinsicElements["cf-in-page-navigation"] & JSXBase.HTMLAttributes<HTMLCfInPageNavigationElement>;
             /**
@@ -23645,8 +26167,6 @@ declare module "@stencil/core" {
              * are attributes. The control that changes the value is the content of the `editor` slot. The element opens and closes
              * the editor, saves on Enter, cancels on Escape, and moves focus. The page applies the rule of the field: it listens
              * for `cf-save`, then sets `error`, `saving`, `value`, and `editing`.
-             * @fires cf-save - The user chose Save or pressed Enter in the editor. `detail.value` is the text in the editor.
-             * @fires cf-cancel - The user chose Cancel or pressed Escape. The element has closed the editor and restored the text.
              */
             "cf-inline-edit": LocalJSX.IntrinsicElements["cf-inline-edit"] & JSXBase.HTMLAttributes<HTMLCfInlineEditElement>;
             /**
@@ -23670,14 +26190,13 @@ declare module "@stencil/core" {
             "cf-key-value-list-row": LocalJSX.IntrinsicElements["cf-key-value-list-row"] & JSXBase.HTMLAttributes<HTMLCfKeyValueListRowElement>;
             /**
              * A legend says what the marks of a chart or a diagram mean: a mark and its label. The entries are a property, tags between the tags of
-             * the legend, or both. `items` is [{ label, value, slot, color, shape, icon, section, key }]. `slot` is the chart color from 1 to 8, or a
-             * severity level (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of
-             * its position. `color` is a palette color name, for a category that is not a chart series. A `cf-legend-item` tag takes the same
+             * the legend, or both. `items` is [{ label, value, color, shape, icon, section, key }]. `color` is a chart color from 1 to 8, a severity level
+             * (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`), or the name of a palette color, for a category that is not
+             * a chart series. An entry without a `color` takes the chart color of its position. A `cf-legend-item` tag takes the same
              * settings.
              * A mark is a swatch of a color in a shape, an icon, or the symbol of a diagram: a node, a connector, a group or a step (`symbol`).
              * Entries with the same `section` stand together under that title. With `interactive`, each entry is a button that switches its series
              * off and on: `hidden` holds the keys that are off, and a series keeps its color while it is hidden.
-             * @fires cf-series-toggle - When an entry is switched or Show all is chosen. detail: { key, visible, hidden }.
              */
             "cf-legend": LocalJSX.IntrinsicElements["cf-legend"] & JSXBase.HTMLAttributes<HTMLCfLegendElement>;
             /**
@@ -23688,20 +26207,8 @@ declare module "@stencil/core" {
             /**
              * A lightbox opens anything of a page large over it: a picture, a video, a map, a chart. Each element between its tags is one item, and none of them shows
              * until the lightbox opens. With more than one item, buttons, the arrow keys and a swipe go to the one before and after. A picture can be made larger.
-             * @fires cf-item-change - When another item shows, and when the lightbox closes. `detail.current` is the position of the item, counted from 1, or 0 when it is closed.
              */
             "cf-lightbox": LocalJSX.IntrinsicElements["cf-lightbox"] & JSXBase.HTMLAttributes<HTMLCfLightboxElement>;
-            /**
-             * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
-             * [{ date: '2026-10-01', values: { [key]: number } }], in date order. A series takes the categorical color of its
-             * position in `series`, or of its `slot` (1 to 8) when it has one, so a series keeps its color when others are removed.
-             * A series with `plan: true` is a plan, a target or a forecast: its line is dashed, in a neutral color, with no label at its end.
-             * `references` is [{ value, label, variant }] and draws a reference line for each; `reference` is one of them. `annotations`
-             * is [{ date, series, text }] and labels the point of a series at a date. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
-             * With more than 4 series, or with `layout` set to `multiples`, each series gets a small chart of its own, with its name as a heading, and all of them share one scale.
-             * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-             */
-            "cf-line-chart": LocalJSX.IntrinsicElements["cf-line-chart"] & JSXBase.HTMLAttributes<HTMLCfLineChartElement>;
             /**
              * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
              * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
@@ -23730,8 +26237,6 @@ declare module "@stencil/core" {
              * `cf-list-and-detail-item` tags between the tags. The detail of the selected record is the content of the default slot,
              * the status next to its title is the `status` slot, and its actions are the `actions` slot. The consumer puts in the
              * detail of the record that `selected` names, and changes it when `cf-select` fires.
-             * @fires cf-select - The reader chose a record, with the pointer or the keyboard. The detail holds `value`.
-             * @fires cf-view-change - The view changed below the wide range. The detail holds `view`, `list` or `detail`.
              */
             "cf-list-and-detail": LocalJSX.IntrinsicElements["cf-list-and-detail"] & JSXBase.HTMLAttributes<HTMLCfListAndDetailElement>;
             /**
@@ -23743,7 +26248,6 @@ declare module "@stencil/core" {
             /**
              * Announces short messages to screen readers through two visually hidden live regions. Place one on the page, near the
              * end of the body, or call the `announce` function of `live-region-announcer.helpers` and the first call places it.
-             * @fires cf-announce - When a message is written to a region. `detail.message` and `detail.politeness`.
              */
             "cf-live-region-announcer": LocalJSX.IntrinsicElements["cf-live-region-announcer"] & JSXBase.HTMLAttributes<HTMLCfLiveRegionAnnouncerElement>;
             /**
@@ -23764,7 +26268,6 @@ declare module "@stencil/core" {
              * in each project. `rows` and `columns` are [{ key, label }]. `data` is [{ row, column, status, note }] by key.
              * `statuses` is [{ key, label, short, tone, shape }]; the default is Implemented, Partly implemented, Not implemented,
              * and Not applicable. Each status has a color and its own shape, and the cell shows its name when the column is wide enough.
-             * @fires cf-point-focus - When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, status, note }.
              */
             "cf-matrix-grid": LocalJSX.IntrinsicElements["cf-matrix-grid"] & JSXBase.HTMLAttributes<HTMLCfMatrixGridElement>;
             /**
@@ -23772,10 +26275,6 @@ declare module "@stencil/core" {
              * it shows. Nothing plays before the reader asks for it, and only one player of a page plays at a time.
              * With the focus in the player, Space or K plays and pauses, Left and Right go 5 seconds, J and L 10 seconds, Up and Down change the volume, M turns the
              * sound off, C shows captions, F fills the screen, and 0 to 9 go to a tenth of the length.
-             * @fires cf-play - When it plays. `detail.current` is the position in the playlist, counted from 1.
-             * @fires cf-pause - When it pauses.
-             * @fires cf-end - When it has played to its end.
-             * @fires cf-item-change - When another item of the playlist is chosen, by the reader or because the one before it ended.
              */
             "cf-media-player": LocalJSX.IntrinsicElements["cf-media-player"] & JSXBase.HTMLAttributes<HTMLCfMediaPlayerElement>;
             /**
@@ -23785,7 +26284,6 @@ declare module "@stencil/core" {
              * items }`. An item with `items` opens a submenu. `divider: true` draws a line above the item.
              * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
              * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
-             * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
              */
             "cf-menubar": LocalJSX.IntrinsicElements["cf-menubar"] & JSXBase.HTMLAttributes<HTMLCfMenubarElement>;
             /**
@@ -23795,15 +26293,7 @@ declare module "@stencil/core" {
              */
             "cf-metric-strip": LocalJSX.IntrinsicElements["cf-metric-strip"] & JSXBase.HTMLAttributes<HTMLCfMetricStripElement>;
             /**
-             * A tiny bar series with no axes, for a table cell or a tile. Its size comes from its container: the height is 1.5em of
-             * the text around it, and the width is 6em unless the container sets it. `data` is an array of numbers or of
-             * { label, value }.
-             */
-            "cf-mini-bars": LocalJSX.IntrinsicElements["cf-mini-bars"] & JSXBase.HTMLAttributes<HTMLCfMiniBarsElement>;
-            /**
              * A window that blocks the page until the user responds. It uses the native dialog element and `showModal()`.
-             * @fires cf-open - When the dialog has opened and focus has moved inside.
-             * @fires cf-close - When the dialog has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
              */
             "cf-modal-dialog": LocalJSX.IntrinsicElements["cf-modal-dialog"] & JSXBase.HTMLAttributes<HTMLCfModalDialogElement>;
             /**
@@ -23828,11 +26318,6 @@ declare module "@stencil/core" {
              * or on a first visit with a dismissal that the consumer stores. Each step is
              * `{ target, heading, body, placement }`. `target` is a CSS selector or an element and is optional: a step without a
              * target is centered. `placement` is `bottom` (default), `top`, `start`, or `end`.
-             * @fires cf-step-change - When a step is shown. `detail` has `index`, `previousIndex` (-1 for the first step), `count`,
-             * and `step`.
-             * @fires cf-complete - When the user chooses Done on the last step.
-             * @fires cf-skip - When the user ends the tour early. `detail.reason` is `button` or `escape`, and `detail.index` is the
-             * step shown.
              */
             "cf-onboarding-tour": LocalJSX.IntrinsicElements["cf-onboarding-tour"] & JSXBase.HTMLAttributes<HTMLCfOnboardingTourElement>;
             /**
@@ -23840,7 +26325,6 @@ declare module "@stencil/core" {
              * message, a whole code can be pasted, and a screen reader reads one field. Spaces, hyphens, and characters the code cannot have are taken out.
              * @fires input - Native input event, on each change to the code.
              * @fires change - When the user commits a change.
-             * @fires cf-complete - When the last character of the code is filled in. `detail.value` is the code.
              */
             "cf-one-time-code-input": LocalJSX.IntrinsicElements["cf-one-time-code-input"] & JSXBase.HTMLAttributes<HTMLCfOneTimeCodeInputElement>;
             /**
@@ -23852,10 +26336,7 @@ declare module "@stencil/core" {
             "cf-ordered-list": LocalJSX.IntrinsicElements["cf-ordered-list"] & JSXBase.HTMLAttributes<HTMLCfOrderedListElement>;
             /**
              * Controls that move between pages of a long list. With `href-template` the controls are links. Without it they are
-             * buttons, and the component fires `cf-page-change`.
-             * @fires cf-page-change - When the user selects a page in button mode. `detail.page` is the new page, starting at 1.
-             * @fires cf-page-size-change - When the user picks a page size. `detail.pageSize` is the new size and `detail.page`
-             * is the page that keeps the first visible item in view.
+             * buttons, and the component fires `cf-change`.
              */
             "cf-pagination": LocalJSX.IntrinsicElements["cf-pagination"] & JSXBase.HTMLAttributes<HTMLCfPaginationElement>;
             /**
@@ -23872,7 +26353,6 @@ declare module "@stencil/core" {
             /**
              * A chart that shows the parts of a whole as wedges of a circle, or with `donut` as a ring with the total in the middle. A legend lists the name, the value and
              * the share of each part. A circle prints the share on each wedge that has room and holds at most 5 parts; a ring holds 6. The smallest of more parts become "Other".
-             * @fires cf-point-focus - When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
              */
             "cf-pie-chart": LocalJSX.IntrinsicElements["cf-pie-chart"] & JSXBase.HTMLAttributes<HTMLCfPieChartElement>;
             /**
@@ -23884,9 +26364,6 @@ declare module "@stencil/core" {
             /**
              * A floating panel anchored to a trigger. It holds interactive content, does not trap focus, and closes on Escape, on
              * a click outside, and when focus leaves. Follows the Dialog (Non-Modal) pattern of the WAI-ARIA Authoring Practices.
-             * @fires cf-open - When the popover has opened and focus has moved inside.
-             * @fires cf-close - When the popover has closed. `detail.reason` is `escape`, `close-button`, `outside`, `focus-out`,
-             * `trigger`, or `method`.
              */
             "cf-popover": LocalJSX.IntrinsicElements["cf-popover"] & JSXBase.HTMLAttributes<HTMLCfPopoverElement>;
             /**
@@ -23901,7 +26378,6 @@ declare module "@stencil/core" {
              * It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices. With `overflow="more"` the entries
              * that do not fit in the row move into a group of their own at its end. With `collapsible` the list below the wide range
              * waits behind a menu button: Escape, a press outside, focus that leaves, and a chosen link close it again.
-             * @fires cf-toggle - When the list behind the menu button opens or closes. The detail holds `open`.
              */
             "cf-primary-navigation": LocalJSX.IntrinsicElements["cf-primary-navigation"] & JSXBase.HTMLAttributes<HTMLCfPrimaryNavigationElement>;
             /**
@@ -23924,13 +26400,11 @@ declare module "@stencil/core" {
              * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
              * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
              * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
-             * @fires cf-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
              */
             "cf-progress-chart": LocalJSX.IntrinsicElements["cf-progress-chart"] & JSXBase.HTMLAttributes<HTMLCfProgressChartElement>;
             /**
              * One bar split into parts that add up to a whole. The thin form sits beside figures and prints no text. The tall form
              * prints the share of each part that has room for it. More than 6 parts fold the smallest into "Other".
-             * @fires cf-point-focus - When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
              */
             "cf-proportion-bar": LocalJSX.IntrinsicElements["cf-proportion-bar"] & JSXBase.HTMLAttributes<HTMLCfProportionBarElement>;
             /**
@@ -23942,7 +26416,6 @@ declare module "@stencil/core" {
             /**
              * A chart that shows the levels of an order as a pyramid, with the top level first. The area of each level follows its value. `data` is
              * [{ label, value }]. A level without a value has no shape and reads "No data".
-             * @fires cf-point-focus - When a level becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
              */
             "cf-pyramid-chart": LocalJSX.IntrinsicElements["cf-pyramid-chart"] & JSXBase.HTMLAttributes<HTMLCfPyramidChartElement>;
             /**
@@ -23950,23 +26423,14 @@ declare module "@stencil/core" {
              * `series` is [{ key, label }]. `data` is [{ label, values: { [key]: number } }], one row for each axis. `max` sets the
              * outer ring (default: the next clean number above the highest value). A chart with more than 6 axes or 2 series draws
              * a note that names the better form; its data table still lists every value.
-             * @fires cf-point-focus - When an axis becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
              */
             "cf-radar-chart": LocalJSX.IntrinsicElements["cf-radar-chart"] & JSXBase.HTMLAttributes<HTMLCfRadarChartElement>;
             /**
-             * A chart of one value for each part of a cycle, such as the hours of a day or the months of a year, with bars that go outward from an inner circle.
-             * The first category is at the top, and the others follow clockwise. `data` is [{ label, value }]. A category without a value has no bar and reads
-             * "No data".
-             * @fires cf-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+             * A chart of a cycle, such as the hours of a day or the months of a year, with bars and lines around a circle. The first category is at the top, and the others
+             * follow clockwise. `data` is [{ label, value }]. With `series`, [{ key, label, type, color }], a row is [{ label, values: { [key]: number } }], and each series is
+             * drawn as its `type` says: bar or line. A bar is left out and a line is broken where a value is missing.
              */
-            "cf-radial-bar-chart": LocalJSX.IntrinsicElements["cf-radial-bar-chart"] & JSXBase.HTMLAttributes<HTMLCfRadialBarChartElement>;
-            /**
-             * A chart that compares cycles, such as the months of this year and of last year, with one closed line for each around a circle. The first category
-             * is at the top, and the others follow clockwise. `series` is [{ key, label }], and `data` is [{ label, values: { [key]: number } }], one row for each
-             * category. A line is broken where a value is missing.
-             * @fires cf-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
-             */
-            "cf-radial-line-chart": LocalJSX.IntrinsicElements["cf-radial-line-chart"] & JSXBase.HTMLAttributes<HTMLCfRadialLineChartElement>;
+            "cf-radial-chart": LocalJSX.IntrinsicElements["cf-radial-chart"] & JSXBase.HTMLAttributes<HTMLCfRadialChartElement>;
             /**
              * A group of options of which exactly one is chosen. The group is a fieldset with a legend, and each option is a
              * native radio button, so the arrow keys move and select as they do in any browser.
@@ -23976,8 +26440,7 @@ declare module "@stencil/core" {
             "cf-radio-group": LocalJSX.IntrinsicElements["cf-radio-group"] & JSXBase.HTMLAttributes<HTMLCfRadioGroupElement>;
             /**
              * A chart that shows a low and a high value for each category, as a bar that runs from one to the other. `data` is
-             * [{ label, from, to }]. A row without both values has no bar and reads "No data".
-             * @fires cf-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, from, to }.
+             * [{ label, values: { low, high } }]. A row without both values has no bar and reads "No data".
              */
             "cf-range-bar-chart": LocalJSX.IntrinsicElements["cf-range-bar-chart"] & JSXBase.HTMLAttributes<HTMLCfRangeBarChartElement>;
             /**
@@ -23995,10 +26458,8 @@ declare module "@stencil/core" {
             "cf-rating-input": LocalJSX.IntrinsicElements["cf-rating-input"] & JSXBase.HTMLAttributes<HTMLCfRatingInputElement>;
             /**
              * A map with true outlines, colored by value: the world by country, a country by state or province with its largest cities, or any other place that the page has a map of, such as a state by county. A click on a region opens the
-             * map of that region, and a button leads back. The page loads the maps and gives them to the component in `maps`. Map files for every country are at
-             * https://github.com/BlueRival/confection-geography: copy those you need into your own project.
-             * @fires cf-point-focus - When a region becomes the active reading, by pointer or keyboard. detail: { index, id, name, value }.
-             * @fires cf-region-open - When a person chooses a region, by a click or the Enter key. detail: { id, name }.
+             * map of that region, and a button leads back. Map files of the world and of every country are at https://github.com/BlueRival/confection-geography: copy them
+             * into a folder of your own site and name that folder in `folder`. The component loads the map of a country when a person opens it.
              */
             "cf-region-map": LocalJSX.IntrinsicElements["cf-region-map"] & JSXBase.HTMLAttributes<HTMLCfRegionMapElement>;
             /**
@@ -24007,10 +26468,9 @@ declare module "@stencil/core" {
              */
             "cf-ring-progress": LocalJSX.IntrinsicElements["cf-ring-progress"] & JSXBase.HTMLAttributes<HTMLCfRingProgressElement>;
             /**
-             * A chart that plots each item by two numbers. `data` is [{ id, label, x, y, group }]. `groups` is [{ key, label, slot }],
+             * A chart that plots each item by two numbers. `data` is [{ label, x, y, series }]. `series` is [{ key, label, color }],
              * at most 3: each takes a color and a marker shape (circle, square, triangle). A 4th group and every group after it is
              * drawn together as "Other" in the neutral color with a diamond. Marks that share a group share a color and a shape.
-             * @fires cf-point-focus - When a mark becomes the active reading, by pointer or keyboard. detail: { index, ...item }, the data item with its index.
              */
             "cf-scatter-plot": LocalJSX.IntrinsicElements["cf-scatter-plot"] & JSXBase.HTMLAttributes<HTMLCfScatterPlotElement>;
             /**
@@ -24024,8 +26484,6 @@ declare module "@stencil/core" {
              * A single-line field for a search query, with a search icon and a button that clears the text. Enter runs the search.
              * @fires input - Native input event, on each change to the text. Use it to filter as the user types.
              * @fires change - When the user commits a change.
-             * @fires cf-search - When the user presses Enter. The detail is `{ value }`. Cancel it to stop the form submitting.
-             * @fires cf-clear - When the user clears the field with the clear button or Escape.
              */
             "cf-search-input": LocalJSX.IntrinsicElements["cf-search-input"] & JSXBase.HTMLAttributes<HTMLCfSearchInputElement>;
             /**
@@ -24059,7 +26517,6 @@ declare module "@stencil/core" {
              * The links for the pages of one section of an application. At the wide range it is a list of fixed width, or a rail
              * of icons when `collapsed` is set. Below the wide range it is one button, "In this section", that opens the list.
              * It responds to the width of the nearest container, so place it in a layout where that container spans the page.
-             * @fires cf-toggle - When a group or the narrow list opens or closes. The detail holds `open` and, for a group, `label`.
              */
             "cf-side-navigation": LocalJSX.IntrinsicElements["cf-side-navigation"] & JSXBase.HTMLAttributes<HTMLCfSideNavigationElement>;
             /**
@@ -24089,13 +26546,6 @@ declare module "@stencil/core" {
              */
             "cf-slider": LocalJSX.IntrinsicElements["cf-slider"] & JSXBase.HTMLAttributes<HTMLCfSliderElement>;
             /**
-             * A tiny line with no axes that shows a trend beside a number. Its size comes from its container: the height is
-             * 1.5em of the text around it, and the width is 6em unless the container sets it. The large size is 3em by 12em.
-             * The line fills the height between its lowest and highest value. With `min` and `max` the scale is fixed, such as 0 to 100
-             * for a percent, so sparklines can be compared with each other. `target` draws a line at a value to reach.
-             */
-            "cf-sparkline": LocalJSX.IntrinsicElements["cf-sparkline"] & JSXBase.HTMLAttributes<HTMLCfSparklineElement>;
-            /**
              * A turning ring that shows work in progress in a button-sized or small region. The host has `role="status"`.
              */
             "cf-spinner": LocalJSX.IntrinsicElements["cf-spinner"] & JSXBase.HTMLAttributes<HTMLCfSpinnerElement>;
@@ -24107,8 +26557,6 @@ declare module "@stencil/core" {
              * the main content, and a back button returns to it. The consumer opens the panel by setting `open` and `panel-heading`
              * when the reader chooses a record, and puts `aria-expanded` on the control that opened it. When the panel closes,
              * focus returns to the control the reader last used in the main content.
-             * @fires cf-close - The reader closed the panel, with the close button, the back button, or Escape.
-             * @fires cf-resize - The panel size changed. The detail holds `size`, in percent.
              */
             "cf-split-panel-screen": LocalJSX.IntrinsicElements["cf-split-panel-screen"] & JSXBase.HTMLAttributes<HTMLCfSplitPanelScreenElement>;
             /**
@@ -24122,7 +26570,6 @@ declare module "@stencil/core" {
              * Two panes that share a space, and a handle that the user moves to give one of them more of it: with a mouse, a finger, or the
              * keyboard. Each pane scrolls by itself. Panes side by side come one under the other, without the handle, where the element is
              * narrower than 480 pixels. Three or more panes are a splitter inside a pane of another one.
-             * @fires cf-resize - The user moved the handle. The detail holds `size`, in percent.
              */
             "cf-splitter": LocalJSX.IntrinsicElements["cf-splitter"] & JSXBase.HTMLAttributes<HTMLCfSplitterElement>;
             /**
@@ -24142,9 +26589,8 @@ declare module "@stencil/core" {
             "cf-status": LocalJSX.IntrinsicElements["cf-status"] & JSXBase.HTMLAttributes<HTMLCfStatusElement>;
             /**
              * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
-             * `data` is [{ date: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
+             * `data` is [{ label: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
              * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
-             * @fires cf-point-focus - When a day becomes the active reading, by pointer or keyboard. detail: { index, date, status, note }.
              */
             "cf-status-strip": LocalJSX.IntrinsicElements["cf-status-strip"] & JSXBase.HTMLAttributes<HTMLCfStatusStripElement>;
             /**
@@ -24154,14 +26600,11 @@ declare module "@stencil/core" {
              * A step may hold content: the fields of a form, text, a table, anything. Then the stepper is a workflow. It shows the
              * content of the current step, under the steps when they run across and inside the step when they run down, with a
              * Continue and a Back button. Continue sends `cf-continue`, which the page cancels to stay on the step. A step that holds
-             * a `cf-form` goes on only when that form finds nothing wrong. After the last step the stepper sends `cf-finish` and shows
+             * a `cf-form` goes on only when that form finds nothing wrong. After the last step the stepper sends `cf-complete` and shows
              * the `done` slot. A completed step is a way back to it, until the steps are finished. Focus moves to the content of the new step. With `no-actions` the stepper draws no buttons, and the page
              * moves through the steps by setting `current`.
              * Without content the stepper only shows the position, for a process whose steps are pages of their own: a completed step
              * with an `href` is a link back to it.
-             * @fires cf-continue - The user chose Continue. Cancelable: the page checks the step and cancels the event to stay. The detail holds `step`, counted from 1.
-             * @fires cf-step-change - The stepper moved to another step. The detail holds `step`, counted from 1.
-             * @fires cf-finish - The user went on from the last step.
              */
             "cf-stepper": LocalJSX.IntrinsicElements["cf-stepper"] & JSXBase.HTMLAttributes<HTMLCfStepperElement>;
             /**
@@ -24199,7 +26642,6 @@ declare module "@stencil/core" {
             "cf-table-of-contents": LocalJSX.IntrinsicElements["cf-table-of-contents"] & JSXBase.HTMLAttributes<HTMLCfTableOfContentsElement>;
             /**
              * A set of tabs that switch between panels of related content. Put one `cf-tabs-panel` for each tab inside it.
-             * @fires cf-tab-change - When the user selects a tab. `detail.index` is the zero-based index of the new tab.
              */
             "cf-tabs": LocalJSX.IntrinsicElements["cf-tabs"] & JSXBase.HTMLAttributes<HTMLCfTabsElement>;
             /**
@@ -24212,8 +26654,6 @@ declare module "@stencil/core" {
              * the icon are attributes. A tag has no content between the tags. `clickable` makes the label a button, and `href`
              * makes it a link. `removable` adds a button that asks the page to remove the tag: the page takes the tag away and
              * moves the focus to the next tag.
-             * @fires click - Native click.
-             * @fires cf-remove - When the user presses the remove button. `detail.label` is the label of the tag.
              */
             "cf-tag": LocalJSX.IntrinsicElements["cf-tag"] & JSXBase.HTMLAttributes<HTMLCfTagElement>;
             /**
@@ -24250,8 +26690,6 @@ declare module "@stencil/core" {
             /**
              * A short message about an action that just happened. Create one with the `showToast` function of `toast.helpers`, or
              * place `cf-toast` in a `cf-toast-region`.
-             * @fires cf-action - When the user presses the action button.
-             * @fires cf-close - When the toast starts to leave. `detail.reason` is `timeout`, `close-button`, `action`, `limit`, or `method`.
              */
             "cf-toast": LocalJSX.IntrinsicElements["cf-toast"] & JSXBase.HTMLAttributes<HTMLCfToastElement>;
             /**
@@ -24286,15 +26724,13 @@ declare module "@stencil/core" {
              * A nested list that expands and collapses to browse a hierarchy, such as the folders and projects of the service
              * organization. It follows the Tree View pattern of the WAI-ARIA Authoring Practices, with single selection.
              * `nodes` is an array of `{ id, label, detail, icon, children }`. `detail` is optional text beside the label, such as "12 files" or "4.2 GB". `expanded` is the array of expanded node ids.
-             * @fires cf-select - The user selected a node. `detail.id` is its id and `detail.node` is the node.
-             * @fires cf-toggle - The user expanded or collapsed a branch. `detail.id` is its id and `detail.expanded` is the new state.
              */
             "cf-tree-view": LocalJSX.IntrinsicElements["cf-tree-view"] & JSXBase.HTMLAttributes<HTMLCfTreeViewElement>;
             /**
-             * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a list of
-             * groups, [{ label, children: [{ label, value }] }], or a flat list of [{ label, value }]. Each group has one color and
-             * a legend entry. More than 8 groups are combined: the 7 largest stay and the rest become "Other".
-             * @fires cf-point-focus - When a tile becomes the active reading, by pointer or keyboard. detail: { index, label, group, value, share }.
+             * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a flat list, [{ label, value }], or a list of
+             * groups, [{ label, children: [...] }], where a child can have children of its own, to any depth. The chart shows two levels at a time: the groups, each with one
+             * color and a legend entry, and the tiles inside them. A click or the Enter key on a tile opens its group, and the breadcrumb leads back. More than 8 groups are
+             * combined: the 7 largest stay and the rest become "Other", which opens too.
              */
             "cf-treemap": LocalJSX.IntrinsicElements["cf-treemap"] & JSXBase.HTMLAttributes<HTMLCfTreemapElement>;
             /**
@@ -24308,7 +26744,6 @@ declare module "@stencil/core" {
              * A chart that shows how a starting value changes to an ending value through increases and decreases. `data` is
              * [{ label, value, total }]. An item with `total: true` is a total drawn from zero (its `value` is the level, and when
              * it is left out the running total is used). Every other item is a change that is added to the running total.
-             * @fires cf-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value, total }.
              */
             "cf-waterfall-chart": LocalJSX.IntrinsicElements["cf-waterfall-chart"] & JSXBase.HTMLAttributes<HTMLCfWaterfallChartElement>;
         }

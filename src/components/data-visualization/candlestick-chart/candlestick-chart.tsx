@@ -1,27 +1,26 @@
-import { Component, Element, Event, Fragment, Prop, h } from '@stencil/core';
-import type { EventEmitter, VNode } from '@stencil/core';
-import { CfChart } from '../../../shared/chart';
+import { Component, Element, Fragment, Prop, h } from '@stencil/core';
+import type { VNode } from '@stencil/core';
+import { CfRowChart } from '../../../shared/chart';
 import { barBox, formatValue, linearScale, niceTicks, tickFormat } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
-import { textsOfNotes } from '../../../shared/chart-notes';
-import type { CategoryNote } from '../../../shared/chart-notes';
-import { categoryAxis, categoryText, chartAnnotation, tickColumn } from '../../../shared/chart-parts/chart-parts';
+import { categoryAxis, categoryText, chartAnnotation, referenceLine, tickColumn } from '../../../shared/chart-parts/chart-parts';
+import type { Box } from '../../../shared/chart-parts/chart-parts.labels';
 import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { LABEL_LINE, LINE, MOVES, SMALLEST_BODY, TOP, candlesOf, moveOf } from './candlestick-chart.helpers';
-import type { Candle, CandlePointFocus, CandlestickPlot, Prices } from './candlestick-chart.types';
+import type { Candle, CandlestickPlot, Prices } from './candlestick-chart.types';
 import { textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
 
 /**
- * A chart that shows the first, highest, lowest, and last value of each period. `data` is [{ label, open, high, low, close }],
+ * A chart that shows the first, highest, lowest, and last value of each period. `data` is [{ label, values: { open, high, low, close } }],
  * oldest period first. A period that ended higher has a hollow body, and one that ended lower has a filled body. A period
  * without all four values has no candle and reads "No data".
  *
- * @fires cf-point-focus - When a candle becomes the active reading, by pointer or keyboard. detail: { index, label, open, high, low, close }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The key to the bodies of the candles.
  * @part plot - The focusable plot area.
  * @part annotation - A note at a mark.
+ * @part reference-line - A line at a value of `references`, with its name.
  * @part tooltip - The tooltip.
  * @part table - The data table below, which opens and closes.
  */
@@ -32,17 +31,18 @@ import type { TextKey } from '../../../shared/language/english';
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
     '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css',
-    '../chart-tooltip/chart-tooltip.css',
+    '../../../shared/chart-axis.css',
+    '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
-    '../chart-annotation/chart-annotation.css',
+    '../../../shared/chart-annotation.css',
+    '../../../shared/reference-line.css',
     'candlestick-chart.css',
     '../../../shared/skeleton-shape.css',
     'candlestick-chart.host.css',
   ],
   shadow: true,
 })
-export class CfCandlestickChart extends CfChart {
+export class CfCandlestickChart extends CfRowChart {
   @Element() host!: HTMLElement;
 
   /** The name of the column of periods in the table of the data. Without it, the text `period` of the language of the page: "Period" in English. */
@@ -55,10 +55,6 @@ export class CfCandlestickChart extends CfChart {
   @Prop() lowLabel?: string;
   /** The name of the last value of a period. Without it, the text `closingPrice` of the language of the page: "Close" in English. */
   @Prop() closeLabel?: string;
-  /** Notes to place on the chart, each at a data point. */
-  @Prop() annotations: CategoryNote[] = [];
-  /** When a candle becomes the active reading, by pointer or keyboard. detail: { index, label, open, high, low, close }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<CandlePointFocus>;
 
   protected override kind: TextKey = 'candlestickChart';
 
@@ -69,7 +65,13 @@ export class CfCandlestickChart extends CfChart {
     return 'unitPeriod';
   }
   protected override get points(): ChartPoint[] {
-    return this.candles.map(({ label, prices }) => ({ label, value: prices?.close ?? null }));
+    return this.candles.map(({ label, prices }) => ({ label, values: prices ? { ...prices } : {} }));
+  }
+  protected override get drawsNotes(): boolean {
+    return true;
+  }
+  protected override get drawsReferences(): boolean {
+    return true;
   }
   protected override get tableColumns(): string[] {
     return [
@@ -79,9 +81,6 @@ export class CfCandlestickChart extends CfChart {
       this.lowLabel ?? textOf(this.host, 'low'),
       this.closeLabel ?? textOf(this.host, 'closingPrice'),
     ];
-  }
-  protected override get notes(): string[] {
-    return textsOfNotes(this.annotations, this.candles, (note, { label }) => note.label === label);
   }
   protected override get tableRows(): string[][] {
     return this.candles.map(({ label, prices }) => [label, ...this.named(prices).map(([, text]) => text)]);
@@ -113,16 +112,6 @@ export class CfCandlestickChart extends CfChart {
         .map(([name, text]) => `${name} ${text}`)
         .join(', '),
     };
-  }
-
-  override componentDidRender(): void {
-    super.componentDidRender();
-    const candle = this.activeChanged() ? this.candles[this.active] : undefined;
-    if (!candle) {
-      return;
-    }
-    const { open = null, high = null, low = null, close = null } = candle.prices ?? {};
-    this.cfPointFocus.emit({ index: this.active, label: candle.label, open, high, low, close });
   }
 
   // The key names only the kinds of candles that the chart has.
@@ -168,8 +157,9 @@ export class CfCandlestickChart extends CfChart {
 
   private measure(w: number, plotH: number): CandlestickPlot {
     const { candles } = this;
-    const levels = candles.flatMap(({ prices }) => (prices ? Object.values(prices) : []));
-    const [min, max] = levels.length ? [Math.min(...levels), Math.max(...levels)] : [0, 1];
+    const prices = candles.flatMap((candle) => (candle.prices ? Object.values(candle.prices) : []));
+    const levels = [...prices, ...(this.references ?? []).map(({ value }) => value)];
+    const [min, max] = prices.length ? [Math.min(...levels), Math.max(...levels)] : [0, 1];
     const ticks = niceTicks(min, max, Math.max(2, Math.round(plotH / 64)));
     const fmtTick = tickFormat(ticks, this.fmt);
     const right = w - 4;
@@ -186,22 +176,36 @@ export class CfCandlestickChart extends CfChart {
       return null;
     }
     const m = this.measure(w, plotH);
+    const taken = m.candles.flatMap(({ prices }, i) =>
+      prices ? [barBox({ center: m.x.center(i), mark: m.x.mark, zero: m.y(prices.low), end: m.y(prices.high) })] : [],
+    );
     return (
       <Fragment>
         {m.ticks.map((t) => this.renderTick(m, t))}
+        {this.renderReferences(m, taken)}
         {m.candles.map((candle, i) => this.renderPeriod(m, candle, i))}
-        {this.renderAnnotations(m)}
+        {this.renderAnnotations(m, taken)}
       </Fragment>
     );
   }
 
-  // A note takes hold of the highest value of its period, and keeps clear of every candle.
-  private renderAnnotations(m: CandlestickPlot): VNode {
-    const taken = m.candles.flatMap(({ prices }, i) =>
-      prices ? [barBox({ center: m.x.center(i), mark: m.x.mark, zero: m.y(prices.low), end: m.y(prices.high) })] : [],
+  private renderReferences(m: CandlestickPlot, taken: readonly Box[]): VNode[] {
+    return (this.references ?? []).map((r) =>
+      referenceLine({
+        at: m.y(r.value),
+        from: m.left,
+        to: m.right,
+        label: `${r.label}, ${formatValue(r.value, this.fmt)}`,
+        variant: r.variant,
+        taken,
+      }),
     );
+  }
+
+  // A note takes hold of the highest value of its period, and keeps clear of every candle.
+  private renderAnnotations(m: CandlestickPlot, taken: readonly Box[]): VNode {
     const drawn = (this.annotations ?? []).map((a) => {
-      const i = m.candles.findIndex((candle) => candle.label === a.label);
+      const i = m.candles.findIndex((candle) => candle.label === a.at);
       const prices = m.candles[i]?.prices;
       return prices ? chartAnnotation({ x: m.x.center(i), y: m.y(prices.high), text: a.text, bounds: [m.left, 0, m.right, m.bottom], taken }) : null;
     });

@@ -64,7 +64,7 @@ describe('tabs', () => {
 
   it('tells the page once for each change of tab, with the new index', async () => {
     const host = await four();
-    const changes = heard(host, 'cf-tab-change');
+    const changes = heard(host, 'cf-change');
     const tabs = tabsOf(host);
     await click(present(tabs[2]));
     await click(present(tabs[2]));

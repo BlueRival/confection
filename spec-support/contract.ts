@@ -3,6 +3,7 @@
 // exists. A failure names every part, slot, setting, class or property that is wrong.
 // A spec file calls checkContract once. What its samples cannot show, it names in the exceptions and tests itself; an exception that the samples do
 // show fails, so the list stays true. A setting it names has a value that changes nothing in the first sample.
+import { STOPS_EVENTS } from '../src/shared/event-delivery.ts';
 import { brokenIn } from './broken-values.ts';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,7 +19,14 @@ import { SPEC_ROOT } from './spec-root.ts';
 const valueSchema = z.object({ type: z.string(), value: z.string().optional() });
 const settingSchema = z.object({ name: z.string(), attr: z.string().optional(), values: z.array(valueSchema) });
 const namedSchema = z.object({ name: z.string(), docs: z.string() });
-const componentSchema = z.object({ tag: z.string(), props: z.array(settingSchema), parts: z.array(namedSchema), slots: z.array(namedSchema) });
+const componentSchema = z.object({
+  tag: z.string(),
+  props: z.array(settingSchema),
+  parts: z.array(namedSchema),
+  slots: z.array(namedSchema),
+  events: z.array(z.object({ event: z.string(), docs: z.string() })),
+  docsTags: z.array(z.object({ name: z.string() })).default([]),
+});
 const docsSchema = z.object({ components: z.array(componentSchema) });
 type Setting = z.infer<typeof settingSchema>;
 type Component = z.infer<typeof componentSchema>;
@@ -213,18 +221,24 @@ function checkNames(component: Component, seen: readonly Shown[], exceptions: Ex
     partsNotShown: missing(parts, shownParts),
     partsNotDeclared: missing(shownParts, new Set(parts)),
     brokenValues: [...new Set(seen.flatMap((one) => brokenIn(one.text)))],
+    eventsNotExplained: component.events.filter((one) => one.docs.trim() === '').map(({ event }) => event),
     slotsNotShown: missing(slots, union(seen.map((one) => one.slots))),
   }).toEqual({
     partsNotShown: declaredOnly(exceptions.parts, parts),
     partsNotDeclared: [],
     brokenValues: [],
+    eventsNotExplained: [],
     slotsNotShown: declaredOnly(exceptions.slots, slots),
   });
 }
 
+// Every chart has these, also one with no axis or no legend to leave out, and the tooltip shows only while a value is read: checkReading tests them.
+const OF_EVERY_CHART: readonly string[] = ['hideTooltip', 'hideLegend', 'hideAxes'];
+
 // The settings with a value that changes nothing in the first sample of the component.
 function checkSettings(component: Component, resultOf: (name: string) => SettingResult, exceptions: Exceptions): void {
-  const names = component.props.map((setting) => setting.name);
+  const isChart = component.events.some(({ event }) => event === 'cf-point-focus');
+  const names = component.props.map((setting) => setting.name).filter((name) => !isChart || !OF_EVERY_CHART.includes(name));
   const changesNothing = names.filter((name) => resultOf(name).after.some((one) => one.text === resultOf(name).before.text));
   expect({ changesNothing: changesNothing.toSorted() }).toEqual({ changesNothing: declaredOnly(exceptions.settings, names) });
 }
@@ -250,6 +264,10 @@ export function checkContract(folder: string, samples: readonly Sample[], except
       const component = componentOf(tag);
       it(`<${tag}> renders the parts and the slots it declares, and no other part`, () => {
         checkNames(component, seen.byTag.get(tag) ?? [], exceptions);
+      });
+      it(`<${tag}> says in its comment whether the events from inside it end at it`, async () => {
+        const isSaid = component.docsTags.some(({ name }) => name === 'stopsEvents');
+        expect(Reflect.get(await mountSample(sample), STOPS_EVENTS) === true).toBe(isSaid);
       });
       if (component.props.length === 0) {
         continue;

@@ -24,7 +24,7 @@ describe('alluvial-chart', () => {
     const host = await mountSample(plans ?? { name: '', html: '' });
     const { texts, told } = await readKeys(host, ['ArrowRight', 'End']);
     expect(texts).toEqual(['Free (January) to Free (February), 77.3% of Free: 3,100', 'Team (February) to Team (March), 96.4% of Team: 1,080']);
-    expect(told[1]).toMatchObject({ index: 14, from: 'Team', to: 'Team', value: 1080 });
+    expect(told[1]).toMatchObject({ index: 14, label: 'Team', series: 'Team', value: 1080 });
   });
 
   it('has every flow in the table, with its share', async () => {
@@ -51,6 +51,30 @@ describe('the stages of cf-alluvial-chart', () => {
     const order = itemsIn(layout, 1);
     expect(order.indexOf('X')).toBeLessThan(order.indexOf('Y'));
     expect(order.indexOf('Y')).toBeLessThan(order.indexOf('W'));
+  });
+
+  it('stand in the order that the data states for them, and those that it does not name come after, in the order of the chart', () => {
+    const flows = [flow('A', 'X', 1), flow('B', 'Y', 1), flow('C', 'Z', 1)];
+    expect(itemsIn(layOut(flows, 300), 1)).toEqual(['X', 'Y', 'Z']);
+    const stated = layOut(flows, 300, [[], ['Z', 'Not there', 'X']]);
+    expect(itemsIn(stated, 1)).toEqual(['Z', 'X', 'Y']);
+    // The first stage has no stated order, so it follows the second.
+    expect(itemsIn(stated, 0)).toEqual(['C', 'A', 'B']);
+  });
+
+  it('stand in the stated order of each stage also for an item that is in several', async () => {
+    const data = [flow('A', 'A', 5, 1), flow('B', 'B', 5, 1)];
+    expect(itemsIn(layOut(data, 200, [['B', 'A']]), 0)).toEqual(['B', 'A']);
+    expect(itemsIn(layOut(data, 200, [['B', 'A']]), 1)).toEqual(['A', 'B']);
+    const root = await drawChart('cf-alluvial-chart', {
+      label: 'Flows',
+      data,
+      order: [
+        ['B', 'A'],
+        ['B', 'A'],
+      ],
+    });
+    expect([...root.querySelectorAll('tbody tr')].map((row) => row.firstElementChild?.textContent)).toEqual(['B', 'A']);
   });
 
   it('cannot hold a flow that leads back', async () => {

@@ -2,6 +2,8 @@
 // styles of the page around them. Decided here, without a file.
 import type { LibraryDescription } from '../../boundaries/library-description.ts';
 import { componentStories, exampleStories } from './component-stories.ts';
+import { chartStories } from './chart-story.ts';
+import { eventStory } from './event-story.ts';
 import { linkerOf } from './item-links.ts';
 import { literal } from './story-file.ts';
 import type { StoryFile } from './story-file.ts';
@@ -36,7 +38,14 @@ const welcome = ({ items, examples, tokens, icons, prefix }: LibraryDescription)
 export function storyFiles(library: LibraryDescription): readonly StoryFile[] {
   const surroundings = { icons: library.icons, components: library.items.flatMap(({ components }) => components), link: linkerOf(library) };
   const pages = library.items.map((item) => componentStories(item, surroundings));
-  return [welcome(library), ...tokenStories(library), ...pages, ...library.examples.map((example) => exampleStories(example, surroundings))];
+  return [
+    welcome(library),
+    eventStory(library),
+    ...tokenStories(library),
+    ...chartStories(library),
+    ...pages,
+    ...library.examples.map((example) => exampleStories(example, surroundings)),
+  ];
 }
 
 /** The module that Storybook loads in the page of every story. */
@@ -215,17 +224,24 @@ export const pageStyles = (prefix: string): string => `${windowStyles(prefix)}.s
 .browser-text {
   max-inline-size: 45rem;
 }
-.browser-text h1,
-.browser-text h2 {
+.browser-page :is(p, ul) {
+  max-inline-size: 45rem;
+}
+.browser-page :is(h1, h2) {
   margin-block: 2rem 0.5rem;
   font-family: var(--${prefix}-font-family-display);
   line-height: 1.2;
 }
+.browser-page a {
+  color: var(--${prefix}-color-text-link);
+}
 .browser-page code {
   font-family: var(--${prefix}-font-family-mono);
   font-size: 0.875rem;
+  font-variant-ligatures: none;
 }
 .browser-table {
+  margin-block: 1rem;
   inline-size: 100%;
   border-collapse: collapse;
 }
@@ -235,6 +251,9 @@ export const pageStyles = (prefix: string): string => `${windowStyles(prefix)}.s
   border-block-end: 1px solid var(--${prefix}-color-border-default);
   text-align: start;
   vertical-align: top;
+}
+.browser-table td:first-child code {
+  white-space: nowrap;
 }
 .browser-value {
   white-space: pre-line;
@@ -246,6 +265,20 @@ export const pageStyles = (prefix: string): string => `${windowStyles(prefix)}.s
   block-size: 2rem;
   inline-size: 4rem;
   border: 1px solid var(--${prefix}-color-border-default);
+}
+.browser-page .browser-palettes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 2rem;
+}
+
+.browser-page .browser-choices {
+  margin-block-end: 1.5rem;
+  max-inline-size: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  align-items: center;
 }
 .browser-specimen {
   margin-block-end: 1.5rem;

@@ -6,7 +6,7 @@ const MONTHS = ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'];
 const monthly = () =>
   chartCard(
     { eyebrow: 'May to October', heading: 'Revenue and cost', takeaway: 'Revenue grew faster than cost in every month since July.' },
-    el('cf-combo-chart', {
+    el('cf-chart', {
       label: 'Revenue and cost by month, in million dollars',
       format: 'currency',
       categoryLabel: 'Month',

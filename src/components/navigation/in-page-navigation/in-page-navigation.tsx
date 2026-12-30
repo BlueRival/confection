@@ -7,6 +7,7 @@ import type { InPageItem } from './in-page-navigation.types';
 import { intersectionObserver } from '../../../shared/observers';
 import type { IntersectionWatch } from '../../../shared/observers';
 import { textOf } from '../../../shared/language/language';
+import { CfInteractive } from '../../../shared/interactive';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { items: [] as InPageItem[] };
@@ -17,7 +18,6 @@ const DEFAULTS = { items: [] as InPageItem[] };
  * `items` is an array of `{ id, label, level }`. `id` is the id of the section heading. `level` is 2 (default) or 3.
  * With `sticky`, the list stays at the top of its column. Put it in a column as tall as the content.
  *
- * @fires cf-section-change - The section in view changed. `detail.id` is the id of the section, or empty before the first one.
  * @part nav - The nav element.
  * @part heading - The "On this page" heading.
  * @part list - The list of links.
@@ -29,7 +29,7 @@ const DEFAULTS = { items: [] as InPageItem[] };
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'in-page-navigation.css', 'in-page-navigation.host.css'],
   shadow: true,
 })
-export class CfInPageNavigation {
+export class CfInPageNavigation extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The entries to show, as a list. */
@@ -43,7 +43,7 @@ export class CfInPageNavigation {
   /** The id of the section that is in view. The value that the page sets holds until a section comes into view, and above the first section. */
   @Prop({ reflect: true, mutable: true }) current = '';
   /** The section in view changed. `detail.id` is the id of the section, or empty before the first one. */
-  @Event({ eventName: 'cf-section-change', bubbles: true, composed: true, cancelable: false }) cfSectionChange!: EventEmitter<{ id: string }>;
+  @Event({ eventName: 'cf-change', bubbles: true, composed: true, cancelable: false }) cfChange!: EventEmitter<{ id: string }>;
 
   private readonly visible = new Set<string>();
   private given = '';
@@ -136,7 +136,7 @@ export class CfInPageNavigation {
       return;
     }
     this.current = id;
-    this.cfSectionChange.emit({ id });
+    this.cfChange.emit({ id });
   }
 
   private go(event: Event, item: InPageItem): void {

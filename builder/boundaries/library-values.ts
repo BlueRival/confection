@@ -8,8 +8,6 @@ export const libraryValuesSchema = z
     theme: z.object({ default: z.enum(['light', 'dark']) }).readonly(),
     // The brand band: the number of its colors. 0 means the brand has no band.
     band: z.object({ count: z.number().int().min(0) }).readonly(),
-    // The names of the color families that the tokens of the sequential scales are named after.
-    scales: z.object({ info: z.string().min(1) }).readonly(),
     // How dates, times and numbers are written, in the text of the attribute data-formats: "uk; time: 24h".
     formats: z.string(),
   })
