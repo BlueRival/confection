@@ -1,3 +1,25 @@
+## 0.40.0 - 2026-12-30
+
+- Added: a sample of `cf-region-map` that shows one region by its counties.
+- Added: the grid has a main column with a side column: `cf-grid--side-end` or `cf-grid--side-start`, and `cf-grid--side-narrow` for a quarter in place of a third. The columns lie one under the other in a narrow container.
+- Added: the examples Access page, Review decision and Approval request.
+- Added: the examples Status page and Incident notice.
+- Added: four examples: Check your answers, Confirmation page, Task list, Page feedback.
+- Added: ten examples: Title slide, Columns slide, Comparison slide, Image slide, Capability map slide, Layer stack slide, Timeline slide, Closing slide, Speaker notes, Cover page.
+- Added: two examples: Dashboard, Settings screen.
+- Changed: `cf-choropleth-map` is removed. Upgrade: use `<cf-region-map place="US">` with the map of the United States in `maps` (the file `us.json` of confection-geography), and name each state in `data` by its code, `{ id: 'US-CO', value }`, in place of `{ state: 'Colorado', value }`. The event `cf-point-focus` gives `id` and `name` in place of `state`.
+- Changed: `cf-access-explainer-page` and `cf-access-explainer-section` are removed. Upgrade: build the page as the example Access page does, from `cf-page-title`, `cf-lead-paragraph`, a grid with a side column, `cf-in-page-navigation` and `cf-section-heading`.
+- Changed: `cf-review-decision` is removed. Upgrade: build the screen as the example Review decision does, from a grid with a side column, two `cf-key-value-list`s with a `cf-status` on each check, and a `cf-card` with the form; show a `cf-callout` after the decision.
+- Changed: `cf-approval-flow` and `cf-approval-stage` are removed. Upgrade: build the screen as the example Approval request does, from a `cf-card`, a `cf-status` pill, a horizontal `cf-timeline` for the stages, a `cf-callout` for the next step and buttons; the page keeps the state and confirms a withdrawal with a `cf-dialog`.
+- Changed: `cf-status-page`, `cf-status-notice` and `cf-status-service` are removed. Upgrade: build the page as the example Status page does, from a strong `cf-callout` for the answer, `cf-card`s with a `cf-status` pill for incidents and planned work, a `cf-key-value-list` with a `cf-status` pill for each service, and `cf-status-strip` with a `cf-table` for the history.
+- Changed: `cf-incident-communication` is removed. Upgrade: build the notice as the example Incident notice does, from a `cf-card`, a `cf-status` pill for the stage, a `cf-callout` for what to do, a `cf-timeline` for the updates and a `cf-key-value-list` for the services.
+- Changed: `cf-check-your-answers` (with its section and row), `cf-confirmation-page`, `cf-task-list` and `cf-feedback-widget` are removed. Upgrade: build each from the examples "Check your answers", "Confirmation page", "Task list" and "Page feedback". The `review` slot of `cf-multi-step-form` takes any content; to open the step of an answer, set `step`, `returning` and `view`.
+- Changed: the styles `slide-title`, `title-slide`, `agenda-item`, `two-column-slide`, `three-column-slide`, `comparison-slide`, `image-slide`, `capability-map-slide`, `layer-stack-slide`, `timeline-slide`, `phased-plan-sequence`, `closing-slide`, `speaker-notes-style` and `cover-page` are removed. Upgrade: build each from the examples of the same name in the groups Slides and Documents; the header of `slide-frame` replaces `slide-title`.
+- Changed: `cf-dashboard` with `cf-dashboard-card`, and `cf-settings-screen` with `cf-settings-section`, `cf-settings-row` and `cf-settings-actions` are removed. Upgrade: build them from the examples "Dashboard" and "Settings screen"; the settings menu is `cf-tabs` with `orientation="vertical"`.
+- Fixed: a horizontal timeline whose events have no time drew its line through the text. The text is now under the marks.
+- Fixed: a long word in the detail of a timeline event ran out of its column. It now breaks.
+- Fixed: a `cf-stack` inside a `cf-cluster` had no width, so its text broke after every word. It takes the width the other children leave.
+
 ## 0.39.0 - 2026-12-30
 
 - Added: `cf-masonry` takes `direction="rows"` with `row-height`: rows of one height where each picture keeps its shape.
