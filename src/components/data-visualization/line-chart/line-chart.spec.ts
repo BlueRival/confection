@@ -19,6 +19,30 @@ describe('line-chart', () => {
   checkReading(samples);
 });
 
+describe('a series that is a plan', () => {
+  const data = ['2026-10-01', '2026-10-02', '2026-10-03'].map((date, i) => ({ date, values: { left: 9 - 2 * i, ideal: 8 - 4 * i } }));
+  const series = [
+    { key: 'left', label: 'Remaining' },
+    { key: 'ideal', label: 'Ideal', plan: true },
+  ];
+
+  it('draws the plan as a dashed line of its own class, in the legend and in the tooltip too', async () => {
+    const host = await mountElement('cf-line-chart', { data, series });
+    expect(allInside(host, '.cf-line-chart__line').map((line) => line.getAttribute('class'))).toEqual([
+      'cf-line-chart__line cf-line-chart__line--s1',
+      'cf-line-chart__line cf-line-chart__line--plan',
+    ]);
+    expect(allInside(host, '.cf-legend__swatch').map((one) => one.classList.contains('cf-line-chart__swatch--plan'))).toEqual([false, true]);
+    await press(inside(host, '[part="plot"]'), 'Home');
+    expect(allInside(host, '.cf-chart-tooltip__key').map((key) => key.classList.contains('cf-line-chart__key--plan'))).toEqual([false, true]);
+  });
+
+  it('labels the end of the data lines only', async () => {
+    const host = await mountElement('cf-line-chart', { data, series });
+    expect(allInside(host, '.cf-line-chart__dot')).toHaveLength(1);
+  });
+});
+
 describe('what a line chart shows beside its lines', () => {
   const data = ['2026-10-01', '2026-10-02', '2026-10-03'].map((date, i) => ({ date, values: { a: 10 + i } }));
   const series = [{ key: 'a', label: 'A' }];
@@ -121,11 +145,13 @@ checkContract(import.meta.dirname, samples, {
   settings: ['headingLevel', 'layout'],
   classes: [
     'cf-line-chart__crosshair',
+    'cf-line-chart__dot--plan',
     'cf-line-chart__dot--s4',
     'cf-line-chart__dot--s5',
     'cf-line-chart__dot--s6',
     'cf-line-chart__dot--s7',
     'cf-line-chart__dot--s8',
+    'cf-line-chart__key--plan',
     'cf-line-chart__key--s1',
     'cf-line-chart__key--s2',
     'cf-line-chart__key--s3',

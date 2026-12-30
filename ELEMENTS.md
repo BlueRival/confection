@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (303)
+## Components and layouts (301)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -144,8 +144,6 @@ each spec file.
 | data-visualization/area-chart                | [elements/components/data-visualization/area-chart.md](elements/components/data-visualization/area-chart.md)                               |
 | data-visualization/bar-chart                 | [elements/components/data-visualization/bar-chart.md](elements/components/data-visualization/bar-chart.md)                                 |
 | data-visualization/bubble-chart              | [elements/components/data-visualization/bubble-chart.md](elements/components/data-visualization/bubble-chart.md)                           |
-| data-visualization/burn-down-chart           | [elements/components/data-visualization/burn-down-chart.md](elements/components/data-visualization/burn-down-chart.md)                     |
-| data-visualization/burn-up-chart             | [elements/components/data-visualization/burn-up-chart.md](elements/components/data-visualization/burn-up-chart.md)                         |
 | data-visualization/candlestick-chart         | [elements/components/data-visualization/candlestick-chart.md](elements/components/data-visualization/candlestick-chart.md)                 |
 | data-visualization/chart-annotation          | [elements/components/data-visualization/chart-annotation.md](elements/components/data-visualization/chart-annotation.md)                   |
 | data-visualization/chart-axis                | [elements/components/data-visualization/chart-axis.md](elements/components/data-visualization/chart-axis.md)                               |

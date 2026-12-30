@@ -30,7 +30,7 @@ const PATCHED = Array.from({ length: 30 }, (_, i) => ({
 }));
 const GAP = Array.from({ length: 30 }, (_, i) => ({
   date: day(i + 1),
-  values: { storefront: STOREFRONT.at(i) ?? 0, booking: i >= 12 && i <= 14 ? null : (BOOKING.at(i) ?? 0) },
+  values: { storefront: STOREFRONT.at(i) ?? 0, booking: i >= 12 && i <= 14 ? null : (BOOKING.at(i) ?? 0), plan: 2250 + 8 * i },
 }));
 
 export const samples: readonly Sample[] = [
@@ -67,7 +67,7 @@ export const samples: readonly Sample[] = [
     html: '',
   },
   {
-    name: 'A gap in the data, and a note, large',
+    name: 'A gap in the data, a plan, and a note, large',
     tag: 'cf-line-chart',
     settings: {
       label: 'Daily spend, October 2026',
@@ -76,10 +76,11 @@ export const samples: readonly Sample[] = [
       series: [
         { key: 'storefront', label: 'Storefront' },
         { key: 'booking', label: 'Booking', slot: 3 },
+        { key: 'plan', label: 'Storefront plan', plan: true },
       ],
       data: GAP,
       annotations: [{ date: day(12), series: 'booking', text: 'Booking was closed' }],
-      summary: 'Booking has no data from October 13 to 15.',
+      summary: 'Booking has no data from October 13 to 15. Storefront stays near its plan.',
     },
     html: '',
   },

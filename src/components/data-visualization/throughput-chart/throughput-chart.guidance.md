@@ -6,8 +6,7 @@
 
 ## When not to use
 
-- The reader needs the work remaining against an ideal line: use `burn-down-chart`.
-- The reader needs the work completed against a scope that can grow: use `burn-up-chart`.
+- The reader needs the work remaining against an ideal line, or the work completed against a scope that can grow: use `line-chart` with a plan series.
 - The reader needs only the weekly counts with no average: use `bar-chart`.
 - The reader needs only a trend: use `line-chart`.
 - The values have 2 scales in 1 chart, such as items and days. Show 2 charts. A throughput chart has 1 value axis.
@@ -38,5 +37,5 @@
 - `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
 - `combo-chart`: any other mix of columns and lines on one scale.
 - `bar-chart`: the weekly counts with no average.
-- `burn-down-chart`, `burn-up-chart`: progress toward a fixed end date.
+- `line-chart`: with a plan series, progress toward a fixed end date.
 - `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.

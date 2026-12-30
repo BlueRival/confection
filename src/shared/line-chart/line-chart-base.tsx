@@ -100,6 +100,11 @@ export abstract class CfLineChartBase extends CfChart {
     return Math.min(8, Math.max(1, s.slot ?? i + 1));
   }
 
+  // The end of the class names of a series: "plan" for a plan, "s3" for the data in color slot 3.
+  protected markOf(s: LineSeries, i: number): string {
+    return s.plan ? 'plan' : `s${this.slotOf(s, i)}`;
+  }
+
   // One reading per date. The value text lists every series at that date, so the live announcement reads them all.
   protected override get points(): ChartPoint[] {
     return this.dates.map((d) => ({ label: dateFormat(this.reader, 'long').format(time(d.date)), value: null, date: d.date }));
@@ -171,7 +176,10 @@ export abstract class CfLineChartBase extends CfChart {
       <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'series')}>
         {this.series.map((s, i) => (
           <li class="cf-legend__item">
-            <span class={`cf-legend__swatch cf-legend__swatch--line cf-legend__swatch--${this.slotOf(s, i)}`} aria-hidden="true"></span>
+            <span
+              class={`cf-legend__swatch cf-legend__swatch--line ${s.plan ? 'cf-line-chart__swatch--plan' : `cf-legend__swatch--${this.slotOf(s, i)}`}`}
+              aria-hidden="true"
+            ></span>
             <span class="cf-legend__label">{s.label}</span>
           </li>
         ))}
@@ -196,7 +204,7 @@ export abstract class CfLineChartBase extends CfChart {
         <span class="cf-chart-tooltip__label">{dateFormat(this.reader, 'long').format(time(d.date))}</span>
         {this.series.map((s, i) => (
           <div class="cf-line-chart__tooltip-row">
-            <span class={`cf-chart-tooltip__key cf-line-chart__key--s${this.slotOf(s, i)}`}></span>
+            <span class={`cf-chart-tooltip__key cf-line-chart__key--${this.markOf(s, i)}`}></span>
             <span class="cf-chart-tooltip__value">{formatValue(d.values?.[s.key] ?? null, this.fmt)}</span>
             <span class="cf-chart-tooltip__label">{s.label}</span>
           </div>
@@ -322,7 +330,7 @@ export abstract class CfLineChartBase extends CfChart {
   private renderEnds(p: Plot): VNode[] {
     const ends = this.series.flatMap((s, i) => {
       const l = p.last[i];
-      return l ? [{ s, i, l, ly: p.y(l.v) }] : [];
+      return l && !s.plan ? [{ s, i, l, ly: p.y(l.v) }] : [];
     });
     const labelYs = spreadLabels(
       ends.map((e) => e.ly),
@@ -331,7 +339,7 @@ export abstract class CfLineChartBase extends CfChart {
     return [
       ...ends.map(({ l, ly }) => <circle class="cf-line-chart__ring" cx={nth(p.xs, l.i)} cy={ly} r="6"></circle>),
       ...ends.map(({ s, i, l, ly }) => (
-        <circle class={`cf-line-chart__dot cf-line-chart__dot--s${this.slotOf(s, i)}`} cx={nth(p.xs, l.i)} cy={ly} r="4"></circle>
+        <circle class={`cf-line-chart__dot cf-line-chart__dot--${this.markOf(s, i)}`} cx={nth(p.xs, l.i)} cy={ly} r="4"></circle>
       )),
       ...ends.flatMap(({ l, ly }, n) => endLabel({ x: nth(p.xs, l.i), y: ly, labelY: nth(labelYs, n), text: p.labelOf(l.v) })),
     ];
@@ -345,7 +353,7 @@ export abstract class CfLineChartBase extends CfChart {
       return typeof v === 'number'
         ? [
             <circle class="cf-line-chart__ring" cx={cx} cy={p.y(v)} r="6"></circle>,
-            <circle class={`cf-line-chart__dot cf-line-chart__dot--s${this.slotOf(s, i)}`} cx={cx} cy={p.y(v)} r="4"></circle>,
+            <circle class={`cf-line-chart__dot cf-line-chart__dot--${this.markOf(s, i)}`} cx={cx} cy={p.y(v)} r="4"></circle>,
           ]
         : [];
     });
@@ -376,7 +384,7 @@ export abstract class CfLineChartBase extends CfChart {
         {this.renderFill(p)}
         {activeRow ? <line class="cf-line-chart__crosshair" x1={hit} x2={hit} y1={p.top} y2={p.base}></line> : null}
         {this.series.map((s, i) => (
-          <path class={`cf-line-chart__line cf-line-chart__line--s${this.slotOf(s, i)}`} d={pathFor(p.paths[i] ?? [])}></path>
+          <path class={`cf-line-chart__line cf-line-chart__line--${this.markOf(s, i)}`} d={pathFor(p.paths[i] ?? [])}></path>
         ))}
         {this.renderEnds(p)}
         {activeRow ? this.renderActive(p, activeRow) : null}

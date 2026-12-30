@@ -1127,141 +1127,6 @@ export namespace Components {
         "yLabel"?: string;
     }
     /**
-     * A chart that shows the work remaining each day of a sprint or project against the ideal line. `data` is
-     * [{ date: '2026-10-05', remaining }], one row for every calendar day from the start to the end, with `remaining` left
-     * out (or `null`) for days that have not happened. `total` is the work at the start, and defaults to the first value.
-     * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-     */
-    interface CfBurnDownChart {
-        /**
-          * Notes to place on the chart, each at a data point.
-          * @default []
-         */
-        "annotations": DateNote[];
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data": ChartRow[];
-        /**
-          * The name of the date column in the table of the data. Without it, the text `date` of the language of the page: "Date" in English.
-         */
-        "dateLabel"?: string;
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable": boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The name of the series of remaining work. Without it, the text `remaining` of the language of the page: "Remaining" in English.
-         */
-        "remainingLabel"?: string;
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary": string;
-        /**
-          * The work that remains at the start. The default is the first value.
-         */
-        "total"?: number;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
-    }
-    /**
-     * A chart that shows the work completed each day against the total scope and the ideal line. `data` is
-     * [{ date: '2026-10-05', done, scope }], one row for every calendar day from the start to the end. `done` is left out
-     * (or `null`) for days that have not happened. `scope` is the total work on that date; a date with no `scope` keeps the
-     * scope of the date before it.
-     * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-     */
-    interface CfBurnUpChart {
-        /**
-          * Notes to place on the chart, each at a data point.
-          * @default []
-         */
-        "annotations": DateNote[];
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data": ChartRow[];
-        /**
-          * The name of the date column in the table of the data. Without it, the text `date` of the language of the page: "Date" in English.
-         */
-        "dateLabel"?: string;
-        /**
-          * The name of the completed series. Without it, the text `completed` of the language of the page: "Completed" in English.
-         */
-        "doneLabel"?: string;
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable": boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary": string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
-    }
-    /**
      * A button starts an action. With `href` it renders a link that looks like a button. With `show="icon"` only its icon
      * shows, and its label is the accessible name and the text of a tooltip. With `toggle` it keeps an on and off state in
      * `pressed`. With `copyValue` or `copyFrom` it copies text to the clipboard and shows whether that worked.
@@ -5924,6 +5789,7 @@ export namespace Components {
      * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
      * [{ date: '2026-10-01', values: { [key]: number } }], in date order. A series takes the categorical color of its
      * position in `series`, or of its `slot` (1 to 8) when it has one, so a series keeps its color when others are removed.
+     * A series with `plan: true` is a plan, a target or a forecast: its line is dashed, in a neutral color, with no label at its end.
      * `references` is [{ value, label, variant }] and draws a reference line for each; `reference` is one of them. `annotations`
      * is [{ date, series, text }] and labels the point of a series at a date. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
      * With more than 4 series, or with `layout` set to `multiples`, each series gets a small chart of its own, with its name as a heading, and all of them share one scale.
@@ -11438,14 +11304,6 @@ export interface CfBubbleChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfBubbleChartElement;
 }
-export interface CfBurnDownChartCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfBurnDownChartElement;
-}
-export interface CfBurnUpChartCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfBurnUpChartElement;
-}
 export interface CfButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfButtonElement;
@@ -12178,61 +12036,6 @@ declare global {
     var HTMLCfBubbleChartElement: {
         prototype: HTMLCfBubbleChartElement;
         new (): HTMLCfBubbleChartElement;
-    };
-    interface HTMLCfBurnDownChartElementEventMap {
-        "cf-point-focus": {
-    index: number;
-    date: string | undefined;
-    values: Record<string, number | null | undefined>;
-  };
-    }
-    /**
-     * A chart that shows the work remaining each day of a sprint or project against the ideal line. `data` is
-     * [{ date: '2026-10-05', remaining }], one row for every calendar day from the start to the end, with `remaining` left
-     * out (or `null`) for days that have not happened. `total` is the work at the start, and defaults to the first value.
-     * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-     */
-    interface HTMLCfBurnDownChartElement extends Components.CfBurnDownChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfBurnDownChartElementEventMap>(type: K, listener: (this: HTMLCfBurnDownChartElement, ev: CfBurnDownChartCustomEvent<HTMLCfBurnDownChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfBurnDownChartElementEventMap>(type: K, listener: (this: HTMLCfBurnDownChartElement, ev: CfBurnDownChartCustomEvent<HTMLCfBurnDownChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfBurnDownChartElement: {
-        prototype: HTMLCfBurnDownChartElement;
-        new (): HTMLCfBurnDownChartElement;
-    };
-    interface HTMLCfBurnUpChartElementEventMap {
-        "cf-point-focus": {
-    index: number;
-    date: string | undefined;
-    values: Record<string, number | null | undefined>;
-  };
-    }
-    /**
-     * A chart that shows the work completed each day against the total scope and the ideal line. `data` is
-     * [{ date: '2026-10-05', done, scope }], one row for every calendar day from the start to the end. `done` is left out
-     * (or `null`) for days that have not happened. `scope` is the total work on that date; a date with no `scope` keeps the
-     * scope of the date before it.
-     * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-     */
-    interface HTMLCfBurnUpChartElement extends Components.CfBurnUpChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfBurnUpChartElementEventMap>(type: K, listener: (this: HTMLCfBurnUpChartElement, ev: CfBurnUpChartCustomEvent<HTMLCfBurnUpChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfBurnUpChartElementEventMap>(type: K, listener: (this: HTMLCfBurnUpChartElement, ev: CfBurnUpChartCustomEvent<HTMLCfBurnUpChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfBurnUpChartElement: {
-        prototype: HTMLCfBurnUpChartElement;
-        new (): HTMLCfBurnUpChartElement;
     };
     interface HTMLCfButtonElementEventMap {
         "cf-toggle": { pressed: boolean };
@@ -13953,6 +13756,7 @@ declare global {
      * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
      * [{ date: '2026-10-01', values: { [key]: number } }], in date order. A series takes the categorical color of its
      * position in `series`, or of its `slot` (1 to 8) when it has one, so a series keeps its color when others are removed.
+     * A series with `plan: true` is a plan, a target or a forecast: its line is dashed, in a neutral color, with no label at its end.
      * `references` is [{ value, label, variant }] and draws a reference line for each; `reference` is one of them. `annotations`
      * is [{ date, series, text }] and labels the point of a series at a date. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
      * With more than 4 series, or with `layout` set to `multiples`, each series gets a small chart of its own, with its name as a heading, and all of them share one scale.
@@ -15911,8 +15715,6 @@ declare global {
         "cf-breadcrumb": HTMLCfBreadcrumbElement;
         "cf-breadcrumb-item": HTMLCfBreadcrumbItemElement;
         "cf-bubble-chart": HTMLCfBubbleChartElement;
-        "cf-burn-down-chart": HTMLCfBurnDownChartElement;
-        "cf-burn-up-chart": HTMLCfBurnUpChartElement;
         "cf-button": HTMLCfButtonElement;
         "cf-button-group": HTMLCfButtonGroupElement;
         "cf-calendar": HTMLCfCalendarElement;
@@ -17089,149 +16891,6 @@ declare namespace LocalJSX {
           * The name of the vertical axis. Without it, the text `yAxis` of the language of the page: "Y" in English.
          */
         "yLabel"?: string;
-    }
-    /**
-     * A chart that shows the work remaining each day of a sprint or project against the ideal line. `data` is
-     * [{ date: '2026-10-05', remaining }], one row for every calendar day from the start to the end, with `remaining` left
-     * out (or `null`) for days that have not happened. `total` is the work at the start, and defaults to the first value.
-     * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-     */
-    interface CfBurnDownChart {
-        /**
-          * Notes to place on the chart, each at a data point.
-          * @default []
-         */
-        "annotations"?: DateNote[];
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data"?: ChartRow[];
-        /**
-          * The name of the date column in the table of the data. Without it, the text `date` of the language of the page: "Date" in English.
-         */
-        "dateLabel"?: string;
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable"?: boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-         */
-        "onCf-point-focus"?: (event: CfBurnDownChartCustomEvent<{
-    index: number;
-    date: string | undefined;
-    values: Record<string, number | null | undefined>;
-  }>) => void;
-        /**
-          * The name of the series of remaining work. Without it, the text `remaining` of the language of the page: "Remaining" in English.
-         */
-        "remainingLabel"?: string;
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary"?: string;
-        /**
-          * The work that remains at the start. The default is the first value.
-         */
-        "total"?: number;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
-    }
-    /**
-     * A chart that shows the work completed each day against the total scope and the ideal line. `data` is
-     * [{ date: '2026-10-05', done, scope }], one row for every calendar day from the start to the end. `done` is left out
-     * (or `null`) for days that have not happened. `scope` is the total work on that date; a date with no `scope` keeps the
-     * scope of the date before it.
-     * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-     */
-    interface CfBurnUpChart {
-        /**
-          * Notes to place on the chart, each at a data point.
-          * @default []
-         */
-        "annotations"?: DateNote[];
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data"?: ChartRow[];
-        /**
-          * The name of the date column in the table of the data. Without it, the text `date` of the language of the page: "Date" in English.
-         */
-        "dateLabel"?: string;
-        /**
-          * The name of the completed series. Without it, the text `completed` of the language of the page: "Completed" in English.
-         */
-        "doneLabel"?: string;
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable"?: boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-         */
-        "onCf-point-focus"?: (event: CfBurnUpChartCustomEvent<{
-    index: number;
-    date: string | undefined;
-    values: Record<string, number | null | undefined>;
-  }>) => void;
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary"?: string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
     }
     /**
      * A button starts an action. With `href` it renders a link that looks like a button. With `show="icon"` only its icon
@@ -22003,6 +21662,7 @@ declare namespace LocalJSX {
      * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
      * [{ date: '2026-10-01', values: { [key]: number } }], in date order. A series takes the categorical color of its
      * position in `series`, or of its `slot` (1 to 8) when it has one, so a series keeps its color when others are removed.
+     * A series with `plan: true` is a plan, a target or a forecast: its line is dashed, in a neutral color, with no label at its end.
      * `references` is [{ value, label, variant }] and draws a reference line for each; `reference` is one of them. `annotations`
      * is [{ date, series, text }] and labels the point of a series at a date. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
      * With more than 4 series, or with `layout` set to `multiples`, each series gets a small chart of its own, with its name as a heading, and all of them share one scale.
@@ -27799,29 +27459,6 @@ declare namespace LocalJSX {
         "sizeFormat": NumberFormat;
         "sizeUnit": string;
     }
-    interface CfBurnDownChartAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "summary": string;
-        "format": NumberFormat;
-        "unit": string;
-        "size": Size;
-        "hideTable": boolean;
-        "dateLabel": string;
-        "total": number;
-        "remainingLabel": string;
-    }
-    interface CfBurnUpChartAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "summary": string;
-        "format": NumberFormat;
-        "unit": string;
-        "size": Size;
-        "hideTable": boolean;
-        "dateLabel": string;
-        "doneLabel": string;
-    }
     interface CfButtonAttributes {
         "variant": ButtonVariant;
         "size": Size;
@@ -29757,8 +29394,6 @@ declare namespace LocalJSX {
         "cf-breadcrumb": Omit<CfBreadcrumb, keyof CfBreadcrumbAttributes> & { [K in keyof CfBreadcrumb & keyof CfBreadcrumbAttributes]?: CfBreadcrumb[K] } & { [K in keyof CfBreadcrumb & keyof CfBreadcrumbAttributes as `attr:${K}`]?: CfBreadcrumbAttributes[K] } & { [K in keyof CfBreadcrumb & keyof CfBreadcrumbAttributes as `prop:${K}`]?: CfBreadcrumb[K] };
         "cf-breadcrumb-item": Omit<CfBreadcrumbItem, keyof CfBreadcrumbItemAttributes> & { [K in keyof CfBreadcrumbItem & keyof CfBreadcrumbItemAttributes]?: CfBreadcrumbItem[K] } & { [K in keyof CfBreadcrumbItem & keyof CfBreadcrumbItemAttributes as `attr:${K}`]?: CfBreadcrumbItemAttributes[K] } & { [K in keyof CfBreadcrumbItem & keyof CfBreadcrumbItemAttributes as `prop:${K}`]?: CfBreadcrumbItem[K] };
         "cf-bubble-chart": Omit<CfBubbleChart, keyof CfBubbleChartAttributes> & { [K in keyof CfBubbleChart & keyof CfBubbleChartAttributes]?: CfBubbleChart[K] } & { [K in keyof CfBubbleChart & keyof CfBubbleChartAttributes as `attr:${K}`]?: CfBubbleChartAttributes[K] } & { [K in keyof CfBubbleChart & keyof CfBubbleChartAttributes as `prop:${K}`]?: CfBubbleChart[K] };
-        "cf-burn-down-chart": Omit<CfBurnDownChart, keyof CfBurnDownChartAttributes> & { [K in keyof CfBurnDownChart & keyof CfBurnDownChartAttributes]?: CfBurnDownChart[K] } & { [K in keyof CfBurnDownChart & keyof CfBurnDownChartAttributes as `attr:${K}`]?: CfBurnDownChartAttributes[K] } & { [K in keyof CfBurnDownChart & keyof CfBurnDownChartAttributes as `prop:${K}`]?: CfBurnDownChart[K] };
-        "cf-burn-up-chart": Omit<CfBurnUpChart, keyof CfBurnUpChartAttributes> & { [K in keyof CfBurnUpChart & keyof CfBurnUpChartAttributes]?: CfBurnUpChart[K] } & { [K in keyof CfBurnUpChart & keyof CfBurnUpChartAttributes as `attr:${K}`]?: CfBurnUpChartAttributes[K] } & { [K in keyof CfBurnUpChart & keyof CfBurnUpChartAttributes as `prop:${K}`]?: CfBurnUpChart[K] };
         "cf-button": Omit<CfButton, keyof CfButtonAttributes> & { [K in keyof CfButton & keyof CfButtonAttributes]?: CfButton[K] } & { [K in keyof CfButton & keyof CfButtonAttributes as `attr:${K}`]?: CfButtonAttributes[K] } & { [K in keyof CfButton & keyof CfButtonAttributes as `prop:${K}`]?: CfButton[K] };
         "cf-button-group": Omit<CfButtonGroup, keyof CfButtonGroupAttributes> & { [K in keyof CfButtonGroup & keyof CfButtonGroupAttributes]?: CfButtonGroup[K] } & { [K in keyof CfButtonGroup & keyof CfButtonGroupAttributes as `attr:${K}`]?: CfButtonGroupAttributes[K] } & { [K in keyof CfButtonGroup & keyof CfButtonGroupAttributes as `prop:${K}`]?: CfButtonGroup[K] };
         "cf-calendar": Omit<CfCalendar, keyof CfCalendarAttributes> & { [K in keyof CfCalendar & keyof CfCalendarAttributes]?: CfCalendar[K] } & { [K in keyof CfCalendar & keyof CfCalendarAttributes as `attr:${K}`]?: CfCalendarAttributes[K] } & { [K in keyof CfCalendar & keyof CfCalendarAttributes as `prop:${K}`]?: CfCalendar[K] };
@@ -30136,21 +29771,6 @@ declare module "@stencil/core" {
              * @fires cf-point-focus - When a bubble becomes the active reading, by pointer or keyboard. detail: { index, id, label, group, x, y, size }.
              */
             "cf-bubble-chart": LocalJSX.IntrinsicElements["cf-bubble-chart"] & JSXBase.HTMLAttributes<HTMLCfBubbleChartElement>;
-            /**
-             * A chart that shows the work remaining each day of a sprint or project against the ideal line. `data` is
-             * [{ date: '2026-10-05', remaining }], one row for every calendar day from the start to the end, with `remaining` left
-             * out (or `null`) for days that have not happened. `total` is the work at the start, and defaults to the first value.
-             * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-             */
-            "cf-burn-down-chart": LocalJSX.IntrinsicElements["cf-burn-down-chart"] & JSXBase.HTMLAttributes<HTMLCfBurnDownChartElement>;
-            /**
-             * A chart that shows the work completed each day against the total scope and the ideal line. `data` is
-             * [{ date: '2026-10-05', done, scope }], one row for every calendar day from the start to the end. `done` is left out
-             * (or `null`) for days that have not happened. `scope` is the total work on that date; a date with no `scope` keeps the
-             * scope of the date before it.
-             * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
-             */
-            "cf-burn-up-chart": LocalJSX.IntrinsicElements["cf-burn-up-chart"] & JSXBase.HTMLAttributes<HTMLCfBurnUpChartElement>;
             /**
              * A button starts an action. With `href` it renders a link that looks like a button. With `show="icon"` only its icon
              * shows, and its label is the accessible name and the text of a tooltip. With `toggle` it keeps an on and off state in
@@ -30879,6 +30499,7 @@ declare module "@stencil/core" {
              * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
              * [{ date: '2026-10-01', values: { [key]: number } }], in date order. A series takes the categorical color of its
              * position in `series`, or of its `slot` (1 to 8) when it has one, so a series keeps its color when others are removed.
+             * A series with `plan: true` is a plan, a target or a forecast: its line is dashed, in a neutral color, with no label at its end.
              * `references` is [{ value, label, variant }] and draws a reference line for each; `reference` is one of them. `annotations`
              * is [{ date, series, text }] and labels the point of a series at a date. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
              * With more than 4 series, or with `layout` set to `multiples`, each series gets a small chart of its own, with its name as a heading, and all of them share one scale.

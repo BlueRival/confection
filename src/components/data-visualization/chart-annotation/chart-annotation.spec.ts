@@ -11,8 +11,6 @@ import { press } from '../../../../spec-support/user.ts';
 import '../area-chart/area-chart.tsx';
 import '../bar-chart/bar-chart.tsx';
 import '../bubble-chart/bubble-chart.tsx';
-import '../burn-down-chart/burn-down-chart.tsx';
-import '../burn-up-chart/burn-up-chart.tsx';
 import '../candlestick-chart/candlestick-chart.tsx';
 import '../combo-chart/combo-chart.tsx';
 import '../line-chart/line-chart.tsx';

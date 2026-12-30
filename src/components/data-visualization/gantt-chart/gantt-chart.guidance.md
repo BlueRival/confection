@@ -8,7 +8,7 @@
 
 - A plan of initiatives by quarter with no task detail: use `roadmap-chart`.
 - A short list of dated events: use `timeline-slide` or an ordered list.
-- Work remaining over time: use `burn-down-chart`.
+- Work remaining over time: use `line-chart` with a plan series.
 - More than 40 tasks: show one gantt chart for each phase.
 
 ## Content rules
