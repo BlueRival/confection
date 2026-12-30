@@ -324,12 +324,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-cell-grid"
     }
   }
-}`,...h.parameters?.docs?.source}}}})))()}var se=t({Sample1:()=>y,Sample2:()=>b,Sample3:()=>x,__namedExportsOrder:()=>ce,default:()=>v}),v,y,b,x,ce;function le(){return(le=e((()=>{n(),v={render:r,id:`components-layout-primitives-cluster`,title:`Components/Layout primitives/Cluster`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A cluster places its children in a row that wraps onto more lines when it runs out of width.
-
-\`.cf-cluster\``}},confection:{title:`Cluster`,guidance:`## When to use
+}`,...h.parameters?.docs?.source}}}})))()}var se=t({Sample1:()=>y,Sample2:()=>b,Sample3:()=>x,__namedExportsOrder:()=>ce,default:()=>v}),v,y,b,x,ce;function le(){return(le=e((()=>{n(),v={render:r,id:`components-layout-primitives-cluster`,title:`Components/Layout primitives/Cluster`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A cluster places its children in a row that wraps onto more lines when it runs out of width.\n\n`.cf-cluster` `.cf-stack`"}},confection:{title:`Cluster`,guidance:`## When to use
 
 - Lay out a group of badges, tags, or buttons.
 - Place a title and an action at opposite ends of a row.
+- Place a title with a line of text under it beside an action: the title and the text are a [\`stack\`](?path=/docs/components-layout-primitives-stack--docs), which takes the width the action leaves.
 
 ## When not to use
 
@@ -357,9 +356,12 @@ None.
   <cf-card variant="subtle">Pipelines</cf-card>
   <cf-card variant="subtle">Secrets</cf-card>
   <cf-card variant="subtle">Name service</cf-card>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},b={name:`Two items spread apart`,args:{innerHTML:`<div class="cf-cluster cf-cluster--between">
-  <cf-card variant="subtle">Virtual machines</cf-card>
-  <cf-card variant="subtle">Data warehouse</cf-card>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},b={name:`A title with its text, and an action at the other end`,args:{innerHTML:`<div class="cf-cluster cf-cluster--between">
+  <div class="cf-stack cf-stack--tight">
+    <strong>Archive this project</strong><span class="cf-caption-text">The
+    project becomes read only. You can restore it within 90 days.</span>
+  </div>
+  <cf-button variant="secondary">Archive project</cf-button>
 </div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},x={name:`Three items at the end, tight`,args:{innerHTML:`<div class="cf-cluster cf-cluster--tight cf-cluster--end">
   <cf-card variant="subtle">Virtual machines</cf-card>
   <cf-card variant="subtle">Data warehouse</cf-card>
@@ -378,9 +380,9 @@ None.
     }
   }
 }`,...y.parameters?.docs?.source}}},b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{
-  "name": "Two items spread apart",
+  "name": "A title with its text, and an action at the other end",
   "args": {
-    "innerHTML": "<div class=\\"cf-cluster cf-cluster--between\\">\\n  <cf-card variant=\\"subtle\\">Virtual machines</cf-card>\\n  <cf-card variant=\\"subtle\\">Data warehouse</cf-card>\\n</div>"
+    "innerHTML": "<div class=\\"cf-cluster cf-cluster--between\\">\\n  <div class=\\"cf-stack cf-stack--tight\\">\\n    <strong>Archive this project</strong><span class=\\"cf-caption-text\\">The\\n    project becomes read only. You can restore it within 90 days.</span>\\n  </div>\\n  <cf-button variant=\\"secondary\\">Archive project</cf-button>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -564,12 +566,13 @@ None.
       "tag": "cf-form-layout"
     }
   }
-}`,...D.parameters?.docs?.source}}}})))()}var it=t({Sample1:()=>j,Sample2:()=>M,Sample3:()=>N,__namedExportsOrder:()=>P,default:()=>A}),A,j,M,N,P;function F(){return(F=e((()=>{n(),A={render:r,id:`components-layout-primitives-grid`,title:`Components/Layout primitives/Grid`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A grid places its children in equal columns, and reduces the number of columns as its container narrows.
+}`,...D.parameters?.docs?.source}}}})))()}var it=t({Sample1:()=>j,Sample2:()=>M,Sample3:()=>N,__namedExportsOrder:()=>P,default:()=>A}),A,j,M,N,P;function F(){return(F=e((()=>{n(),A={render:r,id:`components-layout-primitives-grid`,title:`Components/Layout primitives/Grid`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A grid places its children in equal columns, or in a main column with a side column, and reduces the number of columns as its container narrows.
 
 \`.cf-grid\``}},confection:{title:`Grid`,guidance:`## When to use
 
 - Lay out cards, stat blocks, or figures of equal importance in columns.
 - Place 2 related panels side by side on wider screens.
+- Put a side column beside the main content of a page, such as a list of the sections or a panel of facts: \`cf-grid--side-start\` or \`cf-grid--side-end\`. The side column takes a third, or a quarter with \`cf-grid--side-narrow\`, and lies under or above the main column in a narrow container.
 
 ## When not to use
 
@@ -583,7 +586,7 @@ None.
 ## Accessibility
 
 - 1.3.2 Meaningful sequence: cells fill rows in source order. The grid never reorders cells.
-- 1.4.10 Reflow: the grid is 1 column at the narrow range.
+- 1.4.10 Reflow: the grid is 1 column at the narrow range. A side column follows the order of the page: put it first in the page when a reader needs it first.
 - ARIA pattern: none. The grid is a layout. Use [\`table\`](?path=/docs/components-data-display-table--docs) for data in rows and columns.
 
 ## Related items
@@ -609,46 +612,49 @@ None.
       <p>Cell 6</p>
     </div>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},M={name:`Two columns, loose gap`,args:{innerHTML:`<div class="cf-container cf-container--flush">
-  <div class="cf-grid cf-grid--cols-2 cf-grid--loose">
-    <div class="cf-card cf-card--subtle">
-      <p>Cell 1</p>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},M={name:`A main column with a side column at the end, loose gap; the main column holds two columns`,args:{innerHTML:`<div class="cf-container cf-container--flush">
+  <div class="cf-grid cf-grid--side-end cf-grid--loose">
+    <div class="cf-grid cf-grid--cols-2">
+      <div class="cf-card cf-card--subtle">
+        <p>Cell 1</p>
+      </div>
+      <div class="cf-card cf-card--subtle">
+        <p>Cell 2</p>
+      </div>
+      <div class="cf-card cf-card--subtle">
+        <p>Cell 3</p>
+      </div>
+      <div class="cf-card cf-card--subtle">
+        <p>Cell 4</p>
+      </div>
     </div>
     <div class="cf-card cf-card--subtle">
-      <p>Cell 2</p>
-    </div>
-    <div class="cf-card cf-card--subtle">
-      <p>Cell 3</p>
-    </div>
-    <div class="cf-card cf-card--subtle">
-      <p>Cell 4</p>
+      <p>Side column</p>
     </div>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},N={name:`Four columns, tight gap`,args:{innerHTML:`<div class="cf-container cf-container--flush">
-  <div class="cf-grid cf-grid--cols-4 cf-grid--tight">
-    <div class="cf-card cf-card--subtle">
-      <p>Cell 1</p>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},N={name:`A narrow side column at the start, and four columns with a tight gap`,args:{innerHTML:`<div class="cf-container cf-container--flush">
+  <div class="cf-stack">
+    <div class="cf-grid cf-grid--side-start cf-grid--side-narrow">
+      <div class="cf-card cf-card--subtle">
+        <p>Side column</p>
+      </div>
+      <div class="cf-card cf-card--subtle">
+        <p>Main column</p>
+      </div>
     </div>
-    <div class="cf-card cf-card--subtle">
-      <p>Cell 2</p>
-    </div>
-    <div class="cf-card cf-card--subtle">
-      <p>Cell 3</p>
-    </div>
-    <div class="cf-card cf-card--subtle">
-      <p>Cell 4</p>
-    </div>
-    <div class="cf-card cf-card--subtle">
-      <p>Cell 5</p>
-    </div>
-    <div class="cf-card cf-card--subtle">
-      <p>Cell 6</p>
-    </div>
-    <div class="cf-card cf-card--subtle">
-      <p>Cell 7</p>
-    </div>
-    <div class="cf-card cf-card--subtle">
-      <p>Cell 8</p>
+    <div class="cf-grid cf-grid--cols-4 cf-grid--tight">
+      <div class="cf-card cf-card--subtle">
+        <p>Cell 1</p>
+      </div>
+      <div class="cf-card cf-card--subtle">
+        <p>Cell 2</p>
+      </div>
+      <div class="cf-card cf-card--subtle">
+        <p>Cell 3</p>
+      </div>
+      <div class="cf-card cf-card--subtle">
+        <p>Cell 4</p>
+      </div>
     </div>
   </div>
 </div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},P=[`Sample1`,`Sample2`,`Sample3`],j.parameters={...j.parameters,docs:{...j.parameters?.docs,source:{originalSource:`{
@@ -665,9 +671,9 @@ None.
     }
   }
 }`,...j.parameters?.docs?.source}}},M.parameters={...M.parameters,docs:{...M.parameters?.docs,source:{originalSource:`{
-  "name": "Two columns, loose gap",
+  "name": "A main column with a side column at the end, loose gap; the main column holds two columns",
   "args": {
-    "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-grid cf-grid--cols-2 cf-grid--loose\\">\\n    <div class=\\"cf-card cf-card--subtle\\">\\n      <p>Cell 1</p>\\n    </div>\\n    <div class=\\"cf-card cf-card--subtle\\">\\n      <p>Cell 2</p>\\n    </div>\\n    <div class=\\"cf-card cf-card--subtle\\">\\n      <p>Cell 3</p>\\n    </div>\\n    <div class=\\"cf-card cf-card--subtle\\">\\n      <p>Cell 4</p>\\n    </div>\\n  </div>\\n</div>"
+    "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-grid cf-grid--side-end cf-grid--loose\\">\\n    <div class=\\"cf-grid cf-grid--cols-2\\">\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Cell 1</p>\\n      </div>\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Cell 2</p>\\n      </div>\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Cell 3</p>\\n      </div>\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Cell 4</p>\\n      </div>\\n    </div>\\n    <div class=\\"cf-card cf-card--subtle\\">\\n      <p>Side column</p>\\n    </div>\\n  </div>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -678,9 +684,9 @@ None.
     }
   }
 }`,...M.parameters?.docs?.source}}},N.parameters={...N.parameters,docs:{...N.parameters?.docs,source:{originalSource:`{
-  "name": "Four columns, tight gap",
+  "name": "A narrow side column at the start, and four columns with a tight gap",
   "args": {
-    "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-grid cf-grid--cols-4 cf-grid--tight\\">\\n    <div class=\\"cf-card cf-card--subtle\\">\\n      <p>Cell 1</p>\\n    </div>\\n    <div class=\\"cf-card cf-card--subtle\\">\\n      <p>Cell 2</p>\\n    </div>\\n    <div class=\\"cf-card cf-card--subtle\\">\\n      <p>Cell 3</p>\\n    </div>\\n    <div class=\\"cf-card cf-card--subtle\\">\\n      <p>Cell 4</p>\\n    </div>\\n    <div class=\\"cf-card cf-card--subtle\\">\\n      <p>Cell 5</p>\\n    </div>\\n    <div class=\\"cf-card cf-card--subtle\\">\\n      <p>Cell 6</p>\\n    </div>\\n    <div class=\\"cf-card cf-card--subtle\\">\\n      <p>Cell 7</p>\\n    </div>\\n    <div class=\\"cf-card cf-card--subtle\\">\\n      <p>Cell 8</p>\\n    </div>\\n  </div>\\n</div>"
+    "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-stack\\">\\n    <div class=\\"cf-grid cf-grid--side-start cf-grid--side-narrow\\">\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Side column</p>\\n      </div>\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Main column</p>\\n      </div>\\n    </div>\\n    <div class=\\"cf-grid cf-grid--cols-4 cf-grid--tight\\">\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Cell 1</p>\\n      </div>\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Cell 2</p>\\n      </div>\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Cell 3</p>\\n      </div>\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Cell 4</p>\\n      </div>\\n    </div>\\n  </div>\\n</div>"
   },
   "parameters": {
     "controls": {

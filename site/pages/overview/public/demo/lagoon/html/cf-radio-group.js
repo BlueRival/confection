@@ -1,2 +1,2 @@
-import{C as o,d as s}from"./p-DgcAWKTb.js";const t=o;const c=s;export{t as CfRadioGroup,c as defineCustomElement};
+import{C as o,d as s}from"./p-BoHajpR6.js";const p=o;const t=s;export{p as CfRadioGroup,t as defineCustomElement};
 //# sourceMappingURL=cf-radio-group.js.map

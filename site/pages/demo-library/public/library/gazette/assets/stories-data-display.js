@@ -144,7 +144,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - People compare many fields across items, or sort and filter by several columns: use [\`data-table\`](?path=/docs/components-data-display-data-table--docs).
 - 1 to 3 cards: place [\`card\`](?path=/docs/components-cards-card--docs) elements in a [\`grid\`](?path=/docs/components-layout-primitives-grid--docs).
-- The items are steps in a process: use [\`stepper\`](?path=/docs/components-navigation-stepper--docs) or [\`task-list\`](?path=/docs/components-data-display-task-list--docs).
+- The items are steps in a process: use [\`stepper\`](?path=/docs/components-navigation-stepper--docs), or a [\`table\`](?path=/docs/components-data-display-table--docs) of the tasks with a status on each row.
 - The list is longer than 24 items and needs paging: use [\`data-table\`](?path=/docs/components-data-display-data-table--docs) with [\`pagination\`](?path=/docs/components-navigation-pagination--docs).
 
 ## Content rules
@@ -1203,7 +1203,7 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
       "tag": "cf-details"
     }
   }
-}`,...D.parameters?.docs?.source}}}})))()}var ln=t({Sample1:()=>O,Sample2:()=>k,Sample3:()=>A,__namedExportsOrder:()=>dn,default:()=>un}),un,O,k,A,dn;function er(){return(er=e((()=>{n(),un={render:r,id:`components-data-display-drill-down`,title:`Components/Data display/Drill-down: cf-drill-down`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},eyebrow:{control:`text`,name:`eyebrow`,description:`A short line above the heading that names the category.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},filter:{control:`text`,name:`filter`,description:`The value of the chosen filter.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},filterLabel:{control:`text`,name:`filterLabel`,description:'The label of the filter. Without it, the text `filter` of the language of the page: "Filter" in English.',table:{category:`Settings`,type:{summary:`string`}}},filters:{control:`object`,name:`filters`,description:`The choices of the filter, each with a value and a label.`,table:{category:`Settings`,type:{summary:`DrillFilter[]`,detail:`export interface DrillFilter {
+}`,...D.parameters?.docs?.source}}}})))()}var ln=t({Sample1:()=>dn,Sample2:()=>O,Sample3:()=>k,__namedExportsOrder:()=>er,default:()=>un}),un,dn,O,k,er;function tr(){return(tr=e((()=>{n(),un={render:r,id:`components-data-display-drill-down`,title:`Components/Data display/Drill-down: cf-drill-down`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},eyebrow:{control:`text`,name:`eyebrow`,description:`A short line above the heading that names the category.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},filter:{control:`text`,name:`filter`,description:`The value of the chosen filter.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},filterLabel:{control:`text`,name:`filterLabel`,description:'The label of the filter. Without it, the text `filter` of the language of the page: "Filter" in English.',table:{category:`Settings`,type:{summary:`string`}}},filters:{control:`object`,name:`filters`,description:`The choices of the filter, each with a value and a label.`,table:{category:`Settings`,type:{summary:`DrillFilter[]`,detail:`export interface DrillFilter {
   readonly value: string;
   readonly label: string;
   readonly text?: string;
@@ -1250,7 +1250,7 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
 - [\`date-range-picker\`](?path=/docs/components-inputs-date-range-picker--docs): the period that every level carries.
 - [\`filter-bar\`](?path=/docs/components-inputs-filter-bar--docs): the filters that every level carries.
 - [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs), [\`metric-strip\`](?path=/docs/components-data-display-metric-strip--docs), [\`data-table\`](?path=/docs/components-data-display-data-table--docs): the sources.
-- [\`link\`](?path=/docs/components-actions-link--docs): the link style.`,components:{"cf-drill-down":{attributes:{eyebrow:`eyebrow`,filter:`filter`,filterLabel:`filter-label`,fixedFilter:`fixed-filter`,heading:`heading`,headingLevel:`heading-level`,level:`level`,period:`period`},defaults:{eyebrow:``,filter:``,filters:[],fixedFilter:!1,heading:``,headingLevel:1,level:``,period:``,trail:[]}}},events:[`cf-drill-back`,`cf-drill-open`,`cf-filter-change`]}}},O={name:`From teams to services: select a name`,args:{eyebrow:`Spend`,filter:``,filters:[],fixedFilter:!1,heading:``,headingLevel:1,level:``,period:`November 2026`,trail:[],innerHTML:`<div data-level="teams" data-title="Spend by team">
+- [\`link\`](?path=/docs/components-actions-link--docs): the link style.`,components:{"cf-drill-down":{attributes:{eyebrow:`eyebrow`,filter:`filter`,filterLabel:`filter-label`,fixedFilter:`fixed-filter`,heading:`heading`,headingLevel:`heading-level`,level:`level`,period:`period`},defaults:{eyebrow:``,filter:``,filters:[],fixedFilter:!1,heading:``,headingLevel:1,level:``,period:``,trail:[]}}},events:[`cf-drill-back`,`cf-drill-open`,`cf-filter-change`]}}},dn={name:`From teams to services: select a name`,args:{eyebrow:`Spend`,filter:``,filters:[],fixedFilter:!1,heading:``,headingLevel:1,level:``,period:`November 2026`,trail:[],innerHTML:`<div data-level="teams" data-title="Spend by team">
   <cf-stat-block label="Records team" value="$14,400" href="#records"></cf-stat-block>
   <cf-stat-block label="Data team" value="$8,340" href="#data"></cf-stat-block>
   <cf-stat-block label="Finance team" value="$2,115" href="#finance"></cf-stat-block>
@@ -1274,7 +1274,7 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
 <div data-level="reports" data-title="Reports">
   <cf-stat-block label="Compute" value="$1,300"></cf-stat-block>
   <cf-stat-block label="Storage" value="$620"></cf-stat-block>
-</div>`},parameters:{confection:{tag:`cf-drill-down`}}},k={name:`With a filter that every level keeps`,args:{eyebrow:``,filter:`all`,filters:[{value:`all`,label:`All environments`,text:`all environments`},{value:`production`,label:`Production`,text:`production alone`}],fixedFilter:!1,heading:``,headingLevel:2,level:``,period:`November 2026`,trail:[],filterLabel:`Environment`,innerHTML:`<div data-level="projects" data-title="Spend by project" data-filter="all">
+</div>`},parameters:{confection:{tag:`cf-drill-down`}}},O={name:`With a filter that every level keeps`,args:{eyebrow:``,filter:`all`,filters:[{value:`all`,label:`All environments`,text:`all environments`},{value:`production`,label:`Production`,text:`production alone`}],fixedFilter:!1,heading:``,headingLevel:2,level:``,period:`November 2026`,trail:[],filterLabel:`Environment`,innerHTML:`<div data-level="projects" data-title="Spend by project" data-filter="all">
   <cf-stat-block label="Storefront" value="$12,480" href="#storefront"></cf-stat-block>
   <cf-stat-block label="Reports" value="$1,920" href="#reports"></cf-stat-block>
 </div>
@@ -1303,7 +1303,7 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
 <div data-level="reports" data-title="Reports" data-filter="production">
   <cf-stat-block label="Compute" value="$760"></cf-stat-block>
   <cf-stat-block label="Storage" value="$340"></cf-stat-block>
-</div>`},parameters:{confection:{tag:`cf-drill-down`}}},A={name:`Opened two levels deep, with a filter that is stated and not changed`,args:{eyebrow:``,filter:`all`,filters:[{value:`all`,label:`All environments`,text:`all environments`},{value:`production`,label:`Production`,text:`production alone`}],fixedFilter:!0,heading:`Storefront`,headingLevel:1,level:`storefront`,period:`November 2026`,trail:[{id:`teams`,title:`Spend by team`,filter:`all`},{id:`records`,title:`Records team`,filter:`all`}],innerHTML:`<div data-level="teams" data-title="Spend by team">
+</div>`},parameters:{confection:{tag:`cf-drill-down`}}},k={name:`Opened two levels deep, with a filter that is stated and not changed`,args:{eyebrow:``,filter:`all`,filters:[{value:`all`,label:`All environments`,text:`all environments`},{value:`production`,label:`Production`,text:`production alone`}],fixedFilter:!0,heading:`Storefront`,headingLevel:1,level:`storefront`,period:`November 2026`,trail:[{id:`teams`,title:`Spend by team`,filter:`all`},{id:`records`,title:`Records team`,filter:`all`}],innerHTML:`<div data-level="teams" data-title="Spend by team">
   <cf-stat-block label="Records team" value="$14,400" href="#records"></cf-stat-block>
   <cf-stat-block label="Data team" value="$8,340" href="#data"></cf-stat-block>
   <cf-stat-block label="Finance team" value="$2,115" href="#finance"></cf-stat-block>
@@ -1327,7 +1327,7 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
 <div data-level="reports" data-title="Reports">
   <cf-stat-block label="Compute" value="$1,300"></cf-stat-block>
   <cf-stat-block label="Storage" value="$620"></cf-stat-block>
-</div>`},parameters:{confection:{tag:`cf-drill-down`}}},dn=[`Sample1`,`Sample2`,`Sample3`],O.parameters={...O.parameters,docs:{...O.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{confection:{tag:`cf-drill-down`}}},er=[`Sample1`,`Sample2`,`Sample3`],dn.parameters={...dn.parameters,docs:{...dn.parameters?.docs,source:{originalSource:`{
   "name": "From teams to services: select a name",
   "args": {
     "eyebrow": "Spend",
@@ -1346,7 +1346,7 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
       "tag": "cf-drill-down"
     }
   }
-}`,...O.parameters?.docs?.source}}},k.parameters={...k.parameters,docs:{...k.parameters?.docs,source:{originalSource:`{
+}`,...dn.parameters?.docs?.source}}},O.parameters={...O.parameters,docs:{...O.parameters?.docs,source:{originalSource:`{
   "name": "With a filter that every level keeps",
   "args": {
     "eyebrow": "",
@@ -1377,7 +1377,7 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
       "tag": "cf-drill-down"
     }
   }
-}`,...k.parameters?.docs?.source}}},A.parameters={...A.parameters,docs:{...A.parameters?.docs,source:{originalSource:`{
+}`,...O.parameters?.docs?.source}}},k.parameters={...k.parameters,docs:{...k.parameters?.docs,source:{originalSource:`{
   "name": "Opened two levels deep, with a filter that is stated and not changed",
   "args": {
     "eyebrow": "",
@@ -1418,7 +1418,7 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
       "tag": "cf-drill-down"
     }
   }
-}`,...A.parameters?.docs?.source}}}})))()}var tr=t({Sample1:()=>j,Sample2:()=>M,Sample3:()=>rr,__namedExportsOrder:()=>ir,default:()=>nr}),nr,j,M,rr,ir;function ar(){return(ar=e((()=>{n(),nr={render:r,id:`components-data-display-legend`,title:`Components/Data display/Legend: cf-legend cf-legend-item`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},framed:{control:`boolean`,name:`framed`,description:`Draws a frame and a surface around the legend, such as for a legend that lies on a diagram.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},heading:{control:`text`,name:`heading`,description:`A heading above the entries, such as "Legend".`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},hidden:{control:`object`,name:`hidden`,description:"The keys of the entries that are switched off, in a legend that is `interactive`.",table:{category:`Settings`,type:{summary:`string[]`},defaultValue:{summary:`[]`}}},interactive:{control:`boolean`,name:`interactive`,description:`Makes each entry a button that switches its series off and on.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},items:{control:`object`,name:`items`,description:`The entries to show, as a list.`,table:{category:`Settings`,type:{summary:`LegendItem[]`,detail:`export interface LegendItem {
+}`,...k.parameters?.docs?.source}}}})))()}var nr=t({Sample1:()=>A,Sample2:()=>j,Sample3:()=>M,__namedExportsOrder:()=>ir,default:()=>rr}),rr,A,j,M,ir;function ar(){return(ar=e((()=>{n(),rr={render:r,id:`components-data-display-legend`,title:`Components/Data display/Legend: cf-legend cf-legend-item`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},framed:{control:`boolean`,name:`framed`,description:`Draws a frame and a surface around the legend, such as for a legend that lies on a diagram.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},heading:{control:`text`,name:`heading`,description:`A heading above the entries, such as "Legend".`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},hidden:{control:`object`,name:`hidden`,description:"The keys of the entries that are switched off, in a legend that is `interactive`.",table:{category:`Settings`,type:{summary:`string[]`},defaultValue:{summary:`[]`}}},interactive:{control:`boolean`,name:`interactive`,description:`Makes each entry a button that switches its series off and on.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},items:{control:`object`,name:`items`,description:`The entries to show, as a list.`,table:{category:`Settings`,type:{summary:`LegendItem[]`,detail:`export interface LegendItem {
   readonly label: string;
   /** The name of the entry in \`hidden\` and in the event. Without it, the label. */
   readonly key?: string;
@@ -1478,7 +1478,7 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
 ## Related items
 
 - [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs), [\`metric-strip\`](?path=/docs/components-data-display-metric-strip--docs): figures shown beside a chart.
-- [\`status\`](?path=/docs/components-status-status--docs), [\`badge\`](?path=/docs/components-status-badge--docs): status words, which a legend does not state.`,components:{"cf-legend":{attributes:{framed:`framed`,heading:`heading`,interactive:`interactive`,label:`label`,layout:`layout`,minVisible:`min-visible`,shape:`shape`,showValues:`show-values`},defaults:{framed:!1,heading:``,hidden:[],interactive:!1,items:[],layout:`horizontal`,minVisible:1,shape:`square`,showValues:!1}},"cf-legend-item":{attributes:{arrows:`arrows`,border:`border`,color:`color`,emphasis:`emphasis`,icon:`icon`,label:`label`,line:`line`,section:`section`,shape:`shape`,state:`state`,symbol:`symbol`,value:`value`},defaults:{arrows:`end`,border:`solid`,color:``,emphasis:`none`,label:``,line:`solid`,section:``,state:`open`,symbol:`color`,value:``}}},events:[`cf-series-toggle`]}}},j={name:`The legend of a chart`,args:{framed:!1,heading:``,hidden:[],interactive:!1,items:[{key:`compute`,label:`Compute`,value:`$7,900`},{key:`storage`,label:`Storage`,value:`$3,100`},{key:`network`,label:`Network`,value:`$1,480`},{key:`support`,label:`Support`,value:`$640`}],layout:`horizontal`,minVisible:1,shape:`square`,showValues:!1,label:`Spend by service`,innerHTML:``},parameters:{confection:{tag:`cf-legend`}}},M={name:`Entries to press, one switched off, with values and shapes`,args:{framed:!1,heading:``,hidden:[`forecast`],interactive:!0,items:[{key:`actual`,label:`Actual`,value:`$13,120`,shape:`line`},{key:`forecast`,label:`Forecast`,value:`$14,000`,shape:`diamond`},{key:`alerts`,label:`Alerts`,value:`3`,shape:`triangle`},{key:`critical`,label:`Critical findings`,value:`1`,slot:`severity-critical`,shape:`dot`},{key:`budget`,label:`Budget`,value:`$15,000`,tone:`neutral`,shape:`line`}],layout:`horizontal`,minVisible:1,shape:`square`,showValues:!0,label:`Measures`,innerHTML:``},parameters:{confection:{tag:`cf-legend`}}},rr={name:`The legend of a diagram, in sections`,args:{framed:!0,heading:`Legend`,hidden:[],interactive:!1,items:[],layout:`columns`,minVisible:1,shape:`square`,showValues:!1,label:`Legend of the diagram`,innerHTML:`<cf-legend-item label="Service" section="Shapes" symbol="node"></cf-legend-item>
+- [\`status\`](?path=/docs/components-status-status--docs), [\`badge\`](?path=/docs/components-status-badge--docs): status words, which a legend does not state.`,components:{"cf-legend":{attributes:{framed:`framed`,heading:`heading`,interactive:`interactive`,label:`label`,layout:`layout`,minVisible:`min-visible`,shape:`shape`,showValues:`show-values`},defaults:{framed:!1,heading:``,hidden:[],interactive:!1,items:[],layout:`horizontal`,minVisible:1,shape:`square`,showValues:!1}},"cf-legend-item":{attributes:{arrows:`arrows`,border:`border`,color:`color`,emphasis:`emphasis`,icon:`icon`,label:`label`,line:`line`,section:`section`,shape:`shape`,state:`state`,symbol:`symbol`,value:`value`},defaults:{arrows:`end`,border:`solid`,color:``,emphasis:`none`,label:``,line:`solid`,section:``,state:`open`,symbol:`color`,value:``}}},events:[`cf-series-toggle`]}}},A={name:`The legend of a chart`,args:{framed:!1,heading:``,hidden:[],interactive:!1,items:[{key:`compute`,label:`Compute`,value:`$7,900`},{key:`storage`,label:`Storage`,value:`$3,100`},{key:`network`,label:`Network`,value:`$1,480`},{key:`support`,label:`Support`,value:`$640`}],layout:`horizontal`,minVisible:1,shape:`square`,showValues:!1,label:`Spend by service`,innerHTML:``},parameters:{confection:{tag:`cf-legend`}}},j={name:`Entries to press, one switched off, with values and shapes`,args:{framed:!1,heading:``,hidden:[`forecast`],interactive:!0,items:[{key:`actual`,label:`Actual`,value:`$13,120`,shape:`line`},{key:`forecast`,label:`Forecast`,value:`$14,000`,shape:`diamond`},{key:`alerts`,label:`Alerts`,value:`3`,shape:`triangle`},{key:`critical`,label:`Critical findings`,value:`1`,slot:`severity-critical`,shape:`dot`},{key:`budget`,label:`Budget`,value:`$15,000`,tone:`neutral`,shape:`line`}],layout:`horizontal`,minVisible:1,shape:`square`,showValues:!0,label:`Measures`,innerHTML:``},parameters:{confection:{tag:`cf-legend`}}},M={name:`The legend of a diagram, in sections`,args:{framed:!0,heading:`Legend`,hidden:[],interactive:!1,items:[],layout:`columns`,minVisible:1,shape:`square`,showValues:!1,label:`Legend of the diagram`,innerHTML:`<cf-legend-item label="Service" section="Shapes" symbol="node"></cf-legend-item>
 <cf-legend-item label="Person" section="Shapes" symbol="node" icon="person"></cf-legend-item>
 <cf-legend-item
   label="Data store"
@@ -1525,7 +1525,7 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
   icon="warning"
   color="severity-high"
 ></cf-legend-item>
-<cf-legend-item label="Checked" section="Marks" icon="check" color="1"></cf-legend-item>`},parameters:{confection:{tag:`cf-legend`}}},ir=[`Sample1`,`Sample2`,`Sample3`],j.parameters={...j.parameters,docs:{...j.parameters?.docs,source:{originalSource:`{
+<cf-legend-item label="Checked" section="Marks" icon="check" color="1"></cf-legend-item>`},parameters:{confection:{tag:`cf-legend`}}},ir=[`Sample1`,`Sample2`,`Sample3`],A.parameters={...A.parameters,docs:{...A.parameters?.docs,source:{originalSource:`{
   "name": "The legend of a chart",
   "args": {
     "framed": false,
@@ -1566,7 +1566,7 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
       "tag": "cf-legend"
     }
   }
-}`,...j.parameters?.docs?.source}}},M.parameters={...M.parameters,docs:{...M.parameters?.docs,source:{originalSource:`{
+}`,...A.parameters?.docs?.source}}},j.parameters={...j.parameters,docs:{...j.parameters?.docs,source:{originalSource:`{
   "name": "Entries to press, one switched off, with values and shapes",
   "args": {
     "framed": false,
@@ -1621,7 +1621,7 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
       "tag": "cf-legend"
     }
   }
-}`,...M.parameters?.docs?.source}}},rr.parameters={...rr.parameters,docs:{...rr.parameters?.docs,source:{originalSource:`{
+}`,...j.parameters?.docs?.source}}},M.parameters={...M.parameters,docs:{...M.parameters?.docs,source:{originalSource:`{
   "name": "The legend of a diagram, in sections",
   "args": {
     "framed": true,
@@ -1641,7 +1641,7 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
       "tag": "cf-legend"
     }
   }
-}`,...rr.parameters?.docs?.source}}}})))()}var or=t({Sample1:()=>N,Sample2:()=>P,Sample3:()=>F,__namedExportsOrder:()=>cr,default:()=>sr}),sr,N,P,F,cr;function lr(){return(lr=e((()=>{n(),sr={render:r,id:`components-data-display-marker`,title:`Components/Data display/Marker`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A marker is a disc, a square, or a letter in one participant's color that shows whose a place is.
+}`,...M.parameters?.docs?.source}}}})))()}var or=t({Sample1:()=>N,Sample2:()=>P,Sample3:()=>F,__namedExportsOrder:()=>cr,default:()=>sr}),sr,N,P,F,cr;function lr(){return(lr=e((()=>{n(),sr={render:r,id:`components-data-display-marker`,title:`Components/Data display/Marker`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A marker is a disc, a square, or a letter in one participant's color that shows whose a place is.
 
 \`.cf-marker\``}},confection:{title:`Marker`,guidance:'## When to use\n\n- Build a component of your own that shows who holds a place, such as the owner of a slot or a place on a floor plan. The marker gives the shapes, the states and the colors. The application adds its own motion and behavior.\n- Name a participant inline in a legend or a sentence, with the `inline` variant.\n- Mark a place in a [`cell-grid`](?path=/docs/components-layout-primitives-cell-grid--docs).\n\n## When not to use\n\n- A series in a chart legend: use [`legend`](?path=/docs/components-data-display-legend--docs).\n- A count or a status on an item: use [`badge`](?path=/docs/components-status-badge--docs) or [`status`](?path=/docs/components-status-status--docs).\n- A person\'s picture or initials: use [`avatar`](?path=/docs/components-media-avatar--docs).\n- A short label that names a category: use [`tag`](?path=/docs/components-status-tag--docs).\n\n## Content rules\n\n1. A `glyph` marker holds one letter or symbol.\n2. A marker that is the only carrier of a fact has an accessible name that states the fact, such as "Reserved by Acme Retail".\n3. A legend line names the participant in text next to the marker.\n\n## Accessibility\n\n- 1.4.1 Use of color: color never carries the meaning alone. A marker that is the only carrier of a fact has `role="img"` and an `aria-label`. A marker inside a named cell has `aria-hidden="true"`, and the cell\'s name states the fact. A legend names each participant in text.\n- 1.4.11 Non-text contrast: the categorical colors meet 3:1 on the page background in both modes. An application that sets its own color checks this.\n- 4.1.2 Name, role, value: `aria-current` marks the current marker.\n- 2.3.3 Animation from interactions: `entering` has no motion under `prefers-reduced-motion: reduce`.\n- ARIA pattern: none. A marker used as an image has `role="img"`.\n\n## Related items\n\n- [`cell-grid`](?path=/docs/components-layout-primitives-cell-grid--docs): the grid of cells that a marker is placed in.\n- [`legend`](?path=/docs/components-data-display-legend--docs): a chart legend, with swatches for chart series.\n- [`badge`](?path=/docs/components-status-badge--docs): a count or a status on an item.',components:{},events:[]}}},N={name:`Discs for four participants`,args:{innerHTML:`<div class="cf-grid cf-grid--cols-2">
   <cf-cell-grid rows="1" columns="4">
@@ -2488,192 +2488,7 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
       "tag": "cf-table"
     }
   }
-}`,...X.parameters?.docs?.source}}}})))()}var oa=t({Sample1:()=>Z,Sample2:()=>Q,Sample3:()=>$,__namedExportsOrder:()=>ca,default:()=>sa}),sa,Z,Q,$,ca;function la(){return(la=e((()=>{n(),sa={render:r,id:`components-data-display-task-list`,title:`Components/Data display/Task list: cf-task-list`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},headingLevel:{control:`number`,name:`headingLevel`,description:`The level of the headings, from 1 to 6, that fits the outline of the page.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`2`}}},sections:{control:`object`,name:`sections`,description:`The numbered sections, each with a heading and its tasks.`,table:{category:`Settings`,type:{summary:`TaskSection[]`,detail:`export interface TaskSection {
-  readonly heading: string;
-  readonly tasks?: readonly TaskItem[];
-}`},defaultValue:{summary:`[]`}}},submitHeading:{control:`text`,name:`submitHeading`,description:`The heading of the submit section.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},submitLabel:{control:`text`,name:`submitLabel`,description:`The text of the submit button. The submit section is drawn only when this is set.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-task-list event cf-task-open":{name:`cf-task-open`,description:`The user selected a task link. detail: { id }. The page shows the task.`,control:!1,table:{category:`Events`,type:{summary:`{ id: string; }`}}},"cf-task-list event cf-task-submit":{name:`cf-task-submit`,description:`The user selected the submit button, which is enabled when every task is complete.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-task-list method focusTask":{name:`focusTask`,description:`Moves focus to the link of a task, for a page that returns to the list from the task.`,control:!1,table:{category:`Methods`,type:{summary:`focusTask(id: string) => Promise<void>`}}}},parameters:{docs:{description:{component:"A task list shows the tasks of one piece of work in numbered sections, with a status for each task, a count of the completed tasks, and a submit section that opens when every task is complete. A task that waits on other tasks is shown as Cannot start yet, with no link, until those tasks are completed. `sections` is \\[{ heading, tasks: \\[{ id, name, hint, status, needs, needsText }] }]. `status` is `Not started`, `In progress`, or `Completed`. `needs` lists the ids of the tasks that must be completed first, and `needsText` is the hint to show while they are not. The section headings and the submit heading are headings at `heading-level`.\n\n`<cf-task-list>`"}},confection:{title:`Task list`,guidance:`## When to use
-
-- The work has 5 or more tasks that the user can do in any order, over more than one visit, such as onboarding an account workload to service.
-- Some tasks depend on others, and the user needs to see which tasks wait.
-- Different people may complete different tasks before one person submits.
-
-## When not to use
-
-- The tasks must be done in a fixed order and each has 1 or 2 fields: use [\`multi-step-form\`](?path=/docs/components-page-multi-step-form--docs).
-- The user fills 1 short form: use [\`form-page\`](?path=/docs/components-page-form-page--docs).
-- The user tracks a request that someone else is reviewing: use [\`approval-flow\`](?path=/docs/components-page-approval-flow--docs).
-- There are fewer than 5 tasks: use a single page with [\`form-field\`](?path=/docs/components-inputs-form-field--docs) groups.
-
-## Content rules
-
-1. Section headings name the topic: "Account and workload", "Access", "Network and security", "Budget".
-2. Task names start with a verb and name the object: "Add user groups", "Complete the data classification form".
-3. Status words are exactly: Not started, In progress, Completed, Cannot start yet.
-4. A Cannot start yet hint names the blocking task: "Add user groups first."
-5. The progress sentence uses digits: "You have completed 2 of 8 tasks."
-6. The submit text says how many tasks remain, in digits.
-7. A task title on the task page matches the task name on the list exactly.
-8. A task name is unique on the page, so a link has one meaning.
-
-## Accessibility
-
-- 1.3.1 Info and relationships: each section is a heading followed by a list. The status is text inside the list item. The headings are real headings. The \`heading-level\` attribute (1 to 6, default 2) sets their level.
-- 2.4.4 Link purpose: the link text is the task name. The row also reads the status, because the status follows the link in the same list item.
-- 1.4.1 Use of color: every status is a word. Cannot start yet has no link and a hint.
-- 2.5.8 Target size: the link covers the whole row, 44 CSS pixels tall at least.
-- 4.1.3 Status messages: the progress sentence is inside a polite status region.
-- 2.4.3 Focus order: Tab visits the task links in section order, and focus returns to the opened task link.
-- ARIA pattern: None.
-
-## Related items
-
-- [\`multi-step-form\`](?path=/docs/components-page-multi-step-form--docs): the layout for a fixed order.
-- [\`approval-flow\`](?path=/docs/components-page-approval-flow--docs): the layout after the user submits.
-- [\`status\`](?path=/docs/components-status-status--docs): the status words.
-- [\`breadcrumb\`](?path=/docs/components-navigation-breadcrumb--docs), [\`page-header-block\`](?path=/docs/components-page-page-header-block--docs): page navigation.
-- [\`button\`](?path=/docs/components-actions-button--docs): the submit action.`,components:{"cf-task-list":{attributes:{headingLevel:`heading-level`,submitHeading:`submit-heading`,submitLabel:`submit-label`},defaults:{headingLevel:2,sections:[],submitHeading:``,submitLabel:``}}},events:[`cf-task-open`,`cf-task-submit`]}}},Z={name:`Some tasks waiting on others`,args:{headingLevel:2,sections:[{heading:`Prepare the request`,tasks:[{id:`owner`,name:`Name the project owner`,status:`Completed`},{id:`cost`,name:`Add the cost center`,hint:`Ask the Finance team if you do not know it.`,status:`In progress`}]},{heading:`Set up the project`,tasks:[{id:`network`,name:`Choose the network`,status:`Not started`},{id:`access`,name:`Add team access`,status:`Not started`,needs:[`owner`,`cost`],needsText:`Complete the owner and the cost center first.`}]}],submitHeading:``,submitLabel:``,innerHTML:``},parameters:{confection:{tag:`cf-task-list`}}},Q={name:`All complete, with a submit section`,args:{headingLevel:2,sections:[{heading:`Prepare the request`,tasks:[{id:`owner`,name:`Name the project owner`,status:`Completed`},{id:`cost`,name:`Add the cost center`,status:`Completed`}]},{heading:`Set up the project`,tasks:[{id:`network`,name:`Choose the network`,status:`Completed`}]}],submitHeading:`Send the request`,submitLabel:`Submit request`,innerHTML:``},parameters:{confection:{tag:`cf-task-list`}}},$={name:`Not complete, with a submit section`,args:{headingLevel:3,sections:[{heading:`Prepare the request`,tasks:[{id:`owner`,name:`Name the project owner`,status:`Completed`},{id:`cost`,name:`Add the cost center`,hint:`Ask the Finance team if you do not know it.`,status:`In progress`}]},{heading:`Set up the project`,tasks:[{id:`network`,name:`Choose the network`,status:`Not started`},{id:`access`,name:`Add team access`,status:`Not started`,needs:[`owner`,`cost`],needsText:`Complete the owner and the cost center first.`}]}],submitHeading:`Send the request`,submitLabel:`Submit request`,innerHTML:``},parameters:{confection:{tag:`cf-task-list`}}},ca=[`Sample1`,`Sample2`,`Sample3`],Z.parameters={...Z.parameters,docs:{...Z.parameters?.docs,source:{originalSource:`{
-  "name": "Some tasks waiting on others",
-  "args": {
-    "headingLevel": 2,
-    "sections": [
-      {
-        "heading": "Prepare the request",
-        "tasks": [
-          {
-            "id": "owner",
-            "name": "Name the project owner",
-            "status": "Completed"
-          },
-          {
-            "id": "cost",
-            "name": "Add the cost center",
-            "hint": "Ask the Finance team if you do not know it.",
-            "status": "In progress"
-          }
-        ]
-      },
-      {
-        "heading": "Set up the project",
-        "tasks": [
-          {
-            "id": "network",
-            "name": "Choose the network",
-            "status": "Not started"
-          },
-          {
-            "id": "access",
-            "name": "Add team access",
-            "status": "Not started",
-            "needs": [
-              "owner",
-              "cost"
-            ],
-            "needsText": "Complete the owner and the cost center first."
-          }
-        ]
-      }
-    ],
-    "submitHeading": "",
-    "submitLabel": "",
-    "innerHTML": ""
-  },
-  "parameters": {
-    "confection": {
-      "tag": "cf-task-list"
-    }
-  }
-}`,...Z.parameters?.docs?.source}}},Q.parameters={...Q.parameters,docs:{...Q.parameters?.docs,source:{originalSource:`{
-  "name": "All complete, with a submit section",
-  "args": {
-    "headingLevel": 2,
-    "sections": [
-      {
-        "heading": "Prepare the request",
-        "tasks": [
-          {
-            "id": "owner",
-            "name": "Name the project owner",
-            "status": "Completed"
-          },
-          {
-            "id": "cost",
-            "name": "Add the cost center",
-            "status": "Completed"
-          }
-        ]
-      },
-      {
-        "heading": "Set up the project",
-        "tasks": [
-          {
-            "id": "network",
-            "name": "Choose the network",
-            "status": "Completed"
-          }
-        ]
-      }
-    ],
-    "submitHeading": "Send the request",
-    "submitLabel": "Submit request",
-    "innerHTML": ""
-  },
-  "parameters": {
-    "confection": {
-      "tag": "cf-task-list"
-    }
-  }
-}`,...Q.parameters?.docs?.source}}},$.parameters={...$.parameters,docs:{...$.parameters?.docs,source:{originalSource:`{
-  "name": "Not complete, with a submit section",
-  "args": {
-    "headingLevel": 3,
-    "sections": [
-      {
-        "heading": "Prepare the request",
-        "tasks": [
-          {
-            "id": "owner",
-            "name": "Name the project owner",
-            "status": "Completed"
-          },
-          {
-            "id": "cost",
-            "name": "Add the cost center",
-            "hint": "Ask the Finance team if you do not know it.",
-            "status": "In progress"
-          }
-        ]
-      },
-      {
-        "heading": "Set up the project",
-        "tasks": [
-          {
-            "id": "network",
-            "name": "Choose the network",
-            "status": "Not started"
-          },
-          {
-            "id": "access",
-            "name": "Add team access",
-            "status": "Not started",
-            "needs": [
-              "owner",
-              "cost"
-            ],
-            "needsText": "Complete the owner and the cost center first."
-          }
-        ]
-      }
-    ],
-    "submitHeading": "Send the request",
-    "submitLabel": "Submit request",
-    "innerHTML": ""
-  },
-  "parameters": {
-    "confection": {
-      "tag": "cf-task-list"
-    }
-  }
-}`,...$.parameters?.docs?.source}}}})))()}var ua=t({Sample1:()=>eo,Sample2:()=>to,Sample3:()=>no,__namedExportsOrder:()=>ro,default:()=>da}),da,eo,to,no,ro;function io(){return(io=e((()=>{n(),da={render:r,id:`components-data-display-timeline`,title:`Components/Data display/Timeline: cf-timeline cf-timeline-event`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},alternate:{control:`boolean`,name:`alternate`,description:`The events change sides, one after the other: before and after a vertical line, above and below a horizontal one.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},events:{control:`object`,name:`events`,description:`The events to show, as a list. Events with plain text detail, drawn before the events between the tags.`,table:{category:`Settings`,type:{summary:`TimelineEvent[]`,detail:`export interface TimelineEvent {
+}`,...X.parameters?.docs?.source}}}})))()}var oa=t({Sample1:()=>Z,Sample2:()=>Q,Sample3:()=>$,__namedExportsOrder:()=>ca,default:()=>sa}),sa,Z,Q,$,ca;function la(){return(la=e((()=>{n(),sa={render:r,id:`components-data-display-timeline`,title:`Components/Data display/Timeline: cf-timeline cf-timeline-event`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},alternate:{control:`boolean`,name:`alternate`,description:`The events change sides, one after the other: before and after a vertical line, above and below a horizontal one.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},events:{control:`object`,name:`events`,description:`The events to show, as a list. Events with plain text detail, drawn before the events between the tags.`,table:{category:`Settings`,type:{summary:`TimelineEvent[]`,detail:`export interface TimelineEvent {
   readonly heading: string;
   /** When it happened, as the text to show. */
   readonly time?: string;
@@ -2718,8 +2533,8 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
 
 - [\`process-list\`](?path=/docs/components-content-process-list--docs): the steps of a task, in order.
 - [\`stepper\`](?path=/docs/components-navigation-stepper--docs): where the reader is in a task.
-- [\`incident-communication\`](?path=/docs/components-status-incident-communication--docs): the updates about one outage.
-- [\`detail-panel\`](?path=/docs/components-page-detail-panel--docs): a panel that lists the history of one item.`,components:{"cf-timeline":{attributes:{alternate:`alternate`,headingLevel:`heading-level`,orientation:`orientation`},defaults:{alternate:!1,events:[],headingLevel:3,orientation:`vertical`}},"cf-timeline-event":{attributes:{datetime:`datetime`,heading:`heading`,status:`status`,time:`time`},defaults:{datetime:``,heading:``,status:`neutral`,time:``}}},events:[]}}},eo={name:`History of a request, newest first`,args:{alternate:!1,events:[],headingLevel:3,orientation:`vertical`,innerHTML:`<cf-timeline-event
+- [\`status\`](?path=/docs/components-status-status--docs): the state of one service or record.
+- [\`detail-panel\`](?path=/docs/components-page-detail-panel--docs): a panel that lists the history of one item.`,components:{"cf-timeline":{attributes:{alternate:`alternate`,headingLevel:`heading-level`,orientation:`orientation`},defaults:{alternate:!1,events:[],headingLevel:3,orientation:`vertical`}},"cf-timeline-event":{attributes:{datetime:`datetime`,heading:`heading`,status:`status`,time:`time`},defaults:{datetime:``,heading:``,status:`neutral`,time:``}}},events:[]}}},Z={name:`History of a request, newest first`,args:{alternate:!1,events:[],headingLevel:3,orientation:`vertical`,innerHTML:`<cf-timeline-event
   heading="Account opens"
   time="November 6, 2026"
   datetime="2026-11-06"
@@ -2745,7 +2560,7 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
   heading="Request sent"
   time="October 30, 2026"
   datetime="2026-10-30"
-></cf-timeline-event>`},parameters:{confection:{tag:`cf-timeline`}}},to={name:`One day of an outage, on changing sides, from a list of events`,args:{alternate:!0,events:[{time:`9:12 a.m.`,datetime:`2026-10-30T09:12`,heading:`Sign-in stopped working`,status:`error`,detail:`People who were already signed in were not affected.`},{time:`9:20 a.m.`,datetime:`2026-10-30T09:20`,heading:`Cause found`,status:`info`,detail:`A certificate had expired.`},{time:`9:41 a.m.`,datetime:`2026-10-30T09:41`,heading:`Sign-in works again`,status:`success`}],headingLevel:4,orientation:`vertical`,innerHTML:``},parameters:{confection:{tag:`cf-timeline`}}},no={name:`Horizontal: the text on one side, then on changing sides`,args:{innerHTML:`<div class="cf-stack cf-stack--loose">
+></cf-timeline-event>`},parameters:{confection:{tag:`cf-timeline`}}},Q={name:`One day of an outage, on changing sides, from a list of events`,args:{alternate:!0,events:[{time:`9:12 a.m.`,datetime:`2026-10-30T09:12`,heading:`Sign-in stopped working`,status:`error`,detail:`People who were already signed in were not affected.`},{time:`9:20 a.m.`,datetime:`2026-10-30T09:20`,heading:`Cause found`,status:`info`,detail:`A certificate had expired.`},{time:`9:41 a.m.`,datetime:`2026-10-30T09:41`,heading:`Sign-in works again`,status:`success`}],headingLevel:4,orientation:`vertical`,innerHTML:``},parameters:{confection:{tag:`cf-timeline`}}},$={name:`Horizontal: the text on one side, then on changing sides`,args:{innerHTML:`<div class="cf-stack cf-stack--loose">
   <cf-timeline orientation="horizontal">
     <cf-timeline-event
       heading="Plan approved"
@@ -2798,7 +2613,7 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
       status="upcoming"
     ></cf-timeline-event>
   </cf-timeline>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ro=[`Sample1`,`Sample2`,`Sample3`],eo.parameters={...eo.parameters,docs:{...eo.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ca=[`Sample1`,`Sample2`,`Sample3`],Z.parameters={...Z.parameters,docs:{...Z.parameters?.docs,source:{originalSource:`{
   "name": "History of a request, newest first",
   "args": {
     "alternate": false,
@@ -2812,7 +2627,7 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
       "tag": "cf-timeline"
     }
   }
-}`,...eo.parameters?.docs?.source}}},to.parameters={...to.parameters,docs:{...to.parameters?.docs,source:{originalSource:`{
+}`,...Z.parameters?.docs?.source}}},Q.parameters={...Q.parameters,docs:{...Q.parameters?.docs,source:{originalSource:`{
   "name": "One day of an outage, on changing sides, from a list of events",
   "args": {
     "alternate": true,
@@ -2847,7 +2662,7 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
       "tag": "cf-timeline"
     }
   }
-}`,...to.parameters?.docs?.source}}},no.parameters={...no.parameters,docs:{...no.parameters?.docs,source:{originalSource:`{
+}`,...Q.parameters?.docs?.source}}},$.parameters={...$.parameters,docs:{...$.parameters?.docs,source:{originalSource:`{
   "name": "Horizontal: the text on one side, then on changing sides",
   "args": {
     "innerHTML": "<div class=\\"cf-stack cf-stack--loose\\">\\n  <cf-timeline orientation=\\"horizontal\\">\\n    <cf-timeline-event\\n      heading=\\"Plan approved\\"\\n      time=\\"January\\"\\n      datetime=\\"2026-01\\"\\n      status=\\"success\\"\\n    >\\n      The board agreed to the budget.\\n    </cf-timeline-event>\\n    <cf-timeline-event\\n      heading=\\"Building starts\\"\\n      time=\\"March\\"\\n      datetime=\\"2026-03\\"\\n    >\\n      Two crews work on the site.\\n    </cf-timeline-event>\\n    <cf-timeline-event heading=\\"Roof finished\\" time=\\"August\\" datetime=\\"2026-08\\">\\n      The work inside no longer waits for dry weather.\\n    </cf-timeline-event>\\n    <cf-timeline-event\\n      heading=\\"Doors open\\"\\n      time=\\"November\\"\\n      datetime=\\"2026-11\\"\\n      status=\\"upcoming\\"\\n    ></cf-timeline-event>\\n  </cf-timeline>\\n  <cf-timeline orientation=\\"horizontal\\" alternate>\\n    <cf-timeline-event\\n      heading=\\"Plan approved\\"\\n      time=\\"January\\"\\n      datetime=\\"2026-01\\"\\n      status=\\"success\\"\\n    >\\n      The board agreed to the budget.\\n    </cf-timeline-event>\\n    <cf-timeline-event\\n      heading=\\"Building starts\\"\\n      time=\\"March\\"\\n      datetime=\\"2026-03\\"\\n    >\\n      Two crews work on the site.\\n    </cf-timeline-event>\\n    <cf-timeline-event heading=\\"Roof finished\\" time=\\"August\\" datetime=\\"2026-08\\">\\n      The work inside no longer waits for dry weather.\\n    </cf-timeline-event>\\n    <cf-timeline-event\\n      heading=\\"Doors open\\"\\n      time=\\"November\\"\\n      datetime=\\"2026-11\\"\\n      status=\\"upcoming\\"\\n    ></cf-timeline-event>\\n  </cf-timeline>\\n</div>"
@@ -2860,7 +2675,7 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
       ]
     }
   }
-}`,...no.parameters?.docs?.source}}}})))()}var ao=t({Sample1:()=>so,Sample2:()=>co,Sample3:()=>lo,__namedExportsOrder:()=>uo,default:()=>oo}),oo,so,co,lo,uo;function es(){return(es=e((()=>{n(),oo={render:r,id:`components-data-display-tree-view`,title:`Components/Data display/Tree view: cf-tree-view`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},expanded:{control:`object`,name:`expanded`,description:`The ids of the branches that are open.`,table:{category:`Settings`,type:{summary:`string[]`}}},label:{control:`text`,name:`label`,description:'The accessible name of the tree. Without it, the text `hierarchy` of the language of the page: "Hierarchy" in English.',table:{category:`Settings`,type:{summary:`string`}}},nodes:{control:`object`,name:`nodes`,description:`The tree, as nodes with an id, a label, and children.`,table:{category:`Settings`,type:{summary:`TreeNode[]`,detail:`export interface TreeNode {
+}`,...$.parameters?.docs?.source}}}})))()}var ua=t({Sample1:()=>eo,Sample2:()=>to,Sample3:()=>no,__namedExportsOrder:()=>ro,default:()=>da}),da,eo,to,no,ro;function io(){return(io=e((()=>{n(),da={render:r,id:`components-data-display-tree-view`,title:`Components/Data display/Tree view: cf-tree-view`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},expanded:{control:`object`,name:`expanded`,description:`The ids of the branches that are open.`,table:{category:`Settings`,type:{summary:`string[]`}}},label:{control:`text`,name:`label`,description:'The accessible name of the tree. Without it, the text `hierarchy` of the language of the page: "Hierarchy" in English.',table:{category:`Settings`,type:{summary:`string`}}},nodes:{control:`object`,name:`nodes`,description:`The tree, as nodes with an id, a label, and children.`,table:{category:`Settings`,type:{summary:`TreeNode[]`,detail:`export interface TreeNode {
   readonly id: string;
   readonly label: string;
   /** Optional text beside the label, in your own words: a count, a size, a date or a state. */
@@ -2903,7 +2718,7 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
 - [\`side-navigation\`](?path=/docs/components-navigation-side-navigation--docs): nested site navigation.
 - [\`data-table\`](?path=/docs/components-data-display-data-table--docs): flat lists of records.
 - [\`accordion\`](?path=/docs/components-data-display-accordion--docs), [\`details\`](?path=/docs/components-data-display-details--docs): single show and hide.
-- [\`diagram-canvas\`](?path=/docs/components-canvases-diagram-canvas--docs): a hierarchy as a diagram.`,components:{"cf-tree-view":{attributes:{label:`label`,selected:`selected`},defaults:{selected:``}}},events:[`cf-select`,`cf-toggle`]}}},so={name:`Branches open, one selected`,args:{selected:`storefront-prod`,nodes:[{id:`org`,label:`Example organization`,icon:`folder-open`,children:[{id:`records`,label:`Records team`,detail:`2 projects`,icon:`folder-open`,children:[{id:`storefront-prod`,label:`storefront-prod`,icon:`document`},{id:`storefront-test`,label:`storefront-test`,icon:`document`}]},{id:`data`,label:`Data team`,detail:`1 project`,icon:`folder-open`,children:[{id:`analytics-prod`,label:`analytics-prod`,icon:`document`}]},{id:`finance`,label:`Finance team`,detail:`1 project`,icon:`folder-open`,children:[{id:`billing-export`,label:`billing-export`,icon:`document`}]}]}],expanded:[`org`,`records`,`data`],label:`Organization`,innerHTML:``},parameters:{confection:{tag:`cf-tree-view`}}},co={name:`Files with a size or a count`,args:{selected:``,nodes:[{id:`shared`,label:`Shared drive`,detail:`4.2 GB`,icon:`folder-open`,children:[{id:`contracts`,label:`Contracts`,detail:`12 files`,icon:`folder-open`,children:[{id:`lease`,label:`Office lease.pdf`,detail:`1.8 MB`,icon:`document`}]},{id:`photos`,label:`Photos`,detail:`640 files, archived`,icon:`folder-open`},{id:`notes`,label:`Notes.txt`,icon:`document`}]}],expanded:[`shared`,`contracts`],label:`Shared drive`,innerHTML:``},parameters:{confection:{tag:`cf-tree-view`}}},lo={name:`Labels alone`,args:{selected:`travel`,nodes:[{id:`guide`,label:`Handbook`,children:[{id:`start`,label:`First week`,children:[{id:`accounts`,label:`Accounts and access`}]},{id:`travel`,label:`Travel`},{id:`expenses`,label:`Expenses`}]}],expanded:[`guide`,`start`],label:`Handbook`,innerHTML:``},parameters:{confection:{tag:`cf-tree-view`}}},uo=[`Sample1`,`Sample2`,`Sample3`],so.parameters={...so.parameters,docs:{...so.parameters?.docs,source:{originalSource:`{
+- [\`diagram-canvas\`](?path=/docs/components-canvases-diagram-canvas--docs): a hierarchy as a diagram.`,components:{"cf-tree-view":{attributes:{label:`label`,selected:`selected`},defaults:{selected:``}}},events:[`cf-select`,`cf-toggle`]}}},eo={name:`Branches open, one selected`,args:{selected:`storefront-prod`,nodes:[{id:`org`,label:`Example organization`,icon:`folder-open`,children:[{id:`records`,label:`Records team`,detail:`2 projects`,icon:`folder-open`,children:[{id:`storefront-prod`,label:`storefront-prod`,icon:`document`},{id:`storefront-test`,label:`storefront-test`,icon:`document`}]},{id:`data`,label:`Data team`,detail:`1 project`,icon:`folder-open`,children:[{id:`analytics-prod`,label:`analytics-prod`,icon:`document`}]},{id:`finance`,label:`Finance team`,detail:`1 project`,icon:`folder-open`,children:[{id:`billing-export`,label:`billing-export`,icon:`document`}]}]}],expanded:[`org`,`records`,`data`],label:`Organization`,innerHTML:``},parameters:{confection:{tag:`cf-tree-view`}}},to={name:`Files with a size or a count`,args:{selected:``,nodes:[{id:`shared`,label:`Shared drive`,detail:`4.2 GB`,icon:`folder-open`,children:[{id:`contracts`,label:`Contracts`,detail:`12 files`,icon:`folder-open`,children:[{id:`lease`,label:`Office lease.pdf`,detail:`1.8 MB`,icon:`document`}]},{id:`photos`,label:`Photos`,detail:`640 files, archived`,icon:`folder-open`},{id:`notes`,label:`Notes.txt`,icon:`document`}]}],expanded:[`shared`,`contracts`],label:`Shared drive`,innerHTML:``},parameters:{confection:{tag:`cf-tree-view`}}},no={name:`Labels alone`,args:{selected:`travel`,nodes:[{id:`guide`,label:`Handbook`,children:[{id:`start`,label:`First week`,children:[{id:`accounts`,label:`Accounts and access`}]},{id:`travel`,label:`Travel`},{id:`expenses`,label:`Expenses`}]}],expanded:[`guide`,`start`],label:`Handbook`,innerHTML:``},parameters:{confection:{tag:`cf-tree-view`}}},ro=[`Sample1`,`Sample2`,`Sample3`],eo.parameters={...eo.parameters,docs:{...eo.parameters?.docs,source:{originalSource:`{
   "name": "Branches open, one selected",
   "args": {
     "selected": "storefront-prod",
@@ -2973,7 +2788,7 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
       "tag": "cf-tree-view"
     }
   }
-}`,...so.parameters?.docs?.source}}},co.parameters={...co.parameters,docs:{...co.parameters?.docs,source:{originalSource:`{
+}`,...eo.parameters?.docs?.source}}},to.parameters={...to.parameters,docs:{...to.parameters?.docs,source:{originalSource:`{
   "name": "Files with a size or a count",
   "args": {
     "selected": "",
@@ -3024,7 +2839,7 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
       "tag": "cf-tree-view"
     }
   }
-}`,...co.parameters?.docs?.source}}},lo.parameters={...lo.parameters,docs:{...lo.parameters?.docs,source:{originalSource:`{
+}`,...to.parameters?.docs?.source}}},no.parameters={...no.parameters,docs:{...no.parameters?.docs,source:{originalSource:`{
   "name": "Labels alone",
   "args": {
     "selected": "travel",
@@ -3066,4 +2881,4 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
       "tag": "cf-tree-view"
     }
   }
-}`,...lo.parameters?.docs?.source}}}})))()}export{ee as accordion_stories_exports,ie as card_collection_stories_exports,ce as chat_message_stories_exports,et as chat_stories_exports,it as column_chooser_stories_exports,ct as data_table_stories_exports,en as delta_indicator_stories_exports,an as details_stories_exports,ln as drill_down_stories_exports,re as init_accordion_stories,se as init_card_collection_stories,de as init_chat_message_stories,rt as init_chat_stories,st as init_column_chooser_stories,dt as init_data_table_stories,rn as init_delta_indicator_stories,cn as init_details_stories,er as init_drill_down_stories,ar as init_legend_stories,lr as init_marker_stories,ti as init_meter_bar_stories,ai as init_metric_strip_stories,li as init_ranked_bar_list_stories,ta as init_stat_block_stories,aa as init_table_stories,la as init_task_list_stories,io as init_timeline_stories,es as init_tree_view_stories,tr as legend_stories_exports,or as marker_stories_exports,ur as meter_bar_stories_exports,ni as metric_strip_stories_exports,oi as ranked_bar_list_stories_exports,ui as stat_block_stories_exports,na as table_stories_exports,oa as task_list_stories_exports,ua as timeline_stories_exports,ao as tree_view_stories_exports};
+}`,...no.parameters?.docs?.source}}}})))()}export{ee as accordion_stories_exports,ie as card_collection_stories_exports,ce as chat_message_stories_exports,et as chat_stories_exports,it as column_chooser_stories_exports,ct as data_table_stories_exports,en as delta_indicator_stories_exports,an as details_stories_exports,ln as drill_down_stories_exports,re as init_accordion_stories,se as init_card_collection_stories,de as init_chat_message_stories,rt as init_chat_stories,st as init_column_chooser_stories,dt as init_data_table_stories,rn as init_delta_indicator_stories,cn as init_details_stories,tr as init_drill_down_stories,ar as init_legend_stories,lr as init_marker_stories,ti as init_meter_bar_stories,ai as init_metric_strip_stories,li as init_ranked_bar_list_stories,ta as init_stat_block_stories,aa as init_table_stories,la as init_timeline_stories,io as init_tree_view_stories,nr as legend_stories_exports,or as marker_stories_exports,ur as meter_bar_stories_exports,ni as metric_strip_stories_exports,oi as ranked_bar_list_stories_exports,ui as stat_block_stories_exports,na as table_stories_exports,oa as timeline_stories_exports,ua as tree_view_stories_exports};
