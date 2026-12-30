@@ -7749,36 +7749,6 @@ export namespace Components {
         "variant": 'default' | 'on-brand';
     }
     /**
-     * A button that opens the browser print dialog. It does not print itself. The page needs a print stylesheet.
-     * @fires cf-print - When the button is pressed, before the print dialog opens. Cancelable.
-     */
-    interface CfPrintThisPage {
-        /**
-          * The icon of the button.
-          * @default 'printer'
-         */
-        "iconStart": IconName;
-        /**
-          * The text of the button. Without it, the text `printPage` of the language of the page: "Print this page" in English.
-         */
-        "label"?: string;
-        /**
-          * What the button shows: both, icon, or label. With `show="icon"` the text is the accessible name and the text of a tooltip.
-          * @default 'both'
-         */
-        "show": ButtonShow;
-        /**
-          * The height of the button.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * How much the button stands out.
-          * @default 'secondary'
-         */
-        "variant": ButtonVariant;
-    }
-    /**
      * A process list shows the steps of a procedure in order. Each step is a `cf-process-list-step` between the tags, with
      * its title as the `heading` attribute and its detail as the content. A list of steps with plain text detail can also
      * be set with the `steps` property. The `current` attribute marks one step as the current step.
@@ -11783,10 +11753,6 @@ export interface CfPopoverCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfPopoverElement;
 }
-export interface CfPrintThisPageCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfPrintThisPageElement;
-}
 export interface CfProportionBarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfProportionBarElement;
@@ -14753,27 +14719,6 @@ declare global {
         prototype: HTMLCfPrimaryNavigationElement;
         new (): HTMLCfPrimaryNavigationElement;
     };
-    interface HTMLCfPrintThisPageElementEventMap {
-        "cf-print": void;
-    }
-    /**
-     * A button that opens the browser print dialog. It does not print itself. The page needs a print stylesheet.
-     * @fires cf-print - When the button is pressed, before the print dialog opens. Cancelable.
-     */
-    interface HTMLCfPrintThisPageElement extends Components.CfPrintThisPage, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfPrintThisPageElementEventMap>(type: K, listener: (this: HTMLCfPrintThisPageElement, ev: CfPrintThisPageCustomEvent<HTMLCfPrintThisPageElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfPrintThisPageElementEventMap>(type: K, listener: (this: HTMLCfPrintThisPageElement, ev: CfPrintThisPageCustomEvent<HTMLCfPrintThisPageElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfPrintThisPageElement: {
-        prototype: HTMLCfPrintThisPageElement;
-        new (): HTMLCfPrintThisPageElement;
-    };
     /**
      * A process list shows the steps of a procedure in order. Each step is a `cf-process-list-step` between the tags, with
      * its title as the `heading` attribute and its detail as the content. A list of steps with plain text detail can also
@@ -16226,7 +16171,6 @@ declare global {
         "cf-popover": HTMLCfPopoverElement;
         "cf-previous-and-next-pager": HTMLCfPreviousAndNextPagerElement;
         "cf-primary-navigation": HTMLCfPrimaryNavigationElement;
-        "cf-print-this-page": HTMLCfPrintThisPageElement;
         "cf-process-list": HTMLCfProcessListElement;
         "cf-process-list-step": HTMLCfProcessListStepElement;
         "cf-progress-bar": HTMLCfProgressBarElement;
@@ -24070,40 +24014,6 @@ declare namespace LocalJSX {
         "variant"?: 'default' | 'on-brand';
     }
     /**
-     * A button that opens the browser print dialog. It does not print itself. The page needs a print stylesheet.
-     * @fires cf-print - When the button is pressed, before the print dialog opens. Cancelable.
-     */
-    interface CfPrintThisPage {
-        /**
-          * The icon of the button.
-          * @default 'printer'
-         */
-        "iconStart"?: IconName;
-        /**
-          * The text of the button. Without it, the text `printPage` of the language of the page: "Print this page" in English.
-         */
-        "label"?: string;
-        /**
-          * When the button is pressed, before the print dialog opens. Cancelable.
-         */
-        "onCf-print"?: (event: CfPrintThisPageCustomEvent<void>) => void;
-        /**
-          * What the button shows: both, icon, or label. With `show="icon"` the text is the accessible name and the text of a tooltip.
-          * @default 'both'
-         */
-        "show"?: ButtonShow;
-        /**
-          * The height of the button.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * How much the button stands out.
-          * @default 'secondary'
-         */
-        "variant"?: ButtonVariant;
-    }
-    /**
      * A process list shows the steps of a procedure in order. Each step is a `cf-process-list-step` between the tags, with
      * its title as the `heading` attribute and its detail as the content. A list of steps with plain text detail can also
      * be set with the `steps` property. The `current` attribute marks one step as the current step.
@@ -29339,13 +29249,6 @@ declare namespace LocalJSX {
         "overflow": 'wrap' | 'more';
         "moreLabel": string;
     }
-    interface CfPrintThisPageAttributes {
-        "show": ButtonShow;
-        "iconStart": IconName;
-        "label": string;
-        "variant": ButtonVariant;
-        "size": Size;
-    }
     interface CfProcessListAttributes {
         "compact": boolean;
         "current": number;
@@ -30228,7 +30131,6 @@ declare namespace LocalJSX {
         "cf-popover": Omit<CfPopover, keyof CfPopoverAttributes> & { [K in keyof CfPopover & keyof CfPopoverAttributes]?: CfPopover[K] } & { [K in keyof CfPopover & keyof CfPopoverAttributes as `attr:${K}`]?: CfPopoverAttributes[K] } & { [K in keyof CfPopover & keyof CfPopoverAttributes as `prop:${K}`]?: CfPopover[K] };
         "cf-previous-and-next-pager": Omit<CfPreviousAndNextPager, keyof CfPreviousAndNextPagerAttributes> & { [K in keyof CfPreviousAndNextPager & keyof CfPreviousAndNextPagerAttributes]?: CfPreviousAndNextPager[K] } & { [K in keyof CfPreviousAndNextPager & keyof CfPreviousAndNextPagerAttributes as `attr:${K}`]?: CfPreviousAndNextPagerAttributes[K] } & { [K in keyof CfPreviousAndNextPager & keyof CfPreviousAndNextPagerAttributes as `prop:${K}`]?: CfPreviousAndNextPager[K] };
         "cf-primary-navigation": Omit<CfPrimaryNavigation, keyof CfPrimaryNavigationAttributes> & { [K in keyof CfPrimaryNavigation & keyof CfPrimaryNavigationAttributes]?: CfPrimaryNavigation[K] } & { [K in keyof CfPrimaryNavigation & keyof CfPrimaryNavigationAttributes as `attr:${K}`]?: CfPrimaryNavigationAttributes[K] } & { [K in keyof CfPrimaryNavigation & keyof CfPrimaryNavigationAttributes as `prop:${K}`]?: CfPrimaryNavigation[K] };
-        "cf-print-this-page": Omit<CfPrintThisPage, keyof CfPrintThisPageAttributes> & { [K in keyof CfPrintThisPage & keyof CfPrintThisPageAttributes]?: CfPrintThisPage[K] } & { [K in keyof CfPrintThisPage & keyof CfPrintThisPageAttributes as `attr:${K}`]?: CfPrintThisPageAttributes[K] } & { [K in keyof CfPrintThisPage & keyof CfPrintThisPageAttributes as `prop:${K}`]?: CfPrintThisPage[K] };
         "cf-process-list": Omit<CfProcessList, keyof CfProcessListAttributes> & { [K in keyof CfProcessList & keyof CfProcessListAttributes]?: CfProcessList[K] } & { [K in keyof CfProcessList & keyof CfProcessListAttributes as `attr:${K}`]?: CfProcessListAttributes[K] } & { [K in keyof CfProcessList & keyof CfProcessListAttributes as `prop:${K}`]?: CfProcessList[K] };
         "cf-process-list-step": Omit<CfProcessListStep, keyof CfProcessListStepAttributes> & { [K in keyof CfProcessListStep & keyof CfProcessListStepAttributes]?: CfProcessListStep[K] } & { [K in keyof CfProcessListStep & keyof CfProcessListStepAttributes as `attr:${K}`]?: CfProcessListStepAttributes[K] } & { [K in keyof CfProcessListStep & keyof CfProcessListStepAttributes as `prop:${K}`]?: CfProcessListStep[K] };
         "cf-progress-bar": Omit<CfProgressBar, keyof CfProgressBarAttributes> & { [K in keyof CfProgressBar & keyof CfProgressBarAttributes]?: CfProgressBar[K] } & { [K in keyof CfProgressBar & keyof CfProgressBarAttributes as `attr:${K}`]?: CfProgressBarAttributes[K] } & { [K in keyof CfProgressBar & keyof CfProgressBarAttributes as `prop:${K}`]?: CfProgressBar[K] };
@@ -31503,11 +31405,6 @@ declare module "@stencil/core" {
              * that do not fit in the row move into a group of their own at its end.
              */
             "cf-primary-navigation": LocalJSX.IntrinsicElements["cf-primary-navigation"] & JSXBase.HTMLAttributes<HTMLCfPrimaryNavigationElement>;
-            /**
-             * A button that opens the browser print dialog. It does not print itself. The page needs a print stylesheet.
-             * @fires cf-print - When the button is pressed, before the print dialog opens. Cancelable.
-             */
-            "cf-print-this-page": LocalJSX.IntrinsicElements["cf-print-this-page"] & JSXBase.HTMLAttributes<HTMLCfPrintThisPageElement>;
             /**
              * A process list shows the steps of a procedure in order. Each step is a `cf-process-list-step` between the tags, with
              * its title as the `heading` attribute and its detail as the content. A list of steps with plain text detail can also

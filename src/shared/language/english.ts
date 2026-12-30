@@ -435,7 +435,6 @@ export const english = {
   previousMonth: 'Previous month',
   previousPage: 'Previous page',
   primary: 'Primary',
-  printPage: 'Print this page',
   privacy: 'Privacy',
   quality: 'Quality',
   sameNeeded: '{label}: enter the same as in {other}',

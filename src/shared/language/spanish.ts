@@ -435,7 +435,6 @@ export const spanish: Record<TextKey, Text> = {
   previousMonth: 'Mes anterior',
   previousPage: 'Página anterior',
   primary: 'Principal',
-  printPage: 'Imprimir esta página',
   privacy: 'Privacidad',
   quality: 'Calidad',
   sameNeeded: '{label}: escriba lo mismo que en {other}',

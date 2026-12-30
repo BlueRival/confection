@@ -436,7 +436,6 @@ export const chinese: Record<TextKey, Text> = {
   previousMonth: '上个月',
   previousPage: '上一页',
   primary: '主要',
-  printPage: '打印此页面',
   privacy: '隐私',
   quality: '画质',
   sameNeeded: '{label}：请输入与{other}相同的内容',

@@ -435,7 +435,6 @@ export const hindi: Record<TextKey, Text> = {
   previousMonth: 'पिछला महीना',
   previousPage: 'पिछला पेज',
   primary: 'मुख्य',
-  printPage: 'यह पेज प्रिंट करें',
   privacy: 'गोपनीयता',
   quality: 'गुणवत्ता',
   sameNeeded: '{label}: वही दर्ज करें जो {other} में है',

@@ -464,7 +464,6 @@ export const arabic: Record<TextKey, Text> = {
   previousMonth: 'الشهر السابق',
   previousPage: 'الصفحة السابقة',
   primary: 'الأساسي',
-  printPage: 'طباعة هذه الصفحة',
   privacy: 'الخصوصية',
   quality: 'الجودة',
   sameNeeded: '{label}: أدخل نفس ما في {other}',

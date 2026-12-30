@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (308)
+## Components and layouts (307)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -91,7 +91,6 @@ each spec file.
 | actions/combo-button                         | [elements/components/actions/combo-button.md](elements/components/actions/combo-button.md)                                                 |
 | actions/floating-button-group                | [elements/components/actions/floating-button-group.md](elements/components/actions/floating-button-group.md)                               |
 | actions/link                                 | [elements/components/actions/link.md](elements/components/actions/link.md)                                                                 |
-| actions/print-this-page                      | [elements/components/actions/print-this-page.md](elements/components/actions/print-this-page.md)                                           |
 | actions/toolbar                              | [elements/components/actions/toolbar.md](elements/components/actions/toolbar.md)                                                           |
 | callouts/callout                             | [elements/components/callouts/callout.md](elements/components/callouts/callout.md)                                                         |
 | callouts/recommendation-block                | [elements/components/callouts/recommendation-block.md](elements/components/callouts/recommendation-block.md)                               |
