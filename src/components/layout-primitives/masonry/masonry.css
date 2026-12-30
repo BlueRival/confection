@@ -2,10 +2,12 @@
 @layer cf.elements {
   .cf-masonry {
     --_column-width: 17.5rem;
+    --_row-height: 12.5rem;
+    --_gap: var(--cf-space-300);
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--_column-width)), 1fr));
     align-items: start;
-    gap: var(--cf-space-300);
+    gap: var(--_gap);
   }
 
   .cf-masonry--column-sm {
@@ -17,17 +19,64 @@
   }
 
   .cf-masonry--gap-tight {
-    gap: var(--cf-space-200);
+    --_gap: var(--cf-space-200);
   }
 
   .cf-masonry--gap-loose {
-    gap: var(--cf-space-400);
+    --_gap: var(--cf-space-400);
   }
 
   /* Each item is a container, so what is in it responds to the width of its column. */
   .cf-masonry__item {
     container-type: inline-size;
     min-inline-size: 0;
+  }
+
+  /* Rows of one height. Each item is as wide as it is at that height, and the items of a row grow together until they fill it. */
+  .cf-masonry--rows {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+  }
+
+  .cf-masonry--row-sm {
+    --_row-height: 8rem;
+  }
+
+  .cf-masonry--row-lg {
+    --_row-height: 17.5rem;
+  }
+
+  /* The width of an item comes from what is in it here, so the item is no container: a container has no width of its own. */
+  .cf-masonry--rows > .cf-masonry__item {
+    container-type: normal;
+    display: flex;
+    flex: 1 1 auto;
+    max-inline-size: 100%;
+    block-size: var(--_row-height);
+  }
+
+  .cf-masonry--rows ::slotted(*) {
+    flex: 1 1 auto;
+    box-sizing: border-box;
+    block-size: 100%;
+    margin: 0;
+  }
+
+  /* A picture keeps its shape at the height of the row. Where its row is stretched, it fills the width and is cut at the top and the bottom. */
+  .cf-masonry--rows ::slotted(:is(img, video, picture, svg)) {
+    inline-size: auto;
+    max-inline-size: 100%;
+    object-fit: cover;
+  }
+
+  /* This takes the space that is left in the last row, so its items keep their width. When it stands alone below the last row, it takes back the gap above it. */
+  .cf-masonry--rows::after {
+    content: "";
+    flex: 999 1 0;
+    align-self: flex-start;
+    block-size: 0;
+    margin-block-end: calc(-1 * var(--_gap));
   }
 
   /* All items share one row of the grid, which is as tall as the tallest column. Each one starts as far down as the items above it reach. */

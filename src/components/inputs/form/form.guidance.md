@@ -34,5 +34,4 @@
 - `form-layout`: fields in columns.
 - `form-page`: the page around a form.
 - `multi-step-form`: a form in steps. Its Continue button checks the form of the step.
-- `address-entry`: an address, which checks itself and lists its problems with those of the form.
 - `form-field`: a label, a hint and a message for a native field.

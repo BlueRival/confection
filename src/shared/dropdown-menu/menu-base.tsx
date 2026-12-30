@@ -1,5 +1,5 @@
 // What every button that opens a menu shares: opening, closing, the keys, the focus, and the side the menu opens at. It is in a file of its own because
-// Stencil reads the settings of a base class only through an import. The look of the button belongs to the component, or to dropdown-menu-base.tsx.
+// Stencil reads the settings of a base class only through an import. The look of the button belongs to the component.
 import { Event, Prop, State, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../defaults';

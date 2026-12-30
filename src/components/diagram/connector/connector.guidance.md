@@ -12,7 +12,7 @@
 
 ## Content rules
 
-1. Give each kind of line one meaning in a drawing, and say it in a `diagram-legend`: solid for data, dashed for an event, dotted for a dependency.
+1. Give each kind of line one meaning in a drawing, and say it in a `legend`: solid for data, dashed for an event, dotted for a dependency.
 2. The label says what goes along the line, in 1 to 4 words: "Order accepted".
 3. A step number matches an entry in a numbered list beside the drawing.
 4. `state="closed"` is for a path that somebody closed on purpose, and `state="broken"` for one that failed. The label says why or since when.
@@ -29,5 +29,5 @@
 ## Related items
 
 - `diagram-canvas`: places the ends by itself.
-- `diagram-legend`: explains the lines of a drawing.
+- `legend`: explains the lines of a drawing.
 - `card`: an end of a connector outside a diagram.

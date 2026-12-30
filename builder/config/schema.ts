@@ -37,7 +37,7 @@ const removed = {
   signature: 'the colors that the brand states meet the way color.blend says',
   compat: 'it had no effect, so remove it',
   fiscal: 'set formats.fiscalYearStart',
-  place: 'set values on the address entry',
+  place: 'it set the address entry, which is the example "Address form" made of form fields now, so remove it',
 };
 
 export const configSchema = section(keys, { removed, notAMap: 'the config must be a map of keys' }).superRefine((config, context) => {

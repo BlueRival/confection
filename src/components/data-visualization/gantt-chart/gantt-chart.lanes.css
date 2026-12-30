@@ -1,0 +1,158 @@
+/* The lanes layout of the gantt chart: bars with a status, in lanes, on columns of quarters or months. */
+@layer cf.elements {
+  /* Status is shown by the fill and outline of the bar, by a shape beside the name, and by the word. Planned is an empty
+     dashed outline, In progress is a tint with a solid outline, and Done is solid. */
+  .cf-gantt-chart__lane-bar {
+    pointer-events: none;
+  }
+
+  .cf-gantt-chart__lane-bar--planned {
+    fill: var(--cf-color-background-surface);
+    stroke: var(--cf-color-border-strong);
+    stroke-width: var(--cf-border-width-thick);
+    stroke-dasharray: 5 4;
+  }
+
+  .cf-gantt-chart__lane-bar--in-progress {
+    fill: color-mix(in srgb, var(--cf-color-dataviz-categorical-1) 16%, var(--cf-color-background-surface));
+    stroke: var(--cf-color-dataviz-categorical-1);
+    stroke-width: var(--cf-border-width-thick);
+  }
+
+  .cf-gantt-chart__lane-bar--done {
+    fill: var(--cf-color-dataviz-categorical-1);
+    stroke: none;
+  }
+
+  .cf-gantt-chart__lane-ring {
+    fill: none;
+    stroke-width: var(--cf-border-width-thick);
+    pointer-events: none;
+  }
+
+  .cf-gantt-chart__lane-ring--planned {
+    stroke: var(--cf-color-text-primary);
+  }
+  .cf-gantt-chart__lane-ring--in-progress {
+    stroke: var(--cf-color-dataviz-categorical-1);
+  }
+  .cf-gantt-chart__lane-ring--done {
+    fill: var(--cf-color-dataviz-ink-on-strong);
+    stroke: none;
+  }
+
+  .cf-gantt-chart__lane-half {
+    fill: var(--cf-color-dataviz-categorical-1);
+    stroke: none;
+    pointer-events: none;
+  }
+
+  .cf-gantt-chart__lane-check {
+    fill: none;
+    stroke: var(--cf-color-dataviz-categorical-1);
+    stroke-width: var(--cf-border-width-thick);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+
+  .cf-gantt-chart__lane-name {
+    fill: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    pointer-events: none;
+  }
+
+  .cf-gantt-chart__lane-status {
+    fill: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-type-label-sm-font-weight);
+    font-size: var(--cf-type-label-sm-font-size);
+    pointer-events: none;
+  }
+
+  .cf-gantt-chart__lane-name--done,
+  .cf-gantt-chart__lane-status--done {
+    fill: var(--cf-color-dataviz-ink-on-strong);
+  }
+
+  /* In the narrow layout the today line crosses the text above the bars, so that text has a halo in the surface color. */
+  .cf-gantt-chart__lane-name--outside,
+  .cf-gantt-chart__lane-status--outside {
+    paint-order: stroke;
+    stroke: var(--cf-color-background-surface);
+    stroke-width: var(--cf-border-width-heavy);
+    stroke-linejoin: round;
+  }
+
+  .cf-gantt-chart__lane-label--band {
+    paint-order: stroke;
+    stroke: var(--cf-color-background-surface-subtle);
+    stroke-width: var(--cf-border-width-heavy);
+    stroke-linejoin: round;
+  }
+
+  .cf-gantt-chart__lane-bar--active {
+    fill: none;
+    stroke: var(--cf-color-text-primary);
+    stroke-width: var(--cf-border-width-thick);
+    stroke-dasharray: none;
+  }
+
+  .cf-gantt-chart__lane-label {
+    fill: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    pointer-events: none;
+  }
+
+  .cf-gantt-chart__lane-band {
+    fill: var(--cf-color-background-surface-subtle);
+    pointer-events: none;
+  }
+
+  .cf-gantt-chart__lane-year {
+    fill: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-font-weight-bold);
+    font-size: var(--cf-type-label-sm-font-size);
+    paint-order: stroke;
+    stroke: var(--cf-color-background-surface);
+    stroke-width: var(--cf-border-width-heavy);
+    stroke-linejoin: round;
+  }
+
+  .cf-gantt-chart__lane-period {
+    fill: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-type-label-sm-font-weight);
+    font-size: var(--cf-type-label-sm-font-size);
+    paint-order: stroke;
+    stroke: var(--cf-color-background-surface);
+    stroke-width: var(--cf-border-width-heavy);
+    stroke-linejoin: round;
+  }
+
+  .cf-gantt-chart__lane-key {
+    flex: none;
+  }
+
+  @media (forced-colors: active) {
+    .cf-gantt-chart__lane-bar--in-progress,
+    .cf-gantt-chart__lane-bar--planned {
+      fill: Canvas;
+      stroke: CanvasText;
+    }
+
+    .cf-gantt-chart__lane-bar--done {
+      fill: CanvasText;
+    }
+
+    .cf-gantt-chart__lane-name--done,
+    .cf-gantt-chart__lane-status--done {
+      fill: Canvas;
+    }
+  }
+}

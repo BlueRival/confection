@@ -22,6 +22,12 @@ const view: SampleValue[] = [
   { label: 'Oldest first', value: 'oldest', type: 'radio' },
 ];
 
+const account: SampleValue[] = [
+  { label: 'Profile', value: 'profile', icon: 'person' },
+  { label: 'Settings', value: 'settings', icon: 'settings' },
+  { label: 'Sign out', value: 'sign-out', icon: 'log-out', divider: true },
+];
+
 export const samples: readonly Sample[] = [
   { name: 'Secondary menu, open', tag: 'cf-dropdown-menu', settings: { label: 'Actions', items, open: true }, html: '' },
   {
@@ -31,9 +37,16 @@ export const samples: readonly Sample[] = [
     html: '',
   },
   {
-    name: 'Small icon only menu that is not available',
+    name: 'An avatar and a name open the menu, with content above the items',
     tag: 'cf-dropdown-menu',
-    settings: { label: 'More options', show: 'icon', size: 'sm', disabled: true, items },
-    html: '',
+    settings: { variant: 'plain', open: true, items: account },
+    html: `<span slot="trigger" class="cf-cluster">
+  <cf-avatar name="Jordan Rivera" size="sm" decorative></cf-avatar>
+  <span class="cf-label-text">Jordan Rivera</span>
+</span>
+<div slot="header" class="cf-stack cf-stack--tight">
+  <span class="cf-label-text cf-label-text--lg">Jordan Rivera</span>
+  <span class="cf-helper-text">Records team</span>
+</div>`,
   },
 ];

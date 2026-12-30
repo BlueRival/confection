@@ -18,7 +18,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 4. An organization runs down. A system and a process run across.
 5. For a process with one main path, set \`align="start"\` and write the main path first.
 6. With \`lanes\` every node lies in a group. Lanes are in the order in which the work first passes them.
-7. A diagram with more than one kind of shape, line or color has a [\`diagram-legend\`](?path=/docs/components-diagram-diagram-legend--docs).
+7. A diagram with more than one kind of shape, line or color has a \`legend\` with the symbols of the diagram.
 
 ## Accessibility
 
@@ -31,7 +31,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Related items
 
 - [\`diagram-node\`](?path=/docs/components-diagram-diagram-node--docs), [\`diagram-group\`](?path=/docs/components-diagram-diagram-group--docs), [\`connector\`](?path=/docs/components-diagram-connector--docs): the content of a canvas.
-- [\`diagram-legend\`](?path=/docs/components-diagram-diagram-legend--docs): explains the shapes, the lines and the colors.
+- [\`legend\`](?path=/docs/components-data-display-legend--docs): explains the shapes, the lines and the colors.
 - [\`drawing-title-block\`](?path=/docs/components-diagram-drawing-title-block--docs): the project, the status and the date of a drawing.`,components:{"cf-diagram-canvas":{attributes:{align:`align`,direction:`direction`,label:`label`,lanes:`lanes`},defaults:{align:`center`,direction:`across`,label:``,lanes:!1}}},events:[]}}},o={name:`A network with sites and links`,args:{align:`center`,direction:`across`,label:`The office reaches the service network over a VPN with two tunnels.`,lanes:!1,innerHTML:`<cf-diagram-group label="Office, Denver" border="dashed">
   <cf-diagram-node
     id="net-users"

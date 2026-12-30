@@ -1,2 +1,2 @@
-import{C as o,a as s}from"./p-r_vBNdKK.js";const r=o;const t=s;export{r as CfCallout,t as defineCustomElement};
+import{C as o,a as s}from"./p-CCZHiYhS.js";const t=o;const a=s;export{t as CfCallout,a as defineCustomElement};
 //# sourceMappingURL=cf-callout.js.map

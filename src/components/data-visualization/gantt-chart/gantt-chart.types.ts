@@ -1,7 +1,13 @@
 import type { Box } from '../../../shared/label-boxes';
 import type { Audience } from '../../../shared/language/reader';
 
-// One task: dates are `YYYY-MM-DD`; a milestone has only a start.
+/** How far a task is. The lanes layout draws it. */
+export type GanttStatus = 'planned' | 'in-progress' | 'done';
+
+/** The columns of the lanes layout. */
+export type GanttPeriod = 'quarter' | 'month';
+
+// One task: dates are `YYYY-MM-DD`; a milestone has only a start. The lanes layout draws the `status`; a task without one is planned.
 export interface GanttTask {
   id: string;
   label: string;
@@ -11,6 +17,7 @@ export interface GanttTask {
   progress?: number | null;
   dependsOn?: string[];
   milestone?: boolean;
+  status?: GanttStatus;
 }
 
 // A group of tasks. Its categorical color is its `slot` (1 to 8), or its position.

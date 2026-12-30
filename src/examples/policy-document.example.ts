@@ -4,7 +4,7 @@ export const example: Example = {
   title: 'Policy document',
   group: 'Documents',
   description:
-    'A policy with an owner, a review date and numbered clauses. It is a `document-page` with a `document-control-block`, and an `ordered-list` whose levels number the clauses.',
+    'A policy with an owner, a review date and numbered clauses. It is a `document-page` with an inline `key-value-list` between two `divider` lines for the facts, and an `ordered-list` whose levels number the clauses.',
   samples: [
     {
       name: 'First page of a policy',
@@ -46,42 +46,16 @@ export const example: Example = {
           Project naming standard
         </h1>
       </header>
-      <div class="cf-document-control-block">
-        <dl class="cf-document-control-block__facts">
-          <div class="cf-document-control-block__fact">
-            <dt class="cf-document-control-block__label">Document ID</dt>
-            <dd class="cf-document-control-block__value cf-document-control-block__value--figure">
-              PLAT-STD-009
-            </dd>
-          </div>
-          <div class="cf-document-control-block__fact">
-            <dt class="cf-document-control-block__label">Version</dt>
-            <dd class="cf-document-control-block__value cf-document-control-block__value--figure">
-              1.0
-            </dd>
-          </div>
-          <div class="cf-document-control-block__fact">
-            <dt class="cf-document-control-block__label">Effective date</dt>
-            <dd class="cf-document-control-block__value">November 16, 2026</dd>
-          </div>
-          <div class="cf-document-control-block__fact">
-            <dt class="cf-document-control-block__label">Owner</dt>
-            <dd class="cf-document-control-block__value">
-              Records office platform team lead
-            </dd>
-          </div>
-          <div class="cf-document-control-block__fact">
-            <dt class="cf-document-control-block__label">Approved by</dt>
-            <dd class="cf-document-control-block__value">
-              Chief Technology Officer
-            </dd>
-          </div>
-          <div class="cf-document-control-block__fact">
-            <dt class="cf-document-control-block__label">Next review</dt>
-            <dd class="cf-document-control-block__value">November 16, 2027</dd>
-          </div>
-        </dl>
-      </div>
+      <hr class="cf-divider" />
+      <cf-key-value-list variant="inline">
+        <cf-key-value-list-row label="Document ID">PLAT-STD-009</cf-key-value-list-row>
+        <cf-key-value-list-row label="Version">1.0</cf-key-value-list-row>
+        <cf-key-value-list-row label="Effective date">November 16, 2026</cf-key-value-list-row>
+        <cf-key-value-list-row label="Owner">Records office platform team lead</cf-key-value-list-row>
+        <cf-key-value-list-row label="Approved by">Chief Technology Officer</cf-key-value-list-row>
+        <cf-key-value-list-row label="Next review">November 16, 2027</cf-key-value-list-row>
+      </cf-key-value-list>
+      <hr class="cf-divider" />
       <ol class="cf-ordered-list cf-ordered-list--spaced" start="1">
         <li>
           <h2 class="cf-heading cf-heading--title-md">Purpose</h2>

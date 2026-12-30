@@ -5,7 +5,6 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { AddressColumns, AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
 import { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
 import { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
 import { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
@@ -46,7 +45,7 @@ import { EchartTable, OptionObject } from "./components/data-visualization/echar
 import { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
 import { Answers, FormRules } from "./shared/form-rules/form-rules.types";
 import { FunnelPointFocus } from "./components/data-visualization/funnel-chart/funnel-chart.types";
-import { GanttPhase, GanttPointFocus, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
+import { GanttPeriod, GanttPhase, GanttPointFocus, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
 import { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
 import { SearchSuggestion } from "./components/navigation/global-search/global-search.types";
 import { HeatLine } from "./components/data-visualization/heatmap/heatmap.types";
@@ -55,9 +54,8 @@ import { HomeNewsItem, HomeTask } from "./components/page/home-page/home-page.ty
 import { GalleryPicture } from "./components/media/image-gallery/image-gallery.types";
 import { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
 import { AffectedService, IncidentUpdate } from "./components/status/incident-communication/incident-communication.types";
-import { LegendItem, SeriesToggleDetail } from "./components/data-visualization/interactive-legend/interactive-legend.types";
 import { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
-import { LegendItem as LegendItem1 } from "./components/data-display/legend/legend.types";
+import { LegendItem, LegendSymbol, SeriesToggleDetail } from "./components/data-display/legend/legend.types";
 import { LinkListLink } from "./components/content/link-list/link-list.types";
 import { ListAndDetailView } from "./components/screen/list-and-detail/list-and-detail.types";
 import { Politeness } from "./shared/live-region-announcer/live-region-announcer.types";
@@ -83,7 +81,6 @@ import { RangePointFocus } from "./components/data-visualization/range-bar-chart
 import { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 import { MapFile, OpenedRegion } from "./components/data-visualization/region-map/region-map.types";
 import { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
-import { RoadmapInitiative, RoadmapLane, RoadmapPointFocus } from "./components/data-visualization/roadmap-chart/roadmap-chart.types";
 import { SearchType } from "./components/page/search-results-page/search-results-page.types";
 import { LandingCard, LandingGroup } from "./components/page/section-landing-page/section-landing-page.types";
 import { SelectItem } from "./components/inputs/select/select.types";
@@ -93,11 +90,9 @@ import { SparkValue } from "./components/data-visualization/sparkline/sparkline.
 import { StepperStep } from "./components/navigation/stepper/stepper.types";
 import { TableCell, TableColumn } from "./components/data-display/table/table.types";
 import { TaskSection } from "./components/data-display/task-list/task-list.types";
-import { ThemeChoice } from "./shared/theme-toggle/theme-toggle.helpers";
 import { TimelineEvent, TimelineStatus } from "./components/data-display/timeline/timeline.types";
 import { TransferItem } from "./components/inputs/transfer-list/transfer-list.types";
 import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
-export { AddressColumns, AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
 export { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
 export { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
 export { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
@@ -138,7 +133,7 @@ export { EchartTable, OptionObject } from "./components/data-visualization/echar
 export { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
 export { Answers, FormRules } from "./shared/form-rules/form-rules.types";
 export { FunnelPointFocus } from "./components/data-visualization/funnel-chart/funnel-chart.types";
-export { GanttPhase, GanttPointFocus, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
+export { GanttPeriod, GanttPhase, GanttPointFocus, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
 export { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
 export { SearchSuggestion } from "./components/navigation/global-search/global-search.types";
 export { HeatLine } from "./components/data-visualization/heatmap/heatmap.types";
@@ -147,9 +142,8 @@ export { HomeNewsItem, HomeTask } from "./components/page/home-page/home-page.ty
 export { GalleryPicture } from "./components/media/image-gallery/image-gallery.types";
 export { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
 export { AffectedService, IncidentUpdate } from "./components/status/incident-communication/incident-communication.types";
-export { LegendItem, SeriesToggleDetail } from "./components/data-visualization/interactive-legend/interactive-legend.types";
 export { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
-export { LegendItem as LegendItem1 } from "./components/data-display/legend/legend.types";
+export { LegendItem, LegendSymbol, SeriesToggleDetail } from "./components/data-display/legend/legend.types";
 export { LinkListLink } from "./components/content/link-list/link-list.types";
 export { ListAndDetailView } from "./components/screen/list-and-detail/list-and-detail.types";
 export { Politeness } from "./shared/live-region-announcer/live-region-announcer.types";
@@ -175,7 +169,6 @@ export { RangePointFocus } from "./components/data-visualization/range-bar-chart
 export { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 export { MapFile, OpenedRegion } from "./components/data-visualization/region-map/region-map.types";
 export { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
-export { RoadmapInitiative, RoadmapLane, RoadmapPointFocus } from "./components/data-visualization/roadmap-chart/roadmap-chart.types";
 export { SearchType } from "./components/page/search-results-page/search-results-page.types";
 export { LandingCard, LandingGroup } from "./components/page/section-landing-page/section-landing-page.types";
 export { SelectItem } from "./components/inputs/select/select.types";
@@ -185,7 +178,6 @@ export { SparkValue } from "./components/data-visualization/sparkline/sparkline.
 export { StepperStep } from "./components/navigation/stepper/stepper.types";
 export { TableCell, TableColumn } from "./components/data-display/table/table.types";
 export { TaskSection } from "./components/data-display/task-list/task-list.types";
-export { ThemeChoice } from "./shared/theme-toggle/theme-toggle.helpers";
 export { TimelineEvent, TimelineStatus } from "./components/data-display/timeline/timeline.types";
 export { TransferItem } from "./components/inputs/transfer-list/transfer-list.types";
 export { TreeNode } from "./components/data-display/tree-view/tree-view.types";
@@ -298,67 +290,6 @@ export namespace Components {
           * @default ''
          */
         "time": string;
-    }
-    /**
-     * The fields that collect one United States postal address: street, unit, city, state, and ZIP code, in a group named
-     * by the legend. The element checks the fields when its form is submitted. When a field has a problem, it stops the
-     * submit event, shows an error summary and a message at each field, and moves focus to the summary. The `submit` event
-     * of the form reaches the page only for a valid address. The user's text is not changed, and a form submits the five
-     * values, trimmed, under the field names (`street`, `unit`, `city`, `state`, `zip`), each with the `name` attribute
-     * and a hyphen in front when `name` is set. In a `cf-form` the form does the checking and lists the problems with those of its other fields.
-     * @fires input - Native input event, on each change to the text of a field.
-     * @fires change - When the user commits a change to a field.
-     * @fires cf-address-invalid - When the form is submitted and the address has problems. The submit is stopped. Detail:
-     * `{ errors }`, the messages by field name.
-     */
-    interface CfAddressEntry {
-        /**
-          * The number of columns, from 1 to 12, as a form layout has them. With 1 every field has its own line.
-          * @default 12
-         */
-        "columns": number;
-        /**
-          * Turns the item off: it cannot be used and the keyboard skips it.
-          * @default false
-         */
-        "disabled": boolean;
-        /**
-          * The problems to show, as messages by field name.
-          * @default {}
-         */
-        "errors": AddressErrors;
-        /**
-          * How many of the columns each field takes, by field name. A field that is left out keeps its usual number: 12 for `street` and `unit`, 5 for `city`, 4 for `state`, 3 for `zip`.
-          * @default {}
-         */
-        "fieldColumns": AddressColumns;
-        /**
-          * The text of the legend of the group. Without it, the text `mailingAddress` of the language of the page: "Mailing address" in English.
-         */
-        "legend"?: string;
-        /**
-          * The name the value is sent under with a form.
-          * @default ''
-         */
-        "name": string;
-        /**
-          * Lets the address stay empty. An address the user has not started has no errors.
-          * @default false
-         */
-        "optionalAddress": boolean;
-        /**
-          * Checks the five fields, shows the problems at the fields, and gives them as texts. It moves no focus. A `form` asks this before it is sent.
-         */
-        "showProblems": () => Promise<string[]>;
-        /**
-          * Checks the five fields and shows the problems. Resolves to true when the address is fine.
-         */
-        "validate": () => Promise<boolean>;
-        /**
-          * The values of the address fields: street, unit, city, state, and zip.
-          * @default {}
-         */
-        "values": AddressValues;
     }
     /**
      * A message for a whole page or service, full width at the top of the content.
@@ -3760,77 +3691,6 @@ export namespace Components {
         "label": string;
     }
     /**
-     * A diagram legend says what the shapes, the lines and the colors of a diagram mean. Put a `cf-diagram-legend-item` in it for each, with the same settings as
-     * in the diagram.
-     */
-    interface CfDiagramLegend {
-        /**
-          * How the entries lie: in columns, or one below the other, such as beside a diagram.
-          * @default 'across'
-         */
-        "direction": 'across' | 'down';
-        /**
-          * The heading, such as "Legend". It also names the list for a screen reader.
-          * @default ''
-         */
-        "label": string;
-    }
-    /**
-     * One entry of a `cf-diagram-legend`: a symbol and what it means. It draws nothing itself: the legend draws it. Give it the same settings as the node, the
-     * connector or the group that it explains, so the symbol looks the same.
-     */
-    interface CfDiagramLegendItem {
-        /**
-          * Which ends of a connector have an arrowhead.
-          * @default 'end'
-         */
-        "arrows": 'end' | 'start' | 'both' | 'none';
-        /**
-          * The border of a group.
-          * @default 'solid'
-         */
-        "border": 'solid' | 'dashed';
-        /**
-          * The color: 0 for neutral, or 1 to 8 for a chart color of the brand.
-          * @default 0
-         */
-        "color": number;
-        /**
-          * How much a node stands out.
-          * @default 'none'
-         */
-        "emphasis": 'none' | 'strong' | 'quiet';
-        /**
-          * The icon of a node.
-         */
-        "icon"?: IconName;
-        /**
-          * What the symbol means, in 1 to 5 words.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The line of a connector.
-          * @default 'solid'
-         */
-        "line": 'solid' | 'dashed' | 'dotted';
-        /**
-          * The shape of a node.
-          * @default 'box'
-         */
-        "shape": 'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note';
-        /**
-          * Whether the path of a connector carries anything.
-          * @default 'open'
-         */
-        "state": 'open' | 'closed' | 'broken';
-        /**
-          * What the entry explains: a node, a connector, a group, or the number of a step.
-          * @default 'node'
-         */
-        "symbol": 'node' | 'connector' | 'group' | 'step';
-    }
-    /**
      * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
      * kind it is, and the label names it. It grows with its text.
      * Give it an `id` and join it to others with `connector`.
@@ -4124,6 +3984,9 @@ export namespace Components {
      * submenu. `divider: true` draws a line above the item.
      * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
      * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
+     * What opens the menu can be anything: an element with `slot="trigger"` takes the place of the label, the icon and the chevron inside the button, such as an
+     * avatar and a name. `variant="plain"` then takes the frame, the fill and the padding of a button away, so the element is all that shows. An element with
+     * `slot="header"` shows above the items, such as the name and the account of the person who is signed in.
      * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has
      * no value.
      */
@@ -4167,10 +4030,10 @@ export namespace Components {
          */
         "size": Size;
         /**
-          * The look of the button that opens the menu: primary, secondary, or tertiary.
+          * The look of the button that opens the menu: primary, secondary, tertiary, or plain. Plain has no frame, fill or padding: for content of the `trigger` slot that brings its own look.
           * @default 'secondary'
          */
-        "variant": MenuButtonVariant;
+        "variant": MenuButtonVariant | 'plain';
     }
     /**
      * A chart drawn with Apache ECharts for large zoomable data, flows (Sankey), calendar heatmaps, and graphs. The
@@ -4859,6 +4722,9 @@ export namespace Components {
      * [{ id, label, phase, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
      * start. `phases` is [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
      * A wide container shows a task list column beside the bars; a narrow one shows each task name above its bar.
+     * With `layout="lanes"` it is a roadmap: each phase that has a `key` is a lane, the columns are quarters or months (`period`), and a task
+     * is a bar with its name inside, from the period of its start to the period of its end. Bars that do not overlap share a row of their
+     * lane. Each bar shows the `status` of its task (`planned`, `in-progress` or `done`) as a shape, the bar style, and a word.
      * @fires cf-point-focus - When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }.
      */
     interface CfGanttChart {
@@ -4887,6 +4753,11 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * A date in the first period that the lanes layout shows, as YYYY-MM-DD. The default is the earliest start.
+          * @default ''
+         */
+        "from": string;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
@@ -4896,6 +4767,16 @@ export namespace Components {
           * @default ''
          */
         "label": string;
+        /**
+          * How the tasks are laid out: `rows` gives each task a row on a date axis, and `lanes` puts the tasks of a phase in one lane, on columns of periods.
+          * @default 'rows'
+         */
+        "layout": 'rows' | 'lanes';
+        /**
+          * The columns of the lanes layout: quarters or months.
+          * @default 'quarter'
+         */
+        "period": GanttPeriod;
         /**
           * The groups of tasks, each with a key, a label, and a categorical color.
           * @default []
@@ -4925,6 +4806,11 @@ export namespace Components {
           * @default []
          */
         "tasks": GanttTask[];
+        /**
+          * A date in the last period that the lanes layout shows, as YYYY-MM-DD. The default is the latest end.
+          * @default ''
+         */
+        "to": string;
         /**
           * The date that Today marks, as YYYY-MM-DD. The default is the current date.
           * @default ''
@@ -5610,39 +5496,11 @@ export namespace Components {
         "variant": 'info' | 'success' | 'warning' | 'error';
     }
     /**
-     * A legend whose items switch series on and off. Each item is a toggle button with aria-pressed. A series keeps its
-     * color slot while it is hidden and when the series around it change.
-     * `items` is [{ key, label, slot, shape, value }]. `slot` (1 to 8) is the categorical color, and defaults to the item's
-     * position. `shape` is square (default), dot, line, triangle, diamond, and `tone="neutral"` draws the neutral color.
-     * `hidden` is the list of hidden keys.
-     * @fires cf-series-toggle - When an item is switched or Show all is chosen. detail: { key, visible, hidden }.
-     */
-    interface CfInteractiveLegend {
-        /**
-          * The keys of the series that are switched off.
-          * @default []
-         */
-        "hidden": string[];
-        /**
-          * The entries to show, as a list.
-          * @default []
-         */
-        "items": LegendItem[];
-        /**
-          * The accessible name of the legend. Without it, the text `series` of the language of the page: "Series" in English.
-         */
-        "label"?: string;
-        /**
-          * The fewest series that must stay on.
-          * @default 1
-         */
-        "minVisible": number;
-    }
-    /**
      * A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a
      * `cf-key-value-list-row` between the tags, with the label as an attribute and the value as its content. A list of plain
      * text pairs can also be set with the `rows` property. The list is a `dl` element, so assistive technology announces
-     * the terms and their descriptions.
+     * the terms and their descriptions. A value can be another `cf-key-value-list`, to any depth: it is drawn under its label,
+     * indented, and it is a group that has the label as its name.
      */
     interface CfKeyValueList {
         /**
@@ -5681,28 +5539,58 @@ export namespace Components {
         "label": string;
     }
     /**
-     * A legend names the series of a chart: a swatch with the color and the shape of the series, and its label. The entries
-     * are a property: `items` is [{ label, value, slot, color }]. `slot` is the chart color from 1 to 8, or a severity level
-     * (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of
-     * its position. `color` is a palette color name, for a category that is not a chart series.
+     * A legend says what the marks of a chart or a diagram mean: a mark and its label. The entries are a property, tags between the tags of
+     * the legend, or both. `items` is [{ label, value, slot, color, shape, icon, section, key }]. `slot` is the chart color from 1 to 8, or a
+     * severity level (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of
+     * its position. `color` is a palette color name, for a category that is not a chart series. A `cf-legend-item` tag takes the same
+     * settings.
+     * A mark is a swatch of a color in a shape, an icon, or the symbol of a diagram: a node, a connector, a group or a step (`symbol`).
+     * Entries with the same `section` stand together under that title. With `interactive`, each entry is a button that switches its series
+     * off and on: `hidden` holds the keys that are off, and a series keeps its color while it is hidden.
+     * @fires cf-series-toggle - When an entry is switched or Show all is chosen. detail: { key, visible, hidden }.
      */
     interface CfLegend {
+        /**
+          * Draws a frame and a surface around the legend, such as for a legend that lies on a diagram.
+          * @default false
+         */
+        "framed": boolean;
+        /**
+          * A heading above the entries, such as "Legend".
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The keys of the entries that are switched off, in a legend that is `interactive`.
+          * @default []
+         */
+        "hidden": string[];
+        /**
+          * Makes each entry a button that switches its series off and on.
+          * @default false
+         */
+        "interactive": boolean;
         /**
           * The entries to show, as a list.
           * @default []
          */
-        "items": LegendItem1[];
+        "items": LegendItem[];
         /**
-          * The accessible name of the legend, read by a screen reader. Without it, the text `chartLegend` of the language of the page: "Chart legend" in English.
+          * The accessible name of the legend, read by a screen reader. Without it, the heading, or else the text `chartLegend` of the language of the page: "Chart legend" in English.
          */
         "label"?: string;
         /**
-          * The direction of the entries: horizontal or vertical.
+          * How the entries lie: in a row that wraps, one below the other, or in columns of one width.
           * @default 'horizontal'
          */
-        "layout": 'horizontal' | 'vertical';
+        "layout": 'horizontal' | 'vertical' | 'columns';
         /**
-          * The shape of the swatches: square, line, or dot.
+          * The fewest entries that must stay on.
+          * @default 1
+         */
+        "minVisible": number;
+        /**
+          * The shape of the swatches: square, line, or dot. An entry with a shape of its own keeps it.
           * @default 'square'
          */
         "shape": 'square' | 'line' | 'dot';
@@ -5711,6 +5599,70 @@ export namespace Components {
           * @default false
          */
         "showValues": boolean;
+    }
+    /**
+     * One entry of a `cf-legend`: a mark and what it means. It draws nothing itself: the legend draws it. For the symbol of a diagram, give it
+     * the same settings as the node, the connector or the group that it explains, so the symbol looks the same.
+     */
+    interface CfLegendItem {
+        /**
+          * Which ends of a connector have an arrowhead.
+          * @default 'end'
+         */
+        "arrows": 'end' | 'start' | 'both' | 'none';
+        /**
+          * The border of a group.
+          * @default 'solid'
+         */
+        "border": 'solid' | 'dashed';
+        /**
+          * The color: a chart color of the brand from 1 to 8, a severity level such as `severity-high`, or the name of a palette color. Without it, a swatch takes the color of its place and a symbol is neutral.
+          * @default ''
+         */
+        "color": string;
+        /**
+          * How much a node stands out.
+          * @default 'none'
+         */
+        "emphasis": 'none' | 'strong' | 'quiet';
+        /**
+          * An icon: the mark of a swatch, in its color, or the icon of a node.
+         */
+        "icon"?: IconName;
+        /**
+          * What the mark means, in 1 to 5 words.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The line of a connector.
+          * @default 'solid'
+         */
+        "line": 'solid' | 'dashed' | 'dotted';
+        /**
+          * The title of the section of the legend that the entry stands in. Entries with the same title stand together.
+          * @default ''
+         */
+        "section": string;
+        /**
+          * The shape: of a swatch (square, dot, line, triangle, diamond), or of a node (box, pill, diamond, cylinder, tube, document, stack, note).
+         */
+        "shape"?: 'square' | 'dot' | 'line' | 'triangle' | 'diamond' | 'box' | 'pill' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note';
+        /**
+          * Whether the path of a connector carries anything.
+          * @default 'open'
+         */
+        "state": 'open' | 'closed' | 'broken';
+        /**
+          * What the mark is: a swatch of a color, or the symbol of a node, a connector, a group, or the number of a step of a diagram.
+          * @default 'color'
+         */
+        "symbol": LegendSymbol;
+        /**
+          * The value of the entry, drawn after its label when the legend has `show-values`.
+          * @default ''
+         */
+        "value": string;
     }
     /**
      * A lightbox opens anything of a page large over it: a picture, a video, a map, a chart. Each element between its tags is one item, and none of them shows
@@ -6086,7 +6038,8 @@ export namespace Components {
     /**
      * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
      * that is the shortest so far, so items are read, and reached with Tab, in the order of the page. The number of columns
-     * follows the width of the element.
+     * follows the width of the element. With `direction="rows"` the items go in rows of one height, each as wide as it is at that height, as a wall of pictures;
+     * the rows are filled from the start to the end, in the order of the page.
      */
     interface CfMasonry {
         /**
@@ -6095,10 +6048,20 @@ export namespace Components {
          */
         "columnWidth": 'sm' | 'md' | 'lg';
         /**
+          * The direction: `columns` of one width where each item keeps its height, or `rows` of one height where each item keeps its width.
+          * @default 'columns'
+         */
+        "direction": 'columns' | 'rows';
+        /**
           * The space between the items: tight, default, or loose.
           * @default 'default'
          */
         "gap": 'tight' | 'default' | 'loose';
+        /**
+          * The height of a row, when the direction is rows: sm (128 px), md (200 px), or lg (280 px).
+          * @default 'md'
+         */
+        "rowHeight": 'sm' | 'md' | 'lg';
     }
     /**
      * A grid of rows and columns with a symbol and a status name in each cell, such as the state of each compliance control
@@ -8295,93 +8258,6 @@ export namespace Components {
         "value": number;
     }
     /**
-     * A quarter-based view of initiatives in lanes, such as the work of a platform team across 6 quarters. `lanes` is
-     * [{ key, label }]. `initiatives` is [{ id, label, lane, start, end, status }], with `start` and `end` as quarters such as
-     * `2026-Q4` and `status` as `planned`, `in-progress`, or `done`. Status shows as a shape, the bar style, and a word.
-     * A narrow container turns the lanes into sections and puts each name above its bar.
-     * @fires cf-point-focus - When an initiative becomes the active reading, by pointer or keyboard. detail: { index, ...initiative }.
-     */
-    interface CfRoadmapChart {
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data": ChartRow[];
-        /**
-          * The heading shown when there is nothing to show. Without it, the text `noInitiatives` of the language of the page: "No initiatives on the roadmap" in English.
-         */
-        "emptyHeading"?: string;
-        /**
-          * The text shown when there is nothing to show.
-          * @default ''
-         */
-        "emptyText": string;
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * The first quarter shown, such as 2026-Q4. The default is the earliest start.
-          * @default ''
-         */
-        "from": string;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable": boolean;
-        /**
-          * The bars of the roadmap, each with an id, a label, a lane, a start, an end, and a status.
-          * @default []
-         */
-        "initiatives": RoadmapInitiative[];
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The rows that group the bars, each with a key and a label.
-          * @default []
-         */
-        "lanes": RoadmapLane[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary": string;
-        /**
-          * The last quarter shown, such as 2027-Q1. The default is the latest end.
-          * @default ''
-         */
-        "to": string;
-        /**
-          * The date that Today marks, as YYYY-MM-DD. The default is the current date.
-          * @default ''
-         */
-        "today": string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
-    }
-    /**
      * A chart that plots each item by two numbers. `data` is [{ id, label, x, y, group }]. `groups` is [{ key, label, slot }],
      * at most 3: each takes a color and a marker shape (circle, square, triangle). A 4th group and every group after it is
      * drawn together as "Other" in the neutral color with a diamond. Marks that share a group share a color and a shape.
@@ -10361,33 +10237,6 @@ export namespace Components {
         "value": string;
     }
     /**
-     * A group of 3 choices that sets the page theme: light, dark, or the setting of the device. It sets `data-theme` on
-     * the `html` element (for "System" it removes it, or sets `system` when the config of the library has dark as its default) and saves the choice in `localStorage`.
-     * @fires cf-theme-change - The theme changed. `detail.value` is `light`, `dark`, or `system`. `detail.resolved` is
-     * `light` or `dark`, the theme in effect.
-     */
-    interface CfThemeToggle {
-        /**
-          * Hides the legend and draws the options closer together.
-          * @default false
-         */
-        "compact": boolean;
-        /**
-          * The text of the legend. Without it, the text `theme` of the language of the page: "Theme" in English.
-         */
-        "label"?: string;
-        /**
-          * The key under which the choice is kept in the browser.
-          * @default 'cf-theme'
-         */
-        "storageKey": string;
-        /**
-          * The chosen theme: light, dark, or system.
-          * @default ''
-         */
-        "value": '' | ThemeChoice;
-    }
-    /**
      * A text field for a time of day, with a list of times every 15, 30, or 60 minutes. The user types a time such as
      * "9:30 a.m." or picks one from the list. The element has no time zone unless it is given one: `zone` is the short label shown in the
      * field, such as "UTC", and `zone-name` is the long name, such as "Central European Time". The hint says that all times are in the zone
@@ -10968,62 +10817,6 @@ export namespace Components {
         "variant": 'default' | 'plain' | 'spaced';
     }
     /**
-     * The account button of the app header. It opens a menu with the name and account of the signed-in person and their
-     * account actions. It extends `cf-dropdown-menu` and follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
-     * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`. "Sign out" is `sign-out`.
-     */
-    interface CfUserMenu {
-        /**
-          * The account of the signed-in person, shown under the name in the menu.
-          * @default ''
-         */
-        "account": string;
-        /**
-          * The edge of the trigger that the menu lines up with: start or end.
-          * @default 'end'
-         */
-        "align": MenuAlign;
-        /**
-          * Hides the name beside the avatar. The name stays as the accessible name.
-          * @default false
-         */
-        "avatarOnly": boolean;
-        /**
-          * Turns the menu off: it cannot be used and the keyboard skips it.
-          * @default false
-         */
-        "disabled": boolean;
-        /**
-          * The entries to show, as a list.
-          * @default [   { label: 'settings', value: 'settings' },   { label: 'signOut', value: 'sign-out', divider: true }, ]
-         */
-        "items": DropdownMenuItem[];
-        /**
-          * The text of the button that opens the menu. Without it, the text `actions` of the language of the page: "Actions" in English.
-         */
-        "label"?: string;
-        /**
-          * The name of the signed-in person. The initials and the identity block come from it.
-          * @default ''
-         */
-        "name": string;
-        /**
-          * Whether the menu is open.
-          * @default false
-         */
-        "open": boolean;
-        /**
-          * The size of the button that opens the menu: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * The look of the button that opens the menu: primary, secondary, or tertiary.
-          * @default 'tertiary'
-         */
-        "variant": MenuButtonVariant;
-    }
-    /**
      * A chart that shows how a starting value changes to an ending value through increases and decreases. `data` is
      * [{ label, value, total }]. An item with `total: true` is a total drawn from zero (its `value` is the level, and when
      * it is left out the running total is used). Every other item is a change that is added to the running total.
@@ -11088,10 +10881,6 @@ export namespace Components {
 export interface CfAccordionItemCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfAccordionItemElement;
-}
-export interface CfAddressEntryCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfAddressEntryElement;
 }
 export interface CfAlertBannerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -11273,9 +11062,9 @@ export interface CfInlineEditCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfInlineEditElement;
 }
-export interface CfInteractiveLegendCustomEvent<T> extends CustomEvent<T> {
+export interface CfLegendCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLCfInteractiveLegendElement;
+    target: HTMLCfLegendElement;
 }
 export interface CfLightboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -11365,10 +11154,6 @@ export interface CfRegionMapCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfRegionMapElement;
 }
-export interface CfRoadmapChartCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfRoadmapChartElement;
-}
 export interface CfScatterPlotCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfScatterPlotElement;
@@ -11417,10 +11202,6 @@ export interface CfTaskListCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfTaskListElement;
 }
-export interface CfThemeToggleCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfThemeToggleElement;
-}
 export interface CfTimePickerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfTimePickerElement;
@@ -11436,10 +11217,6 @@ export interface CfTreeViewCustomEvent<T> extends CustomEvent<T> {
 export interface CfTreemapCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfTreemapElement;
-}
-export interface CfUserMenuCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfUserMenuElement;
 }
 export interface CfWaterfallChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -11511,37 +11288,6 @@ declare global {
     var HTMLCfActivityItemElement: {
         prototype: HTMLCfActivityItemElement;
         new (): HTMLCfActivityItemElement;
-    };
-    interface HTMLCfAddressEntryElementEventMap {
-        "cf-address-invalid": {
-    errors: AddressErrors;
-  };
-    }
-    /**
-     * The fields that collect one United States postal address: street, unit, city, state, and ZIP code, in a group named
-     * by the legend. The element checks the fields when its form is submitted. When a field has a problem, it stops the
-     * submit event, shows an error summary and a message at each field, and moves focus to the summary. The `submit` event
-     * of the form reaches the page only for a valid address. The user's text is not changed, and a form submits the five
-     * values, trimmed, under the field names (`street`, `unit`, `city`, `state`, `zip`), each with the `name` attribute
-     * and a hyphen in front when `name` is set. In a `cf-form` the form does the checking and lists the problems with those of its other fields.
-     * @fires input - Native input event, on each change to the text of a field.
-     * @fires change - When the user commits a change to a field.
-     * @fires cf-address-invalid - When the form is submitted and the address has problems. The submit is stopped. Detail:
-     * `{ errors }`, the messages by field name.
-     */
-    interface HTMLCfAddressEntryElement extends Components.CfAddressEntry, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfAddressEntryElementEventMap>(type: K, listener: (this: HTMLCfAddressEntryElement, ev: CfAddressEntryCustomEvent<HTMLCfAddressEntryElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfAddressEntryElementEventMap>(type: K, listener: (this: HTMLCfAddressEntryElement, ev: CfAddressEntryCustomEvent<HTMLCfAddressEntryElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfAddressEntryElement: {
-        prototype: HTMLCfAddressEntryElement;
-        new (): HTMLCfAddressEntryElement;
     };
     interface HTMLCfAlertBannerElementEventMap {
         "cf-close": { reason: 'close-button' };
@@ -12691,26 +12437,6 @@ declare global {
         new (): HTMLCfDiagramGroupElement;
     };
     /**
-     * A diagram legend says what the shapes, the lines and the colors of a diagram mean. Put a `cf-diagram-legend-item` in it for each, with the same settings as
-     * in the diagram.
-     */
-    interface HTMLCfDiagramLegendElement extends Components.CfDiagramLegend, HTMLStencilElement {
-    }
-    var HTMLCfDiagramLegendElement: {
-        prototype: HTMLCfDiagramLegendElement;
-        new (): HTMLCfDiagramLegendElement;
-    };
-    /**
-     * One entry of a `cf-diagram-legend`: a symbol and what it means. It draws nothing itself: the legend draws it. Give it the same settings as the node, the
-     * connector or the group that it explains, so the symbol looks the same.
-     */
-    interface HTMLCfDiagramLegendItemElement extends Components.CfDiagramLegendItem, HTMLStencilElement {
-    }
-    var HTMLCfDiagramLegendItemElement: {
-        prototype: HTMLCfDiagramLegendItemElement;
-        new (): HTMLCfDiagramLegendItemElement;
-    };
-    /**
      * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
      * kind it is, and the label names it. It grows with its text.
      * Give it an `id` and join it to others with `connector`.
@@ -12842,6 +12568,9 @@ declare global {
      * submenu. `divider: true` draws a line above the item.
      * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
      * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
+     * What opens the menu can be anything: an element with `slot="trigger"` takes the place of the label, the icon and the chevron inside the button, such as an
+     * avatar and a name. `variant="plain"` then takes the frame, the fill and the padding of a button away, so the element is all that shows. An element with
+     * `slot="header"` shows above the items, such as the name and the account of the person who is signed in.
      * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has
      * no value.
      */
@@ -13168,6 +12897,9 @@ declare global {
      * [{ id, label, phase, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
      * start. `phases` is [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
      * A wide container shows a task list column beside the bars; a narrow one shows each task name above its bar.
+     * With `layout="lanes"` it is a roadmap: each phase that has a `key` is a lane, the columns are quarters or months (`period`), and a task
+     * is a bar with its name inside, from the period of its start to the period of its end. Bars that do not overlap share a row of their
+     * lane. Each bar shows the `status` of its task (`planned`, `in-progress` or `done`) as a shape, the bar style, and a word.
      * @fires cf-point-focus - When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }.
      */
     interface HTMLCfGanttChartElement extends Components.CfGanttChart, HTMLStencilElement {
@@ -13449,36 +13181,12 @@ declare global {
         prototype: HTMLCfInlineMessageElement;
         new (): HTMLCfInlineMessageElement;
     };
-    interface HTMLCfInteractiveLegendElementEventMap {
-        "cf-series-toggle": SeriesToggleDetail;
-    }
-    /**
-     * A legend whose items switch series on and off. Each item is a toggle button with aria-pressed. A series keeps its
-     * color slot while it is hidden and when the series around it change.
-     * `items` is [{ key, label, slot, shape, value }]. `slot` (1 to 8) is the categorical color, and defaults to the item's
-     * position. `shape` is square (default), dot, line, triangle, diamond, and `tone="neutral"` draws the neutral color.
-     * `hidden` is the list of hidden keys.
-     * @fires cf-series-toggle - When an item is switched or Show all is chosen. detail: { key, visible, hidden }.
-     */
-    interface HTMLCfInteractiveLegendElement extends Components.CfInteractiveLegend, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfInteractiveLegendElementEventMap>(type: K, listener: (this: HTMLCfInteractiveLegendElement, ev: CfInteractiveLegendCustomEvent<HTMLCfInteractiveLegendElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfInteractiveLegendElementEventMap>(type: K, listener: (this: HTMLCfInteractiveLegendElement, ev: CfInteractiveLegendCustomEvent<HTMLCfInteractiveLegendElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfInteractiveLegendElement: {
-        prototype: HTMLCfInteractiveLegendElement;
-        new (): HTMLCfInteractiveLegendElement;
-    };
     /**
      * A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a
      * `cf-key-value-list-row` between the tags, with the label as an attribute and the value as its content. A list of plain
      * text pairs can also be set with the `rows` property. The list is a `dl` element, so assistive technology announces
-     * the terms and their descriptions.
+     * the terms and their descriptions. A value can be another `cf-key-value-list`, to any depth: it is drawn under its label,
+     * indented, and it is a group that has the label as its name.
      */
     interface HTMLCfKeyValueListElement extends Components.CfKeyValueList, HTMLStencilElement {
     }
@@ -13495,17 +13203,43 @@ declare global {
         prototype: HTMLCfKeyValueListRowElement;
         new (): HTMLCfKeyValueListRowElement;
     };
+    interface HTMLCfLegendElementEventMap {
+        "cf-series-toggle": SeriesToggleDetail;
+    }
     /**
-     * A legend names the series of a chart: a swatch with the color and the shape of the series, and its label. The entries
-     * are a property: `items` is [{ label, value, slot, color }]. `slot` is the chart color from 1 to 8, or a severity level
-     * (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of
-     * its position. `color` is a palette color name, for a category that is not a chart series.
+     * A legend says what the marks of a chart or a diagram mean: a mark and its label. The entries are a property, tags between the tags of
+     * the legend, or both. `items` is [{ label, value, slot, color, shape, icon, section, key }]. `slot` is the chart color from 1 to 8, or a
+     * severity level (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of
+     * its position. `color` is a palette color name, for a category that is not a chart series. A `cf-legend-item` tag takes the same
+     * settings.
+     * A mark is a swatch of a color in a shape, an icon, or the symbol of a diagram: a node, a connector, a group or a step (`symbol`).
+     * Entries with the same `section` stand together under that title. With `interactive`, each entry is a button that switches its series
+     * off and on: `hidden` holds the keys that are off, and a series keeps its color while it is hidden.
+     * @fires cf-series-toggle - When an entry is switched or Show all is chosen. detail: { key, visible, hidden }.
      */
     interface HTMLCfLegendElement extends Components.CfLegend, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfLegendElementEventMap>(type: K, listener: (this: HTMLCfLegendElement, ev: CfLegendCustomEvent<HTMLCfLegendElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfLegendElementEventMap>(type: K, listener: (this: HTMLCfLegendElement, ev: CfLegendCustomEvent<HTMLCfLegendElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfLegendElement: {
         prototype: HTMLCfLegendElement;
         new (): HTMLCfLegendElement;
+    };
+    /**
+     * One entry of a `cf-legend`: a mark and what it means. It draws nothing itself: the legend draws it. For the symbol of a diagram, give it
+     * the same settings as the node, the connector or the group that it explains, so the symbol looks the same.
+     */
+    interface HTMLCfLegendItemElement extends Components.CfLegendItem, HTMLStencilElement {
+    }
+    var HTMLCfLegendItemElement: {
+        prototype: HTMLCfLegendItemElement;
+        new (): HTMLCfLegendItemElement;
     };
     interface HTMLCfLightboxElementEventMap {
         "cf-item-change": { current: number };
@@ -13687,7 +13421,8 @@ declare global {
     /**
      * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
      * that is the shortest so far, so items are read, and reached with Tab, in the order of the page. The number of columns
-     * follows the width of the element.
+     * follows the width of the element. With `direction="rows"` the items go in rows of one height, each as wide as it is at that height, as a wall of pictures;
+     * the rows are filled from the start to the end, in the order of the page.
      */
     interface HTMLCfMasonryElement extends Components.CfMasonry, HTMLStencilElement {
     }
@@ -14454,30 +14189,6 @@ declare global {
         prototype: HTMLCfRingProgressElement;
         new (): HTMLCfRingProgressElement;
     };
-    interface HTMLCfRoadmapChartElementEventMap {
-        "cf-point-focus": RoadmapPointFocus;
-    }
-    /**
-     * A quarter-based view of initiatives in lanes, such as the work of a platform team across 6 quarters. `lanes` is
-     * [{ key, label }]. `initiatives` is [{ id, label, lane, start, end, status }], with `start` and `end` as quarters such as
-     * `2026-Q4` and `status` as `planned`, `in-progress`, or `done`. Status shows as a shape, the bar style, and a word.
-     * A narrow container turns the lanes into sections and puts each name above its bar.
-     * @fires cf-point-focus - When an initiative becomes the active reading, by pointer or keyboard. detail: { index, ...initiative }.
-     */
-    interface HTMLCfRoadmapChartElement extends Components.CfRoadmapChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfRoadmapChartElementEventMap>(type: K, listener: (this: HTMLCfRoadmapChartElement, ev: CfRoadmapChartCustomEvent<HTMLCfRoadmapChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfRoadmapChartElementEventMap>(type: K, listener: (this: HTMLCfRoadmapChartElement, ev: CfRoadmapChartCustomEvent<HTMLCfRoadmapChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfRoadmapChartElement: {
-        prototype: HTMLCfRoadmapChartElement;
-        new (): HTMLCfRoadmapChartElement;
-    };
     interface HTMLCfScatterPlotElementEventMap {
         "cf-point-focus": RowFocus;
     }
@@ -15146,32 +14857,6 @@ declare global {
         prototype: HTMLCfTextareaElement;
         new (): HTMLCfTextareaElement;
     };
-    interface HTMLCfThemeToggleElementEventMap {
-        "cf-theme-change": {
-    value: ThemeChoice;
-    resolved: 'light' | 'dark';
-  };
-    }
-    /**
-     * A group of 3 choices that sets the page theme: light, dark, or the setting of the device. It sets `data-theme` on
-     * the `html` element (for "System" it removes it, or sets `system` when the config of the library has dark as its default) and saves the choice in `localStorage`.
-     * @fires cf-theme-change - The theme changed. `detail.value` is `light`, `dark`, or `system`. `detail.resolved` is
-     * `light` or `dark`, the theme in effect.
-     */
-    interface HTMLCfThemeToggleElement extends Components.CfThemeToggle, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfThemeToggleElementEventMap>(type: K, listener: (this: HTMLCfThemeToggleElement, ev: CfThemeToggleCustomEvent<HTMLCfThemeToggleElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfThemeToggleElementEventMap>(type: K, listener: (this: HTMLCfThemeToggleElement, ev: CfThemeToggleCustomEvent<HTMLCfThemeToggleElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfThemeToggleElement: {
-        prototype: HTMLCfThemeToggleElement;
-        new (): HTMLCfThemeToggleElement;
-    };
     interface HTMLCfTimePickerElementEventMap {
         "cf-filter-error": {
     text: string;
@@ -15373,28 +15058,6 @@ declare global {
         prototype: HTMLCfUnorderedListElement;
         new (): HTMLCfUnorderedListElement;
     };
-    interface HTMLCfUserMenuElementEventMap {
-        "cf-select": MenuChoice;
-    }
-    /**
-     * The account button of the app header. It opens a menu with the name and account of the signed-in person and their
-     * account actions. It extends `cf-dropdown-menu` and follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
-     * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`. "Sign out" is `sign-out`.
-     */
-    interface HTMLCfUserMenuElement extends Components.CfUserMenu, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfUserMenuElementEventMap>(type: K, listener: (this: HTMLCfUserMenuElement, ev: CfUserMenuCustomEvent<HTMLCfUserMenuElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfUserMenuElementEventMap>(type: K, listener: (this: HTMLCfUserMenuElement, ev: CfUserMenuCustomEvent<HTMLCfUserMenuElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfUserMenuElement: {
-        prototype: HTMLCfUserMenuElement;
-        new (): HTMLCfUserMenuElement;
-    };
     interface HTMLCfWaterfallChartElementEventMap {
         "cf-point-focus": {
     index: number;
@@ -15429,7 +15092,6 @@ declare global {
         "cf-accordion": HTMLCfAccordionElement;
         "cf-accordion-item": HTMLCfAccordionItemElement;
         "cf-activity-item": HTMLCfActivityItemElement;
-        "cf-address-entry": HTMLCfAddressEntryElement;
         "cf-alert-banner": HTMLCfAlertBannerElement;
         "cf-alluvial-chart": HTMLCfAlluvialChartElement;
         "cf-app-footer": HTMLCfAppFooterElement;
@@ -15495,8 +15157,6 @@ declare global {
         "cf-details": HTMLCfDetailsElement;
         "cf-diagram-canvas": HTMLCfDiagramCanvasElement;
         "cf-diagram-group": HTMLCfDiagramGroupElement;
-        "cf-diagram-legend": HTMLCfDiagramLegendElement;
-        "cf-diagram-legend-item": HTMLCfDiagramLegendItemElement;
         "cf-diagram-node": HTMLCfDiagramNodeElement;
         "cf-diverging-bar-chart": HTMLCfDivergingBarChartElement;
         "cf-document-canvas": HTMLCfDocumentCanvasElement;
@@ -15535,10 +15195,10 @@ declare global {
         "cf-incident-communication": HTMLCfIncidentCommunicationElement;
         "cf-inline-edit": HTMLCfInlineEditElement;
         "cf-inline-message": HTMLCfInlineMessageElement;
-        "cf-interactive-legend": HTMLCfInteractiveLegendElement;
         "cf-key-value-list": HTMLCfKeyValueListElement;
         "cf-key-value-list-row": HTMLCfKeyValueListRowElement;
         "cf-legend": HTMLCfLegendElement;
+        "cf-legend-item": HTMLCfLegendItemElement;
         "cf-lightbox": HTMLCfLightboxElement;
         "cf-line-chart": HTMLCfLineChartElement;
         "cf-link": HTMLCfLinkElement;
@@ -15592,7 +15252,6 @@ declare global {
         "cf-region-map": HTMLCfRegionMapElement;
         "cf-review-decision": HTMLCfReviewDecisionElement;
         "cf-ring-progress": HTMLCfRingProgressElement;
-        "cf-roadmap-chart": HTMLCfRoadmapChartElement;
         "cf-scatter-plot": HTMLCfScatterPlotElement;
         "cf-scroll-wrapper": HTMLCfScrollWrapperElement;
         "cf-search-input": HTMLCfSearchInputElement;
@@ -15636,7 +15295,6 @@ declare global {
         "cf-task-list": HTMLCfTaskListElement;
         "cf-text-input": HTMLCfTextInputElement;
         "cf-textarea": HTMLCfTextareaElement;
-        "cf-theme-toggle": HTMLCfThemeToggleElement;
         "cf-time-picker": HTMLCfTimePickerElement;
         "cf-time-range-picker": HTMLCfTimeRangePickerElement;
         "cf-timeline": HTMLCfTimelineElement;
@@ -15649,7 +15307,6 @@ declare global {
         "cf-tree-view": HTMLCfTreeViewElement;
         "cf-treemap": HTMLCfTreemapElement;
         "cf-unordered-list": HTMLCfUnorderedListElement;
-        "cf-user-menu": HTMLCfUserMenuElement;
         "cf-waterfall-chart": HTMLCfWaterfallChartElement;
     }
 }
@@ -15762,69 +15419,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "time"?: string;
-    }
-    /**
-     * The fields that collect one United States postal address: street, unit, city, state, and ZIP code, in a group named
-     * by the legend. The element checks the fields when its form is submitted. When a field has a problem, it stops the
-     * submit event, shows an error summary and a message at each field, and moves focus to the summary. The `submit` event
-     * of the form reaches the page only for a valid address. The user's text is not changed, and a form submits the five
-     * values, trimmed, under the field names (`street`, `unit`, `city`, `state`, `zip`), each with the `name` attribute
-     * and a hyphen in front when `name` is set. In a `cf-form` the form does the checking and lists the problems with those of its other fields.
-     * @fires input - Native input event, on each change to the text of a field.
-     * @fires change - When the user commits a change to a field.
-     * @fires cf-address-invalid - When the form is submitted and the address has problems. The submit is stopped. Detail:
-     * `{ errors }`, the messages by field name.
-     */
-    interface CfAddressEntry {
-        /**
-          * The number of columns, from 1 to 12, as a form layout has them. With 1 every field has its own line.
-          * @default 12
-         */
-        "columns"?: number;
-        /**
-          * Turns the item off: it cannot be used and the keyboard skips it.
-          * @default false
-         */
-        "disabled"?: boolean;
-        /**
-          * The problems to show, as messages by field name.
-          * @default {}
-         */
-        "errors"?: AddressErrors;
-        /**
-          * How many of the columns each field takes, by field name. A field that is left out keeps its usual number: 12 for `street` and `unit`, 5 for `city`, 4 for `state`, 3 for `zip`.
-          * @default {}
-         */
-        "fieldColumns"?: AddressColumns;
-        /**
-          * The `id` of a `<form>` element to associate this element with.
-         */
-        "form"?: string;
-        /**
-          * The text of the legend of the group. Without it, the text `mailingAddress` of the language of the page: "Mailing address" in English.
-         */
-        "legend"?: string;
-        /**
-          * The name the value is sent under with a form.
-          * @default ''
-         */
-        "name"?: string;
-        /**
-          * When the form is submitted and the address has problems. The submit is stopped. Detail: `{ errors }`, the messages by field name.
-         */
-        "onCf-address-invalid"?: (event: CfAddressEntryCustomEvent<{
-    errors: AddressErrors;
-  }>) => void;
-        /**
-          * Lets the address stay empty. An address the user has not started has no errors.
-          * @default false
-         */
-        "optionalAddress"?: boolean;
-        /**
-          * The values of the address fields: street, unit, city, state, and zip.
-          * @default {}
-         */
-        "values"?: AddressValues;
     }
     /**
      * A message for a whole page or service, full width at the top of the content.
@@ -19302,77 +18896,6 @@ declare namespace LocalJSX {
         "label"?: string;
     }
     /**
-     * A diagram legend says what the shapes, the lines and the colors of a diagram mean. Put a `cf-diagram-legend-item` in it for each, with the same settings as
-     * in the diagram.
-     */
-    interface CfDiagramLegend {
-        /**
-          * How the entries lie: in columns, or one below the other, such as beside a diagram.
-          * @default 'across'
-         */
-        "direction"?: 'across' | 'down';
-        /**
-          * The heading, such as "Legend". It also names the list for a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-    }
-    /**
-     * One entry of a `cf-diagram-legend`: a symbol and what it means. It draws nothing itself: the legend draws it. Give it the same settings as the node, the
-     * connector or the group that it explains, so the symbol looks the same.
-     */
-    interface CfDiagramLegendItem {
-        /**
-          * Which ends of a connector have an arrowhead.
-          * @default 'end'
-         */
-        "arrows"?: 'end' | 'start' | 'both' | 'none';
-        /**
-          * The border of a group.
-          * @default 'solid'
-         */
-        "border"?: 'solid' | 'dashed';
-        /**
-          * The color: 0 for neutral, or 1 to 8 for a chart color of the brand.
-          * @default 0
-         */
-        "color"?: number;
-        /**
-          * How much a node stands out.
-          * @default 'none'
-         */
-        "emphasis"?: 'none' | 'strong' | 'quiet';
-        /**
-          * The icon of a node.
-         */
-        "icon"?: IconName;
-        /**
-          * What the symbol means, in 1 to 5 words.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The line of a connector.
-          * @default 'solid'
-         */
-        "line"?: 'solid' | 'dashed' | 'dotted';
-        /**
-          * The shape of a node.
-          * @default 'box'
-         */
-        "shape"?: 'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note';
-        /**
-          * Whether the path of a connector carries anything.
-          * @default 'open'
-         */
-        "state"?: 'open' | 'closed' | 'broken';
-        /**
-          * What the entry explains: a node, a connector, a group, or the number of a step.
-          * @default 'node'
-         */
-        "symbol"?: 'node' | 'connector' | 'group' | 'step';
-    }
-    /**
      * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
      * kind it is, and the label names it. It grows with its text.
      * Give it an `id` and join it to others with `connector`.
@@ -19686,6 +19209,9 @@ declare namespace LocalJSX {
      * submenu. `divider: true` draws a line above the item.
      * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
      * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
+     * What opens the menu can be anything: an element with `slot="trigger"` takes the place of the label, the icon and the chevron inside the button, such as an
+     * avatar and a name. `variant="plain"` then takes the frame, the fill and the padding of a button away, so the element is all that shows. An element with
+     * `slot="header"` shows above the items, such as the name and the account of the person who is signed in.
      * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has
      * no value.
      */
@@ -19733,10 +19259,10 @@ declare namespace LocalJSX {
          */
         "size"?: Size;
         /**
-          * The look of the button that opens the menu: primary, secondary, or tertiary.
+          * The look of the button that opens the menu: primary, secondary, tertiary, or plain. Plain has no frame, fill or padding: for content of the `trigger` slot that brings its own look.
           * @default 'secondary'
          */
-        "variant"?: MenuButtonVariant;
+        "variant"?: MenuButtonVariant | 'plain';
     }
     /**
      * A chart drawn with Apache ECharts for large zoomable data, flows (Sankey), calendar heatmaps, and graphs. The
@@ -20432,6 +19958,9 @@ declare namespace LocalJSX {
      * [{ id, label, phase, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
      * start. `phases` is [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
      * A wide container shows a task list column beside the bars; a narrow one shows each task name above its bar.
+     * With `layout="lanes"` it is a roadmap: each phase that has a `key` is a lane, the columns are quarters or months (`period`), and a task
+     * is a bar with its name inside, from the period of its start to the period of its end. Bars that do not overlap share a row of their
+     * lane. Each bar shows the `status` of its task (`planned`, `in-progress` or `done`) as a shape, the bar style, and a word.
      * @fires cf-point-focus - When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }.
      */
     interface CfGanttChart {
@@ -20460,6 +19989,11 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * A date in the first period that the lanes layout shows, as YYYY-MM-DD. The default is the earliest start.
+          * @default ''
+         */
+        "from"?: string;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
@@ -20470,9 +20004,19 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * How the tasks are laid out: `rows` gives each task a row on a date axis, and `lanes` puts the tasks of a phase in one lane, on columns of periods.
+          * @default 'rows'
+         */
+        "layout"?: 'rows' | 'lanes';
+        /**
           * When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }.
          */
         "onCf-point-focus"?: (event: CfGanttChartCustomEvent<GanttPointFocus>) => void;
+        /**
+          * The columns of the lanes layout: quarters or months.
+          * @default 'quarter'
+         */
+        "period"?: GanttPeriod;
         /**
           * The groups of tasks, each with a key, a label, and a categorical color.
           * @default []
@@ -20498,6 +20042,11 @@ declare namespace LocalJSX {
           * @default []
          */
         "tasks"?: GanttTask[];
+        /**
+          * A date in the last period that the lanes layout shows, as YYYY-MM-DD. The default is the latest end.
+          * @default ''
+         */
+        "to"?: string;
         /**
           * The date that Today marks, as YYYY-MM-DD. The default is the current date.
           * @default ''
@@ -21217,43 +20766,11 @@ declare namespace LocalJSX {
         "variant"?: 'info' | 'success' | 'warning' | 'error';
     }
     /**
-     * A legend whose items switch series on and off. Each item is a toggle button with aria-pressed. A series keeps its
-     * color slot while it is hidden and when the series around it change.
-     * `items` is [{ key, label, slot, shape, value }]. `slot` (1 to 8) is the categorical color, and defaults to the item's
-     * position. `shape` is square (default), dot, line, triangle, diamond, and `tone="neutral"` draws the neutral color.
-     * `hidden` is the list of hidden keys.
-     * @fires cf-series-toggle - When an item is switched or Show all is chosen. detail: { key, visible, hidden }.
-     */
-    interface CfInteractiveLegend {
-        /**
-          * The keys of the series that are switched off.
-          * @default []
-         */
-        "hidden"?: string[];
-        /**
-          * The entries to show, as a list.
-          * @default []
-         */
-        "items"?: LegendItem[];
-        /**
-          * The accessible name of the legend. Without it, the text `series` of the language of the page: "Series" in English.
-         */
-        "label"?: string;
-        /**
-          * The fewest series that must stay on.
-          * @default 1
-         */
-        "minVisible"?: number;
-        /**
-          * When an item is switched or Show all is chosen. detail: { key, visible, hidden }.
-         */
-        "onCf-series-toggle"?: (event: CfInteractiveLegendCustomEvent<SeriesToggleDetail>) => void;
-    }
-    /**
      * A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a
      * `cf-key-value-list-row` between the tags, with the label as an attribute and the value as its content. A list of plain
      * text pairs can also be set with the `rows` property. The list is a `dl` element, so assistive technology announces
-     * the terms and their descriptions.
+     * the terms and their descriptions. A value can be another `cf-key-value-list`, to any depth: it is drawn under its label,
+     * indented, and it is a group that has the label as its name.
      */
     interface CfKeyValueList {
         /**
@@ -21288,28 +20805,62 @@ declare namespace LocalJSX {
         "label"?: string;
     }
     /**
-     * A legend names the series of a chart: a swatch with the color and the shape of the series, and its label. The entries
-     * are a property: `items` is [{ label, value, slot, color }]. `slot` is the chart color from 1 to 8, or a severity level
-     * (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of
-     * its position. `color` is a palette color name, for a category that is not a chart series.
+     * A legend says what the marks of a chart or a diagram mean: a mark and its label. The entries are a property, tags between the tags of
+     * the legend, or both. `items` is [{ label, value, slot, color, shape, icon, section, key }]. `slot` is the chart color from 1 to 8, or a
+     * severity level (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of
+     * its position. `color` is a palette color name, for a category that is not a chart series. A `cf-legend-item` tag takes the same
+     * settings.
+     * A mark is a swatch of a color in a shape, an icon, or the symbol of a diagram: a node, a connector, a group or a step (`symbol`).
+     * Entries with the same `section` stand together under that title. With `interactive`, each entry is a button that switches its series
+     * off and on: `hidden` holds the keys that are off, and a series keeps its color while it is hidden.
+     * @fires cf-series-toggle - When an entry is switched or Show all is chosen. detail: { key, visible, hidden }.
      */
     interface CfLegend {
+        /**
+          * Draws a frame and a surface around the legend, such as for a legend that lies on a diagram.
+          * @default false
+         */
+        "framed"?: boolean;
+        /**
+          * A heading above the entries, such as "Legend".
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The keys of the entries that are switched off, in a legend that is `interactive`.
+          * @default []
+         */
+        "hidden"?: string[];
+        /**
+          * Makes each entry a button that switches its series off and on.
+          * @default false
+         */
+        "interactive"?: boolean;
         /**
           * The entries to show, as a list.
           * @default []
          */
-        "items"?: LegendItem1[];
+        "items"?: LegendItem[];
         /**
-          * The accessible name of the legend, read by a screen reader. Without it, the text `chartLegend` of the language of the page: "Chart legend" in English.
+          * The accessible name of the legend, read by a screen reader. Without it, the heading, or else the text `chartLegend` of the language of the page: "Chart legend" in English.
          */
         "label"?: string;
         /**
-          * The direction of the entries: horizontal or vertical.
+          * How the entries lie: in a row that wraps, one below the other, or in columns of one width.
           * @default 'horizontal'
          */
-        "layout"?: 'horizontal' | 'vertical';
+        "layout"?: 'horizontal' | 'vertical' | 'columns';
         /**
-          * The shape of the swatches: square, line, or dot.
+          * The fewest entries that must stay on.
+          * @default 1
+         */
+        "minVisible"?: number;
+        /**
+          * When an entry is switched or Show all is chosen. detail: { key, visible, hidden }.
+         */
+        "onCf-series-toggle"?: (event: CfLegendCustomEvent<SeriesToggleDetail>) => void;
+        /**
+          * The shape of the swatches: square, line, or dot. An entry with a shape of its own keeps it.
           * @default 'square'
          */
         "shape"?: 'square' | 'line' | 'dot';
@@ -21318,6 +20869,70 @@ declare namespace LocalJSX {
           * @default false
          */
         "showValues"?: boolean;
+    }
+    /**
+     * One entry of a `cf-legend`: a mark and what it means. It draws nothing itself: the legend draws it. For the symbol of a diagram, give it
+     * the same settings as the node, the connector or the group that it explains, so the symbol looks the same.
+     */
+    interface CfLegendItem {
+        /**
+          * Which ends of a connector have an arrowhead.
+          * @default 'end'
+         */
+        "arrows"?: 'end' | 'start' | 'both' | 'none';
+        /**
+          * The border of a group.
+          * @default 'solid'
+         */
+        "border"?: 'solid' | 'dashed';
+        /**
+          * The color: a chart color of the brand from 1 to 8, a severity level such as `severity-high`, or the name of a palette color. Without it, a swatch takes the color of its place and a symbol is neutral.
+          * @default ''
+         */
+        "color"?: string;
+        /**
+          * How much a node stands out.
+          * @default 'none'
+         */
+        "emphasis"?: 'none' | 'strong' | 'quiet';
+        /**
+          * An icon: the mark of a swatch, in its color, or the icon of a node.
+         */
+        "icon"?: IconName;
+        /**
+          * What the mark means, in 1 to 5 words.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The line of a connector.
+          * @default 'solid'
+         */
+        "line"?: 'solid' | 'dashed' | 'dotted';
+        /**
+          * The title of the section of the legend that the entry stands in. Entries with the same title stand together.
+          * @default ''
+         */
+        "section"?: string;
+        /**
+          * The shape: of a swatch (square, dot, line, triangle, diamond), or of a node (box, pill, diamond, cylinder, tube, document, stack, note).
+         */
+        "shape"?: 'square' | 'dot' | 'line' | 'triangle' | 'diamond' | 'box' | 'pill' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note';
+        /**
+          * Whether the path of a connector carries anything.
+          * @default 'open'
+         */
+        "state"?: 'open' | 'closed' | 'broken';
+        /**
+          * What the mark is: a swatch of a color, or the symbol of a node, a connector, a group, or the number of a step of a diagram.
+          * @default 'color'
+         */
+        "symbol"?: LegendSymbol;
+        /**
+          * The value of the entry, drawn after its label when the legend has `show-values`.
+          * @default ''
+         */
+        "value"?: string;
     }
     /**
      * A lightbox opens anything of a page large over it: a picture, a video, a map, a chart. Each element between its tags is one item, and none of them shows
@@ -21704,7 +21319,8 @@ declare namespace LocalJSX {
     /**
      * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
      * that is the shortest so far, so items are read, and reached with Tab, in the order of the page. The number of columns
-     * follows the width of the element.
+     * follows the width of the element. With `direction="rows"` the items go in rows of one height, each as wide as it is at that height, as a wall of pictures;
+     * the rows are filled from the start to the end, in the order of the page.
      */
     interface CfMasonry {
         /**
@@ -21713,10 +21329,20 @@ declare namespace LocalJSX {
          */
         "columnWidth"?: 'sm' | 'md' | 'lg';
         /**
+          * The direction: `columns` of one width where each item keeps its height, or `rows` of one height where each item keeps its width.
+          * @default 'columns'
+         */
+        "direction"?: 'columns' | 'rows';
+        /**
           * The space between the items: tight, default, or loose.
           * @default 'default'
          */
         "gap"?: 'tight' | 'default' | 'loose';
+        /**
+          * The height of a row, when the direction is rows: sm (128 px), md (200 px), or lg (280 px).
+          * @default 'md'
+         */
+        "rowHeight"?: 'sm' | 'md' | 'lg';
     }
     /**
      * A grid of rows and columns with a symbol and a status name in each cell, such as the state of each compliance control
@@ -23974,93 +23600,6 @@ declare namespace LocalJSX {
         "value"?: number;
     }
     /**
-     * A quarter-based view of initiatives in lanes, such as the work of a platform team across 6 quarters. `lanes` is
-     * [{ key, label }]. `initiatives` is [{ id, label, lane, start, end, status }], with `start` and `end` as quarters such as
-     * `2026-Q4` and `status` as `planned`, `in-progress`, or `done`. Status shows as a shape, the bar style, and a word.
-     * A narrow container turns the lanes into sections and puts each name above its bar.
-     * @fires cf-point-focus - When an initiative becomes the active reading, by pointer or keyboard. detail: { index, ...initiative }.
-     */
-    interface CfRoadmapChart {
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data"?: ChartRow[];
-        /**
-          * The heading shown when there is nothing to show. Without it, the text `noInitiatives` of the language of the page: "No initiatives on the roadmap" in English.
-         */
-        "emptyHeading"?: string;
-        /**
-          * The text shown when there is nothing to show.
-          * @default ''
-         */
-        "emptyText"?: string;
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * The first quarter shown, such as 2026-Q4. The default is the earliest start.
-          * @default ''
-         */
-        "from"?: string;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable"?: boolean;
-        /**
-          * The bars of the roadmap, each with an id, a label, a lane, a start, an end, and a status.
-          * @default []
-         */
-        "initiatives"?: RoadmapInitiative[];
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The rows that group the bars, each with a key and a label.
-          * @default []
-         */
-        "lanes"?: RoadmapLane[];
-        /**
-          * When an initiative becomes the active reading, by pointer or keyboard. detail: { index, ...initiative }.
-         */
-        "onCf-point-focus"?: (event: CfRoadmapChartCustomEvent<RoadmapPointFocus>) => void;
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary"?: string;
-        /**
-          * The last quarter shown, such as 2027-Q1. The default is the latest end.
-          * @default ''
-         */
-        "to"?: string;
-        /**
-          * The date that Today marks, as YYYY-MM-DD. The default is the current date.
-          * @default ''
-         */
-        "today"?: string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
-    }
-    /**
      * A chart that plots each item by two numbers. `data` is [{ id, label, x, y, group }]. `groups` is [{ key, label, slot }],
      * at most 3: each takes a color and a marker shape (circle, square, triangle). A 4th group and every group after it is
      * drawn together as "Other" in the neutral color with a diamond. Marks that share a group share a color and a shape.
@@ -26076,40 +25615,6 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
-     * A group of 3 choices that sets the page theme: light, dark, or the setting of the device. It sets `data-theme` on
-     * the `html` element (for "System" it removes it, or sets `system` when the config of the library has dark as its default) and saves the choice in `localStorage`.
-     * @fires cf-theme-change - The theme changed. `detail.value` is `light`, `dark`, or `system`. `detail.resolved` is
-     * `light` or `dark`, the theme in effect.
-     */
-    interface CfThemeToggle {
-        /**
-          * Hides the legend and draws the options closer together.
-          * @default false
-         */
-        "compact"?: boolean;
-        /**
-          * The text of the legend. Without it, the text `theme` of the language of the page: "Theme" in English.
-         */
-        "label"?: string;
-        /**
-          * The theme changed. `detail.value` is `light`, `dark`, or `system`. `detail.resolved` is `light` or `dark`, the theme in effect.
-         */
-        "onCf-theme-change"?: (event: CfThemeToggleCustomEvent<{
-    value: ThemeChoice;
-    resolved: 'light' | 'dark';
-  }>) => void;
-        /**
-          * The key under which the choice is kept in the browser.
-          * @default 'cf-theme'
-         */
-        "storageKey"?: string;
-        /**
-          * The chosen theme: light, dark, or system.
-          * @default ''
-         */
-        "value"?: '' | ThemeChoice;
-    }
-    /**
      * A text field for a time of day, with a list of times every 15, 30, or 60 minutes. The user types a time such as
      * "9:30 a.m." or picks one from the list. The element has no time zone unless it is given one: `zone` is the short label shown in the
      * field, such as "UTC", and `zone-name` is the long name, such as "Central European Time". The hint says that all times are in the zone
@@ -26703,66 +26208,6 @@ declare namespace LocalJSX {
         "variant"?: 'default' | 'plain' | 'spaced';
     }
     /**
-     * The account button of the app header. It opens a menu with the name and account of the signed-in person and their
-     * account actions. It extends `cf-dropdown-menu` and follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
-     * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`. "Sign out" is `sign-out`.
-     */
-    interface CfUserMenu {
-        /**
-          * The account of the signed-in person, shown under the name in the menu.
-          * @default ''
-         */
-        "account"?: string;
-        /**
-          * The edge of the trigger that the menu lines up with: start or end.
-          * @default 'end'
-         */
-        "align"?: MenuAlign;
-        /**
-          * Hides the name beside the avatar. The name stays as the accessible name.
-          * @default false
-         */
-        "avatarOnly"?: boolean;
-        /**
-          * Turns the menu off: it cannot be used and the keyboard skips it.
-          * @default false
-         */
-        "disabled"?: boolean;
-        /**
-          * The entries to show, as a list.
-          * @default [   { label: 'settings', value: 'settings' },   { label: 'signOut', value: 'sign-out', divider: true }, ]
-         */
-        "items"?: DropdownMenuItem[];
-        /**
-          * The text of the button that opens the menu. Without it, the text `actions` of the language of the page: "Actions" in English.
-         */
-        "label"?: string;
-        /**
-          * The name of the signed-in person. The initials and the identity block come from it.
-          * @default ''
-         */
-        "name"?: string;
-        /**
-          * When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. `detail.checked` says whether an item with a `type` is now checked.
-         */
-        "onCf-select"?: (event: CfUserMenuCustomEvent<MenuChoice>) => void;
-        /**
-          * Whether the menu is open.
-          * @default false
-         */
-        "open"?: boolean;
-        /**
-          * The size of the button that opens the menu: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * The look of the button that opens the menu: primary, secondary, or tertiary.
-          * @default 'tertiary'
-         */
-        "variant"?: MenuButtonVariant;
-    }
-    /**
      * A chart that shows how a starting value changes to an ending value through increases and decreases. `data` is
      * [{ label, value, total }]. An item with `total: true` is a total drawn from zero (its `value` is the level, and when
      * it is left out the running total is used). Every other item is a change that is added to the running total.
@@ -26852,13 +26297,6 @@ declare namespace LocalJSX {
     }
     interface CfActivityItemAttributes {
         "time": string;
-    }
-    interface CfAddressEntryAttributes {
-        "legend": string;
-        "optionalAddress": boolean;
-        "name": string;
-        "disabled": boolean;
-        "columns": number;
     }
     interface CfAlertBannerAttributes {
         "variant": 'info' | 'success' | 'warning' | 'error' | 'emergency';
@@ -27493,22 +26931,6 @@ declare namespace LocalJSX {
         "border": 'solid' | 'dashed';
         "color": number;
     }
-    interface CfDiagramLegendAttributes {
-        "label": string;
-        "direction": 'across' | 'down';
-    }
-    interface CfDiagramLegendItemAttributes {
-        "label": string;
-        "symbol": 'node' | 'connector' | 'group' | 'step';
-        "color": number;
-        "shape": 'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note';
-        "icon": IconName;
-        "emphasis": 'none' | 'strong' | 'quiet';
-        "line": 'solid' | 'dashed' | 'dotted';
-        "arrows": 'end' | 'start' | 'both' | 'none';
-        "state": 'open' | 'closed' | 'broken';
-        "border": 'solid' | 'dashed';
-    }
     interface CfDiagramNodeAttributes {
         "label": string;
         "detail": string;
@@ -27565,7 +26987,7 @@ declare namespace LocalJSX {
     interface CfDropdownMenuAttributes {
         "label": string;
         "open": boolean;
-        "variant": MenuButtonVariant;
+        "variant": MenuButtonVariant | 'plain';
         "size": Size;
         "align": MenuAlign;
         "disabled": boolean;
@@ -27714,6 +27136,10 @@ declare namespace LocalJSX {
         "hideTable": boolean;
         "today": string;
         "dependencies": boolean;
+        "layout": 'rows' | 'lanes';
+        "period": GanttPeriod;
+        "from": string;
+        "to": string;
         "emptyHeading": string;
         "emptyText": string;
     }
@@ -27838,10 +27264,6 @@ declare namespace LocalJSX {
         "live": '' | 'status' | 'alert';
         "plain": boolean;
     }
-    interface CfInteractiveLegendAttributes {
-        "label": string;
-        "minVisible": number;
-    }
     interface CfKeyValueListAttributes {
         "skeletonActive": boolean;
         "variant": 'default' | 'bordered' | 'inline';
@@ -27851,10 +27273,28 @@ declare namespace LocalJSX {
         "label": string;
     }
     interface CfLegendAttributes {
-        "layout": 'horizontal' | 'vertical';
+        "layout": 'horizontal' | 'vertical' | 'columns';
         "shape": 'square' | 'line' | 'dot';
         "showValues": boolean;
         "label": string;
+        "heading": string;
+        "framed": boolean;
+        "interactive": boolean;
+        "minVisible": number;
+    }
+    interface CfLegendItemAttributes {
+        "label": string;
+        "section": string;
+        "value": string;
+        "symbol": LegendSymbol;
+        "color": string;
+        "shape": 'square' | 'dot' | 'line' | 'triangle' | 'diamond' | 'box' | 'pill' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note';
+        "icon": IconName;
+        "emphasis": 'none' | 'strong' | 'quiet';
+        "line": 'solid' | 'dashed' | 'dotted';
+        "arrows": 'end' | 'start' | 'both' | 'none';
+        "state": 'open' | 'closed' | 'broken';
+        "border": 'solid' | 'dashed';
     }
     interface CfLightboxAttributes {
         "current": number;
@@ -27926,6 +27366,8 @@ declare namespace LocalJSX {
     }
     interface CfMasonryAttributes {
         "columnWidth": 'sm' | 'md' | 'lg';
+        "direction": 'columns' | 'rows';
+        "rowHeight": 'sm' | 'md' | 'lg';
         "gap": 'tight' | 'default' | 'loose';
     }
     interface CfMatrixGridAttributes {
@@ -28332,20 +27774,6 @@ declare namespace LocalJSX {
         "size": Size;
         "color": number;
     }
-    interface CfRoadmapChartAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "summary": string;
-        "format": NumberFormat;
-        "unit": string;
-        "size": Size;
-        "hideTable": boolean;
-        "from": string;
-        "to": string;
-        "today": string;
-        "emptyHeading": string;
-        "emptyText": string;
-    }
     interface CfScatterPlotAttributes {
         "skeletonActive": boolean;
         "label": string;
@@ -28740,12 +28168,6 @@ declare namespace LocalJSX {
         "spellcheck": string;
         "readonly": boolean;
     }
-    interface CfThemeToggleAttributes {
-        "value": '' | ThemeChoice;
-        "label": string;
-        "compact": boolean;
-        "storageKey": string;
-    }
     interface CfTimePickerAttributes {
         "label": string;
         "hint": string;
@@ -28853,17 +28275,6 @@ declare namespace LocalJSX {
         "nested": boolean;
         "markers": string;
     }
-    interface CfUserMenuAttributes {
-        "label": string;
-        "open": boolean;
-        "size": Size;
-        "disabled": boolean;
-        "align": MenuAlign;
-        "variant": MenuButtonVariant;
-        "name": string;
-        "account": string;
-        "avatarOnly": boolean;
-    }
     interface CfWaterfallChartAttributes {
         "skeletonActive": boolean;
         "label": string;
@@ -28881,7 +28292,6 @@ declare namespace LocalJSX {
         "cf-accordion": Omit<CfAccordion, keyof CfAccordionAttributes> & { [K in keyof CfAccordion & keyof CfAccordionAttributes]?: CfAccordion[K] } & { [K in keyof CfAccordion & keyof CfAccordionAttributes as `attr:${K}`]?: CfAccordionAttributes[K] } & { [K in keyof CfAccordion & keyof CfAccordionAttributes as `prop:${K}`]?: CfAccordion[K] };
         "cf-accordion-item": Omit<CfAccordionItem, keyof CfAccordionItemAttributes> & { [K in keyof CfAccordionItem & keyof CfAccordionItemAttributes]?: CfAccordionItem[K] } & { [K in keyof CfAccordionItem & keyof CfAccordionItemAttributes as `attr:${K}`]?: CfAccordionItemAttributes[K] } & { [K in keyof CfAccordionItem & keyof CfAccordionItemAttributes as `prop:${K}`]?: CfAccordionItem[K] };
         "cf-activity-item": Omit<CfActivityItem, keyof CfActivityItemAttributes> & { [K in keyof CfActivityItem & keyof CfActivityItemAttributes]?: CfActivityItem[K] } & { [K in keyof CfActivityItem & keyof CfActivityItemAttributes as `attr:${K}`]?: CfActivityItemAttributes[K] } & { [K in keyof CfActivityItem & keyof CfActivityItemAttributes as `prop:${K}`]?: CfActivityItem[K] };
-        "cf-address-entry": Omit<CfAddressEntry, keyof CfAddressEntryAttributes> & { [K in keyof CfAddressEntry & keyof CfAddressEntryAttributes]?: CfAddressEntry[K] } & { [K in keyof CfAddressEntry & keyof CfAddressEntryAttributes as `attr:${K}`]?: CfAddressEntryAttributes[K] } & { [K in keyof CfAddressEntry & keyof CfAddressEntryAttributes as `prop:${K}`]?: CfAddressEntry[K] };
         "cf-alert-banner": Omit<CfAlertBanner, keyof CfAlertBannerAttributes> & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes]?: CfAlertBanner[K] } & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes as `attr:${K}`]?: CfAlertBannerAttributes[K] } & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes as `prop:${K}`]?: CfAlertBanner[K] };
         "cf-alluvial-chart": Omit<CfAlluvialChart, keyof CfAlluvialChartAttributes> & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes]?: CfAlluvialChart[K] } & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes as `attr:${K}`]?: CfAlluvialChartAttributes[K] } & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes as `prop:${K}`]?: CfAlluvialChart[K] };
         "cf-app-footer": Omit<CfAppFooter, keyof CfAppFooterAttributes> & { [K in keyof CfAppFooter & keyof CfAppFooterAttributes]?: CfAppFooter[K] } & { [K in keyof CfAppFooter & keyof CfAppFooterAttributes as `attr:${K}`]?: CfAppFooterAttributes[K] } & { [K in keyof CfAppFooter & keyof CfAppFooterAttributes as `prop:${K}`]?: CfAppFooter[K] };
@@ -28947,8 +28357,6 @@ declare namespace LocalJSX {
         "cf-details": Omit<CfDetails, keyof CfDetailsAttributes> & { [K in keyof CfDetails & keyof CfDetailsAttributes]?: CfDetails[K] } & { [K in keyof CfDetails & keyof CfDetailsAttributes as `attr:${K}`]?: CfDetailsAttributes[K] } & { [K in keyof CfDetails & keyof CfDetailsAttributes as `prop:${K}`]?: CfDetails[K] };
         "cf-diagram-canvas": Omit<CfDiagramCanvas, keyof CfDiagramCanvasAttributes> & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes]?: CfDiagramCanvas[K] } & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes as `attr:${K}`]?: CfDiagramCanvasAttributes[K] } & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes as `prop:${K}`]?: CfDiagramCanvas[K] };
         "cf-diagram-group": Omit<CfDiagramGroup, keyof CfDiagramGroupAttributes> & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes]?: CfDiagramGroup[K] } & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes as `attr:${K}`]?: CfDiagramGroupAttributes[K] } & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes as `prop:${K}`]?: CfDiagramGroup[K] };
-        "cf-diagram-legend": Omit<CfDiagramLegend, keyof CfDiagramLegendAttributes> & { [K in keyof CfDiagramLegend & keyof CfDiagramLegendAttributes]?: CfDiagramLegend[K] } & { [K in keyof CfDiagramLegend & keyof CfDiagramLegendAttributes as `attr:${K}`]?: CfDiagramLegendAttributes[K] } & { [K in keyof CfDiagramLegend & keyof CfDiagramLegendAttributes as `prop:${K}`]?: CfDiagramLegend[K] };
-        "cf-diagram-legend-item": Omit<CfDiagramLegendItem, keyof CfDiagramLegendItemAttributes> & { [K in keyof CfDiagramLegendItem & keyof CfDiagramLegendItemAttributes]?: CfDiagramLegendItem[K] } & { [K in keyof CfDiagramLegendItem & keyof CfDiagramLegendItemAttributes as `attr:${K}`]?: CfDiagramLegendItemAttributes[K] } & { [K in keyof CfDiagramLegendItem & keyof CfDiagramLegendItemAttributes as `prop:${K}`]?: CfDiagramLegendItem[K] };
         "cf-diagram-node": Omit<CfDiagramNode, keyof CfDiagramNodeAttributes> & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes]?: CfDiagramNode[K] } & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes as `attr:${K}`]?: CfDiagramNodeAttributes[K] } & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes as `prop:${K}`]?: CfDiagramNode[K] };
         "cf-diverging-bar-chart": Omit<CfDivergingBarChart, keyof CfDivergingBarChartAttributes> & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes]?: CfDivergingBarChart[K] } & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes as `attr:${K}`]?: CfDivergingBarChartAttributes[K] } & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes as `prop:${K}`]?: CfDivergingBarChart[K] };
         "cf-document-canvas": Omit<CfDocumentCanvas, keyof CfDocumentCanvasAttributes> & { [K in keyof CfDocumentCanvas & keyof CfDocumentCanvasAttributes]?: CfDocumentCanvas[K] } & { [K in keyof CfDocumentCanvas & keyof CfDocumentCanvasAttributes as `attr:${K}`]?: CfDocumentCanvasAttributes[K] } & { [K in keyof CfDocumentCanvas & keyof CfDocumentCanvasAttributes as `prop:${K}`]?: CfDocumentCanvas[K] };
@@ -28987,10 +28395,10 @@ declare namespace LocalJSX {
         "cf-incident-communication": Omit<CfIncidentCommunication, keyof CfIncidentCommunicationAttributes> & { [K in keyof CfIncidentCommunication & keyof CfIncidentCommunicationAttributes]?: CfIncidentCommunication[K] } & { [K in keyof CfIncidentCommunication & keyof CfIncidentCommunicationAttributes as `attr:${K}`]?: CfIncidentCommunicationAttributes[K] } & { [K in keyof CfIncidentCommunication & keyof CfIncidentCommunicationAttributes as `prop:${K}`]?: CfIncidentCommunication[K] };
         "cf-inline-edit": Omit<CfInlineEdit, keyof CfInlineEditAttributes> & { [K in keyof CfInlineEdit & keyof CfInlineEditAttributes]?: CfInlineEdit[K] } & { [K in keyof CfInlineEdit & keyof CfInlineEditAttributes as `attr:${K}`]?: CfInlineEditAttributes[K] } & { [K in keyof CfInlineEdit & keyof CfInlineEditAttributes as `prop:${K}`]?: CfInlineEdit[K] };
         "cf-inline-message": Omit<CfInlineMessage, keyof CfInlineMessageAttributes> & { [K in keyof CfInlineMessage & keyof CfInlineMessageAttributes]?: CfInlineMessage[K] } & { [K in keyof CfInlineMessage & keyof CfInlineMessageAttributes as `attr:${K}`]?: CfInlineMessageAttributes[K] } & { [K in keyof CfInlineMessage & keyof CfInlineMessageAttributes as `prop:${K}`]?: CfInlineMessage[K] };
-        "cf-interactive-legend": Omit<CfInteractiveLegend, keyof CfInteractiveLegendAttributes> & { [K in keyof CfInteractiveLegend & keyof CfInteractiveLegendAttributes]?: CfInteractiveLegend[K] } & { [K in keyof CfInteractiveLegend & keyof CfInteractiveLegendAttributes as `attr:${K}`]?: CfInteractiveLegendAttributes[K] } & { [K in keyof CfInteractiveLegend & keyof CfInteractiveLegendAttributes as `prop:${K}`]?: CfInteractiveLegend[K] };
         "cf-key-value-list": Omit<CfKeyValueList, keyof CfKeyValueListAttributes> & { [K in keyof CfKeyValueList & keyof CfKeyValueListAttributes]?: CfKeyValueList[K] } & { [K in keyof CfKeyValueList & keyof CfKeyValueListAttributes as `attr:${K}`]?: CfKeyValueListAttributes[K] } & { [K in keyof CfKeyValueList & keyof CfKeyValueListAttributes as `prop:${K}`]?: CfKeyValueList[K] };
         "cf-key-value-list-row": Omit<CfKeyValueListRow, keyof CfKeyValueListRowAttributes> & { [K in keyof CfKeyValueListRow & keyof CfKeyValueListRowAttributes]?: CfKeyValueListRow[K] } & { [K in keyof CfKeyValueListRow & keyof CfKeyValueListRowAttributes as `attr:${K}`]?: CfKeyValueListRowAttributes[K] } & { [K in keyof CfKeyValueListRow & keyof CfKeyValueListRowAttributes as `prop:${K}`]?: CfKeyValueListRow[K] };
         "cf-legend": Omit<CfLegend, keyof CfLegendAttributes> & { [K in keyof CfLegend & keyof CfLegendAttributes]?: CfLegend[K] } & { [K in keyof CfLegend & keyof CfLegendAttributes as `attr:${K}`]?: CfLegendAttributes[K] } & { [K in keyof CfLegend & keyof CfLegendAttributes as `prop:${K}`]?: CfLegend[K] };
+        "cf-legend-item": Omit<CfLegendItem, keyof CfLegendItemAttributes> & { [K in keyof CfLegendItem & keyof CfLegendItemAttributes]?: CfLegendItem[K] } & { [K in keyof CfLegendItem & keyof CfLegendItemAttributes as `attr:${K}`]?: CfLegendItemAttributes[K] } & { [K in keyof CfLegendItem & keyof CfLegendItemAttributes as `prop:${K}`]?: CfLegendItem[K] };
         "cf-lightbox": Omit<CfLightbox, keyof CfLightboxAttributes> & { [K in keyof CfLightbox & keyof CfLightboxAttributes]?: CfLightbox[K] } & { [K in keyof CfLightbox & keyof CfLightboxAttributes as `attr:${K}`]?: CfLightboxAttributes[K] } & { [K in keyof CfLightbox & keyof CfLightboxAttributes as `prop:${K}`]?: CfLightbox[K] };
         "cf-line-chart": Omit<CfLineChart, keyof CfLineChartAttributes> & { [K in keyof CfLineChart & keyof CfLineChartAttributes]?: CfLineChart[K] } & { [K in keyof CfLineChart & keyof CfLineChartAttributes as `attr:${K}`]?: CfLineChartAttributes[K] } & { [K in keyof CfLineChart & keyof CfLineChartAttributes as `prop:${K}`]?: CfLineChart[K] };
         "cf-link": Omit<CfLink, keyof CfLinkAttributes> & { [K in keyof CfLink & keyof CfLinkAttributes]?: CfLink[K] } & { [K in keyof CfLink & keyof CfLinkAttributes as `attr:${K}`]?: CfLinkAttributes[K] } & { [K in keyof CfLink & keyof CfLinkAttributes as `prop:${K}`]?: CfLink[K] };
@@ -29044,7 +28452,6 @@ declare namespace LocalJSX {
         "cf-region-map": Omit<CfRegionMap, keyof CfRegionMapAttributes> & { [K in keyof CfRegionMap & keyof CfRegionMapAttributes]?: CfRegionMap[K] } & { [K in keyof CfRegionMap & keyof CfRegionMapAttributes as `attr:${K}`]?: CfRegionMapAttributes[K] } & { [K in keyof CfRegionMap & keyof CfRegionMapAttributes as `prop:${K}`]?: CfRegionMap[K] };
         "cf-review-decision": Omit<CfReviewDecision, keyof CfReviewDecisionAttributes> & { [K in keyof CfReviewDecision & keyof CfReviewDecisionAttributes]?: CfReviewDecision[K] } & { [K in keyof CfReviewDecision & keyof CfReviewDecisionAttributes as `attr:${K}`]?: CfReviewDecisionAttributes[K] } & { [K in keyof CfReviewDecision & keyof CfReviewDecisionAttributes as `prop:${K}`]?: CfReviewDecision[K] };
         "cf-ring-progress": Omit<CfRingProgress, keyof CfRingProgressAttributes> & { [K in keyof CfRingProgress & keyof CfRingProgressAttributes]?: CfRingProgress[K] } & { [K in keyof CfRingProgress & keyof CfRingProgressAttributes as `attr:${K}`]?: CfRingProgressAttributes[K] } & { [K in keyof CfRingProgress & keyof CfRingProgressAttributes as `prop:${K}`]?: CfRingProgress[K] };
-        "cf-roadmap-chart": Omit<CfRoadmapChart, keyof CfRoadmapChartAttributes> & { [K in keyof CfRoadmapChart & keyof CfRoadmapChartAttributes]?: CfRoadmapChart[K] } & { [K in keyof CfRoadmapChart & keyof CfRoadmapChartAttributes as `attr:${K}`]?: CfRoadmapChartAttributes[K] } & { [K in keyof CfRoadmapChart & keyof CfRoadmapChartAttributes as `prop:${K}`]?: CfRoadmapChart[K] };
         "cf-scatter-plot": Omit<CfScatterPlot, keyof CfScatterPlotAttributes> & { [K in keyof CfScatterPlot & keyof CfScatterPlotAttributes]?: CfScatterPlot[K] } & { [K in keyof CfScatterPlot & keyof CfScatterPlotAttributes as `attr:${K}`]?: CfScatterPlotAttributes[K] } & { [K in keyof CfScatterPlot & keyof CfScatterPlotAttributes as `prop:${K}`]?: CfScatterPlot[K] };
         "cf-scroll-wrapper": Omit<CfScrollWrapper, keyof CfScrollWrapperAttributes> & { [K in keyof CfScrollWrapper & keyof CfScrollWrapperAttributes]?: CfScrollWrapper[K] } & { [K in keyof CfScrollWrapper & keyof CfScrollWrapperAttributes as `attr:${K}`]?: CfScrollWrapperAttributes[K] } & { [K in keyof CfScrollWrapper & keyof CfScrollWrapperAttributes as `prop:${K}`]?: CfScrollWrapper[K] };
         "cf-search-input": Omit<CfSearchInput, keyof CfSearchInputAttributes> & { [K in keyof CfSearchInput & keyof CfSearchInputAttributes]?: CfSearchInput[K] } & { [K in keyof CfSearchInput & keyof CfSearchInputAttributes as `attr:${K}`]?: CfSearchInputAttributes[K] } & { [K in keyof CfSearchInput & keyof CfSearchInputAttributes as `prop:${K}`]?: CfSearchInput[K] };
@@ -29088,7 +28495,6 @@ declare namespace LocalJSX {
         "cf-task-list": Omit<CfTaskList, keyof CfTaskListAttributes> & { [K in keyof CfTaskList & keyof CfTaskListAttributes]?: CfTaskList[K] } & { [K in keyof CfTaskList & keyof CfTaskListAttributes as `attr:${K}`]?: CfTaskListAttributes[K] } & { [K in keyof CfTaskList & keyof CfTaskListAttributes as `prop:${K}`]?: CfTaskList[K] };
         "cf-text-input": Omit<CfTextInput, keyof CfTextInputAttributes> & { [K in keyof CfTextInput & keyof CfTextInputAttributes]?: CfTextInput[K] } & { [K in keyof CfTextInput & keyof CfTextInputAttributes as `attr:${K}`]?: CfTextInputAttributes[K] } & { [K in keyof CfTextInput & keyof CfTextInputAttributes as `prop:${K}`]?: CfTextInput[K] };
         "cf-textarea": Omit<CfTextarea, keyof CfTextareaAttributes> & { [K in keyof CfTextarea & keyof CfTextareaAttributes]?: CfTextarea[K] } & { [K in keyof CfTextarea & keyof CfTextareaAttributes as `attr:${K}`]?: CfTextareaAttributes[K] } & { [K in keyof CfTextarea & keyof CfTextareaAttributes as `prop:${K}`]?: CfTextarea[K] };
-        "cf-theme-toggle": Omit<CfThemeToggle, keyof CfThemeToggleAttributes> & { [K in keyof CfThemeToggle & keyof CfThemeToggleAttributes]?: CfThemeToggle[K] } & { [K in keyof CfThemeToggle & keyof CfThemeToggleAttributes as `attr:${K}`]?: CfThemeToggleAttributes[K] } & { [K in keyof CfThemeToggle & keyof CfThemeToggleAttributes as `prop:${K}`]?: CfThemeToggle[K] };
         "cf-time-picker": Omit<CfTimePicker, keyof CfTimePickerAttributes> & { [K in keyof CfTimePicker & keyof CfTimePickerAttributes]?: CfTimePicker[K] } & { [K in keyof CfTimePicker & keyof CfTimePickerAttributes as `attr:${K}`]?: CfTimePickerAttributes[K] } & { [K in keyof CfTimePicker & keyof CfTimePickerAttributes as `prop:${K}`]?: CfTimePicker[K] };
         "cf-time-range-picker": Omit<CfTimeRangePicker, keyof CfTimeRangePickerAttributes> & { [K in keyof CfTimeRangePicker & keyof CfTimeRangePickerAttributes]?: CfTimeRangePicker[K] } & { [K in keyof CfTimeRangePicker & keyof CfTimeRangePickerAttributes as `attr:${K}`]?: CfTimeRangePickerAttributes[K] } & { [K in keyof CfTimeRangePicker & keyof CfTimeRangePickerAttributes as `prop:${K}`]?: CfTimeRangePicker[K] };
         "cf-timeline": Omit<CfTimeline, keyof CfTimelineAttributes> & { [K in keyof CfTimeline & keyof CfTimelineAttributes]?: CfTimeline[K] } & { [K in keyof CfTimeline & keyof CfTimelineAttributes as `attr:${K}`]?: CfTimelineAttributes[K] } & { [K in keyof CfTimeline & keyof CfTimelineAttributes as `prop:${K}`]?: CfTimeline[K] };
@@ -29101,7 +28507,6 @@ declare namespace LocalJSX {
         "cf-tree-view": Omit<CfTreeView, keyof CfTreeViewAttributes> & { [K in keyof CfTreeView & keyof CfTreeViewAttributes]?: CfTreeView[K] } & { [K in keyof CfTreeView & keyof CfTreeViewAttributes as `attr:${K}`]?: CfTreeViewAttributes[K] } & { [K in keyof CfTreeView & keyof CfTreeViewAttributes as `prop:${K}`]?: CfTreeView[K] };
         "cf-treemap": Omit<CfTreemap, keyof CfTreemapAttributes> & { [K in keyof CfTreemap & keyof CfTreemapAttributes]?: CfTreemap[K] } & { [K in keyof CfTreemap & keyof CfTreemapAttributes as `attr:${K}`]?: CfTreemapAttributes[K] } & { [K in keyof CfTreemap & keyof CfTreemapAttributes as `prop:${K}`]?: CfTreemap[K] };
         "cf-unordered-list": Omit<CfUnorderedList, keyof CfUnorderedListAttributes> & { [K in keyof CfUnorderedList & keyof CfUnorderedListAttributes]?: CfUnorderedList[K] } & { [K in keyof CfUnorderedList & keyof CfUnorderedListAttributes as `attr:${K}`]?: CfUnorderedListAttributes[K] } & { [K in keyof CfUnorderedList & keyof CfUnorderedListAttributes as `prop:${K}`]?: CfUnorderedList[K] };
-        "cf-user-menu": Omit<CfUserMenu, keyof CfUserMenuAttributes> & { [K in keyof CfUserMenu & keyof CfUserMenuAttributes]?: CfUserMenu[K] } & { [K in keyof CfUserMenu & keyof CfUserMenuAttributes as `attr:${K}`]?: CfUserMenuAttributes[K] } & { [K in keyof CfUserMenu & keyof CfUserMenuAttributes as `prop:${K}`]?: CfUserMenu[K] };
         "cf-waterfall-chart": Omit<CfWaterfallChart, keyof CfWaterfallChartAttributes> & { [K in keyof CfWaterfallChart & keyof CfWaterfallChartAttributes]?: CfWaterfallChart[K] } & { [K in keyof CfWaterfallChart & keyof CfWaterfallChartAttributes as `attr:${K}`]?: CfWaterfallChartAttributes[K] } & { [K in keyof CfWaterfallChart & keyof CfWaterfallChartAttributes as `prop:${K}`]?: CfWaterfallChart[K] };
     }
 }
@@ -29139,19 +28544,6 @@ declare module "@stencil/core" {
              * `time` is when it happened, and the content between the tags says what happened. List the newest entry first.
              */
             "cf-activity-item": LocalJSX.IntrinsicElements["cf-activity-item"] & JSXBase.HTMLAttributes<HTMLCfActivityItemElement>;
-            /**
-             * The fields that collect one United States postal address: street, unit, city, state, and ZIP code, in a group named
-             * by the legend. The element checks the fields when its form is submitted. When a field has a problem, it stops the
-             * submit event, shows an error summary and a message at each field, and moves focus to the summary. The `submit` event
-             * of the form reaches the page only for a valid address. The user's text is not changed, and a form submits the five
-             * values, trimmed, under the field names (`street`, `unit`, `city`, `state`, `zip`), each with the `name` attribute
-             * and a hyphen in front when `name` is set. In a `cf-form` the form does the checking and lists the problems with those of its other fields.
-             * @fires input - Native input event, on each change to the text of a field.
-             * @fires change - When the user commits a change to a field.
-             * @fires cf-address-invalid - When the form is submitted and the address has problems. The submit is stopped. Detail:
-             * `{ errors }`, the messages by field name.
-             */
-            "cf-address-entry": LocalJSX.IntrinsicElements["cf-address-entry"] & JSXBase.HTMLAttributes<HTMLCfAddressEntryElement>;
             /**
              * A message for a whole page or service, full width at the top of the content.
              * @fires cf-close - When the user dismisses the banner. Cancelable. `detail.reason` is `close-button`.
@@ -29637,16 +29029,6 @@ declare module "@stencil/core" {
              */
             "cf-diagram-group": LocalJSX.IntrinsicElements["cf-diagram-group"] & JSXBase.HTMLAttributes<HTMLCfDiagramGroupElement>;
             /**
-             * A diagram legend says what the shapes, the lines and the colors of a diagram mean. Put a `cf-diagram-legend-item` in it for each, with the same settings as
-             * in the diagram.
-             */
-            "cf-diagram-legend": LocalJSX.IntrinsicElements["cf-diagram-legend"] & JSXBase.HTMLAttributes<HTMLCfDiagramLegendElement>;
-            /**
-             * One entry of a `cf-diagram-legend`: a symbol and what it means. It draws nothing itself: the legend draws it. Give it the same settings as the node, the
-             * connector or the group that it explains, so the symbol looks the same.
-             */
-            "cf-diagram-legend-item": LocalJSX.IntrinsicElements["cf-diagram-legend-item"] & JSXBase.HTMLAttributes<HTMLCfDiagramLegendItemElement>;
-            /**
              * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
              * kind it is, and the label names it. It grows with its text.
              * Give it an `id` and join it to others with `connector`.
@@ -29699,6 +29081,9 @@ declare module "@stencil/core" {
              * submenu. `divider: true` draws a line above the item.
              * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
              * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
+             * What opens the menu can be anything: an element with `slot="trigger"` takes the place of the label, the icon and the chevron inside the button, such as an
+             * avatar and a name. `variant="plain"` then takes the frame, the fill and the padding of a button away, so the element is all that shows. An element with
+             * `slot="header"` shows above the items, such as the name and the account of the person who is signed in.
              * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has
              * no value.
              */
@@ -29851,6 +29236,9 @@ declare module "@stencil/core" {
              * [{ id, label, phase, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
              * start. `phases` is [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
              * A wide container shows a task list column beside the bars; a narrow one shows each task name above its bar.
+             * With `layout="lanes"` it is a roadmap: each phase that has a `key` is a lane, the columns are quarters or months (`period`), and a task
+             * is a bar with its name inside, from the period of its start to the period of its end. Bars that do not overlap share a row of their
+             * lane. Each bar shows the `status` of its task (`planned`, `in-progress` or `done`) as a shape, the bar style, and a word.
              * @fires cf-point-focus - When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }.
              */
             "cf-gantt-chart": LocalJSX.IntrinsicElements["cf-gantt-chart"] & JSXBase.HTMLAttributes<HTMLCfGanttChartElement>;
@@ -29950,19 +29338,11 @@ declare module "@stencil/core" {
              */
             "cf-inline-message": LocalJSX.IntrinsicElements["cf-inline-message"] & JSXBase.HTMLAttributes<HTMLCfInlineMessageElement>;
             /**
-             * A legend whose items switch series on and off. Each item is a toggle button with aria-pressed. A series keeps its
-             * color slot while it is hidden and when the series around it change.
-             * `items` is [{ key, label, slot, shape, value }]. `slot` (1 to 8) is the categorical color, and defaults to the item's
-             * position. `shape` is square (default), dot, line, triangle, diamond, and `tone="neutral"` draws the neutral color.
-             * `hidden` is the list of hidden keys.
-             * @fires cf-series-toggle - When an item is switched or Show all is chosen. detail: { key, visible, hidden }.
-             */
-            "cf-interactive-legend": LocalJSX.IntrinsicElements["cf-interactive-legend"] & JSXBase.HTMLAttributes<HTMLCfInteractiveLegendElement>;
-            /**
              * A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a
              * `cf-key-value-list-row` between the tags, with the label as an attribute and the value as its content. A list of plain
              * text pairs can also be set with the `rows` property. The list is a `dl` element, so assistive technology announces
-             * the terms and their descriptions.
+             * the terms and their descriptions. A value can be another `cf-key-value-list`, to any depth: it is drawn under its label,
+             * indented, and it is a group that has the label as its name.
              */
             "cf-key-value-list": LocalJSX.IntrinsicElements["cf-key-value-list"] & JSXBase.HTMLAttributes<HTMLCfKeyValueListElement>;
             /**
@@ -29970,12 +29350,22 @@ declare module "@stencil/core" {
              */
             "cf-key-value-list-row": LocalJSX.IntrinsicElements["cf-key-value-list-row"] & JSXBase.HTMLAttributes<HTMLCfKeyValueListRowElement>;
             /**
-             * A legend names the series of a chart: a swatch with the color and the shape of the series, and its label. The entries
-             * are a property: `items` is [{ label, value, slot, color }]. `slot` is the chart color from 1 to 8, or a severity level
-             * (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of
-             * its position. `color` is a palette color name, for a category that is not a chart series.
+             * A legend says what the marks of a chart or a diagram mean: a mark and its label. The entries are a property, tags between the tags of
+             * the legend, or both. `items` is [{ label, value, slot, color, shape, icon, section, key }]. `slot` is the chart color from 1 to 8, or a
+             * severity level (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of
+             * its position. `color` is a palette color name, for a category that is not a chart series. A `cf-legend-item` tag takes the same
+             * settings.
+             * A mark is a swatch of a color in a shape, an icon, or the symbol of a diagram: a node, a connector, a group or a step (`symbol`).
+             * Entries with the same `section` stand together under that title. With `interactive`, each entry is a button that switches its series
+             * off and on: `hidden` holds the keys that are off, and a series keeps its color while it is hidden.
+             * @fires cf-series-toggle - When an entry is switched or Show all is chosen. detail: { key, visible, hidden }.
              */
             "cf-legend": LocalJSX.IntrinsicElements["cf-legend"] & JSXBase.HTMLAttributes<HTMLCfLegendElement>;
+            /**
+             * One entry of a `cf-legend`: a mark and what it means. It draws nothing itself: the legend draws it. For the symbol of a diagram, give it
+             * the same settings as the node, the connector or the group that it explains, so the symbol looks the same.
+             */
+            "cf-legend-item": LocalJSX.IntrinsicElements["cf-legend-item"] & JSXBase.HTMLAttributes<HTMLCfLegendItemElement>;
             /**
              * A lightbox opens anything of a page large over it: a picture, a video, a map, a chart. Each element between its tags is one item, and none of them shows
              * until the lightbox opens. With more than one item, buttons, the arrow keys and a swipe go to the one before and after. A picture can be made larger.
@@ -30054,7 +29444,8 @@ declare module "@stencil/core" {
             /**
              * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
              * that is the shortest so far, so items are read, and reached with Tab, in the order of the page. The number of columns
-             * follows the width of the element.
+             * follows the width of the element. With `direction="rows"` the items go in rows of one height, each as wide as it is at that height, as a wall of pictures;
+             * the rows are filled from the start to the end, in the order of the page.
              */
             "cf-masonry": LocalJSX.IntrinsicElements["cf-masonry"] & JSXBase.HTMLAttributes<HTMLCfMasonryElement>;
             /**
@@ -30352,14 +29743,6 @@ declare module "@stencil/core" {
              * the measure under it.
              */
             "cf-ring-progress": LocalJSX.IntrinsicElements["cf-ring-progress"] & JSXBase.HTMLAttributes<HTMLCfRingProgressElement>;
-            /**
-             * A quarter-based view of initiatives in lanes, such as the work of a platform team across 6 quarters. `lanes` is
-             * [{ key, label }]. `initiatives` is [{ id, label, lane, start, end, status }], with `start` and `end` as quarters such as
-             * `2026-Q4` and `status` as `planned`, `in-progress`, or `done`. Status shows as a shape, the bar style, and a word.
-             * A narrow container turns the lanes into sections and puts each name above its bar.
-             * @fires cf-point-focus - When an initiative becomes the active reading, by pointer or keyboard. detail: { index, ...initiative }.
-             */
-            "cf-roadmap-chart": LocalJSX.IntrinsicElements["cf-roadmap-chart"] & JSXBase.HTMLAttributes<HTMLCfRoadmapChartElement>;
             /**
              * A chart that plots each item by two numbers. `data` is [{ id, label, x, y, group }]. `groups` is [{ key, label, slot }],
              * at most 3: each takes a color and a marker shape (circle, square, triangle). A 4th group and every group after it is
@@ -30678,13 +30061,6 @@ declare module "@stencil/core" {
              */
             "cf-textarea": LocalJSX.IntrinsicElements["cf-textarea"] & JSXBase.HTMLAttributes<HTMLCfTextareaElement>;
             /**
-             * A group of 3 choices that sets the page theme: light, dark, or the setting of the device. It sets `data-theme` on
-             * the `html` element (for "System" it removes it, or sets `system` when the config of the library has dark as its default) and saves the choice in `localStorage`.
-             * @fires cf-theme-change - The theme changed. `detail.value` is `light`, `dark`, or `system`. `detail.resolved` is
-             * `light` or `dark`, the theme in effect.
-             */
-            "cf-theme-toggle": LocalJSX.IntrinsicElements["cf-theme-toggle"] & JSXBase.HTMLAttributes<HTMLCfThemeToggleElement>;
-            /**
              * A text field for a time of day, with a list of times every 15, 30, or 60 minutes. The user types a time such as
              * "9:30 a.m." or picks one from the list. The element has no time zone unless it is given one: `zone` is the short label shown in the
              * field, such as "UTC", and `zone-name` is the long name, such as "Central European Time". The hint says that all times are in the zone
@@ -30770,12 +30146,6 @@ declare module "@stencil/core" {
              * element that is not a list.
              */
             "cf-unordered-list": LocalJSX.IntrinsicElements["cf-unordered-list"] & JSXBase.HTMLAttributes<HTMLCfUnorderedListElement>;
-            /**
-             * The account button of the app header. It opens a menu with the name and account of the signed-in person and their
-             * account actions. It extends `cf-dropdown-menu` and follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
-             * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`. "Sign out" is `sign-out`.
-             */
-            "cf-user-menu": LocalJSX.IntrinsicElements["cf-user-menu"] & JSXBase.HTMLAttributes<HTMLCfUserMenuElement>;
             /**
              * A chart that shows how a starting value changes to an ending value through increases and decreases. `data` is
              * [{ label, value, total }]. An item with `total: true` is a total drawn from zero (its `value` is the level, and when

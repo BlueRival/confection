@@ -53,6 +53,34 @@
     border-radius: var(--cf-radius-pill);
   }
 
+  .cf-legend__swatch--triangle {
+    border-radius: 0;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  .cf-legend__swatch--diamond {
+    border-radius: 0;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+
+  /* An icon as the mark: drawn in the color of the swatch, without a fill behind it. */
+  .cf-legend__swatch--icon {
+    display: inline-grid;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    border-radius: 0;
+    background: none;
+  }
+
+  .cf-legend__swatch--icon > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .cf-legend__swatch--neutral {
+    color: var(--cf-color-dataviz-status-neutral);
+  }
+
   .cf-legend__swatch--1 {
     color: var(--cf-color-dataviz-categorical-1);
   }

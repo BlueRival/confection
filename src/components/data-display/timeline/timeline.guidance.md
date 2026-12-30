@@ -7,7 +7,7 @@
 
 - The reader has to do the steps: use `process-list`.
 - The reader is moving through the steps now: use `stepper`.
-- The events have a start and an end, and the length matters: use `gantt-chart` or `roadmap-chart`.
+- The events have a start and an end, and the length matters: use `gantt-chart`.
 - The reader compares or sorts many events: use `data-table`.
 
 ## Content rules

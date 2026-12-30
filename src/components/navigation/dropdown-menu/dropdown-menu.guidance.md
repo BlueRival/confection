@@ -3,6 +3,7 @@
 - A page, card, or table row has 3 or more related actions and only room for one control, such as "View details", "Export", and "Delete project" on a table row.
 - A header has no room for its navigation: a menu with `icon-start="menu"` holds the links.
 - A secondary action set belongs next to a primary action, such as "More actions" next to "Save".
+- Something other than a button with a label opens a menu, such as the avatar and the name of the person who is signed in: put it in the `trigger` slot, and set `variant="plain"` when it brings its own look.
 
 ## When not to use
 
@@ -15,15 +16,16 @@
 ## Content rules
 
 1. The trigger label names the group: "Actions", "More actions", "Export". A trigger with `show="icon"` has an accessible name that names the object: "Actions for storefront-prod".
-2. Each item starts with a verb and names the result: "View details", "Export CSV", "Delete project".
-3. Use sentence case and no final period. Keep the label to 1 to 4 words.
-4. Put the most used items first and destructive items last, below a divider.
-5. Use at most 7 items. Use an icon on every item or on none.
-6. A destructive item opens a `confirmation-dialog`. The menu does not delete on its own.
-7. Give each group of more than 2 items a short heading: "Columns", "Order". Keep items that a person checks in a group of their own.
-8. Use `type: 'checkbox'` for settings that go on and off, and `type: 'radio'` for one choice out of a few. Name the setting, not the action: "Show totals".
-9. Use a submenu for choices of one kind, such as file formats, with at most 7 items. Name it so that the item and the choice read together: "Export as", then "PDF". A menu with a submenu does not scroll, so keep it to 10 items.
-10. Show a `shortcut` only when the page listens for those keys. The menu shows the text and does nothing with the keys.
+2. Content in the `trigger` slot that has no text, such as an avatar alone, needs a `label` that names the menu: "Account of Jordan Rivera". Content in the `header` slot says whose menu it is, in 1 or 2 lines, and holds nothing to press.
+3. Each item starts with a verb and names the result: "View details", "Export CSV", "Delete project".
+4. Use sentence case and no final period. Keep the label to 1 to 4 words.
+5. Put the most used items first and destructive items last, below a divider.
+6. Use at most 7 items. Use an icon on every item or on none.
+7. A destructive item opens a `confirmation-dialog`. The menu does not delete on its own.
+8. Give each group of more than 2 items a short heading: "Columns", "Order". Keep items that a person checks in a group of their own.
+9. Use `type: 'checkbox'` for settings that go on and off, and `type: 'radio'` for one choice out of a few. Name the setting, not the action: "Show totals".
+10. Use a submenu for choices of one kind, such as file formats, with at most 7 items. Name it so that the item and the choice read together: "Export as", then "PDF". A menu with a submenu does not scroll, so keep it to 10 items.
+11. Show a `shortcut` only when the page listens for those keys. The menu shows the text and does nothing with the keys.
 
 ## Accessibility
 
@@ -33,14 +35,13 @@
 - 2.1.1 Keyboard: every action works from the keyboard. Right opens a submenu, and Left or Escape closes it.
 - 2.4.3 Focus order: focus moves into the menu on open and returns to the trigger on Escape and on choosing an item.
 - 2.4.7 Focus visible: the focus ring sits inside the item and meets 3:1.
-- 2.5.8 Target size (minimum): the trigger and every item are at least 40 px tall.
+- 2.5.8 Target size (minimum): the trigger and every item are at least 40 px tall. A plain trigger is as large as its content: make that content at least 24 px in both directions.
 - 4.1.2 Name, role, value: the trigger sets `aria-haspopup="menu"`, `aria-expanded`, and `aria-controls`. The menu has `role="menu"` and is named by the trigger. Items have `role="menuitem"`, or `menuitemcheckbox` or `menuitemradio` with `aria-checked`. A heading names its group. A disabled item sets `aria-disabled`.
 - ARIA pattern: Menu Button (WAI-ARIA Authoring Practices).
 
 ## Related items
 
 - `button`: the trigger is a button.
-- `user-menu`: the menu of the person who is signed in.
 - `context-menu`: the menu that opens on a right click.
 - `button-group`: related actions that stay visible.
 - `combo-button`: one action with other ways to do it in a menu.

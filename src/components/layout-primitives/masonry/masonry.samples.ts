@@ -1,4 +1,16 @@
 import type { Sample } from '../../../../spec-support/sample.ts';
+import * as drawings from '../../../shared/sample-pictures.ts';
+
+const PICTURES: readonly (readonly [string, string])[] = [
+  [drawings.PEAKS, 'Snow-capped peaks above a forest'],
+  [drawings.TOWER, 'A lighthouse with red bands'],
+  [drawings.LAKE, 'A lake at sunset below a mountain ridge'],
+  [drawings.FIELDS, 'A red barn beside green and yellow fields'],
+  [drawings.CITY, 'City buildings at night with lit windows'],
+  [drawings.DUNES, 'Sand dunes under a pale sky'],
+  [drawings.TOWER, 'The lighthouse from the pier'],
+  [drawings.PEAKS, 'The north ridge in early May'],
+];
 
 export const samples: readonly Sample[] = [
   {
@@ -13,9 +25,9 @@ export const samples: readonly Sample[] = [
     html: '<blockquote class="cf-card"><div class="cf-card__content">It took me 5 minutes.</div></blockquote><blockquote class="cf-card"><div class="cf-card__content">I sent the form from my phone on the bus, and the answer came the next morning. Before, I took half a day off for this.</div></blockquote><blockquote class="cf-card"><div class="cf-card__content">Clear questions, and no words I had to look up.</div></blockquote><blockquote class="cf-card"><div class="cf-card__content">The page told me what was missing before I sent it.</div></blockquote><blockquote class="cf-card"><div class="cf-card__content">I called first, and the person on the phone saw the same page as I did.</div></blockquote>',
   },
   {
-    name: 'Wide columns, loose gap',
+    name: 'Pictures in rows of one height',
     tag: 'cf-masonry',
-    settings: { columnWidth: 'lg', gap: 'loose' },
-    html: '<article class="cf-card cf-card--subtle"><div class="cf-card__content"><h3 class="cf-card__title"><a class="cf-link" href="#office">Office closed on Monday</a></h3><p>The Denver office is closed on Monday.</p></div></article><article class="cf-card cf-card--subtle"><div class="cf-card__content"><h3 class="cf-card__title"><a class="cf-link" href="#how">How we count open cases</a></h3><p>A case is open from the day it arrives until the day a decision is sent. Cases on hold count as open. Cases sent to another office do not, because that office counts them from the day it receives them.</p></div></article><article class="cf-card cf-card--subtle"><div class="cf-card__content"><h3 class="cf-card__title"><a class="cf-link" href="#new">New report</a></h3><p>The March report is ready.</p></div></article>',
+    settings: { direction: 'rows', rowHeight: 'sm', gap: 'tight' },
+    html: PICTURES.map(([src, alt]) => `<img src="${src}" alt="${alt}">`).join(''),
   },
 ];

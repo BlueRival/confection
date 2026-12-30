@@ -34,7 +34,7 @@ const docsSchema = z.object({ components: z.array(z.object({ tag: z.string(), pr
 const { components } = docsSchema.parse(JSON.parse(fs.readFileSync(path.join(SPEC_ROOT, 'docs.json'), 'utf8')));
 const noted = new Set(components.filter(({ props }) => props.some(({ name }) => name === 'annotations')).map(({ tag }) => tag));
 const takesNotes = (name: string): boolean => noted.has(`cf-${name}`);
-const NO_CHARTS: ReadonlySet<string> = new Set(['chart-layout', 'interactive-legend']);
+const NO_CHARTS: ReadonlySet<string> = new Set(['chart-layout']);
 const charts = fs.readdirSync(GROUP).filter((name) => fs.existsSync(path.join(GROUP, name, `${name}.tsx`)) && !NO_CHARTS.has(name));
 
 const markSchema = z.object({ label: z.string().optional(), date: z.string().optional(), id: z.string().optional() });

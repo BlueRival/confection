@@ -79,6 +79,7 @@ import { AcmeButton } from 'design-system/react';
 | [`defineLanguage` and the languages](#definelanguage) | Adds a language, or changes texts of one.                              |
 | [`textOf` and `languageOf`](#textof-and-languageof)   | Reads a text in the language of an element, and that language.         |
 | [`formatsOf`](#formatsof)                             | Tells how dates, times and numbers are written at an element.          |
+| [`setTheme` and `readTheme`](#settheme-and-readtheme) | Sets the theme of the page and keeps the choice, and reads the choice. |
 | [`h`](#h)                                             | Makes markup, for a table that draws its own cells.                    |
 
 The elements themselves are listed, with examples, in the [documentation](https://bluerival.com/oss/confection).
@@ -146,7 +147,7 @@ The functions come from the main entry, with `import` only:
 import { confirmDialog, defineLanguage, showToast } from 'design-system';
 ```
 
-The types are exported too: `ToastOptions`, `ConfirmationOptions`, `Politeness`, `Text`, `Texts`, `TextValues`, `TextKey`, `Formats` and the types of
+The types are exported too: `ToastOptions`, `ConfirmationOptions`, `Politeness`, `ThemeChoice`, `Text`, `Texts`, `TextValues`, `TextKey`, `Formats` and the types of
 the columns of a data table.
 
 The folder `trial-apps` in the repository holds a small complete application for each framework.
@@ -283,7 +284,7 @@ import { arabic, defineLanguage, spanish } from 'design-system';
 defineLanguage('es', spanish);
 defineLanguage('ar', arabic);
 defineLanguage('ja', { save: '保存', cancel: 'キャンセル' });
-defineLanguage('en-GB', { zipCode: 'Postcode' });
+defineLanguage('en-GB', { chooseColor: 'Choose colour' });
 ```
 
 Each element writes its words, dates, times and numbers in the language of the page: the `lang` of the element or of the nearest element
@@ -321,6 +322,19 @@ formatsOf(element).units; // 'metric', in a library whose brand file has the pre
 Gives the formats of dates, times and numbers at an element: those of the brand file, with what `data-formats` on the page sets over them. A value
 nobody set is not there. The elements follow the formats by themselves. Use it for your own content, such as whether to show kilometers or
 miles. [The config](https://github.com/BlueRival/confection/blob/main/CONFIG.md#formats) lists the values.
+
+### setTheme() and readTheme()
+
+```js
+setTheme(readTheme()); // when a page loads: the choice of an earlier visit applies
+group.value = readTheme();
+group.addEventListener('change', () => setTheme(group.value));
+```
+
+`setTheme` sets the theme of the page, `light`, `dark` or `system` (that of the device), and keeps the choice in the browser. It then sends
+`cf-theme-change` on the document: `detail.value` is the choice and `detail.resolved` is `light` or `dark`, the theme in effect. `readTheme`
+gives the kept choice, or else the theme the page shows, and changes nothing. Both take the key of the browser storage as their last value;
+it is `cf-theme` when left out. Any control can call them: the example "Theme choice" of the component browser is a button group.
 
 ### h()
 

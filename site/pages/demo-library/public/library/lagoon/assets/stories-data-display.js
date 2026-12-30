@@ -1412,16 +1412,36 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
       "tag": "cf-drill-down"
     }
   }
-}`,...A.parameters?.docs?.source}}}})))()}var tr=t({Sample1:()=>j,Sample2:()=>M,Sample3:()=>rr,__namedExportsOrder:()=>ir,default:()=>nr}),nr,j,M,rr,ir;function ar(){return(ar=e((()=>{n(),nr={render:r,id:`components-data-display-legend`,title:`Components/Data display/Legend: cf-legend`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},items:{control:`object`,name:`items`,description:`The entries to show, as a list.`,table:{category:`Settings`,type:{summary:`LegendItem[]`,detail:`export interface LegendItem {
+}`,...A.parameters?.docs?.source}}}})))()}var tr=t({Sample1:()=>j,Sample2:()=>M,Sample3:()=>rr,__namedExportsOrder:()=>ir,default:()=>nr}),nr,j,M,rr,ir;function ar(){return(ar=e((()=>{n(),nr={render:r,id:`components-data-display-legend`,title:`Components/Data display/Legend: cf-legend cf-legend-item`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},framed:{control:`boolean`,name:`framed`,description:`Draws a frame and a surface around the legend, such as for a legend that lies on a diagram.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},heading:{control:`text`,name:`heading`,description:`A heading above the entries, such as "Legend".`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},hidden:{control:`object`,name:`hidden`,description:"The keys of the entries that are switched off, in a legend that is `interactive`.",table:{category:`Settings`,type:{summary:`string[]`},defaultValue:{summary:`[]`}}},interactive:{control:`boolean`,name:`interactive`,description:`Makes each entry a button that switches its series off and on.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},items:{control:`object`,name:`items`,description:`The entries to show, as a list.`,table:{category:`Settings`,type:{summary:`LegendItem[]`,detail:`export interface LegendItem {
   readonly label: string;
+  /** The name of the entry in \`hidden\` and in the event. Without it, the label. */
+  readonly key?: string;
   readonly value?: string;
+  readonly section?: string;
   readonly slot?: number | string;
   readonly color?: string;
-}`},defaultValue:{summary:`[]`}}},label:{control:`text`,name:`label`,description:'The accessible name of the legend, read by a screen reader. Without it, the text `chartLegend` of the language of the page: "Chart legend" in English.',table:{category:`Settings`,type:{summary:`string`}}},layout:{control:`select`,options:[`horizontal`,`vertical`],name:`layout`,description:`The direction of the entries: horizontal or vertical.`,table:{category:`Settings`,type:{summary:`'horizontal' | 'vertical'`},defaultValue:{summary:`"horizontal"`}}},shape:{control:`select`,options:[`square`,`line`,`dot`],name:`shape`,description:`The shape of the swatches: square, line, or dot.`,table:{category:`Settings`,type:{summary:`'square' | 'line' | 'dot'`},defaultValue:{summary:`"square"`}}},showValues:{control:`boolean`,name:`showValues`,description:`Shows the value of each entry after its label.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}}},parameters:{docs:{description:{component:"A legend names the series of a chart: a swatch with the color and the shape of the series, and its label. The entries are a property: `items` is \\[{ label, value, slot, color }]. `slot` is the chart color from 1 to 8, or a severity level (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of its position. `color` is a palette color name, for a category that is not a chart series.\n\n`<cf-legend>`"}},confection:{title:`Legend`,guidance:`## When to use
+  /** Draws the neutral color in place of a chart color. */
+  readonly tone?: 'neutral';
+  readonly symbol?: LegendSymbol;
+  readonly shape?: 'square' | 'dot' | 'line' | 'triangle' | 'diamond' | 'box' | 'pill' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note';
+  readonly icon?: string;
+  /** How much a node stands out. */
+  readonly emphasis?: 'none' | 'strong' | 'quiet';
+  /** The line of a connector. */
+  readonly line?: 'solid' | 'dashed' | 'dotted';
+  /** Which ends of a connector have an arrowhead. */
+  readonly arrows?: 'end' | 'start' | 'both' | 'none';
+  /** Whether the path of a connector carries anything. */
+  readonly state?: 'open' | 'closed' | 'broken';
+  /** The border of a group. */
+  readonly border?: 'solid' | 'dashed';
+}`},defaultValue:{summary:`[]`}}},label:{control:`text`,name:`label`,description:'The accessible name of the legend, read by a screen reader. Without it, the heading, or else the text `chartLegend` of the language of the page: "Chart legend" in English.',table:{category:`Settings`,type:{summary:`string`}}},layout:{control:`select`,options:[`horizontal`,`vertical`,`columns`],name:`layout`,description:`How the entries lie: in a row that wraps, one below the other, or in columns of one width.`,table:{category:`Settings`,type:{summary:`'horizontal' | 'vertical' | 'columns'`},defaultValue:{summary:`"horizontal"`}}},minVisible:{control:`number`,name:`minVisible`,description:`The fewest entries that must stay on.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`1`}}},shape:{control:`select`,options:[`square`,`line`,`dot`],name:`shape`,description:`The shape of the swatches: square, line, or dot. An entry with a shape of its own keeps it.`,table:{category:`Settings`,type:{summary:`'square' | 'line' | 'dot'`},defaultValue:{summary:`"square"`}}},showValues:{control:`boolean`,name:`showValues`,description:`Shows the value of each entry after its label.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},"cf-legend slot ":{name:`default`,description:"The entries: `cf-legend-item` elements. They come after the entries of `items`.",control:!1,table:{category:`Slots`}},"cf-legend event cf-series-toggle":{name:`cf-series-toggle`,description:`When an entry is switched or Show all is chosen. detail: { key, visible, hidden }.`,control:!1,table:{category:`Events`,type:{summary:`SeriesToggleDetail`}}},"cf-legend-item arrows":{control:!1,options:[`end`,`start`,`both`,`none`],name:`arrows`,description:`Which ends of a connector have an arrowhead.`,table:{category:`Settings of cf-legend-item`,type:{summary:`'end' | 'start' | 'both' | 'none'`},defaultValue:{summary:`"end"`}}},"cf-legend-item border":{control:!1,options:[`solid`,`dashed`],name:`border`,description:`The border of a group.`,table:{category:`Settings of cf-legend-item`,type:{summary:`'solid' | 'dashed'`},defaultValue:{summary:`"solid"`}}},"cf-legend-item color":{control:!1,name:`color`,description:"The color: a chart color of the brand from 1 to 8, a severity level such as `severity-high`, or the name of a palette color. Without it, a swatch takes the color of its place and a symbol is neutral.",table:{category:`Settings of cf-legend-item`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-legend-item emphasis":{control:!1,options:[`none`,`strong`,`quiet`],name:`emphasis`,description:`How much a node stands out.`,table:{category:`Settings of cf-legend-item`,type:{summary:`'none' | 'strong' | 'quiet'`},defaultValue:{summary:`"none"`}}},"cf-legend-item icon":{control:!1,options:`.info.warning.emergency.error.success.check.minus.plus.close.menu.search.chevron-down.chevron-up.chevron-left.chevron-right.arrow-right.arrow-left.arrow-up.arrow-down.sort.more-horizontal.external.download.upload.filter.edit.trash.copy.eye.eye-off.home.settings.bell.document.chart.lock.help.clock.printer.folder.sun.moon.globe.cloud.shield.calendar.person.building.mail.phone.map-pin.paste.cut.save.undo.redo.refresh.sync.share.link.unlink.attach.send.reply.forward.archive.pin.bookmark.flag.star.heart.thumbs-up.thumbs-down.zoom-in.zoom-out.expand.collapse.maximize.minimize.drag-handle.more-vertical.sort-ascending.sort-descending.add-circle.remove-circle.power.log-in.log-out.users.user-add.user-check.briefcase.chat.comment.map.compass.cloud-upload.cloud-download.database.server.folder-open.file.image.camera.video.microphone.speaker.volume.captions.picture-in-picture.mute.headphones.book.tag.key.unlock.shield-check.credit-card.cart.bag.gift.truck.package.wallet.receipt.calculator.lightbulb.rocket.target.trophy.award.graduation-cap.play.pause.stop.skip-forward.skip-back.fast-forward.rewind.repeat.shuffle.bold.italic.underline.strikethrough.heading.list.list-ordered.checklist.quote.code.terminal.align-left.align-center.align-right.align-justify.indent.outdent.table.columns.grid.layout.chart-line.chart-pie.trending-up.trending-down.activity.gauge.bug.wrench.sliders.toggle.monitor.laptop.tablet.phone-device.wifi.bluetooth.battery.plug.qr-code.fingerprint.accessibility.language.hourglass.history`.split(`.`),name:`icon`,description:`An icon: the mark of a swatch, in its color, or the icon of a node.`,table:{category:`Settings of cf-legend-item`,type:{summary:`IconName`,detail:`"code" | "link" | "map" | "menu" | "search" | "table" | "video" | "filter" | "image" | "stop" | "success" | "warning" | "error" | "info" | "list" | "chart" | "close" | "copy" | "cut" | "paste" | "pause" | "play" | "toggle" | "emergency" | "check" | "minus" | "plus" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-left" | "arrow-up" | "arrow-down" | "sort" | "more-horizontal" | "external" | "download" | "upload" | "edit" | "trash" | "eye" | "eye-off" | "home" | "settings" | "bell" | "document" | "lock" | "help" | "clock" | "printer" | "folder" | "sun" | "moon" | "globe" | "cloud" | "shield" | "calendar" | "person" | "building" | "mail" | "phone" | "map-pin" | "save" | "undo" | "redo" | "refresh" | "sync" | "share" | "unlink" | "attach" | "send" | "reply" | "forward" | "archive" | "pin" | "bookmark" | "flag" | "star" | "heart" | "thumbs-up" | "thumbs-down" | "zoom-in" | "zoom-out" | "expand" | "collapse" | "maximize" | "minimize" | "drag-handle" | "more-vertical" | "sort-ascending" | "sort-descending" | "add-circle" | "remove-circle" | "power" | "log-in" | "log-out" | "users" | "user-add" | "user-check" | "briefcase" | "chat" | "comment" | "compass" | "cloud-upload" | "cloud-download" | "database" | "server" | "folder-open" | "file" | "camera" | "microphone" | "speaker" | "volume" | "captions" | "picture-in-picture" | "mute" | "headphones" | "book" | "tag" | "key" | "unlock" | "shield-check" | "credit-card" | "cart" | "bag" | "gift" | "truck" | "package" | "wallet" | "receipt" | "calculator" | "lightbulb" | "rocket" | "target" | "trophy" | "award" | "graduation-cap" | "skip-forward" | "skip-back" | "fast-forward" | "rewind" | "repeat" | "shuffle" | "bold" | "italic" | "underline" | "strikethrough" | "heading" | "list-ordered" | "checklist" | "quote" | "terminal" | "align-left" | "align-center" | "align-right" | "align-justify" | "indent" | "outdent" | "columns" | "grid" | "layout" | "chart-line" | "chart-pie" | "trending-up" | "trending-down" | "activity" | "gauge" | "bug" | "wrench" | "sliders" | "monitor" | "laptop" | "tablet" | "phone-device" | "wifi" | "bluetooth" | "battery" | "plug" | "qr-code" | "fingerprint" | "accessibility" | "language" | "hourglass" | "history"`}}},"cf-legend-item label":{control:!1,name:`label`,description:`What the mark means, in 1 to 5 words.`,table:{category:`Settings of cf-legend-item`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-legend-item line":{control:!1,options:[`solid`,`dashed`,`dotted`],name:`line`,description:`The line of a connector.`,table:{category:`Settings of cf-legend-item`,type:{summary:`'solid' | 'dashed' | 'dotted'`},defaultValue:{summary:`"solid"`}}},"cf-legend-item section":{control:!1,name:`section`,description:`The title of the section of the legend that the entry stands in. Entries with the same title stand together.`,table:{category:`Settings of cf-legend-item`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-legend-item shape":{control:!1,options:[`square`,`dot`,`line`,`triangle`,`diamond`,`box`,`pill`,`cylinder`,`tube`,`document`,`stack`,`note`],name:`shape`,description:`The shape: of a swatch (square, dot, line, triangle, diamond), or of a node (box, pill, diamond, cylinder, tube, document, stack, note).`,table:{category:`Settings of cf-legend-item`,type:{summary:`'square' | 'dot' | 'line' | 'triangle' | 'diamond' | 'box' | 'pill' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note'`}}},"cf-legend-item state":{control:!1,options:[`open`,`closed`,`broken`],name:`state`,description:`Whether the path of a connector carries anything.`,table:{category:`Settings of cf-legend-item`,type:{summary:`'open' | 'closed' | 'broken'`},defaultValue:{summary:`"open"`}}},"cf-legend-item symbol":{control:!1,options:[`color`,`node`,`connector`,`group`,`step`],name:`symbol`,description:`What the mark is: a swatch of a color, or the symbol of a node, a connector, a group, or the number of a step of a diagram.`,table:{category:`Settings of cf-legend-item`,type:{summary:`LegendSymbol`,detail:`export type LegendSymbol = 'color' | 'node' | 'connector' | 'group' | 'step';`},defaultValue:{summary:`"color"`}}},"cf-legend-item value":{control:!1,name:`value`,description:"The value of the entry, drawn after its label when the legend has `show-values`.",table:{category:`Settings of cf-legend-item`,type:{summary:`string`},defaultValue:{summary:`""`}}}},parameters:{docs:{description:{component:"A legend says what the marks of a chart or a diagram mean: a mark and its label. The entries are a property, tags between the tags of the legend, or both. `items` is \\[{ label, value, slot, color, shape, icon, section, key }]. `slot` is the chart color from 1 to 8, or a severity level (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of its position. `color` is a palette color name, for a category that is not a chart series. A `cf-legend-item` tag takes the same settings. A mark is a swatch of a color in a shape, an icon, or the symbol of a diagram: a node, a connector, a group or a step (`symbol`). Entries with the same `section` stand together under that title. With `interactive`, each entry is a button that switches its series off and on: `hidden` holds the keys that are off, and a series keeps its color while it is hidden.\n\n`<cf-legend>` `<cf-legend-item>`"}},confection:{title:`Legend`,guidance:`## When to use
 
 - Name the series of a chart when direct labels on the chart do not fit.
 - Show the value of each series next to its name, such as spend by service.
 - Explain a map or a diagram that uses color to separate categories.
+- Let a reader switch the series of a chart off and on: set \`interactive\`. Each entry is then a button, and the chart listens for \`cf-series-toggle\`.
+- Say what the shapes, the lines and the frames of a diagram mean: give each entry the \`symbol\` and the settings of the node, the connector or the group that it explains, and group the entries in sections.
 
 ## When not to use
 
@@ -1435,41 +1455,101 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
 2. The order of the entries equals the order of the series in the chart.
 3. Use at most 8 entries. Group the rest as "Other", which takes color 8.
 4. A value uses the same format as the chart data labels and the same unit for every entry.
-5. A chart with more than 3 series adds a second cue to the marks, such as direct labels or patterns, because the swatch color alone does not separate them.
+5. A section has a title of 1 or 2 words, such as "Shapes" and "Lines". Use sections when a legend explains more than one kind of mark.
+6. A legend on a diagram has the heading "Legend" and a frame.
+7. A chart with more than 3 series adds a second cue to the marks, such as direct labels or patterns, because the swatch color alone does not separate them.
 
 ## Accessibility
 
 - 1.4.1 Use of color: the swatch shape separates areas, lines, and points from each other, and the label gives the name. A chart with more than 3 series adds a second cue to the marks.
 - 1.4.11 Non-text contrast: every swatch color meets 3:1 against [\`color.background.canvas\`](?path=/story/tokens-colors--all) in both modes.
-- 1.3.1 Info and relationships: the legend is a list. The swatch has \`aria-hidden="true"\`. The chart itself carries the text description of its data.
+- 1.3.1 Info and relationships: the legend is a list, and each section is a list that has the title of the section as its name. The swatch has \`aria-hidden="true"\`. The chart itself carries the text description of its data.
+- 4.1.2 Name, role, value: an entry that can be pressed is a button with \`aria-pressed\`. The last series that shows stays on, and a status line says each change.
+- 2.5.8 Target size (minimum): a button is at least as tall as a small control.
 - In forced colors mode the swatch keeps its color, because the color is the content of the legend.
 - ARIA pattern: none.
 
 ## Related items
 
 - [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs), [\`metric-strip\`](?path=/docs/components-data-display-metric-strip--docs): figures shown beside a chart.
-- [\`status\`](?path=/docs/components-status-status--docs), [\`badge\`](?path=/docs/components-status-badge--docs): status words, which a legend does not state.`,components:{"cf-legend":{attributes:{label:`label`,layout:`layout`,shape:`shape`,showValues:`show-values`},defaults:{items:[],layout:`horizontal`,shape:`square`,showValues:!1}}},events:[]}}},j={name:`Horizontal squares`,args:{items:[{label:`Compute`,value:`$7,900`},{label:`Storage`,value:`$3,100`},{label:`Network`,value:`$1,480`},{label:`Support`,value:`$640`}],layout:`horizontal`,shape:`square`,showValues:!1,label:`Spend by service`,innerHTML:``},parameters:{confection:{tag:`cf-legend`}}},M={name:`Vertical dots with values`,args:{items:[{label:`Compute`,value:`$7,900`},{label:`Storage`,value:`$3,100`},{label:`Network`,value:`$1,480`},{label:`Support`,value:`$640`}],layout:`vertical`,shape:`dot`,showValues:!0,label:`Spend by service`,innerHTML:``},parameters:{confection:{tag:`cf-legend`}}},rr={name:`Lines and severity colors`,args:{items:[{label:`Critical`,slot:`severity-critical`},{label:`High`,slot:`severity-high`},{label:`Medium`,slot:`severity-medium`},{label:`Low`,slot:`severity-low`}],layout:`horizontal`,shape:`line`,showValues:!1,label:`Findings by severity`,innerHTML:``},parameters:{confection:{tag:`cf-legend`}}},ir=[`Sample1`,`Sample2`,`Sample3`],j.parameters={...j.parameters,docs:{...j.parameters?.docs,source:{originalSource:`{
-  "name": "Horizontal squares",
+- [\`status\`](?path=/docs/components-status-status--docs), [\`badge\`](?path=/docs/components-status-badge--docs): status words, which a legend does not state.`,components:{"cf-legend":{attributes:{framed:`framed`,heading:`heading`,interactive:`interactive`,label:`label`,layout:`layout`,minVisible:`min-visible`,shape:`shape`,showValues:`show-values`},defaults:{framed:!1,heading:``,hidden:[],interactive:!1,items:[],layout:`horizontal`,minVisible:1,shape:`square`,showValues:!1}},"cf-legend-item":{attributes:{arrows:`arrows`,border:`border`,color:`color`,emphasis:`emphasis`,icon:`icon`,label:`label`,line:`line`,section:`section`,shape:`shape`,state:`state`,symbol:`symbol`,value:`value`},defaults:{arrows:`end`,border:`solid`,color:``,emphasis:`none`,label:``,line:`solid`,section:``,state:`open`,symbol:`color`,value:``}}},events:[`cf-series-toggle`]}}},j={name:`The legend of a chart`,args:{framed:!1,heading:``,hidden:[],interactive:!1,items:[{key:`compute`,label:`Compute`,value:`$7,900`},{key:`storage`,label:`Storage`,value:`$3,100`},{key:`network`,label:`Network`,value:`$1,480`},{key:`support`,label:`Support`,value:`$640`}],layout:`horizontal`,minVisible:1,shape:`square`,showValues:!1,label:`Spend by service`,innerHTML:``},parameters:{confection:{tag:`cf-legend`}}},M={name:`Entries to press, one switched off, with values and shapes`,args:{framed:!1,heading:``,hidden:[`forecast`],interactive:!0,items:[{key:`actual`,label:`Actual`,value:`$13,120`,shape:`line`},{key:`forecast`,label:`Forecast`,value:`$14,000`,shape:`diamond`},{key:`alerts`,label:`Alerts`,value:`3`,shape:`triangle`},{key:`critical`,label:`Critical findings`,value:`1`,slot:`severity-critical`,shape:`dot`},{key:`budget`,label:`Budget`,value:`$15,000`,tone:`neutral`,shape:`line`}],layout:`horizontal`,minVisible:1,shape:`square`,showValues:!0,label:`Measures`,innerHTML:``},parameters:{confection:{tag:`cf-legend`}}},rr={name:`The legend of a diagram, in sections`,args:{framed:!0,heading:`Legend`,hidden:[],interactive:!1,items:[],layout:`columns`,minVisible:1,shape:`square`,showValues:!1,label:`Legend of the diagram`,innerHTML:`<cf-legend-item label="Service" section="Shapes" symbol="node"></cf-legend-item>
+<cf-legend-item label="Person" section="Shapes" symbol="node" icon="person"></cf-legend-item>
+<cf-legend-item
+  label="Data store"
+  section="Shapes"
+  symbol="node"
+  shape="cylinder"
+></cf-legend-item>
+<cf-legend-item label="Queue" section="Shapes" symbol="node" shape="tube"></cf-legend-item>
+<cf-legend-item label="Decision" section="Shapes" symbol="node" shape="diamond"></cf-legend-item>
+<cf-legend-item
+  label="End"
+  section="Shapes"
+  symbol="node"
+  shape="pill"
+  emphasis="strong"
+></cf-legend-item>
+<cf-legend-item
+  label="Run by somebody else"
+  section="Shapes"
+  symbol="node"
+  emphasis="quiet"
+  icon="external"
+></cf-legend-item>
+<cf-legend-item label="Data" section="Lines" symbol="connector"></cf-legend-item>
+<cf-legend-item label="Event" section="Lines" symbol="connector" line="dashed"></cf-legend-item>
+<cf-legend-item
+  label="Both ways"
+  section="Lines"
+  symbol="connector"
+  arrows="both"
+></cf-legend-item>
+<cf-legend-item
+  label="Closed on purpose"
+  section="Lines"
+  symbol="connector"
+  state="closed"
+></cf-legend-item>
+<cf-legend-item label="Number of a step" section="Lines" symbol="step"></cf-legend-item>
+<cf-legend-item label="Network" section="Areas" symbol="group" border="dashed"></cf-legend-item>
+<cf-legend-item label="Shop team" section="Areas" symbol="group" color="2"></cf-legend-item>
+<cf-legend-item
+  label="Has a warning"
+  section="Marks"
+  icon="warning"
+  color="severity-high"
+></cf-legend-item>
+<cf-legend-item label="Checked" section="Marks" icon="check" color="1"></cf-legend-item>`},parameters:{confection:{tag:`cf-legend`}}},ir=[`Sample1`,`Sample2`,`Sample3`],j.parameters={...j.parameters,docs:{...j.parameters?.docs,source:{originalSource:`{
+  "name": "The legend of a chart",
   "args": {
+    "framed": false,
+    "heading": "",
+    "hidden": [],
+    "interactive": false,
     "items": [
       {
+        "key": "compute",
         "label": "Compute",
         "value": "$7,900"
       },
       {
+        "key": "storage",
         "label": "Storage",
         "value": "$3,100"
       },
       {
+        "key": "network",
         "label": "Network",
         "value": "$1,480"
       },
       {
+        "key": "support",
         "label": "Support",
         "value": "$640"
       }
     ],
     "layout": "horizontal",
+    "minVisible": 1,
     "shape": "square",
     "showValues": false,
     "label": "Spend by service",
@@ -1481,30 +1561,53 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
     }
   }
 }`,...j.parameters?.docs?.source}}},M.parameters={...M.parameters,docs:{...M.parameters?.docs,source:{originalSource:`{
-  "name": "Vertical dots with values",
+  "name": "Entries to press, one switched off, with values and shapes",
   "args": {
+    "framed": false,
+    "heading": "",
+    "hidden": [
+      "forecast"
+    ],
+    "interactive": true,
     "items": [
       {
-        "label": "Compute",
-        "value": "$7,900"
+        "key": "actual",
+        "label": "Actual",
+        "value": "$13,120",
+        "shape": "line"
       },
       {
-        "label": "Storage",
-        "value": "$3,100"
+        "key": "forecast",
+        "label": "Forecast",
+        "value": "$14,000",
+        "shape": "diamond"
       },
       {
-        "label": "Network",
-        "value": "$1,480"
+        "key": "alerts",
+        "label": "Alerts",
+        "value": "3",
+        "shape": "triangle"
       },
       {
-        "label": "Support",
-        "value": "$640"
+        "key": "critical",
+        "label": "Critical findings",
+        "value": "1",
+        "slot": "severity-critical",
+        "shape": "dot"
+      },
+      {
+        "key": "budget",
+        "label": "Budget",
+        "value": "$15,000",
+        "tone": "neutral",
+        "shape": "line"
       }
     ],
-    "layout": "vertical",
-    "shape": "dot",
+    "layout": "horizontal",
+    "minVisible": 1,
+    "shape": "square",
     "showValues": true,
-    "label": "Spend by service",
+    "label": "Measures",
     "innerHTML": ""
   },
   "parameters": {
@@ -1513,31 +1616,19 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
     }
   }
 }`,...M.parameters?.docs?.source}}},rr.parameters={...rr.parameters,docs:{...rr.parameters?.docs,source:{originalSource:`{
-  "name": "Lines and severity colors",
+  "name": "The legend of a diagram, in sections",
   "args": {
-    "items": [
-      {
-        "label": "Critical",
-        "slot": "severity-critical"
-      },
-      {
-        "label": "High",
-        "slot": "severity-high"
-      },
-      {
-        "label": "Medium",
-        "slot": "severity-medium"
-      },
-      {
-        "label": "Low",
-        "slot": "severity-low"
-      }
-    ],
-    "layout": "horizontal",
-    "shape": "line",
+    "framed": true,
+    "heading": "Legend",
+    "hidden": [],
+    "interactive": false,
+    "items": [],
+    "layout": "columns",
+    "minVisible": 1,
+    "shape": "square",
     "showValues": false,
-    "label": "Findings by severity",
-    "innerHTML": ""
+    "label": "Legend of the diagram",
+    "innerHTML": "<cf-legend-item label=\\"Service\\" section=\\"Shapes\\" symbol=\\"node\\"></cf-legend-item>\\n<cf-legend-item label=\\"Person\\" section=\\"Shapes\\" symbol=\\"node\\" icon=\\"person\\"></cf-legend-item>\\n<cf-legend-item\\n  label=\\"Data store\\"\\n  section=\\"Shapes\\"\\n  symbol=\\"node\\"\\n  shape=\\"cylinder\\"\\n></cf-legend-item>\\n<cf-legend-item label=\\"Queue\\" section=\\"Shapes\\" symbol=\\"node\\" shape=\\"tube\\"></cf-legend-item>\\n<cf-legend-item label=\\"Decision\\" section=\\"Shapes\\" symbol=\\"node\\" shape=\\"diamond\\"></cf-legend-item>\\n<cf-legend-item\\n  label=\\"End\\"\\n  section=\\"Shapes\\"\\n  symbol=\\"node\\"\\n  shape=\\"pill\\"\\n  emphasis=\\"strong\\"\\n></cf-legend-item>\\n<cf-legend-item\\n  label=\\"Run by somebody else\\"\\n  section=\\"Shapes\\"\\n  symbol=\\"node\\"\\n  emphasis=\\"quiet\\"\\n  icon=\\"external\\"\\n></cf-legend-item>\\n<cf-legend-item label=\\"Data\\" section=\\"Lines\\" symbol=\\"connector\\"></cf-legend-item>\\n<cf-legend-item label=\\"Event\\" section=\\"Lines\\" symbol=\\"connector\\" line=\\"dashed\\"></cf-legend-item>\\n<cf-legend-item\\n  label=\\"Both ways\\"\\n  section=\\"Lines\\"\\n  symbol=\\"connector\\"\\n  arrows=\\"both\\"\\n></cf-legend-item>\\n<cf-legend-item\\n  label=\\"Closed on purpose\\"\\n  section=\\"Lines\\"\\n  symbol=\\"connector\\"\\n  state=\\"closed\\"\\n></cf-legend-item>\\n<cf-legend-item label=\\"Number of a step\\" section=\\"Lines\\" symbol=\\"step\\"></cf-legend-item>\\n<cf-legend-item label=\\"Network\\" section=\\"Areas\\" symbol=\\"group\\" border=\\"dashed\\"></cf-legend-item>\\n<cf-legend-item label=\\"Shop team\\" section=\\"Areas\\" symbol=\\"group\\" color=\\"2\\"></cf-legend-item>\\n<cf-legend-item\\n  label=\\"Has a warning\\"\\n  section=\\"Marks\\"\\n  icon=\\"warning\\"\\n  color=\\"severity-high\\"\\n></cf-legend-item>\\n<cf-legend-item label=\\"Checked\\" section=\\"Marks\\" icon=\\"check\\" color=\\"1\\"></cf-legend-item>"
   },
   "parameters": {
     "confection": {
@@ -2593,7 +2684,7 @@ request form.`},parameters:{confection:{tag:`cf-details`}}},sn=[`Sample1`,`Sampl
 
 - The reader has to do the steps: use [\`process-list\`](?path=/docs/components-content-process-list--docs).
 - The reader is moving through the steps now: use [\`stepper\`](?path=/docs/components-navigation-stepper--docs).
-- The events have a start and an end, and the length matters: use [\`gantt-chart\`](?path=/docs/components-data-visualization-gantt-chart--docs) or [\`roadmap-chart\`](?path=/docs/components-data-visualization-roadmap-chart--docs).
+- The events have a start and an end, and the length matters: use [\`gantt-chart\`](?path=/docs/components-data-visualization-gantt-chart--docs).
 - The reader compares or sorts many events: use [\`data-table\`](?path=/docs/components-data-display-data-table--docs).
 
 ## Content rules

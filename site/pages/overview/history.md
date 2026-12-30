@@ -1,3 +1,21 @@
+## 0.39.0 - 2026-12-30
+
+- Added: `cf-masonry` takes `direction="rows"` with `row-height`: rows of one height where each picture keeps its shape.
+- Added: the functions `setTheme` and `readTheme` set the theme of the page, keep the choice and read it.
+- Added: a value of `cf-key-value-list` can be another `cf-key-value-list`, and a row of `rows` can hold `rows`: a list inside a value, indented, to any depth.
+- Added: `cf-gantt-chart` has `layout="lanes"`, a roadmap of bars in lanes on columns of quarters or months (`period`, `from`, `to`), and a task has a `status`.
+- Added: `cf-legend` takes `interactive` (entries to press, with `hidden`, `min-visible` and the event `cf-series-toggle`), sections (`section` on an entry), `heading`, `framed`, `layout="columns"`, entries as `cf-legend-item` tags, and marks that are an icon or the symbol of a diagram.
+- Added: `cf-dropdown-menu` takes the slots `trigger` (what the button holds) and `header` (content above the items), and `variant="plain"` for a trigger that brings its own look.
+- Added: the examples User menu and Settings menu.
+- Changed: `cf-theme-toggle` is removed. Upgrade: use a `cf-button-group selection="single"` whose `change` calls `setTheme`, as the example "Theme choice" shows; call `setTheme(readTheme())` when a page loads.
+- Changed: `cf-address-entry` is removed. Upgrade: compose the address from `cf-fieldset`, `cf-form-layout` and fields, with the rules of `cf-form`, as the example "Address form" shows.
+- Changed: the text keys of the address entry (`zipCode`, `streetAddress`, `unitLine`, `city`, `mailingAddress` and its messages) are removed. Upgrade: write these labels on your own fields.
+- Changed: the `document-control-block` styles are removed. Upgrade: use `<cf-key-value-list variant="inline">` between two `<hr class="cf-divider">`.
+- Changed: `cf-roadmap-chart` is removed. Upgrade: use `<cf-gantt-chart layout="lanes">`; `lanes` become `phases`, `initiatives` become `tasks` with `phase` in place of `lane`, and `start`, `end`, `from` and `to` are dates (`2026-10-01`) in place of quarters (`2026-Q4`).
+- Changed: `cf-interactive-legend` is removed. Upgrade: use `<cf-legend interactive>` with the same `items`, `hidden` and event; add `show-values` to show the values; the part `item` of a button is now `button`.
+- Changed: `cf-diagram-legend` is removed. Upgrade: use `<cf-legend heading="Legend" framed layout="columns">` with `<cf-legend-item symbol="node">` in place of `<cf-diagram-legend-item>` (`symbol` is now `color` unless set); `direction="down"` is `layout="vertical"`.
+- Changed: `cf-user-menu` is removed. Upgrade: use `<cf-dropdown-menu variant="plain" align="end">` with a `<cf-avatar slot="trigger">` and the name, and the name and the account in an element with `slot="header"`, as the example User menu shows; give the items yourself, since Settings and Sign out are no longer the default.
+
 ## 0.38.0 - 2026-12-30
 
 - Added: a series of `cf-line-chart` takes `plan: true`, for a plan, a target or a forecast: a dashed line in a neutral color.

@@ -172,12 +172,13 @@ export abstract class CfScatterPlotBase extends CfChart {
       const hiddenGroups: Record<string, string[]> = { hidden: this.hidden };
       return (
         <div class="cf-scatter-plot__legend" part="legend">
-          <cf-interactive-legend
+          <cf-legend
+            interactive
             label={`${this.groupLabel ?? textOf(getElement(this), 'group')}s`}
             items={legendItemsOf(groups)}
             {...hiddenGroups}
             onCf-series-toggle={this.onToggleGroup}
-          ></cf-interactive-legend>
+          ></cf-legend>
           {key}
         </div>
       );

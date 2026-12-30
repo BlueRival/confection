@@ -18,7 +18,7 @@
 4. An organization runs down. A system and a process run across.
 5. For a process with one main path, set `align="start"` and write the main path first.
 6. With `lanes` every node lies in a group. Lanes are in the order in which the work first passes them.
-7. A diagram with more than one kind of shape, line or color has a `diagram-legend`.
+7. A diagram with more than one kind of shape, line or color has a `legend` with the symbols of the diagram.
 
 ## Accessibility
 
@@ -31,5 +31,5 @@
 ## Related items
 
 - `diagram-node`, `diagram-group`, `connector`: the content of a canvas.
-- `diagram-legend`: explains the shapes, the lines and the colors.
+- `legend`: explains the shapes, the lines and the colors.
 - `drawing-title-block`: the project, the status and the date of a drawing.

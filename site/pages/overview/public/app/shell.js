@@ -25,20 +25,30 @@ const header = (brand, openPalette) =>
     'cf-app-header',
     { slot: 'header', serviceName: `${brand} Parcel`, accountName: 'Operations', href: '#overview' },
     el('cf-button', { slot: 'actions', variant: 'secondary', size: 'sm', iconStart: 'search', on: { click: openPalette } }, 'Search'),
-    el('cf-user-menu', {
-      slot: 'actions',
-      name: 'Dana Ortiz',
-      account: 'Administrator',
-      avatarOnly: true,
-      items: [
-        { label: 'Your settings', value: 'admin', icon: 'settings' },
-        { label: 'Sign out', value: 'out', icon: 'log-out', divider: true },
-      ],
-      on: {
-        'cf-select': ({ detail }) =>
-          detail.value === 'admin' ? (location.hash = '#admin') : say('This is a sample app, so you stay signed in.', { variant: 'info' }),
+    el(
+      'cf-dropdown-menu',
+      {
+        slot: 'actions',
+        variant: 'plain',
+        align: 'end',
+        label: 'Account of Dana Ortiz',
+        items: [
+          { label: 'Your settings', value: 'admin', icon: 'settings' },
+          { label: 'Sign out', value: 'out', icon: 'log-out', divider: true },
+        ],
+        on: {
+          'cf-select': ({ detail }) =>
+            detail.value === 'admin' ? (location.hash = '#admin') : say('This is a sample app, so you stay signed in.', { variant: 'info' }),
+        },
       },
-    }),
+      el('cf-avatar', { slot: 'trigger', name: 'Dana Ortiz', size: 'sm', decorative: true }),
+      el(
+        'div',
+        { slot: 'header', class: 'cf-stack cf-stack--tight' },
+        el('span', { class: 'cf-label-text cf-label-text--lg' }, 'Dana Ortiz'),
+        el('span', { class: 'cf-helper-text' }, 'Administrator'),
+      ),
+    ),
   );
 
 const palette = (commands) =>

@@ -1,5 +1,5 @@
 import type { ChartRow } from '../chart.helpers';
-import type { LegendItem } from '../../components/data-visualization/interactive-legend/interactive-legend.types';
+import type { LegendItem } from '../../components/data-display/legend/legend.types';
 import type { MarkAt, ScatterGroup, ScatterGroupInput, ScatterItem, ScatterShape } from './scatter-plot.types';
 
 export const FONT = 12;

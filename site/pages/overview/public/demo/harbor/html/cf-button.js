@@ -1,2 +1,2 @@
-import{C as o,d as s}from"./p-XO44Ubkr.js";const r=o;const t=s;export{r as CfButton,t as defineCustomElement};
+import{C as o,d as s}from"./p-cBfU1vmI.js";const t=o;const c=s;export{t as CfButton,c as defineCustomElement};
 //# sourceMappingURL=cf-button.js.map

@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (288)
+## Components and layouts (281)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -155,7 +155,6 @@ each spec file.
 | data-visualization/gauge                     | [elements/components/data-visualization/gauge.md](elements/components/data-visualization/gauge.md)                                         |
 | data-visualization/heatmap                   | [elements/components/data-visualization/heatmap.md](elements/components/data-visualization/heatmap.md)                                     |
 | data-visualization/histogram                 | [elements/components/data-visualization/histogram.md](elements/components/data-visualization/histogram.md)                                 |
-| data-visualization/interactive-legend        | [elements/components/data-visualization/interactive-legend.md](elements/components/data-visualization/interactive-legend.md)               |
 | data-visualization/line-chart                | [elements/components/data-visualization/line-chart.md](elements/components/data-visualization/line-chart.md)                               |
 | data-visualization/matrix-grid               | [elements/components/data-visualization/matrix-grid.md](elements/components/data-visualization/matrix-grid.md)                             |
 | data-visualization/meter-and-progress-chart  | [elements/components/data-visualization/meter-and-progress-chart.md](elements/components/data-visualization/meter-and-progress-chart.md)   |
@@ -170,7 +169,6 @@ each spec file.
 | data-visualization/region-map                | [elements/components/data-visualization/region-map.md](elements/components/data-visualization/region-map.md)                               |
 | data-visualization/reference-line            | [elements/components/data-visualization/reference-line.md](elements/components/data-visualization/reference-line.md)                       |
 | data-visualization/ring-progress             | [elements/components/data-visualization/ring-progress.md](elements/components/data-visualization/ring-progress.md)                         |
-| data-visualization/roadmap-chart             | [elements/components/data-visualization/roadmap-chart.md](elements/components/data-visualization/roadmap-chart.md)                         |
 | data-visualization/scatter-plot              | [elements/components/data-visualization/scatter-plot.md](elements/components/data-visualization/scatter-plot.md)                           |
 | data-visualization/sparkline                 | [elements/components/data-visualization/sparkline.md](elements/components/data-visualization/sparkline.md)                                 |
 | data-visualization/status-strip              | [elements/components/data-visualization/status-strip.md](elements/components/data-visualization/status-strip.md)                           |
@@ -178,12 +176,10 @@ each spec file.
 | data-visualization/waterfall-chart           | [elements/components/data-visualization/waterfall-chart.md](elements/components/data-visualization/waterfall-chart.md)                     |
 | diagram/connector                            | [elements/components/diagram/connector.md](elements/components/diagram/connector.md)                                                       |
 | diagram/diagram-group                        | [elements/components/diagram/diagram-group.md](elements/components/diagram/diagram-group.md)                                               |
-| diagram/diagram-legend                       | [elements/components/diagram/diagram-legend.md](elements/components/diagram/diagram-legend.md)                                             |
 | diagram/diagram-node                         | [elements/components/diagram/diagram-node.md](elements/components/diagram/diagram-node.md)                                                 |
 | diagram/drawing-title-block                  | [elements/components/diagram/drawing-title-block.md](elements/components/diagram/drawing-title-block.md)                                   |
 | diagram/sequence-diagram                     | [elements/components/diagram/sequence-diagram.md](elements/components/diagram/sequence-diagram.md)                                         |
 | document/cover-page                          | [elements/components/document/cover-page.md](elements/components/document/cover-page.md)                                                   |
-| document/document-control-block              | [elements/components/document/document-control-block.md](elements/components/document/document-control-block.md)                           |
 | document/document-page                       | [elements/components/document/document-page.md](elements/components/document/document-page.md)                                             |
 | document/page-break-rule                     | [elements/components/document/page-break-rule.md](elements/components/document/page-break-rule.md)                                         |
 | document/running-header-and-footer           | [elements/components/document/running-header-and-footer.md](elements/components/document/running-header-and-footer.md)                     |
@@ -198,7 +194,6 @@ each spec file.
 | feedback/skeleton                            | [elements/components/feedback/skeleton.md](elements/components/feedback/skeleton.md)                                                       |
 | feedback/spinner                             | [elements/components/feedback/spinner.md](elements/components/feedback/spinner.md)                                                         |
 | feedback/toast                               | [elements/components/feedback/toast.md](elements/components/feedback/toast.md)                                                             |
-| inputs/address-entry                         | [elements/components/inputs/address-entry.md](elements/components/inputs/address-entry.md)                                                 |
 | inputs/calendar                              | [elements/components/inputs/calendar.md](elements/components/inputs/calendar.md)                                                           |
 | inputs/checkbox                              | [elements/components/inputs/checkbox.md](elements/components/inputs/checkbox.md)                                                           |
 | inputs/checkbox-group                        | [elements/components/inputs/checkbox-group.md](elements/components/inputs/checkbox-group.md)                                               |
@@ -266,8 +261,6 @@ each spec file.
 | navigation/side-navigation                   | [elements/components/navigation/side-navigation.md](elements/components/navigation/side-navigation.md)                                     |
 | navigation/stepper                           | [elements/components/navigation/stepper.md](elements/components/navigation/stepper.md)                                                     |
 | navigation/tabs                              | [elements/components/navigation/tabs.md](elements/components/navigation/tabs.md)                                                           |
-| navigation/theme-toggle                      | [elements/components/navigation/theme-toggle.md](elements/components/navigation/theme-toggle.md)                                           |
-| navigation/user-menu                         | [elements/components/navigation/user-menu.md](elements/components/navigation/user-menu.md)                                                 |
 | overlays/confirmation-dialog                 | [elements/components/overlays/confirmation-dialog.md](elements/components/overlays/confirmation-dialog.md)                                 |
 | overlays/drawer                              | [elements/components/overlays/drawer.md](elements/components/overlays/drawer.md)                                                           |
 | overlays/hover-card                          | [elements/components/overlays/hover-card.md](elements/components/overlays/hover-card.md)                                                   |

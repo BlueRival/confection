@@ -26,7 +26,7 @@ const nameOf = (element: Element): string => element.getAttribute('name') ?? '';
 
 /** The fields between the tags, in their order. A field inside another one, such as an option, is part of that one. */
 export function fieldsIn(host: HTMLElement): FormField[] {
-  const found = [...host.querySelectorAll<FieldElement>(`${NATIVE}, [name], cf-address-entry`)].filter(takesAnswer);
+  const found = [...host.querySelectorAll<FieldElement>(`${NATIVE}, [name]`)].filter(takesAnswer);
   const all = new Set<Element>(found);
   const isInner = (element: HTMLElement): boolean => {
     for (let at = element.parentElement; at !== null && at !== host; at = at.parentElement) {
@@ -37,7 +37,7 @@ export function fieldsIn(host: HTMLElement): FormField[] {
     return false;
   };
   const byName = new Map<string, FieldElement[]>();
-  for (const element of found.filter((one) => !isInner(one) && (nameOf(one) !== '' || 'showProblems' in one))) {
+  for (const element of found.filter((one) => !isInner(one) && nameOf(one) !== '')) {
     const name = nameOf(element) || element.localName;
     byName.set(name, [...(byName.get(name) ?? []), element]);
   }

@@ -5,7 +5,7 @@ import { redrawParent } from '../../../shared/slots';
 /**
  * One pair of a `cf-key-value-list`. It draws nothing itself: the list draws it.
  *
- * @slot - The value. Text, a link, or other inline content.
+ * @slot - The value. Text, a link, or other inline content, or a `cf-key-value-list` for a list inside the value.
  */
 @Component({
   tag: 'cf-key-value-list-row',

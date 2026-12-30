@@ -1,14 +1,14 @@
-// A form of the library in each engine: its fields inside shadow roots, dates and an address among them, a slow server, and the keyboard.
+// A form of the library in each engine: its fields inside shadow roots, dates and a group of address fields among them, a slow server, and the keyboard.
 import type { Browser, Page } from 'playwright';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { ENGINE_NAMES, launch } from './engines.ts';
 import { openLibraryPage, readPrefix, registerLibrary } from './open-library.ts';
 
 const prefix = readPrefix();
-const TAGS = ['form', 'text-input', 'radio-group', 'date-picker', 'number-input', 'checkbox', 'address-entry', 'date-range-picker', 'button'].map(
+const TAGS = ['form', 'text-input', 'radio-group', 'date-picker', 'number-input', 'checkbox', 'date-range-picker', 'button'].map(
   (name) => `${prefix}-${name}`,
 );
-const [FORM, TEXT, RADIO, DATE, NUMBER, BOX, ADDRESS, RANGE, BUTTON] = TAGS;
+const [FORM, TEXT, RADIO, DATE, NUMBER, BOX, RANGE, BUTTON] = TAGS;
 const BODY = `<form id="page-form"><${FORM} id="form">
   <${TEXT} name="user" id="user" label="User name"></${TEXT}>
   <${RADIO} name="contact" id="contact" label="Contact"></${RADIO}>
@@ -17,7 +17,11 @@ const BODY = `<form id="page-form"><${FORM} id="form">
   <${DATE} name="end" id="end" label="Last day"></${DATE}>
   <${NUMBER} name="seats" id="seats" label="Seats"></${NUMBER}>
   <${BOX} name="ship" id="ship" label="Send it by mail"></${BOX}>
-  <div data-field="shipping"><${ADDRESS} id="address"></${ADDRESS}></div>
+  <div data-field="shipping">
+    <${TEXT} name="street" id="street" label="Street address"></${TEXT}>
+    <${TEXT} name="city" id="city" label="City"></${TEXT}>
+    <${TEXT} name="zip" id="zip" label="ZIP code"></${TEXT}>
+  </div>
   <${RANGE} name="stay" id="stay" label="Stay"></${RANGE}>
   <label for="note">Note</label><input id="note" name="note">
   <${BUTTON} type="submit" id="send">Send</${BUTTON}>
@@ -56,6 +60,9 @@ describe.each(ENGINE_NAMES)('a form in %s', (engine) => {
           end: { after: { field: 'start' } },
           seats: { min: 2 },
           shipping: { show: { ship: true } },
+          street: { required: true, message: 'Enter a street address' },
+          city: { required: true, message: 'Enter a city' },
+          zip: { required: true, pattern: '[0-9]{5}', message: 'Enter a ZIP code' },
           stay: { show: { seats: { min: 5 } }, required: true },
           note: { maxLength: 5 },
         },
@@ -117,7 +124,6 @@ describe.each(ENGINE_NAMES)('a form in %s', (engine) => {
         'Note: enter 5 characters or fewer',
       ]);
     expect(await sent()).toBeUndefined();
-    expect(await page.locator('#address [part="error-summary"]').count()).toBe(0);
     const at = (): Promise<string | undefined> => page.evaluate(() => document.activeElement?.id);
     expect(await at()).toBe('form');
     await page.keyboard.press(engine === 'webkit' ? 'Alt+Tab' : 'Tab');

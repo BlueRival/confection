@@ -23,6 +23,48 @@ const settle = async (): Promise<void> => {
   await rendered();
 };
 
+const rowClasses = (host: HTMLElement): string[] => allInside(host, '[part=row]').map((row) => row.className);
+
+describe('a list inside a value', () => {
+  it('draws the label above the list between the tags of a row, and names that list as a group with the label', async () => {
+    const host = await mountElement(
+      LIST,
+      {},
+      '<cf-key-value-list-row label="Plan">Standard</cf-key-value-list-row><cf-key-value-list-row label="Owner"><cf-key-value-list><cf-key-value-list-row label="Team">Records</cf-key-value-list-row></cf-key-value-list></cf-key-value-list-row>',
+    );
+    await settle();
+    expect(rowClasses(host)).toEqual(['cf-key-value-list__row', 'cf-key-value-list__row cf-key-value-list__row--group']);
+    const inner = present(host.querySelector(LIST));
+    expect([inner.getAttribute('role'), inner.getAttribute('aria-label')]).toEqual(['group', 'Owner']);
+    expect([host.getAttribute('role'), allInside(host, '[part=value]')[1]?.hasAttribute('data-whole')]).toEqual([null, false]);
+  });
+
+  it('draws a row of the setting that has rows of its own as a list inside the value, to any depth', async () => {
+    const rows = [
+      { label: 'Plan', value: 'Standard' },
+      {
+        label: 'Owner',
+        rows: [
+          { label: 'Team', value: 'Records' },
+          { label: 'Contact', rows: [{ label: 'Email', value: 'records@example.com' }] },
+        ],
+      },
+    ];
+    const host = await mountElement(LIST, { rows });
+    await settle();
+    expect(rowClasses(host)).toEqual(['cf-key-value-list__row', 'cf-key-value-list__row cf-key-value-list__row--group']);
+    const inner = inside(host, LIST);
+    await settle();
+    expect([inner.getAttribute('role'), inner.getAttribute('aria-label'), rowClasses(inner)]).toEqual([
+      'group',
+      'Owner',
+      ['cf-key-value-list__row', 'cf-key-value-list__row cf-key-value-list__row--group'],
+    ]);
+    expect(inside(inner, LIST).getAttribute('aria-label')).toBe('Contact');
+    expect(inside(inside(inner, LIST), '[part=value]').textContent).toBe('records@example.com');
+  });
+});
+
 describe('skeleton mode, through key-value-list', () => {
   it('draws the skeleton rows while the flag is set: busy to assistive technology, hidden and inert inside, and back to the data when the flag goes', async () => {
     const host = await mountElement(LIST, { rows: [{ label: 'Region', value: 'central-1' }] });

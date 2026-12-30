@@ -44,6 +44,16 @@
     white-space: nowrap;
   }
 
+  /* A value that is a list stands under its label, indented, at every width. */
+  .cf-key-value-list .cf-key-value-list__row--group {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--cf-space-100);
+  }
+
+  .cf-key-value-list__row--group > .cf-key-value-list__value {
+    padding-inline-start: var(--cf-space-300);
+  }
+
   .cf-key-value-list--bordered {
     gap: 0;
     border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-default);

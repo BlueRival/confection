@@ -24,7 +24,20 @@ import {
   timelineOf,
 } from './gantt-chart.helpers';
 import { dependency, groupRow, headerCells, headerLabels, legendOf, taskRow } from './gantt-chart.parts';
-import type { GanttFrame, GanttLayout, GanttPhase, GanttPhaseSlot, GanttRow, GanttRowKind, GanttTask, GanttPointFocus } from './gantt-chart.types';
+import { lanesAnchor, lanesLayout, lanesOrder, lanesPick, lanesPlot, lanesReading, lanesRows } from './gantt-chart.lanes.view';
+import type { LanesSource } from './gantt-chart.lanes.view';
+import { statusKey } from './gantt-chart.lanes.parts';
+import type {
+  GanttFrame,
+  GanttLayout,
+  GanttPeriod,
+  GanttPhase,
+  GanttPhaseSlot,
+  GanttRow,
+  GanttRowKind,
+  GanttTask,
+  GanttPointFocus,
+} from './gantt-chart.types';
 import { textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
 
@@ -33,6 +46,10 @@ import type { TextKey } from '../../../shared/language/english';
  * [{ id, label, phase, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
  * start. `phases` is [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
  * A wide container shows a task list column beside the bars; a narrow one shows each task name above its bar.
+ *
+ * With `layout="lanes"` it is a roadmap: each phase that has a `key` is a lane, the columns are quarters or months (`period`), and a task
+ * is a bar with its name inside, from the period of its start to the period of its end. Bars that do not overlap share a row of their
+ * lane. Each bar shows the `status` of its task (`planned`, `in-progress` or `done`) as a shape, the bar style, and a word.
  *
  * @fires cf-point-focus - When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
@@ -54,6 +71,7 @@ import type { TextKey } from '../../../shared/language/english';
     '../../../shared/chart-data-table.css',
     '../reference-line/reference-line.css',
     'gantt-chart.css',
+    'gantt-chart.lanes.css',
     '../../../shared/skeleton-shape.css',
     '../../../shared/chart-empty.css',
     'gantt-chart.host.css',
@@ -71,6 +89,14 @@ export class CfGanttChart extends CfChart {
   @Prop() today = '';
   /** Draws the connectors between a task and the tasks it depends on. */
   @Prop() dependencies = true;
+  /** How the tasks are laid out: `rows` gives each task a row on a date axis, and `lanes` puts the tasks of a phase in one lane, on columns of periods. */
+  @Prop({ reflect: true }) layout: 'rows' | 'lanes' = 'rows';
+  /** The columns of the lanes layout: quarters or months. */
+  @Prop() period: GanttPeriod = 'quarter';
+  /** A date in the first period that the lanes layout shows, as YYYY-MM-DD. The default is the earliest start. */
+  @Prop() from = '';
+  /** A date in the last period that the lanes layout shows, as YYYY-MM-DD. The default is the latest end. */
+  @Prop() to = '';
   /** The heading shown when there is nothing to show. Without it, the text `noTasks` of the language of the page: "No tasks in this plan" in English. */
   @Prop() emptyHeading?: string;
   /** The text shown when there is nothing to show. */
@@ -89,13 +115,23 @@ export class CfGanttChart extends CfChart {
   private get phaseSlots(): GanttPhaseSlot[] {
     return phaseList(this.phases ?? []);
   }
+  private get inLanes(): boolean {
+    return this.layout === 'lanes';
+  }
+  private get lanes(): LanesSource {
+    const { host, reader, period, from, to, today } = this;
+    return { host, reader, tasks: this.taskList, phases: this.phases ?? [], period, from, to, today };
+  }
   private get hasData(): boolean {
-    return this.taskList.length > 0;
+    return this.inLanes ? lanesOrder(this.lanes).length > 0 : this.taskList.length > 0;
   }
   private get rowKinds(): GanttRowKind[] {
     return rowList(this.taskList, this.phases ?? []);
   }
   private get ordered(): GanttTask[] {
+    if (this.inLanes) {
+      return lanesOrder(this.lanes).map((item) => item.task);
+    }
     return this.rowKinds.flatMap((r) => (r.type === 'task' ? [r.task] : []));
   }
   private phaseFor(task: GanttTask): GanttPhaseSlot {
@@ -104,21 +140,30 @@ export class CfGanttChart extends CfChart {
   private nameOf(id: string): string {
     return this.taskList.find((t) => t.id === id)?.label ?? id;
   }
-  private layout(w: number): GanttLayout {
+  private rowsLayout(w: number): GanttLayout {
     return layoutFor(this.rowKinds, w, { grouped: (this.phases ?? []).length > 0, reader: this.reader });
   }
 
   override get height(): number {
-    return this.hasData ? this.layout(this.width).end + 8 : 0;
+    if (!this.hasData) {
+      return 0;
+    }
+    return this.inLanes ? lanesLayout(this.lanes, this.width).bottom + 4 : this.rowsLayout(this.width).end + 8;
   }
 
   protected override get points(): ChartPoint[] {
     return this.ordered.map((t) => ({ label: t.label, value: null }));
   }
   protected override get tableColumns(): string[] {
+    if (this.inLanes) {
+      return (['task', 'phase', 'start', 'end', 'status'] as const).map((key) => textOf(this.host, key));
+    }
     return (['task', 'phase', 'start', 'end', 'complete', 'dependsOn'] as const).map((key) => textOf(this.host, key));
   }
   protected override get tableRows(): string[][] {
+    if (this.inLanes) {
+      return lanesRows(this.lanes);
+    }
     return this.ordered.map((t) => [
       t.label,
       this.phaseFor(t).label || textOf(this.host, 'none'),
@@ -130,6 +175,10 @@ export class CfGanttChart extends CfChart {
   }
 
   protected override reading(i: number = this.active): ChartReading | null {
+    if (this.inLanes) {
+      const item = lanesOrder(this.lanes)[i];
+      return item ? lanesReading(this.lanes, item) : null;
+    }
     const t = this.ordered[i];
     if (!t) {
       return null;
@@ -150,15 +199,26 @@ export class CfGanttChart extends CfChart {
     if (!svgEl) {
       return;
     }
-    const y = event.clientY - svgEl.getBoundingClientRect().top;
-    const hit = this.layout(this.width).rows.find((row) => y >= row.top && y < row.top + row.height);
-    const next = hit && hit.index >= 0 ? hit.index : -1;
+    const box = svgEl.getBoundingClientRect();
+    const next = this.picked(event.clientX - box.left, event.clientY - box.top);
     if (next !== this.active) {
       this.active = next;
     }
   }
 
+  // The index of the task at a point of the drawing, or -1: the row of the point, or in lanes the bar nearest to it.
+  private picked(x: number, y: number): number {
+    if (this.inLanes) {
+      return lanesPick(lanesLayout(this.lanes, this.width), x, y);
+    }
+    const hit = this.rowsLayout(this.width).rows.find((row) => y >= row.top && y < row.top + row.height);
+    return hit && hit.index >= 0 ? hit.index : -1;
+  }
+
   protected override renderLegend(): VNode | null {
+    if (this.inLanes) {
+      return this.hasData ? statusKey(this.host) : null;
+    }
     const phases = (this.phases ?? []).length > 1 ? this.phaseSlots : [];
     return legendOf(
       phases,
@@ -176,7 +236,7 @@ export class CfGanttChart extends CfChart {
 
   // What the parts of the drawing share, for a chart `w` px wide.
   private frameOf(w: number): GanttFrame {
-    const { compact, x0, x1, rows, end } = this.layout(w);
+    const { compact, x0, x1, rows, end } = this.rowsLayout(w);
     const line = timelineOf(this.taskList, x0, x1);
     const geo: Record<string, GanttRow> = {};
     for (const g of rows) {
@@ -251,21 +311,42 @@ export class CfGanttChart extends CfChart {
     return row ? [...bands, <rect class="cf-gantt-chart__row-active" x="0" y={row.top} width={f.w} height={row.height} rx="4"></rect>] : bands;
   }
 
+  // The area that takes the pointer, under every mark.
+  private renderHit(w: number, bottom: number): VNode {
+    return (
+      <rect
+        class="cf-chart-axis__hit"
+        x="0"
+        y={HEADER}
+        width={w}
+        height={bottom - HEADER}
+        onPointerMove={this.onPick}
+        onPointerDown={this.onPick}
+      ></rect>
+    );
+  }
+
+  private renderLanes(w: number): VNode {
+    const l = lanesLayout(this.lanes, w);
+    this.anchor = lanesAnchor(l, this.active) ?? this.anchor;
+    return (
+      <Fragment>
+        {this.renderHit(w, l.bottom)}
+        {lanesPlot(this.lanes, l, this.active)}
+      </Fragment>
+    );
+  }
+
   protected override renderPlot(w: number): VNode {
+    if (this.inLanes) {
+      return this.renderLanes(w);
+    }
     const f = this.frameOf(w);
-    const rows = this.layout(w).rows;
+    const rows = this.rowsLayout(w).rows;
     this.placeAnchor(f);
     return (
       <Fragment>
-        <rect
-          class="cf-chart-axis__hit"
-          x="0"
-          y={HEADER}
-          width={w}
-          height={f.bottom - HEADER}
-          onPointerMove={this.onPick}
-          onPointerDown={this.onPick}
-        ></rect>
+        {this.renderHit(w, f.bottom)}
         {this.renderBands(f, rows)}
         {headerCells(f, HEADER)}
         <line class="cf-chart-axis__baseline" x1={f.x0} x2={f.x1} y1={HEADER - 2 + 0.5} y2={HEADER - 2 + 0.5}></line>
