@@ -45,7 +45,7 @@ import { EchartTable, OptionObject } from "./components/data-visualization/echar
 import { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
 import { Answers, FormRules } from "./shared/form-rules/form-rules.types";
 import { FunnelPointFocus } from "./components/data-visualization/funnel-chart/funnel-chart.types";
-import { GanttPhase, GanttPointFocus, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
+import { GanttPeriod, GanttPhase, GanttPointFocus, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
 import { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
 import { SearchSuggestion } from "./components/navigation/global-search/global-search.types";
 import { HeatLine } from "./components/data-visualization/heatmap/heatmap.types";
@@ -82,7 +82,6 @@ import { RangePointFocus } from "./components/data-visualization/range-bar-chart
 import { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 import { MapFile, OpenedRegion } from "./components/data-visualization/region-map/region-map.types";
 import { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
-import { RoadmapInitiative, RoadmapLane, RoadmapPointFocus } from "./components/data-visualization/roadmap-chart/roadmap-chart.types";
 import { SearchType } from "./components/page/search-results-page/search-results-page.types";
 import { LandingCard, LandingGroup } from "./components/page/section-landing-page/section-landing-page.types";
 import { SelectItem } from "./components/inputs/select/select.types";
@@ -135,7 +134,7 @@ export { EchartTable, OptionObject } from "./components/data-visualization/echar
 export { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
 export { Answers, FormRules } from "./shared/form-rules/form-rules.types";
 export { FunnelPointFocus } from "./components/data-visualization/funnel-chart/funnel-chart.types";
-export { GanttPhase, GanttPointFocus, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
+export { GanttPeriod, GanttPhase, GanttPointFocus, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
 export { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
 export { SearchSuggestion } from "./components/navigation/global-search/global-search.types";
 export { HeatLine } from "./components/data-visualization/heatmap/heatmap.types";
@@ -172,7 +171,6 @@ export { RangePointFocus } from "./components/data-visualization/range-bar-chart
 export { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 export { MapFile, OpenedRegion } from "./components/data-visualization/region-map/region-map.types";
 export { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
-export { RoadmapInitiative, RoadmapLane, RoadmapPointFocus } from "./components/data-visualization/roadmap-chart/roadmap-chart.types";
 export { SearchType } from "./components/page/search-results-page/search-results-page.types";
 export { LandingCard, LandingGroup } from "./components/page/section-landing-page/section-landing-page.types";
 export { SelectItem } from "./components/inputs/select/select.types";
@@ -4794,6 +4792,9 @@ export namespace Components {
      * [{ id, label, phase, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
      * start. `phases` is [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
      * A wide container shows a task list column beside the bars; a narrow one shows each task name above its bar.
+     * With `layout="lanes"` it is a roadmap: each phase that has a `key` is a lane, the columns are quarters or months (`period`), and a task
+     * is a bar with its name inside, from the period of its start to the period of its end. Bars that do not overlap share a row of their
+     * lane. Each bar shows the `status` of its task (`planned`, `in-progress` or `done`) as a shape, the bar style, and a word.
      * @fires cf-point-focus - When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }.
      */
     interface CfGanttChart {
@@ -4822,6 +4823,11 @@ export namespace Components {
          */
         "format": NumberFormat;
         /**
+          * A date in the first period that the lanes layout shows, as YYYY-MM-DD. The default is the earliest start.
+          * @default ''
+         */
+        "from": string;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
@@ -4831,6 +4837,16 @@ export namespace Components {
           * @default ''
          */
         "label": string;
+        /**
+          * How the tasks are laid out: `rows` gives each task a row on a date axis, and `lanes` puts the tasks of a phase in one lane, on columns of periods.
+          * @default 'rows'
+         */
+        "layout": 'rows' | 'lanes';
+        /**
+          * The columns of the lanes layout: quarters or months.
+          * @default 'quarter'
+         */
+        "period": GanttPeriod;
         /**
           * The groups of tasks, each with a key, a label, and a categorical color.
           * @default []
@@ -4860,6 +4876,11 @@ export namespace Components {
           * @default []
          */
         "tasks": GanttTask[];
+        /**
+          * A date in the last period that the lanes layout shows, as YYYY-MM-DD. The default is the latest end.
+          * @default ''
+         */
+        "to": string;
         /**
           * The date that Today marks, as YYYY-MM-DD. The default is the current date.
           * @default ''
@@ -8242,93 +8263,6 @@ export namespace Components {
         "value": number;
     }
     /**
-     * A quarter-based view of initiatives in lanes, such as the work of a platform team across 6 quarters. `lanes` is
-     * [{ key, label }]. `initiatives` is [{ id, label, lane, start, end, status }], with `start` and `end` as quarters such as
-     * `2026-Q4` and `status` as `planned`, `in-progress`, or `done`. Status shows as a shape, the bar style, and a word.
-     * A narrow container turns the lanes into sections and puts each name above its bar.
-     * @fires cf-point-focus - When an initiative becomes the active reading, by pointer or keyboard. detail: { index, ...initiative }.
-     */
-    interface CfRoadmapChart {
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data": ChartRow[];
-        /**
-          * The heading shown when there is nothing to show. Without it, the text `noInitiatives` of the language of the page: "No initiatives on the roadmap" in English.
-         */
-        "emptyHeading"?: string;
-        /**
-          * The text shown when there is nothing to show.
-          * @default ''
-         */
-        "emptyText": string;
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * The first quarter shown, such as 2026-Q4. The default is the earliest start.
-          * @default ''
-         */
-        "from": string;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable": boolean;
-        /**
-          * The bars of the roadmap, each with an id, a label, a lane, a start, an end, and a status.
-          * @default []
-         */
-        "initiatives": RoadmapInitiative[];
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The rows that group the bars, each with a key and a label.
-          * @default []
-         */
-        "lanes": RoadmapLane[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary": string;
-        /**
-          * The last quarter shown, such as 2027-Q1. The default is the latest end.
-          * @default ''
-         */
-        "to": string;
-        /**
-          * The date that Today marks, as YYYY-MM-DD. The default is the current date.
-          * @default ''
-         */
-        "today": string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
-    }
-    /**
      * A chart that plots each item by two numbers. `data` is [{ id, label, x, y, group }]. `groups` is [{ key, label, slot }],
      * at most 3: each takes a color and a marker shape (circle, square, triangle). A 4th group and every group after it is
      * drawn together as "Other" in the neutral color with a diamond. Marks that share a group share a color and a shape.
@@ -11281,10 +11215,6 @@ export interface CfRegionMapCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfRegionMapElement;
 }
-export interface CfRoadmapChartCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfRoadmapChartElement;
-}
 export interface CfScatterPlotCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfScatterPlotElement;
@@ -13049,6 +12979,9 @@ declare global {
      * [{ id, label, phase, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
      * start. `phases` is [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
      * A wide container shows a task list column beside the bars; a narrow one shows each task name above its bar.
+     * With `layout="lanes"` it is a roadmap: each phase that has a `key` is a lane, the columns are quarters or months (`period`), and a task
+     * is a bar with its name inside, from the period of its start to the period of its end. Bars that do not overlap share a row of their
+     * lane. Each bar shows the `status` of its task (`planned`, `in-progress` or `done`) as a shape, the bar style, and a word.
      * @fires cf-point-focus - When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }.
      */
     interface HTMLCfGanttChartElement extends Components.CfGanttChart, HTMLStencilElement {
@@ -14337,30 +14270,6 @@ declare global {
         prototype: HTMLCfRingProgressElement;
         new (): HTMLCfRingProgressElement;
     };
-    interface HTMLCfRoadmapChartElementEventMap {
-        "cf-point-focus": RoadmapPointFocus;
-    }
-    /**
-     * A quarter-based view of initiatives in lanes, such as the work of a platform team across 6 quarters. `lanes` is
-     * [{ key, label }]. `initiatives` is [{ id, label, lane, start, end, status }], with `start` and `end` as quarters such as
-     * `2026-Q4` and `status` as `planned`, `in-progress`, or `done`. Status shows as a shape, the bar style, and a word.
-     * A narrow container turns the lanes into sections and puts each name above its bar.
-     * @fires cf-point-focus - When an initiative becomes the active reading, by pointer or keyboard. detail: { index, ...initiative }.
-     */
-    interface HTMLCfRoadmapChartElement extends Components.CfRoadmapChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfRoadmapChartElementEventMap>(type: K, listener: (this: HTMLCfRoadmapChartElement, ev: CfRoadmapChartCustomEvent<HTMLCfRoadmapChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfRoadmapChartElementEventMap>(type: K, listener: (this: HTMLCfRoadmapChartElement, ev: CfRoadmapChartCustomEvent<HTMLCfRoadmapChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfRoadmapChartElement: {
-        prototype: HTMLCfRoadmapChartElement;
-        new (): HTMLCfRoadmapChartElement;
-    };
     interface HTMLCfScatterPlotElementEventMap {
         "cf-point-focus": RowFocus;
     }
@@ -15448,7 +15357,6 @@ declare global {
         "cf-region-map": HTMLCfRegionMapElement;
         "cf-review-decision": HTMLCfReviewDecisionElement;
         "cf-ring-progress": HTMLCfRingProgressElement;
-        "cf-roadmap-chart": HTMLCfRoadmapChartElement;
         "cf-scatter-plot": HTMLCfScatterPlotElement;
         "cf-scroll-wrapper": HTMLCfScrollWrapperElement;
         "cf-search-input": HTMLCfSearchInputElement;
@@ -20224,6 +20132,9 @@ declare namespace LocalJSX {
      * [{ id, label, phase, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
      * start. `phases` is [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
      * A wide container shows a task list column beside the bars; a narrow one shows each task name above its bar.
+     * With `layout="lanes"` it is a roadmap: each phase that has a `key` is a lane, the columns are quarters or months (`period`), and a task
+     * is a bar with its name inside, from the period of its start to the period of its end. Bars that do not overlap share a row of their
+     * lane. Each bar shows the `status` of its task (`planned`, `in-progress` or `done`) as a shape, the bar style, and a word.
      * @fires cf-point-focus - When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }.
      */
     interface CfGanttChart {
@@ -20252,6 +20163,11 @@ declare namespace LocalJSX {
          */
         "format"?: NumberFormat;
         /**
+          * A date in the first period that the lanes layout shows, as YYYY-MM-DD. The default is the earliest start.
+          * @default ''
+         */
+        "from"?: string;
+        /**
           * Leaves out the table of the data under the chart.
           * @default false
          */
@@ -20262,9 +20178,19 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * How the tasks are laid out: `rows` gives each task a row on a date axis, and `lanes` puts the tasks of a phase in one lane, on columns of periods.
+          * @default 'rows'
+         */
+        "layout"?: 'rows' | 'lanes';
+        /**
           * When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }.
          */
         "onCf-point-focus"?: (event: CfGanttChartCustomEvent<GanttPointFocus>) => void;
+        /**
+          * The columns of the lanes layout: quarters or months.
+          * @default 'quarter'
+         */
+        "period"?: GanttPeriod;
         /**
           * The groups of tasks, each with a key, a label, and a categorical color.
           * @default []
@@ -20290,6 +20216,11 @@ declare namespace LocalJSX {
           * @default []
          */
         "tasks"?: GanttTask[];
+        /**
+          * A date in the last period that the lanes layout shows, as YYYY-MM-DD. The default is the latest end.
+          * @default ''
+         */
+        "to"?: string;
         /**
           * The date that Today marks, as YYYY-MM-DD. The default is the current date.
           * @default ''
@@ -23776,93 +23707,6 @@ declare namespace LocalJSX {
           * @default 0
          */
         "value"?: number;
-    }
-    /**
-     * A quarter-based view of initiatives in lanes, such as the work of a platform team across 6 quarters. `lanes` is
-     * [{ key, label }]. `initiatives` is [{ id, label, lane, start, end, status }], with `start` and `end` as quarters such as
-     * `2026-Q4` and `status` as `planned`, `in-progress`, or `done`. Status shows as a shape, the bar style, and a word.
-     * A narrow container turns the lanes into sections and puts each name above its bar.
-     * @fires cf-point-focus - When an initiative becomes the active reading, by pointer or keyboard. detail: { index, ...initiative }.
-     */
-    interface CfRoadmapChart {
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data"?: ChartRow[];
-        /**
-          * The heading shown when there is nothing to show. Without it, the text `noInitiatives` of the language of the page: "No initiatives on the roadmap" in English.
-         */
-        "emptyHeading"?: string;
-        /**
-          * The text shown when there is nothing to show.
-          * @default ''
-         */
-        "emptyText"?: string;
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * The first quarter shown, such as 2026-Q4. The default is the earliest start.
-          * @default ''
-         */
-        "from"?: string;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable"?: boolean;
-        /**
-          * The bars of the roadmap, each with an id, a label, a lane, a start, an end, and a status.
-          * @default []
-         */
-        "initiatives"?: RoadmapInitiative[];
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The rows that group the bars, each with a key and a label.
-          * @default []
-         */
-        "lanes"?: RoadmapLane[];
-        /**
-          * When an initiative becomes the active reading, by pointer or keyboard. detail: { index, ...initiative }.
-         */
-        "onCf-point-focus"?: (event: CfRoadmapChartCustomEvent<RoadmapPointFocus>) => void;
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary"?: string;
-        /**
-          * The last quarter shown, such as 2027-Q1. The default is the latest end.
-          * @default ''
-         */
-        "to"?: string;
-        /**
-          * The date that Today marks, as YYYY-MM-DD. The default is the current date.
-          * @default ''
-         */
-        "today"?: string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
     }
     /**
      * A chart that plots each item by two numbers. `data` is [{ id, label, x, y, group }]. `groups` is [{ key, label, slot }],
@@ -27477,6 +27321,10 @@ declare namespace LocalJSX {
         "hideTable": boolean;
         "today": string;
         "dependencies": boolean;
+        "layout": 'rows' | 'lanes';
+        "period": GanttPeriod;
+        "from": string;
+        "to": string;
         "emptyHeading": string;
         "emptyText": string;
     }
@@ -28096,20 +27944,6 @@ declare namespace LocalJSX {
         "caption": string;
         "size": Size;
         "color": number;
-    }
-    interface CfRoadmapChartAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "summary": string;
-        "format": NumberFormat;
-        "unit": string;
-        "size": Size;
-        "hideTable": boolean;
-        "from": string;
-        "to": string;
-        "today": string;
-        "emptyHeading": string;
-        "emptyText": string;
     }
     interface CfScatterPlotAttributes {
         "skeletonActive": boolean;
@@ -28802,7 +28636,6 @@ declare namespace LocalJSX {
         "cf-region-map": Omit<CfRegionMap, keyof CfRegionMapAttributes> & { [K in keyof CfRegionMap & keyof CfRegionMapAttributes]?: CfRegionMap[K] } & { [K in keyof CfRegionMap & keyof CfRegionMapAttributes as `attr:${K}`]?: CfRegionMapAttributes[K] } & { [K in keyof CfRegionMap & keyof CfRegionMapAttributes as `prop:${K}`]?: CfRegionMap[K] };
         "cf-review-decision": Omit<CfReviewDecision, keyof CfReviewDecisionAttributes> & { [K in keyof CfReviewDecision & keyof CfReviewDecisionAttributes]?: CfReviewDecision[K] } & { [K in keyof CfReviewDecision & keyof CfReviewDecisionAttributes as `attr:${K}`]?: CfReviewDecisionAttributes[K] } & { [K in keyof CfReviewDecision & keyof CfReviewDecisionAttributes as `prop:${K}`]?: CfReviewDecision[K] };
         "cf-ring-progress": Omit<CfRingProgress, keyof CfRingProgressAttributes> & { [K in keyof CfRingProgress & keyof CfRingProgressAttributes]?: CfRingProgress[K] } & { [K in keyof CfRingProgress & keyof CfRingProgressAttributes as `attr:${K}`]?: CfRingProgressAttributes[K] } & { [K in keyof CfRingProgress & keyof CfRingProgressAttributes as `prop:${K}`]?: CfRingProgress[K] };
-        "cf-roadmap-chart": Omit<CfRoadmapChart, keyof CfRoadmapChartAttributes> & { [K in keyof CfRoadmapChart & keyof CfRoadmapChartAttributes]?: CfRoadmapChart[K] } & { [K in keyof CfRoadmapChart & keyof CfRoadmapChartAttributes as `attr:${K}`]?: CfRoadmapChartAttributes[K] } & { [K in keyof CfRoadmapChart & keyof CfRoadmapChartAttributes as `prop:${K}`]?: CfRoadmapChart[K] };
         "cf-scatter-plot": Omit<CfScatterPlot, keyof CfScatterPlotAttributes> & { [K in keyof CfScatterPlot & keyof CfScatterPlotAttributes]?: CfScatterPlot[K] } & { [K in keyof CfScatterPlot & keyof CfScatterPlotAttributes as `attr:${K}`]?: CfScatterPlotAttributes[K] } & { [K in keyof CfScatterPlot & keyof CfScatterPlotAttributes as `prop:${K}`]?: CfScatterPlot[K] };
         "cf-scroll-wrapper": Omit<CfScrollWrapper, keyof CfScrollWrapperAttributes> & { [K in keyof CfScrollWrapper & keyof CfScrollWrapperAttributes]?: CfScrollWrapper[K] } & { [K in keyof CfScrollWrapper & keyof CfScrollWrapperAttributes as `attr:${K}`]?: CfScrollWrapperAttributes[K] } & { [K in keyof CfScrollWrapper & keyof CfScrollWrapperAttributes as `prop:${K}`]?: CfScrollWrapper[K] };
         "cf-search-input": Omit<CfSearchInput, keyof CfSearchInputAttributes> & { [K in keyof CfSearchInput & keyof CfSearchInputAttributes]?: CfSearchInput[K] } & { [K in keyof CfSearchInput & keyof CfSearchInputAttributes as `attr:${K}`]?: CfSearchInputAttributes[K] } & { [K in keyof CfSearchInput & keyof CfSearchInputAttributes as `prop:${K}`]?: CfSearchInput[K] };
@@ -29595,6 +29428,9 @@ declare module "@stencil/core" {
              * [{ id, label, phase, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
              * start. `phases` is [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
              * A wide container shows a task list column beside the bars; a narrow one shows each task name above its bar.
+             * With `layout="lanes"` it is a roadmap: each phase that has a `key` is a lane, the columns are quarters or months (`period`), and a task
+             * is a bar with its name inside, from the period of its start to the period of its end. Bars that do not overlap share a row of their
+             * lane. Each bar shows the `status` of its task (`planned`, `in-progress` or `done`) as a shape, the bar style, and a word.
              * @fires cf-point-focus - When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }.
              */
             "cf-gantt-chart": LocalJSX.IntrinsicElements["cf-gantt-chart"] & JSXBase.HTMLAttributes<HTMLCfGanttChartElement>;
@@ -30098,14 +29934,6 @@ declare module "@stencil/core" {
              * the measure under it.
              */
             "cf-ring-progress": LocalJSX.IntrinsicElements["cf-ring-progress"] & JSXBase.HTMLAttributes<HTMLCfRingProgressElement>;
-            /**
-             * A quarter-based view of initiatives in lanes, such as the work of a platform team across 6 quarters. `lanes` is
-             * [{ key, label }]. `initiatives` is [{ id, label, lane, start, end, status }], with `start` and `end` as quarters such as
-             * `2026-Q4` and `status` as `planned`, `in-progress`, or `done`. Status shows as a shape, the bar style, and a word.
-             * A narrow container turns the lanes into sections and puts each name above its bar.
-             * @fires cf-point-focus - When an initiative becomes the active reading, by pointer or keyboard. detail: { index, ...initiative }.
-             */
-            "cf-roadmap-chart": LocalJSX.IntrinsicElements["cf-roadmap-chart"] & JSXBase.HTMLAttributes<HTMLCfRoadmapChartElement>;
             /**
              * A chart that plots each item by two numbers. `data` is [{ id, label, x, y, group }]. `groups` is [{ key, label, slot }],
              * at most 3: each takes a color and a marker shape (circle, square, triangle). A 4th group and every group after it is

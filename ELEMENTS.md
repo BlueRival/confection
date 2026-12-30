@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (285)
+## Components and layouts (284)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -170,7 +170,6 @@ each spec file.
 | data-visualization/region-map                | [elements/components/data-visualization/region-map.md](elements/components/data-visualization/region-map.md)                               |
 | data-visualization/reference-line            | [elements/components/data-visualization/reference-line.md](elements/components/data-visualization/reference-line.md)                       |
 | data-visualization/ring-progress             | [elements/components/data-visualization/ring-progress.md](elements/components/data-visualization/ring-progress.md)                         |
-| data-visualization/roadmap-chart             | [elements/components/data-visualization/roadmap-chart.md](elements/components/data-visualization/roadmap-chart.md)                         |
 | data-visualization/scatter-plot              | [elements/components/data-visualization/scatter-plot.md](elements/components/data-visualization/scatter-plot.md)                           |
 | data-visualization/sparkline                 | [elements/components/data-visualization/sparkline.md](elements/components/data-visualization/sparkline.md)                                 |
 | data-visualization/status-strip              | [elements/components/data-visualization/status-strip.md](elements/components/data-visualization/status-strip.md)                           |

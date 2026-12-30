@@ -44,6 +44,29 @@ const TASKS: Array<{ [key: string]: SampleValue }> = [
 ];
 const WAVE1 = TASKS.filter((t) => t.phase === 'wave1').map(({ phase: _phase, ...t }) => t);
 
+const LANES = [
+  { key: 'security', label: 'Security' },
+  { key: 'network', label: 'Networking' },
+  { key: 'data', label: 'Data platform' },
+  { key: 'identity', label: 'Identity and access' },
+  { key: 'onboarding', label: 'Team onboarding' },
+];
+const ROADMAP = [
+  { id: 'scan', phase: 'security', label: 'Vulnerability scanning for all teams', start: '2026-07-01', end: '2026-09-30', status: 'done' },
+  { id: 'images', phase: 'security', label: 'Container image compliance', start: '2026-10-01', end: '2027-03-31', status: 'in-progress' },
+  { id: 'binauth', phase: 'security', label: 'Block unsigned images', start: '2027-04-01', end: '2027-09-30', status: 'planned' },
+  { id: 'vpn', phase: 'network', label: 'Hub VPN capacity upgrade', start: '2026-07-01', end: '2026-12-31', status: 'in-progress' },
+  { id: 'private', phase: 'network', label: 'Private link to on-premises systems', start: '2027-01-01', end: '2027-06-30', status: 'planned' },
+  { id: 'export', phase: 'data', label: 'Billing export to analytics', start: '2026-07-01', end: '2026-09-30', status: 'done' },
+  { id: 'lake', phase: 'data', label: 'Team data lake template', start: '2026-10-01', end: '2027-06-30', status: 'in-progress' },
+  { id: 'share', phase: 'data', label: 'Sharing data between teams', start: '2027-07-01', end: '2027-12-31', status: 'planned' },
+  { id: 'sso', phase: 'identity', label: 'Single sign-on for every team', start: '2026-07-01', end: '2026-12-31', status: 'in-progress' },
+  { id: 'reviews', phase: 'identity', label: 'Group-based access reviews', start: '2027-01-01', end: '2027-06-30', status: 'planned' },
+  { id: 'storefront', phase: 'onboarding', label: 'Storefront workloads', start: '2026-07-01', end: '2027-03-31', status: 'in-progress' },
+  { id: 'records', phase: 'onboarding', label: 'Records team workloads', start: '2027-01-01', end: '2027-09-30', status: 'planned' },
+  { id: 'booking', phase: 'onboarding', label: 'Booking workloads', start: '2027-04-01', end: '2027-12-31', status: 'planned' },
+];
+
 export const samples: readonly Sample[] = [
   {
     name: 'Migration plan with 5 phases',
@@ -59,15 +82,15 @@ export const samples: readonly Sample[] = [
     html: '',
   },
   {
-    name: 'Without dependency connectors',
+    name: 'Lanes by quarter, a roadmap with a status on each bar',
     tag: 'cf-gantt-chart',
     settings: {
-      label: 'Workload migration plan, 2026 to 2027',
+      label: 'Platform roadmap, Q3 2026 to Q4 2027',
+      layout: 'lanes',
       today: '2026-10-31',
-      dependencies: false,
-      phases: PHASES,
-      tasks: TASKS,
-      summary: 'The plan finishes on September 30, 2027. The landing zone is complete.',
+      phases: LANES,
+      tasks: ROADMAP,
+      summary: 'The roadmap has 5 lanes and 13 initiatives. 2 are done, 5 are in progress, and 6 are planned.',
     },
     html: '',
   },
