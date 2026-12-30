@@ -5,7 +5,6 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { AddressColumns, AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
 import { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
 import { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
 import { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
@@ -96,7 +95,6 @@ import { TaskSection } from "./components/data-display/task-list/task-list.types
 import { TimelineEvent, TimelineStatus } from "./components/data-display/timeline/timeline.types";
 import { TransferItem } from "./components/inputs/transfer-list/transfer-list.types";
 import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
-export { AddressColumns, AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
 export { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
 export { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
 export { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
@@ -296,67 +294,6 @@ export namespace Components {
           * @default ''
          */
         "time": string;
-    }
-    /**
-     * The fields that collect one United States postal address: street, unit, city, state, and ZIP code, in a group named
-     * by the legend. The element checks the fields when its form is submitted. When a field has a problem, it stops the
-     * submit event, shows an error summary and a message at each field, and moves focus to the summary. The `submit` event
-     * of the form reaches the page only for a valid address. The user's text is not changed, and a form submits the five
-     * values, trimmed, under the field names (`street`, `unit`, `city`, `state`, `zip`), each with the `name` attribute
-     * and a hyphen in front when `name` is set. In a `cf-form` the form does the checking and lists the problems with those of its other fields.
-     * @fires input - Native input event, on each change to the text of a field.
-     * @fires change - When the user commits a change to a field.
-     * @fires cf-address-invalid - When the form is submitted and the address has problems. The submit is stopped. Detail:
-     * `{ errors }`, the messages by field name.
-     */
-    interface CfAddressEntry {
-        /**
-          * The number of columns, from 1 to 12, as a form layout has them. With 1 every field has its own line.
-          * @default 12
-         */
-        "columns": number;
-        /**
-          * Turns the item off: it cannot be used and the keyboard skips it.
-          * @default false
-         */
-        "disabled": boolean;
-        /**
-          * The problems to show, as messages by field name.
-          * @default {}
-         */
-        "errors": AddressErrors;
-        /**
-          * How many of the columns each field takes, by field name. A field that is left out keeps its usual number: 12 for `street` and `unit`, 5 for `city`, 4 for `state`, 3 for `zip`.
-          * @default {}
-         */
-        "fieldColumns": AddressColumns;
-        /**
-          * The text of the legend of the group. Without it, the text `mailingAddress` of the language of the page: "Mailing address" in English.
-         */
-        "legend"?: string;
-        /**
-          * The name the value is sent under with a form.
-          * @default ''
-         */
-        "name": string;
-        /**
-          * Lets the address stay empty. An address the user has not started has no errors.
-          * @default false
-         */
-        "optionalAddress": boolean;
-        /**
-          * Checks the five fields, shows the problems at the fields, and gives them as texts. It moves no focus. A `form` asks this before it is sent.
-         */
-        "showProblems": () => Promise<string[]>;
-        /**
-          * Checks the five fields and shows the problems. Resolves to true when the address is fine.
-         */
-        "validate": () => Promise<boolean>;
-        /**
-          * The values of the address fields: street, unit, city, state, and zip.
-          * @default {}
-         */
-        "values": AddressValues;
     }
     /**
      * A message for a whole page or service, full width at the top of the content.
@@ -11071,10 +11008,6 @@ export interface CfAccordionItemCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfAccordionItemElement;
 }
-export interface CfAddressEntryCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfAddressEntryElement;
-}
 export interface CfAlertBannerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfAlertBannerElement;
@@ -11489,37 +11422,6 @@ declare global {
     var HTMLCfActivityItemElement: {
         prototype: HTMLCfActivityItemElement;
         new (): HTMLCfActivityItemElement;
-    };
-    interface HTMLCfAddressEntryElementEventMap {
-        "cf-address-invalid": {
-    errors: AddressErrors;
-  };
-    }
-    /**
-     * The fields that collect one United States postal address: street, unit, city, state, and ZIP code, in a group named
-     * by the legend. The element checks the fields when its form is submitted. When a field has a problem, it stops the
-     * submit event, shows an error summary and a message at each field, and moves focus to the summary. The `submit` event
-     * of the form reaches the page only for a valid address. The user's text is not changed, and a form submits the five
-     * values, trimmed, under the field names (`street`, `unit`, `city`, `state`, `zip`), each with the `name` attribute
-     * and a hyphen in front when `name` is set. In a `cf-form` the form does the checking and lists the problems with those of its other fields.
-     * @fires input - Native input event, on each change to the text of a field.
-     * @fires change - When the user commits a change to a field.
-     * @fires cf-address-invalid - When the form is submitted and the address has problems. The submit is stopped. Detail:
-     * `{ errors }`, the messages by field name.
-     */
-    interface HTMLCfAddressEntryElement extends Components.CfAddressEntry, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfAddressEntryElementEventMap>(type: K, listener: (this: HTMLCfAddressEntryElement, ev: CfAddressEntryCustomEvent<HTMLCfAddressEntryElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfAddressEntryElementEventMap>(type: K, listener: (this: HTMLCfAddressEntryElement, ev: CfAddressEntryCustomEvent<HTMLCfAddressEntryElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfAddressEntryElement: {
-        prototype: HTMLCfAddressEntryElement;
-        new (): HTMLCfAddressEntryElement;
     };
     interface HTMLCfAlertBannerElementEventMap {
         "cf-close": { reason: 'close-button' };
@@ -15382,7 +15284,6 @@ declare global {
         "cf-accordion": HTMLCfAccordionElement;
         "cf-accordion-item": HTMLCfAccordionItemElement;
         "cf-activity-item": HTMLCfActivityItemElement;
-        "cf-address-entry": HTMLCfAddressEntryElement;
         "cf-alert-banner": HTMLCfAlertBannerElement;
         "cf-alluvial-chart": HTMLCfAlluvialChartElement;
         "cf-app-footer": HTMLCfAppFooterElement;
@@ -15714,69 +15615,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "time"?: string;
-    }
-    /**
-     * The fields that collect one United States postal address: street, unit, city, state, and ZIP code, in a group named
-     * by the legend. The element checks the fields when its form is submitted. When a field has a problem, it stops the
-     * submit event, shows an error summary and a message at each field, and moves focus to the summary. The `submit` event
-     * of the form reaches the page only for a valid address. The user's text is not changed, and a form submits the five
-     * values, trimmed, under the field names (`street`, `unit`, `city`, `state`, `zip`), each with the `name` attribute
-     * and a hyphen in front when `name` is set. In a `cf-form` the form does the checking and lists the problems with those of its other fields.
-     * @fires input - Native input event, on each change to the text of a field.
-     * @fires change - When the user commits a change to a field.
-     * @fires cf-address-invalid - When the form is submitted and the address has problems. The submit is stopped. Detail:
-     * `{ errors }`, the messages by field name.
-     */
-    interface CfAddressEntry {
-        /**
-          * The number of columns, from 1 to 12, as a form layout has them. With 1 every field has its own line.
-          * @default 12
-         */
-        "columns"?: number;
-        /**
-          * Turns the item off: it cannot be used and the keyboard skips it.
-          * @default false
-         */
-        "disabled"?: boolean;
-        /**
-          * The problems to show, as messages by field name.
-          * @default {}
-         */
-        "errors"?: AddressErrors;
-        /**
-          * How many of the columns each field takes, by field name. A field that is left out keeps its usual number: 12 for `street` and `unit`, 5 for `city`, 4 for `state`, 3 for `zip`.
-          * @default {}
-         */
-        "fieldColumns"?: AddressColumns;
-        /**
-          * The `id` of a `<form>` element to associate this element with.
-         */
-        "form"?: string;
-        /**
-          * The text of the legend of the group. Without it, the text `mailingAddress` of the language of the page: "Mailing address" in English.
-         */
-        "legend"?: string;
-        /**
-          * The name the value is sent under with a form.
-          * @default ''
-         */
-        "name"?: string;
-        /**
-          * When the form is submitted and the address has problems. The submit is stopped. Detail: `{ errors }`, the messages by field name.
-         */
-        "onCf-address-invalid"?: (event: CfAddressEntryCustomEvent<{
-    errors: AddressErrors;
-  }>) => void;
-        /**
-          * Lets the address stay empty. An address the user has not started has no errors.
-          * @default false
-         */
-        "optionalAddress"?: boolean;
-        /**
-          * The values of the address fields: street, unit, city, state, and zip.
-          * @default {}
-         */
-        "values"?: AddressValues;
     }
     /**
      * A message for a whole page or service, full width at the top of the content.
@@ -26782,13 +26620,6 @@ declare namespace LocalJSX {
     interface CfActivityItemAttributes {
         "time": string;
     }
-    interface CfAddressEntryAttributes {
-        "legend": string;
-        "optionalAddress": boolean;
-        "name": string;
-        "disabled": boolean;
-        "columns": number;
-    }
     interface CfAlertBannerAttributes {
         "variant": 'info' | 'success' | 'warning' | 'error' | 'emergency';
         "heading": string;
@@ -28806,7 +28637,6 @@ declare namespace LocalJSX {
         "cf-accordion": Omit<CfAccordion, keyof CfAccordionAttributes> & { [K in keyof CfAccordion & keyof CfAccordionAttributes]?: CfAccordion[K] } & { [K in keyof CfAccordion & keyof CfAccordionAttributes as `attr:${K}`]?: CfAccordionAttributes[K] } & { [K in keyof CfAccordion & keyof CfAccordionAttributes as `prop:${K}`]?: CfAccordion[K] };
         "cf-accordion-item": Omit<CfAccordionItem, keyof CfAccordionItemAttributes> & { [K in keyof CfAccordionItem & keyof CfAccordionItemAttributes]?: CfAccordionItem[K] } & { [K in keyof CfAccordionItem & keyof CfAccordionItemAttributes as `attr:${K}`]?: CfAccordionItemAttributes[K] } & { [K in keyof CfAccordionItem & keyof CfAccordionItemAttributes as `prop:${K}`]?: CfAccordionItem[K] };
         "cf-activity-item": Omit<CfActivityItem, keyof CfActivityItemAttributes> & { [K in keyof CfActivityItem & keyof CfActivityItemAttributes]?: CfActivityItem[K] } & { [K in keyof CfActivityItem & keyof CfActivityItemAttributes as `attr:${K}`]?: CfActivityItemAttributes[K] } & { [K in keyof CfActivityItem & keyof CfActivityItemAttributes as `prop:${K}`]?: CfActivityItem[K] };
-        "cf-address-entry": Omit<CfAddressEntry, keyof CfAddressEntryAttributes> & { [K in keyof CfAddressEntry & keyof CfAddressEntryAttributes]?: CfAddressEntry[K] } & { [K in keyof CfAddressEntry & keyof CfAddressEntryAttributes as `attr:${K}`]?: CfAddressEntryAttributes[K] } & { [K in keyof CfAddressEntry & keyof CfAddressEntryAttributes as `prop:${K}`]?: CfAddressEntry[K] };
         "cf-alert-banner": Omit<CfAlertBanner, keyof CfAlertBannerAttributes> & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes]?: CfAlertBanner[K] } & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes as `attr:${K}`]?: CfAlertBannerAttributes[K] } & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes as `prop:${K}`]?: CfAlertBanner[K] };
         "cf-alluvial-chart": Omit<CfAlluvialChart, keyof CfAlluvialChartAttributes> & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes]?: CfAlluvialChart[K] } & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes as `attr:${K}`]?: CfAlluvialChartAttributes[K] } & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes as `prop:${K}`]?: CfAlluvialChart[K] };
         "cf-app-footer": Omit<CfAppFooter, keyof CfAppFooterAttributes> & { [K in keyof CfAppFooter & keyof CfAppFooterAttributes]?: CfAppFooter[K] } & { [K in keyof CfAppFooter & keyof CfAppFooterAttributes as `attr:${K}`]?: CfAppFooterAttributes[K] } & { [K in keyof CfAppFooter & keyof CfAppFooterAttributes as `prop:${K}`]?: CfAppFooter[K] };
@@ -29063,19 +28893,6 @@ declare module "@stencil/core" {
              * `time` is when it happened, and the content between the tags says what happened. List the newest entry first.
              */
             "cf-activity-item": LocalJSX.IntrinsicElements["cf-activity-item"] & JSXBase.HTMLAttributes<HTMLCfActivityItemElement>;
-            /**
-             * The fields that collect one United States postal address: street, unit, city, state, and ZIP code, in a group named
-             * by the legend. The element checks the fields when its form is submitted. When a field has a problem, it stops the
-             * submit event, shows an error summary and a message at each field, and moves focus to the summary. The `submit` event
-             * of the form reaches the page only for a valid address. The user's text is not changed, and a form submits the five
-             * values, trimmed, under the field names (`street`, `unit`, `city`, `state`, `zip`), each with the `name` attribute
-             * and a hyphen in front when `name` is set. In a `cf-form` the form does the checking and lists the problems with those of its other fields.
-             * @fires input - Native input event, on each change to the text of a field.
-             * @fires change - When the user commits a change to a field.
-             * @fires cf-address-invalid - When the form is submitted and the address has problems. The submit is stopped. Detail:
-             * `{ errors }`, the messages by field name.
-             */
-            "cf-address-entry": LocalJSX.IntrinsicElements["cf-address-entry"] & JSXBase.HTMLAttributes<HTMLCfAddressEntryElement>;
             /**
              * A message for a whole page or service, full width at the top of the content.
              * @fires cf-close - When the user dismisses the banner. Cancelable. `detail.reason` is `close-button`.

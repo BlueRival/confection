@@ -284,7 +284,7 @@ import { arabic, defineLanguage, spanish } from 'design-system';
 defineLanguage('es', spanish);
 defineLanguage('ar', arabic);
 defineLanguage('ja', { save: '保存', cancel: 'キャンセル' });
-defineLanguage('en-GB', { zipCode: 'Postcode' });
+defineLanguage('en-GB', { chooseColor: 'Choose colour' });
 ```
 
 Each element writes its words, dates, times and numbers in the language of the page: the `lang` of the element or of the nearest element

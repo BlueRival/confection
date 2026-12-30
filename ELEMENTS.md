@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (287)
+## Components and layouts (286)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -198,7 +198,6 @@ each spec file.
 | feedback/skeleton                            | [elements/components/feedback/skeleton.md](elements/components/feedback/skeleton.md)                                                       |
 | feedback/spinner                             | [elements/components/feedback/spinner.md](elements/components/feedback/spinner.md)                                                         |
 | feedback/toast                               | [elements/components/feedback/toast.md](elements/components/feedback/toast.md)                                                             |
-| inputs/address-entry                         | [elements/components/inputs/address-entry.md](elements/components/inputs/address-entry.md)                                                 |
 | inputs/calendar                              | [elements/components/inputs/calendar.md](elements/components/inputs/calendar.md)                                                           |
 | inputs/checkbox                              | [elements/components/inputs/checkbox.md](elements/components/inputs/checkbox.md)                                                           |
 | inputs/checkbox-group                        | [elements/components/inputs/checkbox-group.md](elements/components/inputs/checkbox-group.md)                                               |

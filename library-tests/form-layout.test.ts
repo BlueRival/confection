@@ -5,12 +5,10 @@ import { ENGINE_NAMES, launch } from './engines.ts';
 import { openLibraryPage, readPrefix, registerLibrary } from './open-library.ts';
 
 const LAYOUT = `${readPrefix()}-form-layout`;
-const ADDRESS = `${readPrefix()}-address-entry`;
 const field = (name: string, columns = 1): string =>
   `<div id="${name}" data-columns="${columns}" style="height: 40px"><button>${name}</button></div>`;
 const BODY = `<div id="form"><${LAYOUT} id="three" columns="3">${field('a', 2)}${field('b', 2)}${field('c')}${field('d', 9)}</${LAYOUT}>
-  <${LAYOUT} id="twelve" columns="12">${field('city', 5)}${field('state', 4)}${field('zip', 3)}</${LAYOUT}>
-  <${ADDRESS} id="address"></${ADDRESS}></div>`;
+  <${LAYOUT} id="twelve" columns="12">${field('city', 5)}${field('state', 4)}${field('zip', 3)}</${LAYOUT}></div>`;
 
 describe.each(ENGINE_NAMES)('a form layout in %s', (engine) => {
   let browser: Browser;
@@ -18,8 +16,7 @@ describe.each(ENGINE_NAMES)('a form layout in %s', (engine) => {
   beforeAll(async () => {
     browser = await launch(engine);
     page = await openLibraryPage(browser, BODY);
-    await registerLibrary(page, [LAYOUT, ADDRESS]);
-    await page.locator(`#address [part="zip"]`).waitFor();
+    await registerLibrary(page, [LAYOUT]);
   });
   afterAll(() => browser.close());
 
@@ -29,15 +26,12 @@ describe.each(ENGINE_NAMES)('a form layout in %s', (engine) => {
       ([layout, size]) => {
         document.getElementById('form')?.style.setProperty('width', `${size}px`);
         const host = document.getElementById(layout);
-        const fields =
-          [...(host?.children ?? [])].length > 0
-            ? [...(host?.children ?? [])]
-            : [...(host?.shadowRoot?.querySelectorAll('[part="zip"], [part="state"], [part="city"], [part="unit"], [part="street"]') ?? [])];
+        const fields = [...(host?.children ?? [])];
         const lines = new Map<number, string[]>();
         for (const one of fields) {
           const box = one.getBoundingClientRect();
           const top = Math.round(box.top);
-          lines.set(top, [...(lines.get(top) ?? []), `${one.id.replace('f-', '')}:${Math.round(box.width)}`]);
+          lines.set(top, [...(lines.get(top) ?? []), `${one.id}:${Math.round(box.width)}`]);
         }
         return [...lines.entries()].toSorted(([one], [other]) => one - other).map(([, names]) => names.join(' '));
       },
@@ -72,12 +66,5 @@ describe.each(ENGINE_NAMES)('a form layout in %s', (engine) => {
       names.push(await page.evaluate(() => document.activeElement?.textContent));
     }
     expect(names).toEqual(['b', 'c', 'd']);
-  });
-
-  it('is in the address: city, state and ZIP code share a line, on a phone the last two', async () => {
-    expect((await linesOf('address', 632)).map((line) => line.replaceAll(/:\d+/g, ''))).toEqual(['street', 'unit', 'city state zip']);
-    expect((await linesOf('address', 330)).map((line) => line.replaceAll(/:\d+/g, ''))).toEqual(['street', 'unit', 'city', 'state zip']);
-    await page.locator('#address').evaluate((address) => Object.assign(address, { columns: 1 }));
-    await expect.poll(async () => (await linesOf('address', 632)).length).toBe(5);
   });
 });
