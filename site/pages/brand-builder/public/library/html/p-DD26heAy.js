@@ -1,0 +1,2 @@
+import"./p-Ba8qbIXm.js";const t=t=>(/^[ \t]*/.exec(t)?.[0]??"").length;const n=n=>{const s=n.replace(/^\s*\n/,"").trimEnd().split("\n");const o=s.filter((t=>t.trim())).map(t);const c=o.length?Math.min(...o):0;return s.map((t=>t.slice(c))).join("\n")};export{n as d};
+//# sourceMappingURL=p-DD26heAy.js.map
