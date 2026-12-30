@@ -7,7 +7,7 @@ import { checkText, compare, daysBetween, formatLong, formatNumeric, isValidISO,
 import type { CheckTextOptions } from '../../../shared/dates';
 import { Icon } from '../../../shared/icon/icon';
 import { liveValue } from '../../../shared/live';
-import { placePopup } from '../../../shared/popup';
+import { openBeside } from '../../../shared/page-popup';
 import type { CalendarElement, CalendarSelectDetail, DateDisabled } from '../calendar/calendar.types';
 
 import { isAllowed, presetDates, presetNote, presetsIn } from './date-range-picker.presets';
@@ -113,7 +113,6 @@ export class CfDateRangePicker extends CfField {
   // Whether a text changed since its field was last left.
   @State() isTyping = false;
   @State() _above = false;
-  @State() _end = false;
 
   // Whom the texts are written for.
   private writtenFor: Reader | undefined = undefined;
@@ -124,6 +123,7 @@ export class CfDateRangePicker extends CfField {
   // The preset, the reader and the day that the dates were last worked out for.
   private presetFor = '';
   private placeWanted = false;
+  private hidePopup?: () => void;
   private focusWanted = false;
   private fieldFocusWanted = '';
 
@@ -142,6 +142,7 @@ export class CfDateRangePicker extends CfField {
 
   disconnectedCallback(): void {
     this.stopPresses?.();
+    this.hidePopup?.();
   }
 
   get limits(): CheckTextOptions {
@@ -402,20 +403,21 @@ export class CfDateRangePicker extends CfField {
 
   @Watch('open')
   onOpenChange(): void {
-    if (this.open) {
-      this.placeWanted = true;
-    }
+    this.placeWanted = this.open;
+    this.hidePopup?.();
+    this.hidePopup = undefined;
   }
 
   override componentDidRender(): void {
     super.componentDidRender();
     if (this.placeWanted) {
       this.placeWanted = false;
-      const popup = this.host.shadowRoot?.querySelector<HTMLElement>('.cf-date-picker__popup');
-      const fields = this.host.shadowRoot?.querySelector('.cf-date-range-picker__fields');
-      if (popup && fields) {
-        ({ above: this._above, end: this._end } = placePopup(popup, fields));
-      }
+      // The popup is a popover: the browser draws it in the top layer, where no dialog and no part that scrolls cuts it off.
+      this.hidePopup = openBeside({
+        root: this.host.shadowRoot,
+        anchor: '.cf-date-range-picker__fields',
+        onPlace: (above) => (this._above = above),
+      });
     }
     if (this.focusWanted) {
       this.focusWanted = false;
@@ -660,7 +662,15 @@ export class CfDateRangePicker extends CfField {
 
   private renderPopup(): VNode {
     return (
-      <div part="popup" id="popup" class="cf-date-picker__popup" role="dialog" aria-label={textOf(this.host, 'chooseDates')} tabindex="-1">
+      <div
+        part="popup"
+        id="popup"
+        class="cf-date-picker__popup"
+        popover="manual"
+        role="dialog"
+        aria-label={textOf(this.host, 'chooseDates')}
+        tabindex="-1"
+      >
         {this.renderPresets()}
         <cf-calendar
           part="calendar"
@@ -694,7 +704,6 @@ export class CfDateRangePicker extends CfField {
       'cf-date-range-picker__wrap': true,
       'cf-date-picker--open': this.open,
       'cf-date-picker--above': this._above,
-      'cf-date-picker--end': this._end,
     };
     const invalid = Boolean(this.error || this.shown.start || this.shown.end);
     return (

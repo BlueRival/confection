@@ -1,7 +1,7 @@
 // Places a surface that the browser draws in the top layer of the page (a popover) at its anchor. A surface in the top layer is cut off by nothing: not by
 // a dialog, and not by a part of the page that scrolls. It has its place on the page, so the browser itself moves it with the anchor when the page scrolls.
 // Its place changes only when the anchor scrolls inside a part of the page, or what is above it grows.
-import { inWindow, opensAbove } from './popup';
+import { inWindow, leftInWindow, opensAbove } from './popup';
 
 /** The room around the surface, in pixels: between the anchor and the surface, and between the surface and the edge of the window. */
 export interface PageRoom {
@@ -37,6 +37,20 @@ export function placeOnPage(surface: HTMLElement, anchor: Element, { gap, edge }
   surface.style.maxBlockSize = `${room}px`;
   const top = up ? box.top - gap - Math.min(height, room) : box.bottom + gap;
   Object.assign(surface.style, { left: `${box.left + window.scrollX}px`, top: `${top + window.scrollY}px` });
+  return up;
+}
+
+/**
+ * Puts a surface that has a width of its own, such as a calendar, under the anchor at the edge where the anchor starts, or above it when there is no room
+ * under it and more room above. A surface that would run past a side of the window moves into it. Returns whether it stands above the anchor.
+ */
+export function placeBeside(surface: HTMLElement, anchor: Element, { gap, edge }: PageRoom): boolean {
+  const box = anchor.getBoundingClientRect();
+  const [width, height] = [surface.offsetWidth, surface.offsetHeight];
+  const up = opensAbove(box, height + gap + edge);
+  const start = getComputedStyle(anchor).direction === 'rtl' ? box.right - width : box.left;
+  const top = up ? box.top - gap - height : box.bottom + gap;
+  Object.assign(surface.style, { left: `${leftInWindow(start, width, edge) + window.scrollX}px`, top: `${top + window.scrollY}px` });
   return up;
 }
 
@@ -86,4 +100,47 @@ export function followAnchor(anchor: Element, place: () => void): () => void {
   };
   frame = requestAnimationFrame(look);
   return () => cancelAnimationFrame(frame);
+}
+
+/**
+ * Shows a surface in the top layer and calls `place` now and whenever its anchor moves. An anchor that was not drawn and now is, sits in a dialog that
+ * just opened: the dialog lies above everything that was open before it, so the surface is shown again, which puts it above the dialog. Returns the
+ * function that hides the surface and stops the watch.
+ */
+export function showOnPage(surface: HTMLElement, anchor: Element, place: () => void): () => void {
+  surface.showPopover?.();
+  let drawn = isDrawn(anchor);
+  const stop = followAnchor(anchor, () => {
+    const now = isDrawn(anchor);
+    if (now && !drawn) {
+      surface.hidePopover?.();
+      surface.showPopover?.();
+    }
+    drawn = now;
+    place();
+  });
+  place();
+  return () => {
+    stop();
+    surface.hidePopover?.();
+  };
+}
+
+/** What a picker gives to open its popup: its shadow root, the selector of the anchor in it, and what it does with the side the popup stands at. */
+export interface BesideField {
+  readonly root: ShadowRoot | null;
+  readonly anchor: string;
+  readonly onPlace: (above: boolean) => void;
+}
+
+/**
+ * Opens the popup of a picker (the element `#popup` of its shadow root) in the top layer beside its field. The room comes from `--_gap` and `--_edge` of
+ * the popup. Returns the function that closes it, or nothing when the parts are not drawn.
+ */
+export function openBeside({ root, anchor, onPlace }: BesideField): (() => void) | undefined {
+  const [surface, field] = [root?.querySelector<HTMLElement>('#popup'), root?.querySelector(anchor)];
+  if (!surface || !field) {
+    return undefined;
+  }
+  return showOnPage(surface, field, () => onPlace(placeBeside(surface, field, pageRoomOf(surface))));
 }
