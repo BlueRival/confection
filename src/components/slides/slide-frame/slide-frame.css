@@ -77,6 +77,14 @@
     letter-spacing: var(--cf-type-display-sm-letter-spacing);
   }
 
+  /* The header and the source line stand on the fill itself, so a text style in them, such as an eyebrow or a caption, takes the text color of the fill.
+     The body does not: it can hold a panel with a surface of its own. */
+  .cf-slide-frame--brand .cf-slide-frame__header,
+  .cf-slide-frame--brand .cf-slide-frame__source {
+    --cf-color-text-secondary: var(--cf-color-text-on-brand);
+    --cf-color-text-brand: var(--cf-color-text-on-brand);
+  }
+
   .cf-slide-frame--brand .cf-slide-frame__title,
   .cf-slide-frame--brand .cf-slide-frame__lead {
     color: var(--cf-color-text-on-brand);

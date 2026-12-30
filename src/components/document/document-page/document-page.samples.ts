@@ -6,7 +6,7 @@ export const samples: readonly Sample[] = [
     html: `<div class="cf-document-page__canvas"><section class="cf-document-page" aria-label="Page 5 of 26">
   <div class="cf-document-page__header"><div class="cf-running-header-and-footer__header"><p class="cf-running-header-and-footer__start">Quarterly platform report</p><p class="cf-running-header-and-footer__end">Network settings</p></div></div>
   <div class="cf-document-page__body"><h2 class="cf-heading cf-heading--headline-sm">Network settings</h2><p class="cf-paragraph">Every department workload connects to the shared networking project through peering. The platform team reviews each peering request and confirms that the address range does not overlap an existing range.</p><p class="cf-paragraph">On-premises connectivity runs over the VPN in the networking project. Firewall rules default to deny, and each department owns the rules inside its own project.</p></div>
-  <div class="cf-document-page__footer"><div class="cf-running-header-and-footer__footer"><p class="cf-running-header-and-footer__start">Internal</p><p class="cf-running-header-and-footer__end"><span class="cf-page-number cf-page-number--tabular"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">5</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">26</span></span></p></div></div>
+  <div class="cf-document-page__footer"><div class="cf-running-header-and-footer__footer"><p class="cf-running-header-and-footer__start">Internal</p><p class="cf-running-header-and-footer__end">Page 5 of 26</p></div></div>
 </section></div>`,
   },
   {
@@ -14,7 +14,7 @@ export const samples: readonly Sample[] = [
     html: `<div class="cf-document-page__canvas"><section class="cf-document-page cf-document-page--narrow-margins" aria-label="Page 6 of 26">
   <div class="cf-document-page__header"><div class="cf-running-header-and-footer__header"><p class="cf-running-header-and-footer__start">Quarterly platform report</p><p class="cf-running-header-and-footer__end">Network settings</p></div></div>
   <div class="cf-document-page__body"><h2 class="cf-heading cf-heading--headline-sm">Network settings</h2><p class="cf-paragraph">Every department workload connects to the shared networking project through peering. The platform team reviews each peering request and confirms that the address range does not overlap an existing range.</p><p class="cf-paragraph">On-premises connectivity runs over the VPN in the networking project. Firewall rules default to deny, and each department owns the rules inside its own project.</p></div>
-  <div class="cf-document-page__footer"><div class="cf-running-header-and-footer__footer"><p class="cf-running-header-and-footer__start">Internal</p><p class="cf-running-header-and-footer__end"><span class="cf-page-number cf-page-number--tabular"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">6</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">26</span></span></p></div></div>
+  <div class="cf-document-page__footer"><div class="cf-running-header-and-footer__footer"><p class="cf-running-header-and-footer__start">Internal</p><p class="cf-running-header-and-footer__end">Page 6 of 26</p></div></div>
 </section></div>`,
   },
   {
@@ -34,7 +34,7 @@ export const samples: readonly Sample[] = [
     
   </table>
 </div></div>
-  <div class="cf-document-page__footer"><div class="cf-running-header-and-footer__footer"><p class="cf-running-header-and-footer__start">Internal</p><p class="cf-running-header-and-footer__end"><span class="cf-page-number cf-page-number--tabular"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">1</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">1</span></span></p></div></div>
+  <div class="cf-document-page__footer"><div class="cf-running-header-and-footer__footer"><p class="cf-running-header-and-footer__start">Internal</p><p class="cf-running-header-and-footer__end">Page 1 of 1</p></div></div>
 </section></div>`,
   },
 ];

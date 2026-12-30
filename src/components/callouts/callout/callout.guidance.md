@@ -19,7 +19,7 @@
 
 1. The title states the message in sentence case with no final period: "Submit by November 30, 2026". A `warning` and an `error` always have a title.
 2. The body gives the most important fact first, then the next step, and runs no longer than 60 words. An `error` says what to do and does not blame the reader.
-3. Any component can stand in the body. An `insight` holds one figure in a `stat-block`, a sentence with the comparison, and a `source-reference-line`.
+3. Any component can stand in the body. An `insight` holds one figure in a `stat-block`, a sentence with the comparison, and the source in `caption-text`.
 4. A `restricted` callout says who may use the content and what they must not do, links to the policy, and stands before the content. It never holds a sample of the data.
 5. Actions use verbs: "Renew certificate".
 6. No more than 2 callouts in a row, and 1 `strong` callout on a page.
@@ -40,5 +40,5 @@
 - `inline-message`: one line beside the thing it is about.
 - `toast`: a message that closes by itself.
 - `form`: checks the answers and lists the problems at the top of a form.
-- `stat-block`, `source-reference-line`: the figure and the source of an `insight`.
+- `stat-block`, `caption-text`: the figure and the source of an `insight`.
 - `tag`: with the icon `lock`, the handling level in one line.

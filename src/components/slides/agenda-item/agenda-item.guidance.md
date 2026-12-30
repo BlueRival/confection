@@ -27,5 +27,5 @@
 ## Related items
 
 - The example "Agenda slide": the layout that places 3 to 6 rows.
-- `slide-eyebrow`: repeats the section name.
+- `eyebrow-label`: repeats the section name.
 - `ordered-list`: the list the rows sit in.

@@ -289,7 +289,7 @@ describe('the code of a sample', () => {
   });
 
   it.each(['light', 'dark'])('stands under the sample, behind a line and the size of the window: %s', async (theme) => {
-    const { page } = await open('components-document-page-number--docs', `&globals=theme:${theme}`, 'docs');
+    const { page } = await open('components-text-styles-caption-text--docs', `&globals=theme:${theme}`, 'docs');
     await openCode(page);
     const [sample, bar, panel] = await Promise.all(
       ['.docs-story', '.browser-bar', '.browser-bar ~ div'].map((part) => page.locator(`[data-window] ${part}`).first().boundingBox()),

@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (294)
+## Components and layouts (289)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -93,7 +93,6 @@ each spec file.
 | actions/link                                 | [elements/components/actions/link.md](elements/components/actions/link.md)                                                                 |
 | actions/toolbar                              | [elements/components/actions/toolbar.md](elements/components/actions/toolbar.md)                                                           |
 | callouts/callout                             | [elements/components/callouts/callout.md](elements/components/callouts/callout.md)                                                         |
-| callouts/source-reference-line               | [elements/components/callouts/source-reference-line.md](elements/components/callouts/source-reference-line.md)                             |
 | canvases/diagram-canvas                      | [elements/components/canvases/diagram-canvas.md](elements/components/canvases/diagram-canvas.md)                                           |
 | canvases/document-canvas                     | [elements/components/canvases/document-canvas.md](elements/components/canvases/document-canvas.md)                                         |
 | cards/card                                   | [elements/components/cards/card.md](elements/components/cards/card.md)                                                                     |
@@ -187,7 +186,6 @@ each spec file.
 | document/document-control-block              | [elements/components/document/document-control-block.md](elements/components/document/document-control-block.md)                           |
 | document/document-page                       | [elements/components/document/document-page.md](elements/components/document/document-page.md)                                             |
 | document/page-break-rule                     | [elements/components/document/page-break-rule.md](elements/components/document/page-break-rule.md)                                         |
-| document/page-number                         | [elements/components/document/page-number.md](elements/components/document/page-number.md)                                                 |
 | document/running-header-and-footer           | [elements/components/document/running-header-and-footer.md](elements/components/document/running-header-and-footer.md)                     |
 | document/signature-block                     | [elements/components/document/signature-block.md](elements/components/document/signature-block.md)                                         |
 | feedback/alert-banner                        | [elements/components/feedback/alert-banner.md](elements/components/feedback/alert-banner.md)                                               |
@@ -312,11 +310,8 @@ each spec file.
 | slides/image-slide                           | [elements/components/slides/image-slide.md](elements/components/slides/image-slide.md)                                                     |
 | slides/layer-stack-slide                     | [elements/components/slides/layer-stack-slide.md](elements/components/slides/layer-stack-slide.md)                                         |
 | slides/phased-plan-sequence                  | [elements/components/slides/phased-plan-sequence.md](elements/components/slides/phased-plan-sequence.md)                                   |
-| slides/slide-eyebrow                         | [elements/components/slides/slide-eyebrow.md](elements/components/slides/slide-eyebrow.md)                                                 |
 | slides/slide-footer                          | [elements/components/slides/slide-footer.md](elements/components/slides/slide-footer.md)                                                   |
 | slides/slide-frame                           | [elements/components/slides/slide-frame.md](elements/components/slides/slide-frame.md)                                                     |
-| slides/slide-number                          | [elements/components/slides/slide-number.md](elements/components/slides/slide-number.md)                                                   |
-| slides/slide-source-line                     | [elements/components/slides/slide-source-line.md](elements/components/slides/slide-source-line.md)                                         |
 | slides/slide-title                           | [elements/components/slides/slide-title.md](elements/components/slides/slide-title.md)                                                     |
 | slides/speaker-notes-style                   | [elements/components/slides/speaker-notes-style.md](elements/components/slides/speaker-notes-style.md)                                     |
 | slides/three-column-slide                    | [elements/components/slides/three-column-slide.md](elements/components/slides/three-column-slide.md)                                       |

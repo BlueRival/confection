@@ -28,4 +28,4 @@
 
 - The example "Metrics slide": the layout that places 3 to 6 blocks.
 - `stat-block`: the equivalent for a web page.
-- `slide-source-line`: the source of the figure.
+- `caption-text`: the source of the figure.

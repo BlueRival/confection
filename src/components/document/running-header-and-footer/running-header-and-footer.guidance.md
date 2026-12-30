@@ -25,6 +25,5 @@
 
 ## Related items
 
-- `page-number`: the page number in the footer.
 - `document-title-block`: the cover, which has no running rows.
 - `page-header-block`, `page-footer-block`: the web equivalents.

@@ -1,6 +1,6 @@
 ## What you'll build {#goal}
 
-confection takes your company's colors, fonts, corners and line thickness and builds a component library: over 250 ready-made parts for web apps and pages. Your apps share one look, and your team doesn't build the same buttons and tables again for each app.
+confection takes your company's colors, fonts, corners and line thickness and builds a component library: over 200 ready-made parts for web apps and pages. Your apps share one look, and your team doesn't build the same buttons and tables again for each app.
 
 The guide starts with what is the same for every app: the brand file and the build. Then choose the path that fits. On the first two you choose your build target, which is the framework of your app, and see only its steps.
 

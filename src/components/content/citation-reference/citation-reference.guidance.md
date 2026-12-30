@@ -6,7 +6,7 @@
 ## When not to use
 
 - The source of a figure, a chart, or a table: use the source line under the caption in `figure-and-caption`.
-- The source of a slide figure: use `slide-source-line`.
+- The source of a slide figure: write one line in `caption-text`.
 - A link to another page of the same site: use `link`.
 - A note that adds information to the text: write it as a sentence in the text.
 
@@ -31,6 +31,5 @@
 ## Related items
 
 - `figure-and-caption`: the source line under a figure.
-- `slide-source-line`: the source of a slide.
 - `link`: the link style the marker and the title use.
 - `ordered-list`: the numbered list that the entries follow.

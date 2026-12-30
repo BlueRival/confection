@@ -9319,37 +9319,6 @@ export namespace Components {
         "value": string;
     }
     /**
-     * A source reference line names, on one line, the source or the rule behind the statement above it. The label and
-     * the reference are attributes. The reference is a link when `href` is set.
-     */
-    interface CfSourceReferenceLine {
-        /**
-          * The address the reference links to. Without it the reference is plain text.
-          * @default ''
-         */
-        "href": string;
-        /**
-          * Shows the document icon before the label.
-          * @default false
-         */
-        "icon": boolean;
-        /**
-          * The word that says what the reference is, such as "Source".
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The source or the rule that is named.
-          * @default ''
-         */
-        "reference": string;
-        /**
-          * Draws a rule above the line.
-          * @default false
-         */
-        "ruled": boolean;
-    }
-    /**
      * A tiny line with no axes that shows a trend beside a number. Its size comes from its container: the height is
      * 1.5em of the text around it, and the width is 6em unless the container sets it. The large size is 3em by 12em.
      * The line fills the height between its lowest and highest value. With `min` and `max` the scale is fixed, such as 0 to 100
@@ -14858,16 +14827,6 @@ declare global {
         new (): HTMLCfSliderElement;
     };
     /**
-     * A source reference line names, on one line, the source or the rule behind the statement above it. The label and
-     * the reference are attributes. The reference is a link when `href` is set.
-     */
-    interface HTMLCfSourceReferenceLineElement extends Components.CfSourceReferenceLine, HTMLStencilElement {
-    }
-    var HTMLCfSourceReferenceLineElement: {
-        prototype: HTMLCfSourceReferenceLineElement;
-        new (): HTMLCfSourceReferenceLineElement;
-    };
-    /**
      * A tiny line with no axes that shows a trend beside a number. Its size comes from its container: the height is
      * 1.5em of the text around it, and the width is 6em unless the container sets it. The large size is 3em by 12em.
      * The line fills the height between its lowest and highest value. With `min` and `max` the scale is fixed, such as 0 to 100
@@ -15670,7 +15629,6 @@ declare global {
         "cf-signature-block-signer": HTMLCfSignatureBlockSignerElement;
         "cf-skeleton": HTMLCfSkeletonElement;
         "cf-slider": HTMLCfSliderElement;
-        "cf-source-reference-line": HTMLCfSourceReferenceLineElement;
         "cf-sparkline": HTMLCfSparklineElement;
         "cf-spinner": HTMLCfSpinnerElement;
         "cf-split-panel-screen": HTMLCfSplitPanelScreenElement;
@@ -25075,37 +25033,6 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
-     * A source reference line names, on one line, the source or the rule behind the statement above it. The label and
-     * the reference are attributes. The reference is a link when `href` is set.
-     */
-    interface CfSourceReferenceLine {
-        /**
-          * The address the reference links to. Without it the reference is plain text.
-          * @default ''
-         */
-        "href"?: string;
-        /**
-          * Shows the document icon before the label.
-          * @default false
-         */
-        "icon"?: boolean;
-        /**
-          * The word that says what the reference is, such as "Source".
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The source or the rule that is named.
-          * @default ''
-         */
-        "reference"?: string;
-        /**
-          * Draws a rule above the line.
-          * @default false
-         */
-        "ruled"?: boolean;
-    }
-    /**
      * A tiny line with no axes that shows a trend beside a number. Its size comes from its container: the height is
      * 1.5em of the text around it, and the width is 6em unless the container sets it. The large size is 3em by 12em.
      * The line fills the height between its lowest and highest value. With `min` and `max` the scale is fixed, such as 0 to 100
@@ -28623,13 +28550,6 @@ declare namespace LocalJSX {
         "showInput": boolean;
         "hideScale": boolean;
     }
-    interface CfSourceReferenceLineAttributes {
-        "ruled": boolean;
-        "icon": boolean;
-        "label": string;
-        "reference": string;
-        "href": string;
-    }
     interface CfSparklineAttributes {
         "skeletonActive": boolean;
         "label": string;
@@ -29169,7 +29089,6 @@ declare namespace LocalJSX {
         "cf-signature-block-signer": Omit<CfSignatureBlockSigner, keyof CfSignatureBlockSignerAttributes> & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes]?: CfSignatureBlockSigner[K] } & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes as `attr:${K}`]?: CfSignatureBlockSignerAttributes[K] } & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes as `prop:${K}`]?: CfSignatureBlockSigner[K] };
         "cf-skeleton": Omit<CfSkeleton, keyof CfSkeletonAttributes> & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes]?: CfSkeleton[K] } & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes as `attr:${K}`]?: CfSkeletonAttributes[K] } & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes as `prop:${K}`]?: CfSkeleton[K] };
         "cf-slider": Omit<CfSlider, keyof CfSliderAttributes> & { [K in keyof CfSlider & keyof CfSliderAttributes]?: CfSlider[K] } & { [K in keyof CfSlider & keyof CfSliderAttributes as `attr:${K}`]?: CfSliderAttributes[K] } & { [K in keyof CfSlider & keyof CfSliderAttributes as `prop:${K}`]?: CfSlider[K] };
-        "cf-source-reference-line": Omit<CfSourceReferenceLine, keyof CfSourceReferenceLineAttributes> & { [K in keyof CfSourceReferenceLine & keyof CfSourceReferenceLineAttributes]?: CfSourceReferenceLine[K] } & { [K in keyof CfSourceReferenceLine & keyof CfSourceReferenceLineAttributes as `attr:${K}`]?: CfSourceReferenceLineAttributes[K] } & { [K in keyof CfSourceReferenceLine & keyof CfSourceReferenceLineAttributes as `prop:${K}`]?: CfSourceReferenceLine[K] };
         "cf-sparkline": Omit<CfSparkline, keyof CfSparklineAttributes> & { [K in keyof CfSparkline & keyof CfSparklineAttributes]?: CfSparkline[K] } & { [K in keyof CfSparkline & keyof CfSparklineAttributes as `attr:${K}`]?: CfSparklineAttributes[K] } & { [K in keyof CfSparkline & keyof CfSparklineAttributes as `prop:${K}`]?: CfSparkline[K] };
         "cf-spinner": Omit<CfSpinner, keyof CfSpinnerAttributes> & { [K in keyof CfSpinner & keyof CfSpinnerAttributes]?: CfSpinner[K] } & { [K in keyof CfSpinner & keyof CfSpinnerAttributes as `attr:${K}`]?: CfSpinnerAttributes[K] } & { [K in keyof CfSpinner & keyof CfSpinnerAttributes as `prop:${K}`]?: CfSpinner[K] };
         "cf-split-panel-screen": Omit<CfSplitPanelScreen, keyof CfSplitPanelScreenAttributes> & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes]?: CfSplitPanelScreen[K] } & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes as `attr:${K}`]?: CfSplitPanelScreenAttributes[K] } & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes as `prop:${K}`]?: CfSplitPanelScreen[K] };
@@ -30629,11 +30548,6 @@ declare module "@stencil/core" {
              * @fires change - When the user commits a value.
              */
             "cf-slider": LocalJSX.IntrinsicElements["cf-slider"] & JSXBase.HTMLAttributes<HTMLCfSliderElement>;
-            /**
-             * A source reference line names, on one line, the source or the rule behind the statement above it. The label and
-             * the reference are attributes. The reference is a link when `href` is set.
-             */
-            "cf-source-reference-line": LocalJSX.IntrinsicElements["cf-source-reference-line"] & JSXBase.HTMLAttributes<HTMLCfSourceReferenceLineElement>;
             /**
              * A tiny line with no axes that shows a trend beside a number. Its size comes from its container: the height is
              * 1.5em of the text around it, and the width is 6em unless the container sets it. The large size is 3em by 12em.

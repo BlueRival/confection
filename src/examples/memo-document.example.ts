@@ -117,11 +117,7 @@ export const example: Example = {
       <div class="cf-running-header-and-footer__footer">
         <p class="cf-running-header-and-footer__start">Internal</p>
         <p class="cf-running-header-and-footer__end">
-          <span class="cf-page-number cf-page-number--tabular">
-            <span>Page
-            </span><span class="cf-page-number__current">1</span><span> of
-            </span><span class="cf-page-number__total">2</span>
-          </span>
+          Page 1 of 2
         </p>
       </div>
     </div>
@@ -155,11 +151,7 @@ export const example: Example = {
       <div class="cf-running-header-and-footer__footer">
         <p class="cf-running-header-and-footer__start">Internal</p>
         <p class="cf-running-header-and-footer__end">
-          <span class="cf-page-number cf-page-number--tabular">
-            <span>Page
-            </span><span class="cf-page-number__current">2</span><span> of
-            </span><span class="cf-page-number__total">2</span>
-          </span>
+          Page 2 of 2
         </p>
       </div>
     </div>
@@ -233,11 +225,7 @@ export const example: Example = {
       <div class="cf-running-header-and-footer__footer">
         <p class="cf-running-header-and-footer__start">Internal</p>
         <p class="cf-running-header-and-footer__end">
-          <span class="cf-page-number cf-page-number--tabular">
-            <span>Page
-            </span><span class="cf-page-number__current">1</span><span> of
-            </span><span class="cf-page-number__total">2</span>
-          </span>
+          Page 1 of 2
         </p>
       </div>
     </div>
@@ -361,11 +349,7 @@ export const example: Example = {
       <div class="cf-running-header-and-footer__footer">
         <p class="cf-running-header-and-footer__start">Internal</p>
         <p class="cf-running-header-and-footer__end">
-          <span class="cf-page-number cf-page-number--tabular">
-            <span>Page
-            </span><span class="cf-page-number__current">2</span><span> of
-            </span><span class="cf-page-number__total">2</span>
-          </span>
+          Page 2 of 2
         </p>
       </div>
     </div>

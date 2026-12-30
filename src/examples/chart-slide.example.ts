@@ -10,7 +10,7 @@ export const example: Example = {
   title: 'Chart slide',
   group: 'Slides',
   description:
-    'One chart under a title that states what it shows. It is a `slide-frame` with a chart, here a `bar-chart`, a plain `callout` that names the cause, and a `slide-source-line`.',
+    'One chart under a title that states what it shows. It is a `slide-frame` with a chart, here a `bar-chart`, a plain `callout` that names the cause, and the source in `caption-text`.',
   samples: [
     {
       name: 'A chart, its cause and its source',
