@@ -8526,9 +8526,9 @@ export namespace Components {
         "value": string[];
     }
     /**
-     * A nested list that expands and collapses to browse a hierarchy, such as the folders and projects of the service
-     * organization. It follows the Tree View pattern of the WAI-ARIA Authoring Practices, with single selection.
-     * `nodes` is an array of `{ id, label, detail, icon, children }`. `detail` is optional text beside the label, such as "12 files" or "4.2 GB". `expanded` is the array of expanded node ids.
+     * A nested list that expands and collapses to browse a hierarchy of any depth, such as folders and files. It follows the Tree View pattern of the
+     * WAI-ARIA Authoring Practices, with single selection. A row can hold any content of the page.
+     * `nodes` is an array of `{ id, label, detail, icon, children }`. `detail` is optional text beside the label, such as "12 files", or a list of texts that line up in columns, such as `["4.2 GB", "October 3"]`. `expanded` is the array of expanded node ids.
      */
     interface CfTreeView {
         /**
@@ -12746,9 +12746,9 @@ declare global {
         "cf-close": { id: string };
     }
     /**
-     * A nested list that expands and collapses to browse a hierarchy, such as the folders and projects of the service
-     * organization. It follows the Tree View pattern of the WAI-ARIA Authoring Practices, with single selection.
-     * `nodes` is an array of `{ id, label, detail, icon, children }`. `detail` is optional text beside the label, such as "12 files" or "4.2 GB". `expanded` is the array of expanded node ids.
+     * A nested list that expands and collapses to browse a hierarchy of any depth, such as folders and files. It follows the Tree View pattern of the
+     * WAI-ARIA Authoring Practices, with single selection. A row can hold any content of the page.
+     * `nodes` is an array of `{ id, label, detail, icon, children }`. `detail` is optional text beside the label, such as "12 files", or a list of texts that line up in columns, such as `["4.2 GB", "October 3"]`. `expanded` is the array of expanded node ids.
      */
     interface HTMLCfTreeViewElement extends Components.CfTreeView, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfTreeViewElementEventMap>(type: K, listener: (this: HTMLCfTreeViewElement, ev: CfTreeViewCustomEvent<HTMLCfTreeViewElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -23691,9 +23691,9 @@ declare namespace LocalJSX {
         "value"?: string[];
     }
     /**
-     * A nested list that expands and collapses to browse a hierarchy, such as the folders and projects of the service
-     * organization. It follows the Tree View pattern of the WAI-ARIA Authoring Practices, with single selection.
-     * `nodes` is an array of `{ id, label, detail, icon, children }`. `detail` is optional text beside the label, such as "12 files" or "4.2 GB". `expanded` is the array of expanded node ids.
+     * A nested list that expands and collapses to browse a hierarchy of any depth, such as folders and files. It follows the Tree View pattern of the
+     * WAI-ARIA Authoring Practices, with single selection. A row can hold any content of the page.
+     * `nodes` is an array of `{ id, label, detail, icon, children }`. `detail` is optional text beside the label, such as "12 files", or a list of texts that line up in columns, such as `["4.2 GB", "October 3"]`. `expanded` is the array of expanded node ids.
      */
     interface CfTreeView {
         /**
@@ -26837,9 +26837,9 @@ declare module "@stencil/core" {
              */
             "cf-transfer-list": LocalJSX.IntrinsicElements["cf-transfer-list"] & JSXBase.HTMLAttributes<HTMLCfTransferListElement>;
             /**
-             * A nested list that expands and collapses to browse a hierarchy, such as the folders and projects of the service
-             * organization. It follows the Tree View pattern of the WAI-ARIA Authoring Practices, with single selection.
-             * `nodes` is an array of `{ id, label, detail, icon, children }`. `detail` is optional text beside the label, such as "12 files" or "4.2 GB". `expanded` is the array of expanded node ids.
+             * A nested list that expands and collapses to browse a hierarchy of any depth, such as folders and files. It follows the Tree View pattern of the
+             * WAI-ARIA Authoring Practices, with single selection. A row can hold any content of the page.
+             * `nodes` is an array of `{ id, label, detail, icon, children }`. `detail` is optional text beside the label, such as "12 files", or a list of texts that line up in columns, such as `["4.2 GB", "October 3"]`. `expanded` is the array of expanded node ids.
              */
             "cf-tree-view": LocalJSX.IntrinsicElements["cf-tree-view"] & JSXBase.HTMLAttributes<HTMLCfTreeViewElement>;
             /**

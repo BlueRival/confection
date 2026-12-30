@@ -138,6 +138,35 @@ describe('tree-view', () => {
     expect(row('a').getAttribute('aria-owns')).toBe(inside(present(row('a').parentElement), '[role="group"]').id);
   });
 
+  it('goes to any depth, with one more step of space for each level', async () => {
+    const ids = Array.from({ length: 12 }, (_, level) => `level-${level}`);
+    const nodes = ids.reduceRight<SettingValue[]>((children, id) => [{ id, label: id, children }], []);
+    const { row } = await tree({ nodes, expanded: ids });
+    expect(['level-0', 'level-11'].map((id) => row(id).style.getPropertyValue('--_indent'))).toEqual(['0', '11']);
+  });
+
+  it('shows a list of details as columns, as many as the row with the most of them', async () => {
+    const nodes = [
+      { id: 'a', label: 'A', detail: ['1 KB', 'May 2'] },
+      { id: 'b', label: 'B', detail: '3 files' },
+    ];
+    const { host, row } = await tree({ nodes });
+    expect(inside(host, '[part="tree"]').style.getPropertyValue('--_columns')).toBe('2');
+    expect(allInside(row('a'), '.cf-tree-view__columns > *').map((one) => one.textContent)).toEqual(['1 KB', 'May 2']);
+    expect(allInside(row('b'), '.cf-tree-view__columns')).toEqual([]);
+  });
+
+  it('shows what the page gives for a row in place of its label, or at its end', async () => {
+    const host = await mountElement('cf-tree-view', { nodes: TREE }, '<b slot="b">Our own text</b><button slot="c-end">Share</button>');
+    const parts = (id: string): number[] =>
+      ['[part="label"]', `slot[name="${id}"]`, `slot[name="${id}-end"]`].map((what) => allInside(host, `[data-id="${id}"] ${what}`).length);
+    expect([parts('a'), parts('b'), parts('c')]).toEqual([
+      [1, 0, 0],
+      [0, 1, 0],
+      [1, 0, 1],
+    ]);
+  });
+
   it('shows no rows for no nodes, and keeps a single tab stop that follows the selected node', async () => {
     const empty = await tree({ nodes: [] });
     expect(allInside(empty.host, '[role="treeitem"]')).toHaveLength(0);
@@ -156,4 +185,4 @@ describe('tree-view', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples);
+checkContract(import.meta.dirname, samples, { slots: ['<id>', '<id>-end'] });
