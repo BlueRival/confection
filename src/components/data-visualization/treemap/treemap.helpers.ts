@@ -1,10 +1,13 @@
 import type { ChartRow } from '../../../shared/chart.helpers';
 import type { Rect, TreemapGroup, TreemapLeaf } from './treemap.types';
-import type { Printable } from '../../../shared/printable';
+import { written } from '../../../shared/printable';
+import type { FieldValue } from '../../../shared/printable';
 
 export const FONT = 12;
 export const HEIGHTS: { readonly [size: string]: number | undefined; readonly md: number } = { sm: 260, md: 380, lg: 500 };
 export const MAX_GROUPS = 8;
+/** The key of the group that holds the smallest parts, in a path. No label of the data is empty. */
+export const COMBINED = '';
 export const GROUP_GAP = 4;
 export const LEAF_GAP = 2;
 export const PAD = 8;
@@ -61,40 +64,71 @@ export function squarify(values: readonly number[], rect: Rect): Rect[] {
   return out;
 }
 
-const isLeaf = <Value>(v: Value): v is Value & { label?: Printable; value?: Printable } => typeof v === 'object' && v !== null;
+const isRow = (value: FieldValue): value is ChartRow =>
+  typeof value === 'object' && value !== null && !Array.isArray(value) && !(value instanceof Date);
+/** The rows inside a row, at any depth of the data. */
+export const childrenOf = ({ children }: ChartRow): ChartRow[] => (Array.isArray(children) ? children.filter(isRow) : []);
+const nameOf = ({ label }: ChartRow): string => written(label);
 
-// The items of a group with a value above zero, largest first.
-function leavesOf(g: ChartRow): TreemapLeaf[] {
-  const children = Array.isArray(g.children) ? g.children : [{ label: g.label, value: g.value }];
-  const leaves: TreemapLeaf[] = [];
-  for (const l of children) {
-    if (isLeaf(l) && typeof l.value === 'number' && l.value > 0) {
-      leaves.push({ label: String(l.label ?? ''), value: l.value });
-    }
+// The value of a row: its own, or the sum of the rows without children under it. A value of zero or less counts as nothing.
+function sumOf(row: ChartRow): number {
+  let sum = 0;
+  const open = [row];
+  for (let next = open.pop(); next; next = open.pop()) {
+    const children = childrenOf(next);
+    open.push(...children);
+    sum += children.length === 0 && typeof next.value === 'number' ? Math.max(0, next.value) : 0;
   }
-  return leaves.toSorted((a, b) => b.value - a.value);
+  return sum;
 }
 
-// Groups, largest first, each with its leaves, largest first and with a slot. A flat list makes each item a group. More than MAX_GROUPS groups
-// are combined: the largest stay and the rest become "Other".
-export function treemapGroups(data: readonly ChartRow[], other: string): TreemapGroup[] {
-  const raw = data
-    .map((g) => {
-      const leaves = leavesOf(g);
-      return { label: g.label ?? '', leaves, flat: !g.children, total: leaves.reduce((sum, l) => sum + l.value, 0), slot: 0 };
-    })
-    .filter((g) => g.leaves.length)
-    .toSorted((a, b) => b.total - a.total);
-  let list: ((typeof raw)[number] & { other?: boolean })[] = raw;
-  if (raw.length > MAX_GROUPS) {
-    const leaves = raw
-      .slice(MAX_GROUPS - 1)
-      .flatMap((g) => g.leaves.map((l) => ({ label: g.flat ? l.label : `${l.label}, ${g.label}`, value: l.value })))
-      .toSorted((a, b) => b.value - a.value);
-    list = [
-      ...raw.slice(0, MAX_GROUPS - 1),
-      { label: other, leaves, total: leaves.reduce((s, l) => s + l.value, 0), flat: false, other: true, slot: 0 },
-    ];
+// Rows with their values, without those worth nothing, the largest first.
+const sorted = (rows: readonly ChartRow[]): { row: ChartRow; value: number }[] =>
+  rows
+    .map((row) => ({ row, value: sumOf(row) }))
+    .filter(({ value }) => value > 0)
+    .toSorted((a, b) => b.value - a.value);
+
+const tilesOf = (rows: readonly ChartRow[]): TreemapLeaf[] => sorted(rows).map(({ row, value }) => ({ label: nameOf(row), value }));
+const totalOf = (list: readonly { readonly value: number }[]): number => list.reduce((sum, { value }) => sum + value, 0);
+
+/**
+ * The groups of one level of the data, the largest first, each with the rows inside it as its tiles. A row without children is a group of one tile. More than
+ * MAX_GROUPS groups are combined: the largest stay and the rest become one group, which opens like any other.
+ */
+export function treemapGroups(rows: readonly ChartRow[], other: string): TreemapGroup[] {
+  const list = sorted(rows);
+  const kept = list.length > MAX_GROUPS ? list.slice(0, MAX_GROUPS - 1) : list;
+  const groups = kept.map(({ row, value }, i): TreemapGroup => {
+    const inner = childrenOf(row);
+    const label = nameOf(row);
+    return {
+      label,
+      key: label,
+      rows: inner,
+      leaves: inner.length > 0 ? tilesOf(inner) : [{ label, value }],
+      flat: inner.length === 0,
+      total: value,
+      slot: i + 1,
+    };
+  });
+  const rest = list.slice(kept.length);
+  if (rest.length === 0) {
+    return groups;
   }
-  return list.map((g, i) => ({ ...g, slot: g.other ? 'other' : i + 1 }));
+  const inner = rest.map(({ row }) => row);
+  return [...groups, { label: other, key: COMBINED, rows: inner, leaves: tilesOf(inner), flat: false, total: totalOf(rest), slot: 'other' }];
+}
+
+/** The rows of the group that a path leads to, and the part of the path that the data has. */
+export function rowsAt(data: readonly ChartRow[], path: readonly string[]): { readonly rows: readonly ChartRow[]; readonly path: readonly string[] } {
+  let rows = data;
+  for (const [i, key] of path.entries()) {
+    const group = treemapGroups(rows, '').find((one) => one.key === key && !one.flat);
+    if (!group) {
+      return { rows, path: path.slice(0, i) };
+    }
+    rows = group.rows;
+  }
+  return { rows, path };
 }

@@ -69,6 +69,7 @@ import { TableCell, TableColumn } from "./components/data-display/table/table.ty
 import { TimelineEvent, TimelineStatus } from "./components/data-display/timeline/timeline.types";
 import { TransferItem } from "./components/inputs/transfer-list/transfer-list.types";
 import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
+import { TreemapPath } from "./components/data-visualization/treemap/treemap.types";
 export { HeldKeys, KeyDetail } from "./shared/interactive.types";
 export { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ChartPalette, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
 export { ChartNote } from "./shared/chart-notes";
@@ -133,6 +134,7 @@ export { TableCell, TableColumn } from "./components/data-display/table/table.ty
 export { TimelineEvent, TimelineStatus } from "./components/data-display/timeline/timeline.types";
 export { TransferItem } from "./components/inputs/transfer-list/transfer-list.types";
 export { TreeNode } from "./components/data-display/tree-view/tree-view.types";
+export { TreemapPath } from "./components/data-visualization/treemap/treemap.types";
 export namespace Components {
     /**
      * An accordion is a stack of `cf-accordion-item` sections that each open to show content.
@@ -8495,9 +8497,10 @@ export namespace Components {
         "selected": string;
     }
     /**
-     * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a list of
-     * groups, [{ label, children: [{ label, value }] }], or a flat list of [{ label, value }]. Each group has one color and
-     * a legend entry. More than 8 groups are combined: the 7 largest stay and the rest become "Other".
+     * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a flat list, [{ label, value }], or a list of
+     * groups, [{ label, children: [...] }], where a child can have children of its own, to any depth. The chart shows two levels at a time: the groups, each with one
+     * color and a legend entry, and the tiles inside them. A click or the Enter key on a tile opens its group, and the breadcrumb leads back. More than 8 groups are
+     * combined: the 7 largest stay and the rest become "Other", which opens too.
      */
     interface CfTreemap {
         /**
@@ -8548,6 +8551,11 @@ export namespace Components {
           * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
          */
         "palette"?: ChartPalette;
+        /**
+          * The group that is open, as the labels that lead to it: `['Storefront', 'Databases']`. An empty list shows the whole, and an empty label is the group "Other".
+          * @default []
+         */
+        "path": string[];
         /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
@@ -12703,11 +12711,13 @@ declare global {
         "cf-focus": void;
         "cf-blur": void;
         "cf-point-focus": ChartFocus;
+        "cf-open": TreemapPath;
     }
     /**
-     * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a list of
-     * groups, [{ label, children: [{ label, value }] }], or a flat list of [{ label, value }]. Each group has one color and
-     * a legend entry. More than 8 groups are combined: the 7 largest stay and the rest become "Other".
+     * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a flat list, [{ label, value }], or a list of
+     * groups, [{ label, children: [...] }], where a child can have children of its own, to any depth. The chart shows two levels at a time: the groups, each with one
+     * color and a legend entry, and the tiles inside them. A click or the Enter key on a tile opens its group, and the breadcrumb leads back. More than 8 groups are
+     * combined: the 7 largest stay and the rest become "Other", which opens too.
      */
     interface HTMLCfTreemapElement extends Components.CfTreemap, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfTreemapElementEventMap>(type: K, listener: (this: HTMLCfTreemapElement, ev: CfTreemapCustomEvent<HTMLCfTreemapElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -23624,9 +23634,10 @@ declare namespace LocalJSX {
         "selected"?: string;
     }
     /**
-     * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a list of
-     * groups, [{ label, children: [{ label, value }] }], or a flat list of [{ label, value }]. Each group has one color and
-     * a legend entry. More than 8 groups are combined: the 7 largest stay and the rest become "Other".
+     * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a flat list, [{ label, value }], or a list of
+     * groups, [{ label, children: [...] }], where a child can have children of its own, to any depth. The chart shows two levels at a time: the groups, each with one
+     * color and a legend entry, and the tiles inside them. A click or the Enter key on a tile opens its group, and the breadcrumb leads back. More than 8 groups are
+     * combined: the 7 largest stay and the rest become "Other", which opens too.
      */
     interface CfTreemap {
         /**
@@ -23694,6 +23705,10 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfTreemapCustomEvent<KeyDetail>) => void;
         /**
+          * When a person opens a group, or goes back to one. detail: { path }.
+         */
+        "onCf-open"?: (event: CfTreemapCustomEvent<TreemapPath>) => void;
+        /**
           * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
         "onCf-point-focus"?: (event: CfTreemapCustomEvent<ChartFocus>) => void;
@@ -23701,6 +23716,11 @@ declare namespace LocalJSX {
           * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
          */
         "palette"?: ChartPalette;
+        /**
+          * The group that is open, as the labels that lead to it: `['Storefront', 'Databases']`. An empty list shows the whole, and an empty label is the group "Other".
+          * @default []
+         */
+        "path"?: string[];
         /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
@@ -26698,9 +26718,10 @@ declare module "@stencil/core" {
              */
             "cf-tree-view": LocalJSX.IntrinsicElements["cf-tree-view"] & JSXBase.HTMLAttributes<HTMLCfTreeViewElement>;
             /**
-             * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a list of
-             * groups, [{ label, children: [{ label, value }] }], or a flat list of [{ label, value }]. Each group has one color and
-             * a legend entry. More than 8 groups are combined: the 7 largest stay and the rest become "Other".
+             * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a flat list, [{ label, value }], or a list of
+             * groups, [{ label, children: [...] }], where a child can have children of its own, to any depth. The chart shows two levels at a time: the groups, each with one
+             * color and a legend entry, and the tiles inside them. A click or the Enter key on a tile opens its group, and the breadcrumb leads back. More than 8 groups are
+             * combined: the 7 largest stay and the rest become "Other", which opens too.
              */
             "cf-treemap": LocalJSX.IntrinsicElements["cf-treemap"] & JSXBase.HTMLAttributes<HTMLCfTreemapElement>;
             /**

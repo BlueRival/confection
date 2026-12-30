@@ -41,7 +41,8 @@ interface Format {
 export const FORMATS: readonly Format[] = [
   {
     name: 'One value for each label',
-    holds: 'A list of labels, each with one number. A label can be a day, written as YYYY-MM-DD.',
+    holds:
+      'A list of labels, each with one number. A label can be a day, written as YYYY-MM-DD. In `treemap`, a label can have `children` in place of a number, to any depth.',
     example: "[{ label: 'Storage', value: 41200 }]",
     items: ['chart', 'funnel-chart', 'pie-chart', 'progress-chart', 'proportion-bar', 'pyramid-chart', 'radial-chart', 'treemap', 'waterfall-chart'],
   },
