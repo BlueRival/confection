@@ -60,7 +60,7 @@ import { PasswordRule } from "./components/inputs/password-strength/password-str
 import { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 import { ProcessListStep } from "./components/content/process-list/process-list.types";
 import { RadarSeries } from "./components/data-visualization/radar-chart/radar-chart.types";
-import { RadialLineSeries } from "./components/data-visualization/radial-line-chart/radial-line-chart.types";
+import { RadialSeries, RadialType } from "./components/data-visualization/radial-chart/radial-chart.types";
 import { RadioOption } from "./components/inputs/radio-group/radio-group";
 import { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 import { MapFile, OpenedRegion } from "./components/data-visualization/region-map/region-map.types";
@@ -126,7 +126,7 @@ export { PasswordRule } from "./components/inputs/password-strength/password-str
 export { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 export { ProcessListStep } from "./components/content/process-list/process-list.types";
 export { RadarSeries } from "./components/data-visualization/radar-chart/radar-chart.types";
-export { RadialLineSeries } from "./components/data-visualization/radial-line-chart/radial-line-chart.types";
+export { RadialSeries, RadialType } from "./components/data-visualization/radial-chart/radial-chart.types";
 export { RadioOption } from "./components/inputs/radio-group/radio-group";
 export { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 export { MapFile, OpenedRegion } from "./components/data-visualization/region-map/region-map.types";
@@ -6071,11 +6071,11 @@ export namespace Components {
         "unit": string;
     }
     /**
-     * A chart of one value for each part of a cycle, such as the hours of a day or the months of a year, with bars that go outward from an inner circle.
-     * The first category is at the top, and the others follow clockwise. `data` is [{ label, value }]. A category without a value has no bar and reads
-     * "No data".
+     * A chart of a cycle, such as the hours of a day or the months of a year, with bars and lines around a circle. The first category is at the top, and the others
+     * follow clockwise. `data` is [{ label, value }]. With `series`, [{ key, label, type, color }], a row is [{ label, values: { [key]: number } }], and each series is
+     * drawn as its `type` says: bar or line. A bar is left out and a line is broken where a value is missing.
      */
-    interface CfRadialBarChart {
+    interface CfRadialChart {
         /**
           * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
@@ -6086,7 +6086,7 @@ export namespace Components {
          */
         "categoryLabel"?: string;
         /**
-          * The categorical color of the bars, from 1 to 8.
+          * The color of a chart without series, from 1 to 8.
           * @default 1
          */
         "color": number;
@@ -6131,6 +6131,11 @@ export namespace Components {
          */
         "references": ChartReference[];
         /**
+          * The series to draw, each with its key in the values of a row, its name, its type (bar or line) and its color (1 to 8). Without series, each row has one value.
+          * @default []
+         */
+        "series": RadialSeries[];
+        /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
@@ -6150,99 +6155,19 @@ export namespace Components {
          */
         "summary": string;
         /**
+          * How a series is drawn that does not say it itself, and the values of a chart without series: bar or line.
+          * @default 'bar'
+         */
+        "type": RadialType;
+        /**
           * The unit written after a value.
           * @default ''
          */
         "unit": string;
         /**
-          * The name of the column of values in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
+          * The name of the column of values in the table of a chart without series. Without it, the text `value` of the language of the page: "Value" in English.
          */
         "valueLabel"?: string;
-    }
-    /**
-     * A chart that compares cycles, such as the months of this year and of last year, with one closed line for each around a circle. The first category
-     * is at the top, and the others follow clockwise. `series` is [{ key, label }], and `data` is [{ label, values: { [key]: number } }], one row for each
-     * category. A line is broken where a value is missing.
-     */
-    interface CfRadialLineChart {
-        /**
-          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
-          * @default []
-         */
-        "annotations": ChartNote[];
-        /**
-          * The name of the column of categories in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data": ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * Leaves out the lines and the labels of the axes.
-          * @default false
-         */
-        "hideAxes": boolean;
-        /**
-          * Leaves out the legend.
-          * @default false
-         */
-        "hideLegend": boolean;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable": boolean;
-        /**
-          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
-          * @default false
-         */
-        "hideTooltip": boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
-          * @default []
-         */
-        "references": ChartReference[];
-        /**
-          * The lines to draw, each with its name and the key of its values in each row.
-          * @default []
-         */
-        "series": RadialLineSeries[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary": string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
     }
     /**
      * A group of options of which exactly one is chosen. The group is a fieldset with a legend, and each option is a
@@ -9033,13 +8958,9 @@ export interface CfRadarChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfRadarChartElement;
 }
-export interface CfRadialBarChartCustomEvent<T> extends CustomEvent<T> {
+export interface CfRadialChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLCfRadialBarChartElement;
-}
-export interface CfRadialLineChartCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfRadialLineChartElement;
+    target: HTMLCfRadialChartElement;
 }
 export interface CfRadioGroupCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -11782,7 +11703,7 @@ declare global {
         prototype: HTMLCfRadarChartElement;
         new (): HTMLCfRadarChartElement;
     };
-    interface HTMLCfRadialBarChartElementEventMap {
+    interface HTMLCfRadialChartElementEventMap {
         "cf-click": HeldKeys;
         "cf-key-down": KeyDetail;
         "cf-key-up": KeyDetail;
@@ -11791,50 +11712,23 @@ declare global {
         "cf-point-focus": ChartFocus;
     }
     /**
-     * A chart of one value for each part of a cycle, such as the hours of a day or the months of a year, with bars that go outward from an inner circle.
-     * The first category is at the top, and the others follow clockwise. `data` is [{ label, value }]. A category without a value has no bar and reads
-     * "No data".
+     * A chart of a cycle, such as the hours of a day or the months of a year, with bars and lines around a circle. The first category is at the top, and the others
+     * follow clockwise. `data` is [{ label, value }]. With `series`, [{ key, label, type, color }], a row is [{ label, values: { [key]: number } }], and each series is
+     * drawn as its `type` says: bar or line. A bar is left out and a line is broken where a value is missing.
      */
-    interface HTMLCfRadialBarChartElement extends Components.CfRadialBarChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfRadialBarChartElementEventMap>(type: K, listener: (this: HTMLCfRadialBarChartElement, ev: CfRadialBarChartCustomEvent<HTMLCfRadialBarChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLCfRadialChartElement extends Components.CfRadialChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfRadialChartElementEventMap>(type: K, listener: (this: HTMLCfRadialChartElement, ev: CfRadialChartCustomEvent<HTMLCfRadialChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfRadialBarChartElementEventMap>(type: K, listener: (this: HTMLCfRadialBarChartElement, ev: CfRadialBarChartCustomEvent<HTMLCfRadialBarChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfRadialChartElementEventMap>(type: K, listener: (this: HTMLCfRadialChartElement, ev: CfRadialChartCustomEvent<HTMLCfRadialChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLCfRadialBarChartElement: {
-        prototype: HTMLCfRadialBarChartElement;
-        new (): HTMLCfRadialBarChartElement;
-    };
-    interface HTMLCfRadialLineChartElementEventMap {
-        "cf-click": HeldKeys;
-        "cf-key-down": KeyDetail;
-        "cf-key-up": KeyDetail;
-        "cf-focus": void;
-        "cf-blur": void;
-        "cf-point-focus": ChartFocus;
-    }
-    /**
-     * A chart that compares cycles, such as the months of this year and of last year, with one closed line for each around a circle. The first category
-     * is at the top, and the others follow clockwise. `series` is [{ key, label }], and `data` is [{ label, values: { [key]: number } }], one row for each
-     * category. A line is broken where a value is missing.
-     */
-    interface HTMLCfRadialLineChartElement extends Components.CfRadialLineChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfRadialLineChartElementEventMap>(type: K, listener: (this: HTMLCfRadialLineChartElement, ev: CfRadialLineChartCustomEvent<HTMLCfRadialLineChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfRadialLineChartElementEventMap>(type: K, listener: (this: HTMLCfRadialLineChartElement, ev: CfRadialLineChartCustomEvent<HTMLCfRadialLineChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfRadialLineChartElement: {
-        prototype: HTMLCfRadialLineChartElement;
-        new (): HTMLCfRadialLineChartElement;
+    var HTMLCfRadialChartElement: {
+        prototype: HTMLCfRadialChartElement;
+        new (): HTMLCfRadialChartElement;
     };
     interface HTMLCfRadioGroupElementEventMap {
         "cf-click": HeldKeys;
@@ -12968,8 +12862,7 @@ declare global {
         "cf-pull-quote": HTMLCfPullQuoteElement;
         "cf-pyramid-chart": HTMLCfPyramidChartElement;
         "cf-radar-chart": HTMLCfRadarChartElement;
-        "cf-radial-bar-chart": HTMLCfRadialBarChartElement;
-        "cf-radial-line-chart": HTMLCfRadialLineChartElement;
+        "cf-radial-chart": HTMLCfRadialChartElement;
         "cf-radio-group": HTMLCfRadioGroupElement;
         "cf-range-bar-chart": HTMLCfRangeBarChartElement;
         "cf-ranked-bar-list": HTMLCfRankedBarListElement;
@@ -20606,11 +20499,11 @@ declare namespace LocalJSX {
         "unit"?: string;
     }
     /**
-     * A chart of one value for each part of a cycle, such as the hours of a day or the months of a year, with bars that go outward from an inner circle.
-     * The first category is at the top, and the others follow clockwise. `data` is [{ label, value }]. A category without a value has no bar and reads
-     * "No data".
+     * A chart of a cycle, such as the hours of a day or the months of a year, with bars and lines around a circle. The first category is at the top, and the others
+     * follow clockwise. `data` is [{ label, value }]. With `series`, [{ key, label, type, color }], a row is [{ label, values: { [key]: number } }], and each series is
+     * drawn as its `type` says: bar or line. A bar is left out and a line is broken where a value is missing.
      */
-    interface CfRadialBarChart {
+    interface CfRadialChart {
         /**
           * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
           * @default []
@@ -20621,7 +20514,7 @@ declare namespace LocalJSX {
          */
         "categoryLabel"?: string;
         /**
-          * The categorical color of the bars, from 1 to 8.
+          * The color of a chart without series, from 1 to 8.
           * @default 1
          */
         "color"?: number;
@@ -20663,32 +20556,37 @@ declare namespace LocalJSX {
         /**
           * After it loses the focus.
          */
-        "onCf-blur"?: (event: CfRadialBarChartCustomEvent<void>) => void;
+        "onCf-blur"?: (event: CfRadialChartCustomEvent<void>) => void;
         /**
           * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
          */
-        "onCf-click"?: (event: CfRadialBarChartCustomEvent<HeldKeys>) => void;
+        "onCf-click"?: (event: CfRadialChartCustomEvent<HeldKeys>) => void;
         /**
           * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
          */
-        "onCf-focus"?: (event: CfRadialBarChartCustomEvent<void>) => void;
+        "onCf-focus"?: (event: CfRadialChartCustomEvent<void>) => void;
         /**
           * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
          */
-        "onCf-key-down"?: (event: CfRadialBarChartCustomEvent<KeyDetail>) => void;
+        "onCf-key-down"?: (event: CfRadialChartCustomEvent<KeyDetail>) => void;
         /**
           * When a key comes up while it has the focus. `detail.key` is the key.
          */
-        "onCf-key-up"?: (event: CfRadialBarChartCustomEvent<KeyDetail>) => void;
+        "onCf-key-up"?: (event: CfRadialChartCustomEvent<KeyDetail>) => void;
         /**
           * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
-        "onCf-point-focus"?: (event: CfRadialBarChartCustomEvent<ChartFocus>) => void;
+        "onCf-point-focus"?: (event: CfRadialChartCustomEvent<ChartFocus>) => void;
         /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
         "references"?: ChartReference[];
+        /**
+          * The series to draw, each with its key in the values of a row, its name, its type (bar or line) and its color (1 to 8). Without series, each row has one value.
+          * @default []
+         */
+        "series"?: RadialSeries[];
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -20705,119 +20603,19 @@ declare namespace LocalJSX {
          */
         "summary"?: string;
         /**
+          * How a series is drawn that does not say it itself, and the values of a chart without series: bar or line.
+          * @default 'bar'
+         */
+        "type"?: RadialType;
+        /**
           * The unit written after a value.
           * @default ''
          */
         "unit"?: string;
         /**
-          * The name of the column of values in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
+          * The name of the column of values in the table of a chart without series. Without it, the text `value` of the language of the page: "Value" in English.
          */
         "valueLabel"?: string;
-    }
-    /**
-     * A chart that compares cycles, such as the months of this year and of last year, with one closed line for each around a circle. The first category
-     * is at the top, and the others follow clockwise. `series` is [{ key, label }], and `data` is [{ label, values: { [key]: number } }], one row for each
-     * category. A line is broken where a value is missing.
-     */
-    interface CfRadialLineChart {
-        /**
-          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
-          * @default []
-         */
-        "annotations"?: ChartNote[];
-        /**
-          * The name of the column of categories in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data"?: ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * Leaves out the lines and the labels of the axes.
-          * @default false
-         */
-        "hideAxes"?: boolean;
-        /**
-          * Leaves out the legend.
-          * @default false
-         */
-        "hideLegend"?: boolean;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable"?: boolean;
-        /**
-          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
-          * @default false
-         */
-        "hideTooltip"?: boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * After it loses the focus.
-         */
-        "onCf-blur"?: (event: CfRadialLineChartCustomEvent<void>) => void;
-        /**
-          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
-         */
-        "onCf-click"?: (event: CfRadialLineChartCustomEvent<HeldKeys>) => void;
-        /**
-          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
-         */
-        "onCf-focus"?: (event: CfRadialLineChartCustomEvent<void>) => void;
-        /**
-          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
-         */
-        "onCf-key-down"?: (event: CfRadialLineChartCustomEvent<KeyDetail>) => void;
-        /**
-          * When a key comes up while it has the focus. `detail.key` is the key.
-         */
-        "onCf-key-up"?: (event: CfRadialLineChartCustomEvent<KeyDetail>) => void;
-        /**
-          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
-         */
-        "onCf-point-focus"?: (event: CfRadialLineChartCustomEvent<ChartFocus>) => void;
-        /**
-          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
-          * @default []
-         */
-        "references"?: ChartReference[];
-        /**
-          * The lines to draw, each with its name and the key of its values in each row.
-          * @default []
-         */
-        "series"?: RadialLineSeries[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary"?: string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
     }
     /**
      * A group of options of which exactly one is chosen. The group is a fieldset with a legend, and each option is a
@@ -25114,7 +24912,7 @@ declare namespace LocalJSX {
         "max": number;
         "categoryLabel": string;
     }
-    interface CfRadialBarChartAttributes {
+    interface CfRadialChartAttributes {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
@@ -25125,22 +24923,10 @@ declare namespace LocalJSX {
         "hideTooltip": boolean;
         "hideLegend": boolean;
         "hideAxes": boolean;
+        "type": RadialType;
         "color": number;
         "categoryLabel": string;
         "valueLabel": string;
-    }
-    interface CfRadialLineChartAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "summary": string;
-        "format": NumberFormat;
-        "unit": string;
-        "size": Size;
-        "hideTable": boolean;
-        "hideTooltip": boolean;
-        "hideLegend": boolean;
-        "hideAxes": boolean;
-        "categoryLabel": string;
     }
     interface CfRadioGroupAttributes {
         "label": string;
@@ -25732,8 +25518,7 @@ declare namespace LocalJSX {
         "cf-pull-quote": Omit<CfPullQuote, keyof CfPullQuoteAttributes> & { [K in keyof CfPullQuote & keyof CfPullQuoteAttributes]?: CfPullQuote[K] } & { [K in keyof CfPullQuote & keyof CfPullQuoteAttributes as `attr:${K}`]?: CfPullQuoteAttributes[K] } & { [K in keyof CfPullQuote & keyof CfPullQuoteAttributes as `prop:${K}`]?: CfPullQuote[K] };
         "cf-pyramid-chart": Omit<CfPyramidChart, keyof CfPyramidChartAttributes> & { [K in keyof CfPyramidChart & keyof CfPyramidChartAttributes]?: CfPyramidChart[K] } & { [K in keyof CfPyramidChart & keyof CfPyramidChartAttributes as `attr:${K}`]?: CfPyramidChartAttributes[K] } & { [K in keyof CfPyramidChart & keyof CfPyramidChartAttributes as `prop:${K}`]?: CfPyramidChart[K] };
         "cf-radar-chart": Omit<CfRadarChart, keyof CfRadarChartAttributes> & { [K in keyof CfRadarChart & keyof CfRadarChartAttributes]?: CfRadarChart[K] } & { [K in keyof CfRadarChart & keyof CfRadarChartAttributes as `attr:${K}`]?: CfRadarChartAttributes[K] } & { [K in keyof CfRadarChart & keyof CfRadarChartAttributes as `prop:${K}`]?: CfRadarChart[K] };
-        "cf-radial-bar-chart": Omit<CfRadialBarChart, keyof CfRadialBarChartAttributes> & { [K in keyof CfRadialBarChart & keyof CfRadialBarChartAttributes]?: CfRadialBarChart[K] } & { [K in keyof CfRadialBarChart & keyof CfRadialBarChartAttributes as `attr:${K}`]?: CfRadialBarChartAttributes[K] } & { [K in keyof CfRadialBarChart & keyof CfRadialBarChartAttributes as `prop:${K}`]?: CfRadialBarChart[K] };
-        "cf-radial-line-chart": Omit<CfRadialLineChart, keyof CfRadialLineChartAttributes> & { [K in keyof CfRadialLineChart & keyof CfRadialLineChartAttributes]?: CfRadialLineChart[K] } & { [K in keyof CfRadialLineChart & keyof CfRadialLineChartAttributes as `attr:${K}`]?: CfRadialLineChartAttributes[K] } & { [K in keyof CfRadialLineChart & keyof CfRadialLineChartAttributes as `prop:${K}`]?: CfRadialLineChart[K] };
+        "cf-radial-chart": Omit<CfRadialChart, keyof CfRadialChartAttributes> & { [K in keyof CfRadialChart & keyof CfRadialChartAttributes]?: CfRadialChart[K] } & { [K in keyof CfRadialChart & keyof CfRadialChartAttributes as `attr:${K}`]?: CfRadialChartAttributes[K] } & { [K in keyof CfRadialChart & keyof CfRadialChartAttributes as `prop:${K}`]?: CfRadialChart[K] };
         "cf-radio-group": Omit<CfRadioGroup, keyof CfRadioGroupAttributes> & { [K in keyof CfRadioGroup & keyof CfRadioGroupAttributes]?: CfRadioGroup[K] } & { [K in keyof CfRadioGroup & keyof CfRadioGroupAttributes as `attr:${K}`]?: CfRadioGroupAttributes[K] } & { [K in keyof CfRadioGroup & keyof CfRadioGroupAttributes as `prop:${K}`]?: CfRadioGroup[K] };
         "cf-range-bar-chart": Omit<CfRangeBarChart, keyof CfRangeBarChartAttributes> & { [K in keyof CfRangeBarChart & keyof CfRangeBarChartAttributes]?: CfRangeBarChart[K] } & { [K in keyof CfRangeBarChart & keyof CfRangeBarChartAttributes as `attr:${K}`]?: CfRangeBarChartAttributes[K] } & { [K in keyof CfRangeBarChart & keyof CfRangeBarChartAttributes as `prop:${K}`]?: CfRangeBarChart[K] };
         "cf-ranked-bar-list": Omit<CfRankedBarList, keyof CfRankedBarListAttributes> & { [K in keyof CfRankedBarList & keyof CfRankedBarListAttributes]?: CfRankedBarList[K] } & { [K in keyof CfRankedBarList & keyof CfRankedBarListAttributes as `attr:${K}`]?: CfRankedBarListAttributes[K] } & { [K in keyof CfRankedBarList & keyof CfRankedBarListAttributes as `prop:${K}`]?: CfRankedBarList[K] };
@@ -26560,17 +26345,11 @@ declare module "@stencil/core" {
              */
             "cf-radar-chart": LocalJSX.IntrinsicElements["cf-radar-chart"] & JSXBase.HTMLAttributes<HTMLCfRadarChartElement>;
             /**
-             * A chart of one value for each part of a cycle, such as the hours of a day or the months of a year, with bars that go outward from an inner circle.
-             * The first category is at the top, and the others follow clockwise. `data` is [{ label, value }]. A category without a value has no bar and reads
-             * "No data".
+             * A chart of a cycle, such as the hours of a day or the months of a year, with bars and lines around a circle. The first category is at the top, and the others
+             * follow clockwise. `data` is [{ label, value }]. With `series`, [{ key, label, type, color }], a row is [{ label, values: { [key]: number } }], and each series is
+             * drawn as its `type` says: bar or line. A bar is left out and a line is broken where a value is missing.
              */
-            "cf-radial-bar-chart": LocalJSX.IntrinsicElements["cf-radial-bar-chart"] & JSXBase.HTMLAttributes<HTMLCfRadialBarChartElement>;
-            /**
-             * A chart that compares cycles, such as the months of this year and of last year, with one closed line for each around a circle. The first category
-             * is at the top, and the others follow clockwise. `series` is [{ key, label }], and `data` is [{ label, values: { [key]: number } }], one row for each
-             * category. A line is broken where a value is missing.
-             */
-            "cf-radial-line-chart": LocalJSX.IntrinsicElements["cf-radial-line-chart"] & JSXBase.HTMLAttributes<HTMLCfRadialLineChartElement>;
+            "cf-radial-chart": LocalJSX.IntrinsicElements["cf-radial-chart"] & JSXBase.HTMLAttributes<HTMLCfRadialChartElement>;
             /**
              * A group of options of which exactly one is chosen. The group is a fieldset with a legend, and each option is a
              * native radio button, so the arrow keys move and select as they do in any browser.

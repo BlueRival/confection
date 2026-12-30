@@ -41,24 +41,14 @@ export const FORMATS: readonly Format[] = [
     name: 'One value for each label',
     holds: 'A list of labels, each with one number. A label can be a day, written as YYYY-MM-DD.',
     example: "[{ label: 'Storage', value: 41200 }]",
-    items: [
-      'chart',
-      'funnel-chart',
-      'pie-chart',
-      'progress-chart',
-      'proportion-bar',
-      'pyramid-chart',
-      'radial-bar-chart',
-      'treemap',
-      'waterfall-chart',
-    ],
+    items: ['chart', 'funnel-chart', 'pie-chart', 'progress-chart', 'proportion-bar', 'pyramid-chart', 'radial-chart', 'treemap', 'waterfall-chart'],
   },
   {
     name: 'Several values for each label',
     holds:
-      'A list of labels, each with a number for every key. The setting `series` gives each key its name: `[{ key, label }]`. In a chart of bars, lines and areas, a series can have its own `type` too.',
+      'A list of labels, each with a number for every key. The setting `series` gives each key its name: `[{ key, label }]`. In `chart` and `radial-chart`, a series can have its own `type` too.',
     example: "[{ label: '2026-10-01', values: { web: 420, phone: 180 } }]",
-    items: ['chart', 'radar-chart', 'radial-line-chart', 'heatmap'],
+    items: ['chart', 'radar-chart', 'radial-chart', 'heatmap'],
   },
   {
     name: 'A range for each label',
@@ -104,6 +94,8 @@ const SAMPLE: readonly { readonly item: string; readonly title: string; readonly
   { item: 'chart', title: 'Bars', type: 'bar' },
   { item: 'chart', title: 'Lines', type: 'line' },
   { item: 'chart', title: 'Areas', type: 'area' },
+  { item: 'radial-chart', title: 'Radial bars', type: 'bar' },
+  { item: 'radial-chart', title: 'Radial lines', type: 'line' },
   { item: 'radar-chart', title: 'Radar chart' },
   { item: 'heatmap', title: 'Heatmap' },
 ];

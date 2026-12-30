@@ -52,6 +52,6 @@
 - `chart-layout`: a heading, a takeaway and filters around the chart.
 - `range-bar-chart`: a low and a high value for each category.
 - `waterfall-chart`: changes that add up to an end value.
-- `radial-bar-chart`, `radial-line-chart`: the values of a cycle, such as the hours of a day, around a circle.
+- `radial-chart`: the values of a cycle, such as the hours of a day, around a circle.
 - `stat-block`: one number, with room for a small chart under it.
 - `legend`: names the series.
