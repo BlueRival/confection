@@ -52,7 +52,6 @@ import { InfoScale } from "./generated/values";
 import { HomeNewsItem, HomeTask } from "./components/page/home-page/home-page.types";
 import { GalleryPicture } from "./components/media/image-gallery/image-gallery.types";
 import { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
-import { AffectedService, IncidentUpdate } from "./components/status/incident-communication/incident-communication.types";
 import { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
 import { LegendItem, LegendSymbol, SeriesToggleDetail } from "./components/data-display/legend/legend.types";
 import { LinkListLink } from "./components/content/link-list/link-list.types";
@@ -138,7 +137,6 @@ export { InfoScale } from "./generated/values";
 export { HomeNewsItem, HomeTask } from "./components/page/home-page/home-page.types";
 export { GalleryPicture } from "./components/media/image-gallery/image-gallery.types";
 export { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
-export { AffectedService, IncidentUpdate } from "./components/status/incident-communication/incident-communication.types";
 export { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
 export { LegendItem, LegendSymbol, SeriesToggleDetail } from "./components/data-display/legend/legend.types";
 export { LinkListLink } from "./components/content/link-list/link-list.types";
@@ -5154,62 +5152,6 @@ export namespace Components {
         "sticky": boolean;
     }
     /**
-     * Incident communication tells users about an incident from first notice to resolution: what is affected, what they
-     * should do now, and when the next update comes. The title, the eyebrow, the stage word, the action text, and the
-     * next update time are attributes. The `stage` attribute is `Investigating`, `Identified`, `Monitoring`, or
-     * `Resolved`, and the element picks the pill tone. The updates are the `updates` property, an array of
-     * `{ stage, at, datetime, text }` with the newest first. The affected services are the `affected` property, an array
-     * of `{ name, status }` where status is `Operational`, `Degraded`, `Outage`, or `Maintenance`. Links, such as the
-     * link to the service status, go between the tags. The banner that every affected page shows is a separate `alert-banner`.
-     */
-    interface CfIncidentCommunication {
-        /**
-          * What users should do now. Shown only when set.
-          * @default ''
-         */
-        "action": string;
-        /**
-          * The services affected, each with a name and a status.
-          * @default []
-         */
-        "affected": AffectedService[];
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel": number;
-        /**
-          * The time of the next update, as the text to show.
-          * @default ''
-         */
-        "nextUpdate": string;
-        /**
-          * The time of the next update in a form a program can read.
-          * @default ''
-         */
-        "nextUpdateDatetime": string;
-        /**
-          * The stage of the incident: Investigating, Identified, Monitoring, or Resolved.
-          * @default ''
-         */
-        "stage": '' | 'Investigating' | 'Identified' | 'Monitoring' | 'Resolved';
-        /**
-          * The updates, newest first, each with a stage, a time, and a text.
-          * @default []
-         */
-        "updates": IncidentUpdate[];
-    }
-    /**
      * Inline edit shows one value and lets a user change it where it is shown. The value, the field name, and the row name
      * are attributes. The control that changes the value is the content of the `editor` slot. The element opens and closes
      * the editor, saves on Enter, cancels on Escape, and moves focus. The page applies the rule of the field: it listens
@@ -9260,95 +9202,6 @@ export namespace Components {
         "tone"?: StatusTone;
     }
     /**
-     * One notice of a `cf-status-page`: an active incident or a planned maintenance. It draws nothing itself: the page draws
-     * it in the section that its `kind` names. The `stage` is the word in the status pill, such as `Monitoring`. The `when`
-     * is the start time of an incident, or the time window of a maintenance, and `datetime` is its machine readable form.
-     */
-    interface CfStatusNotice {
-        /**
-          * The date and time in a form a program can read.
-          * @default ''
-         */
-        "datetime": string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The address the link opens.
-          * @default ''
-         */
-        "href": string;
-        /**
-          * The kind of notice: incident or maintenance.
-          * @default ''
-         */
-        "kind": '' | 'incident' | 'maintenance';
-        /**
-          * The word in the status of the notice, such as "Monitoring".
-          * @default ''
-         */
-        "stage": string;
-        /**
-          * The start of an incident or the window of a maintenance, as the text to show.
-          * @default ''
-         */
-        "when": string;
-    }
-    /**
-     * A status page is a public page for a service. It shows the overall status, the active incidents, the planned
-     * maintenance, the status of each service, and a history of the past 90 days. The overall status is computed from the
-     * `cf-status-service` tags: the most severe state of any service wins. The services are `cf-status-service` tags
-     * between the tags, and the incidents and the maintenance are `cf-status-notice` tags. The page sorts the notices
-     * into the two sections. The title is the `h1` of the page unless `heading-level` says otherwise. The sections are one
-     * level below it, and the notices two levels below it. The page does not draw the frame of the portal. Put it in a
-     * `cf-app-shell`.
-     */
-    interface CfStatusPage {
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * A line under the overall status.
-          * @default ''
-         */
-        "summary": string;
-    }
-    /**
-     * One service of a `cf-status-page`. It draws nothing itself: the page draws it as a list item with a status pill, and
-     * uses its state to compute the overall status. The state is `Operational`, `Degraded`, `Outage`, or `Maintenance`.
-     */
-    interface CfStatusService {
-        /**
-          * A short description of the service.
-          * @default ''
-         */
-        "description": string;
-        /**
-          * The name of the service.
-          * @default ''
-         */
-        "name": string;
-        /**
-          * The state of the service: Operational, Degraded, Outage, or Maintenance.
-          * @default ''
-         */
-        "state": '' | 'Operational' | 'Degraded' | 'Outage' | 'Maintenance';
-    }
-    /**
      * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
      * `data` is [{ date: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
      * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
@@ -12798,21 +12651,6 @@ declare global {
         prototype: HTMLCfInPageNavigationElement;
         new (): HTMLCfInPageNavigationElement;
     };
-    /**
-     * Incident communication tells users about an incident from first notice to resolution: what is affected, what they
-     * should do now, and when the next update comes. The title, the eyebrow, the stage word, the action text, and the
-     * next update time are attributes. The `stage` attribute is `Investigating`, `Identified`, `Monitoring`, or
-     * `Resolved`, and the element picks the pill tone. The updates are the `updates` property, an array of
-     * `{ stage, at, datetime, text }` with the newest first. The affected services are the `affected` property, an array
-     * of `{ name, status }` where status is `Operational`, `Degraded`, `Outage`, or `Maintenance`. Links, such as the
-     * link to the service status, go between the tags. The banner that every affected page shows is a separate `alert-banner`.
-     */
-    interface HTMLCfIncidentCommunicationElement extends Components.CfIncidentCommunication, HTMLStencilElement {
-    }
-    var HTMLCfIncidentCommunicationElement: {
-        prototype: HTMLCfIncidentCommunicationElement;
-        new (): HTMLCfIncidentCommunicationElement;
-    };
     interface HTMLCfInlineEditElementEventMap {
         "cf-save": { value: string };
         "cf-cancel": void;
@@ -14289,42 +14127,6 @@ declare global {
         prototype: HTMLCfStatusElement;
         new (): HTMLCfStatusElement;
     };
-    /**
-     * One notice of a `cf-status-page`: an active incident or a planned maintenance. It draws nothing itself: the page draws
-     * it in the section that its `kind` names. The `stage` is the word in the status pill, such as `Monitoring`. The `when`
-     * is the start time of an incident, or the time window of a maintenance, and `datetime` is its machine readable form.
-     */
-    interface HTMLCfStatusNoticeElement extends Components.CfStatusNotice, HTMLStencilElement {
-    }
-    var HTMLCfStatusNoticeElement: {
-        prototype: HTMLCfStatusNoticeElement;
-        new (): HTMLCfStatusNoticeElement;
-    };
-    /**
-     * A status page is a public page for a service. It shows the overall status, the active incidents, the planned
-     * maintenance, the status of each service, and a history of the past 90 days. The overall status is computed from the
-     * `cf-status-service` tags: the most severe state of any service wins. The services are `cf-status-service` tags
-     * between the tags, and the incidents and the maintenance are `cf-status-notice` tags. The page sorts the notices
-     * into the two sections. The title is the `h1` of the page unless `heading-level` says otherwise. The sections are one
-     * level below it, and the notices two levels below it. The page does not draw the frame of the portal. Put it in a
-     * `cf-app-shell`.
-     */
-    interface HTMLCfStatusPageElement extends Components.CfStatusPage, HTMLStencilElement {
-    }
-    var HTMLCfStatusPageElement: {
-        prototype: HTMLCfStatusPageElement;
-        new (): HTMLCfStatusPageElement;
-    };
-    /**
-     * One service of a `cf-status-page`. It draws nothing itself: the page draws it as a list item with a status pill, and
-     * uses its state to compute the overall status. The state is `Operational`, `Degraded`, `Outage`, or `Maintenance`.
-     */
-    interface HTMLCfStatusServiceElement extends Components.CfStatusService, HTMLStencilElement {
-    }
-    var HTMLCfStatusServiceElement: {
-        prototype: HTMLCfStatusServiceElement;
-        new (): HTMLCfStatusServiceElement;
-    };
     interface HTMLCfStatusStripElementEventMap {
         "cf-point-focus": RowFocus;
     }
@@ -14845,7 +14647,6 @@ declare global {
         "cf-image": HTMLCfImageElement;
         "cf-image-gallery": HTMLCfImageGalleryElement;
         "cf-in-page-navigation": HTMLCfInPageNavigationElement;
-        "cf-incident-communication": HTMLCfIncidentCommunicationElement;
         "cf-inline-edit": HTMLCfInlineEditElement;
         "cf-inline-message": HTMLCfInlineMessageElement;
         "cf-key-value-list": HTMLCfKeyValueListElement;
@@ -14932,9 +14733,6 @@ declare global {
         "cf-splitter": HTMLCfSplitterElement;
         "cf-stat-block": HTMLCfStatBlockElement;
         "cf-status": HTMLCfStatusElement;
-        "cf-status-notice": HTMLCfStatusNoticeElement;
-        "cf-status-page": HTMLCfStatusPageElement;
-        "cf-status-service": HTMLCfStatusServiceElement;
         "cf-status-strip": HTMLCfStatusStripElement;
         "cf-stepper": HTMLCfStepperElement;
         "cf-stepper-step": HTMLCfStepperStepElement;
@@ -20068,62 +19866,6 @@ declare namespace LocalJSX {
         "sticky"?: boolean;
     }
     /**
-     * Incident communication tells users about an incident from first notice to resolution: what is affected, what they
-     * should do now, and when the next update comes. The title, the eyebrow, the stage word, the action text, and the
-     * next update time are attributes. The `stage` attribute is `Investigating`, `Identified`, `Monitoring`, or
-     * `Resolved`, and the element picks the pill tone. The updates are the `updates` property, an array of
-     * `{ stage, at, datetime, text }` with the newest first. The affected services are the `affected` property, an array
-     * of `{ name, status }` where status is `Operational`, `Degraded`, `Outage`, or `Maintenance`. Links, such as the
-     * link to the service status, go between the tags. The banner that every affected page shows is a separate `alert-banner`.
-     */
-    interface CfIncidentCommunication {
-        /**
-          * What users should do now. Shown only when set.
-          * @default ''
-         */
-        "action"?: string;
-        /**
-          * The services affected, each with a name and a status.
-          * @default []
-         */
-        "affected"?: AffectedService[];
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel"?: number;
-        /**
-          * The time of the next update, as the text to show.
-          * @default ''
-         */
-        "nextUpdate"?: string;
-        /**
-          * The time of the next update in a form a program can read.
-          * @default ''
-         */
-        "nextUpdateDatetime"?: string;
-        /**
-          * The stage of the incident: Investigating, Identified, Monitoring, or Resolved.
-          * @default ''
-         */
-        "stage"?: '' | 'Investigating' | 'Identified' | 'Monitoring' | 'Resolved';
-        /**
-          * The updates, newest first, each with a stage, a time, and a text.
-          * @default []
-         */
-        "updates"?: IncidentUpdate[];
-    }
-    /**
      * Inline edit shows one value and lets a user change it where it is shown. The value, the field name, and the row name
      * are attributes. The control that changes the value is the content of the `editor` slot. The element opens and closes
      * the editor, saves on Enter, cancels on Escape, and moves focus. The page applies the rule of the field: it listens
@@ -24270,95 +24012,6 @@ declare namespace LocalJSX {
         "tone"?: StatusTone;
     }
     /**
-     * One notice of a `cf-status-page`: an active incident or a planned maintenance. It draws nothing itself: the page draws
-     * it in the section that its `kind` names. The `stage` is the word in the status pill, such as `Monitoring`. The `when`
-     * is the start time of an incident, or the time window of a maintenance, and `datetime` is its machine readable form.
-     */
-    interface CfStatusNotice {
-        /**
-          * The date and time in a form a program can read.
-          * @default ''
-         */
-        "datetime"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The address the link opens.
-          * @default ''
-         */
-        "href"?: string;
-        /**
-          * The kind of notice: incident or maintenance.
-          * @default ''
-         */
-        "kind"?: '' | 'incident' | 'maintenance';
-        /**
-          * The word in the status of the notice, such as "Monitoring".
-          * @default ''
-         */
-        "stage"?: string;
-        /**
-          * The start of an incident or the window of a maintenance, as the text to show.
-          * @default ''
-         */
-        "when"?: string;
-    }
-    /**
-     * A status page is a public page for a service. It shows the overall status, the active incidents, the planned
-     * maintenance, the status of each service, and a history of the past 90 days. The overall status is computed from the
-     * `cf-status-service` tags: the most severe state of any service wins. The services are `cf-status-service` tags
-     * between the tags, and the incidents and the maintenance are `cf-status-notice` tags. The page sorts the notices
-     * into the two sections. The title is the `h1` of the page unless `heading-level` says otherwise. The sections are one
-     * level below it, and the notices two levels below it. The page does not draw the frame of the portal. Put it in a
-     * `cf-app-shell`.
-     */
-    interface CfStatusPage {
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * A line under the overall status.
-          * @default ''
-         */
-        "summary"?: string;
-    }
-    /**
-     * One service of a `cf-status-page`. It draws nothing itself: the page draws it as a list item with a status pill, and
-     * uses its state to compute the overall status. The state is `Operational`, `Degraded`, `Outage`, or `Maintenance`.
-     */
-    interface CfStatusService {
-        /**
-          * A short description of the service.
-          * @default ''
-         */
-        "description"?: string;
-        /**
-          * The name of the service.
-          * @default ''
-         */
-        "name"?: string;
-        /**
-          * The state of the service: Operational, Degraded, Outage, or Maintenance.
-          * @default ''
-         */
-        "state"?: '' | 'Operational' | 'Degraded' | 'Outage' | 'Maintenance';
-    }
-    /**
      * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
      * `data` is [{ date: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
      * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
@@ -26616,15 +26269,6 @@ declare namespace LocalJSX {
         "sticky": boolean;
         "current": string;
     }
-    interface CfIncidentCommunicationAttributes {
-        "heading": string;
-        "headingLevel": number;
-        "eyebrow": string;
-        "stage": '' | 'Investigating' | 'Identified' | 'Monitoring' | 'Resolved';
-        "action": string;
-        "nextUpdate": string;
-        "nextUpdateDatetime": string;
-    }
     interface CfInlineEditAttributes {
         "variant": 'table-cell' | 'key-value-row' | 'heading';
         "fieldLabel": string;
@@ -27389,25 +27033,6 @@ declare namespace LocalJSX {
         "name": string;
         "detail": string;
     }
-    interface CfStatusNoticeAttributes {
-        "kind": '' | 'incident' | 'maintenance';
-        "heading": string;
-        "stage": string;
-        "when": string;
-        "datetime": string;
-        "href": string;
-    }
-    interface CfStatusPageAttributes {
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "summary": string;
-    }
-    interface CfStatusServiceAttributes {
-        "name": string;
-        "description": string;
-        "state": '' | 'Operational' | 'Degraded' | 'Outage' | 'Maintenance';
-    }
     interface CfStatusStripAttributes {
         "skeletonActive": boolean;
         "label": string;
@@ -27758,7 +27383,6 @@ declare namespace LocalJSX {
         "cf-image": Omit<CfImage, keyof CfImageAttributes> & { [K in keyof CfImage & keyof CfImageAttributes]?: CfImage[K] } & { [K in keyof CfImage & keyof CfImageAttributes as `attr:${K}`]?: CfImageAttributes[K] } & { [K in keyof CfImage & keyof CfImageAttributes as `prop:${K}`]?: CfImage[K] };
         "cf-image-gallery": Omit<CfImageGallery, keyof CfImageGalleryAttributes> & { [K in keyof CfImageGallery & keyof CfImageGalleryAttributes]?: CfImageGallery[K] } & { [K in keyof CfImageGallery & keyof CfImageGalleryAttributes as `attr:${K}`]?: CfImageGalleryAttributes[K] } & { [K in keyof CfImageGallery & keyof CfImageGalleryAttributes as `prop:${K}`]?: CfImageGallery[K] };
         "cf-in-page-navigation": Omit<CfInPageNavigation, keyof CfInPageNavigationAttributes> & { [K in keyof CfInPageNavigation & keyof CfInPageNavigationAttributes]?: CfInPageNavigation[K] } & { [K in keyof CfInPageNavigation & keyof CfInPageNavigationAttributes as `attr:${K}`]?: CfInPageNavigationAttributes[K] } & { [K in keyof CfInPageNavigation & keyof CfInPageNavigationAttributes as `prop:${K}`]?: CfInPageNavigation[K] };
-        "cf-incident-communication": Omit<CfIncidentCommunication, keyof CfIncidentCommunicationAttributes> & { [K in keyof CfIncidentCommunication & keyof CfIncidentCommunicationAttributes]?: CfIncidentCommunication[K] } & { [K in keyof CfIncidentCommunication & keyof CfIncidentCommunicationAttributes as `attr:${K}`]?: CfIncidentCommunicationAttributes[K] } & { [K in keyof CfIncidentCommunication & keyof CfIncidentCommunicationAttributes as `prop:${K}`]?: CfIncidentCommunication[K] };
         "cf-inline-edit": Omit<CfInlineEdit, keyof CfInlineEditAttributes> & { [K in keyof CfInlineEdit & keyof CfInlineEditAttributes]?: CfInlineEdit[K] } & { [K in keyof CfInlineEdit & keyof CfInlineEditAttributes as `attr:${K}`]?: CfInlineEditAttributes[K] } & { [K in keyof CfInlineEdit & keyof CfInlineEditAttributes as `prop:${K}`]?: CfInlineEdit[K] };
         "cf-inline-message": Omit<CfInlineMessage, keyof CfInlineMessageAttributes> & { [K in keyof CfInlineMessage & keyof CfInlineMessageAttributes]?: CfInlineMessage[K] } & { [K in keyof CfInlineMessage & keyof CfInlineMessageAttributes as `attr:${K}`]?: CfInlineMessageAttributes[K] } & { [K in keyof CfInlineMessage & keyof CfInlineMessageAttributes as `prop:${K}`]?: CfInlineMessage[K] };
         "cf-key-value-list": Omit<CfKeyValueList, keyof CfKeyValueListAttributes> & { [K in keyof CfKeyValueList & keyof CfKeyValueListAttributes]?: CfKeyValueList[K] } & { [K in keyof CfKeyValueList & keyof CfKeyValueListAttributes as `attr:${K}`]?: CfKeyValueListAttributes[K] } & { [K in keyof CfKeyValueList & keyof CfKeyValueListAttributes as `prop:${K}`]?: CfKeyValueList[K] };
@@ -27845,9 +27469,6 @@ declare namespace LocalJSX {
         "cf-splitter": Omit<CfSplitter, keyof CfSplitterAttributes> & { [K in keyof CfSplitter & keyof CfSplitterAttributes]?: CfSplitter[K] } & { [K in keyof CfSplitter & keyof CfSplitterAttributes as `attr:${K}`]?: CfSplitterAttributes[K] } & { [K in keyof CfSplitter & keyof CfSplitterAttributes as `prop:${K}`]?: CfSplitter[K] };
         "cf-stat-block": Omit<CfStatBlock, keyof CfStatBlockAttributes> & { [K in keyof CfStatBlock & keyof CfStatBlockAttributes]?: CfStatBlock[K] } & { [K in keyof CfStatBlock & keyof CfStatBlockAttributes as `attr:${K}`]?: CfStatBlockAttributes[K] } & { [K in keyof CfStatBlock & keyof CfStatBlockAttributes as `prop:${K}`]?: CfStatBlock[K] };
         "cf-status": Omit<CfStatus, keyof CfStatusAttributes> & { [K in keyof CfStatus & keyof CfStatusAttributes]?: CfStatus[K] } & { [K in keyof CfStatus & keyof CfStatusAttributes as `attr:${K}`]?: CfStatusAttributes[K] } & { [K in keyof CfStatus & keyof CfStatusAttributes as `prop:${K}`]?: CfStatus[K] };
-        "cf-status-notice": Omit<CfStatusNotice, keyof CfStatusNoticeAttributes> & { [K in keyof CfStatusNotice & keyof CfStatusNoticeAttributes]?: CfStatusNotice[K] } & { [K in keyof CfStatusNotice & keyof CfStatusNoticeAttributes as `attr:${K}`]?: CfStatusNoticeAttributes[K] } & { [K in keyof CfStatusNotice & keyof CfStatusNoticeAttributes as `prop:${K}`]?: CfStatusNotice[K] };
-        "cf-status-page": Omit<CfStatusPage, keyof CfStatusPageAttributes> & { [K in keyof CfStatusPage & keyof CfStatusPageAttributes]?: CfStatusPage[K] } & { [K in keyof CfStatusPage & keyof CfStatusPageAttributes as `attr:${K}`]?: CfStatusPageAttributes[K] } & { [K in keyof CfStatusPage & keyof CfStatusPageAttributes as `prop:${K}`]?: CfStatusPage[K] };
-        "cf-status-service": Omit<CfStatusService, keyof CfStatusServiceAttributes> & { [K in keyof CfStatusService & keyof CfStatusServiceAttributes]?: CfStatusService[K] } & { [K in keyof CfStatusService & keyof CfStatusServiceAttributes as `attr:${K}`]?: CfStatusServiceAttributes[K] } & { [K in keyof CfStatusService & keyof CfStatusServiceAttributes as `prop:${K}`]?: CfStatusService[K] };
         "cf-status-strip": Omit<CfStatusStrip, keyof CfStatusStripAttributes> & { [K in keyof CfStatusStrip & keyof CfStatusStripAttributes]?: CfStatusStrip[K] } & { [K in keyof CfStatusStrip & keyof CfStatusStripAttributes as `attr:${K}`]?: CfStatusStripAttributes[K] } & { [K in keyof CfStatusStrip & keyof CfStatusStripAttributes as `prop:${K}`]?: CfStatusStrip[K] };
         "cf-stepper": Omit<CfStepper, keyof CfStepperAttributes> & { [K in keyof CfStepper & keyof CfStepperAttributes]?: CfStepper[K] } & { [K in keyof CfStepper & keyof CfStepperAttributes as `attr:${K}`]?: CfStepperAttributes[K] } & { [K in keyof CfStepper & keyof CfStepperAttributes as `prop:${K}`]?: CfStepper[K] };
         "cf-stepper-step": Omit<CfStepperStep, keyof CfStepperStepAttributes> & { [K in keyof CfStepperStep & keyof CfStepperStepAttributes]?: CfStepperStep[K] } & { [K in keyof CfStepperStep & keyof CfStepperStepAttributes as `attr:${K}`]?: CfStepperStepAttributes[K] } & { [K in keyof CfStepperStep & keyof CfStepperStepAttributes as `prop:${K}`]?: CfStepperStep[K] };
@@ -28637,16 +28258,6 @@ declare module "@stencil/core" {
              */
             "cf-in-page-navigation": LocalJSX.IntrinsicElements["cf-in-page-navigation"] & JSXBase.HTMLAttributes<HTMLCfInPageNavigationElement>;
             /**
-             * Incident communication tells users about an incident from first notice to resolution: what is affected, what they
-             * should do now, and when the next update comes. The title, the eyebrow, the stage word, the action text, and the
-             * next update time are attributes. The `stage` attribute is `Investigating`, `Identified`, `Monitoring`, or
-             * `Resolved`, and the element picks the pill tone. The updates are the `updates` property, an array of
-             * `{ stage, at, datetime, text }` with the newest first. The affected services are the `affected` property, an array
-             * of `{ name, status }` where status is `Operational`, `Degraded`, `Outage`, or `Maintenance`. Links, such as the
-             * link to the service status, go between the tags. The banner that every affected page shows is a separate `alert-banner`.
-             */
-            "cf-incident-communication": LocalJSX.IntrinsicElements["cf-incident-communication"] & JSXBase.HTMLAttributes<HTMLCfIncidentCommunicationElement>;
-            /**
              * Inline edit shows one value and lets a user change it where it is shown. The value, the field name, and the row name
              * are attributes. The control that changes the value is the content of the `editor` slot. The element opens and closes
              * the editor, saves on Enter, cancels on Escape, and moves focus. The page applies the rule of the field: it listens
@@ -29272,27 +28883,6 @@ declare module "@stencil/core" {
              * and choose the `tone`. When the word changes while the page is open, a screen reader says the new one.
              */
             "cf-status": LocalJSX.IntrinsicElements["cf-status"] & JSXBase.HTMLAttributes<HTMLCfStatusElement>;
-            /**
-             * One notice of a `cf-status-page`: an active incident or a planned maintenance. It draws nothing itself: the page draws
-             * it in the section that its `kind` names. The `stage` is the word in the status pill, such as `Monitoring`. The `when`
-             * is the start time of an incident, or the time window of a maintenance, and `datetime` is its machine readable form.
-             */
-            "cf-status-notice": LocalJSX.IntrinsicElements["cf-status-notice"] & JSXBase.HTMLAttributes<HTMLCfStatusNoticeElement>;
-            /**
-             * A status page is a public page for a service. It shows the overall status, the active incidents, the planned
-             * maintenance, the status of each service, and a history of the past 90 days. The overall status is computed from the
-             * `cf-status-service` tags: the most severe state of any service wins. The services are `cf-status-service` tags
-             * between the tags, and the incidents and the maintenance are `cf-status-notice` tags. The page sorts the notices
-             * into the two sections. The title is the `h1` of the page unless `heading-level` says otherwise. The sections are one
-             * level below it, and the notices two levels below it. The page does not draw the frame of the portal. Put it in a
-             * `cf-app-shell`.
-             */
-            "cf-status-page": LocalJSX.IntrinsicElements["cf-status-page"] & JSXBase.HTMLAttributes<HTMLCfStatusPageElement>;
-            /**
-             * One service of a `cf-status-page`. It draws nothing itself: the page draws it as a list item with a status pill, and
-             * uses its state to compute the overall status. The state is `Operational`, `Degraded`, `Outage`, or `Maintenance`.
-             */
-            "cf-status-service": LocalJSX.IntrinsicElements["cf-status-service"] & JSXBase.HTMLAttributes<HTMLCfStatusServiceElement>;
             /**
              * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
              * `data` is [{ date: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.

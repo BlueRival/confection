@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (277)
+## Components and layouts (275)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -283,7 +283,6 @@ each spec file.
 | page/search-results-page                     | [elements/components/page/search-results-page.md](elements/components/page/search-results-page.md)                                         |
 | page/section-landing-page                    | [elements/components/page/section-landing-page.md](elements/components/page/section-landing-page.md)                                       |
 | page/sign-in-page                            | [elements/components/page/sign-in-page.md](elements/components/page/sign-in-page.md)                                                       |
-| page/status-page                             | [elements/components/page/status-page.md](elements/components/page/status-page.md)                                                         |
 | screen/app-shell                             | [elements/components/screen/app-shell.md](elements/components/screen/app-shell.md)                                                         |
 | screen/dashboard                             | [elements/components/screen/dashboard.md](elements/components/screen/dashboard.md)                                                         |
 | screen/list-and-detail                       | [elements/components/screen/list-and-detail.md](elements/components/screen/list-and-detail.md)                                             |
@@ -308,7 +307,6 @@ each spec file.
 | slides/two-column-slide                      | [elements/components/slides/two-column-slide.md](elements/components/slides/two-column-slide.md)                                           |
 | status/badge                                 | [elements/components/status/badge.md](elements/components/status/badge.md)                                                                 |
 | status/confidence-indicator                  | [elements/components/status/confidence-indicator.md](elements/components/status/confidence-indicator.md)                                   |
-| status/incident-communication                | [elements/components/status/incident-communication.md](elements/components/status/incident-communication.md)                               |
 | status/status                                | [elements/components/status/status.md](elements/components/status/status.md)                                                               |
 | status/tag                                   | [elements/components/status/tag.md](elements/components/status/tag.md)                                                                     |
 | text-styles/body-text                        | [elements/components/text-styles/body-text.md](elements/components/text-styles/body-text.md)                                               |
