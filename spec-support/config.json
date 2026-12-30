@@ -1,4 +1,3 @@
 {
-  "color": { "seeds": { "from": "keys", "keys": [{ "hex": "#2557D6", "name": "blue" }, { "hex": "#C2255C", "name": "pink" }] }, "blend": "gradient" },
-  "brand": { "officialSite": true }
+  "color": { "seeds": { "from": "keys", "keys": [{ "hex": "#2557D6", "name": "blue" }, { "hex": "#C2255C", "name": "pink" }] }, "blend": "gradient" }
 }

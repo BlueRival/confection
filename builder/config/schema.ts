@@ -3,11 +3,11 @@
 import { z } from 'zod';
 import { color } from './color.ts';
 import { formats } from './formats.ts';
-import { choice, pattern, text } from './kinds.ts';
+import { choice, flag, pattern, text } from './kinds.ts';
 import { section, whenValid } from './structure.ts';
 import { shape, theme } from './theme.ts';
 import { type } from './type.ts';
-import { brand, terms } from './words.ts';
+import { terms } from './words.ts';
 
 const keys = {
   schema: choice([1]).optional(),
@@ -20,16 +20,15 @@ const keys = {
   color: color.prefault({ seeds: { from: 'keys', keys: [{ hex: '#2557D6', name: 'blue' }] } }),
   type: type.prefault({ headings: { category: 'sans-humanist' }, body: { category: 'sans-humanist' }, plain: { category: 'mono' } }),
   shape: shape.prefault({}),
-  brand: brand.prefault({}),
   terms: terms.prefault({}),
   formats: formats.prefault({}),
   // Whether every compiled script comes with a source map, which shows the source of the library in the tools of a browser.
-  sourceMaps: z.boolean().default(true),
+  sourceMaps: flag().default(true),
   // Whether the compiled scripts of the components and of the email module are written as short as they can be. Off, they can be read.
-  minify: z.boolean().default(true),
+  minify: flag().default(true),
   // Whether the names that only the inside of the library uses are replaced by codes. It needs scripts that are minified and have no source map, because
   // a source map holds the source with every name in it.
-  obfuscate: z.boolean().default(false),
+  obfuscate: flag().default(false),
 };
 
 // The keys that a config had once, and what takes their place.
@@ -37,6 +36,7 @@ const removed = {
   signature: 'the colors that the brand states meet the way color.blend says',
   compat: 'it had no effect, so remove it',
   fiscal: 'set formats.fiscalYearStart',
+  brand: 'nothing shows its words now: write the name of the company and any statement in your own footer, and remove it',
   place: 'it set the address entry, which is the example "Address form" made of form fields now, so remove it',
 };
 

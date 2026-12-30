@@ -59,7 +59,6 @@ const IN_SOURCE_NAMES = {
       ],
     },
   },
-  brand: { officialSite: true },
 };
 
 // The four builds share nothing, so they run at the same time. Four builds take about 3 seconds here, more on a small, busy machine, so the
@@ -71,7 +70,6 @@ beforeAll(async () => {
   const publicConfig = {
     minify: false,
     ...JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'fixtures', 'public.json'), 'utf8')),
-    brand: { officialSite: false },
   };
   await Promise.all([
     build('source', parseConfig(IN_SOURCE_NAMES)),
