@@ -2713,116 +2713,6 @@ export namespace Components {
         "value": string;
     }
     /**
-     * A date picker and a time picker in one group, for one moment such as the start of a maintenance window. Both accept
-     * typing, and each has a popup to choose from. The control submits one value, such as `2026-10-30T09:30`, and only when
-     * both the date and the time are there and within the limits.
-     * @fires input - When the user types, or chooses a date or a time.
-     * @fires change - When the user commits a date or a time, by leaving its field or by choosing it.
-     */
-    interface CfDateTimePicker {
-        /**
-          * The label of the date field. Without it, the text `date` of the language of the page: "Date" in English.
-         */
-        "dateLabel"?: string;
-        /**
-          * Blocks the field.
-          * @default false
-         */
-        "disabled": boolean;
-        /**
-          * States the problem and the fix. Makes the field invalid.
-          * @default ''
-         */
-        "error": string;
-        /**
-          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
-         */
-        "getProblem": () => Promise<string>;
-        /**
-          * Hides the label visually. It stays available to screen readers.
-          * @default false
-         */
-        "hideLabel": boolean;
-        /**
-          * Help text under the label.
-          * @default ''
-         */
-        "hint": string;
-        /**
-          * A function that says whether a date cannot be chosen.
-          * @default null
-         */
-        "isDateDisabled": DateDisabled | null;
-        /**
-          * The text of the label.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The latest date and time that can be chosen, such as 2026-12-18T17:00.
-          * @default ''
-         */
-        "max": string;
-        /**
-          * The earliest date and time that can be chosen, such as 2026-10-30T09:00.
-          * @default ''
-         */
-        "min": string;
-        /**
-          * The name the value is sent under with a form.
-          * @default ''
-         */
-        "name": string;
-        /**
-          * Adds "(optional)" to the label.
-          * @default false
-         */
-        "optional": boolean;
-        /**
-          * Marks the field as one that must be answered.
-          * @default false
-         */
-        "required": boolean;
-        /**
-          * Shows what is wrong with the two answers, and gives it as texts. It moves no focus. A `form` asks this before it is sent.
-         */
-        "showProblems": () => Promise<string[]>;
-        /**
-          * The minutes between the times in the list: 15, 30, or 60.
-          * @default 30
-         */
-        "step": number;
-        /**
-          * The label of the time field. Without it, the text `time` of the language of the page: "Time" in English.
-         */
-        "timeLabel"?: string;
-        /**
-          * The time zone that decides which day is today, as an IANA name.
-          * @default ''
-         */
-        "timeZone": string;
-        /**
-          * The date treated as today, as year-month-day. The default is the current date.
-          * @default ''
-         */
-        "today": string;
-        /**
-          * The date and time, as 2026-10-30T09:30 with the time in 24 hours. Empty until both are chosen.
-          * @default ''
-         */
-        "value": string;
-        /**
-          * The short label of the time zone, shown in the time field, such as "UTC".
-          * @default ''
-         */
-        "zone": string;
-        /**
-          * The long name of the time zone, such as "Central European Time".
-          * @default ''
-         */
-        "zoneName": string;
-    }
-    /**
      * A delta indicator shows how a figure changed: a direction mark, the amount, and hidden text that says the direction
      * in words. The direction says where the figure went. The sentiment says whether that is good or bad.
      */
@@ -8544,116 +8434,6 @@ export namespace Components {
         "zoneName": string;
     }
     /**
-     * A start and an end time on one day, in one group, such as opening hours or a room booking. Both fields accept typing,
-     * and each has a list to choose from. The list of end times begins at the start time. The control submits two values,
-     * such as `09:30` and `17:00`.
-     * @fires input - When the user types, or chooses a time.
-     * @fires change - When the user commits a time, by leaving its field or by choosing it.
-     */
-    interface CfTimeRangePicker {
-        /**
-          * Blocks the field.
-          * @default false
-         */
-        "disabled": boolean;
-        /**
-          * The end time, as hh:mm in 24 hours, such as 17:00.
-          * @default ''
-         */
-        "end": string;
-        /**
-          * The label of the end field. Without it, the text `end` of the language of the page: "End" in English.
-         */
-        "endLabel"?: string;
-        /**
-          * The name the end time is sent under with a form. The default is the name followed by "-end".
-          * @default ''
-         */
-        "endName": string;
-        /**
-          * States the problem and the fix. Makes the field invalid.
-          * @default ''
-         */
-        "error": string;
-        /**
-          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
-         */
-        "getProblem": () => Promise<string>;
-        /**
-          * Hides the label visually. It stays available to screen readers.
-          * @default false
-         */
-        "hideLabel": boolean;
-        /**
-          * Help text under the label.
-          * @default ''
-         */
-        "hint": string;
-        /**
-          * The text of the label.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The latest time that can be chosen, as hh:mm in 24 hours.
-          * @default '23:59'
-         */
-        "max": string;
-        /**
-          * The earliest time that can be chosen, as hh:mm in 24 hours.
-          * @default '00:00'
-         */
-        "min": string;
-        /**
-          * The name the value is sent under with a form.
-          * @default ''
-         */
-        "name": string;
-        /**
-          * Adds "(optional)" to the label.
-          * @default false
-         */
-        "optional": boolean;
-        /**
-          * Marks the field as one that must be answered.
-          * @default false
-         */
-        "required": boolean;
-        /**
-          * Shows what is wrong with the two answers, and gives it as texts. It moves no focus. A `form` asks this before it is sent.
-         */
-        "showProblems": () => Promise<string[]>;
-        /**
-          * The start time, as hh:mm in 24 hours, such as 09:30.
-          * @default ''
-         */
-        "start": string;
-        /**
-          * The label of the start field. Without it, the text `start` of the language of the page: "Start" in English.
-         */
-        "startLabel"?: string;
-        /**
-          * The name the start time is sent under with a form. The default is the name followed by "-start".
-          * @default ''
-         */
-        "startName": string;
-        /**
-          * The minutes between the times in the lists: 15, 30, or 60.
-          * @default 30
-         */
-        "step": number;
-        /**
-          * The short label of the time zone, shown in both fields, such as "UTC".
-          * @default ''
-         */
-        "zone": string;
-        /**
-          * The long name of the time zone, such as "Central European Time".
-          * @default ''
-         */
-        "zoneName": string;
-    }
-    /**
      * A timeline shows events in the order they happened, joined by a line. Each event is a `cf-timeline-event` between the
      * tags, with its title as the `heading` attribute, when it happened as the `time` attribute, and its detail as the
      * content. A list of events with plain text detail can also be set with the `events` property. Where there is room, the
@@ -10168,19 +9948,6 @@ declare global {
     var HTMLCfDateRangePickerElement: {
         prototype: HTMLCfDateRangePickerElement;
         new (): HTMLCfDateRangePickerElement;
-    };
-    /**
-     * A date picker and a time picker in one group, for one moment such as the start of a maintenance window. Both accept
-     * typing, and each has a popup to choose from. The control submits one value, such as `2026-10-30T09:30`, and only when
-     * both the date and the time are there and within the limits.
-     * @fires input - When the user types, or chooses a date or a time.
-     * @fires change - When the user commits a date or a time, by leaving its field or by choosing it.
-     */
-    interface HTMLCfDateTimePickerElement extends Components.CfDateTimePicker, HTMLStencilElement {
-    }
-    var HTMLCfDateTimePickerElement: {
-        prototype: HTMLCfDateTimePickerElement;
-        new (): HTMLCfDateTimePickerElement;
     };
     /**
      * A delta indicator shows how a figure changed: a direction mark, the amount, and hidden text that says the direction
@@ -12238,19 +12005,6 @@ declare global {
         new (): HTMLCfTimePickerElement;
     };
     /**
-     * A start and an end time on one day, in one group, such as opening hours or a room booking. Both fields accept typing,
-     * and each has a list to choose from. The list of end times begins at the start time. The control submits two values,
-     * such as `09:30` and `17:00`.
-     * @fires input - When the user types, or chooses a time.
-     * @fires change - When the user commits a time, by leaving its field or by choosing it.
-     */
-    interface HTMLCfTimeRangePickerElement extends Components.CfTimeRangePicker, HTMLStencilElement {
-    }
-    var HTMLCfTimeRangePickerElement: {
-        prototype: HTMLCfTimeRangePickerElement;
-        new (): HTMLCfTimeRangePickerElement;
-    };
-    /**
      * A timeline shows events in the order they happened, joined by a line. Each event is a `cf-timeline-event` between the
      * tags, with its title as the `heading` attribute, when it happened as the `time` attribute, and its detail as the
      * content. A list of events with plain text detail can also be set with the `events` property. Where there is room, the
@@ -12484,7 +12238,6 @@ declare global {
         "cf-data-table": HTMLCfDataTableElement;
         "cf-date-picker": HTMLCfDatePickerElement;
         "cf-date-range-picker": HTMLCfDateRangePickerElement;
-        "cf-date-time-picker": HTMLCfDateTimePickerElement;
         "cf-delta-indicator": HTMLCfDeltaIndicatorElement;
         "cf-details": HTMLCfDetailsElement;
         "cf-diagram-canvas": HTMLCfDiagramCanvasElement;
@@ -12598,7 +12351,6 @@ declare global {
         "cf-text-input": HTMLCfTextInputElement;
         "cf-textarea": HTMLCfTextareaElement;
         "cf-time-picker": HTMLCfTimePickerElement;
-        "cf-time-range-picker": HTMLCfTimeRangePickerElement;
         "cf-timeline": HTMLCfTimelineElement;
         "cf-timeline-event": HTMLCfTimelineEventElement;
         "cf-toast": HTMLCfToastElement;
@@ -15216,112 +14968,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "value"?: string;
-    }
-    /**
-     * A date picker and a time picker in one group, for one moment such as the start of a maintenance window. Both accept
-     * typing, and each has a popup to choose from. The control submits one value, such as `2026-10-30T09:30`, and only when
-     * both the date and the time are there and within the limits.
-     * @fires input - When the user types, or chooses a date or a time.
-     * @fires change - When the user commits a date or a time, by leaving its field or by choosing it.
-     */
-    interface CfDateTimePicker {
-        /**
-          * The label of the date field. Without it, the text `date` of the language of the page: "Date" in English.
-         */
-        "dateLabel"?: string;
-        /**
-          * Blocks the field.
-          * @default false
-         */
-        "disabled"?: boolean;
-        /**
-          * States the problem and the fix. Makes the field invalid.
-          * @default ''
-         */
-        "error"?: string;
-        /**
-          * The `id` of a `<form>` element to associate this element with.
-         */
-        "form"?: string;
-        /**
-          * Hides the label visually. It stays available to screen readers.
-          * @default false
-         */
-        "hideLabel"?: boolean;
-        /**
-          * Help text under the label.
-          * @default ''
-         */
-        "hint"?: string;
-        /**
-          * A function that says whether a date cannot be chosen.
-          * @default null
-         */
-        "isDateDisabled"?: DateDisabled | null;
-        /**
-          * The text of the label.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The latest date and time that can be chosen, such as 2026-12-18T17:00.
-          * @default ''
-         */
-        "max"?: string;
-        /**
-          * The earliest date and time that can be chosen, such as 2026-10-30T09:00.
-          * @default ''
-         */
-        "min"?: string;
-        /**
-          * The name the value is sent under with a form.
-          * @default ''
-         */
-        "name"?: string;
-        /**
-          * Adds "(optional)" to the label.
-          * @default false
-         */
-        "optional"?: boolean;
-        /**
-          * Marks the field as one that must be answered.
-          * @default false
-         */
-        "required"?: boolean;
-        /**
-          * The minutes between the times in the list: 15, 30, or 60.
-          * @default 30
-         */
-        "step"?: number;
-        /**
-          * The label of the time field. Without it, the text `time` of the language of the page: "Time" in English.
-         */
-        "timeLabel"?: string;
-        /**
-          * The time zone that decides which day is today, as an IANA name.
-          * @default ''
-         */
-        "timeZone"?: string;
-        /**
-          * The date treated as today, as year-month-day. The default is the current date.
-          * @default ''
-         */
-        "today"?: string;
-        /**
-          * The date and time, as 2026-10-30T09:30 with the time in 24 hours. Empty until both are chosen.
-          * @default ''
-         */
-        "value"?: string;
-        /**
-          * The short label of the time zone, shown in the time field, such as "UTC".
-          * @default ''
-         */
-        "zone"?: string;
-        /**
-          * The long name of the time zone, such as "Central European Time".
-          * @default ''
-         */
-        "zoneName"?: string;
     }
     /**
      * A delta indicator shows how a figure changed: a direction mark, the amount, and hidden text that says the direction
@@ -21198,112 +20844,6 @@ declare namespace LocalJSX {
         "zoneName"?: string;
     }
     /**
-     * A start and an end time on one day, in one group, such as opening hours or a room booking. Both fields accept typing,
-     * and each has a list to choose from. The list of end times begins at the start time. The control submits two values,
-     * such as `09:30` and `17:00`.
-     * @fires input - When the user types, or chooses a time.
-     * @fires change - When the user commits a time, by leaving its field or by choosing it.
-     */
-    interface CfTimeRangePicker {
-        /**
-          * Blocks the field.
-          * @default false
-         */
-        "disabled"?: boolean;
-        /**
-          * The end time, as hh:mm in 24 hours, such as 17:00.
-          * @default ''
-         */
-        "end"?: string;
-        /**
-          * The label of the end field. Without it, the text `end` of the language of the page: "End" in English.
-         */
-        "endLabel"?: string;
-        /**
-          * The name the end time is sent under with a form. The default is the name followed by "-end".
-          * @default ''
-         */
-        "endName"?: string;
-        /**
-          * States the problem and the fix. Makes the field invalid.
-          * @default ''
-         */
-        "error"?: string;
-        /**
-          * The `id` of a `<form>` element to associate this element with.
-         */
-        "form"?: string;
-        /**
-          * Hides the label visually. It stays available to screen readers.
-          * @default false
-         */
-        "hideLabel"?: boolean;
-        /**
-          * Help text under the label.
-          * @default ''
-         */
-        "hint"?: string;
-        /**
-          * The text of the label.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The latest time that can be chosen, as hh:mm in 24 hours.
-          * @default '23:59'
-         */
-        "max"?: string;
-        /**
-          * The earliest time that can be chosen, as hh:mm in 24 hours.
-          * @default '00:00'
-         */
-        "min"?: string;
-        /**
-          * The name the value is sent under with a form.
-          * @default ''
-         */
-        "name"?: string;
-        /**
-          * Adds "(optional)" to the label.
-          * @default false
-         */
-        "optional"?: boolean;
-        /**
-          * Marks the field as one that must be answered.
-          * @default false
-         */
-        "required"?: boolean;
-        /**
-          * The start time, as hh:mm in 24 hours, such as 09:30.
-          * @default ''
-         */
-        "start"?: string;
-        /**
-          * The label of the start field. Without it, the text `start` of the language of the page: "Start" in English.
-         */
-        "startLabel"?: string;
-        /**
-          * The name the start time is sent under with a form. The default is the name followed by "-start".
-          * @default ''
-         */
-        "startName"?: string;
-        /**
-          * The minutes between the times in the lists: 15, 30, or 60.
-          * @default 30
-         */
-        "step"?: number;
-        /**
-          * The short label of the time zone, shown in both fields, such as "UTC".
-          * @default ''
-         */
-        "zone"?: string;
-        /**
-          * The long name of the time zone, such as "Central European Time".
-          * @default ''
-         */
-        "zoneName"?: string;
-    }
-    /**
      * A timeline shows events in the order they happened, joined by a line. Each event is a `cf-timeline-event` between the
      * tags, with its title as the `heading` attribute, when it happened as the `time` attribute, and its detail as the
      * content. A list of events with plain text detail can also be set with the `events` property. Where there is room, the
@@ -22187,26 +21727,6 @@ declare namespace LocalJSX {
         "timeZone": string;
         "example": string;
         "open": boolean;
-    }
-    interface CfDateTimePickerAttributes {
-        "label": string;
-        "hint": string;
-        "error": string;
-        "name": string;
-        "required": boolean;
-        "disabled": boolean;
-        "optional": boolean;
-        "hideLabel": boolean;
-        "value": string;
-        "min": string;
-        "max": string;
-        "dateLabel": string;
-        "timeLabel": string;
-        "step": number;
-        "zone": string;
-        "zoneName": string;
-        "today": string;
-        "timeZone": string;
     }
     interface CfDeltaIndicatorAttributes {
         "direction": ChangeDirection;
@@ -23284,27 +22804,6 @@ declare namespace LocalJSX {
         "zone": string;
         "zoneName": string;
     }
-    interface CfTimeRangePickerAttributes {
-        "label": string;
-        "hint": string;
-        "error": string;
-        "name": string;
-        "required": boolean;
-        "disabled": boolean;
-        "optional": boolean;
-        "hideLabel": boolean;
-        "start": string;
-        "end": string;
-        "startLabel": string;
-        "endLabel": string;
-        "startName": string;
-        "endName": string;
-        "min": string;
-        "max": string;
-        "step": number;
-        "zone": string;
-        "zoneName": string;
-    }
     interface CfTimelineAttributes {
         "headingLevel": number;
         "orientation": 'vertical' | 'horizontal';
@@ -23424,7 +22923,6 @@ declare namespace LocalJSX {
         "cf-data-table": Omit<CfDataTable, keyof CfDataTableAttributes> & { [K in keyof CfDataTable & keyof CfDataTableAttributes]?: CfDataTable[K] } & { [K in keyof CfDataTable & keyof CfDataTableAttributes as `attr:${K}`]?: CfDataTableAttributes[K] } & { [K in keyof CfDataTable & keyof CfDataTableAttributes as `prop:${K}`]?: CfDataTable[K] };
         "cf-date-picker": Omit<CfDatePicker, keyof CfDatePickerAttributes> & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes]?: CfDatePicker[K] } & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes as `attr:${K}`]?: CfDatePickerAttributes[K] } & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes as `prop:${K}`]?: CfDatePicker[K] };
         "cf-date-range-picker": Omit<CfDateRangePicker, keyof CfDateRangePickerAttributes> & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes]?: CfDateRangePicker[K] } & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes as `attr:${K}`]?: CfDateRangePickerAttributes[K] } & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes as `prop:${K}`]?: CfDateRangePicker[K] };
-        "cf-date-time-picker": Omit<CfDateTimePicker, keyof CfDateTimePickerAttributes> & { [K in keyof CfDateTimePicker & keyof CfDateTimePickerAttributes]?: CfDateTimePicker[K] } & { [K in keyof CfDateTimePicker & keyof CfDateTimePickerAttributes as `attr:${K}`]?: CfDateTimePickerAttributes[K] } & { [K in keyof CfDateTimePicker & keyof CfDateTimePickerAttributes as `prop:${K}`]?: CfDateTimePicker[K] };
         "cf-delta-indicator": Omit<CfDeltaIndicator, keyof CfDeltaIndicatorAttributes> & { [K in keyof CfDeltaIndicator & keyof CfDeltaIndicatorAttributes]?: CfDeltaIndicator[K] } & { [K in keyof CfDeltaIndicator & keyof CfDeltaIndicatorAttributes as `attr:${K}`]?: CfDeltaIndicatorAttributes[K] } & { [K in keyof CfDeltaIndicator & keyof CfDeltaIndicatorAttributes as `prop:${K}`]?: CfDeltaIndicator[K] };
         "cf-details": Omit<CfDetails, keyof CfDetailsAttributes> & { [K in keyof CfDetails & keyof CfDetailsAttributes]?: CfDetails[K] } & { [K in keyof CfDetails & keyof CfDetailsAttributes as `attr:${K}`]?: CfDetailsAttributes[K] } & { [K in keyof CfDetails & keyof CfDetailsAttributes as `prop:${K}`]?: CfDetails[K] };
         "cf-diagram-canvas": Omit<CfDiagramCanvas, keyof CfDiagramCanvasAttributes> & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes]?: CfDiagramCanvas[K] } & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes as `attr:${K}`]?: CfDiagramCanvasAttributes[K] } & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes as `prop:${K}`]?: CfDiagramCanvas[K] };
@@ -23538,7 +23036,6 @@ declare namespace LocalJSX {
         "cf-text-input": Omit<CfTextInput, keyof CfTextInputAttributes> & { [K in keyof CfTextInput & keyof CfTextInputAttributes]?: CfTextInput[K] } & { [K in keyof CfTextInput & keyof CfTextInputAttributes as `attr:${K}`]?: CfTextInputAttributes[K] } & { [K in keyof CfTextInput & keyof CfTextInputAttributes as `prop:${K}`]?: CfTextInput[K] };
         "cf-textarea": Omit<CfTextarea, keyof CfTextareaAttributes> & { [K in keyof CfTextarea & keyof CfTextareaAttributes]?: CfTextarea[K] } & { [K in keyof CfTextarea & keyof CfTextareaAttributes as `attr:${K}`]?: CfTextareaAttributes[K] } & { [K in keyof CfTextarea & keyof CfTextareaAttributes as `prop:${K}`]?: CfTextarea[K] };
         "cf-time-picker": Omit<CfTimePicker, keyof CfTimePickerAttributes> & { [K in keyof CfTimePicker & keyof CfTimePickerAttributes]?: CfTimePicker[K] } & { [K in keyof CfTimePicker & keyof CfTimePickerAttributes as `attr:${K}`]?: CfTimePickerAttributes[K] } & { [K in keyof CfTimePicker & keyof CfTimePickerAttributes as `prop:${K}`]?: CfTimePicker[K] };
-        "cf-time-range-picker": Omit<CfTimeRangePicker, keyof CfTimeRangePickerAttributes> & { [K in keyof CfTimeRangePicker & keyof CfTimeRangePickerAttributes]?: CfTimeRangePicker[K] } & { [K in keyof CfTimeRangePicker & keyof CfTimeRangePickerAttributes as `attr:${K}`]?: CfTimeRangePickerAttributes[K] } & { [K in keyof CfTimeRangePicker & keyof CfTimeRangePickerAttributes as `prop:${K}`]?: CfTimeRangePicker[K] };
         "cf-timeline": Omit<CfTimeline, keyof CfTimelineAttributes> & { [K in keyof CfTimeline & keyof CfTimelineAttributes]?: CfTimeline[K] } & { [K in keyof CfTimeline & keyof CfTimelineAttributes as `attr:${K}`]?: CfTimelineAttributes[K] } & { [K in keyof CfTimeline & keyof CfTimelineAttributes as `prop:${K}`]?: CfTimeline[K] };
         "cf-timeline-event": Omit<CfTimelineEvent, keyof CfTimelineEventAttributes> & { [K in keyof CfTimelineEvent & keyof CfTimelineEventAttributes]?: CfTimelineEvent[K] } & { [K in keyof CfTimelineEvent & keyof CfTimelineEventAttributes as `attr:${K}`]?: CfTimelineEventAttributes[K] } & { [K in keyof CfTimelineEvent & keyof CfTimelineEventAttributes as `prop:${K}`]?: CfTimelineEvent[K] };
         "cf-toast": Omit<CfToast, keyof CfToastAttributes> & { [K in keyof CfToast & keyof CfToastAttributes]?: CfToast[K] } & { [K in keyof CfToast & keyof CfToastAttributes as `attr:${K}`]?: CfToastAttributes[K] } & { [K in keyof CfToast & keyof CfToastAttributes as `prop:${K}`]?: CfToast[K] };
@@ -23891,14 +23388,6 @@ declare module "@stencil/core" {
              * @fires change - When the user commits a start or an end date, by leaving a field or by choosing dates in the calendar.
              */
             "cf-date-range-picker": LocalJSX.IntrinsicElements["cf-date-range-picker"] & JSXBase.HTMLAttributes<HTMLCfDateRangePickerElement>;
-            /**
-             * A date picker and a time picker in one group, for one moment such as the start of a maintenance window. Both accept
-             * typing, and each has a popup to choose from. The control submits one value, such as `2026-10-30T09:30`, and only when
-             * both the date and the time are there and within the limits.
-             * @fires input - When the user types, or chooses a date or a time.
-             * @fires change - When the user commits a date or a time, by leaving its field or by choosing it.
-             */
-            "cf-date-time-picker": LocalJSX.IntrinsicElements["cf-date-time-picker"] & JSXBase.HTMLAttributes<HTMLCfDateTimePickerElement>;
             /**
              * A delta indicator shows how a figure changed: a direction mark, the amount, and hidden text that says the direction
              * in words. The direction says where the figure went. The sentiment says whether that is good or bad.
@@ -24746,14 +24235,6 @@ declare module "@stencil/core" {
              * @fires change - When the user commits a time, by choosing one or by leaving the field.
              */
             "cf-time-picker": LocalJSX.IntrinsicElements["cf-time-picker"] & JSXBase.HTMLAttributes<HTMLCfTimePickerElement>;
-            /**
-             * A start and an end time on one day, in one group, such as opening hours or a room booking. Both fields accept typing,
-             * and each has a list to choose from. The list of end times begins at the start time. The control submits two values,
-             * such as `09:30` and `17:00`.
-             * @fires input - When the user types, or chooses a time.
-             * @fires change - When the user commits a time, by leaving its field or by choosing it.
-             */
-            "cf-time-range-picker": LocalJSX.IntrinsicElements["cf-time-range-picker"] & JSXBase.HTMLAttributes<HTMLCfTimeRangePickerElement>;
             /**
              * A timeline shows events in the order they happened, joined by a line. Each event is a `cf-timeline-event` between the
              * tags, with its title as the `heading` attribute, when it happened as the `time` attribute, and its detail as the

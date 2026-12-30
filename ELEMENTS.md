@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (233)
+## Components and layouts (231)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -196,7 +196,6 @@ each spec file.
 | inputs/combobox                              | [elements/components/inputs/combobox.md](elements/components/inputs/combobox.md)                                                           |
 | inputs/date-picker                           | [elements/components/inputs/date-picker.md](elements/components/inputs/date-picker.md)                                                     |
 | inputs/date-range-picker                     | [elements/components/inputs/date-range-picker.md](elements/components/inputs/date-range-picker.md)                                         |
-| inputs/date-time-picker                      | [elements/components/inputs/date-time-picker.md](elements/components/inputs/date-time-picker.md)                                           |
 | inputs/fieldset                              | [elements/components/inputs/fieldset.md](elements/components/inputs/fieldset.md)                                                           |
 | inputs/file-upload                           | [elements/components/inputs/file-upload.md](elements/components/inputs/file-upload.md)                                                     |
 | inputs/filter-bar                            | [elements/components/inputs/filter-bar.md](elements/components/inputs/filter-bar.md)                                                       |
@@ -217,7 +216,6 @@ each spec file.
 | inputs/text-input                            | [elements/components/inputs/text-input.md](elements/components/inputs/text-input.md)                                                       |
 | inputs/textarea                              | [elements/components/inputs/textarea.md](elements/components/inputs/textarea.md)                                                           |
 | inputs/time-picker                           | [elements/components/inputs/time-picker.md](elements/components/inputs/time-picker.md)                                                     |
-| inputs/time-range-picker                     | [elements/components/inputs/time-range-picker.md](elements/components/inputs/time-range-picker.md)                                         |
 | inputs/transfer-list                         | [elements/components/inputs/transfer-list.md](elements/components/inputs/transfer-list.md)                                                 |
 | layout-primitives/aspect-ratio               | [elements/components/layout-primitives/aspect-ratio.md](elements/components/layout-primitives/aspect-ratio.md)                             |
 | layout-primitives/band                       | [elements/components/layout-primitives/band.md](elements/components/layout-primitives/band.md)                                             |

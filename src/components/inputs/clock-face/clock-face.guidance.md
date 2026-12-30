@@ -8,7 +8,7 @@
 
 - The page needs a field that submits a time: use `time-picker`. The clock alone submits nothing.
 - The user types the time, or needs an exact minute such as 9:37: use `time-picker`. The dial shows every fifth minute.
-- The user needs a start and an end time: use `time-range-picker`.
+- The user needs a start and an end time: use two `time-picker` elements in a `fieldset`, as the example "Start and end time" shows.
 - The user chooses a few open times of one day: use `radio-group`, with one choice for each time.
 
 ## Content rules
@@ -32,6 +32,5 @@
 ## Related items
 
 - `time-picker`: a text field with a list of times.
-- `time-range-picker`: a start and an end time.
-- `date-time-picker`: a date and a time in one answer.
+- `fieldset`: groups two pickers that are one answer, as the examples "Start and end time" and "Date and time" show.
 - `calendar`: the same kind of surface for dates.
