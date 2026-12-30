@@ -28,11 +28,6 @@ bars.data = [{ label: 'May', onPick: () => 'West' }]; // does not compile: a fie
 bars.addEventListener('cf-point-focus', (event) => event.detail.value?.toFixed());
 bars.addEventListener('cf-point-focus', (event) => event.detail.total); // does not compile: the reading of a bar has no total
 
-const drawing = document.createElement('cf-echart');
-drawing.option = { tooltip: { formatter: (point: { name: string }) => point.name }, series: [{ type: 'bar', data: [1, 2] }] };
-const symbolDrawing = document.createElement('cf-echart');
-symbolDrawing.option = { series: Symbol('bar') }; // does not compile: an option holds values and functions
-
 const cards = document.createElement('cf-card-collection');
 cards.cards = [{ title: 'Report', status: { label: 'Done', tone: 'success' }, pages: 12 }];
 const openCards = document.createElement('cf-card-collection');

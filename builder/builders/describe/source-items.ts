@@ -8,7 +8,6 @@ import type { JsonValue } from '../../pipeline/schemas.ts';
 /** The titles that are not the words of the id with a capital first letter. */
 const TITLES: Readonly<Record<string, string>> = {
   'drill-down': 'Drill-down',
-  echart: 'ECharts chart',
   'in-page-navigation': 'In-page navigation',
   'key-value-list': 'Key-value list',
   'one-pager': 'One-pager',

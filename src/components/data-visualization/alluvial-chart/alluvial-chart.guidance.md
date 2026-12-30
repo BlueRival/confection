@@ -59,4 +59,3 @@ from.
 - `funnel-chart`: one amount through the steps of a process.
 - `treemap`: parts of a whole.
 - `chart`: parts of a few wholes.
-- `echart`: a Sankey chart with options of its own.

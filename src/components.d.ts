@@ -36,7 +36,6 @@ import { DateRangePreset } from "./components/inputs/date-range-picker/date-rang
 import { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
 import { PaperMargins, PaperOrientation, PaperSize } from "./components/canvases/document-canvas/document-canvas.types";
 import { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
-import { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
 import { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
 import { Answers, FormRules } from "./shared/form-rules/form-rules.types";
 import { GanttPeriod, GanttPhase, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
@@ -102,7 +101,6 @@ export { DateRangePreset } from "./components/inputs/date-range-picker/date-rang
 export { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
 export { PaperMargins, PaperOrientation, PaperSize } from "./components/canvases/document-canvas/document-canvas.types";
 export { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
-export { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
 export { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
 export { Answers, FormRules } from "./shared/form-rules/form-rules.types";
 export { GanttPeriod, GanttPhase, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
@@ -3001,51 +2999,6 @@ export namespace Components {
           * @default 'secondary'
          */
         "variant": MenuButtonVariant | 'plain';
-    }
-    /**
-     * A chart drawn with Apache ECharts for large zoomable data, flows (Sankey), calendar heatmaps, and graphs. The
-     * engineer sets `option`, the ECharts option object, and never sets color or font. Series take the 8 categorical
-     * chart colors in their fixed order, starting at `color-start`. Colors, fonts, and sizes come from the design tokens
-     * and are applied again, on the same chart, when the page theme changes. A new `option` or `color-start` is drawn on the
-     * same chart too. `table` is `{ columns: string[], rows: (string | number)[][] }` and fills the data table under the chart. To change the data, set a new `table`: the data table is built again only when
-     * `table` or `heading` is a new value, so a table that is edited in place is not drawn again.
-     */
-    interface CfEchart {
-        /**
-          * The categorical color the series start at, from 1 to 8.
-          * @default 1
-         */
-        "colorStart": number;
-        /**
-          * One sentence that says what the chart shows. It is part of the accessible name.
-          * @default ''
-         */
-        "description": string;
-        /**
-          * The heading of the chart. It names the chart and the data table.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "height": Size;
-        /**
-          * Leaves out the heading. It stays in the accessible name.
-          * @default false
-         */
-        "hideHeading": boolean;
-        /**
-          * The chart to draw, as an ECharts option. The element sets the colors and the fonts.
-          * @default null
-         */
-        "option": OptionObject | null;
-        /**
-          * The table of the data under the chart: its columns and its rows.
-          * @default null
-         */
-        "table": EchartTable | null;
     }
     /**
      * Says why a list, a region or a page has nothing to show, and what to do next. The title is `heading`, the text is the content between the tags, and the
@@ -8786,10 +8739,6 @@ export interface CfDropdownMenuCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfDropdownMenuElement;
 }
-export interface CfEchartCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfEchartElement;
-}
 export interface CfEmptyStateCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfEmptyStateElement;
@@ -10283,35 +10232,6 @@ declare global {
     var HTMLCfDropdownMenuElement: {
         prototype: HTMLCfDropdownMenuElement;
         new (): HTMLCfDropdownMenuElement;
-    };
-    interface HTMLCfEchartElementEventMap {
-        "cf-click": HeldKeys;
-        "cf-key-down": KeyDetail;
-        "cf-key-up": KeyDetail;
-        "cf-focus": void;
-        "cf-blur": void;
-    }
-    /**
-     * A chart drawn with Apache ECharts for large zoomable data, flows (Sankey), calendar heatmaps, and graphs. The
-     * engineer sets `option`, the ECharts option object, and never sets color or font. Series take the 8 categorical
-     * chart colors in their fixed order, starting at `color-start`. Colors, fonts, and sizes come from the design tokens
-     * and are applied again, on the same chart, when the page theme changes. A new `option` or `color-start` is drawn on the
-     * same chart too. `table` is `{ columns: string[], rows: (string | number)[][] }` and fills the data table under the chart. To change the data, set a new `table`: the data table is built again only when
-     * `table` or `heading` is a new value, so a table that is edited in place is not drawn again.
-     */
-    interface HTMLCfEchartElement extends Components.CfEchart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfEchartElementEventMap>(type: K, listener: (this: HTMLCfEchartElement, ev: CfEchartCustomEvent<HTMLCfEchartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfEchartElementEventMap>(type: K, listener: (this: HTMLCfEchartElement, ev: CfEchartCustomEvent<HTMLCfEchartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfEchartElement: {
-        prototype: HTMLCfEchartElement;
-        new (): HTMLCfEchartElement;
     };
     interface HTMLCfEmptyStateElementEventMap {
         "cf-clear": void;
@@ -12800,7 +12720,6 @@ declare global {
         "cf-drawer": HTMLCfDrawerElement;
         "cf-drill-down": HTMLCfDrillDownElement;
         "cf-dropdown-menu": HTMLCfDropdownMenuElement;
-        "cf-echart": HTMLCfEchartElement;
         "cf-empty-state": HTMLCfEmptyStateElement;
         "cf-fieldset": HTMLCfFieldsetElement;
         "cf-figure-and-caption": HTMLCfFigureAndCaptionElement;
@@ -16558,71 +16477,6 @@ declare namespace LocalJSX {
           * @default 'secondary'
          */
         "variant"?: MenuButtonVariant | 'plain';
-    }
-    /**
-     * A chart drawn with Apache ECharts for large zoomable data, flows (Sankey), calendar heatmaps, and graphs. The
-     * engineer sets `option`, the ECharts option object, and never sets color or font. Series take the 8 categorical
-     * chart colors in their fixed order, starting at `color-start`. Colors, fonts, and sizes come from the design tokens
-     * and are applied again, on the same chart, when the page theme changes. A new `option` or `color-start` is drawn on the
-     * same chart too. `table` is `{ columns: string[], rows: (string | number)[][] }` and fills the data table under the chart. To change the data, set a new `table`: the data table is built again only when
-     * `table` or `heading` is a new value, so a table that is edited in place is not drawn again.
-     */
-    interface CfEchart {
-        /**
-          * The categorical color the series start at, from 1 to 8.
-          * @default 1
-         */
-        "colorStart"?: number;
-        /**
-          * One sentence that says what the chart shows. It is part of the accessible name.
-          * @default ''
-         */
-        "description"?: string;
-        /**
-          * The heading of the chart. It names the chart and the data table.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "height"?: Size;
-        /**
-          * Leaves out the heading. It stays in the accessible name.
-          * @default false
-         */
-        "hideHeading"?: boolean;
-        /**
-          * After it loses the focus.
-         */
-        "onCf-blur"?: (event: CfEchartCustomEvent<void>) => void;
-        /**
-          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
-         */
-        "onCf-click"?: (event: CfEchartCustomEvent<HeldKeys>) => void;
-        /**
-          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
-         */
-        "onCf-focus"?: (event: CfEchartCustomEvent<void>) => void;
-        /**
-          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
-         */
-        "onCf-key-down"?: (event: CfEchartCustomEvent<KeyDetail>) => void;
-        /**
-          * When a key comes up while it has the focus. `detail.key` is the key.
-         */
-        "onCf-key-up"?: (event: CfEchartCustomEvent<KeyDetail>) => void;
-        /**
-          * The chart to draw, as an ECharts option. The element sets the colors and the fonts.
-          * @default null
-         */
-        "option"?: OptionObject | null;
-        /**
-          * The table of the data under the chart: its columns and its rows.
-          * @default null
-         */
-        "table"?: EchartTable | null;
     }
     /**
      * Says why a list, a region or a page has nothing to show, and what to do next. The title is `heading`, the text is the content between the tags, and the
@@ -24353,13 +24207,6 @@ declare namespace LocalJSX {
         "show": ButtonShow;
         "iconStart": IconName;
     }
-    interface CfEchartAttributes {
-        "heading": string;
-        "description": string;
-        "colorStart": number;
-        "height": Size;
-        "hideHeading": boolean;
-    }
     interface CfEmptyStateAttributes {
         "kind": EmptyKind;
         "heading": string;
@@ -25456,7 +25303,6 @@ declare namespace LocalJSX {
         "cf-drawer": Omit<CfDrawer, keyof CfDrawerAttributes> & { [K in keyof CfDrawer & keyof CfDrawerAttributes]?: CfDrawer[K] } & { [K in keyof CfDrawer & keyof CfDrawerAttributes as `attr:${K}`]?: CfDrawerAttributes[K] } & { [K in keyof CfDrawer & keyof CfDrawerAttributes as `prop:${K}`]?: CfDrawer[K] };
         "cf-drill-down": Omit<CfDrillDown, keyof CfDrillDownAttributes> & { [K in keyof CfDrillDown & keyof CfDrillDownAttributes]?: CfDrillDown[K] } & { [K in keyof CfDrillDown & keyof CfDrillDownAttributes as `attr:${K}`]?: CfDrillDownAttributes[K] } & { [K in keyof CfDrillDown & keyof CfDrillDownAttributes as `prop:${K}`]?: CfDrillDown[K] };
         "cf-dropdown-menu": Omit<CfDropdownMenu, keyof CfDropdownMenuAttributes> & { [K in keyof CfDropdownMenu & keyof CfDropdownMenuAttributes]?: CfDropdownMenu[K] } & { [K in keyof CfDropdownMenu & keyof CfDropdownMenuAttributes as `attr:${K}`]?: CfDropdownMenuAttributes[K] } & { [K in keyof CfDropdownMenu & keyof CfDropdownMenuAttributes as `prop:${K}`]?: CfDropdownMenu[K] };
-        "cf-echart": Omit<CfEchart, keyof CfEchartAttributes> & { [K in keyof CfEchart & keyof CfEchartAttributes]?: CfEchart[K] } & { [K in keyof CfEchart & keyof CfEchartAttributes as `attr:${K}`]?: CfEchartAttributes[K] } & { [K in keyof CfEchart & keyof CfEchartAttributes as `prop:${K}`]?: CfEchart[K] };
         "cf-empty-state": Omit<CfEmptyState, keyof CfEmptyStateAttributes> & { [K in keyof CfEmptyState & keyof CfEmptyStateAttributes]?: CfEmptyState[K] } & { [K in keyof CfEmptyState & keyof CfEmptyStateAttributes as `attr:${K}`]?: CfEmptyStateAttributes[K] } & { [K in keyof CfEmptyState & keyof CfEmptyStateAttributes as `prop:${K}`]?: CfEmptyState[K] };
         "cf-fieldset": Omit<CfFieldset, keyof CfFieldsetAttributes> & { [K in keyof CfFieldset & keyof CfFieldsetAttributes]?: CfFieldset[K] } & { [K in keyof CfFieldset & keyof CfFieldsetAttributes as `attr:${K}`]?: CfFieldsetAttributes[K] } & { [K in keyof CfFieldset & keyof CfFieldsetAttributes as `prop:${K}`]?: CfFieldset[K] };
         "cf-figure-and-caption": Omit<CfFigureAndCaption, keyof CfFigureAndCaptionAttributes> & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes]?: CfFigureAndCaption[K] } & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes as `attr:${K}`]?: CfFigureAndCaptionAttributes[K] } & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes as `prop:${K}`]?: CfFigureAndCaption[K] };
@@ -25930,15 +25776,6 @@ declare module "@stencil/core" {
              * `slot="header"` shows above the items, such as the name and the account of the person who is signed in.
              */
             "cf-dropdown-menu": LocalJSX.IntrinsicElements["cf-dropdown-menu"] & JSXBase.HTMLAttributes<HTMLCfDropdownMenuElement>;
-            /**
-             * A chart drawn with Apache ECharts for large zoomable data, flows (Sankey), calendar heatmaps, and graphs. The
-             * engineer sets `option`, the ECharts option object, and never sets color or font. Series take the 8 categorical
-             * chart colors in their fixed order, starting at `color-start`. Colors, fonts, and sizes come from the design tokens
-             * and are applied again, on the same chart, when the page theme changes. A new `option` or `color-start` is drawn on the
-             * same chart too. `table` is `{ columns: string[], rows: (string | number)[][] }` and fills the data table under the chart. To change the data, set a new `table`: the data table is built again only when
-             * `table` or `heading` is a new value, so a table that is edited in place is not drawn again.
-             */
-            "cf-echart": LocalJSX.IntrinsicElements["cf-echart"] & JSXBase.HTMLAttributes<HTMLCfEchartElement>;
             /**
              * Says why a list, a region or a page has nothing to show, and what to do next. The title is `heading`, the text is the content between the tags, and the
              * buttons go in the `actions` slot.

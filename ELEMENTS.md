@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (218)
+## Components and layouts (217)
 
 | Element                              | Entry                                                                                                                      |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
@@ -138,7 +138,6 @@ each spec file.
 | data-visualization/candlestick-chart | [elements/components/data-visualization/candlestick-chart.md](elements/components/data-visualization/candlestick-chart.md) |
 | data-visualization/chart             | [elements/components/data-visualization/chart.md](elements/components/data-visualization/chart.md)                         |
 | data-visualization/chart-layout      | [elements/components/data-visualization/chart-layout.md](elements/components/data-visualization/chart-layout.md)           |
-| data-visualization/echart            | [elements/components/data-visualization/echart.md](elements/components/data-visualization/echart.md)                       |
 | data-visualization/funnel-chart      | [elements/components/data-visualization/funnel-chart.md](elements/components/data-visualization/funnel-chart.md)           |
 | data-visualization/gantt-chart       | [elements/components/data-visualization/gantt-chart.md](elements/components/data-visualization/gantt-chart.md)             |
 | data-visualization/gauge             | [elements/components/data-visualization/gauge.md](elements/components/data-visualization/gauge.md)                         |

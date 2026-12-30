@@ -11,13 +11,7 @@ const clock = (index) => {
   return [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60].map((part) => String(part).padStart(2, '0')).join(':');
 };
 
-const optionOf = (offset) => ({
-  grid: { top: 16, right: 16, bottom: 28, left: 56 },
-  animation: false,
-  xAxis: { type: 'category', boundaryGap: false, data: stream.map((_, index) => clock(index + offset)) },
-  yAxis: { type: 'value', min: 3600, max: 5000 },
-  series: [{ name: 'Parcels a minute', type: 'line', showSymbol: false, smooth: true, areaStyle: { opacity: 0.15 }, data: [...stream] }],
-});
+const readings = (offset) => stream.map((value, index) => ({ label: clock(index + offset), value }));
 
 const gauge = ({ name, load }) =>
   el('cf-gauge', {
@@ -179,17 +173,19 @@ const network = () =>
 
 function live() {
   let offset = 0;
-  const chart = el('cf-echart', {
-    heading: 'Parcels scanned a minute',
-    hideHeading: true,
-    description: 'All hubs together, new every 2 seconds.',
-    option: optionOf(0),
+  const chart = el('cf-chart', {
+    type: 'line',
+    label: 'Parcels scanned a minute',
+    summary: 'All hubs together, new every 2 seconds.',
+    categoryLabel: 'Time',
+    valueLabel: 'Parcels a minute',
+    data: readings(0),
   });
   const step = () => {
     offset += 1;
     stream.push(4300 + Math.round(Math.sin((offset + POINTS) / 5) * 280 + next() * 140));
     stream.shift();
-    chart.option = optionOf(offset);
+    chart.data = readings(offset);
   };
   const toggle = el('cf-switch', { label: 'Live', checked: true, showState: true });
   const timer = setInterval(() => (chart.isConnected ? toggle.checked && step() : clearInterval(timer)), PACE);
