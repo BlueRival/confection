@@ -34,7 +34,7 @@
 
 ## Related items
 
-- `app-header`: the header that holds it.
+- `band`: the bar of the header that holds it.
 - `filter-bar`: the search field of a table or list.
 - `text-input`, `button`: the field and the submit button follow the same tokens.
 - `empty-state`: with `kind="no-results"`, the page for a query with no results.

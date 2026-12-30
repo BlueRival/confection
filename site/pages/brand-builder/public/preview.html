@@ -15,9 +15,18 @@
     <script type="module" src="preview.js"></script>
   </head>
   <body>
-    <cf-app-header service-name="Sample shop" account-name="Orders" href="#home">
-      <cf-primary-navigation id="navigation" slot="navigation" variant="on-brand"></cf-primary-navigation>
-    </cf-app-header>
+    <header>
+      <hr class="cf-divider cf-divider--brand" aria-hidden="true" />
+      <div class="cf-band cf-band--brand cf-band--tight">
+        <div class="cf-container cf-stack cf-stack--tight">
+          <div class="cf-stack cf-stack--tight">
+            <a class="cf-link cf-link--standalone" href="#home"><strong class="cf-heading cf-heading--title-md">Sample shop</strong></a>
+            <span class="cf-caption-text">Orders</span>
+          </div>
+          <cf-primary-navigation id="navigation" variant="on-brand" collapsible></cf-primary-navigation>
+        </div>
+      </div>
+    </header>
     <main class="cf-stack preview">
       <div class="preview__top">
         <h1 class="cf-page-title">Orders</h1>

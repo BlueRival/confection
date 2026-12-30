@@ -32,7 +32,7 @@
 ## Related items
 
 - `primary-navigation`: the main sections, above the section navigation.
-- `app-header`: sits above the page that holds the side navigation.
+- `app-shell`: holds the side navigation beside the main region, below the header.
 - `tabs`: switches views on one page.
 - `breadcrumb`: shows the path to the current page.
 - `tree-view`: for a hierarchy deeper than 2 levels.

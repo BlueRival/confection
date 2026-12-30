@@ -26,13 +26,22 @@ const HAD_A_FAULT: Readonly<Record<string, string>> = {
   tooltip: 'a bubble open at load kept the place it was given for another font or another width',
 };
 
-/** The samples of the elements that have had a fault. An element on the list that has no sample is an error, so a renamed element is noticed. */
+// Drawn on the same page for another reason than a fault.
+const ALSO_DRAWN: Readonly<Record<string, string>> = {
+  'page-title': 'a heading, so that the page shows the heading font of a brand in every engine',
+};
+
+/**
+ * The samples of the elements that have had a fault, and of the ones that are drawn with them. An element on a list that has no sample is an error,
+ * so a renamed element is noticed.
+ */
 export function samplesWithFaults(samples: readonly SheetSample[]): readonly SheetSample[] {
-  const missing = Object.keys(HAD_A_FAULT).filter((element) => !samples.some((sample) => sample.element === element));
+  const drawn = { ...HAD_A_FAULT, ...ALSO_DRAWN };
+  const missing = Object.keys(drawn).filter((element) => !samples.some((sample) => sample.element === element));
   if (missing.length > 0) {
-    throw new Error(`No samples of ${missing.join(', ')}, which HAD_A_FAULT names`);
+    throw new Error(`No samples of ${missing.join(', ')}, which HAD_A_FAULT and ALSO_DRAWN name`);
   }
-  return samples.filter((sample) => sample.element in HAD_A_FAULT);
+  return samples.filter((sample) => sample.element in drawn);
 }
 
 const faultsSchema = z.array(z.string());

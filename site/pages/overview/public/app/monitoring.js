@@ -1,6 +1,6 @@
 // The live screen: numbers that move, the state of each hub, and the open incident.
 import { TODAY, between, day, hubs, next } from './data.js';
-import { chartCard, cluster, el, grid, pill, stack, stateCard, text } from './dom.js';
+import { chartCard, cluster, el, grid, pill, screenTitle, stack, stateCard, text } from './dom.js';
 
 const PACE = 2000;
 const POINTS = 40;
@@ -199,7 +199,7 @@ function live() {
 }
 
 export const monitoring = () => [
-  el('cf-page-header', { heading: 'Monitoring', lead: 'The hubs, the scanners and the tracking service, as they are now.' }),
+  screenTitle('Monitoring', 'The hubs, the scanners and the tracking service, as they are now.'),
   incident(),
   grid('halves', live(), network()),
   el('h2', { class: 'cf-section-heading' }, 'Hubs'),

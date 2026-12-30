@@ -144,6 +144,15 @@ export function textsBelowContrast(math: ContrastMath): Contrast {
     }
     return backdrop ?? 'a gradient over a gradient';
   };
+  // What gives a text of an element its color and its backdrop. A text given to a component is drawn where the component places it, inside its
+  // slot, so the slot is read. A text that the component gives no place is not drawn.
+  const drawnIn = (one: Element): Element | null => {
+    if (one.shadowRoot === null) {
+      return one;
+    }
+    const placed = [...one.childNodes].find((node) => node instanceof Text && node.data.trim() !== '' && node.assignedSlot !== null);
+    return placed instanceof Text ? placed.assignedSlot : one;
+  };
   // Every element that draws a text of its own, at any depth inside the samples, with the text it draws.
   const texts: [Element, string][] = [];
   const open: ParentNode[] = [...document.querySelectorAll('[data-sheet="sample"]')];
@@ -175,17 +184,23 @@ export function textsBelowContrast(math: ContrastMath): Contrast {
   const measured = new Set<string>();
   for (const [one, text] of texts) {
     const box = one.getBoundingClientRect();
-    if (box.width === 0 || box.height === 0 || !one.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || isSkipped(one)) {
+    if (
+      box.width === 0 ||
+      box.height === 0 ||
+      !one.checkVisibility({ opacityProperty: true, visibilityProperty: true }) ||
+      isSkipped(drawnIn(one) ?? one)
+    ) {
       continue;
     }
-    const style = getComputedStyle(one);
+    const drawn = drawnIn(one) ?? one;
+    const style = getComputedStyle(drawn);
     const ink = colorOf(one instanceof SVGElement ? style.fill : style.color);
     if (ink[3] === 0) {
       continue;
     }
     const size = Number.parseFloat(style.fontSize);
     const need = size >= 24 || (size >= 18.66 && Number.parseFloat(style.fontWeight) >= 700) ? 3 : 4.5;
-    const backdrop = backdropOf(one);
+    const backdrop = backdropOf(drawn);
     const kind = JSON.stringify([ink, need, backdrop]);
     if (measured.has(kind)) {
       continue;

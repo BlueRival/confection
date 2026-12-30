@@ -2,7 +2,6 @@ import { useState } from 'react';
 import type { SubmitEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
-  CfAppHeader,
   CfAppShell,
   CfBarChart,
   CfButton,
@@ -42,9 +41,17 @@ function App() {
   return (
     <>
       <CfAppShell>
-        <CfAppHeader slot="header" serviceName="Cloud costs" accountName="Records team" href="#overview">
-          <CfPrimaryNavigation slot="navigation" variant="on-brand" items={NAVIGATION} />
-        </CfAppHeader>
+        <header slot="header" className="cf-band cf-band--brand cf-band--tight">
+          <div className="cf-container cf-stack cf-stack--tight">
+            <div className="cf-stack cf-stack--tight">
+              <a className="cf-link cf-link--standalone" href="#overview">
+                <strong className="cf-heading cf-heading--title-md">Cloud costs</strong>
+              </a>
+              <span className="cf-caption-text">Records team</span>
+            </div>
+            <CfPrimaryNavigation collapsible variant="on-brand" items={NAVIGATION} />
+          </div>
+        </header>
         <div className="cf-stack">
           <h1 className="cf-page-title">Cloud spending, October 2026</h1>
           <p className="cf-lead-paragraph">A trial app in React. Its components are from a library that one command built from brand.json.</p>

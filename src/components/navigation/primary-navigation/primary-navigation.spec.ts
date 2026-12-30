@@ -1,9 +1,10 @@
+import { Build } from '@stencil/core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { placeBoxes } from '../../../../spec-support/layout.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
-import { allInside, click, inside, leave, point, press, textsOf } from '../../../../spec-support/user.ts';
+import { allInside, click, heard, inside, leave, point, press, textsOf } from '../../../../spec-support/user.ts';
 import './primary-navigation.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './primary-navigation.samples.ts';
@@ -249,6 +250,82 @@ describe('primary-navigation', () => {
 });
 
 // The page of a spec file computes no layout, so the group of the entries that do not fit is empty in the samples. The tests above show it.
+interface FoldingHost extends HTMLElement {
+  open: boolean;
+}
+
+const TOGGLE = '[part="toggle"]';
+const folding = (settings: Record<string, SettingValue> = {}): Promise<FoldingHost> =>
+  mountElement<FoldingHost>('cf-primary-navigation', { items: ITEMS, collapsible: true, ...settings });
+
+describe('a primary navigation that folds behind a menu button', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('has no menu button unless it is collapsible', async () => {
+    expect(allInside(await navigation(), TOGGLE)).toHaveLength(0);
+  });
+
+  // A page that a server drew, read without its script, has no button that works: the list stays in view.
+  it('shows the list and no menu button where no script runs', async () => {
+    Build.isBrowser = false;
+    const host = await folding();
+    Build.isBrowser = true;
+    expect(allInside(host, TOGGLE)).toHaveLength(0);
+    expect(inside(host, 'nav').classList.contains('cf-primary-navigation--collapsible')).toBe(false);
+  });
+
+  it('opens and closes the list from the menu button, tells the page, and tells a screen reader', async () => {
+    const host = await folding();
+    const toggles = heard(host, 'cf-toggle');
+    const button = inside(host, TOGGLE);
+    expect([button.getAttribute('aria-expanded'), button.textContent.trim()]).toEqual(['false', 'Menu']);
+    expect(inside(host, `#${button.getAttribute('aria-controls')}`).localName).toBe('ul');
+    await click(button);
+    expect([host.open, button.getAttribute('aria-expanded'), host.hasAttribute('open')]).toEqual([true, 'true', true]);
+    expect(inside(host, 'nav').classList.contains('cf-primary-navigation--open')).toBe(true);
+    await click(button);
+    expect([host.open, button.getAttribute('aria-expanded')]).toEqual([false, 'false']);
+    expect(toggles).toEqual([{ open: true }, { open: false }]);
+  });
+
+  it('names the menu button with the toggle label', async () => {
+    expect(inside(await folding({ toggleLabel: 'Sections' }), TOGGLE).textContent.trim()).toBe('Sections');
+  });
+
+  it('closes with Escape and returns the focus to the menu button, after an open panel has closed', async () => {
+    panelsAre('static');
+    const host = await folding({ open: true });
+    await click(inside(host, GROUP));
+    await press(inside(host, GROUP), 'Escape');
+    expect([host.open, expanded(host)]).toEqual([true, ['false', 'false']]);
+    const escape = await press(inside(host, 'a'), 'Escape');
+    expect([host.open, escape.defaultPrevented, host.shadowRoot?.activeElement]).toEqual([false, true, inside(host, TOGGLE)]);
+    expect((await press(inside(host, 'a'), 'Escape')).defaultPrevented).toBe(false);
+  });
+
+  it('closes when a link is chosen, and stays open for the button of a group', async () => {
+    panelsAre('static');
+    const host = await folding({ open: true });
+    await click(inside(host, GROUP));
+    expect(host.open).toBe(true);
+    await click(inside(host, 'a'));
+    expect(host.open).toBe(false);
+  });
+
+  it('closes on a press outside and when the focus leaves, and stays open for what is inside', async () => {
+    const host = await folding({ open: true });
+    const toggles = heard(host, 'cf-toggle');
+    await point(inside(host, 'nav'), 'pointerdown');
+    await leave(inside(host, 'a'), inside(host, GROUP));
+    expect(host.open).toBe(true);
+    await point(document.body, 'pointerdown');
+    expect(host.open).toBe(false);
+    await click(inside(host, TOGGLE));
+    await leave(inside(host, 'a'), document.body);
+    expect([host.open, toggles]).toEqual([false, [{ open: false }, { open: true }, { open: false }]]);
+  });
+});
+
 checkContract(import.meta.dirname, samples, {
   parts: ['heading'],
   settings: ['moreLabel'],

@@ -162,6 +162,7 @@ it('has no setting for a single component or part', () => {
   const parts = ['background', 'band', 'canvas', 'container', 'dialog', 'field', 'footer', 'header', 'identifier', 'link', 'surface'];
   const words = settingsOfSchema().flatMap(({ path: setting }) => setting.toLowerCase().split(/[.[\]]+/));
   const named = words.filter((word) => [...components, ...parts].some((part) => word === part || word === `${part}s`) || word.endsWith('action'));
-  expect(components.length).toBeGreaterThan(200);
+  // Proof that the folders were found. The number falls as specific components become examples.
+  expect(components.length).toBeGreaterThan(100);
   expect([...new Set(named)]).toEqual(['headings', 'surface']);
 });

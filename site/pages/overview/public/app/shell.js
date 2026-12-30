@@ -20,15 +20,34 @@ export function say(message, { variant = 'success', actionLabel, onAction } = {}
   document.querySelector('cf-toast-region').append(toast);
 }
 
-const header = (brand, openPalette) =>
+// The name of the app and of the team, as the link to the first screen.
+const identity = (brand) =>
   el(
-    'cf-app-header',
-    { slot: 'header', serviceName: `${brand} Parcel`, accountName: 'Operations', href: '#overview' },
-    el('cf-button', { slot: 'actions', variant: 'secondary', size: 'sm', iconStart: 'search', on: { click: openPalette } }, 'Search'),
+    'div',
+    { class: 'cf-stack cf-stack--tight' },
+    el(
+      'a',
+      { class: 'cf-link cf-link--standalone', href: '#overview' },
+      el('strong', { class: 'cf-heading cf-heading--title-md' }, `${brand} Parcel`),
+    ),
+    el('span', { class: 'cf-caption-text' }, 'Operations'),
+  );
+
+// The bar of the header: a band in the brand color, with the name at one end and the actions at the other.
+const bar = (name, ...actions) =>
+  el(
+    'header',
+    { slot: 'header', class: 'cf-band cf-band--brand cf-band--tight' },
+    el('div', { class: 'cf-container cf-cluster cf-cluster--between' }, name, el('div', { class: 'cf-cluster' }, ...actions)),
+  );
+
+const header = (brand, openPalette) =>
+  bar(
+    identity(brand),
+    el('cf-button', { variant: 'secondary', size: 'sm', iconStart: 'search', on: { click: openPalette } }, 'Search'),
     el(
       'cf-dropdown-menu',
       {
-        slot: 'actions',
         variant: 'plain',
         align: 'end',
         label: 'Account of Dana Ortiz',

@@ -308,6 +308,17 @@ export const loadBrandPage = (browser: Browser, at: PageFolders, scheme: 'light'
     fonts: await readFonts(page),
   }));
 
+// Runs in the page. A list that floats chose to open above or below its control while the page was still growing, and each framework grows the
+// page in its own order. A scroll makes every open list take its place again, so each page is read from its top with the lists where the finished
+// page puts them.
+const settlePopups = async (): Promise<void> => {
+  window.scrollTo(0, 0);
+  window.dispatchEvent(new Event('scroll'));
+  await new Promise((done) => {
+    requestAnimationFrame(() => requestAnimationFrame(done));
+  });
+};
+
 /** Loads the page in a tab of its own and reports what it came to. */
 export function loadPage(browser: Browser, at: PageToLoad): Promise<PageReport> {
   // A part that turns or slides is in a new place in every frame, and so is how far it reaches. The page is read with motion reduced, which
@@ -318,6 +329,7 @@ export function loadPage(browser: Browser, at: PageToLoad): Promise<PageReport> 
     const modals = await showModals(page, at);
     step('reading the rooms and the drawings');
     const samplesThatLeaveTheirRoom = (await hasRooms(page)) ? [] : z.array(z.string()).parse(await page.evaluate(SAMPLES_OUT_OF_ROOM));
+    await page.evaluate(settlePopups);
     const drawings: JsonValue = at.scheme === 'light' ? JSON.parse(await page.evaluate(readDrawings)) : [];
     if (at.watched) {
       await walk(page);

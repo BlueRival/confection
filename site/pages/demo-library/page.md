@@ -4,7 +4,7 @@ confection reads a brand file that sets a company's colors, fonts and corners. I
 
 This page shows that library in nine themes: Harbor, Orchard, Voltage, Gazette, Lagoon, Android, iOS, Material and Nebular. A theme is the look that one brand file gives to every component, from the colors and fonts to the corners and lines.
 
-All nine have the same components and layouts, over 200 of them. Each theme has its own brand file. Every confection library comes with its own catalog.
+All nine have the same components and layouts, over 150 of them. Each theme has its own brand file. Every confection library comes with its own catalog.
 
 Developers can browse by group or search by name. Find a data table, read when to use it and try it with your own data. You can change a sample's settings, data or HTML, see the result as you edit and read the sample code.
 

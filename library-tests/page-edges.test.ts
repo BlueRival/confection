@@ -1,11 +1,15 @@
 // The header, the content and the footer of a page start on one line, at every width. Each of them sets its own side margin, so the test measures them
-// together: in the application shell, and in a page that an application arranges itself with the container.
+// together: in the application shell, with a band and a container in its header and its footer, and in a container beside the shell. The header of the
+// shell stays at the top of the window while the page moves, or moves with the page when the shell says so.
 import type { Browser, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { launch, ENGINE_NAMES } from './engines.ts';
 import { openLibraryPage, readPrefix, registerLibrary } from './open-library.ts';
 
 const prefix = readPrefix();
+const band = (slot: string, id: string): string =>
+  `<div slot="${slot}" class="${prefix}-band ${prefix}-band--brand ${prefix}-band--tight"><div id="${id}" class="${prefix}-container">Service</div></div>`;
+const PARTS = `${band('header', 'top')}<nav slot="nav">Menu</nav><div style="block-size: 2000px">Content</div>${band('footer', 'bottom')}`;
 
 describe.each(ENGINE_NAMES)('a page in %s', (engine) => {
   let browser: Browser;
@@ -13,9 +17,11 @@ describe.each(ENGINE_NAMES)('a page in %s', (engine) => {
 
   beforeAll(async () => {
     browser = await launch(engine);
-    const parts = `<${prefix}-app-header slot="header" service-name="Service"></${prefix}-app-header><nav slot="nav">Menu</nav><div style="block-size: 600px">Content</div><${prefix}-app-footer slot="footer" copyright="Copyright"></${prefix}-app-footer>`;
-    page = await openLibraryPage(browser, `<${prefix}-app-shell>${parts}</${prefix}-app-shell><div class="${prefix}-container">Content</div>`);
-    await registerLibrary(page, [`${prefix}-app-shell`, `${prefix}-app-header`, `${prefix}-app-footer`]);
+    page = await openLibraryPage(
+      browser,
+      `<${prefix}-app-shell>${PARTS}</${prefix}-app-shell><div id="beside" class="${prefix}-container">Content</div>`,
+    );
+    await registerLibrary(page, [`${prefix}-app-shell`]);
   });
 
   afterAll(() => browser.close());
@@ -23,30 +29,47 @@ describe.each(ENGINE_NAMES)('a page in %s', (engine) => {
   // The left edge of what is inside each part: its box and its side padding.
   const readEdges = (): Promise<number[]> =>
     page.evaluate((start) => {
-      const inside = (element: string, part: string): Element | null | undefined =>
-        document.querySelector(`${start}-${element}`)?.shadowRoot?.querySelector(`.${start}-${element}__${part}`);
-      const boxes = [
-        inside('app-header', 'inner'),
-        inside('app-shell', 'body'),
-        inside('app-footer', 'inner'),
-        document.querySelector(`.${start}-container`),
-      ];
+      const body = document.querySelector(`${start}-app-shell`)?.shadowRoot?.querySelector(`.${start}-app-shell__body`);
+      const boxes = [document.getElementById('top'), body, document.getElementById('bottom'), document.getElementById('beside')];
       return boxes.map((box) => (box ? box.getBoundingClientRect().left + Number.parseFloat(getComputedStyle(box).paddingLeft) : -1));
     }, prefix);
 
-  it('starts the menu beside the content, and has the same space above and below the name in a header without navigation', async () => {
+  // Where the top of the header is in the window, after the page has moved down by 300 pixels.
+  const headerTopAfterScroll = (header: string): Promise<number> =>
+    page.evaluate(
+      async ([start, value]) => {
+        const shell = document.querySelector(`${start}-app-shell`);
+        shell?.setAttribute('header', value);
+        await new Promise((done) => requestAnimationFrame(done));
+        window.scrollTo(0, 300);
+        const top = Math.round(document.getElementById('top')?.getBoundingClientRect().top ?? Number.NaN);
+        window.scrollTo(0, 0);
+        return top;
+      },
+      [prefix, header] as const,
+    );
+
+  it('starts the menu beside the content', async () => {
     await page.setViewportSize({ width: 1280, height: 800 });
-    const read = (): Promise<number[]> =>
+    const read = (): Promise<number> =>
       page.evaluate((start) => {
-        const box = (element: string, part: string): DOMRect =>
-          document.querySelector(`${start}-${element}`)?.shadowRoot?.querySelector(`[part="${part}"]`)?.getBoundingClientRect() ?? new DOMRect();
+        const box = (part: string): DOMRect =>
+          document.querySelector(`${start}-app-shell`)?.shadowRoot?.querySelector(`[part="${part}"]`)?.getBoundingClientRect() ?? new DOMRect();
         const nav = document.querySelector(`${start}-app-shell`)?.shadowRoot?.querySelector('[part="nav"]');
         const room = nav ? Number.parseFloat(getComputedStyle(nav).paddingTop) : Number.NaN;
-        const [bar, name] = [box('app-header', 'bar'), box('app-header', 'identity')];
-        return [box('app-shell', 'nav').top + room - box('app-shell', 'main').top, name.top - bar.top - (bar.bottom - name.bottom)].map(Math.round);
+        return Math.round(box('nav').top + room - box('main').top);
       }, prefix);
     // A size is reported to the component after a frame, so the test waits for the result.
-    await expect.poll(read).toEqual([0, 0]);
+    await expect.poll(read).toBe(0);
+  });
+
+  it('keeps the header at the top of the window while the page moves, and lets it move with the page when it is static', async () => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const padding = await page.evaluate(() =>
+      Number.parseFloat(getComputedStyle(document.getElementById('top')?.parentElement ?? document.body).paddingTop),
+    );
+    expect(await headerTopAfterScroll('fixed')).toBe(Math.round(padding));
+    expect(await headerTopAfterScroll('static')).toBe(Math.round(padding) - 300);
   });
 
   it.each([

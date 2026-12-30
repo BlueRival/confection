@@ -47,7 +47,7 @@ const fromSolid = (name: string | symbol): string | symbol =>
 
 /**
  * The settings for SolidJS 2. A setting of the component is named as a property (`prop:rows`), because SolidJS 2 would write it as an attribute, which
- * holds no list and has another name (`service-name`). An event of the library is heard on the element itself, through a ref, and the handler is read
+ * holds no list and has another name (`hide-label`). An event of the library is heard on the element itself, through a ref, and the handler is read
  * when the event comes. Where the tag is not registered, as on a server, the names stay as they are. A setting is read when SolidJS reads it, so it
  * stays reactive.
  */

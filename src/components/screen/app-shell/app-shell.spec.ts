@@ -52,6 +52,16 @@ describe('app shell behavior', () => {
     expect(size()).toBe('50px');
   });
 
+  it('lets the header move with the page when it is static, and keeps it at the top of the window otherwise', async () => {
+    const host = await mountElement('cf-app-shell', {}, '<header slot="header">Top</header>');
+    const isStatic = (): boolean => inside(host, '[part="base"]').classList.contains('cf-app-shell--header-static');
+    const before = isStatic();
+    host.setAttribute('header', 'static');
+    await send(host, new Event('x'));
+    expect([before, isStatic()]).toEqual([false, true]);
+    expect(inside(host, '[part="base"]').style.getPropertyValue('--_header-size')).toBe('0px');
+  });
+
   it('draws the navigation, banner and pane only when they have content, and sets compact density on the host', async () => {
     const bare = await mountElement('cf-app-shell');
     expect([
@@ -80,5 +90,4 @@ checkContract(import.meta.dirname, samples, {
   parts: ['banner'],
   slots: ['banner'],
   settings: ['paneLabel'],
-  classes: ['cf-app-shell__actions', 'cf-app-shell__page-header', 'cf-app-shell__titles'],
 });

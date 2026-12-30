@@ -32,5 +32,5 @@
 
 - `form-layout`: fields in columns, for short fields that belong together.
 - `multi-step-form`: the component this layout holds.
-- `breadcrumb`, `button`, `form`, `form-field`, `app-header`, `app-footer`: the parts.
+- `breadcrumb`, `button`, `form`, `form-field`, `band`: the parts.
 - `callout`: the result on the page after submit.

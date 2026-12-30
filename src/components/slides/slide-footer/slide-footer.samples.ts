@@ -11,6 +11,6 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'Footer on a brand strip',
-    html: '<div class="cf-page-header-block"><div class="cf-page-header-block__bar"><div class="cf-container"><footer class="cf-slide-footer cf-slide-footer--on-brand"><p class="cf-slide-footer__name">Cloud security posture, October 2026</p><p class="cf-slide-footer__number">12</p></footer></div></div></div>',
+    html: '<div class="cf-band cf-band--brand cf-band--tight"><div class="cf-container"><footer class="cf-slide-footer cf-slide-footer--on-brand"><p class="cf-slide-footer__name">Cloud security posture, October 2026</p><p class="cf-slide-footer__number">12</p></footer></div></div>',
   },
 ];

@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (244)
+## Components and layouts (240)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -222,6 +222,7 @@ each spec file.
 | inputs/time-range-picker                     | [elements/components/inputs/time-range-picker.md](elements/components/inputs/time-range-picker.md)                                         |
 | inputs/transfer-list                         | [elements/components/inputs/transfer-list.md](elements/components/inputs/transfer-list.md)                                                 |
 | layout-primitives/aspect-ratio               | [elements/components/layout-primitives/aspect-ratio.md](elements/components/layout-primitives/aspect-ratio.md)                             |
+| layout-primitives/band                       | [elements/components/layout-primitives/band.md](elements/components/layout-primitives/band.md)                                             |
 | layout-primitives/carousel                   | [elements/components/layout-primitives/carousel.md](elements/components/layout-primitives/carousel.md)                                     |
 | layout-primitives/cell-grid                  | [elements/components/layout-primitives/cell-grid.md](elements/components/layout-primitives/cell-grid.md)                                   |
 | layout-primitives/cluster                    | [elements/components/layout-primitives/cluster.md](elements/components/layout-primitives/cluster.md)                                       |
@@ -240,8 +241,6 @@ each spec file.
 | media/image-gallery                          | [elements/components/media/image-gallery.md](elements/components/media/image-gallery.md)                                                   |
 | media/lightbox                               | [elements/components/media/lightbox.md](elements/components/media/lightbox.md)                                                             |
 | media/media-player                           | [elements/components/media/media-player.md](elements/components/media/media-player.md)                                                     |
-| navigation/app-footer                        | [elements/components/navigation/app-footer.md](elements/components/navigation/app-footer.md)                                               |
-| navigation/app-header                        | [elements/components/navigation/app-header.md](elements/components/navigation/app-header.md)                                               |
 | navigation/bottom-navigation                 | [elements/components/navigation/bottom-navigation.md](elements/components/navigation/bottom-navigation.md)                                 |
 | navigation/breadcrumb                        | [elements/components/navigation/breadcrumb.md](elements/components/navigation/breadcrumb.md)                                               |
 | navigation/command-palette                   | [elements/components/navigation/command-palette.md](elements/components/navigation/command-palette.md)                                     |
@@ -265,11 +264,8 @@ each spec file.
 | overlays/tooltip                             | [elements/components/overlays/tooltip.md](elements/components/overlays/tooltip.md)                                                         |
 | page/form-page                               | [elements/components/page/form-page.md](elements/components/page/form-page.md)                                                             |
 | page/multi-step-form                         | [elements/components/page/multi-step-form.md](elements/components/page/multi-step-form.md)                                                 |
-| page/page-footer-block                       | [elements/components/page/page-footer-block.md](elements/components/page/page-footer-block.md)                                             |
-| page/page-header-block                       | [elements/components/page/page-header-block.md](elements/components/page/page-header-block.md)                                             |
 | screen/app-shell                             | [elements/components/screen/app-shell.md](elements/components/screen/app-shell.md)                                                         |
 | screen/list-and-detail                       | [elements/components/screen/list-and-detail.md](elements/components/screen/list-and-detail.md)                                             |
-| screen/page-header                           | [elements/components/screen/page-header.md](elements/components/screen/page-header.md)                                                     |
 | screen/split-panel-screen                    | [elements/components/screen/split-panel-screen.md](elements/components/screen/split-panel-screen.md)                                       |
 | slides/big-number-block                      | [elements/components/slides/big-number-block.md](elements/components/slides/big-number-block.md)                                           |
 | slides/slide-footer                          | [elements/components/slides/slide-footer.md](elements/components/slides/slide-footer.md)                                                   |

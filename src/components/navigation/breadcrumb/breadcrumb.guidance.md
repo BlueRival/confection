@@ -34,4 +34,4 @@
 - `link`: the back link and the trail links are links.
 - `tabs`: peers on one level.
 - `pagination`: moves between pages of results.
-- `page-header-block`: the breadcrumb sits below it, above the page title.
+- `band`: the breadcrumb sits below the band of the header, above the page title.

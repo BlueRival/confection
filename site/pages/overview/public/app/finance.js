@@ -1,6 +1,6 @@
 // The money: revenue, cost, and what a parcel costs on its way.
 import { hubs } from './data.js';
-import { chartCard, el, grid } from './dom.js';
+import { chartCard, el, grid, screenTitle } from './dom.js';
 
 const MONTHS = ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'];
 const monthly = () =>
@@ -84,7 +84,7 @@ const hubScores = () =>
   );
 
 export const finance = () => [
-  el('cf-page-header', { heading: 'Finance', lead: 'October brought $374 million in revenue and $58 million in profit.' }),
+  screenTitle('Finance', 'October brought $374 million in revenue and $58 million in profit.'),
   el(
     'div',
     { class: 'app-grid app-grid--thirds' },

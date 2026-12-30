@@ -7,7 +7,6 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
 import { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
-import { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 import { ChartRow, RowFocus } from "./shared/chart.helpers";
 import { LineSeries } from "./shared/line-chart/line-chart.types";
 import { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
@@ -63,8 +62,6 @@ import { MiniBarInput } from "./components/data-visualization/mini-bars/mini-bar
 import { FormView, StepError } from "./components/page/multi-step-form/multi-step-form.types";
 import { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
 import { CodeCharacters } from "./components/inputs/one-time-code-input/one-time-code-input.helpers";
-import { FooterGroup, FooterMetaLink } from "./components/page/page-footer-block/page-footer-block.types";
-import { HeaderLink } from "./components/page/page-header-block/page-header-block.types";
 import { PasswordRule } from "./components/inputs/password-strength/password-strength.types";
 import { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 import { ProcessListStep } from "./components/content/process-list/process-list.types";
@@ -86,7 +83,6 @@ import { TransferItem } from "./components/inputs/transfer-list/transfer-list.ty
 import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 export { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
 export { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
-export { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 export { ChartRow, RowFocus } from "./shared/chart.helpers";
 export { LineSeries } from "./shared/line-chart/line-chart.types";
 export { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
@@ -142,8 +138,6 @@ export { MiniBarInput } from "./components/data-visualization/mini-bars/mini-bar
 export { FormView, StepError } from "./components/page/multi-step-form/multi-step-form.types";
 export { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
 export { CodeCharacters } from "./components/inputs/one-time-code-input/one-time-code-input.helpers";
-export { FooterGroup, FooterMetaLink } from "./components/page/page-footer-block/page-footer-block.types";
-export { HeaderLink } from "./components/page/page-header-block/page-header-block.types";
 export { PasswordRule } from "./components/inputs/password-strength/password-strength.types";
 export { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 export { ProcessListStep } from "./components/content/process-list/process-list.types";
@@ -298,85 +292,11 @@ export namespace Components {
         "valueLabel"?: string;
     }
     /**
-     * The bottom of an application: the brand band, columns of links, the site identifier with the standard
-     * links, and a copyright line.
-     */
-    interface CfAppFooter {
-        /**
-          * The name of the account.
-          * @default ''
-         */
-        "accountName": string;
-        /**
-          * The copyright line.
-          * @default ''
-         */
-        "copyright": string;
-        /**
-          * Hides the brand band.
-          * @default false
-         */
-        "hideBrandBand": boolean;
-        /**
-          * The standard links in the identifier row, each with an address and a label. Without it, the links to accessibility, privacy, terms and contact, in the language of the page.
-         */
-        "metaLinks"?: FooterLink[];
-        /**
-          * The columns of links, each with a heading.
-          * @default []
-         */
-        "sections": FooterSection[];
-        /**
-          * The look of the footer: default or light.
-          * @default 'default'
-         */
-        "variant": 'default' | 'light';
-    }
-    /**
-     * The top of an application: the brand band, the account and service name, navigation, search, and actions.
-     * Below the wide range the navigation opens from a menu button as a full-width panel under the bar.
-     * @fires cf-toggle - When the navigation panel opens or closes. The detail holds `open`.
-     */
-    interface CfAppHeader {
-        /**
-          * The name of the account.
-          * @default ''
-         */
-        "accountName": string;
-        /**
-          * Hides the brand band along the top edge.
-          * @default false
-         */
-        "hideBrandBand": boolean;
-        /**
-          * The address the link opens.
-         */
-        "href"?: string;
-        /**
-          * The accessible name of the menu. Without it, the text `menu` of the language of the page: "Menu" in English.
-         */
-        "menuLabel"?: string;
-        /**
-          * Whether the navigation panel is open.
-          * @default false
-         */
-        "menuOpen": boolean;
-        /**
-          * The name of the service.
-          * @default ''
-         */
-        "serviceName": string;
-        /**
-          * The look of the header: default or light.
-          * @default 'default'
-         */
-        "variant": 'default' | 'light';
-    }
-    /**
-     * The app shell is the frame of an application screen: the skip link, a banner, the app header, the side
-     * navigation, the main region, a supporting pane, and the footer. Each region is a named slot that holds one tag
-     * (`cf-app-header`, `cf-side-navigation`, `cf-app-footer`, and for the banner the tag of a banner). The content between the tags is the
-     * main region, normally a `cf-page-header` and then the content of the screen. A region with nothing in it is not drawn.
+     * The app shell is the frame of an application screen: the skip link, a banner, the header region, the side
+     * navigation, the main region, a supporting pane, and the footer region. Each region is a named slot. The header and the
+     * footer hold what the application puts there, normally a `header` and a `footer` element with a band and a container. The content
+     * between the tags is the main region, normally the title of the screen and then its content. A region with nothing in it is not drawn.
+     * The header stays at the top of the window while the page moves, unless `header` is `static`.
      * The shell draws the skip link and sends focus to the main region when it is used.
      */
     interface CfAppShell {
@@ -385,6 +305,11 @@ export namespace Components {
           * @default 'default'
          */
         "density": 'default' | 'compact';
+        /**
+          * Whether the header stays at the top of the window while the page moves (`fixed`), or moves with the page (`static`).
+          * @default 'fixed'
+         */
+        "header": 'fixed' | 'static';
         /**
           * The accessible name of the supporting pane. Without it, the text `supportingInformation` of the language of the page: "Supporting information" in English.
          */
@@ -6103,94 +6028,6 @@ export namespace Components {
         "variant": 'default' | 'plain' | 'spaced';
     }
     /**
-     * A page footer block ends a read-only page: columns of links on a subtle surface, the site identifier, and a
-     * legal line. The columns are the `groups` property, an array of `{ heading, links: [{ label, href }] }`, and each
-     * group is a navigation named by its heading. The account name feeds the standard site identifier. A consumer that
-     * needs a different identifier puts one in the `identifier` slot. The legal line is the `legal` attribute, or rich
-     * content in the `legal` slot. It is not drawn when both are empty.
-     */
-    interface CfPageFooterBlock {
-        /**
-          * The account name. It feeds the standard site identifier.
-          * @default ''
-         */
-        "account": string;
-        /**
-          * The columns of links, each with a heading.
-          * @default []
-         */
-        "groups": FooterGroup[];
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel": number;
-        /**
-          * The legal line, as text.
-          * @default ''
-         */
-        "legal": string;
-        /**
-          * The links of the site identifier, in place of the standard ones.
-         */
-        "metaLinks"?: FooterMetaLink[];
-    }
-    /**
-     * The header of a screen: an optional eyebrow, the page title, optional lead text, and the actions of the page. The
-     * eyebrow, title, and lead are attributes. The actions are the content of the `actions` slot. The title is the `h1`
-     * of the page unless `heading-level` says otherwise.
-     */
-    interface CfPageHeader {
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The opening sentence under the title.
-          * @default ''
-         */
-        "lead": string;
-    }
-    /**
-     * A page header block starts a read-only page: the thin brand band, then a bar with the site name, the
-     * account name, and optional navigation links. The names are attributes. The links are the `links` property, an
-     * array of `{ label, href }`, or the `a` elements between the tags. The `current` attribute names the link for the
-     * current page. The navigation is not drawn when there are no links.
-     */
-    interface CfPageHeaderBlock {
-        /**
-          * The account name.
-          * @default ''
-         */
-        "account": string;
-        /**
-          * The label of the link for the current page.
-          * @default ''
-         */
-        "current": string;
-        /**
-          * The links to show, as a list.
-          * @default []
-         */
-        "links": HeaderLink[];
-        /**
-          * The site name.
-          * @default ''
-         */
-        "site": string;
-    }
-    /**
      * Controls that move between pages of a long list. With `href-template` the controls are links. Without it they are
      * buttons, and the component fires `cf-page-change`.
      * @fires cf-page-change - When the user selects a page in button mode. `detail.page` is the new page, starting at 1.
@@ -6511,9 +6348,16 @@ export namespace Components {
      * responds to the width of the nearest container, so inside an app header it follows the header. An entry with
      * `children` is a group: a button that opens a panel of links, below the button in the row and in place in the list.
      * It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices. With `overflow="more"` the entries
-     * that do not fit in the row move into a group of their own at its end.
+     * that do not fit in the row move into a group of their own at its end. With `collapsible` the list below the wide range
+     * waits behind a menu button: Escape, a press outside, focus that leaves, and a chosen link close it again.
+     * @fires cf-toggle - When the list behind the menu button opens or closes. The detail holds `open`.
      */
     interface CfPrimaryNavigation {
+        /**
+          * Whether the list waits behind a menu button below the wide range.
+          * @default false
+         */
+        "collapsible": boolean;
         /**
           * The entries to show, as a list. An entry with `children` is a group that opens a panel of links.
           * @default []
@@ -6528,10 +6372,19 @@ export namespace Components {
          */
         "moreLabel"?: string;
         /**
+          * Whether the list behind the menu button is open.
+          * @default false
+         */
+        "open": boolean;
+        /**
           * What the row does with entries that do not fit: wrap puts them on a new line, more moves them into a group at the end of the row.
           * @default 'wrap'
          */
         "overflow": 'wrap' | 'more';
+        /**
+          * The text of the menu button. Without it, the text `menu` of the language of the page: "Menu" in English.
+         */
+        "toggleLabel"?: string;
         /**
           * The look of the navigation: default or on-brand.
           * @default 'default'
@@ -9472,10 +9325,6 @@ export interface CfAlluvialChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfAlluvialChartElement;
 }
-export interface CfAppHeaderCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfAppHeaderElement;
-}
 export interface CfAreaChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfAreaChartElement;
@@ -9684,6 +9533,10 @@ export interface CfPopoverCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfPopoverElement;
 }
+export interface CfPrimaryNavigationCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfPrimaryNavigationElement;
+}
 export interface CfProportionBarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfProportionBarElement;
@@ -9847,42 +9700,11 @@ declare global {
         new (): HTMLCfAlluvialChartElement;
     };
     /**
-     * The bottom of an application: the brand band, columns of links, the site identifier with the standard
-     * links, and a copyright line.
-     */
-    interface HTMLCfAppFooterElement extends Components.CfAppFooter, HTMLStencilElement {
-    }
-    var HTMLCfAppFooterElement: {
-        prototype: HTMLCfAppFooterElement;
-        new (): HTMLCfAppFooterElement;
-    };
-    interface HTMLCfAppHeaderElementEventMap {
-        "cf-toggle": { open: boolean };
-    }
-    /**
-     * The top of an application: the brand band, the account and service name, navigation, search, and actions.
-     * Below the wide range the navigation opens from a menu button as a full-width panel under the bar.
-     * @fires cf-toggle - When the navigation panel opens or closes. The detail holds `open`.
-     */
-    interface HTMLCfAppHeaderElement extends Components.CfAppHeader, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfAppHeaderElementEventMap>(type: K, listener: (this: HTMLCfAppHeaderElement, ev: CfAppHeaderCustomEvent<HTMLCfAppHeaderElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfAppHeaderElementEventMap>(type: K, listener: (this: HTMLCfAppHeaderElement, ev: CfAppHeaderCustomEvent<HTMLCfAppHeaderElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfAppHeaderElement: {
-        prototype: HTMLCfAppHeaderElement;
-        new (): HTMLCfAppHeaderElement;
-    };
-    /**
-     * The app shell is the frame of an application screen: the skip link, a banner, the app header, the side
-     * navigation, the main region, a supporting pane, and the footer. Each region is a named slot that holds one tag
-     * (`cf-app-header`, `cf-side-navigation`, `cf-app-footer`, and for the banner the tag of a banner). The content between the tags is the
-     * main region, normally a `cf-page-header` and then the content of the screen. A region with nothing in it is not drawn.
+     * The app shell is the frame of an application screen: the skip link, a banner, the header region, the side
+     * navigation, the main region, a supporting pane, and the footer region. Each region is a named slot. The header and the
+     * footer hold what the application puts there, normally a `header` and a `footer` element with a band and a container. The content
+     * between the tags is the main region, normally the title of the screen and then its content. A region with nothing in it is not drawn.
+     * The header stays at the top of the window while the page moves, unless `header` is `static`.
      * The shell draws the skip link and sends focus to the main region when it is used.
      */
     interface HTMLCfAppShellElement extends Components.CfAppShell, HTMLStencilElement {
@@ -11911,42 +11733,6 @@ declare global {
         prototype: HTMLCfOrderedListElement;
         new (): HTMLCfOrderedListElement;
     };
-    /**
-     * A page footer block ends a read-only page: columns of links on a subtle surface, the site identifier, and a
-     * legal line. The columns are the `groups` property, an array of `{ heading, links: [{ label, href }] }`, and each
-     * group is a navigation named by its heading. The account name feeds the standard site identifier. A consumer that
-     * needs a different identifier puts one in the `identifier` slot. The legal line is the `legal` attribute, or rich
-     * content in the `legal` slot. It is not drawn when both are empty.
-     */
-    interface HTMLCfPageFooterBlockElement extends Components.CfPageFooterBlock, HTMLStencilElement {
-    }
-    var HTMLCfPageFooterBlockElement: {
-        prototype: HTMLCfPageFooterBlockElement;
-        new (): HTMLCfPageFooterBlockElement;
-    };
-    /**
-     * The header of a screen: an optional eyebrow, the page title, optional lead text, and the actions of the page. The
-     * eyebrow, title, and lead are attributes. The actions are the content of the `actions` slot. The title is the `h1`
-     * of the page unless `heading-level` says otherwise.
-     */
-    interface HTMLCfPageHeaderElement extends Components.CfPageHeader, HTMLStencilElement {
-    }
-    var HTMLCfPageHeaderElement: {
-        prototype: HTMLCfPageHeaderElement;
-        new (): HTMLCfPageHeaderElement;
-    };
-    /**
-     * A page header block starts a read-only page: the thin brand band, then a bar with the site name, the
-     * account name, and optional navigation links. The names are attributes. The links are the `links` property, an
-     * array of `{ label, href }`, or the `a` elements between the tags. The `current` attribute names the link for the
-     * current page. The navigation is not drawn when there are no links.
-     */
-    interface HTMLCfPageHeaderBlockElement extends Components.CfPageHeaderBlock, HTMLStencilElement {
-    }
-    var HTMLCfPageHeaderBlockElement: {
-        prototype: HTMLCfPageHeaderBlockElement;
-        new (): HTMLCfPageHeaderBlockElement;
-    };
     interface HTMLCfPaginationElementEventMap {
         "cf-page-change": { page: number };
         "cf-page-size-change": {
@@ -12069,14 +11855,27 @@ declare global {
         prototype: HTMLCfPreviousAndNextPagerElement;
         new (): HTMLCfPreviousAndNextPagerElement;
     };
+    interface HTMLCfPrimaryNavigationElementEventMap {
+        "cf-toggle": { open: boolean };
+    }
     /**
      * The main sections of an application. It is a horizontal row at the wide range and a vertical list below it. It
      * responds to the width of the nearest container, so inside an app header it follows the header. An entry with
      * `children` is a group: a button that opens a panel of links, below the button in the row and in place in the list.
      * It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices. With `overflow="more"` the entries
-     * that do not fit in the row move into a group of their own at its end.
+     * that do not fit in the row move into a group of their own at its end. With `collapsible` the list below the wide range
+     * waits behind a menu button: Escape, a press outside, focus that leaves, and a chosen link close it again.
+     * @fires cf-toggle - When the list behind the menu button opens or closes. The detail holds `open`.
      */
     interface HTMLCfPrimaryNavigationElement extends Components.CfPrimaryNavigation, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfPrimaryNavigationElementEventMap>(type: K, listener: (this: HTMLCfPrimaryNavigationElement, ev: CfPrimaryNavigationCustomEvent<HTMLCfPrimaryNavigationElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfPrimaryNavigationElementEventMap>(type: K, listener: (this: HTMLCfPrimaryNavigationElement, ev: CfPrimaryNavigationCustomEvent<HTMLCfPrimaryNavigationElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfPrimaryNavigationElement: {
         prototype: HTMLCfPrimaryNavigationElement;
@@ -13017,8 +12816,6 @@ declare global {
         "cf-accordion-item": HTMLCfAccordionItemElement;
         "cf-alert-banner": HTMLCfAlertBannerElement;
         "cf-alluvial-chart": HTMLCfAlluvialChartElement;
-        "cf-app-footer": HTMLCfAppFooterElement;
-        "cf-app-header": HTMLCfAppHeaderElement;
         "cf-app-shell": HTMLCfAppShellElement;
         "cf-area-chart": HTMLCfAreaChartElement;
         "cf-aspect-ratio": HTMLCfAspectRatioElement;
@@ -13128,9 +12925,6 @@ declare global {
         "cf-onboarding-tour": HTMLCfOnboardingTourElement;
         "cf-one-time-code-input": HTMLCfOneTimeCodeInputElement;
         "cf-ordered-list": HTMLCfOrderedListElement;
-        "cf-page-footer-block": HTMLCfPageFooterBlockElement;
-        "cf-page-header": HTMLCfPageHeaderElement;
-        "cf-page-header-block": HTMLCfPageHeaderBlockElement;
         "cf-pagination": HTMLCfPaginationElement;
         "cf-password-input": HTMLCfPasswordInputElement;
         "cf-password-strength": HTMLCfPasswordStrengthElement;
@@ -13343,89 +13137,11 @@ declare namespace LocalJSX {
         "valueLabel"?: string;
     }
     /**
-     * The bottom of an application: the brand band, columns of links, the site identifier with the standard
-     * links, and a copyright line.
-     */
-    interface CfAppFooter {
-        /**
-          * The name of the account.
-          * @default ''
-         */
-        "accountName"?: string;
-        /**
-          * The copyright line.
-          * @default ''
-         */
-        "copyright"?: string;
-        /**
-          * Hides the brand band.
-          * @default false
-         */
-        "hideBrandBand"?: boolean;
-        /**
-          * The standard links in the identifier row, each with an address and a label. Without it, the links to accessibility, privacy, terms and contact, in the language of the page.
-         */
-        "metaLinks"?: FooterLink[];
-        /**
-          * The columns of links, each with a heading.
-          * @default []
-         */
-        "sections"?: FooterSection[];
-        /**
-          * The look of the footer: default or light.
-          * @default 'default'
-         */
-        "variant"?: 'default' | 'light';
-    }
-    /**
-     * The top of an application: the brand band, the account and service name, navigation, search, and actions.
-     * Below the wide range the navigation opens from a menu button as a full-width panel under the bar.
-     * @fires cf-toggle - When the navigation panel opens or closes. The detail holds `open`.
-     */
-    interface CfAppHeader {
-        /**
-          * The name of the account.
-          * @default ''
-         */
-        "accountName"?: string;
-        /**
-          * Hides the brand band along the top edge.
-          * @default false
-         */
-        "hideBrandBand"?: boolean;
-        /**
-          * The address the link opens.
-         */
-        "href"?: string;
-        /**
-          * The accessible name of the menu. Without it, the text `menu` of the language of the page: "Menu" in English.
-         */
-        "menuLabel"?: string;
-        /**
-          * Whether the navigation panel is open.
-          * @default false
-         */
-        "menuOpen"?: boolean;
-        /**
-          * When the navigation panel opens or closes. The detail holds `open`.
-         */
-        "onCf-toggle"?: (event: CfAppHeaderCustomEvent<{ open: boolean }>) => void;
-        /**
-          * The name of the service.
-          * @default ''
-         */
-        "serviceName"?: string;
-        /**
-          * The look of the header: default or light.
-          * @default 'default'
-         */
-        "variant"?: 'default' | 'light';
-    }
-    /**
-     * The app shell is the frame of an application screen: the skip link, a banner, the app header, the side
-     * navigation, the main region, a supporting pane, and the footer. Each region is a named slot that holds one tag
-     * (`cf-app-header`, `cf-side-navigation`, `cf-app-footer`, and for the banner the tag of a banner). The content between the tags is the
-     * main region, normally a `cf-page-header` and then the content of the screen. A region with nothing in it is not drawn.
+     * The app shell is the frame of an application screen: the skip link, a banner, the header region, the side
+     * navigation, the main region, a supporting pane, and the footer region. Each region is a named slot. The header and the
+     * footer hold what the application puts there, normally a `header` and a `footer` element with a band and a container. The content
+     * between the tags is the main region, normally the title of the screen and then its content. A region with nothing in it is not drawn.
+     * The header stays at the top of the window while the page moves, unless `header` is `static`.
      * The shell draws the skip link and sends focus to the main region when it is used.
      */
     interface CfAppShell {
@@ -13434,6 +13150,11 @@ declare namespace LocalJSX {
           * @default 'default'
          */
         "density"?: 'default' | 'compact';
+        /**
+          * Whether the header stays at the top of the window while the page moves (`fixed`), or moves with the page (`static`).
+          * @default 'fixed'
+         */
+        "header"?: 'fixed' | 'static';
         /**
           * The accessible name of the supporting pane. Without it, the text `supportingInformation` of the language of the page: "Supporting information" in English.
          */
@@ -19282,94 +19003,6 @@ declare namespace LocalJSX {
         "variant"?: 'default' | 'plain' | 'spaced';
     }
     /**
-     * A page footer block ends a read-only page: columns of links on a subtle surface, the site identifier, and a
-     * legal line. The columns are the `groups` property, an array of `{ heading, links: [{ label, href }] }`, and each
-     * group is a navigation named by its heading. The account name feeds the standard site identifier. A consumer that
-     * needs a different identifier puts one in the `identifier` slot. The legal line is the `legal` attribute, or rich
-     * content in the `legal` slot. It is not drawn when both are empty.
-     */
-    interface CfPageFooterBlock {
-        /**
-          * The account name. It feeds the standard site identifier.
-          * @default ''
-         */
-        "account"?: string;
-        /**
-          * The columns of links, each with a heading.
-          * @default []
-         */
-        "groups"?: FooterGroup[];
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel"?: number;
-        /**
-          * The legal line, as text.
-          * @default ''
-         */
-        "legal"?: string;
-        /**
-          * The links of the site identifier, in place of the standard ones.
-         */
-        "metaLinks"?: FooterMetaLink[];
-    }
-    /**
-     * The header of a screen: an optional eyebrow, the page title, optional lead text, and the actions of the page. The
-     * eyebrow, title, and lead are attributes. The actions are the content of the `actions` slot. The title is the `h1`
-     * of the page unless `heading-level` says otherwise.
-     */
-    interface CfPageHeader {
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The opening sentence under the title.
-          * @default ''
-         */
-        "lead"?: string;
-    }
-    /**
-     * A page header block starts a read-only page: the thin brand band, then a bar with the site name, the
-     * account name, and optional navigation links. The names are attributes. The links are the `links` property, an
-     * array of `{ label, href }`, or the `a` elements between the tags. The `current` attribute names the link for the
-     * current page. The navigation is not drawn when there are no links.
-     */
-    interface CfPageHeaderBlock {
-        /**
-          * The account name.
-          * @default ''
-         */
-        "account"?: string;
-        /**
-          * The label of the link for the current page.
-          * @default ''
-         */
-        "current"?: string;
-        /**
-          * The links to show, as a list.
-          * @default []
-         */
-        "links"?: HeaderLink[];
-        /**
-          * The site name.
-          * @default ''
-         */
-        "site"?: string;
-    }
-    /**
      * Controls that move between pages of a long list. With `href-template` the controls are links. Without it they are
      * buttons, and the component fires `cf-page-change`.
      * @fires cf-page-change - When the user selects a page in button mode. `detail.page` is the new page, starting at 1.
@@ -19706,9 +19339,16 @@ declare namespace LocalJSX {
      * responds to the width of the nearest container, so inside an app header it follows the header. An entry with
      * `children` is a group: a button that opens a panel of links, below the button in the row and in place in the list.
      * It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices. With `overflow="more"` the entries
-     * that do not fit in the row move into a group of their own at its end.
+     * that do not fit in the row move into a group of their own at its end. With `collapsible` the list below the wide range
+     * waits behind a menu button: Escape, a press outside, focus that leaves, and a chosen link close it again.
+     * @fires cf-toggle - When the list behind the menu button opens or closes. The detail holds `open`.
      */
     interface CfPrimaryNavigation {
+        /**
+          * Whether the list waits behind a menu button below the wide range.
+          * @default false
+         */
+        "collapsible"?: boolean;
         /**
           * The entries to show, as a list. An entry with `children` is a group that opens a panel of links.
           * @default []
@@ -19723,10 +19363,23 @@ declare namespace LocalJSX {
          */
         "moreLabel"?: string;
         /**
+          * When the list behind the menu button opens or closes. The detail holds `open`.
+         */
+        "onCf-toggle"?: (event: CfPrimaryNavigationCustomEvent<{ open: boolean }>) => void;
+        /**
+          * Whether the list behind the menu button is open.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
           * What the row does with entries that do not fit: wrap puts them on a new line, more moves them into a group at the end of the row.
           * @default 'wrap'
          */
         "overflow"?: 'wrap' | 'more';
+        /**
+          * The text of the menu button. Without it, the text `menu` of the language of the page: "Menu" in English.
+         */
+        "toggleLabel"?: string;
         /**
           * The look of the navigation: default or on-brand.
           * @default 'default'
@@ -22741,23 +22394,9 @@ declare namespace LocalJSX {
         "hideTable": boolean;
         "valueLabel": string;
     }
-    interface CfAppFooterAttributes {
-        "accountName": string;
-        "copyright": string;
-        "variant": 'default' | 'light';
-        "hideBrandBand": boolean;
-    }
-    interface CfAppHeaderAttributes {
-        "serviceName": string;
-        "accountName": string;
-        "href": string;
-        "variant": 'default' | 'light';
-        "hideBrandBand": boolean;
-        "menuLabel": string;
-        "menuOpen": boolean;
-    }
     interface CfAppShellAttributes {
         "density": 'default' | 'compact';
+        "header": 'fixed' | 'static';
         "skipLabel": string;
         "paneLabel": string;
     }
@@ -23801,22 +23440,6 @@ declare namespace LocalJSX {
         "nested": boolean;
         "markers": string;
     }
-    interface CfPageFooterBlockAttributes {
-        "account": string;
-        "legal": string;
-        "headingLevel": number;
-    }
-    interface CfPageHeaderAttributes {
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "lead": string;
-    }
-    interface CfPageHeaderBlockAttributes {
-        "site": string;
-        "account": string;
-        "current": string;
-    }
     interface CfPaginationAttributes {
         "page": number;
         "totalPages": number;
@@ -23887,6 +23510,9 @@ declare namespace LocalJSX {
         "variant": 'default' | 'on-brand';
         "overflow": 'wrap' | 'more';
         "moreLabel": string;
+        "collapsible": boolean;
+        "open": boolean;
+        "toggleLabel": string;
     }
     interface CfProcessListAttributes {
         "compact": boolean;
@@ -24458,8 +24084,6 @@ declare namespace LocalJSX {
         "cf-accordion-item": Omit<CfAccordionItem, keyof CfAccordionItemAttributes> & { [K in keyof CfAccordionItem & keyof CfAccordionItemAttributes]?: CfAccordionItem[K] } & { [K in keyof CfAccordionItem & keyof CfAccordionItemAttributes as `attr:${K}`]?: CfAccordionItemAttributes[K] } & { [K in keyof CfAccordionItem & keyof CfAccordionItemAttributes as `prop:${K}`]?: CfAccordionItem[K] };
         "cf-alert-banner": Omit<CfAlertBanner, keyof CfAlertBannerAttributes> & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes]?: CfAlertBanner[K] } & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes as `attr:${K}`]?: CfAlertBannerAttributes[K] } & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes as `prop:${K}`]?: CfAlertBanner[K] };
         "cf-alluvial-chart": Omit<CfAlluvialChart, keyof CfAlluvialChartAttributes> & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes]?: CfAlluvialChart[K] } & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes as `attr:${K}`]?: CfAlluvialChartAttributes[K] } & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes as `prop:${K}`]?: CfAlluvialChart[K] };
-        "cf-app-footer": Omit<CfAppFooter, keyof CfAppFooterAttributes> & { [K in keyof CfAppFooter & keyof CfAppFooterAttributes]?: CfAppFooter[K] } & { [K in keyof CfAppFooter & keyof CfAppFooterAttributes as `attr:${K}`]?: CfAppFooterAttributes[K] } & { [K in keyof CfAppFooter & keyof CfAppFooterAttributes as `prop:${K}`]?: CfAppFooter[K] };
-        "cf-app-header": Omit<CfAppHeader, keyof CfAppHeaderAttributes> & { [K in keyof CfAppHeader & keyof CfAppHeaderAttributes]?: CfAppHeader[K] } & { [K in keyof CfAppHeader & keyof CfAppHeaderAttributes as `attr:${K}`]?: CfAppHeaderAttributes[K] } & { [K in keyof CfAppHeader & keyof CfAppHeaderAttributes as `prop:${K}`]?: CfAppHeader[K] };
         "cf-app-shell": Omit<CfAppShell, keyof CfAppShellAttributes> & { [K in keyof CfAppShell & keyof CfAppShellAttributes]?: CfAppShell[K] } & { [K in keyof CfAppShell & keyof CfAppShellAttributes as `attr:${K}`]?: CfAppShellAttributes[K] } & { [K in keyof CfAppShell & keyof CfAppShellAttributes as `prop:${K}`]?: CfAppShell[K] };
         "cf-area-chart": Omit<CfAreaChart, keyof CfAreaChartAttributes> & { [K in keyof CfAreaChart & keyof CfAreaChartAttributes]?: CfAreaChart[K] } & { [K in keyof CfAreaChart & keyof CfAreaChartAttributes as `attr:${K}`]?: CfAreaChartAttributes[K] } & { [K in keyof CfAreaChart & keyof CfAreaChartAttributes as `prop:${K}`]?: CfAreaChart[K] };
         "cf-aspect-ratio": Omit<CfAspectRatio, keyof CfAspectRatioAttributes> & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes]?: CfAspectRatio[K] } & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes as `attr:${K}`]?: CfAspectRatioAttributes[K] } & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes as `prop:${K}`]?: CfAspectRatio[K] };
@@ -24569,9 +24193,6 @@ declare namespace LocalJSX {
         "cf-onboarding-tour": Omit<CfOnboardingTour, keyof CfOnboardingTourAttributes> & { [K in keyof CfOnboardingTour & keyof CfOnboardingTourAttributes]?: CfOnboardingTour[K] } & { [K in keyof CfOnboardingTour & keyof CfOnboardingTourAttributes as `attr:${K}`]?: CfOnboardingTourAttributes[K] } & { [K in keyof CfOnboardingTour & keyof CfOnboardingTourAttributes as `prop:${K}`]?: CfOnboardingTour[K] };
         "cf-one-time-code-input": Omit<CfOneTimeCodeInput, keyof CfOneTimeCodeInputAttributes> & { [K in keyof CfOneTimeCodeInput & keyof CfOneTimeCodeInputAttributes]?: CfOneTimeCodeInput[K] } & { [K in keyof CfOneTimeCodeInput & keyof CfOneTimeCodeInputAttributes as `attr:${K}`]?: CfOneTimeCodeInputAttributes[K] } & { [K in keyof CfOneTimeCodeInput & keyof CfOneTimeCodeInputAttributes as `prop:${K}`]?: CfOneTimeCodeInput[K] };
         "cf-ordered-list": Omit<CfOrderedList, keyof CfOrderedListAttributes> & { [K in keyof CfOrderedList & keyof CfOrderedListAttributes]?: CfOrderedList[K] } & { [K in keyof CfOrderedList & keyof CfOrderedListAttributes as `attr:${K}`]?: CfOrderedListAttributes[K] } & { [K in keyof CfOrderedList & keyof CfOrderedListAttributes as `prop:${K}`]?: CfOrderedList[K] };
-        "cf-page-footer-block": Omit<CfPageFooterBlock, keyof CfPageFooterBlockAttributes> & { [K in keyof CfPageFooterBlock & keyof CfPageFooterBlockAttributes]?: CfPageFooterBlock[K] } & { [K in keyof CfPageFooterBlock & keyof CfPageFooterBlockAttributes as `attr:${K}`]?: CfPageFooterBlockAttributes[K] } & { [K in keyof CfPageFooterBlock & keyof CfPageFooterBlockAttributes as `prop:${K}`]?: CfPageFooterBlock[K] };
-        "cf-page-header": Omit<CfPageHeader, keyof CfPageHeaderAttributes> & { [K in keyof CfPageHeader & keyof CfPageHeaderAttributes]?: CfPageHeader[K] } & { [K in keyof CfPageHeader & keyof CfPageHeaderAttributes as `attr:${K}`]?: CfPageHeaderAttributes[K] } & { [K in keyof CfPageHeader & keyof CfPageHeaderAttributes as `prop:${K}`]?: CfPageHeader[K] };
-        "cf-page-header-block": Omit<CfPageHeaderBlock, keyof CfPageHeaderBlockAttributes> & { [K in keyof CfPageHeaderBlock & keyof CfPageHeaderBlockAttributes]?: CfPageHeaderBlock[K] } & { [K in keyof CfPageHeaderBlock & keyof CfPageHeaderBlockAttributes as `attr:${K}`]?: CfPageHeaderBlockAttributes[K] } & { [K in keyof CfPageHeaderBlock & keyof CfPageHeaderBlockAttributes as `prop:${K}`]?: CfPageHeaderBlock[K] };
         "cf-pagination": Omit<CfPagination, keyof CfPaginationAttributes> & { [K in keyof CfPagination & keyof CfPaginationAttributes]?: CfPagination[K] } & { [K in keyof CfPagination & keyof CfPaginationAttributes as `attr:${K}`]?: CfPaginationAttributes[K] } & { [K in keyof CfPagination & keyof CfPaginationAttributes as `prop:${K}`]?: CfPagination[K] };
         "cf-password-input": Omit<CfPasswordInput, keyof CfPasswordInputAttributes> & { [K in keyof CfPasswordInput & keyof CfPasswordInputAttributes]?: CfPasswordInput[K] } & { [K in keyof CfPasswordInput & keyof CfPasswordInputAttributes as `attr:${K}`]?: CfPasswordInputAttributes[K] } & { [K in keyof CfPasswordInput & keyof CfPasswordInputAttributes as `prop:${K}`]?: CfPasswordInput[K] };
         "cf-password-strength": Omit<CfPasswordStrength, keyof CfPasswordStrengthAttributes> & { [K in keyof CfPasswordStrength & keyof CfPasswordStrengthAttributes]?: CfPasswordStrength[K] } & { [K in keyof CfPasswordStrength & keyof CfPasswordStrengthAttributes as `attr:${K}`]?: CfPasswordStrengthAttributes[K] } & { [K in keyof CfPasswordStrength & keyof CfPasswordStrengthAttributes as `prop:${K}`]?: CfPasswordStrength[K] };
@@ -24666,21 +24287,11 @@ declare module "@stencil/core" {
              */
             "cf-alluvial-chart": LocalJSX.IntrinsicElements["cf-alluvial-chart"] & JSXBase.HTMLAttributes<HTMLCfAlluvialChartElement>;
             /**
-             * The bottom of an application: the brand band, columns of links, the site identifier with the standard
-             * links, and a copyright line.
-             */
-            "cf-app-footer": LocalJSX.IntrinsicElements["cf-app-footer"] & JSXBase.HTMLAttributes<HTMLCfAppFooterElement>;
-            /**
-             * The top of an application: the brand band, the account and service name, navigation, search, and actions.
-             * Below the wide range the navigation opens from a menu button as a full-width panel under the bar.
-             * @fires cf-toggle - When the navigation panel opens or closes. The detail holds `open`.
-             */
-            "cf-app-header": LocalJSX.IntrinsicElements["cf-app-header"] & JSXBase.HTMLAttributes<HTMLCfAppHeaderElement>;
-            /**
-             * The app shell is the frame of an application screen: the skip link, a banner, the app header, the side
-             * navigation, the main region, a supporting pane, and the footer. Each region is a named slot that holds one tag
-             * (`cf-app-header`, `cf-side-navigation`, `cf-app-footer`, and for the banner the tag of a banner). The content between the tags is the
-             * main region, normally a `cf-page-header` and then the content of the screen. A region with nothing in it is not drawn.
+             * The app shell is the frame of an application screen: the skip link, a banner, the header region, the side
+             * navigation, the main region, a supporting pane, and the footer region. Each region is a named slot. The header and the
+             * footer hold what the application puts there, normally a `header` and a `footer` element with a band and a container. The content
+             * between the tags is the main region, normally the title of the screen and then its content. A region with nothing in it is not drawn.
+             * The header stays at the top of the window while the page moves, unless `header` is `static`.
              * The shell draws the skip link and sends focus to the main region when it is used.
              */
             "cf-app-shell": LocalJSX.IntrinsicElements["cf-app-shell"] & JSXBase.HTMLAttributes<HTMLCfAppShellElement>;
@@ -25520,27 +25131,6 @@ declare module "@stencil/core" {
              */
             "cf-ordered-list": LocalJSX.IntrinsicElements["cf-ordered-list"] & JSXBase.HTMLAttributes<HTMLCfOrderedListElement>;
             /**
-             * A page footer block ends a read-only page: columns of links on a subtle surface, the site identifier, and a
-             * legal line. The columns are the `groups` property, an array of `{ heading, links: [{ label, href }] }`, and each
-             * group is a navigation named by its heading. The account name feeds the standard site identifier. A consumer that
-             * needs a different identifier puts one in the `identifier` slot. The legal line is the `legal` attribute, or rich
-             * content in the `legal` slot. It is not drawn when both are empty.
-             */
-            "cf-page-footer-block": LocalJSX.IntrinsicElements["cf-page-footer-block"] & JSXBase.HTMLAttributes<HTMLCfPageFooterBlockElement>;
-            /**
-             * The header of a screen: an optional eyebrow, the page title, optional lead text, and the actions of the page. The
-             * eyebrow, title, and lead are attributes. The actions are the content of the `actions` slot. The title is the `h1`
-             * of the page unless `heading-level` says otherwise.
-             */
-            "cf-page-header": LocalJSX.IntrinsicElements["cf-page-header"] & JSXBase.HTMLAttributes<HTMLCfPageHeaderElement>;
-            /**
-             * A page header block starts a read-only page: the thin brand band, then a bar with the site name, the
-             * account name, and optional navigation links. The names are attributes. The links are the `links` property, an
-             * array of `{ label, href }`, or the `a` elements between the tags. The `current` attribute names the link for the
-             * current page. The navigation is not drawn when there are no links.
-             */
-            "cf-page-header-block": LocalJSX.IntrinsicElements["cf-page-header-block"] & JSXBase.HTMLAttributes<HTMLCfPageHeaderBlockElement>;
-            /**
              * Controls that move between pages of a long list. With `href-template` the controls are links. Without it they are
              * buttons, and the component fires `cf-page-change`.
              * @fires cf-page-change - When the user selects a page in button mode. `detail.page` is the new page, starting at 1.
@@ -25589,7 +25179,9 @@ declare module "@stencil/core" {
              * responds to the width of the nearest container, so inside an app header it follows the header. An entry with
              * `children` is a group: a button that opens a panel of links, below the button in the row and in place in the list.
              * It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices. With `overflow="more"` the entries
-             * that do not fit in the row move into a group of their own at its end.
+             * that do not fit in the row move into a group of their own at its end. With `collapsible` the list below the wide range
+             * waits behind a menu button: Escape, a press outside, focus that leaves, and a chosen link close it again.
+             * @fires cf-toggle - When the list behind the menu button opens or closes. The detail holds `open`.
              */
             "cf-primary-navigation": LocalJSX.IntrinsicElements["cf-primary-navigation"] & JSXBase.HTMLAttributes<HTMLCfPrimaryNavigationElement>;
             /**

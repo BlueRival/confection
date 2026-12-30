@@ -3,7 +3,7 @@ import { fn } from '@ember/helper';
 import { renderComponent } from '@ember/renderer';
 import { trackedObject } from '@ember/reactive/collections';
 import {
-  CfAppHeader, CfAppShell, CfBarChart, CfButton, CfCallout, CfCard, CfCheckbox, CfDataTable, CfMetricCard, CfModalDialog, CfPrimaryNavigation, CfSelect, CfTextInput,
+  CfAppShell, CfBarChart, CfButton, CfCallout, CfCard, CfCheckbox, CfDataTable, CfMetricCard, CfModalDialog, CfPrimaryNavigation, CfSelect, CfTextInput,
 } from 'design-system/ember';
 import { defineCallout } from 'design-system';
 import 'design-system/styles.css';
@@ -27,9 +27,15 @@ const remove = () => {
 
 const App = <template>
   <CfAppShell>
-    <CfAppHeader slot="header" @serviceName="Cloud costs" @accountName="Records team" @href="#overview">
-      <CfPrimaryNavigation slot="navigation" @variant="on-brand" @items={{NAVIGATION}} />
-    </CfAppHeader>
+    <header slot="header" class="cf-band cf-band--brand cf-band--tight">
+      <div class="cf-container cf-stack cf-stack--tight">
+        <div class="cf-stack cf-stack--tight">
+          <a class="cf-link cf-link--standalone" href="#overview"><strong class="cf-heading cf-heading--title-md">Cloud costs</strong></a>
+          <span class="cf-caption-text">Records team</span>
+        </div>
+        <CfPrimaryNavigation @collapsible={{true}} @variant="on-brand" @items={{NAVIGATION}} />
+      </div>
+    </header>
     <div class="cf-stack">
       <h1 class="cf-page-title">Cloud spending, October 2026</h1>
       <p class="cf-lead-paragraph">A trial app in Ember. Its components are from a library that one command built from brand.json.</p>

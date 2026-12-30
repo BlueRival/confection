@@ -39,7 +39,7 @@ describe('the settings of a component in SolidJS 1', () => {
 });
 
 // SolidJS 2 writes each setting of a spread as an attribute and hears only events whose names have no hyphen. A list cannot be an attribute, and an
-// attribute `serviceName` is not the attribute `service-name` of the component.
+// attribute `hideLabel` is not the attribute `hide-label` of the component.
 describe('the settings of a component in SolidJS 2', () => {
   class Table extends HTMLElement {}
   Object.defineProperty(Table.prototype, 'rows', { configurable: true, writable: true, value: [] });

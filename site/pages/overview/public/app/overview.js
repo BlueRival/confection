@@ -1,6 +1,6 @@
 // The first screen: how the day is going.
 import { count, hubs, onTimeShare, total, volume } from './data.js';
-import { chartCard, el, grid } from './dom.js';
+import { chartCard, el, grid, screenTitle } from './dom.js';
 
 const keyFigures = () =>
   el('cf-metric-strip', {
@@ -88,7 +88,7 @@ const hubLoad = () =>
   );
 
 export const overview = () => [
-  el('cf-page-header', { heading: 'Good morning, Dana', lead: 'Snow slows the Denver hub, and Chicago is busy. The other hubs run to plan.' }),
+  screenTitle('Good morning, Dana', 'Snow slows the Denver hub, and Chicago is busy. The other hubs run to plan.'),
   el(
     'cf-alert-banner',
     { variant: 'warning', heading: 'Denver is close to its limit', dismissible: true },
