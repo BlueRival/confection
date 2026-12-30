@@ -6,21 +6,23 @@
 
 ### Get the maps
 
-1. Copy the files of the places you show from https://github.com/BlueRival/confection-geography into your own project. Your application must not load them from GitHub.
-2. Load them in your page, and give them to the component in `maps`, each under its id: `world`, or the code of the country in capitals.
+1. Copy the files in `data` of https://github.com/BlueRival/confection-geography into a folder of your own site. Your application must not load them from GitHub.
+2. Name that folder in `folder`. The map starts with the world, and loads the map of a country when a person opens it.
 3. Give the values in `data`, one list for all maps: `{ id: 'US', value: 9800 }` for a country, `{ id: 'US-CA', value: 900 }` for a region. The ids are those in the map files.
 
-```js
-const load = async (file) => (await fetch(`/maps/${file}.json`)).json();
-map.maps = { world: await load('world') };
-map.data = [{ id: 'US', value: 9800 }];
-
-// Load the map of a country when a person chooses it.
-map.addEventListener('cf-open', async ({ detail }) => {
-  map.maps = { ...map.maps, [detail.id]: await load(detail.id.toLowerCase()) };
-  map.place = detail.id;
-});
+```html
+<cf-region-map label="Orders by country, 2026" folder="/maps"></cf-region-map>
 ```
+
+```js
+document.querySelector('cf-region-map').data = [{ id: 'US', value: 9800 }];
+```
+
+A country opens into its own first level: the states of Brazil, the provinces of Canada, the counties of Kenya. 36 small territories, such as Aruba and Monaco, have
+no parts in the source of the maps, and open as one region. In about a quarter of the countries the regions may be out of date: the `note` in the file says so.
+
+For a level below that, such as the counties of a state, load the map yourself and add it to `maps` under the id of the region. The event `cf-open` says which region
+a person chose.
 
 Parts of a country that lie far from the rest, such as Alaska and Hawaii, stand in frames under the map. The `insets` of a map file name them.
 
@@ -46,7 +48,7 @@ Parts of a country that lie far from the rest, such as Alaska and Hawaii, stand 
 - 1.4.11 Non-text contrast: the active region has an outline in the color of the text.
 - 2.1.1 Keyboard: the arrow keys read each region by name, Enter opens it, and the button leads back.
 - 2.4.3 Focus order: after the way back, the focus is on the map.
-- 4.1.3 Status messages: the name of the map that shows is a status, so a change of map is announced.
+- 4.1.3 Status messages: the name of the map that shows is a status, so a change of map is announced. So is a map that is loading, or that did not load.
 
 ## Related items
 

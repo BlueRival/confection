@@ -11,6 +11,18 @@ export const stories = (existing: readonly string[] = []): readonly string[] => 
   ),
 ];
 
+/** A folder of files that Storybook serves, and the address it serves them under. */
+export interface ServedFolder {
+  readonly from: string;
+  readonly to: string;
+}
+
+/** The files that Storybook serves: those of the application, then the small maps that the samples of the map load. */
+export const staticDirs = (existing: readonly (string | ServedFolder)[] = []): readonly (string | ServedFolder)[] => [
+  ...existing,
+  { from: path.join(import.meta.dirname, 'sample-maps'), to: '/sample-maps' },
+];
+
 // The icon that Storybook shows when an application has none of its own.
 const USUAL_ICON = '/storybook/assets/browser/favicon.svg';
 

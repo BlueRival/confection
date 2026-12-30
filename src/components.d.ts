@@ -6455,8 +6455,8 @@ export namespace Components {
     }
     /**
      * A map with true outlines, colored by value: the world by country, a country by state or province with its largest cities, or any other place that the page has a map of, such as a state by county. A click on a region opens the
-     * map of that region, and a button leads back. The page loads the maps and gives them to the component in `maps`. Map files for every country are at
-     * https://github.com/BlueRival/confection-geography: copy those you need into your own project.
+     * map of that region, and a button leads back. Map files of the world and of every country are at https://github.com/BlueRival/confection-geography: copy them
+     * into a folder of your own site and name that folder in `folder`. The component loads the map of a country when a person opens it.
      */
     interface CfRegionMap {
         /**
@@ -6474,6 +6474,10 @@ export namespace Components {
           * @default []
          */
         "data": ChartRow[];
+        /**
+          * The address of the folder with the map files, such as `/maps`: `world.json`, and one file for each country, such as `us.json`. Each file loads when its map first shows, so every country opens and the page loads only what a person looks at.
+         */
+        "folder"?: string;
         /**
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
@@ -6505,7 +6509,7 @@ export namespace Components {
          */
         "label": string;
         /**
-          * The maps by id: `world`, and the code of each country, such as `US`. Each one is the content of a map file.
+          * Maps that the page loads itself, by id, such as the counties of a state under `US-AZ`. Each one is the content of a map file. A map here goes before the file in `folder`.
           * @default {}
          */
         "maps": Readonly<Record<string, MapFile>>;
@@ -11861,8 +11865,8 @@ declare global {
     }
     /**
      * A map with true outlines, colored by value: the world by country, a country by state or province with its largest cities, or any other place that the page has a map of, such as a state by county. A click on a region opens the
-     * map of that region, and a button leads back. The page loads the maps and gives them to the component in `maps`. Map files for every country are at
-     * https://github.com/BlueRival/confection-geography: copy those you need into your own project.
+     * map of that region, and a button leads back. Map files of the world and of every country are at https://github.com/BlueRival/confection-geography: copy them
+     * into a folder of your own site and name that folder in `folder`. The component loads the map of a country when a person opens it.
      */
     interface HTMLCfRegionMapElement extends Components.CfRegionMap, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfRegionMapElementEventMap>(type: K, listener: (this: HTMLCfRegionMapElement, ev: CfRegionMapCustomEvent<HTMLCfRegionMapElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -20993,8 +20997,8 @@ declare namespace LocalJSX {
     }
     /**
      * A map with true outlines, colored by value: the world by country, a country by state or province with its largest cities, or any other place that the page has a map of, such as a state by county. A click on a region opens the
-     * map of that region, and a button leads back. The page loads the maps and gives them to the component in `maps`. Map files for every country are at
-     * https://github.com/BlueRival/confection-geography: copy those you need into your own project.
+     * map of that region, and a button leads back. Map files of the world and of every country are at https://github.com/BlueRival/confection-geography: copy them
+     * into a folder of your own site and name that folder in `folder`. The component loads the map of a country when a person opens it.
      */
     interface CfRegionMap {
         /**
@@ -21012,6 +21016,10 @@ declare namespace LocalJSX {
           * @default []
          */
         "data"?: ChartRow[];
+        /**
+          * The address of the folder with the map files, such as `/maps`: `world.json`, and one file for each country, such as `us.json`. Each file loads when its map first shows, so every country opens and the page loads only what a person looks at.
+         */
+        "folder"?: string;
         /**
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
@@ -21043,7 +21051,7 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
-          * The maps by id: `world`, and the code of each country, such as `US`. Each one is the content of a map file.
+          * Maps that the page loads itself, by id, such as the counties of a state under `US-AZ`. Each one is the content of a map file. A map here goes before the file in `folder`.
           * @default {}
          */
         "maps"?: Readonly<Record<string, MapFile>>;
@@ -21068,7 +21076,7 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfRegionMapCustomEvent<KeyDetail>) => void;
         /**
-          * When a person chooses a region, by a click or the Enter key. An application can load the map of that region then. detail: { id, name }.
+          * When a person chooses a region, by a click or the Enter key. An application can load a map that is not in `folder` then. detail: { id, name }.
          */
         "onCf-open"?: (event: CfRegionMapCustomEvent<OpenedRegion>) => void;
         /**
@@ -25062,6 +25070,7 @@ declare namespace LocalJSX {
         "hideTooltip": boolean;
         "hideLegend": boolean;
         "hideAxes": boolean;
+        "folder": string;
         "place": string;
         "cities": number;
         "valueLabel": string;
@@ -26449,8 +26458,8 @@ declare module "@stencil/core" {
             "cf-rating-input": LocalJSX.IntrinsicElements["cf-rating-input"] & JSXBase.HTMLAttributes<HTMLCfRatingInputElement>;
             /**
              * A map with true outlines, colored by value: the world by country, a country by state or province with its largest cities, or any other place that the page has a map of, such as a state by county. A click on a region opens the
-             * map of that region, and a button leads back. The page loads the maps and gives them to the component in `maps`. Map files for every country are at
-             * https://github.com/BlueRival/confection-geography: copy those you need into your own project.
+             * map of that region, and a button leads back. Map files of the world and of every country are at https://github.com/BlueRival/confection-geography: copy them
+             * into a folder of your own site and name that folder in `folder`. The component loads the map of a country when a person opens it.
              */
             "cf-region-map": LocalJSX.IntrinsicElements["cf-region-map"] & JSXBase.HTMLAttributes<HTMLCfRegionMapElement>;
             /**

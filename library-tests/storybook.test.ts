@@ -152,6 +152,16 @@ describe('the browser of the library', () => {
     await page.close();
   });
 
+  it('serves the maps of the samples, so a country of the world map opens', async () => {
+    const { page, faults } = await open('components-data-visualization-region-map--sample-1');
+    const map = page.locator('cf-region-map');
+    await map.evaluate((element) => Reflect.set(element, 'place', 'FR'));
+    await map.locator('.cf-region-map__name', { hasText: 'France' }).waitFor();
+    expect(await map.locator('[part="region"]').count()).toBeGreaterThan(10);
+    expect(faults).toEqual([]);
+    await page.close();
+  });
+
   it('has a page of the events, whose sample shows what the page around it hears, and whose names lead to the components', async () => {
     const { page, faults } = await open('events--events');
     await page.getByLabel('Name', { exact: true }).fill('Dana');

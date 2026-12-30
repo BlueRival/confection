@@ -1,13 +1,14 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { checkReading } from '../../../../spec-support/chart-reading.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
 import type { SampleValue } from '../../../../spec-support/sample.ts';
-import { allInside, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
+import { allInside, click, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
 import './region-map.tsx';
 import { drawMap, largestCities } from './region-map.drawing.ts';
+import { loadMap } from './region-map.folder.ts';
 import { samples } from './region-map.samples.ts';
 import type { MapFeature, MapFile, Place } from './region-map.types.ts';
 
@@ -160,6 +161,9 @@ function areaOf(path: string): number {
   return Math.abs(points.reduce((sum, [x, y], i) => sum + x * (points[i + 1]?.[1] ?? y) - (points[i + 1]?.[0] ?? x) * y, 0) / 2);
 }
 
+const hint = (host: HTMLElement): string => textsOf(host, '.cf-region-map__hint').join('');
+const open = (host: HTMLElement, at: number): Promise<Event> => click(allInside(host, '[part~="region"]')[at] ?? host);
+
 describe('region-map', () => {
   it('opens the map of a region with Enter, tells the page, and leads back with the focus on the map', async () => {
     const host = await mountElement('cf-region-map', SETTINGS);
@@ -168,7 +172,7 @@ describe('region-map', () => {
     await press(plot, 'ArrowRight');
     expect(live(host)).toBe('Alpha: 10');
     await press(plot, 'Enter');
-    expect([names(host), textsOf(host, '[role="status"]'), opened]).toEqual([['North', 'South'], ['Alpha'], [{ id: 'A', name: 'Alpha' }]]);
+    expect([names(host), textsOf(host, '.cf-region-map__name'), opened]).toEqual([['North', 'South'], ['Alpha'], [{ id: 'A', name: 'Alpha' }]]);
     const back = inside(host, '[part="back"]');
     expect(back.textContent).toBe('Back to World');
     back.click();
@@ -186,11 +190,11 @@ describe('region-map', () => {
   });
 
   it('says that a region can be chosen only when a map of one is there', async () => {
-    const hint = 'Choose a region to open its map.';
+    const invitation = 'Choose a region to open its map.';
     const host = await mountElement('cf-region-map', SETTINGS);
-    expect(textsOf(host, '.cf-region-map__hint')).toEqual([hint]);
+    expect(textsOf(host, '.cf-region-map__hint')).toEqual([invitation]);
     const alone = await mountElement('cf-region-map', { ...SETTINGS, maps: { world: asSetting(WORLD) } });
-    expect(textsOf(alone, '.cf-region-map__hint')).toEqual([]);
+    expect(textsOf(alone, '.cf-region-map__hint')).toEqual(['']);
   });
 
   it('colors a region by its value, and gives a region without one a look and an entry of the legend', async () => {
@@ -210,6 +214,93 @@ describe('region-map', () => {
     expect(names(host)).toEqual([]);
   });
 
+  describe('with a folder of map files', () => {
+    const FILES: Readonly<Record<string, MapFile>> = {
+      '/maps/world.json': mapOf(
+        'World',
+        land('FR', 'France', box(0, 0, 10, 10)),
+        land('ES', 'Spain', box(10, 0, 20, 10)),
+        land('X-1', 'No country', box(20, 0, 30, 10)),
+      ),
+      '/maps/fr.json': mapOf('France', land('FR-A', 'North', box(0, 5, 10, 10)), land('FR-B', 'South', box(0, 0, 10, 5))),
+    };
+    const asked: string[] = [];
+
+    beforeEach(() => {
+      asked.length = 0;
+      vi.stubGlobal('fetch', async (address: string): Promise<Response> => {
+        asked.push(address);
+        const file = FILES[address];
+        return file ? Response.json(file) : new Response('Not found', { status: 404 });
+      });
+    });
+    afterEach(() => vi.unstubAllGlobals());
+
+    it('loads the world, and then the map of the country that a person opens, once', async () => {
+      const host = await mountElement('cf-region-map', { label: 'Orders', folder: '/maps/' });
+      await vi.waitFor(() => expect(names(host)).toEqual(['France', 'No country', 'Spain']));
+      expect(hint(host)).toBe('Choose a region to open its map.');
+      expect(allInside(host, '.cf-region-map__region--opens')).toHaveLength(2);
+      await open(host, 0);
+      await vi.waitFor(() => expect(names(host)).toEqual(['North', 'South']));
+      expect(hint(host)).toBe('');
+      await click(inside(host, '[part="back"]'));
+      await open(host, 0);
+      await vi.waitFor(() => expect(names(host)).toEqual(['North', 'South']));
+      expect(asked).toEqual(['/maps/world.json', '/maps/fr.json']);
+    });
+
+    it('keeps the map, and says so, when the map of a country does not load', async () => {
+      const host = await mountElement('cf-region-map', { label: 'Orders', folder: '/maps' });
+      await vi.waitFor(() => expect(names(host)).toHaveLength(3));
+      await open(host, 2);
+      await vi.waitFor(() => expect(hint(host)).toBe('This map could not be loaded: Spain. Try again.'));
+      expect(names(host)).toHaveLength(3);
+      await open(host, 1);
+      expect(hint(host)).toBe('Choose a region to open its map.');
+    });
+
+    it('shows the last country that a person chose, whichever map comes first', async () => {
+      const waiting = new Map<string, () => void>();
+      const answer = globalThis.fetch;
+      vi.stubGlobal('fetch', async (address: string): Promise<Response> => {
+        await new Promise<void>((done) => {
+          waiting.set(address, done);
+        });
+        return answer(address);
+      });
+      const host = await mountElement('cf-region-map', {
+        label: 'Orders',
+        folder: '/maps',
+        maps: { world: asSetting(FILES['/maps/world.json'] ?? WORLD) },
+      });
+      await open(host, 0);
+      expect(hint(host)).toBe('Loading the map: France');
+      await open(host, 2);
+      waiting.get('/maps/fr.json')?.();
+      await rendered();
+      expect(hint(host)).toBe('Loading the map: Spain');
+      waiting.get('/maps/es.json')?.();
+      await vi.waitFor(() => expect(hint(host)).toContain('could not be loaded'));
+      expect(names(host)).toHaveLength(3);
+    });
+
+    it('loads the map of the place that the page sets, and starts again with another folder', async () => {
+      const host = await mountElement('cf-region-map', { label: 'Orders', folder: '/maps', place: 'FR' });
+      await vi.waitFor(() => expect(names(host)).toEqual(['North', 'South']));
+      Object.assign(host, { folder: '/none' });
+      await vi.waitFor(() => expect(hint(host)).toBe('This map could not be loaded: Orders. Try again.'));
+      expect(asked).toEqual(['/maps/fr.json', '/none/fr.json']);
+    });
+
+    it('takes a file that holds no map, and a folder out of reach, as a map that did not load', async () => {
+      vi.stubGlobal('fetch', () => Promise.resolve(Response.json(null)));
+      expect(await loadMap('/maps', 'fr.json')).toBeUndefined();
+      vi.stubGlobal('fetch', () => Promise.reject(new TypeError('Failed to fetch')));
+      expect(await loadMap('/maps', 'fr.json')).toBeUndefined();
+    });
+  });
+
   checkReading(samples, { keepsPlaces: true });
 });
 
@@ -217,6 +308,6 @@ describe('region-map', () => {
 const NOT_IN_SAMPLES = [2, 4, 6, 8].flatMap((step) => [`cf-region-map__key--b${step}`, `cf-region-map__region--b${step}`]);
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip', 'back'],
-  settings: ['cities'],
+  settings: ['cities', 'folder'],
   classes: [...NOT_IN_SAMPLES, 'cf-region-map__outline'].toSorted(),
 });
