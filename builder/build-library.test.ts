@@ -18,7 +18,6 @@ const GENERATED = [
   'custom-media.css',
   'elements.css',
   'email-templates.ts',
-  'heatmap-info-scale.css',
   'icons.css',
   'palette-shadow.css',
   'palette.ts',
@@ -211,10 +210,7 @@ describe('the items that the step before the build hands on', () => {
     expect(JSON.stringify(itemsOf('lean'))).not.toMatch(/\bcf-[a-z]/);
   });
 
-  it('carry the classes of every rule that the build writes, with those of the base styles beside the items', () => {
-    const scale = [...text('source', 'src', 'generated', 'heatmap-info-scale.css').matchAll(/\.(cf-[\w-]+)/g)].map((found) => found[1]);
-    expect(scale.length).toBe(9);
-    expect(itemOf('source', 'heatmap')?.classes.variants).toEqual(expect.arrayContaining(scale));
+  it('carry the classes of the base styles beside the items', () => {
     expect(itemsOf('lean').baseClasses.blocks).toEqual(['lnx-whole']);
     expect(itemsOf('lean').icons).toEqual(expect.arrayContaining(['menu', 'search']));
   });

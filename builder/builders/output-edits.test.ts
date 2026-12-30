@@ -8,7 +8,6 @@ import { defineNames, loaderModule, LOADER_TYPES } from './register/load-confect
 import { keepEarlyValues } from './register/early-values.ts';
 import { deliverEvents } from './register/event-delivery.ts';
 import { elementInterface, globalElementInterfaces } from './register/element-interface.ts';
-import { infoScaleSheet } from './values/scale-alias.ts';
 
 describe('namedOutputs', () => {
   it('names each output after its event and drops the list of outputs', () => {
@@ -123,10 +122,5 @@ describe('the stylesheet of the classes', () => {
     ['/c/a/a.tsx', false],
   ])('%s is the stylesheet of an item: %s', (file, expected) => {
     expect(isItemStylesheet(file, '/c/base')).toBe(expected);
-  });
-
-  it('gives the heatmap the classes of the info scale of the config', () => {
-    const sheet = infoScaleSheet({ scales: { info: 'teal' } } as never, 'ab');
-    expect(sheet.match(/\.ab-heatmap__cell--teal-\d \{ fill: var\(--ab-color-dataviz-sequential-teal-\d\); \}/g)).toHaveLength(9);
   });
 });

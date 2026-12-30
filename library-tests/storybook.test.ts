@@ -139,7 +139,11 @@ describe('the browser of the library', () => {
     const named = await page.locator('.browser-table a').allInnerTexts();
     const charts = library.items.flatMap(({ components }) => components.filter(({ events }) => events.some(({ name }) => name === 'cf-point-focus')));
     expect(charts.map(({ tag }) => tag).filter((tag) => !named.includes(tag))).toEqual([]);
-    await page.locator('.browser-choices select').selectOption('Lines');
+    const [form, palette] = [page.locator('.browser-choices select').first(), page.getByLabel('Palette')];
+    await form.selectOption('Lines');
+    await palette.selectOption({ index: 2 });
+    const chosen = await palette.inputValue();
+    expect(await page.locator('.browser-choices + div cf-chart').evaluate((chart) => Reflect.get(chart, 'palette'))).toBe(chosen);
     await page.getByLabel('Reference line').check();
     await page.getByLabel('Table of the data').uncheck();
     await page.locator('cf-chart').getByText('Goal').first().waitFor();

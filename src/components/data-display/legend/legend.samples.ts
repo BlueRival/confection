@@ -42,7 +42,7 @@ export const samples: readonly Sample[] = [
         { key: 'actual', label: 'Actual', value: '$13,120', shape: 'line' },
         { key: 'forecast', label: 'Forecast', value: '$14,000', shape: 'diamond' },
         { key: 'alerts', label: 'Alerts', value: '3', shape: 'triangle' },
-        { key: 'critical', label: 'Critical findings', value: '1', slot: 'severity-critical', shape: 'dot' },
+        { key: 'critical', label: 'Critical findings', value: '1', color: 'severity-critical', shape: 'dot' },
         { key: 'budget', label: 'Budget', value: '$15,000', tone: 'neutral', shape: 'line' },
       ],
     },

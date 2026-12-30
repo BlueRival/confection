@@ -5,7 +5,7 @@ import { color } from './color.ts';
 import { formats } from './formats.ts';
 import { choice, flag, pattern, text } from './kinds.ts';
 import { section, whenValid } from './structure.ts';
-import { shape, theme } from './theme.ts';
+import { chart, shape, theme } from './theme.ts';
 import { type } from './type.ts';
 import { terms } from './words.ts';
 
@@ -20,6 +20,7 @@ const keys = {
   color: color.prefault({ seeds: { from: 'keys', keys: [{ hex: '#2557D6', name: 'blue' }] } }),
   type: type.prefault({ headings: { category: 'sans-humanist' }, body: { category: 'sans-humanist' }, plain: { category: 'mono' } }),
   shape: shape.prefault({}),
+  chart: chart.prefault({}),
   terms: terms.prefault({}),
   formats: formats.prefault({}),
   // Whether every compiled script comes with a source map, which shows the source of the library in the tools of a browser.

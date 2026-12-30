@@ -18,7 +18,6 @@ import { renamePrefix } from './builders/prefix/rename.ts';
 import { hasRenames, renameFamilies, renamesOf } from './builders/prefix/rename-families.ts';
 import type { Renames } from './builders/prefix/rename-families.ts';
 import { describeCodeColors } from './builders/palette/code-colors.ts';
-import { INFO_SCALE_ITEM, INFO_SCALE_SHEET, infoScaleSheet } from './builders/values/scale-alias.ts';
 import { ICON_SHEET } from './builders/icons/icon-sheet.ts';
 import { ICON_PATHS } from '../src/shared/icon/icon-paths.ts';
 import { fontFamiliesOf, writeFonts } from './builders/fonts/font-files.ts';
@@ -113,15 +112,14 @@ export async function buildLibrary(root: string, config: Config, references: str
   const { data, report, outputs, palette, codeColors, bandStops, css, icons } = await makeTheme(config, { ...at, references });
   removeInside(at.root, at.generated);
   const values = buildValues(config, data);
-  const infoScale = infoScaleSheet(values, config.prefix);
   const sheets = readItemSheets(at.components);
   const names: Names = { prefix: config.prefix, families: renamesOf(data), terms: config.terms };
   const inNames = (text: string): string => renamed(text, names);
   const elements = (
-    await transform(
-      elementsSheet({ prefix: config.prefix, tokens: css, base: inNames(sheets.base), items: [...sheets.items.map(inNames), infoScale] }),
-      { loader: 'css', minify: true },
-    )
+    await transform(elementsSheet({ prefix: config.prefix, tokens: css, base: inNames(sheets.base), items: sheets.items.map(inNames) }), {
+      loader: 'css',
+      minify: true,
+    })
   ).code;
   const emails = emailLayouts(at, config, values.band.count);
   writeAll(
@@ -134,13 +132,11 @@ export async function buildLibrary(root: string, config: Config, references: str
       ['tokens.d.mts', outputs.dts],
       ['values.ts', valuesModule(values)],
       ['palette-shadow.css', palette.shadowCss],
-      [INFO_SCALE_SHEET, infoScale],
       [ICON_SHEET, icons],
       ['palette.ts', paletteModule(palette.offered)],
       ['email-templates.ts', emailTemplatesModule(emails)],
     ]),
   );
-  const written = new Map([[INFO_SCALE_ITEM, infoScale]]);
   const tokenNames = new Map(outputs.described.map(({ name, property }) => [property, name]));
   const described: SourceItems = {
     prefix: config.prefix,
@@ -154,7 +150,6 @@ export async function buildLibrary(root: string, config: Config, references: str
     items: await readSourceItems(at.components, {
       prefix: config.prefix,
       rename: inNames,
-      written,
       tokens: tokenNames,
     }),
     examples: await readExamples(path.join(path.dirname(at.components), 'examples'), inNames),

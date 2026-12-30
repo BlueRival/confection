@@ -26,14 +26,14 @@ import { dependency, groupRow, headerCells, headerLabels, legendOf, taskRow } fr
 import { lanesAnchor, lanesLayout, lanesOrder, lanesPick, lanesPlot, lanesReading, lanesRows } from './gantt-chart.lanes.view';
 import type { LanesSource } from './gantt-chart.lanes.view';
 import { statusKey } from './gantt-chart.lanes.parts';
-import type { GanttFrame, GanttLayout, GanttPeriod, GanttPhase, GanttPhaseSlot, GanttRow, GanttRowKind, GanttTask } from './gantt-chart.types';
+import type { GanttFrame, GanttLayout, GanttPeriod, GanttPhase, GanttColoredPhase, GanttRow, GanttRowKind, GanttTask } from './gantt-chart.types';
 import { textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
 
 /**
  * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `data` is
  * [{ id, label, series, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
- * start. `series` names the phases: [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
+ * start. `series` names the phases: [{ key, label, color }], and each phase takes the chart color of its position or its own `color`, from 1 to 8.
  * A wide container shows a task list column beside the bars; a narrow one shows each task name above its bar.
  *
  * With `layout="lanes"` it is a roadmap: each phase that has a `key` is a lane, the columns are quarters or months (`period`), and a task
@@ -97,7 +97,7 @@ export class CfGanttChart extends CfChartFrame {
   private get taskList(): GanttTask[] {
     return this.data ?? [];
   }
-  private get phaseSlots(): GanttPhaseSlot[] {
+  private get phaseSlots(): GanttColoredPhase[] {
     return phaseList(this.series ?? []);
   }
   private get inLanes(): boolean {
@@ -119,7 +119,7 @@ export class CfGanttChart extends CfChartFrame {
     }
     return this.rowKinds.flatMap((r) => (r.type === 'task' ? [r.task] : []));
   }
-  private phaseFor(task: GanttTask): GanttPhaseSlot {
+  private phaseFor(task: GanttTask): GanttColoredPhase {
     return phaseOf(this.phaseSlots, task);
   }
   private nameOf(id: string): string {
@@ -266,7 +266,7 @@ export class CfGanttChart extends CfChartFrame {
   }
 
   private renderRow(g: GanttRow, f: GanttFrame): VNode {
-    return g.r.type === 'group' ? groupRow(g, f, g.r.tasks, g.r.phase.slot) : taskRow(g, f, g.r.task, g.r.phase.slot);
+    return g.r.type === 'group' ? groupRow(g, f, g.r.tasks, g.r.phase.color) : taskRow(g, f, g.r.task, g.r.phase.color);
   }
 
   private renderDependencies(f: GanttFrame): VNode[] {

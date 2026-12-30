@@ -2,7 +2,7 @@
 export type LegendSymbol = 'color' | 'node' | 'connector' | 'group' | 'step';
 
 /**
- * One entry of a legend. `slot` is the chart color from 1 to 8, or a severity level. `color` is a palette color name. `shape` is the shape of
+ * One entry of a legend. `color` is a chart color from 1 to 8, a severity level such as `severity-high`, or the name of a palette color. `shape` is the shape of
  * a swatch (square, dot, line, triangle, diamond) or of a node (box, pill, diamond, cylinder, tube, document, stack, note). `icon` is an icon
  * of the library: the mark of a swatch, or the icon in a node. `section` is the title of the section that the entry stands in.
  */
@@ -12,8 +12,7 @@ export interface LegendItem {
   readonly key?: string;
   readonly value?: string;
   readonly section?: string;
-  readonly slot?: number | string;
-  readonly color?: string;
+  readonly color?: number | string;
   /** Draws the neutral color in place of a chart color. */
   readonly tone?: 'neutral';
   readonly symbol?: LegendSymbol;
@@ -37,8 +36,7 @@ export interface LegendEntry {
   readonly key?: string;
   readonly value?: string;
   readonly section?: string;
-  readonly slot?: number | string;
-  readonly color?: string;
+  readonly color?: number | string;
   readonly tone?: string;
   readonly symbol?: string;
   readonly shape?: string;

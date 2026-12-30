@@ -21,21 +21,22 @@ export interface GanttTask {
   status?: GanttStatus;
 }
 
-// A group of tasks. Its categorical color is its `slot` (1 to 8), or its position.
+// A group of tasks. Its color is a chart color from 1 to 8, or the one of its position.
 export interface GanttPhase {
   key?: string;
   label: string;
-  slot?: number;
+  color?: number;
 }
 
-export interface GanttPhaseSlot {
+export interface GanttColoredPhase {
   key?: string;
   label: string;
-  slot: number;
+  color: number;
 }
 
 // A row in drawing order: a group row for a phase, or a task row.
-export type GanttRowKind = { type: 'group'; phase: GanttPhaseSlot; tasks: GanttTask[] } | { type: 'task'; task: GanttTask; phase: GanttPhaseSlot };
+export type GanttRowKind =
+  { type: 'group'; phase: GanttColoredPhase; tasks: GanttTask[] } | { type: 'task'; task: GanttTask; phase: GanttColoredPhase };
 
 // A placed row: its top and height, the lines of its name, where the name starts, its baseline, its date range (compact charts), and its index in reading order (-1 for a group).
 export interface GanttRow {

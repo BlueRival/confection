@@ -4,7 +4,7 @@ import type { ScatterGroup } from './scatter-plot.types';
 
 // One mark at (x, y). The circle, square, triangle, and diamond are the same size to the eye.
 export function scatterMark(g: ScatterGroup, r: number, x: number, y: number): VNode {
-  const cls = `cf-scatter-plot__mark cf-scatter-plot__mark--${g.other ? 'other' : `s${g.slot}`}`;
+  const cls = `cf-scatter-plot__mark cf-scatter-plot__mark--${g.other ? 'other' : `s${g.color}`}`;
   if (g.shape === 'square') {
     return <rect class={cls} x={x - r + 0.5} y={y - r + 0.5} width={2 * r - 1} height={2 * r - 1} rx="1"></rect>;
   }
@@ -25,7 +25,7 @@ export function groupLegend(groups: readonly ScatterGroup[], title: string, key:
         ? groups.map((g) => (
             <li class="cf-legend__item">
               <span
-                class={`cf-legend__swatch ${g.other ? 'cf-scatter-plot__swatch--neutral' : `cf-legend__swatch--${g.slot}`} ${g.shape === 'circle' ? 'cf-legend__swatch--dot' : ''} ${g.shape === 'triangle' || g.shape === 'diamond' ? `cf-scatter-plot__swatch--${g.shape}` : ''}`}
+                class={`cf-legend__swatch ${g.other ? 'cf-scatter-plot__swatch--neutral' : `cf-legend__swatch--${g.color}`} ${g.shape === 'circle' ? 'cf-legend__swatch--dot' : ''} ${g.shape === 'triangle' || g.shape === 'diamond' ? `cf-scatter-plot__swatch--${g.shape}` : ''}`}
                 aria-hidden="true"
               ></span>
               <span class="cf-legend__label">{g.label}</span>

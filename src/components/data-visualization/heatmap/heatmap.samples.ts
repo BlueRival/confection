@@ -39,7 +39,6 @@ export const samples: readonly Sample[] = [
     settings: {
       label: 'Cloud spend by project and month, 2026',
       format: 'currency',
-      scale: 'blue',
       valueLabel: 'Spend',
       rowLabel: 'Project',
       series: MONTHS,
@@ -49,12 +48,12 @@ export const samples: readonly Sample[] = [
     html: '',
   },
   {
-    name: 'Open findings, red scale, small',
+    name: 'Open findings, in the color of errors, small',
     tag: 'cf-heatmap',
     settings: {
       label: 'Open findings by project and month, 2026',
       format: 'number',
-      scale: 'red',
+      scale: 'error',
       size: 'sm',
       valueLabel: 'Open findings',
       rowLabel: 'Project',
@@ -70,7 +69,6 @@ export const samples: readonly Sample[] = [
     settings: {
       label: 'Cloud spend by project and month, 2026',
       format: 'currency',
-      scale: 'cyan',
       valueLabel: 'Spend',
       rowLabel: 'Project',
       series: MONTHS,

@@ -3,7 +3,8 @@
 import { Component, Element, Prop, h } from '@stencil/core';
 import { formatValue } from '../../../shared/chart.helpers';
 import { SIZES, DEFAULT_SIZE } from './ring-progress.helpers';
-import type { Size } from '../../../shared/setting-types';
+import { paletteStyle } from '../../../shared/chart-palette';
+import type { ChartPalette, Size } from '../../../shared/setting-types';
 import { textOf } from '../../../shared/language/language';
 
 /**
@@ -34,7 +35,9 @@ export class CfRingProgress {
   @Prop() caption = '';
   /** The size of the ring: sm, md, or lg. */
   @Prop({ reflect: true }) size: Size = 'md';
-  /** The color slot of the ring, from 1 to 8. */
+  /** The set of colors that the ring takes its color from. Without one, it is `chart.defaultPalette` of the config. */
+  @Prop() palette?: ChartPalette;
+  /** The color of the ring, from 1 to 8. */
   @Prop() color = 1;
 
   // The share of the whole, from 0 to 100.
@@ -85,7 +88,7 @@ export class CfRingProgress {
     const { d, stroke } = SIZES[size] ?? DEFAULT_SIZE;
     const pct = this.percent;
     return (
-      <div class={`cf-ring-progress cf-ring-progress--${size}`} part="container">
+      <div class={`cf-ring-progress cf-ring-progress--${size}`} part="container" style={paletteStyle(this.palette)}>
         {this.renderRing(d, stroke, pct, formatValue(pct, { format: 'percent' }))}
         {this.label ? (
           <p class="cf-ring-progress__label" part="label">

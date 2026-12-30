@@ -8,64 +8,64 @@
   }
 
   .cf-heatmap__cell {
-    fill: var(--cf-color-dataviz-sequential-blue-1);
+    fill: var(--cf-color-dataviz-scale-1);
     stroke: none;
     pointer-events: none;
   }
 
-  .cf-heatmap__cell--blue-1 {
-    fill: var(--cf-color-dataviz-sequential-blue-1);
+  .cf-heatmap__cell--default-1 {
+    fill: var(--cf-color-dataviz-scale-1);
   }
-  .cf-heatmap__cell--blue-2 {
-    fill: var(--cf-color-dataviz-sequential-blue-2);
+  .cf-heatmap__cell--default-2 {
+    fill: var(--cf-color-dataviz-scale-2);
   }
-  .cf-heatmap__cell--blue-3 {
-    fill: var(--cf-color-dataviz-sequential-blue-3);
+  .cf-heatmap__cell--default-3 {
+    fill: var(--cf-color-dataviz-scale-3);
   }
-  .cf-heatmap__cell--blue-4 {
-    fill: var(--cf-color-dataviz-sequential-blue-4);
+  .cf-heatmap__cell--default-4 {
+    fill: var(--cf-color-dataviz-scale-4);
   }
-  .cf-heatmap__cell--blue-5 {
-    fill: var(--cf-color-dataviz-sequential-blue-5);
+  .cf-heatmap__cell--default-5 {
+    fill: var(--cf-color-dataviz-scale-5);
   }
-  .cf-heatmap__cell--blue-6 {
-    fill: var(--cf-color-dataviz-sequential-blue-6);
+  .cf-heatmap__cell--default-6 {
+    fill: var(--cf-color-dataviz-scale-6);
   }
-  .cf-heatmap__cell--blue-7 {
-    fill: var(--cf-color-dataviz-sequential-blue-7);
+  .cf-heatmap__cell--default-7 {
+    fill: var(--cf-color-dataviz-scale-7);
   }
-  .cf-heatmap__cell--blue-8 {
-    fill: var(--cf-color-dataviz-sequential-blue-8);
+  .cf-heatmap__cell--default-8 {
+    fill: var(--cf-color-dataviz-scale-8);
   }
-  .cf-heatmap__cell--blue-9 {
-    fill: var(--cf-color-dataviz-sequential-blue-9);
+  .cf-heatmap__cell--default-9 {
+    fill: var(--cf-color-dataviz-scale-9);
   }
 
-  .cf-heatmap__cell--red-1 {
+  .cf-heatmap__cell--error-1 {
     fill: var(--cf-color-dataviz-sequential-red-1);
   }
-  .cf-heatmap__cell--red-2 {
+  .cf-heatmap__cell--error-2 {
     fill: var(--cf-color-dataviz-sequential-red-2);
   }
-  .cf-heatmap__cell--red-3 {
+  .cf-heatmap__cell--error-3 {
     fill: var(--cf-color-dataviz-sequential-red-3);
   }
-  .cf-heatmap__cell--red-4 {
+  .cf-heatmap__cell--error-4 {
     fill: var(--cf-color-dataviz-sequential-red-4);
   }
-  .cf-heatmap__cell--red-5 {
+  .cf-heatmap__cell--error-5 {
     fill: var(--cf-color-dataviz-sequential-red-5);
   }
-  .cf-heatmap__cell--red-6 {
+  .cf-heatmap__cell--error-6 {
     fill: var(--cf-color-dataviz-sequential-red-6);
   }
-  .cf-heatmap__cell--red-7 {
+  .cf-heatmap__cell--error-7 {
     fill: var(--cf-color-dataviz-sequential-red-7);
   }
-  .cf-heatmap__cell--red-8 {
+  .cf-heatmap__cell--error-8 {
     fill: var(--cf-color-dataviz-sequential-red-8);
   }
-  .cf-heatmap__cell--red-9 {
+  .cf-heatmap__cell--error-9 {
     fill: var(--cf-color-dataviz-sequential-red-9);
   }
 

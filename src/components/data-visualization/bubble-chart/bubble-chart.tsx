@@ -84,7 +84,7 @@ export class CfBubbleChart extends CfScatterPlotBase {
     const g = this.groupOf(p);
     return (
       <circle
-        class={`cf-bubble-chart__bubble cf-bubble-chart__bubble--${g.other ? 'other' : `s${g.slot}`}`}
+        class={`cf-bubble-chart__bubble cf-bubble-chart__bubble--${g.other ? 'other' : `s${g.color}`}`}
         cx={x}
         cy={y}
         r={Math.max(1, this.radius(p))}

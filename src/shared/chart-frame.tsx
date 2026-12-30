@@ -16,7 +16,8 @@ import { isNoteAt, textsOfNotes } from './chart-notes';
 import type { ChartNote } from './chart-notes';
 import type { ChartReference } from './reference-line.types';
 import { resizeObserver } from './observers';
-import type { NumberFormat, Size } from './setting-types';
+import { paletteStyle } from './chart-palette';
+import type { ChartPalette, NumberFormat, Size } from './setting-types';
 import { readerOf, textOf } from './language/language';
 import type { TextKey } from './language/english';
 import type { Reader } from './language/reader';
@@ -38,6 +39,8 @@ export abstract class CfChartFrame extends CfSkeletonElement {
   @Prop() unit = '';
   /** The height of the chart: sm, md, or lg. */
   @Prop({ reflect: true }) size: Size = 'md';
+  /** The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config. */
+  @Prop() palette?: ChartPalette;
   /** Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several. */
   @Prop() annotations: ChartNote[] = [];
   /** Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values. */
@@ -384,7 +387,7 @@ export abstract class CfChartFrame extends CfSkeletonElement {
     const r = this.reading();
     this.anchor = null;
     return (
-      <figure class={{ [this.figureClass]: true, 'cf-chart-axis--bare': this.hideAxes }} part="figure">
+      <figure class={{ [this.figureClass]: true, 'cf-chart-axis--bare': this.hideAxes }} part="figure" style={paletteStyle(this.palette)}>
         {this.renderBody()}
         {this.renderRemarks()}
         {this.summary ? (

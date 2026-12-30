@@ -124,7 +124,7 @@ describe('gantt-chart compact layout', () => {
 
 describe('the top of a bar of gantt-chart', () => {
   const row: GanttRow = {
-    r: { type: 'task', task: { id: 't', label: 'one', start: '2026-10-01' }, phase: { label: 'P', slot: 1 } },
+    r: { type: 'task', task: { id: 't', label: 'one', start: '2026-10-01' }, phase: { label: 'P', color: 1 } },
     top: 100,
     height: 40,
     lines: ['one', 'two'],

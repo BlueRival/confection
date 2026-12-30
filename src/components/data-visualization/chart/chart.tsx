@@ -4,6 +4,7 @@ import type { VNode } from '@stencil/core';
 import { CfRowChart } from '../../../shared/chart';
 import { formatValue, swatchClass } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
+import { paletteStyle } from '../../../shared/chart-palette';
 import { headingTag } from '../../../shared/heading';
 import type { TextKey } from '../../../shared/language/english';
 import { textOf } from '../../../shared/language/language';
@@ -361,7 +362,7 @@ export class CfChart extends CfRowChart {
 
   private renderPanels(): VNode {
     return (
-      <figure class={this.figureClass} part="figure" aria-label={this.label || undefined}>
+      <figure class={this.figureClass} part="figure" style={paletteStyle(this.palette)} aria-label={this.label || undefined}>
         <div class="cf-chart__panels">{this.series.map((one, i) => this.renderPanel(one, i))}</div>
         {this.summary ? <figcaption class="cf-chart-axis__summary">{this.summary}</figcaption> : null}
       </figure>
@@ -400,7 +401,7 @@ export class CfChart extends CfRowChart {
   override renderLoaded(): VNode {
     if (this.display === 'spark') {
       return (
-        <div class="cf-chart cf-chart--spark">
+        <div class="cf-chart cf-chart--spark" style={paletteStyle(this.palette)}>
           {this.renderSpark()}
           {this.expandable ? this.renderFull() : null}
         </div>

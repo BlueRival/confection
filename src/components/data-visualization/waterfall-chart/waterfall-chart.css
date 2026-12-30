@@ -4,16 +4,16 @@
     transition: opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  /* Totals use a neutral color. Increases and decreases use the two ends of the diverging palette, which show
+  /* Totals use a neutral color. Increases and decreases use the two colors of direction, which show
      direction and not good or bad. */
   .cf-waterfall-chart__bar--total {
     fill: var(--cf-color-status-neutral-solid);
   }
   .cf-waterfall-chart__bar--increase {
-    fill: var(--cf-color-dataviz-diverging-red-blue-8);
+    fill: var(--cf-color-dataviz-direction-up);
   }
   .cf-waterfall-chart__bar--decrease {
-    fill: var(--cf-color-dataviz-diverging-red-blue-2);
+    fill: var(--cf-color-dataviz-direction-down);
   }
 
   .cf-waterfall-chart__bar--active {
@@ -37,10 +37,10 @@
     color: var(--cf-color-status-neutral-solid);
   }
   .cf-waterfall-chart__key--increase {
-    color: var(--cf-color-dataviz-diverging-red-blue-8);
+    color: var(--cf-color-dataviz-direction-up);
   }
   .cf-waterfall-chart__key--decrease {
-    color: var(--cf-color-dataviz-diverging-red-blue-2);
+    color: var(--cf-color-dataviz-direction-down);
   }
 
   @media (prefers-reduced-motion: reduce) {

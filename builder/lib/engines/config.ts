@@ -3,7 +3,7 @@
 import { surfaceOn } from './complete-palette.ts';
 import { statedPaletteSchema } from './stated-colors.ts';
 import { z } from 'zod';
-import { BLENDS, RESERVED_TOKEN_NAMES } from '../../config/names.ts';
+import { BLENDS, CHART_PALETTES, RESERVED_TOKEN_NAMES } from '../../config/names.ts';
 import { CATEGORIES } from '../../config/categories.ts';
 import type { Config } from '../../config/schema.ts';
 import { parsed } from '../../pipeline/schemas.ts';
@@ -141,6 +141,7 @@ export const normalizedConfigSchema = z
     band: bandSchema,
     type: typeSchema,
     shape: shapeSchema,
+    chartPalette: z.enum(CHART_PALETTES),
     notes: z.array(z.string()),
   })
   .readonly();
@@ -459,6 +460,7 @@ export function normalizeConfig(config: Config, context: ConfigContext, stock: R
     band: normalizeBand(color.blend, stated),
     type,
     shape,
+    chartPalette: config.chart.defaultPalette,
     notes,
   };
 }

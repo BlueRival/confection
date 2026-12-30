@@ -4,7 +4,7 @@ import { Component, Element } from '@stencil/core';
 import { CfScatterPlotBase } from '../../../shared/scatter-plot/scatter-plot-base';
 
 /**
- * A chart that plots each item by two numbers. `data` is [{ label, x, y, series }]. `series` is [{ key, label, slot }],
+ * A chart that plots each item by two numbers. `data` is [{ label, x, y, series }]. `series` is [{ key, label, color }],
  * at most 3: each takes a color and a marker shape (circle, square, triangle). A 4th group and every group after it is
  * drawn together as "Other" in the neutral color with a diamond. Marks that share a group share a color and a shape.
  *

@@ -1,6 +1,7 @@
 // The page of what all charts share: the settings that each of them has, and the formats of data with the charts that take them.
 import { describe, expect, it } from 'vitest';
 import type { Component, Item, LibraryDescription } from '../../boundaries/library-description.ts';
+import { CHART_PALETTES } from '../../config/names.ts';
 import { chartPageOf, chartStories } from './chart-story.ts';
 
 const NO_CLASSES = { blocks: [], elements: [], variants: [] };
@@ -60,6 +61,12 @@ describe('the page of what all charts share', () => {
       { tag: 'x-chart', title: 'Lines', type: 'line' },
       { tag: 'x-chart', title: 'Areas', type: 'area' },
     ]);
+  });
+
+  it('lists every set of colors with what it is for', () => {
+    const palettes = chartPageOf(LIBRARY)?.palettes ?? [];
+    expect(palettes.map(({ name }) => name)).toEqual([...CHART_PALETTES]);
+    expect(palettes.every(({ use }) => use.endsWith('.'))).toBe(true);
   });
 
   it('is the first file of the charts, and absent from a library without charts', () => {

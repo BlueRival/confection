@@ -1,8 +1,12 @@
 // theme and shape: the small choices of how the design system looks.
 import { choice } from './kinds.ts';
+import { CHART_PALETTES } from './names.ts';
 import { section } from './structure.ts';
 
 export const theme = section({ default: choice(['dark', 'light']) });
+
+// The set of colors of every chart and status display that names none itself.
+export const chart = section({ defaultPalette: choice(CHART_PALETTES).default('standard') });
 
 export const shape = section(
   {

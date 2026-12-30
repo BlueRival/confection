@@ -76,11 +76,5 @@ describe('a radar chart that loses its width', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  classes: [
-    'cf-radar-chart__key--s1',
-    'cf-radar-chart__key--s2',
-    'cf-radar-chart__note',
-    'cf-radar-chart__spoke--active',
-    'cf-radar-chart__tooltip-row',
-  ],
+  classes: ['cf-radar-chart__key', 'cf-radar-chart__note', 'cf-radar-chart__spoke--active', 'cf-radar-chart__tooltip-row'],
 });

@@ -6,7 +6,7 @@ import { NAME_LINE, barEnd, connectorPath, endOf, isYearStart, monthText, yearOf
 import type { GanttFrame, GanttRow, GanttTask } from './gantt-chart.types';
 
 // The legend: a swatch for each phase (when there are 2 or more) and one for milestones.
-export function legendOf(phases: readonly { slot: number; label: string }[], hasMilestones: boolean, host: Element): VNode | null {
+export function legendOf(phases: readonly { color: number; label: string }[], hasMilestones: boolean, host: Element): VNode | null {
   if (!phases.length && !hasMilestones) {
     return null;
   }
@@ -14,7 +14,7 @@ export function legendOf(phases: readonly { slot: number; label: string }[], has
     <ul class="cf-legend" part="legend" role="list" aria-label={textOf(host, 'phases')}>
       {phases.map((p) => (
         <li class="cf-legend__item">
-          <span class={`cf-legend__swatch cf-legend__swatch--${p.slot}`} aria-hidden="true"></span>
+          <span class={`cf-legend__swatch cf-legend__swatch--${p.color}`} aria-hidden="true"></span>
           <span class="cf-legend__label">{p.label}</span>
         </li>
       ))}
@@ -69,12 +69,12 @@ const lineText = (g: GanttRow): VNode[] =>
   ));
 
 // A phase: its label, and its bar from its first start to its last end (wide charts only).
-export function groupRow(g: GanttRow, f: GanttFrame, tasks: readonly GanttTask[], slot: number): VNode {
+export function groupRow(g: GanttRow, f: GanttFrame, tasks: readonly GanttTask[], color: number): VNode {
   const { x } = f.line;
   const gs = Math.min(...tasks.map((t) => time(t.start)));
   const ge = Math.max(...tasks.map((t) => time(endOf(t)) + DAY));
   return (
-    <g class={`cf-gantt-chart__task cf-gantt-chart__task--s${slot}`}>
+    <g class={`cf-gantt-chart__task cf-gantt-chart__task--s${color}`}>
       <text class={`cf-gantt-chart__group-label ${f.compact ? 'cf-gantt-chart__group-label--band' : ''}`} x={g.nameX} y={g.baseline}>
         {lineText(g)}
       </text>
@@ -112,10 +112,10 @@ function mark(t: GanttTask, f: GanttFrame, y: number): VNode {
 }
 
 // A task: its name, its range (compact charts), and its bar or milestone.
-export function taskRow(g: GanttRow, f: GanttFrame, t: GanttTask, slot: number): VNode {
+export function taskRow(g: GanttRow, f: GanttFrame, t: GanttTask, color: number): VNode {
   const isActive = g.index === f.activeIndex;
   return (
-    <g class={`cf-gantt-chart__task cf-gantt-chart__task--s${slot}`}>
+    <g class={`cf-gantt-chart__task cf-gantt-chart__task--s${color}`}>
       <text
         class={`cf-gantt-chart__task-label ${f.compact ? 'cf-gantt-chart__task-label--outside' : ''} ${isActive ? 'cf-gantt-chart__task-label--active' : ''}`}
         x={g.nameX}
