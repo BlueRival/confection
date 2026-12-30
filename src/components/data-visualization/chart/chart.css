@@ -50,12 +50,12 @@
     --_on-color: var(--cf-color-severity-on-low);
   }
 
-  /* The two ends of the diverging palette. They show the direction from zero, not good or bad. */
+  /* The two colors of direction. They show the direction from zero, not good or bad. */
   .cf-chart--positive {
-    --_color: var(--cf-color-dataviz-diverging-red-blue-8);
+    --_color: var(--cf-color-dataviz-direction-up);
   }
   .cf-chart--negative {
-    --_color: var(--cf-color-dataviz-diverging-red-blue-2);
+    --_color: var(--cf-color-dataviz-direction-down);
   }
 
   /* A plan is in a neutral color, and so are the bars before an emphasized last one, which still meet 3:1 against the surface. */

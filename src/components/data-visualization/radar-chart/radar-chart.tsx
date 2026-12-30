@@ -71,8 +71,12 @@ export class CfRadarChart extends CfRowChart {
   private get axes(): ChartRow[] {
     return this.data ?? [];
   }
-  private slotOf(s: RadarSeries, i: number): number {
-    return Math.min(2, Math.max(1, s.slot ?? i + 1));
+  private colorOf(s: RadarSeries, i: number): number {
+    return Math.min(8, Math.max(1, s.color ?? i + 1));
+  }
+  // The color of a series, as the custom property that the styles read.
+  private inkOf(s: RadarSeries, i: number): Record<string, string> {
+    return { '--_color': `var(--cf-color-dataviz-categorical-${this.colorOf(s, i)})` };
   }
   private get valid(): boolean {
     return this.axes.length >= 3 && this.axes.length <= MAX_AXES && this.series.length >= 1 && this.series.length <= MAX_SERIES;
@@ -107,7 +111,7 @@ export class CfRadarChart extends CfRowChart {
       <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'series')}>
         {this.series.map((s, i) => (
           <li class="cf-legend__item">
-            <span class={`cf-legend__swatch cf-legend__swatch--${this.slotOf(s, i)}`} aria-hidden="true"></span>
+            <span class={`cf-legend__swatch cf-legend__swatch--${this.colorOf(s, i)}`} aria-hidden="true"></span>
             <span class="cf-legend__label">{s.label}</span>
           </li>
         ))}
@@ -125,7 +129,7 @@ export class CfRadarChart extends CfRowChart {
         <span class="cf-chart-tooltip__label">{r.label}</span>
         {this.series.map((s, i) => (
           <div class="cf-radar-chart__tooltip-row">
-            <span class={`cf-chart-tooltip__key cf-radar-chart__key--s${this.slotOf(s, i)}`}></span>
+            <span class="cf-chart-tooltip__key cf-radar-chart__key" style={this.inkOf(s, i)}></span>
             <span class="cf-chart-tooltip__value">{formatValue(this.cellOf(r, s), this.fmt)}</span>
             <span class="cf-chart-tooltip__label">{s.label}</span>
           </div>
@@ -262,9 +266,9 @@ export class CfRadarChart extends CfRowChart {
           ></line>
         ))}
         {this.series.map((s, i) => (
-          <path class={`cf-radar-chart__area cf-radar-chart__area--s${this.slotOf(s, i)}`} d={shape(s)} pointer-events="none"></path>
+          <path class="cf-radar-chart__area" style={this.inkOf(s, i)} d={shape(s)} pointer-events="none"></path>
         ))}
-        {this.series.map((s, k) => rows.map((r, i) => this.renderDot([at(i, radius(r.values?.[s.key] ?? 0)), this.slotOf(s, k)])))}
+        {this.series.map((s, k) => rows.map((r, i) => this.renderDot([at(i, radius(r.values?.[s.key] ?? 0)), this.inkOf(s, k)])))}
         {m.scale.map(({ t, shown }) =>
           shown ? (
             <text class="cf-radar-chart__tick" x={cx + RING_VALUE_START} y={cy - radius(t)} dy="0.32em" text-anchor="start" pointer-events="none">
@@ -286,11 +290,11 @@ export class CfRadarChart extends CfRowChart {
     );
   }
 
-  private renderDot([[x, y], slot]: [[number, number], number]): VNode {
+  private renderDot([[x, y], ink]: [[number, number], Record<string, string>]): VNode {
     return (
       <Fragment>
         <circle class="cf-radar-chart__ring-dot" cx={x} cy={y} r="6" pointer-events="none"></circle>
-        <circle class={`cf-radar-chart__dot cf-radar-chart__dot--s${slot}`} cx={x} cy={y} r="4" pointer-events="none"></circle>
+        <circle class="cf-radar-chart__dot" style={ink} cx={x} cy={y} r="4" pointer-events="none"></circle>
       </Fragment>
     );
   }

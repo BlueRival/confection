@@ -39,15 +39,16 @@ function checkbox({ text, first }: Choice): { readonly label: HTMLElement; reado
   return { label: make('label', '', input, ` ${text}`), input };
 }
 
-function typeList(sample: ChartPage['sample']): HTMLSelectElement {
+function choiceList(names: readonly string[]): HTMLSelectElement {
   const list = document.createElement('select');
-  list.append(...sample.map(({ title }) => new Option(title)));
+  list.append(...names.map((name) => new Option(name)));
   return list;
 }
 
 // The sample: one set of data and settings, given to whichever chart is chosen.
-function trySample(sample: ChartPage['sample']): readonly HTMLElement[] {
-  const list = typeList(sample);
+function trySample({ sample, palettes }: ChartPage): readonly HTMLElement[] {
+  const list = choiceList(sample.map(({ title }) => title));
+  const colors = choiceList(palettes.map(({ name }) => name));
   const choices = CHOICES.map((choice) => ({ ...choice, ...checkbox(choice) }));
   const place = make('div', '');
   const draw = (): void => {
@@ -58,11 +59,18 @@ function trySample(sample: ChartPage['sample']): readonly HTMLElement[] {
       chart,
       { label: 'Orders this week', summary: 'Friday had the most orders, with 810 in total.', series: SERIES, data: DATA },
       type && { type },
+      { palette: colors.value },
       ...chosen,
     );
     place.replaceChildren(chart);
   };
-  const controls = make('p', 'browser-choices', make('label', '', 'Chart ', list), ...choices.map(({ label }) => label));
+  const controls = make(
+    'p',
+    'browser-choices',
+    make('label', '', 'Chart ', list),
+    make('label', '', 'Palette ', colors),
+    ...choices.map(({ label }) => label),
+  );
   controls.addEventListener('change', draw);
   draw();
   return [
@@ -112,6 +120,45 @@ const settings = ({ settings: rows }: ChartPage): readonly HTMLElement[] => [
   ),
 ];
 
+// The same drawings in every set of colors: the series, the steps of an amount, and the states.
+const MANY = Array.from({ length: 8 }, (_, i) => ({ key: `s${i + 1}`, label: `Series ${i + 1}` }));
+const MANY_DATA = ['Mon', 'Tue', 'Wed'].map((label, day) => ({
+  label,
+  values: Object.fromEntries(MANY.map(({ key }, i) => [key, 20 + ((i * 7 + day * 11) % 23)])),
+}));
+const HEAT = ['North', 'South'].map((label, row) => ({ label, values: Object.fromEntries(MANY.map(({ key }, i) => [key, i * 10 + row * 6])) }));
+
+const STATES = ['operational', 'operational', 'degraded', 'operational', 'outage', 'operational', 'operational', 'nodata'];
+const STATE_DATA = STATES.map((status, i) => ({ label: `2026-10-0${i + 1}`, status }));
+
+const drawn = (tag: string, values: Readonly<Record<string, SampleValue>>): HTMLElement => Object.assign(document.createElement(tag), values);
+
+const paletteCard = (prefix: string, { name, use }: ChartPage['palettes'][number]): HTMLElement => {
+  const quiet = { palette: name, hideTable: true, size: 'sm' };
+  return make(
+    'div',
+    'browser-palette',
+    make('h3', '', code(name)),
+    make('p', '', use),
+    drawn(`${prefix}-chart`, { ...quiet, label: `Series in ${name}`, series: MANY, data: MANY_DATA, stacked: true }),
+    drawn(`${prefix}-heatmap`, { ...quiet, label: `Amounts in ${name}`, series: MANY, data: HEAT }),
+    drawn(`${prefix}-status-strip`, { ...quiet, label: `States in ${name}`, data: STATE_DATA }),
+  );
+};
+
+const colors = ({ prefix, palettes }: ChartPage): readonly HTMLElement[] => [
+  make('h2', '', 'Choose the colors'),
+  make(
+    'p',
+    '',
+    ...marked(
+      'A palette is a set of colors for series, amounts and states. Every palette is made from the colors of the brand, in light and dark. `chart.defaultPalette` in the brand file sets the palette of all charts, `palette` sets it for one chart, and `color` in a series gives that series one of the eight colors of the palette. Without a `color`, the first series takes the first color, the second series the second, and so on, in every chart.',
+    ),
+  ),
+  block("chart.palette = 'vivid';", "chart.series = [{ key: 'web', label: 'Web', color: 3 }, { key: 'phone', label: 'Phone' }];"),
+  make('div', 'browser-palettes', ...palettes.map((palette) => paletteCard(prefix, palette))),
+];
+
 const formats = ({ formats: rows }: ChartPage): readonly HTMLElement[] => [
   make('h2', '', 'Formats of the data'),
   make(
@@ -151,9 +198,10 @@ export const showCharts = (page: ChartPage): HTMLElement =>
       'Confection draws charts from the data you supply. This page shows which settings the charts share and which data formats each chart accepts.',
     ),
     ...first(page.prefix),
-    ...(page.sample.length > 0 ? trySample(page.sample) : []),
+    ...(page.sample.length > 0 ? trySample(page) : []),
     ...settings(page),
     ...extras(),
+    ...colors(page),
     ...formats(page),
     ...event(page.prefix),
   );

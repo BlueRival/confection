@@ -1,5 +1,6 @@
 // The page of what all charts share, at the top of the charts in the browser of the library: their common settings and the formats of their data. Taken from
 // the description of the library. Decided here, without a file.
+import { CHART_PALETTES } from '../../config/names.ts';
 import type { Component, LibraryDescription } from '../../boundaries/library-description.ts';
 import { senderOf } from './event-story.ts';
 import type { Sender } from './event-story.ts';
@@ -24,6 +25,7 @@ export interface ChartPage {
   /** The settings that every chart has, with what they do. */
   readonly settings: readonly { readonly name: string; readonly description: string }[];
   readonly formats: readonly FormatRow[];
+  readonly palettes: readonly { readonly name: string; readonly use: string }[];
   /** The charts of the live sample, with the type of the chart that has more than one. They draw the same data. */
   readonly sample: readonly { readonly tag: string; readonly title: string; readonly type?: string }[];
 }
@@ -100,6 +102,17 @@ const SAMPLE: readonly { readonly item: string; readonly title: string; readonly
   { item: 'heatmap', title: 'Heatmap' },
 ];
 
+/** The sets of colors, with what each is for. */
+export const PALETTES: Readonly<Record<(typeof CHART_PALETTES)[number], string>> = {
+  standard: 'Eight hues that are easy to tell apart. The start setting.',
+  brand: 'The colors of the brand first, then hues that go with them.',
+  vivid: 'The same hues with as much color as a screen can show.',
+  muted: 'The same hues with less color, for a page where the chart is not the main thing.',
+  contrast: 'Darker on a light page and lighter on a dark one, for the best contrast.',
+  monochrome: 'Shades of the brand color. Best for up to four series.',
+  grayscale: 'Shades of gray, for print. Best for up to four series.',
+};
+
 // The data has a table of its own, and a chart sets skeletonActive itself.
 const NOT_SHARED: readonly string[] = ['data', 'series', 'skeletonActive'];
 
@@ -125,6 +138,7 @@ export function chartPageOf({ prefix, items }: LibraryDescription): ChartPage | 
     formats: FORMATS.map(({ items: ids, ...format }) => ({ ...format, charts: named(ids).map(({ sender }) => sender) })).filter(
       (format) => format.charts.length > 0,
     ),
+    palettes: CHART_PALETTES.map((name) => ({ name, use: PALETTES[name] })),
     sample: SAMPLE.flatMap(({ item, title, type }) =>
       named([item]).map(({ component }) => ({ tag: component.tag, title, ...(type === undefined ? {} : { type }) })),
     ),

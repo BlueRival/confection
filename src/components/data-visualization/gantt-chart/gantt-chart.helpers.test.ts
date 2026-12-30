@@ -75,9 +75,9 @@ describe('the rows of a Gantt chart', () => {
     expect(rowList([task('a', '2026-01-01')], []).map((r) => r.type)).toEqual(['task']);
     expect(
       phaseList([
-        { key: 'x', label: 'X', slot: 12 },
-        { key: 'y', label: 'Y', slot: 0 },
-      ]).map((p) => p.slot),
+        { key: 'x', label: 'X', color: 12 },
+        { key: 'y', label: 'Y', color: 0 },
+      ]).map((p) => p.color),
     ).toEqual([8, 1]);
   });
 

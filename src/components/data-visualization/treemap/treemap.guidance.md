@@ -27,7 +27,7 @@
 - 1.1.1 Non-text content: the plot is `aria-hidden`. The `summary` states the finding, and the data table holds every value with its share of the total.
 - 1.3.1 Info and relationships: the chart is a `figure`. The plot is a labelled group that is described by the summary.
 - 1.4.1 Use of color: every group is named in the legend with its total, and every tile is named in the tooltip and the table.
-- 1.4.3 Contrast (minimum): white labels on the fills and dark labels on the gold slot have at least 4.5:1 contrast.
+- 1.4.3 Contrast (minimum): the labels on the fills are light or dark, whichever reads better, and have at least 4.5:1 contrast.
 - 1.4.11 Non-text contrast: each fill has at least 3:1 contrast with the surface in both modes.
 - 2.1.1 Keyboard: every tile can be read with the arrow keys.
 - 2.4.7 Focus visible: the plot shows the focus ring.

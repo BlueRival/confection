@@ -6,7 +6,7 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { HeldKeys, KeyDetail } from "./shared/interactive.types";
-import { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
+import { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ChartPalette, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
 import { ChartNote } from "./shared/chart-notes";
 import { ChartReference } from "./shared/reference-line.types";
 import { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
@@ -41,7 +41,6 @@ import { Answers, FormRules } from "./shared/form-rules/form-rules.types";
 import { GanttPeriod, GanttPhase, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
 import { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
 import { HeatLine } from "./components/data-visualization/heatmap/heatmap.types";
-import { InfoScale } from "./generated/values";
 import { GalleryPicture } from "./components/media/image-gallery/image-gallery.types";
 import { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
 import { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
@@ -71,7 +70,7 @@ import { TimelineEvent, TimelineStatus } from "./components/data-display/timelin
 import { TransferItem } from "./components/inputs/transfer-list/transfer-list.types";
 import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 export { HeldKeys, KeyDetail } from "./shared/interactive.types";
-export { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
+export { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ChartPalette, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
 export { ChartNote } from "./shared/chart-notes";
 export { ChartReference } from "./shared/reference-line.types";
 export { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
@@ -106,7 +105,6 @@ export { Answers, FormRules } from "./shared/form-rules/form-rules.types";
 export { GanttPeriod, GanttPhase, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
 export { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
 export { HeatLine } from "./components/data-visualization/heatmap/heatmap.types";
-export { InfoScale } from "./generated/values";
 export { GalleryPicture } from "./components/media/image-gallery/image-gallery.types";
 export { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
 export { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
@@ -256,6 +254,10 @@ export namespace Components {
           * @default []
          */
         "order": string[][];
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
@@ -576,6 +578,10 @@ export namespace Components {
           * The name of the column of point names in the table of the data. Without it, the text `name` of the language of the page: "Name" in English.
          */
         "nameLabel"?: string;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
@@ -1011,6 +1017,10 @@ export namespace Components {
          */
         "openLabel"?: string;
         /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
@@ -1392,6 +1402,10 @@ export namespace Components {
           * @default 'vertical'
          */
         "orientation": 'vertical' | 'horizontal';
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
@@ -3491,6 +3505,10 @@ export namespace Components {
          */
         "label": string;
         /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
@@ -3527,7 +3545,7 @@ export namespace Components {
     /**
      * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `data` is
      * [{ id, label, series, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
-     * start. `series` names the phases: [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
+     * start. `series` names the phases: [{ key, label, color }], and each phase takes the chart color of its position or its own `color`, from 1 to 8.
      * A wide container shows a task list column beside the bars; a narrow one shows each task name above its bar.
      * With `layout="lanes"` it is a roadmap: each phase that has a `key` is a lane, the columns are quarters or months (`period`), and a task
      * is a bar with its name inside, from the period of its start to the period of its end. Bars that do not overlap share a row of their
@@ -3598,6 +3616,10 @@ export namespace Components {
           * @default 'rows'
          */
         "layout": 'rows' | 'lanes';
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * The columns of the lanes layout: quarters or months.
           * @default 'quarter'
@@ -3710,6 +3732,10 @@ export namespace Components {
          */
         "min": number;
         /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
@@ -3747,7 +3773,7 @@ export namespace Components {
     /**
      * A grid whose cells are tinted by value, such as spend for each account in each month. `data` is
      * [{ label, values }]: one item for each row, with its values by column. `series` names the columns: [{ key, label, short }]. A missing value is an empty cell. The color
-     * comes from a 9-step sequential scale (`scale`: blue, the scale of the info color, or red). The value shows in a cell when it fits, in the
+     * comes from a 9-step sequential scale (`scale`: the scale of the palette, or shades of the error color). The value shows in a cell when it fits, in the
      * tooltip, in the keyboard reading, and in the data table.
      */
     interface CfHeatmap {
@@ -3809,6 +3835,10 @@ export namespace Components {
          */
         "min"?: number;
         /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
@@ -3818,10 +3848,10 @@ export namespace Components {
          */
         "rowLabel"?: string;
         /**
-          * The color scale: blue, the scale of the info color, or red.
-          * @default 'blue'
+          * The color of the amounts: that of the palette, or the color of errors for things that are bad, such as faults.
+          * @default 'default'
          */
-        "scale": 'blue' | InfoScale | 'red';
+        "scale": 'default' | 'error';
         /**
           * The columns to show, as a list of { key, label, short }.
           * @default []
@@ -4123,9 +4153,9 @@ export namespace Components {
     }
     /**
      * A legend says what the marks of a chart or a diagram mean: a mark and its label. The entries are a property, tags between the tags of
-     * the legend, or both. `items` is [{ label, value, slot, color, shape, icon, section, key }]. `slot` is the chart color from 1 to 8, or a
-     * severity level (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of
-     * its position. `color` is a palette color name, for a category that is not a chart series. A `cf-legend-item` tag takes the same
+     * the legend, or both. `items` is [{ label, value, color, shape, icon, section, key }]. `color` is a chart color from 1 to 8, a severity level
+     * (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`), or the name of a palette color, for a category that is not
+     * a chart series. An entry without a `color` takes the chart color of its position. A `cf-legend-item` tag takes the same
      * settings.
      * A mark is a swatch of a color in a shape, an icon, or the symbol of a diagram: a node, a connector, a group or a step (`symbol`).
      * Entries with the same `section` stand together under that title. With `interactive`, each entry is a button that switches its series
@@ -4171,6 +4201,10 @@ export namespace Components {
           * @default 1
          */
         "minVisible": number;
+        /**
+          * The set of colors of the marks: the one of the chart that the legend explains. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * The shape of the swatches: square, line, or dot. An entry with a shape of its own keeps it.
           * @default 'square'
@@ -4561,6 +4595,10 @@ export namespace Components {
           * @default ''
          */
         "label": string;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
@@ -5378,6 +5416,10 @@ export namespace Components {
          */
         "label": string;
         /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
@@ -5702,6 +5744,10 @@ export namespace Components {
          */
         "max": number;
         /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
@@ -5794,6 +5840,10 @@ export namespace Components {
           * @default ''
          */
         "label": string;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
@@ -5905,6 +5955,10 @@ export namespace Components {
          */
         "label": string;
         /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
@@ -5993,6 +6047,10 @@ export namespace Components {
           * The highest value, the outer ring. Left out, the next clean number above the highest value.
          */
         "max"?: number;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
@@ -6083,6 +6141,10 @@ export namespace Components {
           * @default ''
          */
         "label": string;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
@@ -6256,6 +6318,10 @@ export namespace Components {
           * The name of the column of low values in the table of the data. Without it, the text `low` of the language of the page: "Low" in English.
          */
         "lowLabel"?: string;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
@@ -6442,6 +6508,10 @@ export namespace Components {
          */
         "maps": Readonly<Record<string, MapFile>>;
         /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
           * The id of the map that shows.
           * @default 'world'
          */
@@ -6491,7 +6561,7 @@ export namespace Components {
          */
         "caption": string;
         /**
-          * The color slot of the ring, from 1 to 8.
+          * The color of the ring, from 1 to 8.
           * @default 1
          */
         "color": number;
@@ -6506,6 +6576,10 @@ export namespace Components {
          */
         "max": number;
         /**
+          * The set of colors that the ring takes its color from. Without one, it is `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
           * The size of the ring: sm, md, or lg.
           * @default 'md'
          */
@@ -6517,7 +6591,7 @@ export namespace Components {
         "value": number;
     }
     /**
-     * A chart that plots each item by two numbers. `data` is [{ label, x, y, series }]. `series` is [{ key, label, slot }],
+     * A chart that plots each item by two numbers. `data` is [{ label, x, y, series }]. `series` is [{ key, label, color }],
      * at most 3: each takes a color and a marker shape (circle, square, triangle). A 4th group and every group after it is
      * drawn together as "Other" in the neutral color with a diamond. Marks that share a group share a color and a shape.
      */
@@ -6589,6 +6663,10 @@ export namespace Components {
           * The name of the column of point names in the table of the data. Without it, the text `name` of the language of the page: "Name" in English.
          */
         "nameLabel"?: string;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
@@ -7406,6 +7484,10 @@ export namespace Components {
           * @default ''
          */
         "label": string;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
@@ -8463,6 +8545,10 @@ export namespace Components {
          */
         "label": string;
         /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
@@ -8569,6 +8655,10 @@ export namespace Components {
           * @default ''
          */
         "label": string;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
@@ -10533,7 +10623,7 @@ declare global {
     /**
      * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `data` is
      * [{ id, label, series, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
-     * start. `series` names the phases: [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
+     * start. `series` names the phases: [{ key, label, color }], and each phase takes the chart color of its position or its own `color`, from 1 to 8.
      * A wide container shows a task list column beside the bars; a narrow one shows each task name above its bar.
      * With `layout="lanes"` it is a roadmap: each phase that has a `key` is a lane, the columns are quarters or months (`period`), and a task
      * is a bar with its name inside, from the period of its start to the period of its end. Bars that do not overlap share a row of their
@@ -10591,7 +10681,7 @@ declare global {
     /**
      * A grid whose cells are tinted by value, such as spend for each account in each month. `data` is
      * [{ label, values }]: one item for each row, with its values by column. `series` names the columns: [{ key, label, short }]. A missing value is an empty cell. The color
-     * comes from a 9-step sequential scale (`scale`: blue, the scale of the info color, or red). The value shows in a cell when it fits, in the
+     * comes from a 9-step sequential scale (`scale`: the scale of the palette, or shades of the error color). The value shows in a cell when it fits, in the
      * tooltip, in the keyboard reading, and in the data table.
      */
     interface HTMLCfHeatmapElement extends Components.CfHeatmap, HTMLStencilElement {
@@ -10793,9 +10883,9 @@ declare global {
     }
     /**
      * A legend says what the marks of a chart or a diagram mean: a mark and its label. The entries are a property, tags between the tags of
-     * the legend, or both. `items` is [{ label, value, slot, color, shape, icon, section, key }]. `slot` is the chart color from 1 to 8, or a
-     * severity level (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of
-     * its position. `color` is a palette color name, for a category that is not a chart series. A `cf-legend-item` tag takes the same
+     * the legend, or both. `items` is [{ label, value, color, shape, icon, section, key }]. `color` is a chart color from 1 to 8, a severity level
+     * (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`), or the name of a palette color, for a category that is not
+     * a chart series. An entry without a `color` takes the chart color of its position. A `cf-legend-item` tag takes the same
      * settings.
      * A mark is a swatch of a color in a shape, an icon, or the symbol of a diagram: a node, a connector, a group or a step (`symbol`).
      * Entries with the same `section` stand together under that title. With `interactive`, each entry is a button that switches its series
@@ -11799,7 +11889,7 @@ declare global {
         "cf-point-focus": ChartFocus;
     }
     /**
-     * A chart that plots each item by two numbers. `data` is [{ label, x, y, series }]. `series` is [{ key, label, slot }],
+     * A chart that plots each item by two numbers. `data` is [{ label, x, y, series }]. `series` is [{ key, label, color }],
      * at most 3: each takes a color and a marker shape (circle, square, triangle). A 4th group and every group after it is
      * drawn together as "Other" in the neutral color with a diamond. Marks that share a group share a color and a shape.
      */
@@ -13053,6 +13143,10 @@ declare namespace LocalJSX {
          */
         "order"?: string[][];
         /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
@@ -13452,6 +13546,10 @@ declare namespace LocalJSX {
           * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
         "onCf-point-focus"?: (event: CfBubbleChartCustomEvent<ChartFocus>) => void;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
@@ -13959,6 +14057,10 @@ declare namespace LocalJSX {
          */
         "openLabel"?: string;
         /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
@@ -14451,6 +14553,10 @@ declare namespace LocalJSX {
           * @default 'vertical'
          */
         "orientation"?: 'vertical' | 'horizontal';
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
@@ -17122,6 +17228,10 @@ declare namespace LocalJSX {
          */
         "onCf-point-focus"?: (event: CfFunnelChartCustomEvent<ChartFocus>) => void;
         /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
@@ -17154,7 +17264,7 @@ declare namespace LocalJSX {
     /**
      * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `data` is
      * [{ id, label, series, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
-     * start. `series` names the phases: [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
+     * start. `series` names the phases: [{ key, label, color }], and each phase takes the chart color of its position or its own `color`, from 1 to 8.
      * A wide container shows a task list column beside the bars; a narrow one shows each task name above its bar.
      * With `layout="lanes"` it is a roadmap: each phase that has a `key` is a lane, the columns are quarters or months (`period`), and a task
      * is a bar with its name inside, from the period of its start to the period of its end. Bars that do not overlap share a row of their
@@ -17249,6 +17359,10 @@ declare namespace LocalJSX {
           * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
         "onCf-point-focus"?: (event: CfGanttChartCustomEvent<ChartFocus>) => void;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * The columns of the lanes layout: quarters or months.
           * @default 'quarter'
@@ -17381,6 +17495,10 @@ declare namespace LocalJSX {
          */
         "onCf-point-focus"?: (event: CfGaugeCustomEvent<ChartFocus>) => void;
         /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
@@ -17414,7 +17532,7 @@ declare namespace LocalJSX {
     /**
      * A grid whose cells are tinted by value, such as spend for each account in each month. `data` is
      * [{ label, values }]: one item for each row, with its values by column. `series` names the columns: [{ key, label, short }]. A missing value is an empty cell. The color
-     * comes from a 9-step sequential scale (`scale`: blue, the scale of the info color, or red). The value shows in a cell when it fits, in the
+     * comes from a 9-step sequential scale (`scale`: the scale of the palette, or shades of the error color). The value shows in a cell when it fits, in the
      * tooltip, in the keyboard reading, and in the data table.
      */
     interface CfHeatmap {
@@ -17500,6 +17618,10 @@ declare namespace LocalJSX {
          */
         "onCf-point-focus"?: (event: CfHeatmapCustomEvent<ChartFocus>) => void;
         /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
@@ -17509,10 +17631,10 @@ declare namespace LocalJSX {
          */
         "rowLabel"?: string;
         /**
-          * The color scale: blue, the scale of the info color, or red.
-          * @default 'blue'
+          * The color of the amounts: that of the palette, or the color of errors for things that are bad, such as faults.
+          * @default 'default'
          */
-        "scale"?: 'blue' | InfoScale | 'red';
+        "scale"?: 'default' | 'error';
         /**
           * The columns to show, as a list of { key, label, short }.
           * @default []
@@ -17890,9 +18012,9 @@ declare namespace LocalJSX {
     }
     /**
      * A legend says what the marks of a chart or a diagram mean: a mark and its label. The entries are a property, tags between the tags of
-     * the legend, or both. `items` is [{ label, value, slot, color, shape, icon, section, key }]. `slot` is the chart color from 1 to 8, or a
-     * severity level (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of
-     * its position. `color` is a palette color name, for a category that is not a chart series. A `cf-legend-item` tag takes the same
+     * the legend, or both. `items` is [{ label, value, color, shape, icon, section, key }]. `color` is a chart color from 1 to 8, a severity level
+     * (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`), or the name of a palette color, for a category that is not
+     * a chart series. An entry without a `color` takes the chart color of its position. A `cf-legend-item` tag takes the same
      * settings.
      * A mark is a swatch of a color in a shape, an icon, or the symbol of a diagram: a node, a connector, a group or a step (`symbol`).
      * Entries with the same `section` stand together under that title. With `interactive`, each entry is a button that switches its series
@@ -17962,6 +18084,10 @@ declare namespace LocalJSX {
           * When a key comes up while it has the focus. `detail.key` is the key.
          */
         "onCf-key-up"?: (event: CfLegendCustomEvent<KeyDetail>) => void;
+        /**
+          * The set of colors of the marks: the one of the chart that the legend explains. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * The shape of the swatches: square, line, or dot. An entry with a shape of its own keeps it.
           * @default 'square'
@@ -18483,6 +18609,10 @@ declare namespace LocalJSX {
           * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
         "onCf-point-focus"?: (event: CfMatrixGridCustomEvent<ChartFocus>) => void;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
@@ -19564,6 +19694,10 @@ declare namespace LocalJSX {
          */
         "onCf-point-focus"?: (event: CfPieChartCustomEvent<ChartFocus>) => void;
         /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
@@ -19980,6 +20114,10 @@ declare namespace LocalJSX {
          */
         "onCf-point-focus"?: (event: CfProgressChartCustomEvent<ChartFocus>) => void;
         /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
@@ -20092,6 +20230,10 @@ declare namespace LocalJSX {
           * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
         "onCf-point-focus"?: (event: CfProportionBarCustomEvent<ChartFocus>) => void;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
@@ -20223,6 +20365,10 @@ declare namespace LocalJSX {
          */
         "onCf-point-focus"?: (event: CfPyramidChartCustomEvent<ChartFocus>) => void;
         /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
@@ -20331,6 +20477,10 @@ declare namespace LocalJSX {
           * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
         "onCf-point-focus"?: (event: CfRadarChartCustomEvent<ChartFocus>) => void;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
@@ -20441,6 +20591,10 @@ declare namespace LocalJSX {
           * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
         "onCf-point-focus"?: (event: CfRadialChartCustomEvent<ChartFocus>) => void;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
@@ -20666,6 +20820,10 @@ declare namespace LocalJSX {
           * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
         "onCf-point-focus"?: (event: CfRangeBarChartCustomEvent<ChartFocus>) => void;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
@@ -20908,6 +21066,10 @@ declare namespace LocalJSX {
          */
         "onCf-point-focus"?: (event: CfRegionMapCustomEvent<ChartFocus>) => void;
         /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
           * The id of the map that shows.
           * @default 'world'
          */
@@ -20953,7 +21115,7 @@ declare namespace LocalJSX {
          */
         "caption"?: string;
         /**
-          * The color slot of the ring, from 1 to 8.
+          * The color of the ring, from 1 to 8.
           * @default 1
          */
         "color"?: number;
@@ -20968,6 +21130,10 @@ declare namespace LocalJSX {
          */
         "max"?: number;
         /**
+          * The set of colors that the ring takes its color from. Without one, it is `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
           * The size of the ring: sm, md, or lg.
           * @default 'md'
          */
@@ -20979,7 +21145,7 @@ declare namespace LocalJSX {
         "value"?: number;
     }
     /**
-     * A chart that plots each item by two numbers. `data` is [{ label, x, y, series }]. `series` is [{ key, label, slot }],
+     * A chart that plots each item by two numbers. `data` is [{ label, x, y, series }]. `series` is [{ key, label, color }],
      * at most 3: each takes a color and a marker shape (circle, square, triangle). A 4th group and every group after it is
      * drawn together as "Other" in the neutral color with a diamond. Marks that share a group share a color and a shape.
      */
@@ -21075,6 +21241,10 @@ declare namespace LocalJSX {
           * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
         "onCf-point-focus"?: (event: CfScatterPlotCustomEvent<ChartFocus>) => void;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
@@ -22116,6 +22286,10 @@ declare namespace LocalJSX {
           * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
         "onCf-point-focus"?: (event: CfStatusStripCustomEvent<ChartFocus>) => void;
+        /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
         /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
@@ -23524,6 +23698,10 @@ declare namespace LocalJSX {
          */
         "onCf-point-focus"?: (event: CfTreemapCustomEvent<ChartFocus>) => void;
         /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
@@ -23651,6 +23829,10 @@ declare namespace LocalJSX {
          */
         "onCf-point-focus"?: (event: CfWaterfallChartCustomEvent<ChartFocus>) => void;
         /**
+          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
+         */
+        "palette"?: ChartPalette;
+        /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
@@ -23700,6 +23882,7 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
         "hideTooltip": boolean;
         "hideLegend": boolean;
@@ -23758,6 +23941,7 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
         "hideTooltip": boolean;
         "hideLegend": boolean;
@@ -23841,6 +24025,7 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
         "hideTooltip": boolean;
         "hideLegend": boolean;
@@ -23909,6 +24094,7 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
         "hideTooltip": boolean;
         "hideLegend": boolean;
@@ -24308,6 +24494,7 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
         "hideTooltip": boolean;
         "hideLegend": boolean;
@@ -24323,6 +24510,7 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
         "hideTooltip": boolean;
         "hideLegend": boolean;
@@ -24343,6 +24531,7 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
         "hideTooltip": boolean;
         "hideLegend": boolean;
@@ -24358,11 +24547,12 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
         "hideTooltip": boolean;
         "hideLegend": boolean;
         "hideAxes": boolean;
-        "scale": 'blue' | InfoScale | 'red';
+        "scale": 'default' | 'error';
         "min": number;
         "max": number;
         "valueLabel": string;
@@ -24429,6 +24619,7 @@ declare namespace LocalJSX {
         "framed": boolean;
         "interactive": boolean;
         "minVisible": number;
+        "palette": ChartPalette;
     }
     interface CfLegendItemAttributes {
         "label": string;
@@ -24502,6 +24693,7 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
         "hideTooltip": boolean;
         "hideLegend": boolean;
@@ -24646,6 +24838,7 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
         "hideTooltip": boolean;
         "hideLegend": boolean;
@@ -24710,6 +24903,7 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
         "hideTooltip": boolean;
         "hideLegend": boolean;
@@ -24726,6 +24920,7 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
         "hideTooltip": boolean;
         "hideLegend": boolean;
@@ -24747,6 +24942,7 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
         "hideTooltip": boolean;
         "hideLegend": boolean;
@@ -24762,6 +24958,7 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
         "hideTooltip": boolean;
         "hideLegend": boolean;
@@ -24776,6 +24973,7 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
         "hideTooltip": boolean;
         "hideLegend": boolean;
@@ -24804,6 +25002,7 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
         "hideTooltip": boolean;
         "hideLegend": boolean;
@@ -24838,6 +25037,7 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
         "hideTooltip": boolean;
         "hideLegend": boolean;
@@ -24852,6 +25052,7 @@ declare namespace LocalJSX {
         "label": string;
         "caption": string;
         "size": Size;
+        "palette": ChartPalette;
         "color": number;
     }
     interface CfScatterPlotAttributes {
@@ -24861,6 +25062,7 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
         "hideTooltip": boolean;
         "hideLegend": boolean;
@@ -25030,6 +25232,7 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
         "hideTooltip": boolean;
         "hideLegend": boolean;
@@ -25234,6 +25437,7 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
         "hideTooltip": boolean;
         "hideLegend": boolean;
@@ -25253,6 +25457,7 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "unit": string;
         "size": Size;
+        "palette": ChartPalette;
         "hideTable": boolean;
         "hideTooltip": boolean;
         "hideLegend": boolean;
@@ -25885,7 +26090,7 @@ declare module "@stencil/core" {
             /**
              * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `data` is
              * [{ id, label, series, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
-             * start. `series` names the phases: [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
+             * start. `series` names the phases: [{ key, label, color }], and each phase takes the chart color of its position or its own `color`, from 1 to 8.
              * A wide container shows a task list column beside the bars; a narrow one shows each task name above its bar.
              * With `layout="lanes"` it is a roadmap: each phase that has a `key` is a lane, the columns are quarters or months (`period`), and a task
              * is a bar with its name inside, from the period of its start to the period of its end. Bars that do not overlap share a row of their
@@ -25901,7 +26106,7 @@ declare module "@stencil/core" {
             /**
              * A grid whose cells are tinted by value, such as spend for each account in each month. `data` is
              * [{ label, values }]: one item for each row, with its values by column. `series` names the columns: [{ key, label, short }]. A missing value is an empty cell. The color
-             * comes from a 9-step sequential scale (`scale`: blue, the scale of the info color, or red). The value shows in a cell when it fits, in the
+             * comes from a 9-step sequential scale (`scale`: the scale of the palette, or shades of the error color). The value shows in a cell when it fits, in the
              * tooltip, in the keyboard reading, and in the data table.
              */
             "cf-heatmap": LocalJSX.IntrinsicElements["cf-heatmap"] & JSXBase.HTMLAttributes<HTMLCfHeatmapElement>;
@@ -25956,9 +26161,9 @@ declare module "@stencil/core" {
             "cf-key-value-list-row": LocalJSX.IntrinsicElements["cf-key-value-list-row"] & JSXBase.HTMLAttributes<HTMLCfKeyValueListRowElement>;
             /**
              * A legend says what the marks of a chart or a diagram mean: a mark and its label. The entries are a property, tags between the tags of
-             * the legend, or both. `items` is [{ label, value, slot, color, shape, icon, section, key }]. `slot` is the chart color from 1 to 8, or a
-             * severity level (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of
-             * its position. `color` is a palette color name, for a category that is not a chart series. A `cf-legend-item` tag takes the same
+             * the legend, or both. `items` is [{ label, value, color, shape, icon, section, key }]. `color` is a chart color from 1 to 8, a severity level
+             * (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`), or the name of a palette color, for a category that is not
+             * a chart series. An entry without a `color` takes the chart color of its position. A `cf-legend-item` tag takes the same
              * settings.
              * A mark is a swatch of a color in a shape, an icon, or the symbol of a diagram: a node, a connector, a group or a step (`symbol`).
              * Entries with the same `section` stand together under that title. With `interactive`, each entry is a button that switches its series
@@ -26234,7 +26439,7 @@ declare module "@stencil/core" {
              */
             "cf-ring-progress": LocalJSX.IntrinsicElements["cf-ring-progress"] & JSXBase.HTMLAttributes<HTMLCfRingProgressElement>;
             /**
-             * A chart that plots each item by two numbers. `data` is [{ label, x, y, series }]. `series` is [{ key, label, slot }],
+             * A chart that plots each item by two numbers. `data` is [{ label, x, y, series }]. `series` is [{ key, label, color }],
              * at most 3: each takes a color and a marker shape (circle, square, triangle). A 4th group and every group after it is
              * drawn together as "Other" in the neutral color with a diamond. Marks that share a group share a color and a shape.
              */

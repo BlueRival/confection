@@ -4,7 +4,7 @@ import type { ChartRow } from '../chart.helpers';
 export interface ScatterGroupInput {
   key: string;
   label: string;
-  slot?: number;
+  color?: number;
 }
 
 // The marker shape of a group.
@@ -14,7 +14,7 @@ export type ScatterShape = 'circle' | 'square' | 'triangle' | 'diamond';
 export interface ScatterGroup {
   key: string;
   label: string;
-  slot?: number;
+  color?: number;
   shape: ScatterShape;
   other?: boolean;
   single?: boolean;

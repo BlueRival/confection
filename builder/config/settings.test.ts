@@ -93,6 +93,7 @@ const SETTINGS: ReadonlyMap<string, Pair> = new Map<string, Pair>([
   ['shape.corners', [{}, { shape: { corners: 12 } }]],
   ['shape.lines', [{}, { shape: { lines: 'strong' } }]],
   ['shape.elevation', [{}, { shape: { elevation: 'flat' } }]],
+  ['chart.defaultPalette', [{}, { chart: { defaultPalette: 'grayscale' } }]],
   ['formats.preset', top('formats', { preset: 'uk' })],
   ['formats.date', top('formats', { date: 'D MMM YYYY' })],
   ['formats.time', top('formats', { time: '24h' })],
@@ -149,7 +150,7 @@ it('says that the neutral has no hue by name when the config lists its families'
 });
 
 // A brand file states principles that hold for the whole library. Each component and part takes its look from them. The font of headings is one,
-// and so is the color of surfaces, which every card, field and panel shares.
+// so is the color of surfaces, which every card, field and panel shares, and so are the colors of all charts.
 it('has no setting for a single component or part', () => {
   const folder = path.join(import.meta.dirname, '..', '..', 'src', 'components');
   const components = fs.globSync('*/*/', { cwd: folder }).map((one) => path.basename(one).replaceAll('-', ''));
@@ -158,5 +159,5 @@ it('has no setting for a single component or part', () => {
   const named = words.filter((word) => [...components, ...parts].some((part) => word === part || word === `${part}s`) || word.endsWith('action'));
   // Proof that the folders were found. The number falls as specific components become examples.
   expect(components.length).toBeGreaterThan(100);
-  expect([...new Set(named)]).toEqual(['headings', 'surface']);
+  expect([...new Set(named)]).toEqual(['chart', 'headings', 'surface']);
 });

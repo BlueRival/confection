@@ -68,20 +68,18 @@ function exactY(oklch: OklchColor): number {
   return 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b);
 }
 
-// 80 halvings of [0, 1]. Once the middle is one of the two ends, the interval cannot shrink: the next halvings change nothing.
+// Halves [0, 1] until the interval is far smaller than one step of an 8-bit color.
+const SETTLED = 1e-9;
+
 function solveLightness(targetY: number, c: number, h: number | undefined): number {
   let lo = 0;
   let hi = 1;
-  for (let i = 0; i < 80; i++) {
+  while (hi - lo > SETTLED) {
     const mid = (lo + hi) / 2;
-    const settled = mid === lo || mid === hi;
     if (exactY({ mode: 'oklch', l: mid, c, h }) < targetY) {
       lo = mid;
     } else {
       hi = mid;
-    }
-    if (settled) {
-      break;
     }
   }
   return (lo + hi) / 2;
@@ -164,13 +162,23 @@ function hexToOklch(hex: string): OklchColor {
   return toOklch({ mode: 'rgb', r: r / 255, g: g / 255, b: b / 255 });
 }
 
-type Tone = { readonly c: number; readonly h: number | undefined };
+/** A hue with its strength, without a lightness. */
+export type Tone = { readonly c: number; readonly h: number | undefined };
 
-function solveRamp(toneOf: (grade: Grade) => Tone): Record<Grade, string> {
+/** The hue and the chroma of a color. A gray has no hue. */
+export function toneOf(hex: string): Tone {
+  const { c, h } = hexToOklch(hex);
+  return c < NO_HUE ? { c: 0, h: undefined } : { c, h };
+}
+
+/** The color of a tone at a relative luminance. A chroma that no screen shows at that luminance is lowered until it fits. */
+export function colorAt({ c, h }: Tone, y: number): string {
+  return rgbToHex(fitBytes(rgbBytes({ mode: 'oklch', l: solveLightness(y, c, h), c, h }), y));
+}
+
+function solveRamp(toneAt: (grade: Grade) => Tone): Record<Grade, string> {
   const hexOf = (g: Grade): string => {
-    const { c, h } = toneOf(g);
-    const l = solveLightness(TARGET_Y[g], c, h);
-    return rgbToHex(fitBytes(rgbBytes({ mode: 'oklch', l, c, h }), TARGET_Y[g]));
+    return colorAt(toneAt(g), TARGET_Y[g]);
   };
   // Every grade is written out, so the compiler refuses a ramp that lacks one.
   return {

@@ -266,6 +266,12 @@ export const pageStyles = (prefix: string): string => `${windowStyles(prefix)}.s
   inline-size: 4rem;
   border: 1px solid var(--${prefix}-color-border-default);
 }
+.browser-page .browser-palettes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 2rem;
+}
+
 .browser-page .browser-choices {
   margin-block-end: 1.5rem;
   max-inline-size: none;

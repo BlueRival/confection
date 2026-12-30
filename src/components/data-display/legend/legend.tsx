@@ -1,9 +1,11 @@
 // Implements components/legend/spec.md, spec version 0.3.0. Renders the css-elements legend inside its shadow root.
 import { Component, Element, Event, Prop, State, h } from '@stencil/core';
 import type { EventEmitter, VNode } from '@stencil/core';
+import { paletteStyle } from '../../../shared/chart-palette';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon/icon';
 import { textOf } from '../../../shared/language/language';
+import type { ChartPalette } from '../../../shared/setting-types';
 import { ChildItems } from '../../../shared/slots';
 import { entryOf, markOf, sectionsOf } from './legend.marks';
 import type { LegendSection } from './legend.marks';
@@ -16,9 +18,9 @@ const keyOf = (entry: LegendEntry): string => entry.key ?? entry.label;
 
 /**
  * A legend says what the marks of a chart or a diagram mean: a mark and its label. The entries are a property, tags between the tags of
- * the legend, or both. `items` is [{ label, value, slot, color, shape, icon, section, key }]. `slot` is the chart color from 1 to 8, or a
- * severity level (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of
- * its position. `color` is a palette color name, for a category that is not a chart series. A `cf-legend-item` tag takes the same
+ * the legend, or both. `items` is [{ label, value, color, shape, icon, section, key }]. `color` is a chart color from 1 to 8, a severity level
+ * (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`), or the name of a palette color, for a category that is not
+ * a chart series. An entry without a `color` takes the chart color of its position. A `cf-legend-item` tag takes the same
  * settings.
  *
  * A mark is a swatch of a color in a shape, an icon, or the symbol of a diagram: a node, a connector, a group or a step (`symbol`).
@@ -76,6 +78,8 @@ export class CfLegend extends CfInteractive {
   @Prop({ mutable: true }) hidden: string[] = [];
   /** The fewest entries that must stay on. */
   @Prop() minVisible = 1;
+  /** The set of colors of the marks: the one of the chart that the legend explains. Without one, it takes `chart.defaultPalette` of the config. */
+  @Prop() palette?: ChartPalette;
   /** The entries to show, as a list. */
   @Prop({ mutable: true }) items: LegendItem[] = [];
 
@@ -184,6 +188,7 @@ export class CfLegend extends CfInteractive {
       <ul
         part="base"
         class={classes}
+        style={paletteStyle(this.palette)}
         role="list"
         aria-labelledby={titled ? `title-${place}` : byHeading ? 'heading' : undefined}
         aria-label={titled || byHeading ? undefined : this.label || textOf(this.host, 'chartLegend')}

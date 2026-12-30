@@ -35,7 +35,7 @@
 - 4.1.2 Name, role, value: the plot has role `group` and a name with the chart title, its type, and how to read it.
 - 4.1.3 Status messages: the active reading is announced through a polite live region.
 - ARIA pattern: no APG pattern covers a chart. The plot is one focusable group, and arrow keys step through its values.
-- Text inside a wedge is white, or dark on the gold slot and on Other, and meets 4.5:1 against the wedge. A wedge with no room for its text has no label.
+- Text inside a wedge is light or dark, whichever reads better on the color, and meets 4.5:1 against the wedge. A wedge with no room for its text has no label.
 
 ## Related items
 

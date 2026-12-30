@@ -6,9 +6,8 @@ import type { VNode } from '@stencil/core';
 import { CfRowChart } from '../../../shared/chart';
 import { formatValue, wrapLabel, GLYPH } from '../../../shared/chart.helpers';
 import { gridIndex, textWidth, thinEvery, LABEL_GAP, AXIS_GLYPH } from '../../../shared/chart-parts/chart-parts';
-import { FONT, GAP, HEADER, ROW, scaleNameOf, stepOf } from './heatmap.helpers';
+import { FONT, GAP, HEADER, ROW, stepOf } from './heatmap.helpers';
 import type { HeatLayout, HeatLine } from './heatmap.types';
-import type { InfoScale } from '../../../generated/values';
 import { textOf } from '../../../shared/language/language';
 import type { ChartPoint } from '../../../shared/chart.helpers';
 import type { TextKey } from '../../../shared/language/english';
@@ -20,7 +19,7 @@ const axisWidth = (text: string): number => textWidth(text, FONT, AXIS_GLYPH);
 /**
  * A grid whose cells are tinted by value, such as spend for each account in each month. `data` is
  * [{ label, values }]: one item for each row, with its values by column. `series` names the columns: [{ key, label, short }]. A missing value is an empty cell. The color
- * comes from a 9-step sequential scale (`scale`: blue, the scale of the info color, or red). The value shows in a cell when it fits, in the
+ * comes from a 9-step sequential scale (`scale`: the scale of the palette, or shades of the error color). The value shows in a cell when it fits, in the
  * tooltip, in the keyboard reading, and in the data table.
  *
  * @part figure - The figure that holds the scale, the plot, the summary, and the data table.
@@ -39,7 +38,6 @@ const axisWidth = (text: string): number => textWidth(text, FONT, AXIS_GLYPH);
     '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
     'heatmap.css',
-    '../../../generated/heatmap-info-scale.css',
     '../../../shared/skeleton-shape.css',
     '../../../shared/chart-empty.css',
     'heatmap.host.css',
@@ -51,8 +49,8 @@ export class CfHeatmap extends CfRowChart {
 
   /** The columns to show, as a list of { key, label, short }. */
   @Prop() series: HeatLine[] = [];
-  /** The color scale: blue, the scale of the info color, or red. */
-  @Prop({ reflect: true }) scale: 'blue' | InfoScale | 'red' = 'blue';
+  /** The color of the amounts: that of the palette, or the color of errors for things that are bad, such as faults. */
+  @Prop({ reflect: true }) scale: 'default' | 'error' = 'default';
   /** The lowest value. */
   @Prop() min?: number;
   /** The highest value. */
@@ -141,7 +139,7 @@ export class CfHeatmap extends CfRowChart {
   }
 
   private scaleClass(): string {
-    return scaleNameOf(this.scale);
+    return this.scale === 'error' ? 'error' : 'default';
   }
 
   // Called only from super.renderLoaded, which renderLoaded reaches only with data.

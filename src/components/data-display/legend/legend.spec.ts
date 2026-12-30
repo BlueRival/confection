@@ -49,7 +49,7 @@ describe('legend', () => {
 const ITEMS = [
   { key: 'a', label: 'North' },
   { key: 'b', label: 'South' },
-  { key: 'c', label: 'Total', tone: 'neutral', shape: 'line', slot: 12 },
+  { key: 'c', label: 'Total', tone: 'neutral', shape: 'line', color: 12 },
 ];
 const pressed = (host: HTMLElement): (string | null)[] => allInside(host, '[part="button"]').map((one) => one.getAttribute('aria-pressed'));
 

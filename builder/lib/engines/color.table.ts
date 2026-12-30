@@ -105,7 +105,9 @@ export const divergingSchema = z
   .refine(sameSteps, SAME_STEPS)
   .readonly();
 const bandGroupSchema = z.object({ group: z.literal('band') }).readonly();
-const groupSchema = z.discriminatedUnion('group', [categoricalSchema, sequentialSchema, divergingSchema, bandGroupSchema]);
+/** Asks for the sets of chart colors, which are made from the chart colors of the table (chart-palette-values.ts). */
+const palettesGroupSchema = z.object({ group: z.literal('palettes') }).readonly();
+const groupSchema = z.discriminatedUnion('group', [categoricalSchema, sequentialSchema, divergingSchema, bandGroupSchema, palettesGroupSchema]);
 export type Group = z.infer<typeof groupSchema>;
 
 /** The role table (builder/stock/semantic-roles.json): the tokens and the groups of tokens. */
