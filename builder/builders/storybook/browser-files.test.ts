@@ -191,3 +191,23 @@ it('has a page for an example, in a group beside the components, with its HTML a
   const page = storyFiles({ ...LIBRARY, items: [{ ...SKIP_LINK, guidance: use }], examples: [example] }).at(-2)?.text;
   expect(page).toContain('See [`order-form`](?path=/docs/examples-forms-order-form--docs).');
 });
+
+const exampleOf = (tag: string) => ({ title: 'Orders', group: 'Pages' as const, description: 'Orders.', samples: [...samples('', tag)] });
+
+describe('an example that is one component with its settings', () => {
+  it('is drawn with its tag and its settings, and its page knows how to write their code', () => {
+    const text = storyFiles({ ...LIBRARY, examples: [exampleOf('x-table')] }).at(-1)?.text ?? '';
+    expect(JSON.parse(/Sample1 = (\{[\s\S]*?\n\});/.exec(text)?.[1] ?? '')).toEqual({
+      name: 'One',
+      args: { size: 'md', rows: [{ id: 'One' }], innerHTML: '' },
+      parameters: { confection: { tag: 'x-table' }, controls: { include: ['HTML', 'Data in the HTML'] } },
+    });
+    expect(text).toContain('"x-table": {\n          "attributes": {\n            "size": "size"');
+    expect(text).toContain('"x-sort"');
+  });
+
+  it('keeps its tag in a library that lacks the component', () => {
+    const text = storyFiles({ ...LIBRARY, examples: [exampleOf('x-gone')] }).at(-1)?.text;
+    expect(text).toContain('"tag": "x-gone"');
+  });
+});

@@ -44,4 +44,16 @@ describe('the code of a sample', () => {
       `document.querySelector('[data-inner="a"]').max = 2;`,
     );
   });
+
+  it('has the script that lets one part open and close another', () => {
+    const actions = [
+      { from: 'add', on: 'click', does: 'show', to: 'dialog' },
+      { from: 'form', on: 'submit', does: 'close', to: 'dialog' },
+    ] as const;
+    const text = code({ tag: undefined, html: '<p>One</p>', actions });
+    expect(text).toContain(
+      `  document.querySelector('#add').addEventListener('click', () => {\n    document.querySelector('#dialog').show();\n  });`,
+    );
+    expect(text).toContain(`'submit', (event) => {\n    event.preventDefault();\n    document.querySelector('#dialog').close();\n  });`);
+  });
 });

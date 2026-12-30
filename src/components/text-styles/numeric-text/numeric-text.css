@@ -1,5 +1,5 @@
 /* Implements components/numeric-text/spec.md, spec version 0.1.0. */
-/** Numeric text is right-aligned text with equal-width digits, so that numbers in a column line up by place value. */
+/** Numeric text is text whose digits all have the same width, so that a value that changes does not shift, and numbers under each other are easy to compare. */
 @layer cf.elements {
   .cf-numeric-text {
     color: var(--cf-color-text-primary);
@@ -9,7 +9,6 @@
     line-height: var(--cf-type-body-md-line-height);
     letter-spacing: var(--cf-type-body-md-letter-spacing);
     font-variant-numeric: tabular-nums;
-    text-align: end;
     white-space: nowrap;
   }
 }

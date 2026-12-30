@@ -31,7 +31,7 @@ const LIST = `<div class="cf-stack">
       <h1 class="cf-page-title">Budget alerts (3)</h1>
       <p class="cf-body-text">Budget alerts email a group when spend reaches a share of the monthly budget.</p>
     </div>
-    <cf-button icon-start="plus">Create budget alert</cf-button>
+    <cf-button id="create-record-open" icon-start="plus">Create budget alert</cf-button>
   </header>
   <cf-data-table data-inner="alerts" caption="Budget alerts" hide-caption></cf-data-table>
 </div>`;
@@ -43,18 +43,23 @@ export const example: Example = {
     'The way from the primary button of a list, through a form, to the new record in the list. A form of three fields or fewer opens in a `modal-dialog`: the dialog moves the focus to the form and back to the button, and Escape closes it. Its fields stand in a `form` with a `stack`, and its `footer` slot holds Cancel and the button that creates the record. A longer form is a page of its own, as the example of a form on a page shows, with the list as the level above it in the `breadcrumb`. While the record is being created the button is `loading`. Afterward the list shows the new record, and a `toast` says that it was created.',
   samples: [
     {
-      name: 'A short form in a dialog over the list',
+      name: 'A short form in a dialog that the button opens',
       html: `${LIST}
-<cf-modal-dialog open heading="Create budget alert">
+<cf-modal-dialog id="create-record-dialog" heading="Create budget alert">
   <cf-form><form novalidate id="create-record-alert" class="cf-stack">
     <cf-text-input name="name" label="Alert name" required hint="Use lowercase letters, numbers, and hyphens."></cf-text-input>
     <cf-text-input name="threshold" label="Threshold" required suffix-text="percent" width="xs" inputmode="numeric" hint="Enter a number from 1 to 100."></cf-text-input>
     <cf-select data-inner="notify" name="notify" label="Who gets the email?" required placeholder="Select a group"></cf-select>
   </form></cf-form>
-  <cf-button slot="footer" variant="tertiary">Cancel</cf-button>
-  <cf-button slot="footer">Create budget alert</cf-button>
+  <cf-button id="create-record-cancel" slot="footer" variant="tertiary">Cancel</cf-button>
+  <cf-button slot="footer" type="submit" form="create-record-alert">Create budget alert</cf-button>
 </cf-modal-dialog>`,
       inner: { alerts: { columns: COLUMNS, rows: ROWS }, notify: { options: GROUPS } },
+      actions: [
+        { from: 'create-record-open', on: 'click', does: 'show', to: 'create-record-dialog' },
+        { from: 'create-record-cancel', on: 'click', does: 'close', to: 'create-record-dialog' },
+        { from: 'create-record-alert', on: 'submit', does: 'close', to: 'create-record-dialog' },
+      ],
     },
     {
       name: 'A longer form as a page of its own, while the record is created',

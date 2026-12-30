@@ -1,6 +1,6 @@
 // Draws a sample of the library in the browser of the library, with the settings that the controls hold now.
 import { action } from 'storybook/actions';
-import type { SampleValue } from '../../spec-support/sample.ts';
+import type { SampleAction, SampleValue } from '../../spec-support/sample.ts';
 import type { KnownComponent, Settings, ShownSample } from './sample-code.ts';
 import { sampleCode } from './sample-code.ts';
 import { keepPage } from './sample-links.ts';
@@ -18,6 +18,7 @@ interface StoryContext {
   readonly parameters: {
     readonly confection?: {
       readonly tag?: string;
+      readonly actions?: readonly SampleAction[];
       readonly components: Readonly<Record<string, KnownComponent>>;
       readonly events: readonly string[];
     };
@@ -28,7 +29,7 @@ const NOTHING_KNOWN: KnownComponent = { attributes: {}, defaults: {} };
 
 function readSample({ args, parameters }: StoryContext): ShownSample {
   const { innerHTML = '', innerSettings = {}, ...settings } = args;
-  return { tag: parameters.confection?.tag, settings, html: innerHTML, inner: innerSettings };
+  return { tag: parameters.confection?.tag, settings, html: innerHTML, inner: innerSettings, actions: parameters.confection?.actions };
 }
 
 // A control that was never touched holds nothing, and then the component keeps its default.
@@ -36,9 +37,26 @@ function set(element: Element, settings: Settings): void {
   Object.assign(element, Object.fromEntries(Object.entries(settings).filter(([, value]) => value !== undefined)));
 }
 
+// Something in a sample that opens and closes, such as a dialog.
+type Opening = Element & Partial<Readonly<Record<SampleAction['does'], () => Promise<void>>>>;
+
+// The parts are found when a person uses them, because the HTML can be changed.
+function connect(sample: Element, { from, on, does, to }: SampleAction): void {
+  sample.addEventListener(on, (event) => {
+    if (!event.composedPath().some((one) => one instanceof Element && one.id === from)) {
+      return;
+    }
+    if (on === 'submit') {
+      event.preventDefault();
+    }
+    const target = sample.querySelector<Opening>(`#${CSS.escape(to)}`);
+    void target?.[does]?.();
+  });
+}
+
 /** The element of a story. */
 export function showSample(args: Args, context: StoryContext): Element {
-  const { tag, settings, html, inner } = readSample({ ...context, args });
+  const { tag, settings, html, inner, actions = [] } = readSample({ ...context, args });
   const element = document.createElement(tag ?? 'div');
   element.innerHTML = html;
   for (const [name, values] of Object.entries(inner)) {
@@ -50,6 +68,7 @@ export function showSample(args: Args, context: StoryContext): Element {
   for (const event of context.parameters.confection?.events ?? []) {
     element.addEventListener(event, action(event));
   }
+  actions.forEach((one) => connect(element, one));
   keepPage(element);
   return element;
 }

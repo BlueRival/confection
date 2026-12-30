@@ -1,4 +1,4 @@
-import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_chunk_7QPJUEZN as r,showSample as o}from"./library.js";var ee=e({Sample1:()=>ie,Sample2:()=>n,Sample3:()=>ae,__namedExportsOrder:()=>oe,default:()=>re}),re,ie,n,ae,oe;function se(){return(se=t((()=>{r(),re={render:o,title:`Examples/Actions/Print control`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A control that opens the print window of the browser. It is a [`button`](?path=/docs/components-actions-button--docs) with the icon `printer` and one line of script, `window.print()`. The page needs a print stylesheet; the browser prints what that stylesheet leaves."}},confection:{guidance:``,components:{},events:[]}}},ie={name:`A button with an icon and a text`,args:{innerHTML:`<cf-button
+import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_chunk_J37U4ITD as r,showSample as o}from"./library.js";var ee=e({Sample1:()=>ie,Sample2:()=>n,Sample3:()=>ae,__namedExportsOrder:()=>oe,default:()=>re}),re,ie,n,ae,oe;function se(){return(se=t((()=>{r(),re={render:o,title:`Examples/Actions/Print control`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A control that opens the print window of the browser. It is a [`button`](?path=/docs/components-actions-button--docs) with the icon `printer` and one line of script, `window.print()`. The page needs a print stylesheet; the browser prints what that stylesheet leaves."}},confection:{guidance:``,components:{},events:[]}}},ie={name:`A button with an icon and a text`,args:{innerHTML:`<cf-button
   variant="secondary"
   icon-start="printer"
   label="Print this page"
@@ -520,21 +520,10 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...y.parameters?.docs?.source}}}})))()}var gt=e({Sample1:()=>b,Sample2:()=>x,Sample3:()=>S,__namedExportsOrder:()=>en,default:()=>_t}),_t,b,x,S,en;function tn(){return(tn=t((()=>{r(),_t={render:o,title:`Examples/Charts/Burn-down and burn-up`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The work of a sprint or a project against its plan. Both are a [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs): the measured series is a line in color, and the series with `plan: true` is the dashed ideal line. Dates that have not come yet hold `null`, so the measured line stops at today."}},confection:{guidance:``,components:{},events:[]}}},b={name:`Burn-down: the work that is left`,args:{label:`Story points remaining, sprint 41`,series:[{key:`left`,label:`Story points remaining`},{key:`ideal`,label:`Ideal`,plan:!0}],data:[{date:`2026-10-05`,values:{left:54,ideal:54}},{date:`2026-10-06`,values:{left:50,ideal:49.1}},{date:`2026-10-07`,values:{left:47,ideal:44.2}},{date:`2026-10-08`,values:{left:41,ideal:39.3}},{date:`2026-10-09`,values:{left:38,ideal:34.4}},{date:`2026-10-10`,values:{left:38,ideal:29.5}},{date:`2026-10-11`,values:{left:38,ideal:24.5}},{date:`2026-10-12`,values:{left:33,ideal:19.6}},{date:`2026-10-13`,values:{left:29,ideal:14.7}},{date:`2026-10-14`,values:{left:null,ideal:9.8}},{date:`2026-10-15`,values:{left:null,ideal:4.9}},{date:`2026-10-16`,values:{left:null,ideal:0}}],min:0,summary:`On October 13, 29 of 54 story points remain. The ideal line is at 15.`,innerHTML:``},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},x={name:`Burn-up: the work that is done, against a scope that grew`,args:{label:`Roadmap items completed, portal project`,series:[{key:`done`,label:`Completed`},{key:`scope`,label:`Scope`,slot:2},{key:`ideal`,label:`Ideal`,plan:!0}],data:[{date:`2026-10-05`,values:{done:0,scope:40,ideal:0}},{date:`2026-10-06`,values:{done:3,scope:40,ideal:2.9}},{date:`2026-10-07`,values:{done:5,scope:40,ideal:5.8}},{date:`2026-10-08`,values:{done:8,scope:40,ideal:8.6}},{date:`2026-10-09`,values:{done:11,scope:40,ideal:11.5}},{date:`2026-10-10`,values:{done:11,scope:40,ideal:14.4}},{date:`2026-10-11`,values:{done:11,scope:40,ideal:17.2}},{date:`2026-10-12`,values:{done:15,scope:40,ideal:20.1}},{date:`2026-10-13`,values:{done:18,scope:40,ideal:23}},{date:`2026-10-14`,values:{done:20,scope:46,ideal:25.9}},{date:`2026-10-15`,values:{done:24,scope:46,ideal:28.8}},{date:`2026-10-16`,values:{done:27,scope:46,ideal:31.6}},{date:`2026-10-17`,values:{done:null,scope:46,ideal:34.5}},{date:`2026-10-18`,values:{done:null,scope:46,ideal:37.4}},{date:`2026-10-19`,values:{done:null,scope:46,ideal:40.2}},{date:`2026-10-20`,values:{done:null,scope:46,ideal:43.1}},{date:`2026-10-21`,values:{done:null,scope:46,ideal:46}}],min:0,annotations:[{date:`2026-10-14`,series:`scope`,text:`Scope grew by 6 items`}],summary:`On October 16, 27 of 46 items are done. Scope grew by 6 items on October 14.`,innerHTML:``},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},S={name:`Burn-down, small`,args:{label:`Story points remaining, sprint 41`,size:`sm`,series:[{key:`left`,label:`Remaining`},{key:`ideal`,label:`Ideal`,plan:!0}],data:[{date:`2026-10-05`,values:{left:54,ideal:54}},{date:`2026-10-06`,values:{left:50,ideal:49.1}},{date:`2026-10-07`,values:{left:47,ideal:44.2}},{date:`2026-10-08`,values:{left:41,ideal:39.3}},{date:`2026-10-09`,values:{left:38,ideal:34.4}},{date:`2026-10-10`,values:{left:38,ideal:29.5}},{date:`2026-10-11`,values:{left:38,ideal:24.5}},{date:`2026-10-12`,values:{left:33,ideal:19.6}},{date:`2026-10-13`,values:{left:29,ideal:14.7}},{date:`2026-10-14`,values:{left:null,ideal:9.8}},{date:`2026-10-15`,values:{left:null,ideal:4.9}},{date:`2026-10-16`,values:{left:null,ideal:0}}],min:0,summary:`On October 13, 29 of 54 story points remain.`,innerHTML:``},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},en=[`Sample1`,`Sample2`,`Sample3`],b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{
+}`,...y.parameters?.docs?.source}}}})))()}var gt=e({Sample1:()=>b,Sample2:()=>x,Sample3:()=>S,__namedExportsOrder:()=>en,default:()=>_t}),_t,b,x,S,en;function tn(){return(tn=t((()=>{r(),_t={render:o,title:`Examples/Charts/Burn-down and burn-up`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The work of a sprint or a project against its plan. Both are a [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs): the measured series is a line in color, and the series with `plan: true` is the dashed ideal line. Dates that have not come yet hold `null`, so the measured line stops at today."}},confection:{guidance:``,components:{"cf-line-chart":{attributes:{dateLabel:`date-label`,format:`format`,headingLevel:`heading-level`,hideLegend:`hide-legend`,hideTable:`hide-table`,label:`label`,layout:`layout`,max:`max`,min:`min`,size:`size`,skeletonActive:`skeleton-active`,summary:`summary`,unit:`unit`},defaults:{annotations:[],data:[],format:`number`,headingLevel:3,hideLegend:!1,hideTable:!1,label:``,layout:`auto`,references:[],series:[],size:`md`,skeletonActive:!1,summary:``,unit:``}}},events:[`cf-point-focus`]}}},b={name:`Burn-down: the work that is left`,args:{annotations:[],data:[{date:`2026-10-05`,values:{left:54,ideal:54}},{date:`2026-10-06`,values:{left:50,ideal:49.1}},{date:`2026-10-07`,values:{left:47,ideal:44.2}},{date:`2026-10-08`,values:{left:41,ideal:39.3}},{date:`2026-10-09`,values:{left:38,ideal:34.4}},{date:`2026-10-10`,values:{left:38,ideal:29.5}},{date:`2026-10-11`,values:{left:38,ideal:24.5}},{date:`2026-10-12`,values:{left:33,ideal:19.6}},{date:`2026-10-13`,values:{left:29,ideal:14.7}},{date:`2026-10-14`,values:{left:null,ideal:9.8}},{date:`2026-10-15`,values:{left:null,ideal:4.9}},{date:`2026-10-16`,values:{left:null,ideal:0}}],format:`number`,headingLevel:3,hideLegend:!1,hideTable:!1,label:`Story points remaining, sprint 41`,layout:`auto`,references:[],series:[{key:`left`,label:`Story points remaining`},{key:`ideal`,label:`Ideal`,plan:!0}],size:`md`,skeletonActive:!1,summary:`On October 13, 29 of 54 story points remain. The ideal line is at 15.`,unit:``,min:0,innerHTML:``},parameters:{confection:{tag:`cf-line-chart`},controls:{include:[`HTML`,`Data in the HTML`]}}},x={name:`Burn-up: the work that is done, against a scope that grew`,args:{annotations:[{date:`2026-10-14`,series:`scope`,text:`Scope grew by 6 items`}],data:[{date:`2026-10-05`,values:{done:0,scope:40,ideal:0}},{date:`2026-10-06`,values:{done:3,scope:40,ideal:2.9}},{date:`2026-10-07`,values:{done:5,scope:40,ideal:5.8}},{date:`2026-10-08`,values:{done:8,scope:40,ideal:8.6}},{date:`2026-10-09`,values:{done:11,scope:40,ideal:11.5}},{date:`2026-10-10`,values:{done:11,scope:40,ideal:14.4}},{date:`2026-10-11`,values:{done:11,scope:40,ideal:17.2}},{date:`2026-10-12`,values:{done:15,scope:40,ideal:20.1}},{date:`2026-10-13`,values:{done:18,scope:40,ideal:23}},{date:`2026-10-14`,values:{done:20,scope:46,ideal:25.9}},{date:`2026-10-15`,values:{done:24,scope:46,ideal:28.8}},{date:`2026-10-16`,values:{done:27,scope:46,ideal:31.6}},{date:`2026-10-17`,values:{done:null,scope:46,ideal:34.5}},{date:`2026-10-18`,values:{done:null,scope:46,ideal:37.4}},{date:`2026-10-19`,values:{done:null,scope:46,ideal:40.2}},{date:`2026-10-20`,values:{done:null,scope:46,ideal:43.1}},{date:`2026-10-21`,values:{done:null,scope:46,ideal:46}}],format:`number`,headingLevel:3,hideLegend:!1,hideTable:!1,label:`Roadmap items completed, portal project`,layout:`auto`,references:[],series:[{key:`done`,label:`Completed`},{key:`scope`,label:`Scope`,slot:2},{key:`ideal`,label:`Ideal`,plan:!0}],size:`md`,skeletonActive:!1,summary:`On October 16, 27 of 46 items are done. Scope grew by 6 items on October 14.`,unit:``,min:0,innerHTML:``},parameters:{confection:{tag:`cf-line-chart`},controls:{include:[`HTML`,`Data in the HTML`]}}},S={name:`Burn-down, small`,args:{annotations:[],data:[{date:`2026-10-05`,values:{left:54,ideal:54}},{date:`2026-10-06`,values:{left:50,ideal:49.1}},{date:`2026-10-07`,values:{left:47,ideal:44.2}},{date:`2026-10-08`,values:{left:41,ideal:39.3}},{date:`2026-10-09`,values:{left:38,ideal:34.4}},{date:`2026-10-10`,values:{left:38,ideal:29.5}},{date:`2026-10-11`,values:{left:38,ideal:24.5}},{date:`2026-10-12`,values:{left:33,ideal:19.6}},{date:`2026-10-13`,values:{left:29,ideal:14.7}},{date:`2026-10-14`,values:{left:null,ideal:9.8}},{date:`2026-10-15`,values:{left:null,ideal:4.9}},{date:`2026-10-16`,values:{left:null,ideal:0}}],format:`number`,headingLevel:3,hideLegend:!1,hideTable:!1,label:`Story points remaining, sprint 41`,layout:`auto`,references:[],series:[{key:`left`,label:`Remaining`},{key:`ideal`,label:`Ideal`,plan:!0}],size:`sm`,skeletonActive:!1,summary:`On October 13, 29 of 54 story points remain.`,unit:``,min:0,innerHTML:``},parameters:{confection:{tag:`cf-line-chart`},controls:{include:[`HTML`,`Data in the HTML`]}}},en=[`Sample1`,`Sample2`,`Sample3`],b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{
   "name": "Burn-down: the work that is left",
   "args": {
-    "label": "Story points remaining, sprint 41",
-    "series": [
-      {
-        "key": "left",
-        "label": "Story points remaining"
-      },
-      {
-        "key": "ideal",
-        "label": "Ideal",
-        "plan": true
-      }
-    ],
+    "annotations": [],
     "data": [
       {
         "date": "2026-10-05",
@@ -621,11 +610,35 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
         }
       }
     ],
-    "min": 0,
+    "format": "number",
+    "headingLevel": 3,
+    "hideLegend": false,
+    "hideTable": false,
+    "label": "Story points remaining, sprint 41",
+    "layout": "auto",
+    "references": [],
+    "series": [
+      {
+        "key": "left",
+        "label": "Story points remaining"
+      },
+      {
+        "key": "ideal",
+        "label": "Ideal",
+        "plan": true
+      }
+    ],
+    "size": "md",
+    "skeletonActive": false,
     "summary": "On October 13, 29 of 54 story points remain. The ideal line is at 15.",
+    "unit": "",
+    "min": 0,
     "innerHTML": ""
   },
   "parameters": {
+    "confection": {
+      "tag": "cf-line-chart"
+    },
     "controls": {
       "include": [
         "HTML",
@@ -636,21 +649,11 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
 }`,...b.parameters?.docs?.source}}},x.parameters={...x.parameters,docs:{...x.parameters?.docs,source:{originalSource:`{
   "name": "Burn-up: the work that is done, against a scope that grew",
   "args": {
-    "label": "Roadmap items completed, portal project",
-    "series": [
+    "annotations": [
       {
-        "key": "done",
-        "label": "Completed"
-      },
-      {
-        "key": "scope",
-        "label": "Scope",
-        "slot": 2
-      },
-      {
-        "key": "ideal",
-        "label": "Ideal",
-        "plan": true
+        "date": "2026-10-14",
+        "series": "scope",
+        "text": "Scope grew by 6 items"
       }
     ],
     "data": [
@@ -791,18 +794,40 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
         }
       }
     ],
-    "min": 0,
-    "annotations": [
+    "format": "number",
+    "headingLevel": 3,
+    "hideLegend": false,
+    "hideTable": false,
+    "label": "Roadmap items completed, portal project",
+    "layout": "auto",
+    "references": [],
+    "series": [
       {
-        "date": "2026-10-14",
-        "series": "scope",
-        "text": "Scope grew by 6 items"
+        "key": "done",
+        "label": "Completed"
+      },
+      {
+        "key": "scope",
+        "label": "Scope",
+        "slot": 2
+      },
+      {
+        "key": "ideal",
+        "label": "Ideal",
+        "plan": true
       }
     ],
+    "size": "md",
+    "skeletonActive": false,
     "summary": "On October 16, 27 of 46 items are done. Scope grew by 6 items on October 14.",
+    "unit": "",
+    "min": 0,
     "innerHTML": ""
   },
   "parameters": {
+    "confection": {
+      "tag": "cf-line-chart"
+    },
     "controls": {
       "include": [
         "HTML",
@@ -813,19 +838,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
 }`,...x.parameters?.docs?.source}}},S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
   "name": "Burn-down, small",
   "args": {
-    "label": "Story points remaining, sprint 41",
-    "size": "sm",
-    "series": [
-      {
-        "key": "left",
-        "label": "Remaining"
-      },
-      {
-        "key": "ideal",
-        "label": "Ideal",
-        "plan": true
-      }
-    ],
+    "annotations": [],
     "data": [
       {
         "date": "2026-10-05",
@@ -912,11 +925,35 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
         }
       }
     ],
-    "min": 0,
+    "format": "number",
+    "headingLevel": 3,
+    "hideLegend": false,
+    "hideTable": false,
+    "label": "Story points remaining, sprint 41",
+    "layout": "auto",
+    "references": [],
+    "series": [
+      {
+        "key": "left",
+        "label": "Remaining"
+      },
+      {
+        "key": "ideal",
+        "label": "Ideal",
+        "plan": true
+      }
+    ],
+    "size": "sm",
+    "skeletonActive": false,
     "summary": "On October 13, 29 of 54 story points remain.",
+    "unit": "",
+    "min": 0,
     "innerHTML": ""
   },
   "parameters": {
+    "confection": {
+      "tag": "cf-line-chart"
+    },
     "controls": {
       "include": [
         "HTML",
@@ -924,21 +961,14 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...S.parameters?.docs?.source}}}})))()}var nn=e({Sample1:()=>C,Sample2:()=>w,Sample3:()=>T,__namedExportsOrder:()=>an,default:()=>rn}),rn,C,w,T,an;function on(){return(on=t((()=>{r(),rn={render:o,title:`Examples/Charts/Throughput`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"How much work a team finishes each week, with a rolling average that smooths the weeks out. It is a [`combo-chart`](?path=/docs/components-data-visualization-combo-chart--docs) with two series: the weekly count as bars, and the average as a line. A few lines of code compute the average before the chart gets its data."}},confection:{guidance:``,components:{},events:[]}}},C={name:`Fourteen weeks, 4-week average`,args:{label:`Tickets closed each week, July to October 2026`,categoryLabel:`Week of`,series:[{key:`closed`,label:`Tickets closed`,type:`bar`},{key:`average`,label:`4-week average`,type:`line`}],data:[{label:`Jul 27`,values:{closed:9,average:null}},{label:`Aug 3`,values:{closed:12,average:null}},{label:`Aug 10`,values:{closed:7,average:null}},{label:`Aug 17`,values:{closed:11,average:9.8}},{label:`Aug 24`,values:{closed:14,average:11}},{label:`Aug 31`,values:{closed:10,average:10.5}},{label:`Sep 7`,values:{closed:8,average:10.8}},{label:`Sep 14`,values:{closed:13,average:11.3}},{label:`Sep 21`,values:{closed:15,average:11.5}},{label:`Sep 28`,values:{closed:12,average:12}},{label:`Oct 5`,values:{closed:9,average:12.3}},{label:`Oct 12`,values:{closed:16,average:13}},{label:`Oct 19`,values:{closed:14,average:12.8}},{label:`Oct 26`,values:{closed:17,average:14}}],annotations:[{label:`Sep 7`,series:`closed`,text:`Labor Day week`}],summary:`The team closed 17 tickets in the week of October 26, its highest week.`,innerHTML:``},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},w={name:`Eight weeks, 2-week average, small`,args:{label:`Tickets closed each week, September and October 2026`,size:`sm`,categoryLabel:`Week of`,series:[{key:`closed`,label:`Tickets closed`,type:`bar`},{key:`average`,label:`2-week average`,type:`line`}],data:[{label:`Sep 7`,values:{closed:8,average:9}},{label:`Sep 14`,values:{closed:13,average:10.5}},{label:`Sep 21`,values:{closed:15,average:14}},{label:`Sep 28`,values:{closed:12,average:13.5}},{label:`Oct 5`,values:{closed:9,average:10.5}},{label:`Oct 12`,values:{closed:16,average:12.5}},{label:`Oct 19`,values:{closed:14,average:15}},{label:`Oct 26`,values:{closed:17,average:15.5}}],summary:`The 2-week average rose from 10.5 to 15.5 tickets.`,innerHTML:``},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},T={name:`Six weeks, 3-week average, large`,args:{label:`Tickets closed each week, from September 21, 2026`,size:`lg`,categoryLabel:`Week of`,series:[{key:`closed`,label:`Tickets closed`,type:`bar`},{key:`average`,label:`3-week average`,type:`line`}],data:[{label:`Sep 21`,values:{closed:15,average:12}},{label:`Sep 28`,values:{closed:12,average:13.3}},{label:`Oct 5`,values:{closed:9,average:12}},{label:`Oct 12`,values:{closed:16,average:12.3}},{label:`Oct 19`,values:{closed:14,average:13}},{label:`Oct 26`,values:{closed:17,average:15.7}}],summary:`The team closed between 9 and 17 tickets a week.`,innerHTML:``},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},an=[`Sample1`,`Sample2`,`Sample3`],C.parameters={...C.parameters,docs:{...C.parameters?.docs,source:{originalSource:`{
+}`,...S.parameters?.docs?.source}}}})))()}var nn=e({Sample1:()=>C,Sample2:()=>w,Sample3:()=>T,__namedExportsOrder:()=>an,default:()=>rn}),rn,C,w,T,an;function on(){return(on=t((()=>{r(),rn={render:o,title:`Examples/Charts/Throughput`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"How much work a team finishes each week, with a rolling average that smooths the weeks out. It is a [`combo-chart`](?path=/docs/components-data-visualization-combo-chart--docs) with two series: the weekly count as bars, and the average as a line. A few lines of code compute the average before the chart gets its data."}},confection:{guidance:``,components:{"cf-combo-chart":{attributes:{categoryLabel:`category-label`,format:`format`,hideTable:`hide-table`,label:`label`,size:`size`,skeletonActive:`skeleton-active`,summary:`summary`,unit:`unit`},defaults:{annotations:[],data:[],format:`number`,hideTable:!1,label:``,series:[],size:`md`,skeletonActive:!1,summary:``,unit:``}}},events:[`cf-point-focus`]}}},C={name:`Fourteen weeks, 4-week average`,args:{annotations:[{label:`Sep 7`,series:`closed`,text:`Labor Day week`}],data:[{label:`Jul 27`,values:{closed:9,average:null}},{label:`Aug 3`,values:{closed:12,average:null}},{label:`Aug 10`,values:{closed:7,average:null}},{label:`Aug 17`,values:{closed:11,average:9.8}},{label:`Aug 24`,values:{closed:14,average:11}},{label:`Aug 31`,values:{closed:10,average:10.5}},{label:`Sep 7`,values:{closed:8,average:10.8}},{label:`Sep 14`,values:{closed:13,average:11.3}},{label:`Sep 21`,values:{closed:15,average:11.5}},{label:`Sep 28`,values:{closed:12,average:12}},{label:`Oct 5`,values:{closed:9,average:12.3}},{label:`Oct 12`,values:{closed:16,average:13}},{label:`Oct 19`,values:{closed:14,average:12.8}},{label:`Oct 26`,values:{closed:17,average:14}}],format:`number`,hideTable:!1,label:`Tickets closed each week, July to October 2026`,series:[{key:`closed`,label:`Tickets closed`,type:`bar`},{key:`average`,label:`4-week average`,type:`line`}],size:`md`,skeletonActive:!1,summary:`The team closed 17 tickets in the week of October 26, its highest week.`,unit:``,categoryLabel:`Week of`,innerHTML:``},parameters:{confection:{tag:`cf-combo-chart`},controls:{include:[`HTML`,`Data in the HTML`]}}},w={name:`Eight weeks, 2-week average, small`,args:{annotations:[],data:[{label:`Sep 7`,values:{closed:8,average:9}},{label:`Sep 14`,values:{closed:13,average:10.5}},{label:`Sep 21`,values:{closed:15,average:14}},{label:`Sep 28`,values:{closed:12,average:13.5}},{label:`Oct 5`,values:{closed:9,average:10.5}},{label:`Oct 12`,values:{closed:16,average:12.5}},{label:`Oct 19`,values:{closed:14,average:15}},{label:`Oct 26`,values:{closed:17,average:15.5}}],format:`number`,hideTable:!1,label:`Tickets closed each week, September and October 2026`,series:[{key:`closed`,label:`Tickets closed`,type:`bar`},{key:`average`,label:`2-week average`,type:`line`}],size:`sm`,skeletonActive:!1,summary:`The 2-week average rose from 10.5 to 15.5 tickets.`,unit:``,categoryLabel:`Week of`,innerHTML:``},parameters:{confection:{tag:`cf-combo-chart`},controls:{include:[`HTML`,`Data in the HTML`]}}},T={name:`Six weeks, 3-week average, large`,args:{annotations:[],data:[{label:`Sep 21`,values:{closed:15,average:12}},{label:`Sep 28`,values:{closed:12,average:13.3}},{label:`Oct 5`,values:{closed:9,average:12}},{label:`Oct 12`,values:{closed:16,average:12.3}},{label:`Oct 19`,values:{closed:14,average:13}},{label:`Oct 26`,values:{closed:17,average:15.7}}],format:`number`,hideTable:!1,label:`Tickets closed each week, from September 21, 2026`,series:[{key:`closed`,label:`Tickets closed`,type:`bar`},{key:`average`,label:`3-week average`,type:`line`}],size:`lg`,skeletonActive:!1,summary:`The team closed between 9 and 17 tickets a week.`,unit:``,categoryLabel:`Week of`,innerHTML:``},parameters:{confection:{tag:`cf-combo-chart`},controls:{include:[`HTML`,`Data in the HTML`]}}},an=[`Sample1`,`Sample2`,`Sample3`],C.parameters={...C.parameters,docs:{...C.parameters?.docs,source:{originalSource:`{
   "name": "Fourteen weeks, 4-week average",
   "args": {
-    "label": "Tickets closed each week, July to October 2026",
-    "categoryLabel": "Week of",
-    "series": [
+    "annotations": [
       {
-        "key": "closed",
-        "label": "Tickets closed",
-        "type": "bar"
-      },
-      {
-        "key": "average",
-        "label": "4-week average",
-        "type": "line"
+        "label": "Sep 7",
+        "series": "closed",
+        "text": "Labor Day week"
       }
     ],
     "data": [
@@ -1041,17 +1071,32 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
         }
       }
     ],
-    "annotations": [
+    "format": "number",
+    "hideTable": false,
+    "label": "Tickets closed each week, July to October 2026",
+    "series": [
       {
-        "label": "Sep 7",
-        "series": "closed",
-        "text": "Labor Day week"
+        "key": "closed",
+        "label": "Tickets closed",
+        "type": "bar"
+      },
+      {
+        "key": "average",
+        "label": "4-week average",
+        "type": "line"
       }
     ],
+    "size": "md",
+    "skeletonActive": false,
     "summary": "The team closed 17 tickets in the week of October 26, its highest week.",
+    "unit": "",
+    "categoryLabel": "Week of",
     "innerHTML": ""
   },
   "parameters": {
+    "confection": {
+      "tag": "cf-combo-chart"
+    },
     "controls": {
       "include": [
         "HTML",
@@ -1062,21 +1107,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
 }`,...C.parameters?.docs?.source}}},w.parameters={...w.parameters,docs:{...w.parameters?.docs,source:{originalSource:`{
   "name": "Eight weeks, 2-week average, small",
   "args": {
-    "label": "Tickets closed each week, September and October 2026",
-    "size": "sm",
-    "categoryLabel": "Week of",
-    "series": [
-      {
-        "key": "closed",
-        "label": "Tickets closed",
-        "type": "bar"
-      },
-      {
-        "key": "average",
-        "label": "2-week average",
-        "type": "line"
-      }
-    ],
+    "annotations": [],
     "data": [
       {
         "label": "Sep 7",
@@ -1135,10 +1166,32 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
         }
       }
     ],
+    "format": "number",
+    "hideTable": false,
+    "label": "Tickets closed each week, September and October 2026",
+    "series": [
+      {
+        "key": "closed",
+        "label": "Tickets closed",
+        "type": "bar"
+      },
+      {
+        "key": "average",
+        "label": "2-week average",
+        "type": "line"
+      }
+    ],
+    "size": "sm",
+    "skeletonActive": false,
     "summary": "The 2-week average rose from 10.5 to 15.5 tickets.",
+    "unit": "",
+    "categoryLabel": "Week of",
     "innerHTML": ""
   },
   "parameters": {
+    "confection": {
+      "tag": "cf-combo-chart"
+    },
     "controls": {
       "include": [
         "HTML",
@@ -1149,21 +1202,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
 }`,...w.parameters?.docs?.source}}},T.parameters={...T.parameters,docs:{...T.parameters?.docs,source:{originalSource:`{
   "name": "Six weeks, 3-week average, large",
   "args": {
-    "label": "Tickets closed each week, from September 21, 2026",
-    "size": "lg",
-    "categoryLabel": "Week of",
-    "series": [
-      {
-        "key": "closed",
-        "label": "Tickets closed",
-        "type": "bar"
-      },
-      {
-        "key": "average",
-        "label": "3-week average",
-        "type": "line"
-      }
-    ],
+    "annotations": [],
     "data": [
       {
         "label": "Sep 21",
@@ -1208,10 +1247,32 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
         }
       }
     ],
+    "format": "number",
+    "hideTable": false,
+    "label": "Tickets closed each week, from September 21, 2026",
+    "series": [
+      {
+        "key": "closed",
+        "label": "Tickets closed",
+        "type": "bar"
+      },
+      {
+        "key": "average",
+        "label": "3-week average",
+        "type": "line"
+      }
+    ],
+    "size": "lg",
+    "skeletonActive": false,
     "summary": "The team closed between 9 and 17 tickets a week.",
+    "unit": "",
+    "categoryLabel": "Week of",
     "innerHTML": ""
   },
   "parameters": {
+    "confection": {
+      "tag": "cf-combo-chart"
+    },
     "controls": {
       "include": [
         "HTML",
@@ -5857,7 +5918,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...ss.parameters?.docs?.source}}}})))()}var us=e({Sample1:()=>fs,Sample2:()=>ps,Sample3:()=>ms,__namedExportsOrder:()=>hs,default:()=>ds}),ds,fs,ps,ms,hs;function gs(){return(gs=t((()=>{r(),ds={render:o,title:`Examples/Forms/Address form`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A postal address made of general fields: a [`fieldset`](?path=/docs/components-inputs-fieldset--docs) names the address, a [`form-layout`](?path=/docs/components-layout-primitives-form-layout--docs) of 12 columns puts short fields on one line, and the rules of the [`form`](?path=/docs/components-inputs-form--docs) check the answers. The fields, their order and their rules differ by country, so each country is a form of its own: here the United States and the United Kingdom. Each field names its part of the address in `autocomplete`, so the browser fills it in."}},confection:{guidance:``,components:{},events:[]}}},fs={name:`United States: city, state and ZIP code share a line`,args:{rules:{street:{required:!0,message:`Enter a street address`},city:{required:!0,message:`Enter a city`},state:{required:!0,message:`Choose a state`},zip:{required:!0,pattern:`\\d{5}(-\\d{4})?`,message:{required:`Enter a ZIP code`,pattern:`Enter a ZIP code with 5 digits, such as 10001`}}},innerHTML:`<form>
+}`,...ss.parameters?.docs?.source}}}})))()}var us=e({Sample1:()=>fs,Sample2:()=>ps,Sample3:()=>ms,__namedExportsOrder:()=>hs,default:()=>ds}),ds,fs,ps,ms,hs;function gs(){return(gs=t((()=>{r(),ds={render:o,title:`Examples/Forms/Address form`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A postal address made of general fields: a [`fieldset`](?path=/docs/components-inputs-fieldset--docs) names the address, a [`form-layout`](?path=/docs/components-layout-primitives-form-layout--docs) of 12 columns puts short fields on one line, and the rules of the [`form`](?path=/docs/components-inputs-form--docs) check the answers. The fields, their order and their rules differ by country, so each country is a form of its own: here the United States and the United Kingdom. Each field names its part of the address in `autocomplete`, so the browser fills it in."}},confection:{guidance:``,components:{"cf-form":{attributes:{rules:`rules`,summaryHeading:`summary-heading`},defaults:{errors:{},rules:``}}},events:[`cf-form-invalid`]}}},fs={name:`United States: city, state and ZIP code share a line`,args:{errors:{},rules:{street:{required:!0,message:`Enter a street address`},city:{required:!0,message:`Enter a city`},state:{required:!0,message:`Choose a state`},zip:{required:!0,pattern:`\\d{5}(-\\d{4})?`,message:{required:`Enter a ZIP code`,pattern:`Enter a ZIP code with 5 digits, such as 10001`}}},innerHTML:`<form>
   <cf-fieldset legend="Mailing address">
     <cf-form-layout columns="12">
       <cf-text-input
@@ -5899,7 +5960,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   <div>
     <cf-button type="submit">Save the address</cf-button>
   </div>
-</form>`,innerSettings:{state:{options:[{value:`AL`,label:`Alabama`},{value:`AK`,label:`Alaska`},{value:`AZ`,label:`Arizona`},{value:`AR`,label:`Arkansas`},{value:`CA`,label:`California`},{value:`CO`,label:`Colorado`},{value:`CT`,label:`Connecticut`},{value:`DE`,label:`Delaware`},{value:`DC`,label:`District of Columbia`},{value:`FL`,label:`Florida`},{value:`GA`,label:`Georgia`},{value:`HI`,label:`Hawaii`},{value:`ID`,label:`Idaho`},{value:`IL`,label:`Illinois`},{value:`IN`,label:`Indiana`},{value:`IA`,label:`Iowa`},{value:`KS`,label:`Kansas`},{value:`KY`,label:`Kentucky`},{value:`LA`,label:`Louisiana`},{value:`ME`,label:`Maine`},{value:`MD`,label:`Maryland`},{value:`MA`,label:`Massachusetts`},{value:`MI`,label:`Michigan`},{value:`MN`,label:`Minnesota`},{value:`MS`,label:`Mississippi`},{value:`MO`,label:`Missouri`},{value:`MT`,label:`Montana`},{value:`NE`,label:`Nebraska`},{value:`NV`,label:`Nevada`},{value:`NH`,label:`New Hampshire`},{value:`NJ`,label:`New Jersey`},{value:`NM`,label:`New Mexico`},{value:`NY`,label:`New York`},{value:`NC`,label:`North Carolina`},{value:`ND`,label:`North Dakota`},{value:`OH`,label:`Ohio`},{value:`OK`,label:`Oklahoma`},{value:`OR`,label:`Oregon`},{value:`PA`,label:`Pennsylvania`},{value:`RI`,label:`Rhode Island`},{value:`SC`,label:`South Carolina`},{value:`SD`,label:`South Dakota`},{value:`TN`,label:`Tennessee`},{value:`TX`,label:`Texas`},{value:`UT`,label:`Utah`},{value:`VT`,label:`Vermont`},{value:`VA`,label:`Virginia`},{value:`WA`,label:`Washington`},{value:`WV`,label:`West Virginia`},{value:`WI`,label:`Wisconsin`},{value:`WY`,label:`Wyoming`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ps={name:`United Kingdom: no state, a county that is optional, and a postcode of letters and digits`,args:{rules:{line1:{required:!0,message:`Enter the first line of the address`},town:{required:!0,message:`Enter a town or city`},postcode:{required:!0,pattern:`[A-Za-z]{1,2}[0-9][A-Za-z0-9]? ?[0-9][A-Za-z]{2}`,message:{required:`Enter a postcode`,pattern:`Enter a full UK postcode, such as SW1A 2AA`}}},innerHTML:`<form>
+</form>`,innerSettings:{state:{options:[{value:`AL`,label:`Alabama`},{value:`AK`,label:`Alaska`},{value:`AZ`,label:`Arizona`},{value:`AR`,label:`Arkansas`},{value:`CA`,label:`California`},{value:`CO`,label:`Colorado`},{value:`CT`,label:`Connecticut`},{value:`DE`,label:`Delaware`},{value:`DC`,label:`District of Columbia`},{value:`FL`,label:`Florida`},{value:`GA`,label:`Georgia`},{value:`HI`,label:`Hawaii`},{value:`ID`,label:`Idaho`},{value:`IL`,label:`Illinois`},{value:`IN`,label:`Indiana`},{value:`IA`,label:`Iowa`},{value:`KS`,label:`Kansas`},{value:`KY`,label:`Kentucky`},{value:`LA`,label:`Louisiana`},{value:`ME`,label:`Maine`},{value:`MD`,label:`Maryland`},{value:`MA`,label:`Massachusetts`},{value:`MI`,label:`Michigan`},{value:`MN`,label:`Minnesota`},{value:`MS`,label:`Mississippi`},{value:`MO`,label:`Missouri`},{value:`MT`,label:`Montana`},{value:`NE`,label:`Nebraska`},{value:`NV`,label:`Nevada`},{value:`NH`,label:`New Hampshire`},{value:`NJ`,label:`New Jersey`},{value:`NM`,label:`New Mexico`},{value:`NY`,label:`New York`},{value:`NC`,label:`North Carolina`},{value:`ND`,label:`North Dakota`},{value:`OH`,label:`Ohio`},{value:`OK`,label:`Oklahoma`},{value:`OR`,label:`Oregon`},{value:`PA`,label:`Pennsylvania`},{value:`RI`,label:`Rhode Island`},{value:`SC`,label:`South Carolina`},{value:`SD`,label:`South Dakota`},{value:`TN`,label:`Tennessee`},{value:`TX`,label:`Texas`},{value:`UT`,label:`Utah`},{value:`VT`,label:`Vermont`},{value:`VA`,label:`Virginia`},{value:`WA`,label:`Washington`},{value:`WV`,label:`West Virginia`},{value:`WI`,label:`Wisconsin`},{value:`WY`,label:`Wyoming`}]}}},parameters:{confection:{tag:`cf-form`},controls:{include:[`HTML`,`Data in the HTML`]}}},ps={name:`United Kingdom: no state, a county that is optional, and a postcode of letters and digits`,args:{errors:{},rules:{line1:{required:!0,message:`Enter the first line of the address`},town:{required:!0,message:`Enter a town or city`},postcode:{required:!0,pattern:`[A-Za-z]{1,2}[0-9][A-Za-z0-9]? ?[0-9][A-Za-z]{2}`,message:{required:`Enter a postcode`,pattern:`Enter a full UK postcode, such as SW1A 2AA`}}},innerHTML:`<form>
   <cf-fieldset legend="Delivery address">
     <cf-form-layout columns="12">
       <cf-text-input
@@ -5939,7 +6000,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   <div>
     <cf-button type="submit">Save the address</cf-button>
   </div>
-</form>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ms={name:`United States, with what the form found wrong`,args:{errors:{street2:`Enter a street address`,zip2:`Enter a ZIP code with 5 digits, such as 10001`},innerHTML:`<form>
+</form>`},parameters:{confection:{tag:`cf-form`},controls:{include:[`HTML`,`Data in the HTML`]}}},ms={name:`United States, with what the form found wrong`,args:{errors:{street2:`Enter a street address`,zip2:`Enter a ZIP code with 5 digits, such as 10001`},rules:``,innerHTML:`<form>
   <cf-fieldset legend="Billing address">
     <cf-form-layout columns="12">
       <cf-text-input
@@ -5975,9 +6036,10 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   <div>
     <cf-button type="submit">Save the address</cf-button>
   </div>
-</form>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},hs=[`Sample1`,`Sample2`,`Sample3`],fs.parameters={...fs.parameters,docs:{...fs.parameters?.docs,source:{originalSource:`{
+</form>`},parameters:{confection:{tag:`cf-form`},controls:{include:[`HTML`,`Data in the HTML`]}}},hs=[`Sample1`,`Sample2`,`Sample3`],fs.parameters={...fs.parameters,docs:{...fs.parameters?.docs,source:{originalSource:`{
   "name": "United States: city, state and ZIP code share a line",
   "args": {
+    "errors": {},
     "rules": {
       "street": {
         "required": true,
@@ -6213,6 +6275,9 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
     }
   },
   "parameters": {
+    "confection": {
+      "tag": "cf-form"
+    },
     "controls": {
       "include": [
         "HTML",
@@ -6223,6 +6288,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
 }`,...fs.parameters?.docs?.source}}},ps.parameters={...ps.parameters,docs:{...ps.parameters?.docs,source:{originalSource:`{
   "name": "United Kingdom: no state, a county that is optional, and a postcode of letters and digits",
   "args": {
+    "errors": {},
     "rules": {
       "line1": {
         "required": true,
@@ -6244,6 +6310,9 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
     "innerHTML": "<form>\\n  <cf-fieldset legend=\\"Delivery address\\">\\n    <cf-form-layout columns=\\"12\\">\\n      <cf-text-input\\n        data-columns=\\"12\\"\\n        name=\\"line1\\"\\n        label=\\"Address line 1\\"\\n        autocomplete=\\"address-line1\\"\\n      ></cf-text-input>\\n      <cf-text-input\\n        data-columns=\\"12\\"\\n        name=\\"line2\\"\\n        label=\\"Address line 2\\"\\n        optional\\n        autocomplete=\\"address-line2\\"\\n      ></cf-text-input>\\n      <cf-text-input\\n        data-columns=\\"6\\"\\n        name=\\"town\\"\\n        label=\\"Town or city\\"\\n        autocomplete=\\"address-level2\\"\\n      ></cf-text-input>\\n      <cf-text-input\\n        data-columns=\\"6\\"\\n        name=\\"county\\"\\n        label=\\"County\\"\\n        optional\\n        autocomplete=\\"address-level1\\"\\n      ></cf-text-input>\\n      <cf-text-input\\n        data-columns=\\"4\\"\\n        name=\\"postcode\\"\\n        label=\\"Postcode\\"\\n        autocomplete=\\"postal-code\\"\\n      ></cf-text-input>\\n    </cf-form-layout>\\n  </cf-fieldset>\\n  <div>\\n    <cf-button type=\\"submit\\">Save the address</cf-button>\\n  </div>\\n</form>"
   },
   "parameters": {
+    "confection": {
+      "tag": "cf-form"
+    },
     "controls": {
       "include": [
         "HTML",
@@ -6258,9 +6327,13 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       "street2": "Enter a street address",
       "zip2": "Enter a ZIP code with 5 digits, such as 10001"
     },
+    "rules": "",
     "innerHTML": "<form>\\n  <cf-fieldset legend=\\"Billing address\\">\\n    <cf-form-layout columns=\\"12\\">\\n      <cf-text-input\\n        data-columns=\\"12\\"\\n        name=\\"street2\\"\\n        label=\\"Street address\\"\\n        autocomplete=\\"address-line1\\"\\n      ></cf-text-input>\\n      <cf-text-input\\n        data-columns=\\"5\\"\\n        name=\\"city2\\"\\n        label=\\"City\\"\\n        value=\\"Springfield\\"\\n        autocomplete=\\"address-level2\\"\\n      ></cf-text-input>\\n      <cf-text-input\\n        data-columns=\\"4\\"\\n        name=\\"state2\\"\\n        label=\\"State\\"\\n        value=\\"Colorado\\"\\n        autocomplete=\\"address-level1\\"\\n      ></cf-text-input>\\n      <cf-text-input\\n        data-columns=\\"3\\"\\n        name=\\"zip2\\"\\n        label=\\"ZIP code\\"\\n        value=\\"8010\\"\\n        inputmode=\\"numeric\\"\\n        autocomplete=\\"postal-code\\"\\n      ></cf-text-input>\\n    </cf-form-layout>\\n  </cf-fieldset>\\n  <div>\\n    <cf-button type=\\"submit\\">Save the address</cf-button>\\n  </div>\\n</form>"
   },
   "parameters": {
+    "confection": {
+      "tag": "cf-form"
+    },
     "controls": {
       "include": [
         "HTML",
@@ -6409,7 +6482,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...nc.parameters?.docs?.source}}}})))()}var ac=e({Sample1:()=>sc,Sample2:()=>cc,Sample3:()=>lc,__namedExportsOrder:()=>uc,default:()=>oc}),oc,sc,cc,lc,uc;function dc(){return(dc=t((()=>{r(),oc={render:o,title:`Examples/Forms/Date and time`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"One moment, such as the start of a maintenance window, asked as a date and a time. It is a [`fieldset`](?path=/docs/components-inputs-fieldset--docs) with a [`date-picker`](?path=/docs/components-inputs-date-picker--docs) and a [`time-picker`](?path=/docs/components-inputs-time-picker--docs) in its `row` slot: the legend is the question, and each picker has its own short label. The page joins the two values into one, such as `2026-10-30T09:30`. A problem of one picker shows at that picker. A problem of the two together, such as a moment in the past, is the `error` of the fieldset. On the first and the last day the page sets `min` and `max` of the time picker to the limits of that day."}},confection:{guidance:``,components:{},events:[]}}},sc={name:`Empty, required`,args:{legend:`Maintenance window start`,hint:`Choose a time when few people use the system.`,innerHTML:`<cf-date-picker
+}`,...nc.parameters?.docs?.source}}}})))()}var ac=e({Sample1:()=>sc,Sample2:()=>cc,Sample3:()=>lc,__namedExportsOrder:()=>uc,default:()=>oc}),oc,sc,cc,lc,uc;function dc(){return(dc=t((()=>{r(),oc={render:o,title:`Examples/Forms/Date and time`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"One moment, such as the start of a maintenance window, asked as a date and a time. It is a [`fieldset`](?path=/docs/components-inputs-fieldset--docs) with a [`date-picker`](?path=/docs/components-inputs-date-picker--docs) and a [`time-picker`](?path=/docs/components-inputs-time-picker--docs) in its `row` slot: the legend is the question, and each picker has its own short label. The page joins the two values into one, such as `2026-10-30T09:30`. A problem of one picker shows at that picker. A problem of the two together, such as a moment in the past, is the `error` of the fieldset. On the first and the last day the page sets `min` and `max` of the time picker to the limits of that day."}},confection:{guidance:``,components:{"cf-fieldset":{attributes:{disabled:`disabled`,error:`error`,headingLevel:`heading-level`,hint:`hint`,legend:`legend`,size:`size`},defaults:{disabled:!1,error:``,headingLevel:1,hint:``,legend:``,size:`normal`}}},events:[]}}},sc={name:`Empty, required`,args:{disabled:!1,error:``,headingLevel:1,hint:`Choose a time when few people use the system.`,legend:`Maintenance window start`,size:`normal`,innerHTML:`<cf-date-picker
   slot="row"
   name="date"
   label="Date"
@@ -6425,7 +6498,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   step="15"
   zone="UTC"
   required
-></cf-time-picker>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},cc={name:`With a date and a time`,args:{legend:`Appointment`,innerHTML:`<cf-date-picker
+></cf-time-picker>`},parameters:{confection:{tag:`cf-fieldset`},controls:{include:[`HTML`,`Data in the HTML`]}}},cc={name:`With a date and a time`,args:{disabled:!1,error:``,headingLevel:1,hint:``,legend:`Appointment`,size:`normal`,innerHTML:`<cf-date-picker
   slot="row"
   name="date"
   label="Date"
@@ -6441,7 +6514,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   step="15"
   zone="UTC"
   value="09:30"
-></cf-time-picker>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},lc={name:`With an error of the two together`,args:{legend:`Report run`,error:`Choose a date and time at least 1 hour from now`,innerHTML:`<cf-date-picker
+></cf-time-picker>`},parameters:{confection:{tag:`cf-fieldset`},controls:{include:[`HTML`,`Data in the HTML`]}}},lc={name:`With an error of the two together`,args:{disabled:!1,error:`Choose a date and time at least 1 hour from now`,headingLevel:1,hint:``,legend:`Report run`,size:`normal`,innerHTML:`<cf-date-picker
   slot="row"
   name="date"
   label="Date"
@@ -6457,14 +6530,21 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   step="15"
   zone="UTC"
   value="00:15"
-></cf-time-picker>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},uc=[`Sample1`,`Sample2`,`Sample3`],sc.parameters={...sc.parameters,docs:{...sc.parameters?.docs,source:{originalSource:`{
+></cf-time-picker>`},parameters:{confection:{tag:`cf-fieldset`},controls:{include:[`HTML`,`Data in the HTML`]}}},uc=[`Sample1`,`Sample2`,`Sample3`],sc.parameters={...sc.parameters,docs:{...sc.parameters?.docs,source:{originalSource:`{
   "name": "Empty, required",
   "args": {
-    "legend": "Maintenance window start",
+    "disabled": false,
+    "error": "",
+    "headingLevel": 1,
     "hint": "Choose a time when few people use the system.",
+    "legend": "Maintenance window start",
+    "size": "normal",
     "innerHTML": "<cf-date-picker\\n  slot=\\"row\\"\\n  name=\\"date\\"\\n  label=\\"Date\\"\\n  today=\\"2026-10-14\\"\\n  min=\\"2026-10-15\\"\\n  max=\\"2026-12-18\\"\\n  required\\n></cf-date-picker>\\n<cf-time-picker\\n  slot=\\"row\\"\\n  name=\\"time\\"\\n  label=\\"Time\\"\\n  step=\\"15\\"\\n  zone=\\"UTC\\"\\n  required\\n></cf-time-picker>"
   },
   "parameters": {
+    "confection": {
+      "tag": "cf-fieldset"
+    },
     "controls": {
       "include": [
         "HTML",
@@ -6475,10 +6555,18 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
 }`,...sc.parameters?.docs?.source}}},cc.parameters={...cc.parameters,docs:{...cc.parameters?.docs,source:{originalSource:`{
   "name": "With a date and a time",
   "args": {
+    "disabled": false,
+    "error": "",
+    "headingLevel": 1,
+    "hint": "",
     "legend": "Appointment",
+    "size": "normal",
     "innerHTML": "<cf-date-picker\\n  slot=\\"row\\"\\n  name=\\"date\\"\\n  label=\\"Date\\"\\n  today=\\"2026-10-14\\"\\n  min=\\"2026-10-15\\"\\n  max=\\"2026-12-18\\"\\n  value=\\"2026-10-30\\"\\n></cf-date-picker>\\n<cf-time-picker\\n  slot=\\"row\\"\\n  name=\\"time\\"\\n  label=\\"Time\\"\\n  step=\\"15\\"\\n  zone=\\"UTC\\"\\n  value=\\"09:30\\"\\n></cf-time-picker>"
   },
   "parameters": {
+    "confection": {
+      "tag": "cf-fieldset"
+    },
     "controls": {
       "include": [
         "HTML",
@@ -6489,11 +6577,18 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
 }`,...cc.parameters?.docs?.source}}},lc.parameters={...lc.parameters,docs:{...lc.parameters?.docs,source:{originalSource:`{
   "name": "With an error of the two together",
   "args": {
-    "legend": "Report run",
+    "disabled": false,
     "error": "Choose a date and time at least 1 hour from now",
+    "headingLevel": 1,
+    "hint": "",
+    "legend": "Report run",
+    "size": "normal",
     "innerHTML": "<cf-date-picker\\n  slot=\\"row\\"\\n  name=\\"date\\"\\n  label=\\"Date\\"\\n  today=\\"2026-10-14\\"\\n  min=\\"2026-10-15\\"\\n  max=\\"2026-12-18\\"\\n  value=\\"2026-10-15\\"\\n></cf-date-picker>\\n<cf-time-picker\\n  slot=\\"row\\"\\n  name=\\"time\\"\\n  label=\\"Time\\"\\n  step=\\"15\\"\\n  zone=\\"UTC\\"\\n  value=\\"00:15\\"\\n></cf-time-picker>"
   },
   "parameters": {
+    "confection": {
+      "tag": "cf-fieldset"
+    },
     "controls": {
       "include": [
         "HTML",
@@ -6501,7 +6596,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...lc.parameters?.docs?.source}}}})))()}var fc=e({Sample1:()=>mc,Sample2:()=>hc,Sample3:()=>gc,__namedExportsOrder:()=>_c,default:()=>pc}),pc,mc,hc,gc,_c;function el(){return(el=t((()=>{r(),pc={render:o,title:`Examples/Forms/Form in steps`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A long request in short steps, with a way back and the answers to check before it is sent. It is a [`stepper`](?path=/docs/components-navigation-stepper--docs) whose steps hold content. Each step holds a [`form`](?path=/docs/components-inputs-form--docs) with a few fields: Continue checks that form, and stays on the step while it finds a problem. The last step shows the answers in a [`key-value-list`](?path=/docs/components-content-key-value-list--docs), each with a link that changes it: the page sets `current` of the stepper to the step of that answer. `finish-label` names the button of the last step. When the stepper sends `cf-finish`, the page sends the answers, and the `done` slot shows the confirmation. A button that saves the request for later goes in the `actions` slot. With `vertical` the steps run down the side, and the fields stand inside the current step."}},confection:{guidance:``,components:{},events:[]}}},mc={name:`A step with its fields`,args:{current:2,label:`Request a workload`,finishLabel:`Submit request`,innerHTML:`<cf-stepper-step label="Workload">
+}`,...lc.parameters?.docs?.source}}}})))()}var fc=e({Sample1:()=>mc,Sample2:()=>hc,Sample3:()=>gc,__namedExportsOrder:()=>_c,default:()=>pc}),pc,mc,hc,gc,_c;function el(){return(el=t((()=>{r(),pc={render:o,title:`Examples/Forms/Form in steps`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A long request in short steps, with a way back and the answers to check before it is sent. It is a [`stepper`](?path=/docs/components-navigation-stepper--docs) whose steps hold content. Each step holds a [`form`](?path=/docs/components-inputs-form--docs) with a few fields: Continue checks that form, and stays on the step while it finds a problem. The last step shows the answers in a [`key-value-list`](?path=/docs/components-content-key-value-list--docs), each with a link that changes it: the page sets `current` of the stepper to the step of that answer. `finish-label` names the button of the last step. When the stepper sends `cf-finish`, the page sends the answers, and the `done` slot shows the confirmation. A button that saves the request for later goes in the `actions` slot. With `vertical` the steps run down the side, and the fields stand inside the current step."}},confection:{guidance:``,components:{"cf-stepper":{attributes:{backLabel:`back-label`,continueLabel:`continue-label`,current:`current`,errorStep:`error-step`,finishLabel:`finish-label`,label:`label`,noActions:`no-actions`,noLinks:`no-links`,vertical:`vertical`},defaults:{current:1,errorStep:0,noActions:!1,noLinks:!1,steps:[],vertical:!1}}},events:[`cf-continue`,`cf-finish`,`cf-step-change`]}}},mc={name:`A step with its fields`,args:{current:2,errorStep:0,noActions:!1,noLinks:!1,steps:[],vertical:!1,label:`Request a workload`,finishLabel:`Submit request`,innerHTML:`<cf-stepper-step label="Workload">
   <cf-form>
     <form novalidate class="cf-stack">
       <cf-text-input
@@ -6581,7 +6676,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   <div class="cf-cluster">
     <cf-button variant="secondary" href="#requests">See all requests</cf-button>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},hc={name:`The last step: the answers to check, steps down the side`,args:{current:3,vertical:!0,label:`Request a workload`,finishLabel:`Submit request`,innerHTML:`<cf-stepper-step label="Workload">
+</div>`},parameters:{confection:{tag:`cf-stepper`},controls:{include:[`HTML`,`Data in the HTML`]}}},hc={name:`The last step: the answers to check, steps down the side`,args:{current:3,errorStep:0,noActions:!1,noLinks:!1,steps:[],vertical:!0,label:`Request a workload`,finishLabel:`Submit request`,innerHTML:`<cf-stepper-step label="Workload">
   <cf-form>
     <form novalidate class="cf-stack">
       <cf-text-input
@@ -6660,7 +6755,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   <div class="cf-cluster">
     <cf-button variant="secondary" href="#requests">See all requests</cf-button>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},gc={name:`After the last step`,args:{current:4,label:`Request a workload`,innerHTML:`<cf-stepper-step label="Workload">
+</div>`},parameters:{confection:{tag:`cf-stepper`},controls:{include:[`HTML`,`Data in the HTML`]}}},gc={name:`After the last step`,args:{current:4,errorStep:0,noActions:!1,noLinks:!1,steps:[],vertical:!1,label:`Request a workload`,innerHTML:`<cf-stepper-step label="Workload">
   <cf-form>
     <form novalidate class="cf-stack">
       <cf-text-input
@@ -6739,15 +6834,23 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   <div class="cf-cluster">
     <cf-button variant="secondary" href="#requests">See all requests</cf-button>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},_c=[`Sample1`,`Sample2`,`Sample3`],mc.parameters={...mc.parameters,docs:{...mc.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{confection:{tag:`cf-stepper`},controls:{include:[`HTML`,`Data in the HTML`]}}},_c=[`Sample1`,`Sample2`,`Sample3`],mc.parameters={...mc.parameters,docs:{...mc.parameters?.docs,source:{originalSource:`{
   "name": "A step with its fields",
   "args": {
     "current": 2,
+    "errorStep": 0,
+    "noActions": false,
+    "noLinks": false,
+    "steps": [],
+    "vertical": false,
     "label": "Request a workload",
     "finishLabel": "Submit request",
     "innerHTML": "<cf-stepper-step label=\\"Workload\\">\\n  <cf-form>\\n    <form novalidate class=\\"cf-stack\\">\\n      <cf-text-input\\n        name=\\"workload\\"\\n        label=\\"Workload name\\"\\n        hint=\\"The name your team uses for the application.\\"\\n      ></cf-text-input>\\n      <cf-textarea\\n        name=\\"description\\"\\n        label=\\"What does the workload do?\\"\\n        hint=\\"Describe it in 1 or 2 sentences.\\"\\n        rows=\\"3\\"\\n      ></cf-textarea>\\n    </form>\\n  </cf-form>\\n</cf-stepper-step>\\n<cf-stepper-step label=\\"Budget\\">\\n  <cf-form>\\n    <form novalidate class=\\"cf-stack\\">\\n      <cf-text-input\\n        name=\\"budget\\"\\n        label=\\"Monthly budget\\"\\n        prefix-text=\\"$\\"\\n        inputmode=\\"numeric\\"\\n        width=\\"10\\"\\n        hint=\\"Whole dollars, for example 12000.\\"\\n      ></cf-text-input>\\n      <cf-text-input\\n        name=\\"billing\\"\\n        label=\\"Billing code\\"\\n        width=\\"10\\"\\n        hint=\\"The 8 characters on your budget sheet.\\"\\n      ></cf-text-input>\\n    </form>\\n  </cf-form>\\n</cf-stepper-step>\\n<cf-stepper-step label=\\"Check your answers\\">\\n  <div class=\\"cf-stack\\">\\n    <cf-key-value-list variant=\\"bordered\\">\\n      <cf-key-value-list-row label=\\"Workload name\\">\\n        <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n          <span>Storefront\\n          portal</span><a class=\\"cf-link\\" href=\\"#workload\\">Change<span class=\\"cf-visually-hidden-text\\">\\n          workload name</span></a>\\n        </div>\\n      </cf-key-value-list-row>\\n      <cf-key-value-list-row label=\\"Monthly budget\\">\\n        <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n          <span>$12,000.00</span><a class=\\"cf-link\\" href=\\"#budget\\">Change<span class=\\"cf-visually-hidden-text\\">\\n          monthly budget</span></a>\\n        </div>\\n      </cf-key-value-list-row>\\n      <cf-key-value-list-row label=\\"Billing code\\">\\n        <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n          <span>RS-48213</span><a class=\\"cf-link\\" href=\\"#billing\\">Change<span class=\\"cf-visually-hidden-text\\">\\n          billing code</span></a>\\n        </div>\\n      </cf-key-value-list-row>\\n    </cf-key-value-list>\\n    <cf-form>\\n      <form novalidate class=\\"cf-stack\\">\\n        <cf-checkbox\\n          name=\\"declared\\"\\n          label=\\"I confirm that the information in this request is correct.\\"\\n          required\\n        ></cf-checkbox>\\n      </form>\\n    </cf-form>\\n  </div>\\n</cf-stepper-step>\\n<cf-button slot=\\"actions\\" variant=\\"secondary\\">Save and come back later</cf-button>\\n<div slot=\\"done\\" class=\\"cf-stack\\">\\n  <cf-callout variant=\\"success\\" heading=\\"Request sent\\">\\n    Your request has the number RQ-2291. The platform team answers within 2\\n    working days.\\n  </cf-callout>\\n  <div class=\\"cf-cluster\\">\\n    <cf-button variant=\\"secondary\\" href=\\"#requests\\">See all requests</cf-button>\\n  </div>\\n</div>"
   },
   "parameters": {
+    "confection": {
+      "tag": "cf-stepper"
+    },
     "controls": {
       "include": [
         "HTML",
@@ -6759,12 +6862,19 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   "name": "The last step: the answers to check, steps down the side",
   "args": {
     "current": 3,
+    "errorStep": 0,
+    "noActions": false,
+    "noLinks": false,
+    "steps": [],
     "vertical": true,
     "label": "Request a workload",
     "finishLabel": "Submit request",
     "innerHTML": "<cf-stepper-step label=\\"Workload\\">\\n  <cf-form>\\n    <form novalidate class=\\"cf-stack\\">\\n      <cf-text-input\\n        name=\\"workload\\"\\n        label=\\"Workload name\\"\\n        hint=\\"The name your team uses for the application.\\"\\n      ></cf-text-input>\\n      <cf-textarea\\n        name=\\"description\\"\\n        label=\\"What does the workload do?\\"\\n        hint=\\"Describe it in 1 or 2 sentences.\\"\\n        rows=\\"3\\"\\n      ></cf-textarea>\\n    </form>\\n  </cf-form>\\n</cf-stepper-step>\\n<cf-stepper-step label=\\"Budget\\">\\n  <cf-form>\\n    <form novalidate class=\\"cf-stack\\">\\n      <cf-text-input\\n        name=\\"budget\\"\\n        label=\\"Monthly budget\\"\\n        prefix-text=\\"$\\"\\n        inputmode=\\"numeric\\"\\n        width=\\"10\\"\\n        hint=\\"Whole dollars, for example 12000.\\"\\n      ></cf-text-input>\\n      <cf-text-input\\n        name=\\"billing\\"\\n        label=\\"Billing code\\"\\n        width=\\"10\\"\\n        hint=\\"The 8 characters on your budget sheet.\\"\\n      ></cf-text-input>\\n    </form>\\n  </cf-form>\\n</cf-stepper-step>\\n<cf-stepper-step label=\\"Check your answers\\">\\n  <div class=\\"cf-stack\\">\\n    <cf-key-value-list variant=\\"bordered\\">\\n      <cf-key-value-list-row label=\\"Workload name\\">\\n        <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n          <span>Storefront\\n          portal</span><a class=\\"cf-link\\" href=\\"#workload\\">Change<span class=\\"cf-visually-hidden-text\\">\\n          workload name</span></a>\\n        </div>\\n      </cf-key-value-list-row>\\n      <cf-key-value-list-row label=\\"Monthly budget\\">\\n        <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n          <span>$12,000.00</span><a class=\\"cf-link\\" href=\\"#budget\\">Change<span class=\\"cf-visually-hidden-text\\">\\n          monthly budget</span></a>\\n        </div>\\n      </cf-key-value-list-row>\\n      <cf-key-value-list-row label=\\"Billing code\\">\\n        <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n          <span>RS-48213</span><a class=\\"cf-link\\" href=\\"#billing\\">Change<span class=\\"cf-visually-hidden-text\\">\\n          billing code</span></a>\\n        </div>\\n      </cf-key-value-list-row>\\n    </cf-key-value-list>\\n    <cf-form>\\n      <form novalidate class=\\"cf-stack\\">\\n        <cf-checkbox\\n          name=\\"declared\\"\\n          label=\\"I confirm that the information in this request is correct.\\"\\n          required\\n        ></cf-checkbox>\\n      </form>\\n    </cf-form>\\n  </div>\\n</cf-stepper-step>\\n<div slot=\\"done\\" class=\\"cf-stack\\">\\n  <cf-callout variant=\\"success\\" heading=\\"Request sent\\">\\n    Your request has the number RQ-2291. The platform team answers within 2\\n    working days.\\n  </cf-callout>\\n  <div class=\\"cf-cluster\\">\\n    <cf-button variant=\\"secondary\\" href=\\"#requests\\">See all requests</cf-button>\\n  </div>\\n</div>"
   },
   "parameters": {
+    "confection": {
+      "tag": "cf-stepper"
+    },
     "controls": {
       "include": [
         "HTML",
@@ -6776,10 +6886,18 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   "name": "After the last step",
   "args": {
     "current": 4,
+    "errorStep": 0,
+    "noActions": false,
+    "noLinks": false,
+    "steps": [],
+    "vertical": false,
     "label": "Request a workload",
     "innerHTML": "<cf-stepper-step label=\\"Workload\\">\\n  <cf-form>\\n    <form novalidate class=\\"cf-stack\\">\\n      <cf-text-input\\n        name=\\"workload\\"\\n        label=\\"Workload name\\"\\n        hint=\\"The name your team uses for the application.\\"\\n      ></cf-text-input>\\n      <cf-textarea\\n        name=\\"description\\"\\n        label=\\"What does the workload do?\\"\\n        hint=\\"Describe it in 1 or 2 sentences.\\"\\n        rows=\\"3\\"\\n      ></cf-textarea>\\n    </form>\\n  </cf-form>\\n</cf-stepper-step>\\n<cf-stepper-step label=\\"Budget\\">\\n  <cf-form>\\n    <form novalidate class=\\"cf-stack\\">\\n      <cf-text-input\\n        name=\\"budget\\"\\n        label=\\"Monthly budget\\"\\n        prefix-text=\\"$\\"\\n        inputmode=\\"numeric\\"\\n        width=\\"10\\"\\n        hint=\\"Whole dollars, for example 12000.\\"\\n      ></cf-text-input>\\n      <cf-text-input\\n        name=\\"billing\\"\\n        label=\\"Billing code\\"\\n        width=\\"10\\"\\n        hint=\\"The 8 characters on your budget sheet.\\"\\n      ></cf-text-input>\\n    </form>\\n  </cf-form>\\n</cf-stepper-step>\\n<cf-stepper-step label=\\"Check your answers\\">\\n  <div class=\\"cf-stack\\">\\n    <cf-key-value-list variant=\\"bordered\\">\\n      <cf-key-value-list-row label=\\"Workload name\\">\\n        <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n          <span>Storefront\\n          portal</span><a class=\\"cf-link\\" href=\\"#workload\\">Change<span class=\\"cf-visually-hidden-text\\">\\n          workload name</span></a>\\n        </div>\\n      </cf-key-value-list-row>\\n      <cf-key-value-list-row label=\\"Monthly budget\\">\\n        <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n          <span>$12,000.00</span><a class=\\"cf-link\\" href=\\"#budget\\">Change<span class=\\"cf-visually-hidden-text\\">\\n          monthly budget</span></a>\\n        </div>\\n      </cf-key-value-list-row>\\n      <cf-key-value-list-row label=\\"Billing code\\">\\n        <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n          <span>RS-48213</span><a class=\\"cf-link\\" href=\\"#billing\\">Change<span class=\\"cf-visually-hidden-text\\">\\n          billing code</span></a>\\n        </div>\\n      </cf-key-value-list-row>\\n    </cf-key-value-list>\\n    <cf-form>\\n      <form novalidate class=\\"cf-stack\\">\\n        <cf-checkbox\\n          name=\\"declared\\"\\n          label=\\"I confirm that the information in this request is correct.\\"\\n          required\\n        ></cf-checkbox>\\n      </form>\\n    </cf-form>\\n  </div>\\n</cf-stepper-step>\\n<div slot=\\"done\\" class=\\"cf-stack\\">\\n  <cf-callout variant=\\"success\\" heading=\\"Request sent\\">\\n    Your request has the number RQ-2291. The platform team answers within 2\\n    working days.\\n  </cf-callout>\\n  <div class=\\"cf-cluster\\">\\n    <cf-button variant=\\"secondary\\" href=\\"#requests\\">See all requests</cf-button>\\n  </div>\\n</div>"
   },
   "parameters": {
+    "confection": {
+      "tag": "cf-stepper"
+    },
     "controls": {
       "include": [
         "HTML",
@@ -6861,7 +6979,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...al.parameters?.docs?.source}}}})))()}var cl=e({Sample1:()=>ul,Sample2:()=>dl,Sample3:()=>fl,__namedExportsOrder:()=>pl,default:()=>ll}),ll,ul,dl,fl,pl;function ml(){return(ml=t((()=>{r(),ll={render:o,title:`Examples/Forms/Start and end time`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A start and an end time on one day, such as opening hours or a room booking. It is a [`fieldset`](?path=/docs/components-inputs-fieldset--docs) with two [`time-picker`](?path=/docs/components-inputs-time-picker--docs) elements in its `row` slot. When the start changes, the page sets `min` of the end picker to it, so the list of end times begins at the start. A problem of the two together, such as a window that is too short, is the `error` of the fieldset. A range of days is a [`date-range-picker`](?path=/docs/components-inputs-date-range-picker--docs)."}},confection:{guidance:``,components:{},events:[]}}},ul={name:`Empty, required`,args:{legend:`Support hours`,hint:`The hours when someone answers the phone.`,innerHTML:`<cf-time-picker
+}`,...al.parameters?.docs?.source}}}})))()}var cl=e({Sample1:()=>ul,Sample2:()=>dl,Sample3:()=>fl,__namedExportsOrder:()=>pl,default:()=>ll}),ll,ul,dl,fl,pl;function ml(){return(ml=t((()=>{r(),ll={render:o,title:`Examples/Forms/Start and end time`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A start and an end time on one day, such as opening hours or a room booking. It is a [`fieldset`](?path=/docs/components-inputs-fieldset--docs) with two [`time-picker`](?path=/docs/components-inputs-time-picker--docs) elements in its `row` slot. When the start changes, the page sets `min` of the end picker to it, so the list of end times begins at the start. A problem of the two together, such as a window that is too short, is the `error` of the fieldset. A range of days is a [`date-range-picker`](?path=/docs/components-inputs-date-range-picker--docs)."}},confection:{guidance:``,components:{"cf-fieldset":{attributes:{disabled:`disabled`,error:`error`,headingLevel:`heading-level`,hint:`hint`,legend:`legend`,size:`size`},defaults:{disabled:!1,error:``,headingLevel:1,hint:``,legend:``,size:`normal`}}},events:[]}}},ul={name:`Empty, required`,args:{disabled:!1,error:``,headingLevel:1,hint:`The hours when someone answers the phone.`,legend:`Support hours`,size:`normal`,innerHTML:`<cf-time-picker
   slot="row"
   name="start"
   label="From"
@@ -6878,7 +6996,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   step="15"
   min="08:00"
   required
-></cf-time-picker>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},dl={name:`With a start and an end`,args:{legend:`Room booking`,innerHTML:`<cf-time-picker
+></cf-time-picker>`},parameters:{confection:{tag:`cf-fieldset`},controls:{include:[`HTML`,`Data in the HTML`]}}},dl={name:`With a start and an end`,args:{disabled:!1,error:``,headingLevel:1,hint:``,legend:`Room booking`,size:`normal`,innerHTML:`<cf-time-picker
   slot="row"
   name="start"
   label="From"
@@ -6895,7 +7013,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   step="15"
   min="09:30"
   value="11:00"
-></cf-time-picker>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},fl={name:`With an error of the two together`,args:{legend:`Delivery window`,error:`Choose a window of at least 2 hours`,innerHTML:`<cf-time-picker
+></cf-time-picker>`},parameters:{confection:{tag:`cf-fieldset`},controls:{include:[`HTML`,`Data in the HTML`]}}},fl={name:`With an error of the two together`,args:{disabled:!1,error:`Choose a window of at least 2 hours`,headingLevel:1,hint:``,legend:`Delivery window`,size:`normal`,innerHTML:`<cf-time-picker
   slot="row"
   name="start"
   label="From"
@@ -6912,14 +7030,21 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   step="15"
   min="13:00"
   value="13:30"
-></cf-time-picker>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},pl=[`Sample1`,`Sample2`,`Sample3`],ul.parameters={...ul.parameters,docs:{...ul.parameters?.docs,source:{originalSource:`{
+></cf-time-picker>`},parameters:{confection:{tag:`cf-fieldset`},controls:{include:[`HTML`,`Data in the HTML`]}}},pl=[`Sample1`,`Sample2`,`Sample3`],ul.parameters={...ul.parameters,docs:{...ul.parameters?.docs,source:{originalSource:`{
   "name": "Empty, required",
   "args": {
-    "legend": "Support hours",
+    "disabled": false,
+    "error": "",
+    "headingLevel": 1,
     "hint": "The hours when someone answers the phone.",
+    "legend": "Support hours",
+    "size": "normal",
     "innerHTML": "<cf-time-picker\\n  slot=\\"row\\"\\n  name=\\"start\\"\\n  label=\\"From\\"\\n  min=\\"08:00\\"\\n  max=\\"18:00\\"\\n  step=\\"15\\"\\n  required\\n></cf-time-picker>\\n<cf-time-picker\\n  slot=\\"row\\"\\n  name=\\"end\\"\\n  label=\\"Until\\"\\n  max=\\"18:00\\"\\n  step=\\"15\\"\\n  min=\\"08:00\\"\\n  required\\n></cf-time-picker>"
   },
   "parameters": {
+    "confection": {
+      "tag": "cf-fieldset"
+    },
     "controls": {
       "include": [
         "HTML",
@@ -6930,10 +7055,18 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
 }`,...ul.parameters?.docs?.source}}},dl.parameters={...dl.parameters,docs:{...dl.parameters?.docs,source:{originalSource:`{
   "name": "With a start and an end",
   "args": {
+    "disabled": false,
+    "error": "",
+    "headingLevel": 1,
+    "hint": "",
     "legend": "Room booking",
+    "size": "normal",
     "innerHTML": "<cf-time-picker\\n  slot=\\"row\\"\\n  name=\\"start\\"\\n  label=\\"From\\"\\n  min=\\"08:00\\"\\n  max=\\"18:00\\"\\n  step=\\"15\\"\\n  value=\\"09:30\\"\\n></cf-time-picker>\\n<cf-time-picker\\n  slot=\\"row\\"\\n  name=\\"end\\"\\n  label=\\"Until\\"\\n  max=\\"18:00\\"\\n  step=\\"15\\"\\n  min=\\"09:30\\"\\n  value=\\"11:00\\"\\n></cf-time-picker>"
   },
   "parameters": {
+    "confection": {
+      "tag": "cf-fieldset"
+    },
     "controls": {
       "include": [
         "HTML",
@@ -6944,11 +7077,18 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
 }`,...dl.parameters?.docs?.source}}},fl.parameters={...fl.parameters,docs:{...fl.parameters?.docs,source:{originalSource:`{
   "name": "With an error of the two together",
   "args": {
-    "legend": "Delivery window",
+    "disabled": false,
     "error": "Choose a window of at least 2 hours",
+    "headingLevel": 1,
+    "hint": "",
+    "legend": "Delivery window",
+    "size": "normal",
     "innerHTML": "<cf-time-picker\\n  slot=\\"row\\"\\n  name=\\"start\\"\\n  label=\\"From\\"\\n  min=\\"08:00\\"\\n  max=\\"18:00\\"\\n  step=\\"15\\"\\n  value=\\"13:00\\"\\n></cf-time-picker>\\n<cf-time-picker\\n  slot=\\"row\\"\\n  name=\\"end\\"\\n  label=\\"Until\\"\\n  max=\\"18:00\\"\\n  step=\\"15\\"\\n  min=\\"13:00\\"\\n  value=\\"13:30\\"\\n></cf-time-picker>"
   },
   "parameters": {
+    "confection": {
+      "tag": "cf-fieldset"
+    },
     "controls": {
       "include": [
         "HTML",
@@ -7132,13 +7272,13 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...eu.parameters?.docs?.source}}}})))()}var ru=e({Sample1:()=>au,Sample2:()=>ou,__namedExportsOrder:()=>su,default:()=>iu}),iu,au,ou,su;function cu(){return(cu=t((()=>{r(),iu={render:o,title:`Examples/Navigation/Command palette`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A window that finds a command or a page by a few typed letters and runs it, without leaving the keyboard. It is a [`combobox`](?path=/docs/components-inputs-combobox--docs) in a [`modal-dialog`](?path=/docs/components-overlays-modal-dialog--docs). The page opens the dialog from a button and from a shortcut such as Ctrl + K, and on `cf-open` it puts the focus in the combobox and sets its `open`. The options are the commands: `group` puts them under headings, [`icon`](?path=/docs/components-media-icon--docs) and `hint` describe them, and `keywords` are words that find a command and are not shown. On `change` the page runs the command of the value, empties the combobox and closes the dialog, which gives the focus back to where it was. The list is drawn above the edge of the dialog, so a long list is not cut off."}},confection:{guidance:``,components:{},events:[]}}},au={name:`Open, with commands in groups`,args:{open:!0,heading:`Commands`,innerHTML:`<cf-combobox
+}`,...eu.parameters?.docs?.source}}}})))()}var ru=e({Sample1:()=>au,Sample2:()=>ou,__namedExportsOrder:()=>su,default:()=>iu}),iu,au,ou,su;function cu(){return(cu=t((()=>{r(),iu={render:o,title:`Examples/Navigation/Command palette`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A window that finds a command or a page by a few typed letters and runs it, without leaving the keyboard. It is a [`combobox`](?path=/docs/components-inputs-combobox--docs) in a [`modal-dialog`](?path=/docs/components-overlays-modal-dialog--docs). The page opens the dialog from a button and from a shortcut such as Ctrl + K, and on `cf-open` it puts the focus in the combobox and sets its `open`. The options are the commands: `group` puts them under headings, [`icon`](?path=/docs/components-media-icon--docs) and `hint` describe them, and `keywords` are words that find a command and are not shown. On `change` the page runs the command of the value, empties the combobox and closes the dialog, which gives the focus back to where it was. The list is drawn above the edge of the dialog, so a long list is not cut off."}},confection:{guidance:``,components:{"cf-modal-dialog":{attributes:{alert:`alert`,heading:`heading`,open:`open`,persistent:`persistent`,size:`size`},defaults:{alert:!1,heading:``,open:!1,persistent:!1,size:`md`}}},events:[`cf-close`,`cf-open`]}}},au={name:`Open, with commands in groups`,args:{alert:!1,heading:`Commands`,open:!0,persistent:!1,size:`md`,innerHTML:`<cf-combobox
   data-inner="palette-commands"
   label="Search commands"
   placeholder="Type a command or a page"
   no-results-text="No commands found. Try another word."
   open
-></cf-combobox>`,innerSettings:{"palette-commands":{options:[{group:`Create`,options:[{value:`new-project`,label:`New project`,icon:`plus`,keywords:`add start`},{value:`new-invoice`,label:`New invoice`,icon:`plus`,keywords:`add bill`}]},{group:`Go to`,options:[{value:`#projects`,label:`Projects`,icon:`folder`,hint:`All open and closed projects`},{value:`#invoices`,label:`Invoices`,icon:`receipt`,hint:`Sent, paid, and overdue`}]},{group:`This page`,options:[{value:`download`,label:`Download this page`,icon:`download`,keywords:`export save`}]}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ou={name:`The button that opens it, with its shortcut`,args:{innerHTML:`<div class="cf-cluster">
+></cf-combobox>`,innerSettings:{"palette-commands":{options:[{group:`Create`,options:[{value:`new-project`,label:`New project`,icon:`plus`,keywords:`add start`},{value:`new-invoice`,label:`New invoice`,icon:`plus`,keywords:`add bill`}]},{group:`Go to`,options:[{value:`#projects`,label:`Projects`,icon:`folder`,hint:`All open and closed projects`},{value:`#invoices`,label:`Invoices`,icon:`receipt`,hint:`Sent, paid, and overdue`}]},{group:`This page`,options:[{value:`download`,label:`Download this page`,icon:`download`,keywords:`export save`}]}]}}},parameters:{confection:{tag:`cf-modal-dialog`},controls:{include:[`HTML`,`Data in the HTML`]}}},ou={name:`The button that opens it, with its shortcut`,args:{innerHTML:`<div class="cf-cluster">
   <cf-button variant="secondary" icon-start="search">Search commands</cf-button>
   <span class="cf-helper-text">
     <kbd class="cf-keyboard-key">Ctrl</kbd> +
@@ -7147,8 +7287,11 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
 </div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},su=[`Sample1`,`Sample2`],au.parameters={...au.parameters,docs:{...au.parameters?.docs,source:{originalSource:`{
   "name": "Open, with commands in groups",
   "args": {
-    "open": true,
+    "alert": false,
     "heading": "Commands",
+    "open": true,
+    "persistent": false,
+    "size": "md",
     "innerHTML": "<cf-combobox\\n  data-inner=\\"palette-commands\\"\\n  label=\\"Search commands\\"\\n  placeholder=\\"Type a command or a page\\"\\n  no-results-text=\\"No commands found. Try another word.\\"\\n  open\\n></cf-combobox>",
     "innerSettings": {
       "palette-commands": {
@@ -7203,6 +7346,9 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
     }
   },
   "parameters": {
+    "confection": {
+      "tag": "cf-modal-dialog"
+    },
     "controls": {
       "include": [
         "HTML",
@@ -7511,13 +7657,11 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...$.parameters?.docs?.source}}}})))()}var dd=e({Sample1:()=>pd,Sample2:()=>md,__namedExportsOrder:()=>hd,default:()=>fd}),fd,pd,md,hd;function gd(){return(gd=t((()=>{r(),fd={render:o,title:`Examples/Navigation/Settings menu`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'A few settings that a person changes often, behind one icon in a header or a toolbar. It is a [`dropdown-menu`](?path=/docs/components-navigation-dropdown-menu--docs) with `show="icon"`: settings that go on and off are checkboxes, one choice out of a few is a group of radios, and the last item goes to the page with every setting. The page listens for [`cf-select`](?path=/docs/components-inputs-select--docs) and applies each choice.'}},confection:{guidance:``,components:{},events:[]}}},pd={name:`With a label, small, closed`,args:{label:`View settings`,iconStart:`sliders`,size:`sm`,align:`end`,items:[{label:`Compact rows`,value:`compact`,type:`checkbox`,checked:!0,heading:`Display`},{label:`Show weekends`,value:`weekends`,type:`checkbox`},{label:`Light`,value:`light`,type:`radio`,heading:`Theme`,divider:!0},{label:`Dark`,value:`dark`,type:`radio`},{label:`Same as the device`,value:`system`,type:`radio`,checked:!0},{label:`Language`,divider:!0,items:[{label:`English`,value:`en`,type:`radio`,checked:!0},{label:`Spanish`,value:`es`,type:`radio`}]},{label:`All settings`,value:`all`,divider:!0}],innerHTML:``},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},md={name:`Behind the settings icon, open`,args:{label:`Settings`,show:`icon`,iconStart:`settings`,variant:`tertiary`,open:!0,items:[{label:`Compact rows`,value:`compact`,type:`checkbox`,checked:!0,heading:`Display`},{label:`Show weekends`,value:`weekends`,type:`checkbox`},{label:`Light`,value:`light`,type:`radio`,heading:`Theme`,divider:!0},{label:`Dark`,value:`dark`,type:`radio`},{label:`Same as the device`,value:`system`,type:`radio`,checked:!0},{label:`Language`,divider:!0,items:[{label:`English`,value:`en`,type:`radio`,checked:!0},{label:`Spanish`,value:`es`,type:`radio`}]},{label:`All settings`,value:`all`,divider:!0}],innerHTML:``},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},hd=[`Sample1`,`Sample2`],pd.parameters={...pd.parameters,docs:{...pd.parameters?.docs,source:{originalSource:`{
+}`,...$.parameters?.docs?.source}}}})))()}var dd=e({Sample1:()=>pd,Sample2:()=>md,__namedExportsOrder:()=>hd,default:()=>fd}),fd,pd,md,hd;function gd(){return(gd=t((()=>{r(),fd={render:o,title:`Examples/Navigation/Settings menu`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'A few settings that a person changes often, behind one icon in a header or a toolbar. It is a [`dropdown-menu`](?path=/docs/components-navigation-dropdown-menu--docs) with `show="icon"`: settings that go on and off are checkboxes, one choice out of a few is a group of radios, and the last item goes to the page with every setting. The page listens for [`cf-select`](?path=/docs/components-inputs-select--docs) and applies each choice.'}},confection:{guidance:``,components:{"cf-dropdown-menu":{attributes:{align:`align`,disabled:`disabled`,iconStart:`icon-start`,label:`label`,open:`open`,show:`show`,size:`size`,variant:`variant`},defaults:{align:`start`,disabled:!1,items:[],open:!1,show:`both`,size:`md`,variant:`secondary`}}},events:[`cf-select`]}}},pd={name:`With a label, small, closed`,args:{align:`end`,disabled:!1,items:[{label:`Compact rows`,value:`compact`,type:`checkbox`,checked:!0,heading:`Display`},{label:`Show weekends`,value:`weekends`,type:`checkbox`},{label:`Light`,value:`light`,type:`radio`,heading:`Theme`,divider:!0},{label:`Dark`,value:`dark`,type:`radio`},{label:`Same as the device`,value:`system`,type:`radio`,checked:!0},{label:`Language`,divider:!0,items:[{label:`English`,value:`en`,type:`radio`,checked:!0},{label:`Spanish`,value:`es`,type:`radio`}]},{label:`All settings`,value:`all`,divider:!0}],open:!1,show:`both`,size:`sm`,variant:`secondary`,label:`View settings`,iconStart:`sliders`,innerHTML:``},parameters:{confection:{tag:`cf-dropdown-menu`},controls:{include:[`HTML`,`Data in the HTML`]}}},md={name:`Behind the settings icon, open`,args:{align:`start`,disabled:!1,items:[{label:`Compact rows`,value:`compact`,type:`checkbox`,checked:!0,heading:`Display`},{label:`Show weekends`,value:`weekends`,type:`checkbox`},{label:`Light`,value:`light`,type:`radio`,heading:`Theme`,divider:!0},{label:`Dark`,value:`dark`,type:`radio`},{label:`Same as the device`,value:`system`,type:`radio`,checked:!0},{label:`Language`,divider:!0,items:[{label:`English`,value:`en`,type:`radio`,checked:!0},{label:`Spanish`,value:`es`,type:`radio`}]},{label:`All settings`,value:`all`,divider:!0}],open:!0,show:`icon`,size:`md`,variant:`tertiary`,label:`Settings`,iconStart:`settings`,innerHTML:``},parameters:{confection:{tag:`cf-dropdown-menu`},controls:{include:[`HTML`,`Data in the HTML`]}}},hd=[`Sample1`,`Sample2`],pd.parameters={...pd.parameters,docs:{...pd.parameters?.docs,source:{originalSource:`{
   "name": "With a label, small, closed",
   "args": {
-    "label": "View settings",
-    "iconStart": "sliders",
-    "size": "sm",
     "align": "end",
+    "disabled": false,
     "items": [
       {
         "label": "Compact rows",
@@ -7572,9 +7716,18 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
         "divider": true
       }
     ],
+    "open": false,
+    "show": "both",
+    "size": "sm",
+    "variant": "secondary",
+    "label": "View settings",
+    "iconStart": "sliders",
     "innerHTML": ""
   },
   "parameters": {
+    "confection": {
+      "tag": "cf-dropdown-menu"
+    },
     "controls": {
       "include": [
         "HTML",
@@ -7585,11 +7738,8 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
 }`,...pd.parameters?.docs?.source}}},md.parameters={...md.parameters,docs:{...md.parameters?.docs,source:{originalSource:`{
   "name": "Behind the settings icon, open",
   "args": {
-    "label": "Settings",
-    "show": "icon",
-    "iconStart": "settings",
-    "variant": "tertiary",
-    "open": true,
+    "align": "start",
+    "disabled": false,
     "items": [
       {
         "label": "Compact rows",
@@ -7644,9 +7794,18 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
         "divider": true
       }
     ],
+    "open": true,
+    "show": "icon",
+    "size": "md",
+    "variant": "tertiary",
+    "label": "Settings",
+    "iconStart": "settings",
     "innerHTML": ""
   },
   "parameters": {
+    "confection": {
+      "tag": "cf-dropdown-menu"
+    },
     "controls": {
       "include": [
         "HTML",
@@ -7869,24 +8028,25 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...rf.parameters?.docs?.source}}}})))()}var sf=e({Sample1:()=>lf,Sample2:()=>uf,Sample3:()=>df,__namedExportsOrder:()=>ff,default:()=>cf}),cf,lf,uf,df,ff;function pf(){return(pf=t((()=>{r(),cf={render:o,title:`Examples/Navigation/User menu`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'The menu of the person who is signed in, for the end of a header. It is a [`dropdown-menu`](?path=/docs/components-navigation-dropdown-menu--docs): an [`avatar`](?path=/docs/components-media-avatar--docs) and the name stand in its `trigger` slot, `variant="plain"` leaves only them to see, and the name and the account stand above the items in the [`header`](?path=/docs/examples-navigation-header--docs) slot. The page listens for [`cf-select`](?path=/docs/components-inputs-select--docs) and signs the person out when the value is `sign-out`.'}},confection:{guidance:``,components:{},events:[]}}},lf={name:`As a button with a frame, closed`,args:{variant:`secondary`,items:[{label:`Profile`,value:`profile`,icon:`person`},{label:`Settings`,value:`settings`,icon:`settings`},{label:`Help`,value:`help`,icon:`help`},{label:`Sign out`,value:`sign-out`,icon:`log-out`,divider:!0}],innerHTML:`<span slot="trigger" class="cf-cluster">
+}`,...rf.parameters?.docs?.source}}}})))()}var sf=e({Sample1:()=>lf,Sample2:()=>uf,Sample3:()=>df,__namedExportsOrder:()=>ff,default:()=>cf}),cf,lf,uf,df,ff;function pf(){return(pf=t((()=>{r(),cf={render:o,title:`Examples/Navigation/User menu`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'The menu of the person who is signed in, for the end of a header. It is a [`dropdown-menu`](?path=/docs/components-navigation-dropdown-menu--docs): an [`avatar`](?path=/docs/components-media-avatar--docs) and the name stand in its `trigger` slot, `variant="plain"` leaves only them to see, and the name and the account stand above the items in the [`header`](?path=/docs/examples-navigation-header--docs) slot. The page listens for [`cf-select`](?path=/docs/components-inputs-select--docs) and signs the person out when the value is `sign-out`.'}},confection:{guidance:``,components:{"cf-dropdown-menu":{attributes:{align:`align`,disabled:`disabled`,iconStart:`icon-start`,label:`label`,open:`open`,show:`show`,size:`size`,variant:`variant`},defaults:{align:`start`,disabled:!1,items:[],open:!1,show:`both`,size:`md`,variant:`secondary`}}},events:[`cf-select`]}}},lf={name:`As a button with a frame, closed`,args:{align:`start`,disabled:!1,items:[{label:`Profile`,value:`profile`,icon:`person`},{label:`Settings`,value:`settings`,icon:`settings`},{label:`Help`,value:`help`,icon:`help`},{label:`Sign out`,value:`sign-out`,icon:`log-out`,divider:!0}],open:!1,show:`both`,size:`md`,variant:`secondary`,innerHTML:`<span slot="trigger" class="cf-cluster">
   <cf-avatar name="Alex Morgan" size="sm" decorative></cf-avatar>
   <span>Alex Morgan</span>
-</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},uf={name:`Only the avatar, with a label that names the menu, closed`,args:{variant:`plain`,label:`Account of Jordan Rivera`,items:[{label:`Profile`,value:`profile`,icon:`person`},{label:`Settings`,value:`settings`,icon:`settings`},{label:`Help`,value:`help`,icon:`help`},{label:`Sign out`,value:`sign-out`,icon:`log-out`,divider:!0}],innerHTML:`<cf-avatar slot="trigger" name="Jordan Rivera" decorative></cf-avatar>
+</span>`},parameters:{confection:{tag:`cf-dropdown-menu`},controls:{include:[`HTML`,`Data in the HTML`]}}},uf={name:`Only the avatar, with a label that names the menu, closed`,args:{align:`start`,disabled:!1,items:[{label:`Profile`,value:`profile`,icon:`person`},{label:`Settings`,value:`settings`,icon:`settings`},{label:`Help`,value:`help`,icon:`help`},{label:`Sign out`,value:`sign-out`,icon:`log-out`,divider:!0}],open:!1,show:`both`,size:`md`,variant:`plain`,label:`Account of Jordan Rivera`,innerHTML:`<cf-avatar slot="trigger" name="Jordan Rivera" decorative></cf-avatar>
 <div slot="header" class="cf-stack cf-stack--tight">
   <span class="cf-label-text cf-label-text--lg">Jordan Rivera</span>
   <span class="cf-helper-text">Records team</span>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},df={name:`An avatar and the name open the menu, with the name and the account above the items`,args:{variant:`plain`,open:!0,items:[{label:`Profile`,value:`profile`,icon:`person`},{label:`Settings`,value:`settings`,icon:`settings`},{label:`Help`,value:`help`,icon:`help`},{label:`Sign out`,value:`sign-out`,icon:`log-out`,divider:!0}],innerHTML:`<span slot="trigger" class="cf-cluster">
+</div>`},parameters:{confection:{tag:`cf-dropdown-menu`},controls:{include:[`HTML`,`Data in the HTML`]}}},df={name:`An avatar and the name open the menu, with the name and the account above the items`,args:{align:`start`,disabled:!1,items:[{label:`Profile`,value:`profile`,icon:`person`},{label:`Settings`,value:`settings`,icon:`settings`},{label:`Help`,value:`help`,icon:`help`},{label:`Sign out`,value:`sign-out`,icon:`log-out`,divider:!0}],open:!0,show:`both`,size:`md`,variant:`plain`,innerHTML:`<span slot="trigger" class="cf-cluster">
   <cf-avatar name="Jordan Rivera" size="sm" decorative></cf-avatar>
   <span class="cf-label-text">Jordan Rivera</span>
 </span>
 <div slot="header" class="cf-stack cf-stack--tight">
   <span class="cf-label-text cf-label-text--lg">Jordan Rivera</span>
   <span class="cf-helper-text">Records team</span>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ff=[`Sample1`,`Sample2`,`Sample3`],lf.parameters={...lf.parameters,docs:{...lf.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{confection:{tag:`cf-dropdown-menu`},controls:{include:[`HTML`,`Data in the HTML`]}}},ff=[`Sample1`,`Sample2`,`Sample3`],lf.parameters={...lf.parameters,docs:{...lf.parameters?.docs,source:{originalSource:`{
   "name": "As a button with a frame, closed",
   "args": {
-    "variant": "secondary",
+    "align": "start",
+    "disabled": false,
     "items": [
       {
         "label": "Profile",
@@ -7910,9 +8070,16 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
         "divider": true
       }
     ],
+    "open": false,
+    "show": "both",
+    "size": "md",
+    "variant": "secondary",
     "innerHTML": "<span slot=\\"trigger\\" class=\\"cf-cluster\\">\\n  <cf-avatar name=\\"Alex Morgan\\" size=\\"sm\\" decorative></cf-avatar>\\n  <span>Alex Morgan</span>\\n</span>"
   },
   "parameters": {
+    "confection": {
+      "tag": "cf-dropdown-menu"
+    },
     "controls": {
       "include": [
         "HTML",
@@ -7923,8 +8090,8 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
 }`,...lf.parameters?.docs?.source}}},uf.parameters={...uf.parameters,docs:{...uf.parameters?.docs,source:{originalSource:`{
   "name": "Only the avatar, with a label that names the menu, closed",
   "args": {
-    "variant": "plain",
-    "label": "Account of Jordan Rivera",
+    "align": "start",
+    "disabled": false,
     "items": [
       {
         "label": "Profile",
@@ -7948,9 +8115,17 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
         "divider": true
       }
     ],
+    "open": false,
+    "show": "both",
+    "size": "md",
+    "variant": "plain",
+    "label": "Account of Jordan Rivera",
     "innerHTML": "<cf-avatar slot=\\"trigger\\" name=\\"Jordan Rivera\\" decorative></cf-avatar>\\n<div slot=\\"header\\" class=\\"cf-stack cf-stack--tight\\">\\n  <span class=\\"cf-label-text cf-label-text--lg\\">Jordan Rivera</span>\\n  <span class=\\"cf-helper-text\\">Records team</span>\\n</div>"
   },
   "parameters": {
+    "confection": {
+      "tag": "cf-dropdown-menu"
+    },
     "controls": {
       "include": [
         "HTML",
@@ -7961,8 +8136,8 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
 }`,...uf.parameters?.docs?.source}}},df.parameters={...df.parameters,docs:{...df.parameters?.docs,source:{originalSource:`{
   "name": "An avatar and the name open the menu, with the name and the account above the items",
   "args": {
-    "variant": "plain",
-    "open": true,
+    "align": "start",
+    "disabled": false,
     "items": [
       {
         "label": "Profile",
@@ -7986,9 +8161,16 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
         "divider": true
       }
     ],
+    "open": true,
+    "show": "both",
+    "size": "md",
+    "variant": "plain",
     "innerHTML": "<span slot=\\"trigger\\" class=\\"cf-cluster\\">\\n  <cf-avatar name=\\"Jordan Rivera\\" size=\\"sm\\" decorative></cf-avatar>\\n  <span class=\\"cf-label-text\\">Jordan Rivera</span>\\n</span>\\n<div slot=\\"header\\" class=\\"cf-stack cf-stack--tight\\">\\n  <span class=\\"cf-label-text cf-label-text--lg\\">Jordan Rivera</span>\\n  <span class=\\"cf-helper-text\\">Records team</span>\\n</div>"
   },
   "parameters": {
+    "confection": {
+      "tag": "cf-dropdown-menu"
+    },
     "controls": {
       "include": [
         "HTML",
@@ -8743,7 +8925,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...dp.parameters?.docs?.source}}}})))()}var mp=e({Sample1:()=>gp,Sample2:()=>_p,__namedExportsOrder:()=>em,default:()=>hp}),hp,gp,_p,em;function tm(){return(tm=t((()=>{r(),hp={render:o,title:`Examples/Pages/Create a record`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The way from the primary button of a list, through a form, to the new record in the list. A form of three fields or fewer opens in a [`modal-dialog`](?path=/docs/components-overlays-modal-dialog--docs): the dialog moves the focus to the form and back to the button, and Escape closes it. Its fields stand in a [`form`](?path=/docs/components-inputs-form--docs) with a [`stack`](?path=/docs/components-layout-primitives-stack--docs), and its [`footer`](?path=/docs/examples-navigation-footer--docs) slot holds Cancel and the button that creates the record. A longer form is a page of its own, as the example of a form on a page shows, with the list as the level above it in the [`breadcrumb`](?path=/docs/components-navigation-breadcrumb--docs). While the record is being created the button is `loading`. Afterward the list shows the new record, and a [`toast`](?path=/docs/components-feedback-toast--docs) says that it was created."}},confection:{guidance:``,components:{},events:[]}}},gp={name:`A short form in a dialog over the list`,args:{innerHTML:`<div class="cf-stack">
+}`,...dp.parameters?.docs?.source}}}})))()}var mp=e({Sample1:()=>gp,Sample2:()=>_p,__namedExportsOrder:()=>em,default:()=>hp}),hp,gp,_p,em;function tm(){return(tm=t((()=>{r(),hp={render:o,title:`Examples/Pages/Create a record`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The way from the primary button of a list, through a form, to the new record in the list. A form of three fields or fewer opens in a [`modal-dialog`](?path=/docs/components-overlays-modal-dialog--docs): the dialog moves the focus to the form and back to the button, and Escape closes it. Its fields stand in a [`form`](?path=/docs/components-inputs-form--docs) with a [`stack`](?path=/docs/components-layout-primitives-stack--docs), and its [`footer`](?path=/docs/examples-navigation-footer--docs) slot holds Cancel and the button that creates the record. A longer form is a page of its own, as the example of a form on a page shows, with the list as the level above it in the [`breadcrumb`](?path=/docs/components-navigation-breadcrumb--docs). While the record is being created the button is `loading`. Afterward the list shows the new record, and a [`toast`](?path=/docs/components-feedback-toast--docs) says that it was created."}},confection:{guidance:``,components:{},events:[]}}},gp={name:`A short form in a dialog that the button opens`,args:{innerHTML:`<div class="cf-stack">
   <header class="cf-cluster cf-cluster--between">
     <div class="cf-stack cf-stack--tight">
       <p class="cf-eyebrow-label">records-storefront-prod</p>
@@ -8753,11 +8935,11 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
         budget.
       </p>
     </div>
-    <cf-button icon-start="plus">Create budget alert</cf-button>
+    <cf-button id="create-record-open" icon-start="plus">Create budget alert</cf-button>
   </header>
   <cf-data-table data-inner="alerts" caption="Budget alerts" hide-caption></cf-data-table>
 </div>
-<cf-modal-dialog open heading="Create budget alert">
+<cf-modal-dialog id="create-record-dialog" heading="Create budget alert">
   <cf-form>
     <form novalidate id="create-record-alert" class="cf-stack">
       <cf-text-input
@@ -8784,9 +8966,9 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ></cf-select>
     </form>
   </cf-form>
-  <cf-button slot="footer" variant="tertiary">Cancel</cf-button>
-  <cf-button slot="footer">Create budget alert</cf-button>
-</cf-modal-dialog>`,innerSettings:{alerts:{columns:[{key:`name`,label:`Alert name`},{key:`threshold`,label:`Threshold`,numeric:!0},{key:`notify`,label:`Notifies`},{key:`created`,label:`Created`}],rows:[{id:`spend-50`,name:`spend-50`,threshold:`50 percent`,notify:`owners@example.test`,created:`Sep 8, 2026`},{id:`spend-90`,name:`spend-90`,threshold:`90 percent`,notify:`finance@example.test`,created:`Sep 8, 2026`},{id:`spend-100`,name:`spend-100`,threshold:`100 percent`,notify:`support@example.test`,created:`Oct 2, 2026`}]},notify:{options:[{value:`owners`,label:`owners@example.test`},{value:`finance`,label:`finance@example.test`},{value:`support`,label:`support@example.test`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},_p={name:`A longer form as a page of its own, while the record is created`,args:{innerHTML:`<div class="cf-container cf-container--text">
+  <cf-button id="create-record-cancel" slot="footer" variant="tertiary">Cancel</cf-button>
+  <cf-button slot="footer" type="submit" form="create-record-alert">Create budget alert</cf-button>
+</cf-modal-dialog>`,innerSettings:{alerts:{columns:[{key:`name`,label:`Alert name`},{key:`threshold`,label:`Threshold`,numeric:!0},{key:`notify`,label:`Notifies`},{key:`created`,label:`Created`}],rows:[{id:`spend-50`,name:`spend-50`,threshold:`50 percent`,notify:`owners@example.test`,created:`Sep 8, 2026`},{id:`spend-90`,name:`spend-90`,threshold:`90 percent`,notify:`finance@example.test`,created:`Sep 8, 2026`},{id:`spend-100`,name:`spend-100`,threshold:`100 percent`,notify:`support@example.test`,created:`Oct 2, 2026`}]},notify:{options:[{value:`owners`,label:`owners@example.test`},{value:`finance`,label:`finance@example.test`},{value:`support`,label:`support@example.test`}]}}},parameters:{confection:{actions:[{from:`create-record-open`,on:`click`,does:`show`,to:`create-record-dialog`},{from:`create-record-cancel`,on:`click`,does:`close`,to:`create-record-dialog`},{from:`create-record-alert`,on:`submit`,does:`close`,to:`create-record-dialog`}]},controls:{include:[`HTML`,`Data in the HTML`]}}},_p={name:`A longer form as a page of its own, while the record is created`,args:{innerHTML:`<div class="cf-container cf-container--text">
   <div class="cf-stack cf-stack--loose">
     <cf-breadcrumb>
       <cf-breadcrumb-item href="#projects">Projects</cf-breadcrumb-item>
@@ -8834,9 +9016,9 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
     </cf-form>
   </div>
 </div>`,innerSettings:{project:{options:[{value:`records-phone-prod`,label:`records-phone-prod`},{value:`records-phone-test`,label:`records-phone-test`}]},rotation:{options:[{value:`30`,label:`30 days`},{value:`90`,label:`90 days`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},em=[`Sample1`,`Sample2`],gp.parameters={...gp.parameters,docs:{...gp.parameters?.docs,source:{originalSource:`{
-  "name": "A short form in a dialog over the list",
+  "name": "A short form in a dialog that the button opens",
   "args": {
-    "innerHTML": "<div class=\\"cf-stack\\">\\n  <header class=\\"cf-cluster cf-cluster--between\\">\\n    <div class=\\"cf-stack cf-stack--tight\\">\\n      <p class=\\"cf-eyebrow-label\\">records-storefront-prod</p>\\n      <h1 class=\\"cf-page-title\\">Budget alerts (3)</h1>\\n      <p class=\\"cf-body-text\\">\\n        Budget alerts email a group when spend reaches a share of the monthly\\n        budget.\\n      </p>\\n    </div>\\n    <cf-button icon-start=\\"plus\\">Create budget alert</cf-button>\\n  </header>\\n  <cf-data-table data-inner=\\"alerts\\" caption=\\"Budget alerts\\" hide-caption></cf-data-table>\\n</div>\\n<cf-modal-dialog open heading=\\"Create budget alert\\">\\n  <cf-form>\\n    <form novalidate id=\\"create-record-alert\\" class=\\"cf-stack\\">\\n      <cf-text-input\\n        name=\\"name\\"\\n        label=\\"Alert name\\"\\n        required\\n        hint=\\"Use lowercase letters, numbers, and hyphens.\\"\\n      ></cf-text-input>\\n      <cf-text-input\\n        name=\\"threshold\\"\\n        label=\\"Threshold\\"\\n        required\\n        suffix-text=\\"percent\\"\\n        width=\\"xs\\"\\n        inputmode=\\"numeric\\"\\n        hint=\\"Enter a number from 1 to 100.\\"\\n      ></cf-text-input>\\n      <cf-select\\n        data-inner=\\"notify\\"\\n        name=\\"notify\\"\\n        label=\\"Who gets the email?\\"\\n        required\\n        placeholder=\\"Select a group\\"\\n      ></cf-select>\\n    </form>\\n  </cf-form>\\n  <cf-button slot=\\"footer\\" variant=\\"tertiary\\">Cancel</cf-button>\\n  <cf-button slot=\\"footer\\">Create budget alert</cf-button>\\n</cf-modal-dialog>",
+    "innerHTML": "<div class=\\"cf-stack\\">\\n  <header class=\\"cf-cluster cf-cluster--between\\">\\n    <div class=\\"cf-stack cf-stack--tight\\">\\n      <p class=\\"cf-eyebrow-label\\">records-storefront-prod</p>\\n      <h1 class=\\"cf-page-title\\">Budget alerts (3)</h1>\\n      <p class=\\"cf-body-text\\">\\n        Budget alerts email a group when spend reaches a share of the monthly\\n        budget.\\n      </p>\\n    </div>\\n    <cf-button id=\\"create-record-open\\" icon-start=\\"plus\\">Create budget alert</cf-button>\\n  </header>\\n  <cf-data-table data-inner=\\"alerts\\" caption=\\"Budget alerts\\" hide-caption></cf-data-table>\\n</div>\\n<cf-modal-dialog id=\\"create-record-dialog\\" heading=\\"Create budget alert\\">\\n  <cf-form>\\n    <form novalidate id=\\"create-record-alert\\" class=\\"cf-stack\\">\\n      <cf-text-input\\n        name=\\"name\\"\\n        label=\\"Alert name\\"\\n        required\\n        hint=\\"Use lowercase letters, numbers, and hyphens.\\"\\n      ></cf-text-input>\\n      <cf-text-input\\n        name=\\"threshold\\"\\n        label=\\"Threshold\\"\\n        required\\n        suffix-text=\\"percent\\"\\n        width=\\"xs\\"\\n        inputmode=\\"numeric\\"\\n        hint=\\"Enter a number from 1 to 100.\\"\\n      ></cf-text-input>\\n      <cf-select\\n        data-inner=\\"notify\\"\\n        name=\\"notify\\"\\n        label=\\"Who gets the email?\\"\\n        required\\n        placeholder=\\"Select a group\\"\\n      ></cf-select>\\n    </form>\\n  </cf-form>\\n  <cf-button id=\\"create-record-cancel\\" slot=\\"footer\\" variant=\\"tertiary\\">Cancel</cf-button>\\n  <cf-button slot=\\"footer\\" type=\\"submit\\" form=\\"create-record-alert\\">Create budget alert</cf-button>\\n</cf-modal-dialog>",
     "innerSettings": {
       "alerts": {
         "columns": [
@@ -8901,6 +9083,28 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
     }
   },
   "parameters": {
+    "confection": {
+      "actions": [
+        {
+          "from": "create-record-open",
+          "on": "click",
+          "does": "show",
+          "to": "create-record-dialog"
+        },
+        {
+          "from": "create-record-cancel",
+          "on": "click",
+          "does": "close",
+          "to": "create-record-dialog"
+        },
+        {
+          "from": "create-record-alert",
+          "on": "submit",
+          "does": "close",
+          "to": "create-record-dialog"
+        }
+      ]
+    },
     "controls": {
       "include": [
         "HTML",

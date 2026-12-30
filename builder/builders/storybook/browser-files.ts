@@ -34,7 +34,7 @@ const welcome = ({ items, examples, tokens, icons, prefix }: LibraryDescription)
 
 /** The files of the stories. Their paths start in the folder of the stories. */
 export function storyFiles(library: LibraryDescription): readonly StoryFile[] {
-  const surroundings = { icons: library.icons, link: linkerOf(library) };
+  const surroundings = { icons: library.icons, components: library.items.flatMap(({ components }) => components), link: linkerOf(library) };
   const pages = library.items.map((item) => componentStories(item, surroundings));
   return [welcome(library), ...tokenStories(library), ...pages, ...library.examples.map((example) => exampleStories(example, surroundings))];
 }
