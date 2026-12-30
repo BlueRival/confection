@@ -238,24 +238,22 @@
       --_navigation-focus: var(--cf-color-border-focus);
       --_navigation-selected: var(--cf-color-state-selected);
 
+      --_gap: var(--cf-space-050);
+      --_edge: var(--cf-space-200);
+
       position: absolute;
-      z-index: var(--cf-z-dropdown);
-      inset-block-start: calc(100% + var(--cf-space-050));
-      inset-inline-start: 0;
+      inset: auto;
+      overflow: visible;
+      color: var(--cf-color-text-primary);
       box-sizing: border-box;
       inline-size: max-content;
-      min-inline-size: max(100%, 24ch);
+      min-inline-size: max(var(--_anchor-size, 0px), 24ch);
       max-inline-size: 40ch;
       padding-block: var(--cf-space-050);
       border: var(--cf-border-width-thin) solid var(--cf-color-border-default);
       border-radius: var(--cf-radius-container);
       background: var(--cf-color-background-surface-raised);
       box-shadow: var(--cf-elevation-3);
-    }
-
-    .cf-primary-navigation__panel--end {
-      inset-inline-start: auto;
-      inset-inline-end: 0;
     }
 
     .cf-primary-navigation__link--child {

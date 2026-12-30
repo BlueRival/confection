@@ -8,7 +8,7 @@ import { blocked, checkText, formatFull, formatLong, formatNumeric, isValidISO, 
 import type { CheckTextOptions } from '../../../shared/dates';
 import { Icon } from '../../../shared/icon/icon';
 import { liveValue } from '../../../shared/live';
-import { placePopup } from '../../../shared/popup';
+import { openBeside } from '../../../shared/page-popup';
 import type { CalendarElement, CalendarSelectDetail, DateDisabled } from '../calendar/calendar.types';
 import type { NativeControl } from '../../../shared/field';
 import { fieldText } from '../../../shared/event-target';
@@ -76,12 +76,12 @@ export class CfDatePicker extends CfTextControl {
   // Whether the text changed since the field was last left.
   @State() isTyping = false;
   @State() _above = false;
-  @State() _end = false;
 
   private textOf: string | undefined = undefined;
   // Whom the text is written for.
   private writtenFor: Reader | undefined = undefined;
   private placeWanted = false;
+  private hidePopup?: () => void;
   private focusWanted = false;
 
   private stopPresses?: () => void;
@@ -99,6 +99,7 @@ export class CfDatePicker extends CfTextControl {
 
   disconnectedCallback(): void {
     this.stopPresses?.();
+    this.hidePopup?.();
   }
 
   get limits(): CheckTextOptions {
@@ -187,20 +188,17 @@ export class CfDatePicker extends CfTextControl {
 
   @Watch('open')
   onOpenChange(): void {
-    if (this.open) {
-      this.placeWanted = true;
-    }
+    this.placeWanted = this.open;
+    this.hidePopup?.();
+    this.hidePopup = undefined;
   }
 
   override componentDidRender(): void {
     super.componentDidRender();
     if (this.placeWanted) {
       this.placeWanted = false;
-      const popup = this.host.shadowRoot?.querySelector<HTMLElement>('.cf-date-picker__popup');
-      const field = this.host.shadowRoot?.querySelector('.cf-date-picker__field');
-      if (popup && field) {
-        ({ above: this._above, end: this._end } = placePopup(popup, field));
-      }
+      // The popup is a popover: the browser draws it in the top layer, where no dialog and no part that scrolls cuts it off.
+      this.hidePopup = openBeside({ root: this.host.shadowRoot, anchor: '.cf-date-picker__field', onPlace: (above) => (this._above = above) });
     }
     if (this.focusWanted) {
       this.focusWanted = false;
@@ -379,7 +377,15 @@ export class CfDatePicker extends CfTextControl {
 
   private renderPopup(): VNode {
     return (
-      <div part="popup" id="popup" class="cf-date-picker__popup" role="dialog" aria-label={textOf(this.host, 'chooseDate')} tabindex="-1">
+      <div
+        part="popup"
+        id="popup"
+        class="cf-date-picker__popup"
+        popover="manual"
+        role="dialog"
+        aria-label={textOf(this.host, 'chooseDate')}
+        tabindex="-1"
+      >
         <cf-calendar
           part="calendar"
           plain
@@ -413,7 +419,6 @@ export class CfDatePicker extends CfTextControl {
       'cf-date-picker': true,
       'cf-date-picker--open': this.open,
       'cf-date-picker--above': this._above,
-      'cf-date-picker--end': this._end,
       'cf-date-picker--full-width': this.fullWidth,
     };
     return (

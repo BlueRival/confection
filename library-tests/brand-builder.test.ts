@@ -143,6 +143,12 @@ describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => 
   /** A row of the colors of the visitor, and the color codes of all rows in their order. */
   const row = (index: number): Locator => builder.locator('.builder__color').nth(index);
   const codes = (): Promise<readonly string[]> => builder.locator('.builder__color-code').allTextContents();
+  /** Adds a color and waits for its row: a second click while the page still draws the first can miss the button. */
+  const addColor = async (): Promise<void> => {
+    const before = (await codes()).length;
+    await builder.getByRole('button', { name: 'Add a color' }).click();
+    await expect.poll(async () => (await codes()).length).toBe(before + 1);
+  };
   /** How many colors carry the mark of a color that the visitor changed. */
   const marks = (): Promise<number> => builder.locator('.builder__made--changed').count();
   /** The text of every warning about colors that are hard to see. */
@@ -261,7 +267,7 @@ describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => 
     const says = (text: string): Promise<number> => row(1).getByText(text).count();
     await expect.poll(() => accent.count()).toBe(1);
     const without = await shade();
-    await builder.getByRole('button', { name: 'Add a color' }).click();
+    await addColor();
     await row(1).locator('.builder__color-open').click();
     const second = builder.getByRole('textbox', { name: 'Accent color', exact: true });
     // A purple is where the links that were opened lie. Before, it was their color, which no sample shows.
@@ -281,7 +287,7 @@ describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => 
 
   it('uses a red second color for the accent button too, and the button that deletes keeps a red of its own', async () => {
     await openNew();
-    await builder.getByRole('button', { name: 'Add a color' }).click();
+    await addColor();
     await expect.poll(codes).toEqual(['#2557D6', '#F2A33A']);
     await row(1).locator('.builder__color-open').click();
     await builder.getByRole('textbox', { name: 'Accent color', exact: true }).fill('#D32F2F');
@@ -295,8 +301,8 @@ describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => 
     await openNew();
     const main = samples.getByRole('button', { name: 'Main button' });
     const shade = (): Promise<string> => main.evaluate((one) => /rgb\([^)]*\)/u.exec(getComputedStyle(one).backgroundImage)?.[0] ?? '');
-    await builder.getByRole('button', { name: 'Add a color' }).click();
-    await builder.getByRole('button', { name: 'Add a color' }).click();
+    await addColor();
+    await addColor();
     await expect.poll(codes).toEqual(['#2557D6', '#F2A33A', '#1F9D8B']);
     await row(2).scrollIntoViewIfNeeded();
     const from = await row(2).locator('.builder__handle').boundingBox();
@@ -316,8 +322,8 @@ describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => 
 
   it('sorts the colors with the keyboard alone: the arrow keys on a handle, and the two buttons of a row', async () => {
     await openNew();
-    await builder.getByRole('button', { name: 'Add a color' }).click();
-    await builder.getByRole('button', { name: 'Add a color' }).click();
+    await addColor();
+    await addColor();
     await expect.poll(codes).toEqual(['#2557D6', '#F2A33A', '#1F9D8B']);
     await row(0).locator('.builder__handle').focus();
     await page.keyboard.press('ArrowDown');
@@ -333,7 +339,7 @@ describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => 
 
   it('opens a color of the visitor in its row, in the page, where it covers no other row', async () => {
     await openNew();
-    await builder.getByRole('button', { name: 'Add a color' }).click();
+    await addColor();
     await expect.poll(codes).toEqual(['#2557D6', '#F2A33A']);
     await row(0).locator('.builder__color-open').click();
     const area = await row(0).locator('.cf-color-picker__area').boundingBox();

@@ -6,7 +6,7 @@ import { fieldText, targetOf } from '../../../shared/event-target';
 import type { NativeControl } from '../../../shared/field';
 import { textOf } from '../../../shared/language/language';
 import { liveValue } from '../../../shared/live';
-import { placePopup } from '../../../shared/popup';
+import { openBeside } from '../../../shared/page-popup';
 import { CfTextControl } from '../../../shared/text-control';
 import { hexOf, partsFor, readColor, stepOf, within } from './color-picker.helpers';
 import { Choices, Sample, TrackSlider } from './color-picker.parts';
@@ -75,13 +75,13 @@ export class CfColorPicker extends CfTextControl {
   @State() _text = '';
   @State() _touched = false;
   @State() _above = false;
-  @State() _end = false;
   // The color as its parts. The code alone would lose the hue of a gray and the strength of black.
   @State() shade: Shade = START;
 
   // The value that the text and the parts were made from.
   private writtenFor = '';
   private placeWanted = false;
+  private hidePopup?: () => void;
   private focusWanted = false;
 
   constructor() {
@@ -104,6 +104,7 @@ export class CfColorPicker extends CfTextControl {
 
   disconnectedCallback(): void {
     this.stopPresses?.();
+    this.hidePopup?.();
   }
 
   private find(selector: string): HTMLElement | null {
@@ -155,14 +156,16 @@ export class CfColorPicker extends CfTextControl {
 
   @Watch('open')
   onOpenChange(): void {
-    this.placeWanted = this.open;
+    this.placeWanted = this.open && !this.inline;
+    this.hidePopup?.();
+    this.hidePopup = undefined;
   }
 
   override componentDidRender(): void {
     super.componentDidRender();
-    const [popup, field] = [this.find('#popup'), this.find('.cf-date-picker__field')];
-    if (this.placeWanted && popup && field) {
-      ({ above: this._above, end: this._end } = placePopup(popup, field));
+    // The popup is a popover: the browser draws it in the top layer, where no dialog and no part that scrolls cuts it off.
+    if (this.placeWanted) {
+      this.hidePopup = openBeside({ root: this.host.shadowRoot, anchor: '.cf-date-picker__field', onPlace: (above) => (this._above = above) });
     }
     this.placeWanted = false;
     if (this.focusWanted) {
@@ -451,6 +454,7 @@ export class CfColorPicker extends CfTextControl {
         part="popup"
         id="popup"
         class="cf-date-picker__popup"
+        popover={this.inline ? undefined : 'manual'}
         role={this.inline ? 'group' : 'dialog'}
         aria-label={textOf(this.host, 'chooseColor')}
         tabindex={this.inline ? undefined : -1}
@@ -480,7 +484,6 @@ export class CfColorPicker extends CfTextControl {
       'cf-date-picker': true,
       'cf-date-picker--open': this.open,
       'cf-date-picker--above': this._above,
-      'cf-date-picker--end': this._end,
       'cf-date-picker--full-width': this.fullWidth,
       'cf-color-picker--inline': this.inline,
     };

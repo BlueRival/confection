@@ -7,7 +7,8 @@ import type { DropdownMenuItem, MenuChoice } from './dropdown-menu.types';
 import { MenuList, NO_SUBMENU } from './menu-list';
 import type { OpenSubmenu } from './menu-list';
 import { placementWatch } from '../placement-watch';
-import { placeMenu } from '../popup';
+import { pageRoomOf, putBeside, showOnPage } from '../page-popup';
+import { placePopup } from '../popup';
 import type { MenuAlign } from '../setting-types';
 import { watchPresses } from '../outside-press';
 import type { PressPath } from '../outside-press';
@@ -44,6 +45,7 @@ export abstract class CfMenuBase {
   });
 
   private stopPresses?: () => void;
+  private hideMenu?: () => void;
 
   private readonly outsidePointer = (path: PressPath): void => {
     if (this.open && !path.includes(this.host)) {
@@ -65,6 +67,7 @@ export abstract class CfMenuBase {
   disconnectedCallback(): void {
     this.stopPresses?.();
     this.placement.stop();
+    this.hideMenu?.();
   }
 
   componentWillRender(): void {
@@ -79,11 +82,9 @@ export abstract class CfMenuBase {
     const before = this.seen;
     this.seen = { open: this.open, align: this.edge() };
     const changed = !before || before.open !== this.open || before.align !== this.edge();
-    if (changed) {
-      this.watchPlacement();
-    }
+    const moves = changed && this.watchPlacement();
     // A menu that has to move takes the focus once it is drawn on its side: before that, the page would scroll to the place the menu leaves.
-    if (this.open && !(changed && this.place())) {
+    if (this.open && !moves) {
       this.moveFocusIn();
     }
     this.list.afterRender(this.open);
@@ -107,14 +108,20 @@ export abstract class CfMenuBase {
     return this.trigger();
   }
 
-  // Runs when the menu opens or closes, and when an element with an open menu joins the page again.
-  private watchPlacement(): void {
-    const parts = [this.anchor(), this.host.shadowRoot?.querySelector('.cf-dropdown-menu__menu')];
+  // Runs when the menu opens or closes, and when an element with an open menu joins the page again. Says whether the menu has to move to its side.
+  private watchPlacement(): boolean {
+    const [anchor, menu] = [this.anchor(), this.host.shadowRoot?.querySelector<HTMLElement>('.cf-dropdown-menu__menu')];
+    let moves = false;
+    this.hideMenu?.();
+    this.hideMenu = undefined;
     if (this.open) {
-      this.placement.start(parts.filter((part) => part instanceof Element));
+      this.placement.start([anchor, menu].filter((part) => part instanceof Element));
+      // The menu is a popover: the browser draws it in the top layer, where no dialog and no part that scrolls cuts it off.
+      this.hideMenu = menu && anchor ? showOnPage(menu, anchor, () => (moves = this.place() || moves)) : undefined;
     } else {
       this.placement.stop();
     }
+    return moves;
   }
 
   // Opens below and at the start edge. Flips above when there is no room below and more room above, for a trigger that is in the window. Aligns to the end
@@ -122,8 +129,13 @@ export abstract class CfMenuBase {
   private place(): boolean {
     const menu = this.host.shadowRoot?.querySelector<HTMLElement>('.cf-dropdown-menu__menu');
     const anchor = this.anchor();
-    const placed = menu && anchor ? placeMenu(menu, anchor, this.edge()) : null;
-    if (placed === null || (placed.above === this._above && placed.end === this._end)) {
+    if (!menu || !anchor) {
+      return false;
+    }
+    const room = pageRoomOf(menu);
+    const placed = placePopup(menu, anchor, this.edge(), room.gap);
+    putBeside(menu, anchor, { ...placed, ...room });
+    if (placed.above === this._above && placed.end === this._end) {
       return false;
     }
     this._above = placed.above;
@@ -194,6 +206,7 @@ export abstract class CfMenuBase {
         part="menu"
         id={`${this.uid}-menu`}
         class="cf-dropdown-menu__menu"
+        popover="manual"
         role="menu"
         aria-labelledby="trigger"
         onClick={onClick}

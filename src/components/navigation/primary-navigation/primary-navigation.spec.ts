@@ -30,7 +30,7 @@ const openLinks = (host: HTMLElement): string[] => textsOf(host, `${PANEL}--open
 // The page of a spec file applies no container query, so a test says whether the panel floats, as it does in the row, or is part of the list.
 const panelsAre = (position: 'absolute' | 'static'): void => {
   const real = window.getComputedStyle.bind(window);
-  vi.stubGlobal('getComputedStyle', (one: Element) => (one.matches(PANEL) ? { position } : real(one)));
+  vi.stubGlobal('getComputedStyle', (one: Element) => (one.matches(PANEL) ? { position, getPropertyValue: () => '' } : real(one)));
 };
 
 async function opened(position: 'absolute' | 'static' = 'absolute'): Promise<HTMLElement> {
@@ -110,13 +110,13 @@ describe('primary-navigation', () => {
   });
 
   it.each([
-    { where: 'near the end side of the window', left: 1100, end: true },
-    { where: 'near the start side of the window', left: 16, end: false },
-  ])('lines the panel up with the edge of the button that keeps it in the window, $where', async ({ left, end }) => {
+    { where: 'near the end side of the window', left: 1100, at: '950px' },
+    { where: 'near the start side of the window', left: 16, at: '16px' },
+  ])('lines the panel up with the edge of the button that keeps it in the window, $where', async ({ left, at }) => {
     const { restore } = placeBoxes({ [GROUP]: [left, 0, 150, 48], [PANEL]: [left, 52, 300, 200] });
     try {
       const host = await opened();
-      expect(inside(host, `${PANEL}--open`).classList.contains('cf-primary-navigation__panel--end')).toBe(end);
+      expect(inside(host, `${PANEL}--open`).style.left).toBe(at);
     } finally {
       restore();
     }
@@ -329,10 +329,5 @@ describe('a primary navigation that folds behind a menu button', () => {
 checkContract(import.meta.dirname, samples, {
   parts: ['heading'],
   settings: ['moreLabel'],
-  classes: [
-    'cf-primary-navigation__heading',
-    'cf-primary-navigation__links',
-    'cf-primary-navigation__panel--open',
-    'cf-primary-navigation__panel--end',
-  ],
+  classes: ['cf-primary-navigation__heading', 'cf-primary-navigation__links', 'cf-primary-navigation__panel--open'],
 });

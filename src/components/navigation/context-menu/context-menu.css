@@ -8,6 +8,7 @@
 
   /* The point comes from the pointer or the focused item, set by the element as custom properties. */
   .cf-context-menu__menu {
+    z-index: var(--cf-z-dropdown);
     inset-block-start: var(--_y, var(--cf-space-800));
     inset-inline-start: var(--_x, var(--cf-space-800));
     inset-inline-end: auto;

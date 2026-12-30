@@ -215,5 +215,5 @@ it('closes with the Close button, which puts the focus back on the calendar butt
 checkContract(import.meta.dirname, samples, {
   // The example shows in the hint of an empty field, and the first sample has a date.
   settings: ['example', 'min', 'timeZone', 'today'],
-  classes: ['cf-date-picker--above', 'cf-date-picker--end'],
+  classes: ['cf-date-picker--above'],
 });

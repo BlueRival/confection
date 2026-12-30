@@ -1,3 +1,9 @@
+## 0.42.1 - 2026-12-30
+
+- Fixed: the popup of `cf-date-picker`, `cf-date-range-picker` and `cf-color-picker` is whole inside a modal dialog and inside a part of the page that scrolls.
+- Fixed: The menus of the dropdown menu, the combo button, the column chooser and the menubar, and the floating panel of the primary navigation, are no longer cut off inside a modal dialog or by a part of the page that scrolls or clips.
+- Internal: a browser test of the brand builder waits for each added color.
+
 ## 0.42.0 - 2026-12-30
 
 - Added: `cf-stat-block` has a `chart` slot for a trend chart, `link-text` for a link under the figure, `size="display"` for the one figure of a slide, and `variant="on-brand"`.

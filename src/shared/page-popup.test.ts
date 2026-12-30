@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 // Tests for the placement of a surface in the top layer of the page.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { followAnchor, placeOnPage } from './page-popup.ts';
+import { followAnchor, placeBeside, placeOnPage, putBeside, showOnPage } from './page-popup.ts';
 
 const ROOM = { gap: 4, edge: 16 };
 
@@ -62,5 +62,68 @@ describe('followAnchor', () => {
     move(160);
     vi.advanceTimersToNextFrame();
     expect(place).toHaveBeenCalledTimes(2);
+  });
+});
+
+// A surface with a width of its own, as a calendar has.
+const wide = (top: number, width: number): ReturnType<typeof parts> => {
+  const made = parts(top, 300);
+  Object.defineProperty(made.surface, 'offsetWidth', { value: width });
+  return made;
+};
+
+describe('placeBeside', () => {
+  it('puts the surface under the anchor at its left edge, and keeps its own width', () => {
+    vi.stubGlobal('innerWidth', 1000);
+    const { anchor, surface } = wide(100, 400);
+    expect(placeBeside(surface, anchor, ROOM)).toBe(false);
+    expect(surface.style).toMatchObject({ left: '20px', top: '144px', inlineSize: '' });
+  });
+
+  it('puts it above an anchor that has no room below, and moves it into the window at the side', () => {
+    vi.stubGlobal('innerWidth', 330);
+    const { anchor, surface } = wide(700, 300);
+    expect(placeBeside(surface, anchor, ROOM)).toBe(true);
+    expect(surface.style).toMatchObject({ left: '16px', top: '396px' });
+  });
+});
+
+describe('putBeside', () => {
+  it('puts the surface at the end edge of the anchor and above it, as it is told, and tells the surface how wide the anchor is', () => {
+    vi.stubGlobal('innerWidth', 1000);
+    const { anchor, surface } = wide(500, 200);
+    putBeside(surface, anchor, { above: true, end: true, ...ROOM });
+    expect(surface.style).toMatchObject({ left: '120px', top: '196px' });
+    expect(surface.style.getPropertyValue('--_anchor-size')).toBe('300px');
+  });
+});
+
+describe('showOnPage', () => {
+  it('shows the surface in the top layer, places it when the anchor moves, and hides it when it stops', () => {
+    const { anchor, surface, move } = parts(100, 200);
+    const [show, hide, place] = [vi.fn(), vi.fn(), vi.fn()];
+    Object.assign(surface, { showPopover: show, hidePopover: hide });
+    const stop = showOnPage(surface, anchor, place);
+    expect([show.mock.calls.length, place.mock.calls.length]).toEqual([1, 1]);
+    move(160);
+    vi.advanceTimersToNextFrame();
+    expect(place).toHaveBeenCalledTimes(2);
+    stop();
+    expect(hide).toHaveBeenCalledTimes(1);
+    move(220);
+    vi.advanceTimersToNextFrame();
+    expect(place).toHaveBeenCalledTimes(2);
+  });
+
+  it('shows the surface again when its anchor is drawn only later, so that it lies above the dialog that opened', () => {
+    const [anchor, surface] = [document.createElement('div'), document.createElement('div')];
+    let box = new DOMRect(0, 0, 0, 0);
+    anchor.getBoundingClientRect = () => box;
+    const [show, hide] = [vi.fn(), vi.fn()];
+    Object.assign(surface, { showPopover: show, hidePopover: hide });
+    showOnPage(surface, anchor, vi.fn());
+    box = new DOMRect(20, 100, 300, 40);
+    vi.advanceTimersToNextFrame();
+    expect([show.mock.calls.length, hide.mock.calls.length]).toEqual([2, 1]);
   });
 });
