@@ -33,6 +33,14 @@
     font-style: normal;
   }
 
+  /* A marked word, such as a word of a search in a result: the subtle color of the brand, not the yellow of the browser. */
+  :where(mark) {
+    background: var(--cf-color-background-brand-subtle);
+    color: inherit;
+    font-weight: var(--cf-font-weight-bold);
+    border-radius: var(--cf-radius-detail);
+  }
+
   /* Density: an app sets data-density="compact" on html or on a region, and every control in it is 1 step shorter.
      Use compact for internal tools with dense data. Public services keep the default. */
   :where([data-density="compact"]) {

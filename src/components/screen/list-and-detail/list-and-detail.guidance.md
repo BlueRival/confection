@@ -6,8 +6,8 @@
 
 ## When not to use
 
-- A list of many records with sortable columns and filters: use `list-page` and link each row to `detail-page`.
-- A record that needs the whole screen, such as a long form: use `detail-page`.
+- A list of many records with sortable columns and filters: use a `data-table` with a `filter-bar`, and link each row to a page of its own.
+- A record that needs the whole screen, such as a long form: give it a page of its own.
 - A detail that the reader opens briefly, such as a preview: use a panel that opens beside the list (`split-panel-screen`).
 
 ## Content rules
@@ -34,5 +34,5 @@
 - `app-shell`: the frame around the layout.
 - `status`, `key-value-list`, `button`: the parts of an item and of the detail.
 - `empty-state`: the empty list.
-- `list-page`, `detail-page`: the separate-page form of the same task.
+- `data-table`, `filter-bar`: the list as a page of its own.
 - `split-panel-screen`: a panel that opens beside the content.

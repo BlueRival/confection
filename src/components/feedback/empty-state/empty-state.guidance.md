@@ -9,7 +9,6 @@
 
 - The content is still loading: use `skeleton`.
 - The person lacks permission: use `callout` with the type `restricted`.
-- An address does not exist, or the whole service is down: use `error-page`.
 - The answers of a form are wrong: use `form`, which shows a message at each field.
 - An action failed and the content of the page stays: use `toast` or `alert-banner`.
 
@@ -35,7 +34,6 @@
 ## Related items
 
 - `skeleton`: the content is still loading.
-- `error-page`: the whole page for an address that does not exist or a service that is down.
 - `filter-bar`: the search and the filters that stay above it.
 - `data-table`: shows its own empty message, which follows these content rules.
 - `button`: the actions.

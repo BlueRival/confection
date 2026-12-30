@@ -48,7 +48,6 @@ import { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
 import { SearchSuggestion } from "./components/navigation/global-search/global-search.types";
 import { HeatLine } from "./components/data-visualization/heatmap/heatmap.types";
 import { InfoScale } from "./generated/values";
-import { HomeNewsItem, HomeTask } from "./components/page/home-page/home-page.types";
 import { GalleryPicture } from "./components/media/image-gallery/image-gallery.types";
 import { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
 import { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
@@ -77,11 +76,8 @@ import { RadioOption } from "./components/inputs/radio-group/radio-group";
 import { RangePointFocus } from "./components/data-visualization/range-bar-chart/range-bar-chart.types";
 import { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 import { MapFile, OpenedRegion } from "./components/data-visualization/region-map/region-map.types";
-import { SearchType } from "./components/page/search-results-page/search-results-page.types";
-import { LandingCard, LandingGroup } from "./components/page/section-landing-page/section-landing-page.types";
 import { SelectItem } from "./components/inputs/select/select.types";
 import { SideNavigationItem } from "./components/navigation/side-navigation/side-navigation.types";
-import { SignInHelpLink } from "./components/page/sign-in-page/sign-in-page.types";
 import { SparkValue } from "./components/data-visualization/sparkline/sparkline.types";
 import { StepperStep } from "./components/navigation/stepper/stepper.types";
 import { TableCell, TableColumn } from "./components/data-display/table/table.types";
@@ -131,7 +127,6 @@ export { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
 export { SearchSuggestion } from "./components/navigation/global-search/global-search.types";
 export { HeatLine } from "./components/data-visualization/heatmap/heatmap.types";
 export { InfoScale } from "./generated/values";
-export { HomeNewsItem, HomeTask } from "./components/page/home-page/home-page.types";
 export { GalleryPicture } from "./components/media/image-gallery/image-gallery.types";
 export { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
 export { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
@@ -160,11 +155,8 @@ export { RadioOption } from "./components/inputs/radio-group/radio-group";
 export { RangePointFocus } from "./components/data-visualization/range-bar-chart/range-bar-chart.types";
 export { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 export { MapFile, OpenedRegion } from "./components/data-visualization/region-map/region-map.types";
-export { SearchType } from "./components/page/search-results-page/search-results-page.types";
-export { LandingCard, LandingGroup } from "./components/page/section-landing-page/section-landing-page.types";
 export { SelectItem } from "./components/inputs/select/select.types";
 export { SideNavigationItem } from "./components/navigation/side-navigation/side-navigation.types";
-export { SignInHelpLink } from "./components/page/sign-in-page/sign-in-page.types";
 export { SparkValue } from "./components/data-visualization/sparkline/sparkline.types";
 export { StepperStep } from "./components/navigation/stepper/stepper.types";
 export { TableCell, TableColumn } from "./components/data-display/table/table.types";
@@ -212,17 +204,6 @@ export namespace Components {
           * Opens or closes the section. Pass `emit` to fire `cf-toggle`.
          */
         "setOpen": (open: boolean, emit?: boolean) => Promise<void>;
-    }
-    /**
-     * One entry in the history of a `cf-detail-panel`. It draws nothing itself: the panel draws it as a list item. The
-     * `time` is when it happened, and the content between the tags says what happened. List the newest entry first.
-     */
-    interface CfActivityItem {
-        /**
-          * When the entry happened, as the text to show.
-          * @default ''
-         */
-        "time": string;
     }
     /**
      * A message for a whole page or service, full width at the top of the content.
@@ -1580,53 +1561,6 @@ export namespace Components {
         "takeaway": string;
     }
     /**
-     * A chart page shows several charts of one subject under shared filters. The eyebrow, the title, and the lead text
-     * are attributes. The filters are the content of the `filters` slot, normally two or three `cf-select` tags. The
-     * `statement` says which period and scope the charts show, and the page announces it when it changes. The charts are
-     * `cf-chart-page-item` tags between the tags, each holding a `cf-card` with one `cf-chart-layout`.
-     */
-    interface CfChartPage {
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The label of the filter. Without it, the text `filters` of the language of the page: "Filters" in English.
-         */
-        "filterLabel"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The opening sentence under the title.
-          * @default ''
-         */
-        "lead": string;
-        /**
-          * The heading under the title that states the period and the scope of the charts.
-          * @default ''
-         */
-        "statement": string;
-    }
-    /**
-     * One chart of a chart page. It holds a `cf-card` with one `cf-chart-layout`. With `wide`, the chart spans every column from the wide range up.
-     */
-    interface CfChartPageItem {
-        /**
-          * Lets the chart span every column of the page from the wide range up.
-          * @default false
-         */
-        "wide": boolean;
-    }
-    /**
      * The messages of a conversation, oldest first: `cf-chat-message` elements between the tags. It stays at the newest message as
      * messages arrive and grow, until the user scrolls up. Then a button says that there are new ones. A screen reader reads
      * each new message once. Messages of one person that follow each other show the name and the picture once.
@@ -2490,94 +2424,6 @@ export namespace Components {
         "open": boolean;
     }
     /**
-     * A create resource flow takes the reader from the primary button of a list, through a form, to the new item in the
-     * list. The list is the content between the tags, normally a `cf-data-table`. The tag draws the page header with the
-     * create button, the count line, and the form. The form opens in a modal dialog (`form="modal"`, for 3 fields or fewer)
-     * or in its own page that replaces the list (`form="page"`). The element owns which of the two views shows, opens and
-     * closes the form, moves focus to the form and back to the create button, and tells the page what the reader did. The
-     * fields are the content of the `fields` slot. The page checks the answers when `cf-submit` fires, sets the errors on
-     * its fields and in the `errors` slot, and on success updates the list and calls `close()`.
-     * @fires cf-open - The form opened, because the reader pressed the create button or the page called `open()`.
-     * @fires cf-close - The form closed, because the reader cancelled or the page called `close()`.
-     * @fires cf-cancel - The reader pressed Cancel, the close button of the modal, Escape, or the list level of the
-     * breadcrumb. Cancelable. Cancel it to keep the form open, for example to ask "Discard this service account?", and
-     * call `close()` when the reader agrees.
-     * @fires cf-submit - The reader pressed the create button or pressed Enter in a field. The page reads its fields.
-     */
-    interface CfCreateResourceFlow {
-        /**
-          * Shows the create button of the form in its loading state while the page sends the data.
-          * @default false
-         */
-        "busy": boolean;
-        /**
-          * The text of the button that cancels the form. Without it, the text `cancel` of the language of the page: "Cancel" in English.
-         */
-        "cancelLabel"?: string;
-        /**
-          * Closes the form, shows the list, and returns focus to the create button. It resolves when focus has moved.
-         */
-        "close": () => Promise<void>;
-        /**
-          * The text that states how many results there are.
-          * @default ''
-         */
-        "countText": string;
-        /**
-          * The text of the button that creates the item, and the title of the form. Without it, the text `create` of the language of the page: "Create" in English.
-         */
-        "createLabel"?: string;
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * Where the form opens: modal or page.
-          * @default 'modal'
-         */
-        "form": 'modal' | 'page';
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The opening sentence under the title.
-          * @default ''
-         */
-        "lead": string;
-        /**
-          * The name of the list in the breadcrumb of the form page.
-          * @default ''
-         */
-        "listLabel": string;
-        /**
-          * Opens the form. A modal opens as a dialog, and a page form replaces the list and takes focus on its heading.
-         */
-        "open": () => Promise<void>;
-        /**
-          * A message announced to screen readers politely, such as "Budget alert created. The list has 4 budget alerts."
-          * @default ''
-         */
-        "status": string;
-        /**
-          * The levels of the breadcrumb before the list, each with a text and an address. The list and the form follow.
-          * @default []
-         */
-        "trail": BreadcrumbLevel[];
-        /**
-          * The view that is shown: list or form.
-          * @default 'list'
-         */
-        "view": 'list' | 'form';
-    }
-    /**
      * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
      * `columns` is an array of `{ key, label, sortable, align: 'start' | 'end', numeric, width, render }`. `render` is an
      * optional function `(value, row) => markup` for status pills, links, and badges. `rows` is an array of
@@ -3118,63 +2964,6 @@ export namespace Components {
           * @default 'medium'
          */
         "size": 'medium' | 'small';
-    }
-    /**
-     * A detail page shows 1 record in full: a breadcrumb, a header with the name of the record, its status, and its
-     * actions, a line of key facts, and the sections of the record in tabs. The eyebrow, the title, and the status are
-     * attributes. The breadcrumb, the actions, the key facts, and the message about an action are the content of the slots.
-     * The sections are a `cf-tabs` between the tags, with a `cf-tabs-panel` for each tab. The page keeps `tab` equal to the
-     * selected tab, so a link on the page can open another tab by setting `tab`. A region with nothing in it is not drawn.
-     * @fires cf-tab-change - The reader chose a tab. It comes from the `cf-tabs`. The detail holds `index`, the number of the tab.
-     */
-    interface CfDetailPage {
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The words of the status beside the title.
-          * @default ''
-         */
-        "status": string;
-        /**
-          * The tone of the status: success, warning, error, info, or neutral.
-          * @default 'neutral'
-         */
-        "statusVariant": 'success' | 'warning' | 'error' | 'info' | 'neutral';
-        /**
-          * The number of the selected tab, counted from 0.
-          * @default 0
-         */
-        "tab": number;
-    }
-    /**
-     * One section of a record: a bordered panel with a title, the content between the tags, and, when `cf-activity-item`
-     * tags are inside, the history of the record as a list. A link to a longer view, such as "View all activity", goes in the
-     * `link` slot beside the title. Put the panels in a `cf-tabs-panel` of a `cf-detail-page`.
-     */
-    interface CfDetailPanel {
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel": number;
     }
     /**
      * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
@@ -3733,60 +3522,6 @@ export namespace Components {
           * @default ''
          */
         "time": string;
-    }
-    /**
-     * An error page tells the user what went wrong at the level of a whole page and where to go next. The code, the title,
-     * the reference code, and the time are attributes. The explanation is the content between the tags. The button and the
-     * link that lead on are the content of the `actions` slot. The help block is drawn from `help-heading`, `help-text`,
-     * and the `cf-error-page-help-item` tags between the tags. The title is the `h1` of the page unless `heading-level`
-     * says otherwise. The page does not draw the frame of the portal. Put it in a `cf-app-shell`.
-     */
-    interface CfErrorPage {
-        /**
-          * A short line above the title, such as "Error 404".
-          * @default ''
-         */
-        "code": string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The heading of the help section. Without it, the text `getHelp` of the language of the page: "Get help" in English.
-         */
-        "helpHeading"?: string;
-        /**
-          * The paragraph under the heading of the help section.
-          * @default ''
-         */
-        "helpText": string;
-        /**
-          * A reference the reader can quote, such as a request number.
-          * @default ''
-         */
-        "reference": string;
-        /**
-          * The time of the failure, as the text to show.
-          * @default ''
-         */
-        "time": string;
-    }
-    /**
-     * One way to get help on a `cf-error-page`. It draws nothing itself: the page draws it as a list item, with its icon
-     * and its content. The content is text or a link.
-     */
-    interface CfErrorPageHelpItem {
-        /**
-          * The icon before the content of the item.
-          * @default ''
-         */
-        "iconName": string;
     }
     /**
      * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
@@ -4666,84 +4401,6 @@ export namespace Components {
         "unit": string;
     }
     /**
-     * A home page is the front door of a service: it names the service, offers the main task, and links to the tasks, the
-     * news, and the help that people come for. The eyebrow, the service name, and the lead are attributes. The content
-     * between the tags is the main task: a `cf-button` and an optional `cf-link`. The alerts, the service status, the
-     * figures, and the help are named slots. The tasks and the news are array properties. A region with no content is not
-     * drawn. The service name is the `h1` of the page, the sections are `h2`, and the tasks and the news are `h3`, counted
-     * from `heading-level`.
-     * `tasks` is `[{ heading, text, href, icon }]`, and each is one card that is one link. `news` is
-     * `[{ heading, text, date, href }]`.
-     */
-    interface CfHomePage {
-        /**
-          * The heading of the side section.
-          * @default ''
-         */
-        "asideHeading": string;
-        /**
-          * The address of the link of the side section.
-          * @default '#'
-         */
-        "asideLinkHref": string;
-        /**
-          * The text of the link of the side section. Without it no link is shown.
-          * @default ''
-         */
-        "asideLinkLabel": string;
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The heading of the help section. Without it, the text `getHelp` of the language of the page: "Get help" in English.
-         */
-        "helpHeading"?: string;
-        /**
-          * The opening sentence under the title.
-          * @default ''
-         */
-        "lead": string;
-        /**
-          * The news items, each with a date, an address, a heading, and a text. An empty list shows no section.
-          * @default []
-         */
-        "news": HomeNewsItem[];
-        /**
-          * The heading above the news. Without it, the text `updates` of the language of the page: "Updates" in English.
-         */
-        "newsHeading"?: string;
-        /**
-          * The address of the link to all news.
-          * @default '#all-news'
-         */
-        "newsLinkHref": string;
-        /**
-          * The text of the link to all news. Without it, the text `allUpdates` of the language of the page: "All updates" in English.
-         */
-        "newsLinkLabel"?: string;
-        /**
-          * The tasks to show, as a list.
-          * @default []
-         */
-        "tasks": HomeTask[];
-        /**
-          * The heading above the top tasks. Without it, the text `whatToDo` of the language of the page: "What do you want to do?" in English.
-         */
-        "tasksHeading"?: string;
-    }
-    /**
      * A card with a preview of what a link leads to. It opens when a mouse rests on the link or the keyboard focus reaches
      * it, and stays open while the pointer or the focus is on the link or the card. Escape closes it. A touch does not open
      * it: the touch follows the link. Everything in the card is therefore also on the page that the link leads to.
@@ -5436,44 +5093,6 @@ export namespace Components {
           * @default ''
          */
         "value": string;
-    }
-    /**
-     * A list page shows a set of records the reader can filter, sort, and page through: a page header with the title and the
-     * count, the actions of the page, a row of filters, a live count line, and the results. The eyebrow, the title, and the
-     * total are attributes. The actions, the filters, and the results are the content of the slots. The page changes the
-     * content of the slots when the reader filters: the results are a `cf-data-table`, and the `empty` slot takes the place of
-     * the results when there is nothing to show. A region with nothing in it is not drawn.
-     */
-    interface CfListPage {
-        /**
-          * The text that states how many results there are.
-          * @default ''
-         */
-        "countText": string;
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The accessible name of the region that holds the filters. Without it, the text `filters` of the language of the page: "Filters" in English.
-         */
-        "filtersLabel"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The number of records in all. It shows in brackets after the title. Leave it out to show no count.
-          * @default null
-         */
-        "total": number | null;
     }
     /**
      * Announces short messages to screen readers through two visually hidden live regions. Place one on the page, near the
@@ -7900,113 +7519,6 @@ export namespace Components {
         "value": string;
     }
     /**
-     * One result of a `cf-search-results-page`. It draws nothing itself: the page draws it as a list item, with its type
-     * as a tag, its title as a link, its path, and its snippet. The page marks the words of its query in the title and the
-     * snippet.
-     */
-    interface CfSearchResult {
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The address the link opens.
-          * @default ''
-         */
-        "href": string;
-        /**
-          * The path of the result, shown under the title.
-          * @default ''
-         */
-        "path": string;
-        /**
-          * An excerpt of the result, with the words of the search marked.
-          * @default ''
-         */
-        "snippet": string;
-        /**
-          * The type of the result, shown before the title.
-          * @default ''
-         */
-        "type": string;
-    }
-    /**
-     * The search results page shows the content that matches a query as a list of titled links with snippets, and lets the
-     * reader narrow the list by type. The eyebrow, the title, the label of the search field, the count line, and the
-     * selected type are attributes. The results are `cf-search-result` tags between the tags. The page owns the text in the
-     * search field and the type filter, and tells the page that holds it what the reader did with events. It marks the
-     * words of `query` in each title and snippet. The `types` property lists the filter options: [{ value, label }]. The
-     * filter is a select below the wide range and a radio group from it. The count is a polite status region. The title is
-     * the `h1` of the page unless `heading-level` says otherwise, and each result title is one level below it.
-     * @fires cf-search - The reader submitted the search field, with the button or with Enter. `detail.query` is the text.
-     * @fires cf-filter - The reader chose a type. `detail.type` is its value.
-     */
-    interface CfSearchResultsPage {
-        /**
-          * The text that states how many results there are.
-          * @default ''
-         */
-        "countText": string;
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The label of the filter. Without it, the text `filterByType` of the language of the page: "Filter by type" in English.
-         */
-        "filterLabel"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The heading shown when nothing matches.
-          * @default ''
-         */
-        "noResultsHeading": string;
-        /**
-          * The text shown when a search finds nothing.
-          * @default ''
-         */
-        "noResultsText": string;
-        /**
-          * The search, shown in the field and marked in the results.
-          * @default ''
-         */
-        "query": string;
-        /**
-          * The label of the search field. Without it, the text `search` of the language of the page: "Search" in English.
-         */
-        "searchLabel"?: string;
-        /**
-          * The label of the type field on a narrow page. Without it, the text `show` of the language of the page: "Show" in English.
-         */
-        "selectLabel"?: string;
-        /**
-          * The number of the first result in the list.
-          * @default 1
-         */
-        "start": number;
-        /**
-          * The chosen type filter. The default is all.
-          * @default 'all'
-         */
-        "type": string;
-        /**
-          * The choices of the type filter, each with a value and a label. Include the option for all types.
-          * @default []
-         */
-        "types": SearchType[];
-    }
-    /**
      * A section is a heading with any content below it. Sections lie in sections, and they number themselves over the whole page: 1, 1.1, 1.2, 2. A section that
      * is added, moved or removed changes the numbers of the others, of the links to them (`cf-link` with `section-text`) and of the `cf-table-of-contents`.
      * The heading is a real heading element, one level below the heading of the section around it. A section without an `id` takes one from its heading.
@@ -8040,90 +7552,6 @@ export namespace Components {
           * The number of this section, for a page that continues another one. The next sections count on from it.
          */
         "start"?: number;
-    }
-    /**
-     * One page of the section, as a card of a `cf-section-landing-page`. It draws nothing itself: the page draws it. The
-     * `heading` is the title of the linked page, the `href` is its address, the `description` is one sentence about it,
-     * and the `meta` is the line at the bottom, such as the number of pages inside.
-     */
-    interface CfSectionLandingCard {
-        /**
-          * One sentence about the linked page.
-          * @default ''
-         */
-        "description": string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The address the link opens.
-          * @default ''
-         */
-        "href": string;
-        /**
-          * A line at the end of the card, such as the number of pages inside.
-          * @default ''
-         */
-        "meta": string;
-    }
-    /**
-     * A set of cards under one heading, inside a `cf-section-landing-page`. The cards are `cf-section-landing-card` tags
-     * between the tags. It draws nothing itself: the page draws the group.
-     */
-    interface CfSectionLandingGroup {
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-    }
-    /**
-     * A section landing page introduces one section of a service and links to each of its pages from a grid of cards. The
-     * eyebrow, the section name, and the intro are attributes. The pages are `cf-section-landing-card` tags between the
-     * tags. For a section of 7 to 12 pages, put the cards inside `cf-section-landing-group` tags, one for each set. The
-     * cards and the groups can also be set with the `cards` property, `[{ heading, href, meta, description }]`, or the
-     * `groups` property, `[{ heading, cards }]`. The breadcrumb and the closing sentence are named slots. The `label`
-     * names the list of cards of a flat page for assistive technology. A region with no content is not drawn. The section name is the `h1` of the page, counted from `heading-level`. A group heading is the
-     * next level. A card title is the level after the group heading in a grouped page, and the next level after the page
-     * heading in a flat page.
-     */
-    interface CfSectionLandingPage {
-        /**
-          * The cards to show, as a list.
-          * @default []
-         */
-        "cards": LandingCard[];
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The sets of cards, each with a heading and its cards.
-          * @default []
-         */
-        "groups": LandingGroup[];
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The accessible name of the list of cards. Without it, the text `pagesInSection` of the language of the page: "Pages in this section" in English.
-         */
-        "label"?: string;
-        /**
-          * The opening sentence under the title.
-          * @default ''
-         */
-        "lead": string;
     }
     /**
      * A control that picks one value from a list of options, with its label, hint, and error message. It shows the chosen
@@ -8260,51 +7688,6 @@ export namespace Components {
           * The text of the button that opens the list in the narrow range. Without it, the text `inThisSection` of the language of the page: "In this section" in English.
          */
         "toggleLabel"?: string;
-    }
-    /**
-     * The sign-in page sends the user to the identity provider. It is a whole page: the card with the sign-in button sits
-     * in the center of the brand canvas. The title, the label of the button, and the state of the button are attributes.
-     * The intro is the content between the tags. A note about shared computers goes in the `note` slot, and a callout that
-     * gives the reason the user is here (a session that ended, a failed sign-in) goes in the `notice` slot. The links below
-     * the button are the `help` property: [{ label, href }]. The page does not draw the frame itself. Put a banner, the app
-     * header, and the app footer in the `banner`, `header`, and `footer` slots. The title is the `h1` of the
-     * page unless `heading-level` says otherwise.
-     * @fires cf-sign-in - The user selected the sign-in button. The page that holds this tag sets `redirecting` while the
-     * browser goes to the identity provider.
-     */
-    interface CfSignInPage {
-        /**
-          * The text of the button that signs in. Without it, the text `signIn` of the language of the page: "Sign in" in English.
-         */
-        "buttonLabel"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The help links under the button, each with a label and an address.
-          * @default []
-         */
-        "help": SignInHelpLink[];
-        /**
-          * Shows that the reader is being sent to the sign-in service.
-          * @default false
-         */
-        "redirecting": boolean;
-        /**
-          * The message for screen readers while the reader is being sent on. Without it, the text `goingToSignIn` of the language of the page: "Taking you to the sign-in service" in English.
-         */
-        "redirectingText"?: string;
-        /**
-          * The text of the link that skips to the main content. Without it, the text `skipToContent` of the language of the page: "Skip to main content" in English.
-         */
-        "skipLabel"?: string;
     }
     /**
      * A signature block is the place where one or more people sign. Put a `cf-signature-block-signer` in it for each person. The people sign by hand on paper,
@@ -10161,10 +9544,6 @@ export interface CfContextMenuCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfContextMenuElement;
 }
-export interface CfCreateResourceFlowCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfCreateResourceFlowElement;
-}
 export interface CfDataTableCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfDataTableElement;
@@ -10341,17 +9720,9 @@ export interface CfSearchInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfSearchInputElement;
 }
-export interface CfSearchResultsPageCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfSearchResultsPageElement;
-}
 export interface CfSideNavigationCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfSideNavigationElement;
-}
-export interface CfSignInPageCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfSignInPageElement;
 }
 export interface CfSplitPanelScreenCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -10424,16 +9795,6 @@ declare global {
     var HTMLCfAccordionItemElement: {
         prototype: HTMLCfAccordionItemElement;
         new (): HTMLCfAccordionItemElement;
-    };
-    /**
-     * One entry in the history of a `cf-detail-panel`. It draws nothing itself: the panel draws it as a list item. The
-     * `time` is when it happened, and the content between the tags says what happened. List the newest entry first.
-     */
-    interface HTMLCfActivityItemElement extends Components.CfActivityItem, HTMLStencilElement {
-    }
-    var HTMLCfActivityItemElement: {
-        prototype: HTMLCfActivityItemElement;
-        new (): HTMLCfActivityItemElement;
     };
     interface HTMLCfAlertBannerElementEventMap {
         "cf-close": { reason: 'close-button' };
@@ -10894,27 +10255,6 @@ declare global {
         new (): HTMLCfChartLayoutElement;
     };
     /**
-     * A chart page shows several charts of one subject under shared filters. The eyebrow, the title, and the lead text
-     * are attributes. The filters are the content of the `filters` slot, normally two or three `cf-select` tags. The
-     * `statement` says which period and scope the charts show, and the page announces it when it changes. The charts are
-     * `cf-chart-page-item` tags between the tags, each holding a `cf-card` with one `cf-chart-layout`.
-     */
-    interface HTMLCfChartPageElement extends Components.CfChartPage, HTMLStencilElement {
-    }
-    var HTMLCfChartPageElement: {
-        prototype: HTMLCfChartPageElement;
-        new (): HTMLCfChartPageElement;
-    };
-    /**
-     * One chart of a chart page. It holds a `cf-card` with one `cf-chart-layout`. With `wide`, the chart spans every column from the wide range up.
-     */
-    interface HTMLCfChartPageItemElement extends Components.CfChartPageItem, HTMLStencilElement {
-    }
-    var HTMLCfChartPageItemElement: {
-        prototype: HTMLCfChartPageItemElement;
-        new (): HTMLCfChartPageItemElement;
-    };
-    /**
      * The messages of a conversation, oldest first: `cf-chat-message` elements between the tags. It stays at the newest message as
      * messages arrive and grow, until the user scrolls up. Then a button says that there are new ones. A screen reader reads
      * each new message once. Messages of one person that follow each other show the name and the picture once.
@@ -11234,41 +10574,6 @@ declare global {
         prototype: HTMLCfContextMenuElement;
         new (): HTMLCfContextMenuElement;
     };
-    interface HTMLCfCreateResourceFlowElementEventMap {
-        "cf-open": void;
-        "cf-close": void;
-        "cf-cancel": void;
-        "cf-submit": void;
-    }
-    /**
-     * A create resource flow takes the reader from the primary button of a list, through a form, to the new item in the
-     * list. The list is the content between the tags, normally a `cf-data-table`. The tag draws the page header with the
-     * create button, the count line, and the form. The form opens in a modal dialog (`form="modal"`, for 3 fields or fewer)
-     * or in its own page that replaces the list (`form="page"`). The element owns which of the two views shows, opens and
-     * closes the form, moves focus to the form and back to the create button, and tells the page what the reader did. The
-     * fields are the content of the `fields` slot. The page checks the answers when `cf-submit` fires, sets the errors on
-     * its fields and in the `errors` slot, and on success updates the list and calls `close()`.
-     * @fires cf-open - The form opened, because the reader pressed the create button or the page called `open()`.
-     * @fires cf-close - The form closed, because the reader cancelled or the page called `close()`.
-     * @fires cf-cancel - The reader pressed Cancel, the close button of the modal, Escape, or the list level of the
-     * breadcrumb. Cancelable. Cancel it to keep the form open, for example to ask "Discard this service account?", and
-     * call `close()` when the reader agrees.
-     * @fires cf-submit - The reader pressed the create button or pressed Enter in a field. The page reads its fields.
-     */
-    interface HTMLCfCreateResourceFlowElement extends Components.CfCreateResourceFlow, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfCreateResourceFlowElementEventMap>(type: K, listener: (this: HTMLCfCreateResourceFlowElement, ev: CfCreateResourceFlowCustomEvent<HTMLCfCreateResourceFlowElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfCreateResourceFlowElementEventMap>(type: K, listener: (this: HTMLCfCreateResourceFlowElement, ev: CfCreateResourceFlowCustomEvent<HTMLCfCreateResourceFlowElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfCreateResourceFlowElement: {
-        prototype: HTMLCfCreateResourceFlowElement;
-        new (): HTMLCfCreateResourceFlowElement;
-    };
     interface HTMLCfDataTableElementEventMap {
         "cf-selection-change": {
     ids: SelectedIds;
@@ -11353,31 +10658,6 @@ declare global {
     var HTMLCfDeltaIndicatorElement: {
         prototype: HTMLCfDeltaIndicatorElement;
         new (): HTMLCfDeltaIndicatorElement;
-    };
-    /**
-     * A detail page shows 1 record in full: a breadcrumb, a header with the name of the record, its status, and its
-     * actions, a line of key facts, and the sections of the record in tabs. The eyebrow, the title, and the status are
-     * attributes. The breadcrumb, the actions, the key facts, and the message about an action are the content of the slots.
-     * The sections are a `cf-tabs` between the tags, with a `cf-tabs-panel` for each tab. The page keeps `tab` equal to the
-     * selected tab, so a link on the page can open another tab by setting `tab`. A region with nothing in it is not drawn.
-     * @fires cf-tab-change - The reader chose a tab. It comes from the `cf-tabs`. The detail holds `index`, the number of the tab.
-     */
-    interface HTMLCfDetailPageElement extends Components.CfDetailPage, HTMLStencilElement {
-    }
-    var HTMLCfDetailPageElement: {
-        prototype: HTMLCfDetailPageElement;
-        new (): HTMLCfDetailPageElement;
-    };
-    /**
-     * One section of a record: a bordered panel with a title, the content between the tags, and, when `cf-activity-item`
-     * tags are inside, the history of the record as a list. A link to a longer view, such as "View all activity", goes in the
-     * `link` slot beside the title. Put the panels in a `cf-tabs-panel` of a `cf-detail-page`.
-     */
-    interface HTMLCfDetailPanelElement extends Components.CfDetailPanel, HTMLStencilElement {
-    }
-    var HTMLCfDetailPanelElement: {
-        prototype: HTMLCfDetailPanelElement;
-        new (): HTMLCfDetailPanelElement;
     };
     /**
      * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
@@ -11603,29 +10883,6 @@ declare global {
     var HTMLCfEmptyStateElement: {
         prototype: HTMLCfEmptyStateElement;
         new (): HTMLCfEmptyStateElement;
-    };
-    /**
-     * An error page tells the user what went wrong at the level of a whole page and where to go next. The code, the title,
-     * the reference code, and the time are attributes. The explanation is the content between the tags. The button and the
-     * link that lead on are the content of the `actions` slot. The help block is drawn from `help-heading`, `help-text`,
-     * and the `cf-error-page-help-item` tags between the tags. The title is the `h1` of the page unless `heading-level`
-     * says otherwise. The page does not draw the frame of the portal. Put it in a `cf-app-shell`.
-     */
-    interface HTMLCfErrorPageElement extends Components.CfErrorPage, HTMLStencilElement {
-    }
-    var HTMLCfErrorPageElement: {
-        prototype: HTMLCfErrorPageElement;
-        new (): HTMLCfErrorPageElement;
-    };
-    /**
-     * One way to get help on a `cf-error-page`. It draws nothing itself: the page draws it as a list item, with its icon
-     * and its content. The content is text or a link.
-     */
-    interface HTMLCfErrorPageHelpItemElement extends Components.CfErrorPageHelpItem, HTMLStencilElement {
-    }
-    var HTMLCfErrorPageHelpItemElement: {
-        prototype: HTMLCfErrorPageHelpItemElement;
-        new (): HTMLCfErrorPageHelpItemElement;
     };
     /**
      * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
@@ -11982,22 +11239,6 @@ declare global {
         prototype: HTMLCfHistogramElement;
         new (): HTMLCfHistogramElement;
     };
-    /**
-     * A home page is the front door of a service: it names the service, offers the main task, and links to the tasks, the
-     * news, and the help that people come for. The eyebrow, the service name, and the lead are attributes. The content
-     * between the tags is the main task: a `cf-button` and an optional `cf-link`. The alerts, the service status, the
-     * figures, and the help are named slots. The tasks and the news are array properties. A region with no content is not
-     * drawn. The service name is the `h1` of the page, the sections are `h2`, and the tasks and the news are `h3`, counted
-     * from `heading-level`.
-     * `tasks` is `[{ heading, text, href, icon }]`, and each is one card that is one link. `news` is
-     * `[{ heading, text, date, href }]`.
-     */
-    interface HTMLCfHomePageElement extends Components.CfHomePage, HTMLStencilElement {
-    }
-    var HTMLCfHomePageElement: {
-        prototype: HTMLCfHomePageElement;
-        new (): HTMLCfHomePageElement;
-    };
     interface HTMLCfHoverCardElementEventMap {
         "cf-open": void;
         "cf-close": void;
@@ -12304,19 +11545,6 @@ declare global {
     var HTMLCfListAndDetailItemElement: {
         prototype: HTMLCfListAndDetailItemElement;
         new (): HTMLCfListAndDetailItemElement;
-    };
-    /**
-     * A list page shows a set of records the reader can filter, sort, and page through: a page header with the title and the
-     * count, the actions of the page, a row of filters, a live count line, and the results. The eyebrow, the title, and the
-     * total are attributes. The actions, the filters, and the results are the content of the slots. The page changes the
-     * content of the slots when the reader filters: the results are a `cf-data-table`, and the `empty` slot takes the place of
-     * the results when there is nothing to show. A region with nothing in it is not drawn.
-     */
-    interface HTMLCfListPageElement extends Components.CfListPage, HTMLStencilElement {
-    }
-    var HTMLCfListPageElement: {
-        prototype: HTMLCfListPageElement;
-        new (): HTMLCfListPageElement;
     };
     interface HTMLCfLiveRegionAnnouncerElementEventMap {
         "cf-announce": {
@@ -13175,46 +12403,6 @@ declare global {
         new (): HTMLCfSearchInputElement;
     };
     /**
-     * One result of a `cf-search-results-page`. It draws nothing itself: the page draws it as a list item, with its type
-     * as a tag, its title as a link, its path, and its snippet. The page marks the words of its query in the title and the
-     * snippet.
-     */
-    interface HTMLCfSearchResultElement extends Components.CfSearchResult, HTMLStencilElement {
-    }
-    var HTMLCfSearchResultElement: {
-        prototype: HTMLCfSearchResultElement;
-        new (): HTMLCfSearchResultElement;
-    };
-    interface HTMLCfSearchResultsPageElementEventMap {
-        "cf-search": { query: string };
-        "cf-filter": { type: string };
-    }
-    /**
-     * The search results page shows the content that matches a query as a list of titled links with snippets, and lets the
-     * reader narrow the list by type. The eyebrow, the title, the label of the search field, the count line, and the
-     * selected type are attributes. The results are `cf-search-result` tags between the tags. The page owns the text in the
-     * search field and the type filter, and tells the page that holds it what the reader did with events. It marks the
-     * words of `query` in each title and snippet. The `types` property lists the filter options: [{ value, label }]. The
-     * filter is a select below the wide range and a radio group from it. The count is a polite status region. The title is
-     * the `h1` of the page unless `heading-level` says otherwise, and each result title is one level below it.
-     * @fires cf-search - The reader submitted the search field, with the button or with Enter. `detail.query` is the text.
-     * @fires cf-filter - The reader chose a type. `detail.type` is its value.
-     */
-    interface HTMLCfSearchResultsPageElement extends Components.CfSearchResultsPage, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfSearchResultsPageElementEventMap>(type: K, listener: (this: HTMLCfSearchResultsPageElement, ev: CfSearchResultsPageCustomEvent<HTMLCfSearchResultsPageElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfSearchResultsPageElementEventMap>(type: K, listener: (this: HTMLCfSearchResultsPageElement, ev: CfSearchResultsPageCustomEvent<HTMLCfSearchResultsPageElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfSearchResultsPageElement: {
-        prototype: HTMLCfSearchResultsPageElement;
-        new (): HTMLCfSearchResultsPageElement;
-    };
-    /**
      * A section is a heading with any content below it. Sections lie in sections, and they number themselves over the whole page: 1, 1.1, 1.2, 2. A section that
      * is added, moved or removed changes the numbers of the others, of the links to them (`cf-link` with `section-text`) and of the `cf-table-of-contents`.
      * The heading is a real heading element, one level below the heading of the section around it. A section without an `id` takes one from its heading.
@@ -13225,43 +12413,6 @@ declare global {
     var HTMLCfSectionElement: {
         prototype: HTMLCfSectionElement;
         new (): HTMLCfSectionElement;
-    };
-    /**
-     * One page of the section, as a card of a `cf-section-landing-page`. It draws nothing itself: the page draws it. The
-     * `heading` is the title of the linked page, the `href` is its address, the `description` is one sentence about it,
-     * and the `meta` is the line at the bottom, such as the number of pages inside.
-     */
-    interface HTMLCfSectionLandingCardElement extends Components.CfSectionLandingCard, HTMLStencilElement {
-    }
-    var HTMLCfSectionLandingCardElement: {
-        prototype: HTMLCfSectionLandingCardElement;
-        new (): HTMLCfSectionLandingCardElement;
-    };
-    /**
-     * A set of cards under one heading, inside a `cf-section-landing-page`. The cards are `cf-section-landing-card` tags
-     * between the tags. It draws nothing itself: the page draws the group.
-     */
-    interface HTMLCfSectionLandingGroupElement extends Components.CfSectionLandingGroup, HTMLStencilElement {
-    }
-    var HTMLCfSectionLandingGroupElement: {
-        prototype: HTMLCfSectionLandingGroupElement;
-        new (): HTMLCfSectionLandingGroupElement;
-    };
-    /**
-     * A section landing page introduces one section of a service and links to each of its pages from a grid of cards. The
-     * eyebrow, the section name, and the intro are attributes. The pages are `cf-section-landing-card` tags between the
-     * tags. For a section of 7 to 12 pages, put the cards inside `cf-section-landing-group` tags, one for each set. The
-     * cards and the groups can also be set with the `cards` property, `[{ heading, href, meta, description }]`, or the
-     * `groups` property, `[{ heading, cards }]`. The breadcrumb and the closing sentence are named slots. The `label`
-     * names the list of cards of a flat page for assistive technology. A region with no content is not drawn. The section name is the `h1` of the page, counted from `heading-level`. A group heading is the
-     * next level. A card title is the level after the group heading in a grouped page, and the next level after the page
-     * heading in a flat page.
-     */
-    interface HTMLCfSectionLandingPageElement extends Components.CfSectionLandingPage, HTMLStencilElement {
-    }
-    var HTMLCfSectionLandingPageElement: {
-        prototype: HTMLCfSectionLandingPageElement;
-        new (): HTMLCfSectionLandingPageElement;
     };
     /**
      * A control that picks one value from a list of options, with its label, hint, and error message. It shows the chosen
@@ -13315,34 +12466,6 @@ declare global {
     var HTMLCfSideNavigationElement: {
         prototype: HTMLCfSideNavigationElement;
         new (): HTMLCfSideNavigationElement;
-    };
-    interface HTMLCfSignInPageElementEventMap {
-        "cf-sign-in": void;
-    }
-    /**
-     * The sign-in page sends the user to the identity provider. It is a whole page: the card with the sign-in button sits
-     * in the center of the brand canvas. The title, the label of the button, and the state of the button are attributes.
-     * The intro is the content between the tags. A note about shared computers goes in the `note` slot, and a callout that
-     * gives the reason the user is here (a session that ended, a failed sign-in) goes in the `notice` slot. The links below
-     * the button are the `help` property: [{ label, href }]. The page does not draw the frame itself. Put a banner, the app
-     * header, and the app footer in the `banner`, `header`, and `footer` slots. The title is the `h1` of the
-     * page unless `heading-level` says otherwise.
-     * @fires cf-sign-in - The user selected the sign-in button. The page that holds this tag sets `redirecting` while the
-     * browser goes to the identity provider.
-     */
-    interface HTMLCfSignInPageElement extends Components.CfSignInPage, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfSignInPageElementEventMap>(type: K, listener: (this: HTMLCfSignInPageElement, ev: CfSignInPageCustomEvent<HTMLCfSignInPageElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfSignInPageElementEventMap>(type: K, listener: (this: HTMLCfSignInPageElement, ev: CfSignInPageCustomEvent<HTMLCfSignInPageElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfSignInPageElement: {
-        prototype: HTMLCfSignInPageElement;
-        new (): HTMLCfSignInPageElement;
     };
     /**
      * A signature block is the place where one or more people sign. Put a `cf-signature-block-signer` in it for each person. The people sign by hand on paper,
@@ -13892,7 +13015,6 @@ declare global {
     interface HTMLElementTagNameMap {
         "cf-accordion": HTMLCfAccordionElement;
         "cf-accordion-item": HTMLCfAccordionItemElement;
-        "cf-activity-item": HTMLCfActivityItemElement;
         "cf-alert-banner": HTMLCfAlertBannerElement;
         "cf-alluvial-chart": HTMLCfAlluvialChartElement;
         "cf-app-footer": HTMLCfAppFooterElement;
@@ -13920,8 +13042,6 @@ declare global {
         "cf-cell-grid": HTMLCfCellGridElement;
         "cf-cell-grid-cell": HTMLCfCellGridCellElement;
         "cf-chart-layout": HTMLCfChartLayoutElement;
-        "cf-chart-page": HTMLCfChartPageElement;
-        "cf-chart-page-item": HTMLCfChartPageItemElement;
         "cf-chat": HTMLCfChatElement;
         "cf-chat-message": HTMLCfChatMessageElement;
         "cf-checkbox": HTMLCfCheckboxElement;
@@ -13938,14 +13058,11 @@ declare global {
         "cf-confirmation-dialog": HTMLCfConfirmationDialogElement;
         "cf-connector": HTMLCfConnectorElement;
         "cf-context-menu": HTMLCfContextMenuElement;
-        "cf-create-resource-flow": HTMLCfCreateResourceFlowElement;
         "cf-data-table": HTMLCfDataTableElement;
         "cf-date-picker": HTMLCfDatePickerElement;
         "cf-date-range-picker": HTMLCfDateRangePickerElement;
         "cf-date-time-picker": HTMLCfDateTimePickerElement;
         "cf-delta-indicator": HTMLCfDeltaIndicatorElement;
-        "cf-detail-page": HTMLCfDetailPageElement;
-        "cf-detail-panel": HTMLCfDetailPanelElement;
         "cf-details": HTMLCfDetailsElement;
         "cf-diagram-canvas": HTMLCfDiagramCanvasElement;
         "cf-diagram-group": HTMLCfDiagramGroupElement;
@@ -13957,8 +13074,6 @@ declare global {
         "cf-dropdown-menu": HTMLCfDropdownMenuElement;
         "cf-echart": HTMLCfEchartElement;
         "cf-empty-state": HTMLCfEmptyStateElement;
-        "cf-error-page": HTMLCfErrorPageElement;
-        "cf-error-page-help-item": HTMLCfErrorPageHelpItemElement;
         "cf-fieldset": HTMLCfFieldsetElement;
         "cf-figure-and-caption": HTMLCfFigureAndCaptionElement;
         "cf-file-upload": HTMLCfFileUploadElement;
@@ -13978,7 +13093,6 @@ declare global {
         "cf-global-search": HTMLCfGlobalSearchElement;
         "cf-heatmap": HTMLCfHeatmapElement;
         "cf-histogram": HTMLCfHistogramElement;
-        "cf-home-page": HTMLCfHomePageElement;
         "cf-hover-card": HTMLCfHoverCardElement;
         "cf-image": HTMLCfImageElement;
         "cf-image-gallery": HTMLCfImageGalleryElement;
@@ -13996,7 +13110,6 @@ declare global {
         "cf-link-list-item": HTMLCfLinkListItemElement;
         "cf-list-and-detail": HTMLCfListAndDetailElement;
         "cf-list-and-detail-item": HTMLCfListAndDetailItemElement;
-        "cf-list-page": HTMLCfListPageElement;
         "cf-live-region-announcer": HTMLCfLiveRegionAnnouncerElement;
         "cf-loading-overlay": HTMLCfLoadingOverlayElement;
         "cf-masonry": HTMLCfMasonryElement;
@@ -14044,16 +13157,10 @@ declare global {
         "cf-scatter-plot": HTMLCfScatterPlotElement;
         "cf-scroll-wrapper": HTMLCfScrollWrapperElement;
         "cf-search-input": HTMLCfSearchInputElement;
-        "cf-search-result": HTMLCfSearchResultElement;
-        "cf-search-results-page": HTMLCfSearchResultsPageElement;
         "cf-section": HTMLCfSectionElement;
-        "cf-section-landing-card": HTMLCfSectionLandingCardElement;
-        "cf-section-landing-group": HTMLCfSectionLandingGroupElement;
-        "cf-section-landing-page": HTMLCfSectionLandingPageElement;
         "cf-select": HTMLCfSelectElement;
         "cf-sequence-diagram": HTMLCfSequenceDiagramElement;
         "cf-side-navigation": HTMLCfSideNavigationElement;
-        "cf-sign-in-page": HTMLCfSignInPageElement;
         "cf-signature-block": HTMLCfSignatureBlockElement;
         "cf-signature-block-signer": HTMLCfSignatureBlockSignerElement;
         "cf-skeleton": HTMLCfSkeletonElement;
@@ -14132,17 +13239,6 @@ declare namespace LocalJSX {
           * @default false
          */
         "open"?: boolean;
-    }
-    /**
-     * One entry in the history of a `cf-detail-panel`. It draws nothing itself: the panel draws it as a list item. The
-     * `time` is when it happened, and the content between the tags says what happened. List the newest entry first.
-     */
-    interface CfActivityItem {
-        /**
-          * When the entry happened, as the text to show.
-          * @default ''
-         */
-        "time"?: string;
     }
     /**
      * A message for a whole page or service, full width at the top of the content.
@@ -15541,53 +14637,6 @@ declare namespace LocalJSX {
         "takeaway"?: string;
     }
     /**
-     * A chart page shows several charts of one subject under shared filters. The eyebrow, the title, and the lead text
-     * are attributes. The filters are the content of the `filters` slot, normally two or three `cf-select` tags. The
-     * `statement` says which period and scope the charts show, and the page announces it when it changes. The charts are
-     * `cf-chart-page-item` tags between the tags, each holding a `cf-card` with one `cf-chart-layout`.
-     */
-    interface CfChartPage {
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The label of the filter. Without it, the text `filters` of the language of the page: "Filters" in English.
-         */
-        "filterLabel"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The opening sentence under the title.
-          * @default ''
-         */
-        "lead"?: string;
-        /**
-          * The heading under the title that states the period and the scope of the charts.
-          * @default ''
-         */
-        "statement"?: string;
-    }
-    /**
-     * One chart of a chart page. It holds a `cf-card` with one `cf-chart-layout`. With `wide`, the chart spans every column from the wide range up.
-     */
-    interface CfChartPageItem {
-        /**
-          * Lets the chart span every column of the page from the wide range up.
-          * @default false
-         */
-        "wide"?: boolean;
-    }
-    /**
      * The messages of a conversation, oldest first: `cf-chat-message` elements between the tags. It stays at the newest message as
      * messages arrive and grow, until the user scrolls up. Then a button says that there are new ones. A screen reader reads
      * each new message once. Messages of one person that follow each other show the name and the picture once.
@@ -16477,102 +15526,6 @@ declare namespace LocalJSX {
         "open"?: boolean;
     }
     /**
-     * A create resource flow takes the reader from the primary button of a list, through a form, to the new item in the
-     * list. The list is the content between the tags, normally a `cf-data-table`. The tag draws the page header with the
-     * create button, the count line, and the form. The form opens in a modal dialog (`form="modal"`, for 3 fields or fewer)
-     * or in its own page that replaces the list (`form="page"`). The element owns which of the two views shows, opens and
-     * closes the form, moves focus to the form and back to the create button, and tells the page what the reader did. The
-     * fields are the content of the `fields` slot. The page checks the answers when `cf-submit` fires, sets the errors on
-     * its fields and in the `errors` slot, and on success updates the list and calls `close()`.
-     * @fires cf-open - The form opened, because the reader pressed the create button or the page called `open()`.
-     * @fires cf-close - The form closed, because the reader cancelled or the page called `close()`.
-     * @fires cf-cancel - The reader pressed Cancel, the close button of the modal, Escape, or the list level of the
-     * breadcrumb. Cancelable. Cancel it to keep the form open, for example to ask "Discard this service account?", and
-     * call `close()` when the reader agrees.
-     * @fires cf-submit - The reader pressed the create button or pressed Enter in a field. The page reads its fields.
-     */
-    interface CfCreateResourceFlow {
-        /**
-          * Shows the create button of the form in its loading state while the page sends the data.
-          * @default false
-         */
-        "busy"?: boolean;
-        /**
-          * The text of the button that cancels the form. Without it, the text `cancel` of the language of the page: "Cancel" in English.
-         */
-        "cancelLabel"?: string;
-        /**
-          * The text that states how many results there are.
-          * @default ''
-         */
-        "countText"?: string;
-        /**
-          * The text of the button that creates the item, and the title of the form. Without it, the text `create` of the language of the page: "Create" in English.
-         */
-        "createLabel"?: string;
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * Where the form opens: modal or page.
-          * @default 'modal'
-         */
-        "form"?: 'modal' | 'page';
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The opening sentence under the title.
-          * @default ''
-         */
-        "lead"?: string;
-        /**
-          * The name of the list in the breadcrumb of the form page.
-          * @default ''
-         */
-        "listLabel"?: string;
-        /**
-          * The reader pressed Cancel, the close button of the modal, Escape, or the list level of the breadcrumb. Cancelable. Cancel it to keep the form open, for example to ask "Discard this service account?", and call `close()` when the reader agrees.
-         */
-        "onCf-cancel"?: (event: CfCreateResourceFlowCustomEvent<void>) => void;
-        /**
-          * The form closed, because the reader cancelled or the page called `close()`.
-         */
-        "onCf-close"?: (event: CfCreateResourceFlowCustomEvent<void>) => void;
-        /**
-          * The form opened, because the reader pressed the create button or the page called `open()`.
-         */
-        "onCf-open"?: (event: CfCreateResourceFlowCustomEvent<void>) => void;
-        /**
-          * The reader pressed the create button or pressed Enter in a field. The page reads its fields.
-         */
-        "onCf-submit"?: (event: CfCreateResourceFlowCustomEvent<void>) => void;
-        /**
-          * A message announced to screen readers politely, such as "Budget alert created. The list has 4 budget alerts."
-          * @default ''
-         */
-        "status"?: string;
-        /**
-          * The levels of the breadcrumb before the list, each with a text and an address. The list and the form follow.
-          * @default []
-         */
-        "trail"?: BreadcrumbLevel[];
-        /**
-          * The view that is shown: list or form.
-          * @default 'list'
-         */
-        "view"?: 'list' | 'form';
-    }
-    /**
      * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
      * `columns` is an array of `{ key, label, sortable, align: 'start' | 'end', numeric, width, render }`. `render` is an
      * optional function `(value, row) => markup` for status pills, links, and badges. `rows` is an array of
@@ -17090,63 +16043,6 @@ declare namespace LocalJSX {
           * @default 'medium'
          */
         "size"?: 'medium' | 'small';
-    }
-    /**
-     * A detail page shows 1 record in full: a breadcrumb, a header with the name of the record, its status, and its
-     * actions, a line of key facts, and the sections of the record in tabs. The eyebrow, the title, and the status are
-     * attributes. The breadcrumb, the actions, the key facts, and the message about an action are the content of the slots.
-     * The sections are a `cf-tabs` between the tags, with a `cf-tabs-panel` for each tab. The page keeps `tab` equal to the
-     * selected tab, so a link on the page can open another tab by setting `tab`. A region with nothing in it is not drawn.
-     * @fires cf-tab-change - The reader chose a tab. It comes from the `cf-tabs`. The detail holds `index`, the number of the tab.
-     */
-    interface CfDetailPage {
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The words of the status beside the title.
-          * @default ''
-         */
-        "status"?: string;
-        /**
-          * The tone of the status: success, warning, error, info, or neutral.
-          * @default 'neutral'
-         */
-        "statusVariant"?: 'success' | 'warning' | 'error' | 'info' | 'neutral';
-        /**
-          * The number of the selected tab, counted from 0.
-          * @default 0
-         */
-        "tab"?: number;
-    }
-    /**
-     * One section of a record: a bordered panel with a title, the content between the tags, and, when `cf-activity-item`
-     * tags are inside, the history of the record as a list. A link to a longer view, such as "View all activity", goes in the
-     * `link` slot beside the title. Put the panels in a `cf-tabs-panel` of a `cf-detail-page`.
-     */
-    interface CfDetailPanel {
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel"?: number;
     }
     /**
      * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
@@ -17737,60 +16633,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "time"?: string;
-    }
-    /**
-     * An error page tells the user what went wrong at the level of a whole page and where to go next. The code, the title,
-     * the reference code, and the time are attributes. The explanation is the content between the tags. The button and the
-     * link that lead on are the content of the `actions` slot. The help block is drawn from `help-heading`, `help-text`,
-     * and the `cf-error-page-help-item` tags between the tags. The title is the `h1` of the page unless `heading-level`
-     * says otherwise. The page does not draw the frame of the portal. Put it in a `cf-app-shell`.
-     */
-    interface CfErrorPage {
-        /**
-          * A short line above the title, such as "Error 404".
-          * @default ''
-         */
-        "code"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The heading of the help section. Without it, the text `getHelp` of the language of the page: "Get help" in English.
-         */
-        "helpHeading"?: string;
-        /**
-          * The paragraph under the heading of the help section.
-          * @default ''
-         */
-        "helpText"?: string;
-        /**
-          * A reference the reader can quote, such as a request number.
-          * @default ''
-         */
-        "reference"?: string;
-        /**
-          * The time of the failure, as the text to show.
-          * @default ''
-         */
-        "time"?: string;
-    }
-    /**
-     * One way to get help on a `cf-error-page`. It draws nothing itself: the page draws it as a list item, with its icon
-     * and its content. The content is text or a link.
-     */
-    interface CfErrorPageHelpItem {
-        /**
-          * The icon before the content of the item.
-          * @default ''
-         */
-        "iconName"?: string;
     }
     /**
      * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
@@ -18696,84 +17538,6 @@ declare namespace LocalJSX {
         "unit"?: string;
     }
     /**
-     * A home page is the front door of a service: it names the service, offers the main task, and links to the tasks, the
-     * news, and the help that people come for. The eyebrow, the service name, and the lead are attributes. The content
-     * between the tags is the main task: a `cf-button` and an optional `cf-link`. The alerts, the service status, the
-     * figures, and the help are named slots. The tasks and the news are array properties. A region with no content is not
-     * drawn. The service name is the `h1` of the page, the sections are `h2`, and the tasks and the news are `h3`, counted
-     * from `heading-level`.
-     * `tasks` is `[{ heading, text, href, icon }]`, and each is one card that is one link. `news` is
-     * `[{ heading, text, date, href }]`.
-     */
-    interface CfHomePage {
-        /**
-          * The heading of the side section.
-          * @default ''
-         */
-        "asideHeading"?: string;
-        /**
-          * The address of the link of the side section.
-          * @default '#'
-         */
-        "asideLinkHref"?: string;
-        /**
-          * The text of the link of the side section. Without it no link is shown.
-          * @default ''
-         */
-        "asideLinkLabel"?: string;
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The heading of the help section. Without it, the text `getHelp` of the language of the page: "Get help" in English.
-         */
-        "helpHeading"?: string;
-        /**
-          * The opening sentence under the title.
-          * @default ''
-         */
-        "lead"?: string;
-        /**
-          * The news items, each with a date, an address, a heading, and a text. An empty list shows no section.
-          * @default []
-         */
-        "news"?: HomeNewsItem[];
-        /**
-          * The heading above the news. Without it, the text `updates` of the language of the page: "Updates" in English.
-         */
-        "newsHeading"?: string;
-        /**
-          * The address of the link to all news.
-          * @default '#all-news'
-         */
-        "newsLinkHref"?: string;
-        /**
-          * The text of the link to all news. Without it, the text `allUpdates` of the language of the page: "All updates" in English.
-         */
-        "newsLinkLabel"?: string;
-        /**
-          * The tasks to show, as a list.
-          * @default []
-         */
-        "tasks"?: HomeTask[];
-        /**
-          * The heading above the top tasks. Without it, the text `whatToDo` of the language of the page: "What do you want to do?" in English.
-         */
-        "tasksHeading"?: string;
-    }
-    /**
      * A card with a preview of what a link leads to. It opens when a mouse rests on the link or the keyboard focus reaches
      * it, and stays open while the pointer or the focus is on the link or the card. Escape closes it. A touch does not open
      * it: the touch follows the link. Everything in the card is therefore also on the page that the link leads to.
@@ -19478,44 +18242,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "value"?: string;
-    }
-    /**
-     * A list page shows a set of records the reader can filter, sort, and page through: a page header with the title and the
-     * count, the actions of the page, a row of filters, a live count line, and the results. The eyebrow, the title, and the
-     * total are attributes. The actions, the filters, and the results are the content of the slots. The page changes the
-     * content of the slots when the reader filters: the results are a `cf-data-table`, and the `empty` slot takes the place of
-     * the results when there is nothing to show. A region with nothing in it is not drawn.
-     */
-    interface CfListPage {
-        /**
-          * The text that states how many results there are.
-          * @default ''
-         */
-        "countText"?: string;
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The accessible name of the region that holds the filters. Without it, the text `filters` of the language of the page: "Filters" in English.
-         */
-        "filtersLabel"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The number of records in all. It shows in brackets after the title. Leave it out to show no count.
-          * @default null
-         */
-        "total"?: number | null;
     }
     /**
      * Announces short messages to screen readers through two visually hidden live regions. Place one on the page, near the
@@ -22014,121 +20740,6 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
-     * One result of a `cf-search-results-page`. It draws nothing itself: the page draws it as a list item, with its type
-     * as a tag, its title as a link, its path, and its snippet. The page marks the words of its query in the title and the
-     * snippet.
-     */
-    interface CfSearchResult {
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The address the link opens.
-          * @default ''
-         */
-        "href"?: string;
-        /**
-          * The path of the result, shown under the title.
-          * @default ''
-         */
-        "path"?: string;
-        /**
-          * An excerpt of the result, with the words of the search marked.
-          * @default ''
-         */
-        "snippet"?: string;
-        /**
-          * The type of the result, shown before the title.
-          * @default ''
-         */
-        "type"?: string;
-    }
-    /**
-     * The search results page shows the content that matches a query as a list of titled links with snippets, and lets the
-     * reader narrow the list by type. The eyebrow, the title, the label of the search field, the count line, and the
-     * selected type are attributes. The results are `cf-search-result` tags between the tags. The page owns the text in the
-     * search field and the type filter, and tells the page that holds it what the reader did with events. It marks the
-     * words of `query` in each title and snippet. The `types` property lists the filter options: [{ value, label }]. The
-     * filter is a select below the wide range and a radio group from it. The count is a polite status region. The title is
-     * the `h1` of the page unless `heading-level` says otherwise, and each result title is one level below it.
-     * @fires cf-search - The reader submitted the search field, with the button or with Enter. `detail.query` is the text.
-     * @fires cf-filter - The reader chose a type. `detail.type` is its value.
-     */
-    interface CfSearchResultsPage {
-        /**
-          * The text that states how many results there are.
-          * @default ''
-         */
-        "countText"?: string;
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The label of the filter. Without it, the text `filterByType` of the language of the page: "Filter by type" in English.
-         */
-        "filterLabel"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The heading shown when nothing matches.
-          * @default ''
-         */
-        "noResultsHeading"?: string;
-        /**
-          * The text shown when a search finds nothing.
-          * @default ''
-         */
-        "noResultsText"?: string;
-        /**
-          * The reader chose a type. `detail.type` is its value.
-         */
-        "onCf-filter"?: (event: CfSearchResultsPageCustomEvent<{ type: string }>) => void;
-        /**
-          * The reader submitted the search field, with the button or with Enter. `detail.query` is the text.
-         */
-        "onCf-search"?: (event: CfSearchResultsPageCustomEvent<{ query: string }>) => void;
-        /**
-          * The search, shown in the field and marked in the results.
-          * @default ''
-         */
-        "query"?: string;
-        /**
-          * The label of the search field. Without it, the text `search` of the language of the page: "Search" in English.
-         */
-        "searchLabel"?: string;
-        /**
-          * The label of the type field on a narrow page. Without it, the text `show` of the language of the page: "Show" in English.
-         */
-        "selectLabel"?: string;
-        /**
-          * The number of the first result in the list.
-          * @default 1
-         */
-        "start"?: number;
-        /**
-          * The chosen type filter. The default is all.
-          * @default 'all'
-         */
-        "type"?: string;
-        /**
-          * The choices of the type filter, each with a value and a label. Include the option for all types.
-          * @default []
-         */
-        "types"?: SearchType[];
-    }
-    /**
      * A section is a heading with any content below it. Sections lie in sections, and they number themselves over the whole page: 1, 1.1, 1.2, 2. A section that
      * is added, moved or removed changes the numbers of the others, of the links to them (`cf-link` with `section-text`) and of the `cf-table-of-contents`.
      * The heading is a real heading element, one level below the heading of the section around it. A section without an `id` takes one from its heading.
@@ -22162,90 +20773,6 @@ declare namespace LocalJSX {
           * The number of this section, for a page that continues another one. The next sections count on from it.
          */
         "start"?: number;
-    }
-    /**
-     * One page of the section, as a card of a `cf-section-landing-page`. It draws nothing itself: the page draws it. The
-     * `heading` is the title of the linked page, the `href` is its address, the `description` is one sentence about it,
-     * and the `meta` is the line at the bottom, such as the number of pages inside.
-     */
-    interface CfSectionLandingCard {
-        /**
-          * One sentence about the linked page.
-          * @default ''
-         */
-        "description"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The address the link opens.
-          * @default ''
-         */
-        "href"?: string;
-        /**
-          * A line at the end of the card, such as the number of pages inside.
-          * @default ''
-         */
-        "meta"?: string;
-    }
-    /**
-     * A set of cards under one heading, inside a `cf-section-landing-page`. The cards are `cf-section-landing-card` tags
-     * between the tags. It draws nothing itself: the page draws the group.
-     */
-    interface CfSectionLandingGroup {
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-    }
-    /**
-     * A section landing page introduces one section of a service and links to each of its pages from a grid of cards. The
-     * eyebrow, the section name, and the intro are attributes. The pages are `cf-section-landing-card` tags between the
-     * tags. For a section of 7 to 12 pages, put the cards inside `cf-section-landing-group` tags, one for each set. The
-     * cards and the groups can also be set with the `cards` property, `[{ heading, href, meta, description }]`, or the
-     * `groups` property, `[{ heading, cards }]`. The breadcrumb and the closing sentence are named slots. The `label`
-     * names the list of cards of a flat page for assistive technology. A region with no content is not drawn. The section name is the `h1` of the page, counted from `heading-level`. A group heading is the
-     * next level. A card title is the level after the group heading in a grouped page, and the next level after the page
-     * heading in a flat page.
-     */
-    interface CfSectionLandingPage {
-        /**
-          * The cards to show, as a list.
-          * @default []
-         */
-        "cards"?: LandingCard[];
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The sets of cards, each with a heading and its cards.
-          * @default []
-         */
-        "groups"?: LandingGroup[];
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The accessible name of the list of cards. Without it, the text `pagesInSection` of the language of the page: "Pages in this section" in English.
-         */
-        "label"?: string;
-        /**
-          * The opening sentence under the title.
-          * @default ''
-         */
-        "lead"?: string;
     }
     /**
      * A control that picks one value from a list of options, with its label, hint, and error message. It shows the chosen
@@ -22386,55 +20913,6 @@ declare namespace LocalJSX {
           * The text of the button that opens the list in the narrow range. Without it, the text `inThisSection` of the language of the page: "In this section" in English.
          */
         "toggleLabel"?: string;
-    }
-    /**
-     * The sign-in page sends the user to the identity provider. It is a whole page: the card with the sign-in button sits
-     * in the center of the brand canvas. The title, the label of the button, and the state of the button are attributes.
-     * The intro is the content between the tags. A note about shared computers goes in the `note` slot, and a callout that
-     * gives the reason the user is here (a session that ended, a failed sign-in) goes in the `notice` slot. The links below
-     * the button are the `help` property: [{ label, href }]. The page does not draw the frame itself. Put a banner, the app
-     * header, and the app footer in the `banner`, `header`, and `footer` slots. The title is the `h1` of the
-     * page unless `heading-level` says otherwise.
-     * @fires cf-sign-in - The user selected the sign-in button. The page that holds this tag sets `redirecting` while the
-     * browser goes to the identity provider.
-     */
-    interface CfSignInPage {
-        /**
-          * The text of the button that signs in. Without it, the text `signIn` of the language of the page: "Sign in" in English.
-         */
-        "buttonLabel"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The help links under the button, each with a label and an address.
-          * @default []
-         */
-        "help"?: SignInHelpLink[];
-        /**
-          * The user selected the sign-in button. The page that holds this tag sets `redirecting` while the browser goes to the identity provider.
-         */
-        "onCf-sign-in"?: (event: CfSignInPageCustomEvent<void>) => void;
-        /**
-          * Shows that the reader is being sent to the sign-in service.
-          * @default false
-         */
-        "redirecting"?: boolean;
-        /**
-          * The message for screen readers while the reader is being sent on. Without it, the text `goingToSignIn` of the language of the page: "Taking you to the sign-in service" in English.
-         */
-        "redirectingText"?: string;
-        /**
-          * The text of the link that skips to the main content. Without it, the text `skipToContent` of the language of the page: "Skip to main content" in English.
-         */
-        "skipLabel"?: string;
     }
     /**
      * A signature block is the place where one or more people sign. Put a `cf-signature-block-signer` in it for each person. The people sign by hand on paper,
@@ -24246,9 +22724,6 @@ declare namespace LocalJSX {
         "heading": string;
         "open": boolean;
     }
-    interface CfActivityItemAttributes {
-        "time": string;
-    }
     interface CfAlertBannerAttributes {
         "variant": 'info' | 'success' | 'warning' | 'error' | 'emergency';
         "heading": string;
@@ -24507,17 +22982,6 @@ declare namespace LocalJSX {
         "asOf": string;
         "source": string;
     }
-    interface CfChartPageAttributes {
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "lead": string;
-        "statement": string;
-        "filterLabel": string;
-    }
-    interface CfChartPageItemAttributes {
-        "wide": boolean;
-    }
     interface CfChatAttributes {
         "label": string;
     }
@@ -24675,20 +23139,6 @@ declare namespace LocalJSX {
         "label": string;
         "open": boolean;
     }
-    interface CfCreateResourceFlowAttributes {
-        "form": 'modal' | 'page';
-        "heading": string;
-        "headingLevel": number;
-        "eyebrow": string;
-        "lead": string;
-        "createLabel": string;
-        "cancelLabel": string;
-        "listLabel": string;
-        "countText": string;
-        "view": 'list' | 'form';
-        "busy": boolean;
-        "status": string;
-    }
     interface CfDataTableAttributes {
         "skeletonActive": boolean;
         "caption": string;
@@ -24779,18 +23229,6 @@ declare namespace LocalJSX {
         "sentiment": ChangeSentiment;
         "size": 'medium' | 'small';
         "amount": string;
-    }
-    interface CfDetailPageAttributes {
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "status": string;
-        "statusVariant": 'success' | 'warning' | 'error' | 'info' | 'neutral';
-        "tab": number;
-    }
-    interface CfDetailPanelAttributes {
-        "heading": string;
-        "headingLevel": number;
     }
     interface CfDetailsAttributes {
         "summary": string;
@@ -24895,18 +23333,6 @@ declare namespace LocalJSX {
         "time": string;
         "statusHref": string;
         "retrying": boolean;
-    }
-    interface CfErrorPageAttributes {
-        "code": string;
-        "heading": string;
-        "headingLevel": number;
-        "reference": string;
-        "time": string;
-        "helpHeading": string;
-        "helpText": string;
-    }
-    interface CfErrorPageHelpItemAttributes {
-        "iconName": string;
     }
     interface CfFieldsetAttributes {
         "legend": string;
@@ -25071,20 +23497,6 @@ declare namespace LocalJSX {
         "countLabel": string;
         "rangeLabel": string;
     }
-    interface CfHomePageAttributes {
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "lead": string;
-        "asideHeading": string;
-        "asideLinkLabel": string;
-        "asideLinkHref": string;
-        "tasksHeading": string;
-        "newsHeading": string;
-        "newsLinkLabel": string;
-        "newsLinkHref": string;
-        "helpHeading": string;
-    }
     interface CfHoverCardAttributes {
         "label": string;
         "delay": number;
@@ -25212,14 +23624,6 @@ declare namespace LocalJSX {
         "value": string;
         "heading": string;
         "meta": string;
-    }
-    interface CfListPageAttributes {
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "total": number | null;
-        "countText": string;
-        "filtersLabel": string;
     }
     interface CfLoadingOverlayAttributes {
         "loading": boolean;
@@ -25666,27 +24070,6 @@ declare namespace LocalJSX {
         "clearLabel": string;
         "size": 'sm' | 'md';
     }
-    interface CfSearchResultAttributes {
-        "type": string;
-        "heading": string;
-        "href": string;
-        "path": string;
-        "snippet": string;
-    }
-    interface CfSearchResultsPageAttributes {
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "query": string;
-        "searchLabel": string;
-        "type": string;
-        "selectLabel": string;
-        "filterLabel": string;
-        "countText": string;
-        "start": number;
-        "noResultsHeading": string;
-        "noResultsText": string;
-    }
     interface CfSectionAttributes {
         "heading": string;
         "numbering": 'numbers' | 'letters' | 'roman' | 'none';
@@ -25694,22 +24077,6 @@ declare namespace LocalJSX {
         "numberLabel": string;
         "headingLevel": number;
         "ruled": boolean;
-    }
-    interface CfSectionLandingCardAttributes {
-        "heading": string;
-        "href": string;
-        "meta": string;
-        "description": string;
-    }
-    interface CfSectionLandingGroupAttributes {
-        "heading": string;
-    }
-    interface CfSectionLandingPageAttributes {
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "lead": string;
-        "label": string;
     }
     interface CfSelectAttributes {
         "label": string;
@@ -25735,14 +24102,6 @@ declare namespace LocalJSX {
         "toggleLabel": string;
         "collapsed": boolean;
         "open": boolean;
-    }
-    interface CfSignInPageAttributes {
-        "heading": string;
-        "headingLevel": number;
-        "buttonLabel": string;
-        "redirecting": boolean;
-        "redirectingText": string;
-        "skipLabel": string;
     }
     interface CfSignatureBlockAttributes {
         "signing": 'hand' | 'typed' | 'online';
@@ -26097,7 +24456,6 @@ declare namespace LocalJSX {
     interface IntrinsicElements {
         "cf-accordion": Omit<CfAccordion, keyof CfAccordionAttributes> & { [K in keyof CfAccordion & keyof CfAccordionAttributes]?: CfAccordion[K] } & { [K in keyof CfAccordion & keyof CfAccordionAttributes as `attr:${K}`]?: CfAccordionAttributes[K] } & { [K in keyof CfAccordion & keyof CfAccordionAttributes as `prop:${K}`]?: CfAccordion[K] };
         "cf-accordion-item": Omit<CfAccordionItem, keyof CfAccordionItemAttributes> & { [K in keyof CfAccordionItem & keyof CfAccordionItemAttributes]?: CfAccordionItem[K] } & { [K in keyof CfAccordionItem & keyof CfAccordionItemAttributes as `attr:${K}`]?: CfAccordionItemAttributes[K] } & { [K in keyof CfAccordionItem & keyof CfAccordionItemAttributes as `prop:${K}`]?: CfAccordionItem[K] };
-        "cf-activity-item": Omit<CfActivityItem, keyof CfActivityItemAttributes> & { [K in keyof CfActivityItem & keyof CfActivityItemAttributes]?: CfActivityItem[K] } & { [K in keyof CfActivityItem & keyof CfActivityItemAttributes as `attr:${K}`]?: CfActivityItemAttributes[K] } & { [K in keyof CfActivityItem & keyof CfActivityItemAttributes as `prop:${K}`]?: CfActivityItem[K] };
         "cf-alert-banner": Omit<CfAlertBanner, keyof CfAlertBannerAttributes> & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes]?: CfAlertBanner[K] } & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes as `attr:${K}`]?: CfAlertBannerAttributes[K] } & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes as `prop:${K}`]?: CfAlertBanner[K] };
         "cf-alluvial-chart": Omit<CfAlluvialChart, keyof CfAlluvialChartAttributes> & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes]?: CfAlluvialChart[K] } & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes as `attr:${K}`]?: CfAlluvialChartAttributes[K] } & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes as `prop:${K}`]?: CfAlluvialChart[K] };
         "cf-app-footer": Omit<CfAppFooter, keyof CfAppFooterAttributes> & { [K in keyof CfAppFooter & keyof CfAppFooterAttributes]?: CfAppFooter[K] } & { [K in keyof CfAppFooter & keyof CfAppFooterAttributes as `attr:${K}`]?: CfAppFooterAttributes[K] } & { [K in keyof CfAppFooter & keyof CfAppFooterAttributes as `prop:${K}`]?: CfAppFooter[K] };
@@ -26125,8 +24483,6 @@ declare namespace LocalJSX {
         "cf-cell-grid": Omit<CfCellGrid, keyof CfCellGridAttributes> & { [K in keyof CfCellGrid & keyof CfCellGridAttributes]?: CfCellGrid[K] } & { [K in keyof CfCellGrid & keyof CfCellGridAttributes as `attr:${K}`]?: CfCellGridAttributes[K] } & { [K in keyof CfCellGrid & keyof CfCellGridAttributes as `prop:${K}`]?: CfCellGrid[K] };
         "cf-cell-grid-cell": Omit<CfCellGridCell, keyof CfCellGridCellAttributes> & { [K in keyof CfCellGridCell & keyof CfCellGridCellAttributes]?: CfCellGridCell[K] } & { [K in keyof CfCellGridCell & keyof CfCellGridCellAttributes as `attr:${K}`]?: CfCellGridCellAttributes[K] } & { [K in keyof CfCellGridCell & keyof CfCellGridCellAttributes as `prop:${K}`]?: CfCellGridCell[K] };
         "cf-chart-layout": Omit<CfChartLayout, keyof CfChartLayoutAttributes> & { [K in keyof CfChartLayout & keyof CfChartLayoutAttributes]?: CfChartLayout[K] } & { [K in keyof CfChartLayout & keyof CfChartLayoutAttributes as `attr:${K}`]?: CfChartLayoutAttributes[K] } & { [K in keyof CfChartLayout & keyof CfChartLayoutAttributes as `prop:${K}`]?: CfChartLayout[K] };
-        "cf-chart-page": Omit<CfChartPage, keyof CfChartPageAttributes> & { [K in keyof CfChartPage & keyof CfChartPageAttributes]?: CfChartPage[K] } & { [K in keyof CfChartPage & keyof CfChartPageAttributes as `attr:${K}`]?: CfChartPageAttributes[K] } & { [K in keyof CfChartPage & keyof CfChartPageAttributes as `prop:${K}`]?: CfChartPage[K] };
-        "cf-chart-page-item": Omit<CfChartPageItem, keyof CfChartPageItemAttributes> & { [K in keyof CfChartPageItem & keyof CfChartPageItemAttributes]?: CfChartPageItem[K] } & { [K in keyof CfChartPageItem & keyof CfChartPageItemAttributes as `attr:${K}`]?: CfChartPageItemAttributes[K] } & { [K in keyof CfChartPageItem & keyof CfChartPageItemAttributes as `prop:${K}`]?: CfChartPageItem[K] };
         "cf-chat": Omit<CfChat, keyof CfChatAttributes> & { [K in keyof CfChat & keyof CfChatAttributes]?: CfChat[K] } & { [K in keyof CfChat & keyof CfChatAttributes as `attr:${K}`]?: CfChatAttributes[K] } & { [K in keyof CfChat & keyof CfChatAttributes as `prop:${K}`]?: CfChat[K] };
         "cf-chat-message": Omit<CfChatMessage, keyof CfChatMessageAttributes> & { [K in keyof CfChatMessage & keyof CfChatMessageAttributes]?: CfChatMessage[K] } & { [K in keyof CfChatMessage & keyof CfChatMessageAttributes as `attr:${K}`]?: CfChatMessageAttributes[K] } & { [K in keyof CfChatMessage & keyof CfChatMessageAttributes as `prop:${K}`]?: CfChatMessage[K] };
         "cf-checkbox": Omit<CfCheckbox, keyof CfCheckboxAttributes> & { [K in keyof CfCheckbox & keyof CfCheckboxAttributes]?: CfCheckbox[K] } & { [K in keyof CfCheckbox & keyof CfCheckboxAttributes as `attr:${K}`]?: CfCheckboxAttributes[K] } & { [K in keyof CfCheckbox & keyof CfCheckboxAttributes as `prop:${K}`]?: CfCheckbox[K] };
@@ -26143,14 +24499,11 @@ declare namespace LocalJSX {
         "cf-confirmation-dialog": Omit<CfConfirmationDialog, keyof CfConfirmationDialogAttributes> & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes]?: CfConfirmationDialog[K] } & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes as `attr:${K}`]?: CfConfirmationDialogAttributes[K] } & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes as `prop:${K}`]?: CfConfirmationDialog[K] };
         "cf-connector": Omit<CfConnector, keyof CfConnectorAttributes> & { [K in keyof CfConnector & keyof CfConnectorAttributes]?: CfConnector[K] } & { [K in keyof CfConnector & keyof CfConnectorAttributes as `attr:${K}`]?: CfConnectorAttributes[K] } & { [K in keyof CfConnector & keyof CfConnectorAttributes as `prop:${K}`]?: CfConnector[K] };
         "cf-context-menu": Omit<CfContextMenu, keyof CfContextMenuAttributes> & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes]?: CfContextMenu[K] } & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes as `attr:${K}`]?: CfContextMenuAttributes[K] } & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes as `prop:${K}`]?: CfContextMenu[K] };
-        "cf-create-resource-flow": Omit<CfCreateResourceFlow, keyof CfCreateResourceFlowAttributes> & { [K in keyof CfCreateResourceFlow & keyof CfCreateResourceFlowAttributes]?: CfCreateResourceFlow[K] } & { [K in keyof CfCreateResourceFlow & keyof CfCreateResourceFlowAttributes as `attr:${K}`]?: CfCreateResourceFlowAttributes[K] } & { [K in keyof CfCreateResourceFlow & keyof CfCreateResourceFlowAttributes as `prop:${K}`]?: CfCreateResourceFlow[K] };
         "cf-data-table": Omit<CfDataTable, keyof CfDataTableAttributes> & { [K in keyof CfDataTable & keyof CfDataTableAttributes]?: CfDataTable[K] } & { [K in keyof CfDataTable & keyof CfDataTableAttributes as `attr:${K}`]?: CfDataTableAttributes[K] } & { [K in keyof CfDataTable & keyof CfDataTableAttributes as `prop:${K}`]?: CfDataTable[K] };
         "cf-date-picker": Omit<CfDatePicker, keyof CfDatePickerAttributes> & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes]?: CfDatePicker[K] } & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes as `attr:${K}`]?: CfDatePickerAttributes[K] } & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes as `prop:${K}`]?: CfDatePicker[K] };
         "cf-date-range-picker": Omit<CfDateRangePicker, keyof CfDateRangePickerAttributes> & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes]?: CfDateRangePicker[K] } & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes as `attr:${K}`]?: CfDateRangePickerAttributes[K] } & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes as `prop:${K}`]?: CfDateRangePicker[K] };
         "cf-date-time-picker": Omit<CfDateTimePicker, keyof CfDateTimePickerAttributes> & { [K in keyof CfDateTimePicker & keyof CfDateTimePickerAttributes]?: CfDateTimePicker[K] } & { [K in keyof CfDateTimePicker & keyof CfDateTimePickerAttributes as `attr:${K}`]?: CfDateTimePickerAttributes[K] } & { [K in keyof CfDateTimePicker & keyof CfDateTimePickerAttributes as `prop:${K}`]?: CfDateTimePicker[K] };
         "cf-delta-indicator": Omit<CfDeltaIndicator, keyof CfDeltaIndicatorAttributes> & { [K in keyof CfDeltaIndicator & keyof CfDeltaIndicatorAttributes]?: CfDeltaIndicator[K] } & { [K in keyof CfDeltaIndicator & keyof CfDeltaIndicatorAttributes as `attr:${K}`]?: CfDeltaIndicatorAttributes[K] } & { [K in keyof CfDeltaIndicator & keyof CfDeltaIndicatorAttributes as `prop:${K}`]?: CfDeltaIndicator[K] };
-        "cf-detail-page": Omit<CfDetailPage, keyof CfDetailPageAttributes> & { [K in keyof CfDetailPage & keyof CfDetailPageAttributes]?: CfDetailPage[K] } & { [K in keyof CfDetailPage & keyof CfDetailPageAttributes as `attr:${K}`]?: CfDetailPageAttributes[K] } & { [K in keyof CfDetailPage & keyof CfDetailPageAttributes as `prop:${K}`]?: CfDetailPage[K] };
-        "cf-detail-panel": Omit<CfDetailPanel, keyof CfDetailPanelAttributes> & { [K in keyof CfDetailPanel & keyof CfDetailPanelAttributes]?: CfDetailPanel[K] } & { [K in keyof CfDetailPanel & keyof CfDetailPanelAttributes as `attr:${K}`]?: CfDetailPanelAttributes[K] } & { [K in keyof CfDetailPanel & keyof CfDetailPanelAttributes as `prop:${K}`]?: CfDetailPanel[K] };
         "cf-details": Omit<CfDetails, keyof CfDetailsAttributes> & { [K in keyof CfDetails & keyof CfDetailsAttributes]?: CfDetails[K] } & { [K in keyof CfDetails & keyof CfDetailsAttributes as `attr:${K}`]?: CfDetailsAttributes[K] } & { [K in keyof CfDetails & keyof CfDetailsAttributes as `prop:${K}`]?: CfDetails[K] };
         "cf-diagram-canvas": Omit<CfDiagramCanvas, keyof CfDiagramCanvasAttributes> & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes]?: CfDiagramCanvas[K] } & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes as `attr:${K}`]?: CfDiagramCanvasAttributes[K] } & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes as `prop:${K}`]?: CfDiagramCanvas[K] };
         "cf-diagram-group": Omit<CfDiagramGroup, keyof CfDiagramGroupAttributes> & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes]?: CfDiagramGroup[K] } & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes as `attr:${K}`]?: CfDiagramGroupAttributes[K] } & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes as `prop:${K}`]?: CfDiagramGroup[K] };
@@ -26162,8 +24515,6 @@ declare namespace LocalJSX {
         "cf-dropdown-menu": Omit<CfDropdownMenu, keyof CfDropdownMenuAttributes> & { [K in keyof CfDropdownMenu & keyof CfDropdownMenuAttributes]?: CfDropdownMenu[K] } & { [K in keyof CfDropdownMenu & keyof CfDropdownMenuAttributes as `attr:${K}`]?: CfDropdownMenuAttributes[K] } & { [K in keyof CfDropdownMenu & keyof CfDropdownMenuAttributes as `prop:${K}`]?: CfDropdownMenu[K] };
         "cf-echart": Omit<CfEchart, keyof CfEchartAttributes> & { [K in keyof CfEchart & keyof CfEchartAttributes]?: CfEchart[K] } & { [K in keyof CfEchart & keyof CfEchartAttributes as `attr:${K}`]?: CfEchartAttributes[K] } & { [K in keyof CfEchart & keyof CfEchartAttributes as `prop:${K}`]?: CfEchart[K] };
         "cf-empty-state": Omit<CfEmptyState, keyof CfEmptyStateAttributes> & { [K in keyof CfEmptyState & keyof CfEmptyStateAttributes]?: CfEmptyState[K] } & { [K in keyof CfEmptyState & keyof CfEmptyStateAttributes as `attr:${K}`]?: CfEmptyStateAttributes[K] } & { [K in keyof CfEmptyState & keyof CfEmptyStateAttributes as `prop:${K}`]?: CfEmptyState[K] };
-        "cf-error-page": Omit<CfErrorPage, keyof CfErrorPageAttributes> & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes]?: CfErrorPage[K] } & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes as `attr:${K}`]?: CfErrorPageAttributes[K] } & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes as `prop:${K}`]?: CfErrorPage[K] };
-        "cf-error-page-help-item": Omit<CfErrorPageHelpItem, keyof CfErrorPageHelpItemAttributes> & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes]?: CfErrorPageHelpItem[K] } & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes as `attr:${K}`]?: CfErrorPageHelpItemAttributes[K] } & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes as `prop:${K}`]?: CfErrorPageHelpItem[K] };
         "cf-fieldset": Omit<CfFieldset, keyof CfFieldsetAttributes> & { [K in keyof CfFieldset & keyof CfFieldsetAttributes]?: CfFieldset[K] } & { [K in keyof CfFieldset & keyof CfFieldsetAttributes as `attr:${K}`]?: CfFieldsetAttributes[K] } & { [K in keyof CfFieldset & keyof CfFieldsetAttributes as `prop:${K}`]?: CfFieldset[K] };
         "cf-figure-and-caption": Omit<CfFigureAndCaption, keyof CfFigureAndCaptionAttributes> & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes]?: CfFigureAndCaption[K] } & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes as `attr:${K}`]?: CfFigureAndCaptionAttributes[K] } & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes as `prop:${K}`]?: CfFigureAndCaption[K] };
         "cf-file-upload": Omit<CfFileUpload, keyof CfFileUploadAttributes> & { [K in keyof CfFileUpload & keyof CfFileUploadAttributes]?: CfFileUpload[K] } & { [K in keyof CfFileUpload & keyof CfFileUploadAttributes as `attr:${K}`]?: CfFileUploadAttributes[K] } & { [K in keyof CfFileUpload & keyof CfFileUploadAttributes as `prop:${K}`]?: CfFileUpload[K] };
@@ -26183,7 +24534,6 @@ declare namespace LocalJSX {
         "cf-global-search": Omit<CfGlobalSearch, keyof CfGlobalSearchAttributes> & { [K in keyof CfGlobalSearch & keyof CfGlobalSearchAttributes]?: CfGlobalSearch[K] } & { [K in keyof CfGlobalSearch & keyof CfGlobalSearchAttributes as `attr:${K}`]?: CfGlobalSearchAttributes[K] } & { [K in keyof CfGlobalSearch & keyof CfGlobalSearchAttributes as `prop:${K}`]?: CfGlobalSearch[K] };
         "cf-heatmap": Omit<CfHeatmap, keyof CfHeatmapAttributes> & { [K in keyof CfHeatmap & keyof CfHeatmapAttributes]?: CfHeatmap[K] } & { [K in keyof CfHeatmap & keyof CfHeatmapAttributes as `attr:${K}`]?: CfHeatmapAttributes[K] } & { [K in keyof CfHeatmap & keyof CfHeatmapAttributes as `prop:${K}`]?: CfHeatmap[K] };
         "cf-histogram": Omit<CfHistogram, keyof CfHistogramAttributes> & { [K in keyof CfHistogram & keyof CfHistogramAttributes]?: CfHistogram[K] } & { [K in keyof CfHistogram & keyof CfHistogramAttributes as `attr:${K}`]?: CfHistogramAttributes[K] } & { [K in keyof CfHistogram & keyof CfHistogramAttributes as `prop:${K}`]?: CfHistogram[K] };
-        "cf-home-page": Omit<CfHomePage, keyof CfHomePageAttributes> & { [K in keyof CfHomePage & keyof CfHomePageAttributes]?: CfHomePage[K] } & { [K in keyof CfHomePage & keyof CfHomePageAttributes as `attr:${K}`]?: CfHomePageAttributes[K] } & { [K in keyof CfHomePage & keyof CfHomePageAttributes as `prop:${K}`]?: CfHomePage[K] };
         "cf-hover-card": Omit<CfHoverCard, keyof CfHoverCardAttributes> & { [K in keyof CfHoverCard & keyof CfHoverCardAttributes]?: CfHoverCard[K] } & { [K in keyof CfHoverCard & keyof CfHoverCardAttributes as `attr:${K}`]?: CfHoverCardAttributes[K] } & { [K in keyof CfHoverCard & keyof CfHoverCardAttributes as `prop:${K}`]?: CfHoverCard[K] };
         "cf-image": Omit<CfImage, keyof CfImageAttributes> & { [K in keyof CfImage & keyof CfImageAttributes]?: CfImage[K] } & { [K in keyof CfImage & keyof CfImageAttributes as `attr:${K}`]?: CfImageAttributes[K] } & { [K in keyof CfImage & keyof CfImageAttributes as `prop:${K}`]?: CfImage[K] };
         "cf-image-gallery": Omit<CfImageGallery, keyof CfImageGalleryAttributes> & { [K in keyof CfImageGallery & keyof CfImageGalleryAttributes]?: CfImageGallery[K] } & { [K in keyof CfImageGallery & keyof CfImageGalleryAttributes as `attr:${K}`]?: CfImageGalleryAttributes[K] } & { [K in keyof CfImageGallery & keyof CfImageGalleryAttributes as `prop:${K}`]?: CfImageGallery[K] };
@@ -26201,7 +24551,6 @@ declare namespace LocalJSX {
         "cf-link-list-item": Omit<CfLinkListItem, keyof CfLinkListItemAttributes> & { [K in keyof CfLinkListItem & keyof CfLinkListItemAttributes]?: CfLinkListItem[K] } & { [K in keyof CfLinkListItem & keyof CfLinkListItemAttributes as `attr:${K}`]?: CfLinkListItemAttributes[K] } & { [K in keyof CfLinkListItem & keyof CfLinkListItemAttributes as `prop:${K}`]?: CfLinkListItem[K] };
         "cf-list-and-detail": Omit<CfListAndDetail, keyof CfListAndDetailAttributes> & { [K in keyof CfListAndDetail & keyof CfListAndDetailAttributes]?: CfListAndDetail[K] } & { [K in keyof CfListAndDetail & keyof CfListAndDetailAttributes as `attr:${K}`]?: CfListAndDetailAttributes[K] } & { [K in keyof CfListAndDetail & keyof CfListAndDetailAttributes as `prop:${K}`]?: CfListAndDetail[K] };
         "cf-list-and-detail-item": Omit<CfListAndDetailItem, keyof CfListAndDetailItemAttributes> & { [K in keyof CfListAndDetailItem & keyof CfListAndDetailItemAttributes]?: CfListAndDetailItem[K] } & { [K in keyof CfListAndDetailItem & keyof CfListAndDetailItemAttributes as `attr:${K}`]?: CfListAndDetailItemAttributes[K] } & { [K in keyof CfListAndDetailItem & keyof CfListAndDetailItemAttributes as `prop:${K}`]?: CfListAndDetailItem[K] };
-        "cf-list-page": Omit<CfListPage, keyof CfListPageAttributes> & { [K in keyof CfListPage & keyof CfListPageAttributes]?: CfListPage[K] } & { [K in keyof CfListPage & keyof CfListPageAttributes as `attr:${K}`]?: CfListPageAttributes[K] } & { [K in keyof CfListPage & keyof CfListPageAttributes as `prop:${K}`]?: CfListPage[K] };
         "cf-live-region-announcer": CfLiveRegionAnnouncer;
         "cf-loading-overlay": Omit<CfLoadingOverlay, keyof CfLoadingOverlayAttributes> & { [K in keyof CfLoadingOverlay & keyof CfLoadingOverlayAttributes]?: CfLoadingOverlay[K] } & { [K in keyof CfLoadingOverlay & keyof CfLoadingOverlayAttributes as `attr:${K}`]?: CfLoadingOverlayAttributes[K] } & { [K in keyof CfLoadingOverlay & keyof CfLoadingOverlayAttributes as `prop:${K}`]?: CfLoadingOverlay[K] };
         "cf-masonry": Omit<CfMasonry, keyof CfMasonryAttributes> & { [K in keyof CfMasonry & keyof CfMasonryAttributes]?: CfMasonry[K] } & { [K in keyof CfMasonry & keyof CfMasonryAttributes as `attr:${K}`]?: CfMasonryAttributes[K] } & { [K in keyof CfMasonry & keyof CfMasonryAttributes as `prop:${K}`]?: CfMasonry[K] };
@@ -26249,16 +24598,10 @@ declare namespace LocalJSX {
         "cf-scatter-plot": Omit<CfScatterPlot, keyof CfScatterPlotAttributes> & { [K in keyof CfScatterPlot & keyof CfScatterPlotAttributes]?: CfScatterPlot[K] } & { [K in keyof CfScatterPlot & keyof CfScatterPlotAttributes as `attr:${K}`]?: CfScatterPlotAttributes[K] } & { [K in keyof CfScatterPlot & keyof CfScatterPlotAttributes as `prop:${K}`]?: CfScatterPlot[K] };
         "cf-scroll-wrapper": Omit<CfScrollWrapper, keyof CfScrollWrapperAttributes> & { [K in keyof CfScrollWrapper & keyof CfScrollWrapperAttributes]?: CfScrollWrapper[K] } & { [K in keyof CfScrollWrapper & keyof CfScrollWrapperAttributes as `attr:${K}`]?: CfScrollWrapperAttributes[K] } & { [K in keyof CfScrollWrapper & keyof CfScrollWrapperAttributes as `prop:${K}`]?: CfScrollWrapper[K] };
         "cf-search-input": Omit<CfSearchInput, keyof CfSearchInputAttributes> & { [K in keyof CfSearchInput & keyof CfSearchInputAttributes]?: CfSearchInput[K] } & { [K in keyof CfSearchInput & keyof CfSearchInputAttributes as `attr:${K}`]?: CfSearchInputAttributes[K] } & { [K in keyof CfSearchInput & keyof CfSearchInputAttributes as `prop:${K}`]?: CfSearchInput[K] };
-        "cf-search-result": Omit<CfSearchResult, keyof CfSearchResultAttributes> & { [K in keyof CfSearchResult & keyof CfSearchResultAttributes]?: CfSearchResult[K] } & { [K in keyof CfSearchResult & keyof CfSearchResultAttributes as `attr:${K}`]?: CfSearchResultAttributes[K] } & { [K in keyof CfSearchResult & keyof CfSearchResultAttributes as `prop:${K}`]?: CfSearchResult[K] };
-        "cf-search-results-page": Omit<CfSearchResultsPage, keyof CfSearchResultsPageAttributes> & { [K in keyof CfSearchResultsPage & keyof CfSearchResultsPageAttributes]?: CfSearchResultsPage[K] } & { [K in keyof CfSearchResultsPage & keyof CfSearchResultsPageAttributes as `attr:${K}`]?: CfSearchResultsPageAttributes[K] } & { [K in keyof CfSearchResultsPage & keyof CfSearchResultsPageAttributes as `prop:${K}`]?: CfSearchResultsPage[K] };
         "cf-section": Omit<CfSection, keyof CfSectionAttributes> & { [K in keyof CfSection & keyof CfSectionAttributes]?: CfSection[K] } & { [K in keyof CfSection & keyof CfSectionAttributes as `attr:${K}`]?: CfSectionAttributes[K] } & { [K in keyof CfSection & keyof CfSectionAttributes as `prop:${K}`]?: CfSection[K] };
-        "cf-section-landing-card": Omit<CfSectionLandingCard, keyof CfSectionLandingCardAttributes> & { [K in keyof CfSectionLandingCard & keyof CfSectionLandingCardAttributes]?: CfSectionLandingCard[K] } & { [K in keyof CfSectionLandingCard & keyof CfSectionLandingCardAttributes as `attr:${K}`]?: CfSectionLandingCardAttributes[K] } & { [K in keyof CfSectionLandingCard & keyof CfSectionLandingCardAttributes as `prop:${K}`]?: CfSectionLandingCard[K] };
-        "cf-section-landing-group": Omit<CfSectionLandingGroup, keyof CfSectionLandingGroupAttributes> & { [K in keyof CfSectionLandingGroup & keyof CfSectionLandingGroupAttributes]?: CfSectionLandingGroup[K] } & { [K in keyof CfSectionLandingGroup & keyof CfSectionLandingGroupAttributes as `attr:${K}`]?: CfSectionLandingGroupAttributes[K] } & { [K in keyof CfSectionLandingGroup & keyof CfSectionLandingGroupAttributes as `prop:${K}`]?: CfSectionLandingGroup[K] };
-        "cf-section-landing-page": Omit<CfSectionLandingPage, keyof CfSectionLandingPageAttributes> & { [K in keyof CfSectionLandingPage & keyof CfSectionLandingPageAttributes]?: CfSectionLandingPage[K] } & { [K in keyof CfSectionLandingPage & keyof CfSectionLandingPageAttributes as `attr:${K}`]?: CfSectionLandingPageAttributes[K] } & { [K in keyof CfSectionLandingPage & keyof CfSectionLandingPageAttributes as `prop:${K}`]?: CfSectionLandingPage[K] };
         "cf-select": Omit<CfSelect, keyof CfSelectAttributes> & { [K in keyof CfSelect & keyof CfSelectAttributes]?: CfSelect[K] } & { [K in keyof CfSelect & keyof CfSelectAttributes as `attr:${K}`]?: CfSelectAttributes[K] } & { [K in keyof CfSelect & keyof CfSelectAttributes as `prop:${K}`]?: CfSelect[K] };
         "cf-sequence-diagram": Omit<CfSequenceDiagram, keyof CfSequenceDiagramAttributes> & { [K in keyof CfSequenceDiagram & keyof CfSequenceDiagramAttributes]?: CfSequenceDiagram[K] } & { [K in keyof CfSequenceDiagram & keyof CfSequenceDiagramAttributes as `attr:${K}`]?: CfSequenceDiagramAttributes[K] } & { [K in keyof CfSequenceDiagram & keyof CfSequenceDiagramAttributes as `prop:${K}`]?: CfSequenceDiagram[K] };
         "cf-side-navigation": Omit<CfSideNavigation, keyof CfSideNavigationAttributes> & { [K in keyof CfSideNavigation & keyof CfSideNavigationAttributes]?: CfSideNavigation[K] } & { [K in keyof CfSideNavigation & keyof CfSideNavigationAttributes as `attr:${K}`]?: CfSideNavigationAttributes[K] } & { [K in keyof CfSideNavigation & keyof CfSideNavigationAttributes as `prop:${K}`]?: CfSideNavigation[K] };
-        "cf-sign-in-page": Omit<CfSignInPage, keyof CfSignInPageAttributes> & { [K in keyof CfSignInPage & keyof CfSignInPageAttributes]?: CfSignInPage[K] } & { [K in keyof CfSignInPage & keyof CfSignInPageAttributes as `attr:${K}`]?: CfSignInPageAttributes[K] } & { [K in keyof CfSignInPage & keyof CfSignInPageAttributes as `prop:${K}`]?: CfSignInPage[K] };
         "cf-signature-block": Omit<CfSignatureBlock, keyof CfSignatureBlockAttributes> & { [K in keyof CfSignatureBlock & keyof CfSignatureBlockAttributes]?: CfSignatureBlock[K] } & { [K in keyof CfSignatureBlock & keyof CfSignatureBlockAttributes as `attr:${K}`]?: CfSignatureBlockAttributes[K] } & { [K in keyof CfSignatureBlock & keyof CfSignatureBlockAttributes as `prop:${K}`]?: CfSignatureBlock[K] };
         "cf-signature-block-signer": Omit<CfSignatureBlockSigner, keyof CfSignatureBlockSignerAttributes> & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes]?: CfSignatureBlockSigner[K] } & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes as `attr:${K}`]?: CfSignatureBlockSignerAttributes[K] } & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes as `prop:${K}`]?: CfSignatureBlockSigner[K] };
         "cf-skeleton": Omit<CfSkeleton, keyof CfSkeletonAttributes> & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes]?: CfSkeleton[K] } & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes as `attr:${K}`]?: CfSkeletonAttributes[K] } & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes as `prop:${K}`]?: CfSkeleton[K] };
@@ -26310,11 +24653,6 @@ declare module "@stencil/core" {
              * @fires cf-toggle - The section opened or closed. `detail.open` is the new state.
              */
             "cf-accordion-item": LocalJSX.IntrinsicElements["cf-accordion-item"] & JSXBase.HTMLAttributes<HTMLCfAccordionItemElement>;
-            /**
-             * One entry in the history of a `cf-detail-panel`. It draws nothing itself: the panel draws it as a list item. The
-             * `time` is when it happened, and the content between the tags says what happened. List the newest entry first.
-             */
-            "cf-activity-item": LocalJSX.IntrinsicElements["cf-activity-item"] & JSXBase.HTMLAttributes<HTMLCfActivityItemElement>;
             /**
              * A message for a whole page or service, full width at the top of the content.
              * @fires cf-close - When the user dismisses the banner. Cancelable. `detail.reason` is `close-button`.
@@ -26499,17 +24837,6 @@ declare module "@stencil/core" {
              */
             "cf-chart-layout": LocalJSX.IntrinsicElements["cf-chart-layout"] & JSXBase.HTMLAttributes<HTMLCfChartLayoutElement>;
             /**
-             * A chart page shows several charts of one subject under shared filters. The eyebrow, the title, and the lead text
-             * are attributes. The filters are the content of the `filters` slot, normally two or three `cf-select` tags. The
-             * `statement` says which period and scope the charts show, and the page announces it when it changes. The charts are
-             * `cf-chart-page-item` tags between the tags, each holding a `cf-card` with one `cf-chart-layout`.
-             */
-            "cf-chart-page": LocalJSX.IntrinsicElements["cf-chart-page"] & JSXBase.HTMLAttributes<HTMLCfChartPageElement>;
-            /**
-             * One chart of a chart page. It holds a `cf-card` with one `cf-chart-layout`. With `wide`, the chart spans every column from the wide range up.
-             */
-            "cf-chart-page-item": LocalJSX.IntrinsicElements["cf-chart-page-item"] & JSXBase.HTMLAttributes<HTMLCfChartPageItemElement>;
-            /**
              * The messages of a conversation, oldest first: `cf-chat-message` elements between the tags. It stays at the newest message as
              * messages arrive and grow, until the user scrolls up. Then a button says that there are new ones. A screen reader reads
              * each new message once. Messages of one person that follow each other show the name and the picture once.
@@ -26638,22 +24965,6 @@ declare module "@stencil/core" {
              */
             "cf-context-menu": LocalJSX.IntrinsicElements["cf-context-menu"] & JSXBase.HTMLAttributes<HTMLCfContextMenuElement>;
             /**
-             * A create resource flow takes the reader from the primary button of a list, through a form, to the new item in the
-             * list. The list is the content between the tags, normally a `cf-data-table`. The tag draws the page header with the
-             * create button, the count line, and the form. The form opens in a modal dialog (`form="modal"`, for 3 fields or fewer)
-             * or in its own page that replaces the list (`form="page"`). The element owns which of the two views shows, opens and
-             * closes the form, moves focus to the form and back to the create button, and tells the page what the reader did. The
-             * fields are the content of the `fields` slot. The page checks the answers when `cf-submit` fires, sets the errors on
-             * its fields and in the `errors` slot, and on success updates the list and calls `close()`.
-             * @fires cf-open - The form opened, because the reader pressed the create button or the page called `open()`.
-             * @fires cf-close - The form closed, because the reader cancelled or the page called `close()`.
-             * @fires cf-cancel - The reader pressed Cancel, the close button of the modal, Escape, or the list level of the
-             * breadcrumb. Cancelable. Cancel it to keep the form open, for example to ask "Discard this service account?", and
-             * call `close()` when the reader agrees.
-             * @fires cf-submit - The reader pressed the create button or pressed Enter in a field. The page reads its fields.
-             */
-            "cf-create-resource-flow": LocalJSX.IntrinsicElements["cf-create-resource-flow"] & JSXBase.HTMLAttributes<HTMLCfCreateResourceFlowElement>;
-            /**
              * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
              * `columns` is an array of `{ key, label, sortable, align: 'start' | 'end', numeric, width, render }`. `render` is an
              * optional function `(value, row) => markup` for status pills, links, and badges. `rows` is an array of
@@ -26695,21 +25006,6 @@ declare module "@stencil/core" {
              * in words. The direction says where the figure went. The sentiment says whether that is good or bad.
              */
             "cf-delta-indicator": LocalJSX.IntrinsicElements["cf-delta-indicator"] & JSXBase.HTMLAttributes<HTMLCfDeltaIndicatorElement>;
-            /**
-             * A detail page shows 1 record in full: a breadcrumb, a header with the name of the record, its status, and its
-             * actions, a line of key facts, and the sections of the record in tabs. The eyebrow, the title, and the status are
-             * attributes. The breadcrumb, the actions, the key facts, and the message about an action are the content of the slots.
-             * The sections are a `cf-tabs` between the tags, with a `cf-tabs-panel` for each tab. The page keeps `tab` equal to the
-             * selected tab, so a link on the page can open another tab by setting `tab`. A region with nothing in it is not drawn.
-             * @fires cf-tab-change - The reader chose a tab. It comes from the `cf-tabs`. The detail holds `index`, the number of the tab.
-             */
-            "cf-detail-page": LocalJSX.IntrinsicElements["cf-detail-page"] & JSXBase.HTMLAttributes<HTMLCfDetailPageElement>;
-            /**
-             * One section of a record: a bordered panel with a title, the content between the tags, and, when `cf-activity-item`
-             * tags are inside, the history of the record as a list. A link to a longer view, such as "View all activity", goes in the
-             * `link` slot beside the title. Put the panels in a `cf-tabs-panel` of a `cf-detail-page`.
-             */
-            "cf-detail-panel": LocalJSX.IntrinsicElements["cf-detail-panel"] & JSXBase.HTMLAttributes<HTMLCfDetailPanelElement>;
             /**
              * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
              * animation.
@@ -26806,19 +25102,6 @@ declare module "@stencil/core" {
              * @fires retry - The user pressed Try again. The page repeats the request and sets `retrying` while it runs.
              */
             "cf-empty-state": LocalJSX.IntrinsicElements["cf-empty-state"] & JSXBase.HTMLAttributes<HTMLCfEmptyStateElement>;
-            /**
-             * An error page tells the user what went wrong at the level of a whole page and where to go next. The code, the title,
-             * the reference code, and the time are attributes. The explanation is the content between the tags. The button and the
-             * link that lead on are the content of the `actions` slot. The help block is drawn from `help-heading`, `help-text`,
-             * and the `cf-error-page-help-item` tags between the tags. The title is the `h1` of the page unless `heading-level`
-             * says otherwise. The page does not draw the frame of the portal. Put it in a `cf-app-shell`.
-             */
-            "cf-error-page": LocalJSX.IntrinsicElements["cf-error-page"] & JSXBase.HTMLAttributes<HTMLCfErrorPageElement>;
-            /**
-             * One way to get help on a `cf-error-page`. It draws nothing itself: the page draws it as a list item, with its icon
-             * and its content. The content is text or a link.
-             */
-            "cf-error-page-help-item": LocalJSX.IntrinsicElements["cf-error-page-help-item"] & JSXBase.HTMLAttributes<HTMLCfErrorPageHelpItemElement>;
             /**
              * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
              * error are attributes. The fields are the content between the tags. A native `fieldset` in a shadow root does not
@@ -26968,17 +25251,6 @@ declare module "@stencil/core" {
              */
             "cf-histogram": LocalJSX.IntrinsicElements["cf-histogram"] & JSXBase.HTMLAttributes<HTMLCfHistogramElement>;
             /**
-             * A home page is the front door of a service: it names the service, offers the main task, and links to the tasks, the
-             * news, and the help that people come for. The eyebrow, the service name, and the lead are attributes. The content
-             * between the tags is the main task: a `cf-button` and an optional `cf-link`. The alerts, the service status, the
-             * figures, and the help are named slots. The tasks and the news are array properties. A region with no content is not
-             * drawn. The service name is the `h1` of the page, the sections are `h2`, and the tasks and the news are `h3`, counted
-             * from `heading-level`.
-             * `tasks` is `[{ heading, text, href, icon }]`, and each is one card that is one link. `news` is
-             * `[{ heading, text, date, href }]`.
-             */
-            "cf-home-page": LocalJSX.IntrinsicElements["cf-home-page"] & JSXBase.HTMLAttributes<HTMLCfHomePageElement>;
-            /**
              * A card with a preview of what a link leads to. It opens when a mouse rests on the link or the keyboard focus reaches
              * it, and stays open while the pointer or the focus is on the link or the card. Escape closes it. A touch does not open
              * it: the touch follows the link. Everything in the card is therefore also on the page that the link leads to.
@@ -27105,14 +25377,6 @@ declare module "@stencil/core" {
              * tags goes at the end of the option, normally a status pill.
              */
             "cf-list-and-detail-item": LocalJSX.IntrinsicElements["cf-list-and-detail-item"] & JSXBase.HTMLAttributes<HTMLCfListAndDetailItemElement>;
-            /**
-             * A list page shows a set of records the reader can filter, sort, and page through: a page header with the title and the
-             * count, the actions of the page, a row of filters, a live count line, and the results. The eyebrow, the title, and the
-             * total are attributes. The actions, the filters, and the results are the content of the slots. The page changes the
-             * content of the slots when the reader filters: the results are a `cf-data-table`, and the `empty` slot takes the place of
-             * the results when there is nothing to show. A region with nothing in it is not drawn.
-             */
-            "cf-list-page": LocalJSX.IntrinsicElements["cf-list-page"] & JSXBase.HTMLAttributes<HTMLCfListPageElement>;
             /**
              * Announces short messages to screen readers through two visually hidden live regions. Place one on the page, near the
              * end of the body, or call the `announce` function of `live-region-announcer.helpers` and the first call places it.
@@ -27444,52 +25708,12 @@ declare module "@stencil/core" {
              */
             "cf-search-input": LocalJSX.IntrinsicElements["cf-search-input"] & JSXBase.HTMLAttributes<HTMLCfSearchInputElement>;
             /**
-             * One result of a `cf-search-results-page`. It draws nothing itself: the page draws it as a list item, with its type
-             * as a tag, its title as a link, its path, and its snippet. The page marks the words of its query in the title and the
-             * snippet.
-             */
-            "cf-search-result": LocalJSX.IntrinsicElements["cf-search-result"] & JSXBase.HTMLAttributes<HTMLCfSearchResultElement>;
-            /**
-             * The search results page shows the content that matches a query as a list of titled links with snippets, and lets the
-             * reader narrow the list by type. The eyebrow, the title, the label of the search field, the count line, and the
-             * selected type are attributes. The results are `cf-search-result` tags between the tags. The page owns the text in the
-             * search field and the type filter, and tells the page that holds it what the reader did with events. It marks the
-             * words of `query` in each title and snippet. The `types` property lists the filter options: [{ value, label }]. The
-             * filter is a select below the wide range and a radio group from it. The count is a polite status region. The title is
-             * the `h1` of the page unless `heading-level` says otherwise, and each result title is one level below it.
-             * @fires cf-search - The reader submitted the search field, with the button or with Enter. `detail.query` is the text.
-             * @fires cf-filter - The reader chose a type. `detail.type` is its value.
-             */
-            "cf-search-results-page": LocalJSX.IntrinsicElements["cf-search-results-page"] & JSXBase.HTMLAttributes<HTMLCfSearchResultsPageElement>;
-            /**
              * A section is a heading with any content below it. Sections lie in sections, and they number themselves over the whole page: 1, 1.1, 1.2, 2. A section that
              * is added, moved or removed changes the numbers of the others, of the links to them (`cf-link` with `section-text`) and of the `cf-table-of-contents`.
              * The heading is a real heading element, one level below the heading of the section around it. A section without an `id` takes one from its heading.
              * Each style of `numbering` counts by itself, so sections with letters after sections with numbers start at A: the appendices of a report.
              */
             "cf-section": LocalJSX.IntrinsicElements["cf-section"] & JSXBase.HTMLAttributes<HTMLCfSectionElement>;
-            /**
-             * One page of the section, as a card of a `cf-section-landing-page`. It draws nothing itself: the page draws it. The
-             * `heading` is the title of the linked page, the `href` is its address, the `description` is one sentence about it,
-             * and the `meta` is the line at the bottom, such as the number of pages inside.
-             */
-            "cf-section-landing-card": LocalJSX.IntrinsicElements["cf-section-landing-card"] & JSXBase.HTMLAttributes<HTMLCfSectionLandingCardElement>;
-            /**
-             * A set of cards under one heading, inside a `cf-section-landing-page`. The cards are `cf-section-landing-card` tags
-             * between the tags. It draws nothing itself: the page draws the group.
-             */
-            "cf-section-landing-group": LocalJSX.IntrinsicElements["cf-section-landing-group"] & JSXBase.HTMLAttributes<HTMLCfSectionLandingGroupElement>;
-            /**
-             * A section landing page introduces one section of a service and links to each of its pages from a grid of cards. The
-             * eyebrow, the section name, and the intro are attributes. The pages are `cf-section-landing-card` tags between the
-             * tags. For a section of 7 to 12 pages, put the cards inside `cf-section-landing-group` tags, one for each set. The
-             * cards and the groups can also be set with the `cards` property, `[{ heading, href, meta, description }]`, or the
-             * `groups` property, `[{ heading, cards }]`. The breadcrumb and the closing sentence are named slots. The `label`
-             * names the list of cards of a flat page for assistive technology. A region with no content is not drawn. The section name is the `h1` of the page, counted from `heading-level`. A group heading is the
-             * next level. A card title is the level after the group heading in a grouped page, and the next level after the page
-             * heading in a flat page.
-             */
-            "cf-section-landing-page": LocalJSX.IntrinsicElements["cf-section-landing-page"] & JSXBase.HTMLAttributes<HTMLCfSectionLandingPageElement>;
             /**
              * A control that picks one value from a list of options, with its label, hint, and error message. It shows the chosen
              * option and a chevron, and a press anywhere on it opens the list. The list opens under the control, as wide as the control,
@@ -27517,18 +25741,6 @@ declare module "@stencil/core" {
              * @fires cf-toggle - When a group or the narrow list opens or closes. The detail holds `open` and, for a group, `label`.
              */
             "cf-side-navigation": LocalJSX.IntrinsicElements["cf-side-navigation"] & JSXBase.HTMLAttributes<HTMLCfSideNavigationElement>;
-            /**
-             * The sign-in page sends the user to the identity provider. It is a whole page: the card with the sign-in button sits
-             * in the center of the brand canvas. The title, the label of the button, and the state of the button are attributes.
-             * The intro is the content between the tags. A note about shared computers goes in the `note` slot, and a callout that
-             * gives the reason the user is here (a session that ended, a failed sign-in) goes in the `notice` slot. The links below
-             * the button are the `help` property: [{ label, href }]. The page does not draw the frame itself. Put a banner, the app
-             * header, and the app footer in the `banner`, `header`, and `footer` slots. The title is the `h1` of the
-             * page unless `heading-level` says otherwise.
-             * @fires cf-sign-in - The user selected the sign-in button. The page that holds this tag sets `redirecting` while the
-             * browser goes to the identity provider.
-             */
-            "cf-sign-in-page": LocalJSX.IntrinsicElements["cf-sign-in-page"] & JSXBase.HTMLAttributes<HTMLCfSignInPageElement>;
             /**
              * A signature block is the place where one or more people sign. Put a `cf-signature-block-signer` in it for each person. The people sign by hand on paper,
              * with their typed name, or by an approval online. The block keeps the closing, the signatures and the names together on one printed page.

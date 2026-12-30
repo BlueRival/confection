@@ -35,7 +35,7 @@ const wordOf = (onTime) => (onTime >= 95 ? 'On target' : onTime >= 92 ? 'Below t
 
 const details = ({ state, parcels, onTime, late }) =>
   el(
-    'cf-detail-panel',
+    'cf-card',
     { heading: state, headingLevel: 2 },
     facts([
       ['Parcels today', count(parcels)],

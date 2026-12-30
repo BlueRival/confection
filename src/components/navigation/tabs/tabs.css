@@ -177,11 +177,6 @@
     padding-block: var(--cf-space-300);
   }
 
-  /* Bordered panels of a record stack with the same space as on a page without tabs. */
-  .cf-tabs__panel ::slotted(cf-detail-panel:not(:first-child)) {
-    margin-block-start: var(--cf-space-300);
-  }
-
   /* Contained: the tab bar sits on a card header and the selected tab joins the card body below it. */
   .cf-tabs--contained .cf-tabs__header {
     padding: var(--cf-space-100) var(--cf-space-100) 0;

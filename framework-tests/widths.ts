@@ -20,7 +20,6 @@ const HAD_A_FAULT: Readonly<Record<string, string>> = {
   'dropdown-menu': 'a menu open at load ran off the start side of the window at every width',
   'date-picker': 'the open calendar ran off the window at 320',
   'date-range-picker': 'the open calendar ran off the window at 320',
-  'detail-page': 'the cards of the sections touched at every width',
   echart: 'the chart kept its old width when the window became narrower',
   'hover-card': 'a card with a stack in it was a few pixels wide and its text ran off it at every width',
   'keyboard-key': 'the keys of two lines touched at every width in a wide font',

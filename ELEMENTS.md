@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (255)
+## Components and layouts (244)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -263,21 +263,10 @@ each spec file.
 | overlays/onboarding-tour                     | [elements/components/overlays/onboarding-tour.md](elements/components/overlays/onboarding-tour.md)                                         |
 | overlays/popover                             | [elements/components/overlays/popover.md](elements/components/overlays/popover.md)                                                         |
 | overlays/tooltip                             | [elements/components/overlays/tooltip.md](elements/components/overlays/tooltip.md)                                                         |
-| page/activity-item                           | [elements/components/page/activity-item.md](elements/components/page/activity-item.md)                                                     |
-| page/chart-page                              | [elements/components/page/chart-page.md](elements/components/page/chart-page.md)                                                           |
-| page/create-resource-flow                    | [elements/components/page/create-resource-flow.md](elements/components/page/create-resource-flow.md)                                       |
-| page/detail-page                             | [elements/components/page/detail-page.md](elements/components/page/detail-page.md)                                                         |
-| page/detail-panel                            | [elements/components/page/detail-panel.md](elements/components/page/detail-panel.md)                                                       |
-| page/error-page                              | [elements/components/page/error-page.md](elements/components/page/error-page.md)                                                           |
 | page/form-page                               | [elements/components/page/form-page.md](elements/components/page/form-page.md)                                                             |
-| page/home-page                               | [elements/components/page/home-page.md](elements/components/page/home-page.md)                                                             |
-| page/list-page                               | [elements/components/page/list-page.md](elements/components/page/list-page.md)                                                             |
 | page/multi-step-form                         | [elements/components/page/multi-step-form.md](elements/components/page/multi-step-form.md)                                                 |
 | page/page-footer-block                       | [elements/components/page/page-footer-block.md](elements/components/page/page-footer-block.md)                                             |
 | page/page-header-block                       | [elements/components/page/page-header-block.md](elements/components/page/page-header-block.md)                                             |
-| page/search-results-page                     | [elements/components/page/search-results-page.md](elements/components/page/search-results-page.md)                                         |
-| page/section-landing-page                    | [elements/components/page/section-landing-page.md](elements/components/page/section-landing-page.md)                                       |
-| page/sign-in-page                            | [elements/components/page/sign-in-page.md](elements/components/page/sign-in-page.md)                                                       |
 | screen/app-shell                             | [elements/components/screen/app-shell.md](elements/components/screen/app-shell.md)                                                         |
 | screen/list-and-detail                       | [elements/components/screen/list-and-detail.md](elements/components/screen/list-and-detail.md)                                             |
 | screen/page-header                           | [elements/components/screen/page-header.md](elements/components/screen/page-header.md)                                                     |

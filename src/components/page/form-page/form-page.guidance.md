@@ -6,7 +6,6 @@
 
 ## When not to use
 
-- A sign-in page: use `sign-in-page`.
 - A page that shows the result of a submission: use a `page-title` and a strong `callout`.
 - A page where the user compares or filters many records: use a table page.
 - A settings page with several independent groups: use tabs, each tab holding a form page region.
@@ -35,4 +34,3 @@
 - `multi-step-form`: the component this layout holds.
 - `breadcrumb`, `button`, `form`, `form-field`, `app-header`, `app-footer`: the parts.
 - `callout`: the result on the page after submit.
-- `sign-in-page`: the layout for sign-in.

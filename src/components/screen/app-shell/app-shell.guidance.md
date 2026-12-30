@@ -33,4 +33,3 @@
 
 - `app-header`, `primary-navigation`, `side-navigation`, `app-footer`: the regions.
 - `list-and-detail`, `split-panel-screen`: screens that fill the main region.
-- `home-page`, `section-landing-page`, `list-page`, `detail-page`, `search-results-page`: pages that fill the main region.
