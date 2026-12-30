@@ -39,7 +39,6 @@ const exact = (mode: string, name: string, hex: string): readonly [string, Pair]
 
 const SETTINGS: ReadonlyMap<string, Pair> = new Map<string, Pair>([
   ['prefix', [{}, { prefix: 'acme' }]],
-  ['name', [{}, { name: 'Example' }]],
   ['theme.default', [{}, { theme: { default: 'dark' } }]],
   ['color.seeds.from', [{}, { color: { seeds: { from: 'logo', logo: 'logo.svg' } } }]],
   ['color.seeds.logo', [{ color: { seeds: { from: 'logo', logo: 'other.svg' } } }, { color: { seeds: { from: 'logo', logo: 'logo.svg' } } }]],
@@ -94,7 +93,6 @@ const SETTINGS: ReadonlyMap<string, Pair> = new Map<string, Pair>([
   ['shape.corners', [{}, { shape: { corners: 12 } }]],
   ['shape.lines', [{}, { shape: { lines: 'strong' } }]],
   ['shape.elevation', [{}, { shape: { elevation: 'flat' } }]],
-  ['terms.serviceName', top('terms', { serviceName: 'Tools' })],
   ['formats.preset', top('formats', { preset: 'uk' })],
   ['formats.date', top('formats', { date: 'D MMM YYYY' })],
   ['formats.time', top('formats', { time: '24h' })],
@@ -106,7 +104,7 @@ const SETTINGS: ReadonlyMap<string, Pair> = new Map<string, Pair>([
   ['formats.units', top('formats', { units: 'metric' })],
 ]);
 // What a theme does not show: build-library.test.ts builds a library with each of these. The last two allow one value.
-const ELSEWHERE = ['terms.tenant', 'sourceMaps', 'minify', 'obfuscate', 'schema', 'type.plain.category'];
+const ELSEWHERE = ['name', 'terms.tenant', 'sourceMaps', 'minify', 'obfuscate', 'schema', 'type.plain.category'];
 // These have an effect in one form of the color section alone, and the pair here is of that form.
 const IN_ONE_FORM = ['color.neutral.hue'];
 

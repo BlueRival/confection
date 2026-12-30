@@ -7,7 +7,7 @@
 ## When not to use
 
 - The answer is a value, not a query: use `text-input`.
-- The site search needs suggestions and results in a panel: use `global-search`.
+- The site search needs suggestions while a person types: use `combobox` with `allow-custom` and `auto-highlight="false"`, as the example "Site search" shows.
 - The user chooses from a known list by typing: use `combobox`.
 
 ## Content rules
@@ -32,6 +32,6 @@
 
 - `text-input`: the field that this item is based on.
 - `form-field`: the label, hint, and error structure.
-- `global-search`: site-wide search with results.
+- `combobox`: a field with suggestions, also for a site-wide search.
 - `combobox`: typing to choose from a list.
 - `filter-bar`: places a search input with other filters.

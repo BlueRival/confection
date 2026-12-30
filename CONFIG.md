@@ -153,10 +153,9 @@ it.
 
 ## Words
 
-| Setting             | Values           | Default  | What it does                                                                                   |
-| ------------------- | ---------------- | -------- | ---------------------------------------------------------------------------------------------- |
-| `terms.tenant`      | lower case words | account  | Whom a service is run for. It is part of names: `department` gives `{{department}}` in emails. |
-| `terms.serviceName` | text             | Services | What the brand calls its services.                                                             |
+| Setting        | Values           | Default | What it does                                                                                   |
+| -------------- | ---------------- | ------- | ---------------------------------------------------------------------------------------------- |
+| `terms.tenant` | lower case words | account | Whom a service is run for. It is part of names: `department` gives `{{department}}` in emails. |
 
 ## Formats
 

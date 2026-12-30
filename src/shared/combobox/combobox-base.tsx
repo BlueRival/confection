@@ -6,8 +6,8 @@ import type { VNode } from '@stencil/core';
 import { CfTextControl } from '../text-control';
 import { Icon } from '../icon/icon';
 import { liveValue } from '../live';
-import { followAnchor, pageRoomOf, placeOnPage } from '../page-popup';
-import { flatten, gather } from './combobox.helpers';
+import { followAnchor, isDrawn, pageRoomOf, placeOnPage } from '../page-popup';
+import { flatten, gather, matches } from './combobox.helpers';
 import type { ActiveStart, ComboEntry, ComboFilter, ComboOption } from './combobox.types';
 import { textOf } from '../language/language';
 import type { NativeControl } from '../field';
@@ -61,6 +61,7 @@ export abstract class CfComboboxBase extends CfTextControl {
   private timer = 0;
 
   private stopPresses?: () => void;
+  private anchorDrawn = false;
   private stopFollowing?: () => void;
 
   private readonly outsidePointer = (path: PressPath): void => {
@@ -102,6 +103,10 @@ export abstract class CfComboboxBase extends CfTextControl {
   protected isSelected(option: ComboOption): boolean {
     return this.hasValue && option.value === this.value;
   }
+  // Overridden by the combobox: whether the first match is active while a person types, so that Enter chooses it.
+  protected get firstIsReady(): boolean {
+    return true;
+  }
   // Overridden by the combobox: an option that is the typed text itself and not one of the options.
   protected isCustom(_option: ComboOption): boolean {
     return false;
@@ -131,9 +136,9 @@ export abstract class CfComboboxBase extends CfTextControl {
   // The options in the list now, in the order they show.
   protected get listed(): ComboOption[] {
     let list = this.filter ? flatten(this._results) : flatten(this.options);
-    const query = this._query.trim().toLowerCase();
+    const query = this._query.trim();
     if (!this.filter && query) {
-      list = list.filter((o) => `${o.label} ${o.hint ?? ''}`.toLowerCase().includes(query));
+      list = list.filter((o) => matches(o, query));
     }
     return gather(list);
   }
@@ -190,10 +195,23 @@ export abstract class CfComboboxBase extends CfTextControl {
     this.stopFollowing?.();
     if (this.open && anchor) {
       this.popup?.showPopover?.();
-      this.stopFollowing = followAnchor(anchor, this.placeList);
+      this.anchorDrawn = isDrawn(anchor);
+      this.stopFollowing = followAnchor(anchor, () => this.followed(anchor));
     } else {
       this.popup?.hidePopover?.();
     }
+  }
+
+  // The field moved. A field that was not drawn and now is, sits in a dialog that just opened: the dialog lies above everything that was open before
+  // it, so the list is shown again, which puts it above the dialog.
+  private followed(anchor: Element): void {
+    const drawn = isDrawn(anchor);
+    if (drawn && !this.anchorDrawn) {
+      this.popup?.hidePopover?.();
+      this.popup?.showPopover?.();
+    }
+    this.anchorDrawn = drawn;
+    this.placeList();
   }
 
   // Puts the open list under the field, or above it where there is no room below.
@@ -263,7 +281,7 @@ export abstract class CfComboboxBase extends CfTextControl {
   // Runs after the list changed: highlights the first match while the user types, and announces the count.
   protected listUpdated(): void {
     if (this.editing) {
-      this._active = this.firstEnabled();
+      this._active = this.firstIsReady ? this.firstEnabled() : -1;
     }
     if (this.open && this.editing) {
       const count = this.listed.length;
@@ -342,7 +360,8 @@ export abstract class CfComboboxBase extends CfTextControl {
     this.editing = false;
     this._query = '';
     this.setValue(option.value);
-    this._text = option.label;
+    // The page may have set another value in answer to the choice: a command palette empties the field.
+    this._text = this.value === option.value ? option.label : this.textFor(this.value);
     this.close();
   }
 
@@ -421,11 +440,12 @@ export abstract class CfComboboxBase extends CfTextControl {
       if (option) {
         this.choose(option);
       }
-    } else if (!event.isComposing && this.form) {
+    } else if (!event.isComposing) {
+      // No option is active: Enter keeps what the text names, as leaving the field does, and sends the form of the field.
       event.preventDefault();
-      this.commit();
+      this.dismiss();
       this.internals.setFormValue(this.formValue);
-      this.form.requestSubmit();
+      this.form?.requestSubmit();
     }
   }
 
@@ -510,6 +530,7 @@ export abstract class CfComboboxBase extends CfTextControl {
             {mark}
           </span>
         ) : null}
+        {option.icon ? <Icon name={option.icon} class="cf-combobox__option-icon" /> : null}
         <span class="cf-combobox__option-text">
           <span class="cf-combobox__option-label">{option.label}</span>
           {option.hint ? <span class="cf-combobox__option-hint">{option.hint}</span> : null}

@@ -1,5 +1,5 @@
 // The config keys for the words and sample values that components show by default. Every key may be left out.
-import { pattern, text } from './kinds.ts';
+import { pattern } from './kinds.ts';
 import { section } from './structure.ts';
 
 const word = () => pattern(/^[a-z]+( [a-z]+)*$/, 'lower case words with one space between them, such as service account');
@@ -12,8 +12,11 @@ export const terms = section(
   {
     // Whom a service is run for: an account, a department, a customer.
     tenant: word().default('account'),
-    // What the brand calls its services, as in "Search Example Services".
-    serviceName: text().default('Services'),
   },
-  { removed: { identifier: 'set label on the site identifier' } },
+  {
+    removed: {
+      identifier: 'it named the site in a footer, which is the example "Footer" now, so remove it',
+      serviceName: 'it stood in the field of the global search, which is the example "Site search" now, so remove it',
+    },
+  },
 );

@@ -12,15 +12,10 @@ const engineDataSchema = z.object({
   fam: z.object({ info: z.object({ name: z.string() }) }),
 });
 
-function brandValues(config: Config): LibraryValues['brand'] {
-  return { name: config.name ?? '', serviceName: config.terms.serviceName };
-}
-
 /** The values of the library for a config. `data` is the data that generateTokens gives back. */
 export function buildValues(config: Config, data: JsonValue): LibraryValues {
   const engine = engineDataSchema.parse(data);
   return libraryValuesSchema.parse({
-    brand: brandValues(config),
     theme: { default: config.theme.default },
     band: { count: engine.band.count },
     scales: { info: engine.fam.info.name },
@@ -34,7 +29,6 @@ export function valuesModule(values: LibraryValues): string {
   return [
     '// The values of the config that components read. Written by the builder; do not edit.',
     'export interface LibraryValues {',
-    '  readonly brand: { readonly name: string; readonly serviceName: string };',
     "  readonly theme: { readonly default: 'light' | 'dark' };",
     '  readonly band: { readonly count: number };',
     '  readonly scales: { readonly info: string };',

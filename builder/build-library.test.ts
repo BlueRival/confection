@@ -200,6 +200,11 @@ describe('the items that the step before the build hands on', () => {
     expect(idsOf('lean')).toEqual(idsOf('source'));
   });
 
+  it('carry the name of the config, which the documentation of the library shows', () => {
+    expect(itemsOf('public').name).toBe('Example County');
+    expect(itemsOf('lean').name).toBe('Lean Example');
+  });
+
   it('carry the prefix of the config in their classes and their samples', () => {
     expect(itemsOf('lean').prefix).toBe('lnx');
     expect(itemOf('lean', 'heading')?.classes.blocks).toEqual(['lnx-heading']);

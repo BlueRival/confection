@@ -3,7 +3,6 @@ import { expect, test } from 'vitest';
 import { valuesModule } from './build-values.ts';
 
 const VALUES = {
-  brand: { name: 'Example', serviceName: '' },
   band: { count: 3 },
   theme: { default: 'light' as const },
   scales: { info: 'teal' },

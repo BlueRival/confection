@@ -17,7 +17,7 @@ describe('a config with nothing in it', () => {
     const config = parseConfig({});
     expect(config.prefix).toBe('cf');
     expect(config.theme.default).toBe('light');
-    expect(config.terms).toEqual({ tenant: 'account', serviceName: 'Services' });
+    expect(config.terms).toEqual({ tenant: 'account' });
     expect(config.formats.fiscalYearStart).toBe('January');
   });
 });
@@ -42,6 +42,11 @@ describe('a wrong config', () => {
     ['text in place of a section', { terms: 'x' }, 'terms: expected a map, got text'],
     ['text in place of true or false', { sourceMaps: 'yes' }, 'sourceMaps: expected true or false, got text'],
     ['a map in place of true or false', { minify: {} }, 'minify: expected true or false, got a map'],
+    [
+      'the name of the services, which the removed global search showed',
+      { terms: { serviceName: 'Tools' } },
+      'the key "serviceName" is not supported; it stood in the field of the global search, which is the example "Site search" now, so remove it',
+    ],
     [
       'the words of the brand, which the removed headers and footers showed',
       { brand: { officialSite: true } },

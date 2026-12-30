@@ -134,7 +134,6 @@
  },
  "formats": { "fiscalYearStart": "October" },
  "terms": {
-  "tenant": "department",
-  "serviceName": "Services"
+  "tenant": "department"
  }
 }

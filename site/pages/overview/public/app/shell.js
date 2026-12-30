@@ -70,23 +70,44 @@ const header = (brand, openPalette) =>
     ),
   );
 
-const palette = (commands) =>
-  el('cf-command-palette', {
-    hotkey: 'k',
-    label: 'Search the app',
-    placeholder: 'Search screens and actions',
-    commands: [
-      ...MENU.map(({ id, label, icon }) => ({ label, icon, group: 'Go to', value: id })),
-      ...commands.map(({ label, icon, value }) => ({ label, icon, group: 'Actions', value })),
+// Goes to the screen of a choice of the palette, and runs its action when it has one.
+const run = (commands, value) => {
+  const action = commands.find((command) => command.value === value);
+  location.hash = action ? action.screen : value;
+  action?.run();
+};
+
+// The command palette: a combobox in a dialog. The dialog opens from the button of the header, and Ctrl or Command with K opens and closes it.
+const palette = (commands) => {
+  const field = el('cf-combobox', {
+    label: 'Search screens and actions',
+    placeholder: 'Type a screen or an action',
+    options: [
+      { group: 'Go to', options: MENU.map(({ id, label, icon }) => ({ label, icon, value: id })) },
+      { group: 'Actions', options: commands.map(({ label, icon, value }) => ({ label, icon, value })) },
     ],
-    on: {
-      'cf-select': ({ detail }) => {
-        const action = commands.find(({ value }) => value === detail.value);
-        location.hash = action ? action.screen : detail.value;
-        action?.run();
-      },
-    },
   });
+  const dialog = el('cf-modal-dialog', { heading: 'Search the app' }, field);
+  field.addEventListener('change', () => {
+    const { value } = field;
+    if (value) {
+      field.value = '';
+      dialog.open = false;
+      run(commands, value);
+    }
+  });
+  dialog.addEventListener('cf-open', () => {
+    field.focus();
+    field.open = true;
+  });
+  document.addEventListener('keydown', (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      dialog.open = !dialog.open;
+    }
+  });
+  return dialog;
+};
 
 /** Puts the frame on the page and returns the function that shows a screen in it. */
 export function frame(brand, commands) {

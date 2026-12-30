@@ -11,16 +11,16 @@ const GROUPED: SampleValue = [
   {
     group: 'Customer facing',
     options: [
-      { value: 'storefront', label: 'Storefront team' },
-      { value: 'support', label: 'Support team' },
+      { value: 'storefront', label: 'Storefront team', icon: 'cart' },
+      { value: 'support', label: 'Support team', icon: 'help' },
     ],
   },
   {
     group: 'Internal',
     options: [
-      { value: 'records', label: 'Records team' },
-      { value: 'billing', label: 'Billing team' },
-      { value: 'research', label: 'Research team' },
+      { value: 'records', label: 'Records team', icon: 'folder' },
+      { value: 'billing', label: 'Billing team', icon: 'receipt' },
+      { value: 'research', label: 'Research team', icon: 'search' },
     ],
   },
 ];

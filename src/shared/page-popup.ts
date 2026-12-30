@@ -67,6 +67,12 @@ const placeOf = (anchor: Element): string => {
  * browser has no event for a move: an anchor moves when a part of the page scrolls, when what is above it grows, and while a dialog around it opens with
  * a motion. One measure in a frame costs little, and the watch runs only while a surface is open. Returns the function that stops it.
  */
+/** Whether the element is drawn: one inside a closed dialog, or inside any part that is not shown, has no size. */
+export const isDrawn = (element: Element): boolean => {
+  const box = element.getBoundingClientRect();
+  return box.width > 0 && box.height > 0;
+};
+
 export function followAnchor(anchor: Element, place: () => void): () => void {
   let last = placeOf(anchor);
   let frame = 0;

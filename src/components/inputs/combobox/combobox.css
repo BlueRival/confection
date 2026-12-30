@@ -155,6 +155,13 @@
     cursor: pointer;
   }
 
+  .cf-combobox__option-icon {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    color: var(--cf-color-text-secondary);
+  }
+
   .cf-combobox__option-text {
     display: flex;
     flex-direction: column;

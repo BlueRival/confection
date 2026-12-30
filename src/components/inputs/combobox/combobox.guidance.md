@@ -4,6 +4,8 @@
 - The list is long, or lives on a server and loads as the user types.
 - Options have a name that users recognize better by typing than by scrolling.
 - Most answers are on a known list and a new one is also fine, such as a job title or a city: set `allow-custom`.
+- The search of a whole site suggests pages while a person types: set `allow-custom` and `auto-highlight="false"` in a search form, so Enter sends the typed text. The example "Site search" shows it.
+- A person finds a command by a few letters: put the combobox in a `modal-dialog`. The example "Command palette" shows it.
 
 ## When not to use
 
@@ -11,7 +13,7 @@
 - The answer can be several options: use `multiselect`.
 - The answer is free text with no list to suggest from: use `text-input`.
 - The answer is a time of day: use `time-picker`.
-- The field searches content and not an answer: use `global-search`.
+- The field only narrows a list or a table on the page, with no suggestions: use `search-input`.
 
 ## Content rules
 

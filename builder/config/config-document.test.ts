@@ -43,7 +43,6 @@ it('names the default that the schema gives a setting', () => {
     'color.blend': color.blend,
     'color.seeds.keys[].hex': color.seeds?.keys?.[0]?.hex,
     'terms.tenant': terms.tenant,
-    'terms.serviceName': terms.serviceName,
     'formats.fiscalYearStart': formats.fiscalYearStart,
   };
   expect(Object.keys(defaults).map(written)).toEqual(Object.values(defaults).map(String));

@@ -373,6 +373,60 @@ describe('a combobox that takes values of its user', () => {
     expect([host.value, input.value, host.open, changes.length, internalsOf(host).value]).toEqual(['cit', 'cit', false, 1, 'cit']);
   });
 
+  it('finds an option by every typed word, in any order, also by its hint and by words that are not shown', async () => {
+    const { host, input } = await fruit({
+      options: [
+        { value: 'new', label: 'New shipment', keywords: 'add parcel' },
+        { value: 'list', label: 'Shipments', hint: 'Every delivery' },
+        { value: 'theme', label: 'Dark theme' },
+      ],
+    });
+    const found = async (text: string): Promise<(string | null)[]> => {
+      await enter(input, text);
+      return textsOf(host, '.cf-combobox__option-label');
+    };
+    expect(await found('shipment new')).toEqual(['New shipment']);
+    expect(await found('parcel')).toEqual(['New shipment']);
+    expect(await found('deliv ship')).toEqual(['Shipments']);
+    expect(await found('ship')).toEqual(['New shipment', 'Shipments']);
+    expect(await found('ship zebra')).toEqual([]);
+  });
+
+  it('draws the icon of an option before its label, and none for an option without one', async () => {
+    const { host } = await fruit({
+      open: true,
+      options: [
+        { value: 'projects', label: 'Projects', icon: 'folder' },
+        { value: 'other', label: 'Other' },
+      ],
+    });
+    const options = allInside(host, '[role="option"]');
+    expect(options.map((option) => option.firstElementChild?.matches('svg.cf-combobox__option-icon'))).toEqual([true, false]);
+  });
+
+  it('leaves every option inactive while a person types when auto-highlight is off, so that Enter keeps the typed text', async () => {
+    const { host, input, active } = await fruit({ allowCustom: true, autoHighlight: false });
+    await enter(input, 'ch');
+    expect([host.open, active()]).toEqual([true, undefined]);
+    await press(input, 'Enter');
+    expect([host.open, host.value]).toEqual([false, 'ch']);
+    await enter(input, 'ci');
+    await press(input, 'ArrowDown');
+    expect(active()).toBe('Citron');
+    await press(input, 'Enter');
+    expect(host.value).toBe('citron');
+  });
+
+  it('is empty again when the page empties it in answer to a choice, as a command palette does', async () => {
+    const { host, input } = await fruit({});
+    host.addEventListener('change', () => {
+      host.value = '';
+    });
+    await enter(input, 'ch');
+    await press(input, 'Enter');
+    expect([host.value, input.value]).toEqual(['', '']);
+  });
+
   it('takes the typed text when focus leaves, and still chooses the option that the text names by its label or its value', async () => {
     const { host, input } = await fruit({ allowCustom: true });
     const left = async (text: string): Promise<string[]> => {
@@ -420,7 +474,18 @@ it('rests a floating label in the box only while the field is empty', async () =
 
 checkContract(import.meta.dirname, samples, {
   parts: ['message'],
-  settings: ['allowCustom', 'customText', 'debounce', 'filterErrorText', 'loadingText', 'name', 'noResultsText', 'optional', 'valueLabel'],
+  settings: [
+    'allowCustom',
+    'autoHighlight',
+    'customText',
+    'debounce',
+    'filterErrorText',
+    'loadingText',
+    'name',
+    'noResultsText',
+    'optional',
+    'valueLabel',
+  ],
   classes: [
     'cf-combobox--above',
     'cf-combobox__checkbox',

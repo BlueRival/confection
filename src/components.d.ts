@@ -31,7 +31,6 @@ import { ChooserColumn } from "./components/data-display/column-chooser/column-c
 import { DropdownMenuItem, MenuChoice } from "./shared/dropdown-menu/dropdown-menu.types";
 import { BarLineSeries } from "./shared/combo-chart/combo-chart.types";
 import { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
-import { PaletteCommand } from "./components/navigation/command-palette/command-palette.types";
 import { NamedSide } from "./components/diagram/connector/connector.helpers";
 import { DataColumn, DataRow, RowFilter, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
 import { DateRangePreset } from "./components/inputs/date-range-picker/date-range-picker.presets";
@@ -44,7 +43,6 @@ import { Answers, FormRules } from "./shared/form-rules/form-rules.types";
 import { FunnelPointFocus } from "./components/data-visualization/funnel-chart/funnel-chart.types";
 import { GanttPeriod, GanttPhase, GanttPointFocus, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
 import { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
-import { SearchSuggestion } from "./components/navigation/global-search/global-search.types";
 import { HeatLine } from "./components/data-visualization/heatmap/heatmap.types";
 import { InfoScale } from "./generated/values";
 import { GalleryPicture } from "./components/media/image-gallery/image-gallery.types";
@@ -107,7 +105,6 @@ export { ChooserColumn } from "./components/data-display/column-chooser/column-c
 export { DropdownMenuItem, MenuChoice } from "./shared/dropdown-menu/dropdown-menu.types";
 export { BarLineSeries } from "./shared/combo-chart/combo-chart.types";
 export { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
-export { PaletteCommand } from "./components/navigation/command-palette/command-palette.types";
 export { NamedSide } from "./components/diagram/connector/connector.helpers";
 export { DataColumn, DataRow, RowFilter, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
 export { DateRangePreset } from "./components/inputs/date-range-picker/date-range-picker.presets";
@@ -120,7 +117,6 @@ export { Answers, FormRules } from "./shared/form-rules/form-rules.types";
 export { FunnelPointFocus } from "./components/data-visualization/funnel-chart/funnel-chart.types";
 export { GanttPeriod, GanttPhase, GanttPointFocus, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
 export { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
-export { SearchSuggestion } from "./components/navigation/global-search/global-search.types";
 export { HeatLine } from "./components/data-visualization/heatmap/heatmap.types";
 export { InfoScale } from "./generated/values";
 export { GalleryPicture } from "./components/media/image-gallery/image-gallery.types";
@@ -2031,13 +2027,16 @@ export namespace Components {
      * An editable combobox with a list of suggestions. The user types, the list narrows to the matching options, and the
      * user chooses one. The control submits the value of the chosen option. Follows the Editable Combobox With List
      * Autocomplete pattern of the WAI-ARIA Authoring Practices.
-     * `options` is a list of `{ value, label, hint, group, disabled }`. `filter` is an optional function that takes the
+     * `options` is a list of `{ value, label, hint, group, disabled, icon, keywords }`: `icon` stands before the label, and `keywords` are words that
+     * find the option and are not shown. `filter` is an optional function that takes the
      * typed text and returns the options, or a Promise of them, for a list that lives on a server. While the Promise is
      * pending the list shows a loading message. When the function throws or the Promise rejects, the popup shows
      * `filter-error-text` and no list, the status region announces it, the element fires `cf-filter-error`, and the error is
      * written to the console. The next key tries again. A value that is not in `options` shows `value-label` until the user chooses another.
      * With `allow-custom` the user may also keep the typed text as the value. The list then ends with a choice that takes the text as it
      * stands, and leaving the field takes it too. Text that names an option always chooses that option.
+     * With `auto-highlight="false"` no option is active while a person types. Together with `allow-custom` this makes a search field with
+     * suggestions: Enter sends the typed text, and an arrow key goes into the suggestions.
      * @fires input - When the chosen option changes.
      * @fires change - When the user chooses an option, or clears the field.
      * @fires cf-filter-error - When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
@@ -2048,6 +2047,11 @@ export namespace Components {
           * @default false
          */
         "allowCustom": boolean;
+        /**
+          * Whether the first match is active while a person types, so that Enter chooses it. Off, no option is active until an arrow key, and Enter keeps the typed text: for a search field with suggestions.
+          * @default true
+         */
+        "autoHighlight": boolean;
         /**
           * Shows a button that clears the field while it holds a value or text.
           * @default false
@@ -2153,50 +2157,6 @@ export namespace Components {
           * @default ''
          */
         "valueLabel": string;
-    }
-    /**
-     * A window that finds a command or a page by a few typed letters and runs it, without leaving the keyboard. Follows the Combobox pattern of the WAI-ARIA
-     * Authoring Practices.
-     * Each command is `{ label, value, group, icon, description, keywords, href }`.
-     * @fires cf-select - The user chose a command. Cancelable. `detail.value` is its `value`, or its `label` when it has no value. Unless canceled, the page goes to its `href`.
-     * @fires cf-close - The palette has closed. `detail.reason` is `select`, `escape`, `close-button`, `backdrop`, `hotkey`, or `method`.
-     */
-    interface CfCommandPalette {
-        /**
-          * Closes the palette.
-         */
-        "close": () => Promise<void>;
-        /**
-          * The commands to find, as a list.
-          * @default []
-         */
-        "commands": PaletteCommand[];
-        /**
-          * A letter that opens and closes the palette together with Ctrl, or Command on a Mac: `k`. Empty means the page opens it.
-          * @default ''
-         */
-        "hotkey": string;
-        /**
-          * The accessible name of the window and of its field. Without it, the text `commands` of the language of the page: "Commands" in English.
-         */
-        "label"?: string;
-        /**
-          * The text shown when no command matches. Without it, the text `noCommands` of the language of the page: "No commands found. Try another word." in English.
-         */
-        "noResultsText"?: string;
-        /**
-          * Whether the palette is open.
-          * @default false
-         */
-        "open": boolean;
-        /**
-          * Example text shown while the field is empty. Without it, the text `searchCommands` of the language of the page: "Search commands" in English.
-         */
-        "placeholder"?: string;
-        /**
-          * Opens the palette.
-         */
-        "show": () => Promise<void>;
     }
     /**
      * A confidence indicator shows how much to trust an estimate, as 3 segments and a word. The `level` attribute is
@@ -4085,69 +4045,6 @@ export namespace Components {
           * @default 0
          */
         "value": number;
-    }
-    /**
-     * The search field of the app header. It suggests results grouped by type and sends the full query to a results page.
-     * It follows the Combobox with Listbox Popup pattern of the WAI-ARIA Authoring Practices.
-     * `suggestions` is an array of `{ label, type, href, description }`.
-     * @fires cf-search-input - The query changed. `detail.query` is the text.
-     * @fires cf-search-select - The user chose a suggestion. Cancelable. `detail` is `{ label, type, href }`. Unless canceled, the page goes to `href`.
-     * @fires cf-search - The user sent the query. Cancelable. `detail.query` is the text. Unless canceled, the page goes to `action` with the query.
-     */
-    interface CfGlobalSearch {
-        /**
-          * The address of the results page. The search is sent to it.
-          * @default ''
-         */
-        "action": string;
-        /**
-          * Turns the field off.
-          * @default false
-         */
-        "disabled": boolean;
-        /**
-          * Narrows the suggestions by the typed text. Off means the application sets the suggestions.
-          * @default true
-         */
-        "filter": boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-         */
-        "label"?: string;
-        /**
-          * How many characters must be typed before suggestions show.
-          * @default 2
-         */
-        "minChars": number;
-        /**
-          * The name the value is sent under with a form.
-          * @default 'q'
-         */
-        "name": string;
-        /**
-          * Whether the list of suggestions is open.
-          * @default false
-         */
-        "open": boolean;
-        /**
-          * Example text shown while the field is empty. Without it, the text `searchPlaceholder` of the language of the page: "Projects, budgets" in English.
-         */
-        "placeholder"?: string;
-        /**
-          * Shows the label above the field.
-          * @default false
-         */
-        "showLabel": boolean;
-        /**
-          * Suggestions to show, as a list.
-          * @default []
-         */
-        "suggestions": SearchSuggestion[];
-        /**
-          * The text typed in the field.
-          * @default ''
-         */
-        "value": string;
     }
     /**
      * A grid whose cells are tinted by value, such as spend for each account in each month. `rows` and `columns` are
@@ -9381,10 +9278,6 @@ export interface CfComboboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfComboboxElement;
 }
-export interface CfCommandPaletteCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfCommandPaletteElement;
-}
 export interface CfConfirmationDialogCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfConfirmationDialogElement;
@@ -9440,10 +9333,6 @@ export interface CfGanttChartCustomEvent<T> extends CustomEvent<T> {
 export interface CfGaugeCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfGaugeElement;
-}
-export interface CfGlobalSearchCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfGlobalSearchElement;
 }
 export interface CfHeatmapCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -10270,13 +10159,16 @@ declare global {
      * An editable combobox with a list of suggestions. The user types, the list narrows to the matching options, and the
      * user chooses one. The control submits the value of the chosen option. Follows the Editable Combobox With List
      * Autocomplete pattern of the WAI-ARIA Authoring Practices.
-     * `options` is a list of `{ value, label, hint, group, disabled }`. `filter` is an optional function that takes the
+     * `options` is a list of `{ value, label, hint, group, disabled, icon, keywords }`: `icon` stands before the label, and `keywords` are words that
+     * find the option and are not shown. `filter` is an optional function that takes the
      * typed text and returns the options, or a Promise of them, for a list that lives on a server. While the Promise is
      * pending the list shows a loading message. When the function throws or the Promise rejects, the popup shows
      * `filter-error-text` and no list, the status region announces it, the element fires `cf-filter-error`, and the error is
      * written to the console. The next key tries again. A value that is not in `options` shows `value-label` until the user chooses another.
      * With `allow-custom` the user may also keep the typed text as the value. The list then ends with a choice that takes the text as it
      * stands, and leaving the field takes it too. Text that names an option always chooses that option.
+     * With `auto-highlight="false"` no option is active while a person types. Together with `allow-custom` this makes a search field with
+     * suggestions: Enter sends the typed text, and an arrow key goes into the suggestions.
      * @fires input - When the chosen option changes.
      * @fires change - When the user chooses an option, or clears the field.
      * @fires cf-filter-error - When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
@@ -10294,31 +10186,6 @@ declare global {
     var HTMLCfComboboxElement: {
         prototype: HTMLCfComboboxElement;
         new (): HTMLCfComboboxElement;
-    };
-    interface HTMLCfCommandPaletteElementEventMap {
-        "cf-select": { value: string };
-        "cf-close": { reason: string };
-    }
-    /**
-     * A window that finds a command or a page by a few typed letters and runs it, without leaving the keyboard. Follows the Combobox pattern of the WAI-ARIA
-     * Authoring Practices.
-     * Each command is `{ label, value, group, icon, description, keywords, href }`.
-     * @fires cf-select - The user chose a command. Cancelable. `detail.value` is its `value`, or its `label` when it has no value. Unless canceled, the page goes to its `href`.
-     * @fires cf-close - The palette has closed. `detail.reason` is `select`, `escape`, `close-button`, `backdrop`, `hotkey`, or `method`.
-     */
-    interface HTMLCfCommandPaletteElement extends Components.CfCommandPalette, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfCommandPaletteElementEventMap>(type: K, listener: (this: HTMLCfCommandPaletteElement, ev: CfCommandPaletteCustomEvent<HTMLCfCommandPaletteElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfCommandPaletteElementEventMap>(type: K, listener: (this: HTMLCfCommandPaletteElement, ev: CfCommandPaletteCustomEvent<HTMLCfCommandPaletteElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfCommandPaletteElement: {
-        prototype: HTMLCfCommandPaletteElement;
-        new (): HTMLCfCommandPaletteElement;
     };
     /**
      * A confidence indicator shows how much to trust an estimate, as 3 segments and a word. The `level` attribute is
@@ -10972,37 +10839,6 @@ declare global {
     var HTMLCfGaugeElement: {
         prototype: HTMLCfGaugeElement;
         new (): HTMLCfGaugeElement;
-    };
-    interface HTMLCfGlobalSearchElementEventMap {
-        "cf-search-input": { query: string };
-        "cf-search-select": {
-    label: string;
-    type: string;
-    href: string;
-  };
-        "cf-search": { query: string };
-    }
-    /**
-     * The search field of the app header. It suggests results grouped by type and sends the full query to a results page.
-     * It follows the Combobox with Listbox Popup pattern of the WAI-ARIA Authoring Practices.
-     * `suggestions` is an array of `{ label, type, href, description }`.
-     * @fires cf-search-input - The query changed. `detail.query` is the text.
-     * @fires cf-search-select - The user chose a suggestion. Cancelable. `detail` is `{ label, type, href }`. Unless canceled, the page goes to `href`.
-     * @fires cf-search - The user sent the query. Cancelable. `detail.query` is the text. Unless canceled, the page goes to `action` with the query.
-     */
-    interface HTMLCfGlobalSearchElement extends Components.CfGlobalSearch, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfGlobalSearchElementEventMap>(type: K, listener: (this: HTMLCfGlobalSearchElement, ev: CfGlobalSearchCustomEvent<HTMLCfGlobalSearchElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfGlobalSearchElementEventMap>(type: K, listener: (this: HTMLCfGlobalSearchElement, ev: CfGlobalSearchCustomEvent<HTMLCfGlobalSearchElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfGlobalSearchElement: {
-        prototype: HTMLCfGlobalSearchElement;
-        new (): HTMLCfGlobalSearchElement;
     };
     interface HTMLCfHeatmapElementEventMap {
         "cf-point-focus": {
@@ -12850,7 +12686,6 @@ declare global {
         "cf-combo-button": HTMLCfComboButtonElement;
         "cf-combo-chart": HTMLCfComboChartElement;
         "cf-combobox": HTMLCfComboboxElement;
-        "cf-command-palette": HTMLCfCommandPaletteElement;
         "cf-confidence-indicator": HTMLCfConfidenceIndicatorElement;
         "cf-confirmation-dialog": HTMLCfConfirmationDialogElement;
         "cf-connector": HTMLCfConnectorElement;
@@ -12887,7 +12722,6 @@ declare global {
         "cf-funnel-chart": HTMLCfFunnelChartElement;
         "cf-gantt-chart": HTMLCfGanttChartElement;
         "cf-gauge": HTMLCfGaugeElement;
-        "cf-global-search": HTMLCfGlobalSearchElement;
         "cf-heatmap": HTMLCfHeatmapElement;
         "cf-histogram": HTMLCfHistogramElement;
         "cf-hover-card": HTMLCfHoverCardElement;
@@ -14914,13 +14748,16 @@ declare namespace LocalJSX {
      * An editable combobox with a list of suggestions. The user types, the list narrows to the matching options, and the
      * user chooses one. The control submits the value of the chosen option. Follows the Editable Combobox With List
      * Autocomplete pattern of the WAI-ARIA Authoring Practices.
-     * `options` is a list of `{ value, label, hint, group, disabled }`. `filter` is an optional function that takes the
+     * `options` is a list of `{ value, label, hint, group, disabled, icon, keywords }`: `icon` stands before the label, and `keywords` are words that
+     * find the option and are not shown. `filter` is an optional function that takes the
      * typed text and returns the options, or a Promise of them, for a list that lives on a server. While the Promise is
      * pending the list shows a loading message. When the function throws or the Promise rejects, the popup shows
      * `filter-error-text` and no list, the status region announces it, the element fires `cf-filter-error`, and the error is
      * written to the console. The next key tries again. A value that is not in `options` shows `value-label` until the user chooses another.
      * With `allow-custom` the user may also keep the typed text as the value. The list then ends with a choice that takes the text as it
      * stands, and leaving the field takes it too. Text that names an option always chooses that option.
+     * With `auto-highlight="false"` no option is active while a person types. Together with `allow-custom` this makes a search field with
+     * suggestions: Enter sends the typed text, and an arrow key goes into the suggestions.
      * @fires input - When the chosen option changes.
      * @fires change - When the user chooses an option, or clears the field.
      * @fires cf-filter-error - When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
@@ -14931,6 +14768,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "allowCustom"?: boolean;
+        /**
+          * Whether the first match is active while a person types, so that Enter chooses it. Off, no option is active until an arrow key, and Enter keeps the typed text: for a search field with suggestions.
+          * @default true
+         */
+        "autoHighlight"?: boolean;
         /**
           * Shows a button that clears the field while it holds a value or text.
           * @default false
@@ -15043,50 +14885,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "valueLabel"?: string;
-    }
-    /**
-     * A window that finds a command or a page by a few typed letters and runs it, without leaving the keyboard. Follows the Combobox pattern of the WAI-ARIA
-     * Authoring Practices.
-     * Each command is `{ label, value, group, icon, description, keywords, href }`.
-     * @fires cf-select - The user chose a command. Cancelable. `detail.value` is its `value`, or its `label` when it has no value. Unless canceled, the page goes to its `href`.
-     * @fires cf-close - The palette has closed. `detail.reason` is `select`, `escape`, `close-button`, `backdrop`, `hotkey`, or `method`.
-     */
-    interface CfCommandPalette {
-        /**
-          * The commands to find, as a list.
-          * @default []
-         */
-        "commands"?: PaletteCommand[];
-        /**
-          * A letter that opens and closes the palette together with Ctrl, or Command on a Mac: `k`. Empty means the page opens it.
-          * @default ''
-         */
-        "hotkey"?: string;
-        /**
-          * The accessible name of the window and of its field. Without it, the text `commands` of the language of the page: "Commands" in English.
-         */
-        "label"?: string;
-        /**
-          * The text shown when no command matches. Without it, the text `noCommands` of the language of the page: "No commands found. Try another word." in English.
-         */
-        "noResultsText"?: string;
-        /**
-          * The palette has closed. `detail.reason` is `select`, `escape`, `close-button`, `backdrop`, `hotkey`, or `method`.
-         */
-        "onCf-close"?: (event: CfCommandPaletteCustomEvent<{ reason: string }>) => void;
-        /**
-          * The user chose a command. Cancelable. `detail.value` is its `value`, or its `label` when it has no value. Unless canceled, the page goes to its `href`.
-         */
-        "onCf-select"?: (event: CfCommandPaletteCustomEvent<{ value: string }>) => void;
-        /**
-          * Whether the palette is open.
-          * @default false
-         */
-        "open"?: boolean;
-        /**
-          * Example text shown while the field is empty. Without it, the text `searchCommands` of the language of the page: "Search commands" in English.
-         */
-        "placeholder"?: string;
     }
     /**
      * A confidence indicator shows how much to trust an estimate, as 3 segments and a word. The `level` attribute is
@@ -16992,85 +16790,6 @@ declare namespace LocalJSX {
           * @default 0
          */
         "value"?: number;
-    }
-    /**
-     * The search field of the app header. It suggests results grouped by type and sends the full query to a results page.
-     * It follows the Combobox with Listbox Popup pattern of the WAI-ARIA Authoring Practices.
-     * `suggestions` is an array of `{ label, type, href, description }`.
-     * @fires cf-search-input - The query changed. `detail.query` is the text.
-     * @fires cf-search-select - The user chose a suggestion. Cancelable. `detail` is `{ label, type, href }`. Unless canceled, the page goes to `href`.
-     * @fires cf-search - The user sent the query. Cancelable. `detail.query` is the text. Unless canceled, the page goes to `action` with the query.
-     */
-    interface CfGlobalSearch {
-        /**
-          * The address of the results page. The search is sent to it.
-          * @default ''
-         */
-        "action"?: string;
-        /**
-          * Turns the field off.
-          * @default false
-         */
-        "disabled"?: boolean;
-        /**
-          * Narrows the suggestions by the typed text. Off means the application sets the suggestions.
-          * @default true
-         */
-        "filter"?: boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-         */
-        "label"?: string;
-        /**
-          * How many characters must be typed before suggestions show.
-          * @default 2
-         */
-        "minChars"?: number;
-        /**
-          * The name the value is sent under with a form.
-          * @default 'q'
-         */
-        "name"?: string;
-        /**
-          * The user sent the query. Cancelable. `detail.query` is the text. Unless canceled, the page goes to `action` with the query.
-         */
-        "onCf-search"?: (event: CfGlobalSearchCustomEvent<{ query: string }>) => void;
-        /**
-          * The query changed. `detail.query` is the text.
-         */
-        "onCf-search-input"?: (event: CfGlobalSearchCustomEvent<{ query: string }>) => void;
-        /**
-          * The user chose a suggestion. Cancelable. `detail` is `{ label, type, href }`. Unless canceled, the page goes to `href`.
-         */
-        "onCf-search-select"?: (event: CfGlobalSearchCustomEvent<{
-    label: string;
-    type: string;
-    href: string;
-  }>) => void;
-        /**
-          * Whether the list of suggestions is open.
-          * @default false
-         */
-        "open"?: boolean;
-        /**
-          * Example text shown while the field is empty. Without it, the text `searchPlaceholder` of the language of the page: "Projects, budgets" in English.
-         */
-        "placeholder"?: string;
-        /**
-          * Shows the label above the field.
-          * @default false
-         */
-        "showLabel"?: boolean;
-        /**
-          * Suggestions to show, as a list.
-          * @default []
-         */
-        "suggestions"?: SearchSuggestion[];
-        /**
-          * The text typed in the field.
-          * @default ''
-         */
-        "value"?: string;
     }
     /**
      * A grid whose cells are tinted by value, such as spend for each account in each month. `rows` and `columns` are
@@ -22741,13 +22460,7 @@ declare namespace LocalJSX {
         "clearable": boolean;
         "allowCustom": boolean;
         "customText": string;
-    }
-    interface CfCommandPaletteAttributes {
-        "open": boolean;
-        "label": string;
-        "placeholder": string;
-        "noResultsText": string;
-        "hotkey": string;
+        "autoHighlight": boolean;
     }
     interface CfConfidenceIndicatorAttributes {
         "level": 'high' | 'medium' | 'low';
@@ -23091,18 +22804,6 @@ declare namespace LocalJSX {
         "value": number;
         "min": number;
         "max": number;
-    }
-    interface CfGlobalSearchAttributes {
-        "value": string;
-        "label": string;
-        "placeholder": string;
-        "action": string;
-        "name": string;
-        "minChars": number;
-        "filter": boolean;
-        "showLabel": boolean;
-        "disabled": boolean;
-        "open": boolean;
     }
     interface CfHeatmapAttributes {
         "skeletonActive": boolean;
@@ -24118,7 +23819,6 @@ declare namespace LocalJSX {
         "cf-combo-button": Omit<CfComboButton, keyof CfComboButtonAttributes> & { [K in keyof CfComboButton & keyof CfComboButtonAttributes]?: CfComboButton[K] } & { [K in keyof CfComboButton & keyof CfComboButtonAttributes as `attr:${K}`]?: CfComboButtonAttributes[K] } & { [K in keyof CfComboButton & keyof CfComboButtonAttributes as `prop:${K}`]?: CfComboButton[K] };
         "cf-combo-chart": Omit<CfComboChart, keyof CfComboChartAttributes> & { [K in keyof CfComboChart & keyof CfComboChartAttributes]?: CfComboChart[K] } & { [K in keyof CfComboChart & keyof CfComboChartAttributes as `attr:${K}`]?: CfComboChartAttributes[K] } & { [K in keyof CfComboChart & keyof CfComboChartAttributes as `prop:${K}`]?: CfComboChart[K] };
         "cf-combobox": Omit<CfCombobox, keyof CfComboboxAttributes> & { [K in keyof CfCombobox & keyof CfComboboxAttributes]?: CfCombobox[K] } & { [K in keyof CfCombobox & keyof CfComboboxAttributes as `attr:${K}`]?: CfComboboxAttributes[K] } & { [K in keyof CfCombobox & keyof CfComboboxAttributes as `prop:${K}`]?: CfCombobox[K] };
-        "cf-command-palette": Omit<CfCommandPalette, keyof CfCommandPaletteAttributes> & { [K in keyof CfCommandPalette & keyof CfCommandPaletteAttributes]?: CfCommandPalette[K] } & { [K in keyof CfCommandPalette & keyof CfCommandPaletteAttributes as `attr:${K}`]?: CfCommandPaletteAttributes[K] } & { [K in keyof CfCommandPalette & keyof CfCommandPaletteAttributes as `prop:${K}`]?: CfCommandPalette[K] };
         "cf-confidence-indicator": Omit<CfConfidenceIndicator, keyof CfConfidenceIndicatorAttributes> & { [K in keyof CfConfidenceIndicator & keyof CfConfidenceIndicatorAttributes]?: CfConfidenceIndicator[K] } & { [K in keyof CfConfidenceIndicator & keyof CfConfidenceIndicatorAttributes as `attr:${K}`]?: CfConfidenceIndicatorAttributes[K] } & { [K in keyof CfConfidenceIndicator & keyof CfConfidenceIndicatorAttributes as `prop:${K}`]?: CfConfidenceIndicator[K] };
         "cf-confirmation-dialog": Omit<CfConfirmationDialog, keyof CfConfirmationDialogAttributes> & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes]?: CfConfirmationDialog[K] } & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes as `attr:${K}`]?: CfConfirmationDialogAttributes[K] } & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes as `prop:${K}`]?: CfConfirmationDialog[K] };
         "cf-connector": Omit<CfConnector, keyof CfConnectorAttributes> & { [K in keyof CfConnector & keyof CfConnectorAttributes]?: CfConnector[K] } & { [K in keyof CfConnector & keyof CfConnectorAttributes as `attr:${K}`]?: CfConnectorAttributes[K] } & { [K in keyof CfConnector & keyof CfConnectorAttributes as `prop:${K}`]?: CfConnector[K] };
@@ -24155,7 +23855,6 @@ declare namespace LocalJSX {
         "cf-funnel-chart": Omit<CfFunnelChart, keyof CfFunnelChartAttributes> & { [K in keyof CfFunnelChart & keyof CfFunnelChartAttributes]?: CfFunnelChart[K] } & { [K in keyof CfFunnelChart & keyof CfFunnelChartAttributes as `attr:${K}`]?: CfFunnelChartAttributes[K] } & { [K in keyof CfFunnelChart & keyof CfFunnelChartAttributes as `prop:${K}`]?: CfFunnelChart[K] };
         "cf-gantt-chart": Omit<CfGanttChart, keyof CfGanttChartAttributes> & { [K in keyof CfGanttChart & keyof CfGanttChartAttributes]?: CfGanttChart[K] } & { [K in keyof CfGanttChart & keyof CfGanttChartAttributes as `attr:${K}`]?: CfGanttChartAttributes[K] } & { [K in keyof CfGanttChart & keyof CfGanttChartAttributes as `prop:${K}`]?: CfGanttChart[K] };
         "cf-gauge": Omit<CfGauge, keyof CfGaugeAttributes> & { [K in keyof CfGauge & keyof CfGaugeAttributes]?: CfGauge[K] } & { [K in keyof CfGauge & keyof CfGaugeAttributes as `attr:${K}`]?: CfGaugeAttributes[K] } & { [K in keyof CfGauge & keyof CfGaugeAttributes as `prop:${K}`]?: CfGauge[K] };
-        "cf-global-search": Omit<CfGlobalSearch, keyof CfGlobalSearchAttributes> & { [K in keyof CfGlobalSearch & keyof CfGlobalSearchAttributes]?: CfGlobalSearch[K] } & { [K in keyof CfGlobalSearch & keyof CfGlobalSearchAttributes as `attr:${K}`]?: CfGlobalSearchAttributes[K] } & { [K in keyof CfGlobalSearch & keyof CfGlobalSearchAttributes as `prop:${K}`]?: CfGlobalSearch[K] };
         "cf-heatmap": Omit<CfHeatmap, keyof CfHeatmapAttributes> & { [K in keyof CfHeatmap & keyof CfHeatmapAttributes]?: CfHeatmap[K] } & { [K in keyof CfHeatmap & keyof CfHeatmapAttributes as `attr:${K}`]?: CfHeatmapAttributes[K] } & { [K in keyof CfHeatmap & keyof CfHeatmapAttributes as `prop:${K}`]?: CfHeatmap[K] };
         "cf-histogram": Omit<CfHistogram, keyof CfHistogramAttributes> & { [K in keyof CfHistogram & keyof CfHistogramAttributes]?: CfHistogram[K] } & { [K in keyof CfHistogram & keyof CfHistogramAttributes as `attr:${K}`]?: CfHistogramAttributes[K] } & { [K in keyof CfHistogram & keyof CfHistogramAttributes as `prop:${K}`]?: CfHistogram[K] };
         "cf-hover-card": Omit<CfHoverCard, keyof CfHoverCardAttributes> & { [K in keyof CfHoverCard & keyof CfHoverCardAttributes]?: CfHoverCard[K] } & { [K in keyof CfHoverCard & keyof CfHoverCardAttributes as `attr:${K}`]?: CfHoverCardAttributes[K] } & { [K in keyof CfHoverCard & keyof CfHoverCardAttributes as `prop:${K}`]?: CfHoverCard[K] };
@@ -24523,26 +24222,21 @@ declare module "@stencil/core" {
              * An editable combobox with a list of suggestions. The user types, the list narrows to the matching options, and the
              * user chooses one. The control submits the value of the chosen option. Follows the Editable Combobox With List
              * Autocomplete pattern of the WAI-ARIA Authoring Practices.
-             * `options` is a list of `{ value, label, hint, group, disabled }`. `filter` is an optional function that takes the
+             * `options` is a list of `{ value, label, hint, group, disabled, icon, keywords }`: `icon` stands before the label, and `keywords` are words that
+             * find the option and are not shown. `filter` is an optional function that takes the
              * typed text and returns the options, or a Promise of them, for a list that lives on a server. While the Promise is
              * pending the list shows a loading message. When the function throws or the Promise rejects, the popup shows
              * `filter-error-text` and no list, the status region announces it, the element fires `cf-filter-error`, and the error is
              * written to the console. The next key tries again. A value that is not in `options` shows `value-label` until the user chooses another.
              * With `allow-custom` the user may also keep the typed text as the value. The list then ends with a choice that takes the text as it
              * stands, and leaving the field takes it too. Text that names an option always chooses that option.
+             * With `auto-highlight="false"` no option is active while a person types. Together with `allow-custom` this makes a search field with
+             * suggestions: Enter sends the typed text, and an arrow key goes into the suggestions.
              * @fires input - When the chosen option changes.
              * @fires change - When the user chooses an option, or clears the field.
              * @fires cf-filter-error - When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
              */
             "cf-combobox": LocalJSX.IntrinsicElements["cf-combobox"] & JSXBase.HTMLAttributes<HTMLCfComboboxElement>;
-            /**
-             * A window that finds a command or a page by a few typed letters and runs it, without leaving the keyboard. Follows the Combobox pattern of the WAI-ARIA
-             * Authoring Practices.
-             * Each command is `{ label, value, group, icon, description, keywords, href }`.
-             * @fires cf-select - The user chose a command. Cancelable. `detail.value` is its `value`, or its `label` when it has no value. Unless canceled, the page goes to its `href`.
-             * @fires cf-close - The palette has closed. `detail.reason` is `select`, `escape`, `close-button`, `backdrop`, `hotkey`, or `method`.
-             */
-            "cf-command-palette": LocalJSX.IntrinsicElements["cf-command-palette"] & JSXBase.HTMLAttributes<HTMLCfCommandPaletteElement>;
             /**
              * A confidence indicator shows how much to trust an estimate, as 3 segments and a word. The `level` attribute is
              * `high` (3 segments filled), `medium` (2), or `low` (1). The element writes the word, such as "High confidence". The
@@ -24837,15 +24531,6 @@ declare module "@stencil/core" {
              * @fires cf-point-focus - When the value or a band becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
              */
             "cf-gauge": LocalJSX.IntrinsicElements["cf-gauge"] & JSXBase.HTMLAttributes<HTMLCfGaugeElement>;
-            /**
-             * The search field of the app header. It suggests results grouped by type and sends the full query to a results page.
-             * It follows the Combobox with Listbox Popup pattern of the WAI-ARIA Authoring Practices.
-             * `suggestions` is an array of `{ label, type, href, description }`.
-             * @fires cf-search-input - The query changed. `detail.query` is the text.
-             * @fires cf-search-select - The user chose a suggestion. Cancelable. `detail` is `{ label, type, href }`. Unless canceled, the page goes to `href`.
-             * @fires cf-search - The user sent the query. Cancelable. `detail.query` is the text. Unless canceled, the page goes to `action` with the query.
-             */
-            "cf-global-search": LocalJSX.IntrinsicElements["cf-global-search"] & JSXBase.HTMLAttributes<HTMLCfGlobalSearchElement>;
             /**
              * A grid whose cells are tinted by value, such as spend for each account in each month. `rows` and `columns` are
              * [{ key, label, short }]. `data` is [{ row, column, value }] by key; a pair with no item is an empty cell. The color

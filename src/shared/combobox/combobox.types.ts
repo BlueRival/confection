@@ -1,4 +1,5 @@
 // The types shared by the combobox, the multiselect, and the time picker.
+import type { IconName } from '../icon/icon-paths';
 
 /** One choice in the list. */
 export interface ComboOption {
@@ -7,6 +8,10 @@ export interface ComboOption {
   hint?: string;
   group?: string;
   disabled?: boolean;
+  /** The icon before the label. */
+  icon?: IconName;
+  /** Other words people may type to find the choice. They are not shown. */
+  keywords?: string;
 }
 
 /** A heading with the choices that sit under it. */

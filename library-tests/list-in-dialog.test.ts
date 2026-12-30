@@ -57,4 +57,15 @@ describe.each(ENGINE_NAMES)('a list inside a modal dialog in %s', (engine) => {
     await expect.poll(() => seen(page), { timeout: 4000 }).toMatchObject({ inWindow: true, hitAtTheEnd: 'field', underTheField: true, asWide: true });
     await page.close();
   });
+
+  // The page of a command palette sets the list open before it opens the dialog. A dialog that opens later lies above everything that was open before.
+  it('shows the list of a combobox that was open before its dialog opened', async () => {
+    const page = await openLibraryPage(browser, bodyOf(FIELDS[0] ?? '').replace(' open>', '>'));
+    await registerLibrary(page, [DIALOG, FIELDS[0] ?? '']);
+    await page.evaluate((options) => Object.assign(document.querySelector('#field') ?? {}, { options, open: true }), OPTIONS);
+    await page.evaluate(() => new Promise((done) => setTimeout(done, 300)));
+    await page.evaluate((dialog) => Object.assign(document.querySelector(dialog) ?? {}, { open: true }), DIALOG);
+    await expect.poll(() => seen(page), { timeout: 4000 }).toMatchObject({ inWindow: true, hitAtTheEnd: 'field', underTheField: true, asWide: true });
+    await page.close();
+  });
 });
