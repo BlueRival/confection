@@ -1,0 +1,69 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`readComponents > reads a folder, and writes it as a component of the library 1`] = `
+"import { Component, Element, Event, Prop, State, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
+import { act, valuesOf } from '../../../shared/custom-component';
+import * as handlers from './note.handlers';
+
+/**
+ * A note * / of a visitor.
+ *
+ * @slot thanks - Shown after.
+ * @stopsEvents
+ */
+@Component({ tag: 'acme-note', styleUrls: ["../../../shared/shadow-base.css","../../../components/layout-primitives/stack/stack.css","note.host.css"], shadow: true })
+export class CustomNote {
+  @Element() _host!: HTMLElement;
+  /** The words above. */
+  @Prop({ mutable: true, reflect: false }) heading: string = "It's";
+  /** How large. */
+  @Prop({ mutable: true, reflect: false }) size: 'sm' | 'md' = "md";
+  /** Whether it is wide. */
+  @Prop({ mutable: true, reflect: false }) wide: boolean = false;
+  /** The topics. */
+  @Prop({ mutable: true }) topics?: any[];
+  @State() sent: any = false;
+  /** When the page changes. */
+  @Event({ eventName: 'acme-page-change', bubbles: true, composed: true, cancelable: true }) _pageChangeEvent!: EventEmitter<any>;
+  /** Ends the events of the components inside at this one. */
+  get stopsEvents(): boolean {
+    return true;
+  }
+
+  _component = {
+    host: () => this._host,
+    values: valuesOf(this, ["heading","size","wide","topics","sent"]),
+    events: { "page-change": (detail: any) => this._pageChangeEvent.emit(detail) },
+    handlers,
+  };
+
+  _act(name: string, event?: any, item?: any): any {
+    return act(this._component, name, { event, item });
+  }
+
+  componentDidLoad() {
+    this._act('loaded');
+  }
+
+  disconnectedCallback() {
+    this._act('removed');
+  }
+
+  render() {
+    return [
+      h("h2", { "class": { ["acme-stack own-" + (this.size ?? '')]: true } },
+        (this.heading ?? '') + ": " + (this.topics?.length ?? ''),
+      ),
+      h("input", { "required": true, "aria-label": '' },
+      ),
+      ...(this.sent ? [h("slot", { "name": "thanks" },
+      )] : []),
+      ...(this.topics ?? []).flatMap((each_topic: any) => (!each_topic?.off ? [h("acme-button", { "iconStart": each_topic?.icon, "on-acme-click": (event: Event) => this._act("save", event, each_topic) },
+        "Go",
+      )] : [])),
+    ];
+  }
+}
+"
+`;

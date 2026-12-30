@@ -2,7 +2,7 @@
 // the Stencil build writes it as dist/library.json, and every reader of the file parses it with the schema here. All names in it are the names of the
 // config. It holds nothing of how the library was made: no time, no version of a tool, and no path.
 import { z } from 'zod';
-import { exampleSchema, samplesSchema } from '../../spec-support/sample.ts';
+import { exampleSchema, itemSamplesSchema } from '../../spec-support/sample.ts';
 import { customPropertyFields, tokenUseSchema } from './token-description.ts';
 
 /** The name of the file in the folder of the built library. */
@@ -80,7 +80,7 @@ const itemFields = {
   category: textSchema,
   classes: classesSchema,
   tokens: z.array(tokenUseSchema).readonly(),
-  samples: samplesSchema,
+  samples: itemSamplesSchema,
   guidance: guidanceSchema.optional(),
 };
 

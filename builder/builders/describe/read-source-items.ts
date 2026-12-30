@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { z } from 'zod';
-import { EXAMPLE_END, exampleSchema, SAMPLES_END, samplesSchema } from '../../../spec-support/sample.ts';
+import { EXAMPLE_END, exampleSchema, itemSamplesSchema, SAMPLES_END } from '../../../spec-support/sample.ts';
 import type { Example } from '../../../spec-support/sample.ts';
 import { sourceItemSchema } from '../../boundaries/library-description.ts';
 import type { SourceItem } from '../../boundaries/library-description.ts';
@@ -13,20 +13,26 @@ import { tokenUsesOf } from './token-uses.ts';
 import { GUIDANCE_END, parseGuidance } from './guidance.ts';
 import { classesOf, descriptionIn, renameSample, titleOf } from './source-items.ts';
 
-const moduleSchema = z.object({ samples: samplesSchema });
+const moduleSchema = z.object({ samples: itemSamplesSchema });
 const exampleModuleSchema = z.object({ example: exampleSchema });
 
 /** How the items are given: the prefix and the names of the config. */
 export interface ItemRules {
   readonly prefix: string;
   readonly rename: (text: string) => string;
+  /** The category whose items are written in the names of the config already. */
+  readonly asIs?: string;
   /** The names of the tokens, by the custom property of each. */
   readonly tokens: ReadonlyMap<string, string>;
 }
 
-async function readItem(componentsDir: string, file: string, { prefix, rename, tokens }: ItemRules): Promise<SourceItem> {
+const asWritten = (text: string): string => text;
+
+async function readItem(componentsDir: string, file: string, rules: ItemRules): Promise<SourceItem> {
+  const { prefix, tokens } = rules;
   const folder = path.dirname(file);
   const [category = '', id = ''] = path.relative(componentsDir, folder).split(path.sep);
+  const rename = category === rules.asIs ? asWritten : rules.rename;
   const sheetsOf = (accept: (one: string) => boolean): string[] => listFiles(folder, accept).map((one) => rename(fs.readFileSync(one, 'utf8')));
   const sheets = sheetsOf((one) => isItemStylesheet(one, path.join(componentsDir, 'base')));
   // The stylesheet of the host element of a component has no class of a page, and it reads tokens.

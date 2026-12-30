@@ -130,7 +130,7 @@ describe('what the page says', () => {
 
 describe('the examples of the page', () => {
   it('are shown as their files have them, each in the steps of its framework', () => {
-    const [newProject = '', existingProject = ''] = read(GUIDE).split('\n## Add confection to an existing project');
+    const [newProject = '', existingProject = ''] = read(GUIDE).split(/\n## (?:Add confection to an existing project|Make a component of your own)/);
     const [, firstButtons = ''] = newProject.split('Step 3. Show the first buttons</h3>');
     const steps = Array.from(firstButtons.matchAll(TARGET), ({ groups }) => ({
       target: groups?.['target'],
@@ -144,7 +144,7 @@ describe('the examples of the page', () => {
       { target: 'astro', code: codeOf('astro/') },
       { target: 'html', code: codeOf('html/') },
     ]);
-    // An app that exists gets single lines of the same files.
+    // An app that exists gets single lines of the same files. minify-tests/custom-components.test.ts builds the example of a component of your own.
     const lines = Array.from(
       existingProject.matchAll(/```(?:markup|javascript) (?:In|At) [^\n]+\n(?<code>.*?)```/gs),
       ({ groups }) => groups?.['code'] ?? '',

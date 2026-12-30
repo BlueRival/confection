@@ -29,7 +29,7 @@ describe('copySource', () => {
     const from = path.join(base, 'from');
     copySource(from, path.join(base, 'to'), {
       rename: (text) => text.replace('old', 'new'),
-      asIs: path.join(from, 'generated'),
+      asIs: [path.join(from, 'generated')],
       isLeftOut: (file) => file.includes(`${path.sep}gone${path.sep}`),
     });
     expect(read('components/a/a.tsx')).toBe('new tag');

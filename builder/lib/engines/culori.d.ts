@@ -1,4 +1,5 @@
-// The part of culori (which ships no types) that the engines use: the converters to RGB, OKLCH and OKLab, and the chroma clamp.
+// The part of culori (which ships no types) that the engines use: the converters to RGB, OKLCH and OKLab, the chroma clamp, and the color names
+// of CSS.
 declare module 'culori' {
   interface RgbColor {
     mode: 'rgb';
@@ -27,4 +28,5 @@ declare module 'culori' {
   export function converter(mode: 'oklch'): (color: ColorInput) => OklchColor;
   export function converter(mode: 'oklab'): (color: ColorInput) => OklabColor;
   export function clampChroma(color: OklchColor, mode: 'oklch'): OklchColor;
+  export const colorsNamed: Readonly<Record<string, number>>;
 }

@@ -5,6 +5,9 @@ import { buildLibrary } from './build-library.ts';
 import { readConfig } from './config/read-config.ts';
 
 const { config, references } = readConfig(process.argv[2], process.cwd());
+if (config.components.length > 0) {
+  throw new Error('This build compiles the source in its place. Use the command confection build for a config with components of its own.');
+}
 for (const line of await buildLibrary(path.resolve(import.meta.dirname, '..'), config, references)) {
   console.log(line);
 }

@@ -105,7 +105,7 @@ const SETTINGS: ReadonlyMap<string, Pair> = new Map<string, Pair>([
   ['formats.units', top('formats', { units: 'metric' })],
 ]);
 // What a theme does not show: build-library.test.ts builds a library with each of these. The last two allow one value.
-const ELSEWHERE = ['name', 'terms.tenant', 'sourceMaps', 'minify', 'obfuscate', 'schema', 'type.plain.category'];
+const ELSEWHERE = ['name', 'terms.tenant', 'sourceMaps', 'minify', 'obfuscate', 'components[]', 'schema', 'type.plain.category'];
 // These have an effect in one form of the color section alone, and the pair here is of that form.
 const IN_ONE_FORM = ['color.neutral.hue'];
 

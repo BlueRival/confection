@@ -178,6 +178,10 @@ a build, the command lists what it worked out from the config, and each setting 
 
 A config that does not fit the schema stops the build with a message that names each wrong setting.
 
+Put components of your own, such as a contact form, into the library too. Each is a folder with its settings, its events and a template made
+of confection elements, and the setting `components` names where the folders are. The build makes one element of it for every framework.
+[Components of your own](https://github.com/BlueRival/confection/blob/main/CUSTOM-COMPONENTS.md) describes the files.
+
 A brand whose own font is not in the stock uses the closest one that is. In a clone of the repository, this finds it and prints the setting
 for the config:
 
