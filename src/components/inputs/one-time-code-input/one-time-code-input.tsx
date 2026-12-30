@@ -27,7 +27,7 @@ import { targetOf } from '../../../shared/event-target';
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css',
+    '../../feedback/inline-message/inline-message.css',
     'one-time-code-input.css',
     'one-time-code-input.host.css',
   ],

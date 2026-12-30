@@ -30,4 +30,4 @@
 ## Related items
 
 - `password-input`: the field that this item reads.
-- `inline-validation-message`: the error of one field.
+- `inline-message`: the error of one field.

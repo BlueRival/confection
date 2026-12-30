@@ -30,7 +30,7 @@ import { targetOf } from '../../../shared/event-target';
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css',
+    '../../feedback/inline-message/inline-message.css',
     '../../actions/button/button.css',
     'file-upload.css',
     'file-upload.host.css',
@@ -255,8 +255,8 @@ export class CfFileUpload extends CfFormControl {
           </span>
         </button>
         {entry.error ? (
-          <p role="paragraph" class="cf-inline-validation-message cf-file-upload__file-error">
-            <Icon name="error" class="cf-inline-validation-message__icon" />
+          <p role="paragraph" class="cf-inline-message cf-inline-message--error cf-inline-message--plain cf-file-upload__file-error">
+            <Icon name="error" class="cf-inline-message__icon" />
             <span class="cf-visually-hidden-text">{textOf(this.host, 'errorBefore')}</span>
             {entry.error}
           </p>

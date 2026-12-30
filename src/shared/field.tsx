@@ -140,8 +140,8 @@ export abstract class CfField {
   // Chromium takes the role of paragraph away from a `p` that is a flex box. Without the role a screen reader leaves the error out when it reads the group.
   renderError(): VNode | null {
     return this.shownError ? (
-      <p role="paragraph" class="cf-inline-validation-message" id="error">
-        <Icon name="error" class="cf-inline-validation-message__icon" />
+      <p role="paragraph" class="cf-inline-message cf-inline-message--error cf-inline-message--plain" id="error">
+        <Icon name="error" class="cf-inline-message__icon" />
         <span class="cf-visually-hidden-text">{textOf(this.host, 'errorBefore')}</span>
         {this.shownError}
       </p>

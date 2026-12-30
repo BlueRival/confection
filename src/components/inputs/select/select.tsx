@@ -48,7 +48,7 @@ const toPixels = (text: string): number => {
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css',
+    '../../feedback/inline-message/inline-message.css',
     'select.css',
     '../../../shared/floating-label.css',
     'select.host.css',

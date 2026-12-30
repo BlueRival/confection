@@ -3,6 +3,7 @@
   /* The tone (surface, border, icon color) sits in :where() so each variant replaces it at any source order. */
   :where(.cf-inline-message) {
     --_message-icon: var(--cf-color-status-info-icon);
+    --_message-text: var(--cf-color-text-info);
     background: var(--cf-color-status-info-background);
     border-color: var(--cf-color-status-info-border);
   }
@@ -27,20 +28,37 @@
 
   .cf-inline-message--success {
     --_message-icon: var(--cf-color-status-success-icon);
+    --_message-text: var(--cf-color-text-success);
     background: var(--cf-color-status-success-background);
     border-color: var(--cf-color-status-success-border);
   }
 
   .cf-inline-message--warning {
     --_message-icon: var(--cf-color-status-warning-icon);
+    --_message-text: var(--cf-color-text-warning);
     background: var(--cf-color-status-warning-background);
     border-color: var(--cf-color-status-warning-border);
   }
 
   .cf-inline-message--error {
     --_message-icon: var(--cf-color-status-error-icon);
+    --_message-text: var(--cf-color-text-error);
     background: var(--cf-color-status-error-background);
     border-color: var(--cf-color-status-error-border);
+  }
+
+  /* Plain: a line in the color of its kind, with no surface and no frame. The fields draw their errors this way, each in its own shadow root. */
+  .cf-inline-message--plain {
+    --_message-icon: currentColor;
+    column-gap: var(--cf-space-100);
+    max-inline-size: 60ch;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border-width: 0;
+    border-radius: 0;
+    color: var(--_message-text);
+    font-weight: var(--cf-font-weight-semibold);
   }
 
   .cf-inline-message__icon {
@@ -65,6 +83,10 @@
     .cf-inline-message {
       grid-template-columns: auto minmax(0, 1fr) auto;
       column-gap: var(--cf-space-150);
+    }
+
+    .cf-inline-message--plain {
+      column-gap: var(--cf-space-100);
     }
 
     .cf-inline-message__action {

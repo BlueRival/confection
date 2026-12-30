@@ -11,7 +11,8 @@ const LIVE = ['status', 'alert'];
 /**
  * An inline message states one short fact or result inside a card, a panel, or a table cell. The sentence is the
  * content between the tags. The optional action is a link: its text is `action` and its target is `action-href`. Set
- * `live` to `status`, or to `alert` for an error, when the message appears after the page has loaded.
+ * `live` to `status`, or to `alert` for an error, when the message appears after the page has loaded. With `plain` it is a line
+ * with no surface, as the fields draw their errors: give the tag an `id` and name it in the `aria-describedby` of the control.
  *
  * @slot - The sentence.
  * @part base - The message surface.
@@ -34,13 +35,15 @@ export class CfInlineMessage {
   @Prop() actionHref = '#';
   /** The live region role: `status`, or `alert` for an error. Set it when the message appears after the page has loaded. */
   @Prop({ reflect: true }) live: '' | 'status' | 'alert' = '';
+  /** Draws the message as a line in the color of its kind, with no surface and no frame: the form of the error under a field. */
+  @Prop({ reflect: true }) plain = false;
 
   render() {
     const variant = PREFIXES[this.variant] ? this.variant : 'info';
     return (
       <div
         part="base"
-        class={{ 'cf-inline-message': true, [`cf-inline-message--${variant}`]: variant !== 'info' }}
+        class={{ 'cf-inline-message': true, [`cf-inline-message--${variant}`]: variant !== 'info', 'cf-inline-message--plain': this.plain }}
         role={LIVE.includes(this.live) ? this.live : undefined}
       >
         <Icon name={ICONS[variant] ?? 'info'} class="cf-inline-message__icon" />

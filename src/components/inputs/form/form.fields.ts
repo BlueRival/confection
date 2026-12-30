@@ -153,8 +153,10 @@ export class FieldMessages {
       this.added.delete(first);
       return;
     }
-    const line = old ?? document.createElement('cf-inline-validation-message');
+    const line = old ?? document.createElement('cf-inline-message');
     line.id = id;
+    line.setAttribute('variant', 'error');
+    line.toggleAttribute('plain', true);
     line.textContent = message;
     if (!old) {
       (first.closest('label') ?? first).before(line);

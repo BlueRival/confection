@@ -36,6 +36,6 @@
 
 - `form-field`: the label, hint, and error structure.
 - `button`: the Remove button and the model for the file button.
-- `inline-validation-message`: the error messages.
+- `inline-message`: the error messages.
 - `form`: checks the answers and lists every problem at the top.
 - `progress-bar`: shows an upload in progress, in a screen that sends files before the form submits.

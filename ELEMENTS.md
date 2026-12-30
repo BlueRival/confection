@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (289)
+## Components and layouts (288)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -192,7 +192,6 @@ each spec file.
 | feedback/empty-state                         | [elements/components/feedback/empty-state.md](elements/components/feedback/empty-state.md)                                                 |
 | feedback/feedback-widget                     | [elements/components/feedback/feedback-widget.md](elements/components/feedback/feedback-widget.md)                                         |
 | feedback/inline-message                      | [elements/components/feedback/inline-message.md](elements/components/feedback/inline-message.md)                                           |
-| feedback/inline-validation-message           | [elements/components/feedback/inline-validation-message.md](elements/components/feedback/inline-validation-message.md)                     |
 | feedback/live-region-announcer               | [elements/components/feedback/live-region-announcer.md](elements/components/feedback/live-region-announcer.md)                             |
 | feedback/loading-overlay                     | [elements/components/feedback/loading-overlay.md](elements/components/feedback/loading-overlay.md)                                         |
 | feedback/progress-bar                        | [elements/components/feedback/progress-bar.md](elements/components/feedback/progress-bar.md)                                               |

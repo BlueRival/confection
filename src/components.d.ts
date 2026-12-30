@@ -5579,7 +5579,8 @@ export namespace Components {
     /**
      * An inline message states one short fact or result inside a card, a panel, or a table cell. The sentence is the
      * content between the tags. The optional action is a link: its text is `action` and its target is `action-href`. Set
-     * `live` to `status`, or to `alert` for an error, when the message appears after the page has loaded.
+     * `live` to `status`, or to `alert` for an error, when the message appears after the page has loaded. With `plain` it is a line
+     * with no surface, as the fields draw their errors: give the tag an `id` and name it in the `aria-describedby` of the control.
      */
     interface CfInlineMessage {
         /**
@@ -5598,21 +5599,15 @@ export namespace Components {
          */
         "live": '' | 'status' | 'alert';
         /**
+          * Draws the message as a line in the color of its kind, with no surface and no frame: the form of the error under a field.
+          * @default false
+         */
+        "plain": boolean;
+        /**
           * The kind of message: info, success, warning, or error.
           * @default 'info'
          */
         "variant": 'info' | 'success' | 'warning' | 'error';
-    }
-    /**
-     * An inline validation message states what is wrong with one answer and how to fix it, next to that answer. The
-     * message is the content between the tags. Give the tag an `id` and name it in the `aria-describedby` of the control.
-     */
-    interface CfInlineValidationMessage {
-        /**
-          * The kind of message: error or success.
-          * @default 'error'
-         */
-        "variant": 'error' | 'success';
     }
     /**
      * A legend whose items switch series on and off. Each item is a toggle button with aria-pressed. A series keeps its
@@ -13445,23 +13440,14 @@ declare global {
     /**
      * An inline message states one short fact or result inside a card, a panel, or a table cell. The sentence is the
      * content between the tags. The optional action is a link: its text is `action` and its target is `action-href`. Set
-     * `live` to `status`, or to `alert` for an error, when the message appears after the page has loaded.
+     * `live` to `status`, or to `alert` for an error, when the message appears after the page has loaded. With `plain` it is a line
+     * with no surface, as the fields draw their errors: give the tag an `id` and name it in the `aria-describedby` of the control.
      */
     interface HTMLCfInlineMessageElement extends Components.CfInlineMessage, HTMLStencilElement {
     }
     var HTMLCfInlineMessageElement: {
         prototype: HTMLCfInlineMessageElement;
         new (): HTMLCfInlineMessageElement;
-    };
-    /**
-     * An inline validation message states what is wrong with one answer and how to fix it, next to that answer. The
-     * message is the content between the tags. Give the tag an `id` and name it in the `aria-describedby` of the control.
-     */
-    interface HTMLCfInlineValidationMessageElement extends Components.CfInlineValidationMessage, HTMLStencilElement {
-    }
-    var HTMLCfInlineValidationMessageElement: {
-        prototype: HTMLCfInlineValidationMessageElement;
-        new (): HTMLCfInlineValidationMessageElement;
     };
     interface HTMLCfInteractiveLegendElementEventMap {
         "cf-series-toggle": SeriesToggleDetail;
@@ -15549,7 +15535,6 @@ declare global {
         "cf-incident-communication": HTMLCfIncidentCommunicationElement;
         "cf-inline-edit": HTMLCfInlineEditElement;
         "cf-inline-message": HTMLCfInlineMessageElement;
-        "cf-inline-validation-message": HTMLCfInlineValidationMessageElement;
         "cf-interactive-legend": HTMLCfInteractiveLegendElement;
         "cf-key-value-list": HTMLCfKeyValueListElement;
         "cf-key-value-list-row": HTMLCfKeyValueListRowElement;
@@ -21201,7 +21186,8 @@ declare namespace LocalJSX {
     /**
      * An inline message states one short fact or result inside a card, a panel, or a table cell. The sentence is the
      * content between the tags. The optional action is a link: its text is `action` and its target is `action-href`. Set
-     * `live` to `status`, or to `alert` for an error, when the message appears after the page has loaded.
+     * `live` to `status`, or to `alert` for an error, when the message appears after the page has loaded. With `plain` it is a line
+     * with no surface, as the fields draw their errors: give the tag an `id` and name it in the `aria-describedby` of the control.
      */
     interface CfInlineMessage {
         /**
@@ -21220,21 +21206,15 @@ declare namespace LocalJSX {
          */
         "live"?: '' | 'status' | 'alert';
         /**
+          * Draws the message as a line in the color of its kind, with no surface and no frame: the form of the error under a field.
+          * @default false
+         */
+        "plain"?: boolean;
+        /**
           * The kind of message: info, success, warning, or error.
           * @default 'info'
          */
         "variant"?: 'info' | 'success' | 'warning' | 'error';
-    }
-    /**
-     * An inline validation message states what is wrong with one answer and how to fix it, next to that answer. The
-     * message is the content between the tags. Give the tag an `id` and name it in the `aria-describedby` of the control.
-     */
-    interface CfInlineValidationMessage {
-        /**
-          * The kind of message: error or success.
-          * @default 'error'
-         */
-        "variant"?: 'error' | 'success';
     }
     /**
      * A legend whose items switch series on and off. Each item is a toggle button with aria-pressed. A series keeps its
@@ -27856,9 +27836,7 @@ declare namespace LocalJSX {
         "action": string;
         "actionHref": string;
         "live": '' | 'status' | 'alert';
-    }
-    interface CfInlineValidationMessageAttributes {
-        "variant": 'error' | 'success';
+        "plain": boolean;
     }
     interface CfInteractiveLegendAttributes {
         "label": string;
@@ -29009,7 +28987,6 @@ declare namespace LocalJSX {
         "cf-incident-communication": Omit<CfIncidentCommunication, keyof CfIncidentCommunicationAttributes> & { [K in keyof CfIncidentCommunication & keyof CfIncidentCommunicationAttributes]?: CfIncidentCommunication[K] } & { [K in keyof CfIncidentCommunication & keyof CfIncidentCommunicationAttributes as `attr:${K}`]?: CfIncidentCommunicationAttributes[K] } & { [K in keyof CfIncidentCommunication & keyof CfIncidentCommunicationAttributes as `prop:${K}`]?: CfIncidentCommunication[K] };
         "cf-inline-edit": Omit<CfInlineEdit, keyof CfInlineEditAttributes> & { [K in keyof CfInlineEdit & keyof CfInlineEditAttributes]?: CfInlineEdit[K] } & { [K in keyof CfInlineEdit & keyof CfInlineEditAttributes as `attr:${K}`]?: CfInlineEditAttributes[K] } & { [K in keyof CfInlineEdit & keyof CfInlineEditAttributes as `prop:${K}`]?: CfInlineEdit[K] };
         "cf-inline-message": Omit<CfInlineMessage, keyof CfInlineMessageAttributes> & { [K in keyof CfInlineMessage & keyof CfInlineMessageAttributes]?: CfInlineMessage[K] } & { [K in keyof CfInlineMessage & keyof CfInlineMessageAttributes as `attr:${K}`]?: CfInlineMessageAttributes[K] } & { [K in keyof CfInlineMessage & keyof CfInlineMessageAttributes as `prop:${K}`]?: CfInlineMessage[K] };
-        "cf-inline-validation-message": Omit<CfInlineValidationMessage, keyof CfInlineValidationMessageAttributes> & { [K in keyof CfInlineValidationMessage & keyof CfInlineValidationMessageAttributes]?: CfInlineValidationMessage[K] } & { [K in keyof CfInlineValidationMessage & keyof CfInlineValidationMessageAttributes as `attr:${K}`]?: CfInlineValidationMessageAttributes[K] } & { [K in keyof CfInlineValidationMessage & keyof CfInlineValidationMessageAttributes as `prop:${K}`]?: CfInlineValidationMessage[K] };
         "cf-interactive-legend": Omit<CfInteractiveLegend, keyof CfInteractiveLegendAttributes> & { [K in keyof CfInteractiveLegend & keyof CfInteractiveLegendAttributes]?: CfInteractiveLegend[K] } & { [K in keyof CfInteractiveLegend & keyof CfInteractiveLegendAttributes as `attr:${K}`]?: CfInteractiveLegendAttributes[K] } & { [K in keyof CfInteractiveLegend & keyof CfInteractiveLegendAttributes as `prop:${K}`]?: CfInteractiveLegend[K] };
         "cf-key-value-list": Omit<CfKeyValueList, keyof CfKeyValueListAttributes> & { [K in keyof CfKeyValueList & keyof CfKeyValueListAttributes]?: CfKeyValueList[K] } & { [K in keyof CfKeyValueList & keyof CfKeyValueListAttributes as `attr:${K}`]?: CfKeyValueListAttributes[K] } & { [K in keyof CfKeyValueList & keyof CfKeyValueListAttributes as `prop:${K}`]?: CfKeyValueList[K] };
         "cf-key-value-list-row": Omit<CfKeyValueListRow, keyof CfKeyValueListRowAttributes> & { [K in keyof CfKeyValueListRow & keyof CfKeyValueListRowAttributes]?: CfKeyValueListRow[K] } & { [K in keyof CfKeyValueListRow & keyof CfKeyValueListRowAttributes as `attr:${K}`]?: CfKeyValueListRowAttributes[K] } & { [K in keyof CfKeyValueListRow & keyof CfKeyValueListRowAttributes as `prop:${K}`]?: CfKeyValueListRow[K] };
@@ -29968,14 +29945,10 @@ declare module "@stencil/core" {
             /**
              * An inline message states one short fact or result inside a card, a panel, or a table cell. The sentence is the
              * content between the tags. The optional action is a link: its text is `action` and its target is `action-href`. Set
-             * `live` to `status`, or to `alert` for an error, when the message appears after the page has loaded.
+             * `live` to `status`, or to `alert` for an error, when the message appears after the page has loaded. With `plain` it is a line
+             * with no surface, as the fields draw their errors: give the tag an `id` and name it in the `aria-describedby` of the control.
              */
             "cf-inline-message": LocalJSX.IntrinsicElements["cf-inline-message"] & JSXBase.HTMLAttributes<HTMLCfInlineMessageElement>;
-            /**
-             * An inline validation message states what is wrong with one answer and how to fix it, next to that answer. The
-             * message is the content between the tags. Give the tag an `id` and name it in the `aria-describedby` of the control.
-             */
-            "cf-inline-validation-message": LocalJSX.IntrinsicElements["cf-inline-validation-message"] & JSXBase.HTMLAttributes<HTMLCfInlineValidationMessageElement>;
             /**
              * A legend whose items switch series on and off. Each item is a toggle button with aria-pressed. A series keeps its
              * color slot while it is hidden and when the series around it change.

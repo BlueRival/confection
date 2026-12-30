@@ -8,7 +8,7 @@
 
 - Text that a reader needs in order to finish the task: use `body-text`, because helper text is small and muted.
 - A description or source for a figure, a table, or a chart: use `caption-text`.
-- An error message for a field: use `inline-validation-message`.
+- An error message for a field: use `inline-message`.
 - The name of a field or a control: use `label-text`.
 
 ## Content rules

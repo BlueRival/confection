@@ -81,7 +81,7 @@ describe('the elements of the library', () => {
   it('give each message of a wrong field the role of a paragraph', () => {
     const messages = filesUnder('src')
       .filter((file) => file.endsWith('.tsx'))
-      .flatMap((file) => fs.readFileSync(path.join(ROOT, file), 'utf8').match(/<p\b[^>]*cf-inline-validation-message[ "'][^>]*>/g) ?? []);
+      .flatMap((file) => fs.readFileSync(path.join(ROOT, file), 'utf8').match(/<p\b[^>]*cf-inline-message--plain[ "'][^>]*>/g) ?? []);
     expect(messages).not.toEqual([]);
     expect(messages.filter((tag) => !tag.includes(' role="paragraph"'))).toEqual([]);
   });

@@ -19,7 +19,7 @@ import { liveValue } from '../../../shared/live';
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css',
+    '../../feedback/inline-message/inline-message.css',
     'textarea.css',
     '../../../shared/character-count.css',
     '../../../shared/floating-label.css',

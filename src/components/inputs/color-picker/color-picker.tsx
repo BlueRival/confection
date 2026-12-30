@@ -46,7 +46,7 @@ const percent = (part: number): string => `${Math.round(part * 100)}%`;
   styleUrls: [
     '../../../shared/shadow-base.css',
     '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css',
+    '../../feedback/inline-message/inline-message.css',
     '../text-input/text-input.css',
     '../date-picker/date-picker.css',
     '../slider/slider.css',

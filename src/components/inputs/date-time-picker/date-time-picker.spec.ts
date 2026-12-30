@@ -29,7 +29,7 @@ async function moment(settings: Record<string, SettingValue> = {}) {
     field,
     problem,
     group: inside(host, '.cf-field-pair__fields'),
-    errors: () => textsOf(host, '.cf-inline-validation-message'),
+    errors: () => textsOf(host, '.cf-inline-message'),
   };
 }
 
@@ -111,7 +111,7 @@ describe('date-time-picker', () => {
     await leave(field('time'));
     await leave(group);
     expect([host.value, problem(), errors()]).toEqual(['', 'Add a.m. or p.m. to the time, for example 9:30 a.m.', []]);
-    expect(textsOf(picker('time'), '.cf-inline-validation-message')).toEqual(['Error: Add a.m. or p.m. to the time, for example 9:30 a.m.']);
+    expect(textsOf(picker('time'), '.cf-inline-message')).toEqual(['Error: Add a.m. or p.m. to the time, for example 9:30 a.m.']);
   });
 
   it('limits the time on the first and the last day only', async () => {
