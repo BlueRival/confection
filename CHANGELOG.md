@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.40.1 - 2026-12-30
+
+- Internal: Bump minimatch from 11.0.12 to 11.0.31
+
 ## 0.40.0 - 2026-12-30
 
 - Added: a sample of `cf-region-map` that shows one region by its counties.
