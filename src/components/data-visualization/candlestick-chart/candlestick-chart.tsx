@@ -1,6 +1,6 @@
 import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { CfChart } from '../../../shared/chart';
+import { CfRowChart } from '../../../shared/chart';
 import { barBox, formatValue, linearScale, niceTicks, tickFormat } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
 import { categoryAxis, categoryText, chartAnnotation, referenceLine, tickColumn } from '../../../shared/chart-parts/chart-parts';
@@ -42,7 +42,7 @@ import type { TextKey } from '../../../shared/language/english';
   ],
   shadow: true,
 })
-export class CfCandlestickChart extends CfChart {
+export class CfCandlestickChart extends CfRowChart {
   @Element() host!: HTMLElement;
 
   /** The name of the column of periods in the table of the data. Without it, the text `period` of the language of the page: "Period" in English. */

@@ -6,10 +6,10 @@
 
 ## When not to use
 
-- The reader needs only the trend: use `line-chart` with the last value of each period.
+- The reader needs only the trend: use `chart` of the last value of each period.
 - There are only a low and a high value: use `range-bar-chart`.
-- Each period has one value: use `bar-chart`.
-- The chart shows how often values occur: use `histogram`.
+- Each period has one value: use `chart`.
+- The chart shows how often values occur: use the example "Histogram".
 - There are more than about 40 periods: group them into longer periods, such as weeks in place of days.
 
 ## Content rules
@@ -43,6 +43,5 @@
 
 - `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
 - `legend`: the key that it draws.
-- `line-chart`: the trend of one value over time.
 - `range-bar-chart`: a low and a high value for each category.
-- `bar-chart`: one value for each period.
+- `chart`: one value for each period, as bars or as a line.

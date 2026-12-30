@@ -3,7 +3,7 @@
 import { ChartEmpty } from '../../../shared/chart-parts/chart-parts.empty';
 import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { CfChart } from '../../../shared/chart';
+import { CfRowChart } from '../../../shared/chart';
 import { formatValue, wrapLabel, GLYPH } from '../../../shared/chart.helpers';
 import { gridIndex, textWidth, thinEvery, LABEL_GAP, AXIS_GLYPH } from '../../../shared/chart-parts/chart-parts';
 import { FONT, GAP, HEADER, ROW, scaleNameOf, stepOf } from './heatmap.helpers';
@@ -46,7 +46,7 @@ const axisWidth = (text: string): number => textWidth(text, FONT, AXIS_GLYPH);
   ],
   shadow: true,
 })
-export class CfHeatmap extends CfChart {
+export class CfHeatmap extends CfRowChart {
   @Element() host!: HTMLElement;
 
   /** The columns to show, as a list of { key, label, short }. */

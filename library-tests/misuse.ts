@@ -22,7 +22,7 @@ const banner = document.createElement('cf-alert-banner');
 banner.addEventListener('cf-close', (event) => event.detail.reason === 'timeout'); // does not compile: the reason is close-button only
 banner.addEventListener('cf-close', (event) => event.detail.by); // does not compile: the event carries no such detail
 
-const bars = document.createElement('cf-bar-chart');
+const bars = document.createElement('cf-chart');
 bars.data = [{ label: 'May', value: 3, region: { name: 'West' }, since: new Date(0) }];
 bars.data = [{ label: 'May', onPick: () => 'West' }]; // does not compile: a field of a row holds data, not a function
 bars.addEventListener('cf-point-focus', (event) => event.detail.value?.toFixed());

@@ -37,11 +37,11 @@ export const example: Example = {
   title: 'Throughput',
   group: 'Charts',
   description:
-    'How much work a team finishes each week, with a rolling average that smooths the weeks out. It is a `combo-chart` with two series: the weekly count as bars, and the average as a line. A few lines of code compute the average before the chart gets its data.',
+    'How much work a team finishes each week, with a rolling average that smooths the weeks out. It is a `chart` with two series: the weekly count as bars, and the average as a line. A few lines of code compute the average before the chart gets its data.',
   samples: [
     {
       name: 'Fourteen weeks, 4-week average',
-      tag: 'cf-combo-chart',
+      tag: 'cf-chart',
       settings: {
         label: 'Tickets closed each week, July to October 2026',
         categoryLabel: 'Week of',
@@ -54,7 +54,7 @@ export const example: Example = {
     },
     {
       name: 'Eight weeks, 2-week average, small',
-      tag: 'cf-combo-chart',
+      tag: 'cf-chart',
       settings: {
         label: 'Tickets closed each week, September and October 2026',
         size: 'sm',
@@ -67,7 +67,7 @@ export const example: Example = {
     },
     {
       name: 'Six weeks, 3-week average, large',
-      tag: 'cf-combo-chart',
+      tag: 'cf-chart',
       settings: {
         label: 'Tickets closed each week, from September 21, 2026',
         size: 'lg',

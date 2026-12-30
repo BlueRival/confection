@@ -6,11 +6,11 @@
 
 ## When not to use
 
-- The categories are not a cycle: use `bar-chart`.
-- The reader must compare close values: use `bar-chart`. Bars on one straight line are easier to compare than bars around a circle.
+- The categories are not a cycle: use `chart`.
+- The reader must compare close values: use `chart`. Bars on one straight line are easier to compare than bars around a circle.
 - One cycle is compared with another, such as this year with last year: use `radial-line-chart`.
-- The data covers many cycles, such as ten years: use `line-chart`.
-- A value can be below zero: use `bar-chart`. A bar here cannot go inward.
+- The data covers many cycles, such as ten years: use `chart` with `type="line"`.
+- A value can be below zero: use `chart`. A bar here cannot go inward.
 - The parts add up to a whole, and the shares matter: use `pie-chart`.
 
 ## Content rules
@@ -42,6 +42,6 @@
 ## Related items
 
 - `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
-- `bar-chart`: the same values on one straight line, for close comparison.
+- `chart`: the same values on one straight line, for close comparison.
 - `radial-line-chart`: one cycle compared with another.
 - `heatmap`: two cycles at once, such as hours by day of the week.

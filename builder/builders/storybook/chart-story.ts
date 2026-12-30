@@ -24,8 +24,8 @@ export interface ChartPage {
   /** The settings that every chart has, with what they do. */
   readonly settings: readonly { readonly name: string; readonly description: string }[];
   readonly formats: readonly FormatRow[];
-  /** The charts of the live sample. They draw the same data. */
-  readonly sample: readonly { readonly tag: string; readonly title: string }[];
+  /** The charts of the live sample, with the type of the chart that has more than one. They draw the same data. */
+  readonly sample: readonly { readonly tag: string; readonly title: string; readonly type?: string }[];
 }
 
 interface Format {
@@ -42,8 +42,7 @@ export const FORMATS: readonly Format[] = [
     holds: 'A list of labels, each with one number. A label can be a day, written as YYYY-MM-DD.',
     example: "[{ label: 'Storage', value: 41200 }]",
     items: [
-      'bar-chart',
-      'diverging-bar-chart',
+      'chart',
       'funnel-chart',
       'pie-chart',
       'progress-chart',
@@ -56,9 +55,10 @@ export const FORMATS: readonly Format[] = [
   },
   {
     name: 'Several values for each label',
-    holds: 'A list of labels, each with a number for every key. The setting `series` gives each key its name: `[{ key, label }]`.',
+    holds:
+      'A list of labels, each with a number for every key. The setting `series` gives each key its name: `[{ key, label }]`. In a chart of bars, lines and areas, a series can have its own `type` too.',
     example: "[{ label: '2026-10-01', values: { web: 420, phone: 180 } }]",
-    items: ['line-chart', 'area-chart', 'bar-chart', 'combo-chart', 'radar-chart', 'radial-line-chart', 'heatmap'],
+    items: ['chart', 'radar-chart', 'radial-line-chart', 'heatmap'],
   },
   {
     name: 'A range for each label',
@@ -96,17 +96,17 @@ export const FORMATS: readonly Format[] = [
     example: "[{ id: 'US', value: 9800 }]",
     items: ['region-map'],
   },
-  {
-    name: 'Numbers',
-    holds: 'A list of measured numbers. The chart counts how many lie in each range.',
-    example: '[12, 15, 15, 21, 34]',
-    items: ['histogram'],
-  },
   { name: 'One number', holds: 'No list. The setting `value` holds the number.', example: '72', items: ['gauge'] },
 ];
 
 // These draw the same data, so a person can compare them on the page.
-const SAMPLE: readonly string[] = ['bar-chart', 'line-chart', 'area-chart', 'radar-chart', 'heatmap'];
+const SAMPLE: readonly { readonly item: string; readonly title: string; readonly type?: string }[] = [
+  { item: 'chart', title: 'Bars', type: 'bar' },
+  { item: 'chart', title: 'Lines', type: 'line' },
+  { item: 'chart', title: 'Areas', type: 'area' },
+  { item: 'radar-chart', title: 'Radar chart' },
+  { item: 'heatmap', title: 'Heatmap' },
+];
 
 // The data has a table of its own, and a chart sets skeletonActive itself.
 const NOT_SHARED: readonly string[] = ['data', 'series', 'skeletonActive'];
@@ -133,7 +133,9 @@ export function chartPageOf({ prefix, items }: LibraryDescription): ChartPage | 
     formats: FORMATS.map(({ items: ids, ...format }) => ({ ...format, charts: named(ids).map(({ sender }) => sender) })).filter(
       (format) => format.charts.length > 0,
     ),
-    sample: named(SAMPLE).map(({ item, component }) => ({ tag: component.tag, title: item.title })),
+    sample: SAMPLE.flatMap(({ item, title, type }) =>
+      named([item]).map(({ component }) => ({ tag: component.tag, title, ...(type === undefined ? {} : { type }) })),
+    ),
   };
 }
 

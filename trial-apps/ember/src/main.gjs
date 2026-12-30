@@ -3,7 +3,7 @@ import { fn } from '@ember/helper';
 import { renderComponent } from '@ember/renderer';
 import { trackedObject } from '@ember/reactive/collections';
 import {
-  CfAppShell, CfBarChart, CfButton, CfCallout, CfCard, CfCheckbox, CfDataTable, CfStatBlock, CfModalDialog, CfPrimaryNavigation, CfSelect, CfTextInput,
+  CfAppShell, CfChart, CfButton, CfCallout, CfCard, CfCheckbox, CfDataTable, CfStatBlock, CfModalDialog, CfPrimaryNavigation, CfSelect, CfTextInput,
 } from 'design-system/ember';
 import { defineCallout } from 'design-system';
 import 'design-system/styles.css';
@@ -46,7 +46,7 @@ const App = <template>
       <CfCard><CfStatBlock @label="Teams over budget" @value="1" @delta="2" @direction="decrease" @sentiment="positive" @context="compared with September" /></CfCard>
     </div>
     <div class="cf-grid cf-grid--cols-2">
-      <CfBarChart @label="Spend by team" @format="currency" @data={{SPEND}} @references={{BUDGET}} @categoryLabel="Team" @valueLabel="Spend" @summary="Billing is the only team over the $60,000 monthly budget." />
+      <CfChart @label="Spend by team" @format="currency" @data={{SPEND}} @references={{BUDGET}} @categoryLabel="Team" @valueLabel="Spend" @summary="Billing is the only team over the $60,000 monthly budget." />
       <CfDataTable @caption="Largest projects" @columns={{COLUMNS}} @rows={{PROJECTS}} />
     </div>
     <CfCard>

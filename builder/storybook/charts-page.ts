@@ -41,7 +41,7 @@ function checkbox({ text, first }: Choice): { readonly label: HTMLElement; reado
 
 function typeList(sample: ChartPage['sample']): HTMLSelectElement {
   const list = document.createElement('select');
-  list.append(...sample.map(({ tag, title }) => new Option(title, tag)));
+  list.append(...sample.map(({ title }) => new Option(title)));
   return list;
 }
 
@@ -51,9 +51,15 @@ function trySample(sample: ChartPage['sample']): readonly HTMLElement[] {
   const choices = CHOICES.map((choice) => ({ ...choice, ...checkbox(choice) }));
   const place = make('div', '');
   const draw = (): void => {
-    const chart = document.createElement(list.value);
+    const { tag, type } = sample.find(({ title }) => title === list.value) ?? { tag: 'div' };
+    const chart = document.createElement(tag);
     const chosen = choices.map(({ input, settings }) => settings(input.checked));
-    Object.assign(chart, { label: 'Orders this week', summary: 'Thursday had the most orders.', series: SERIES, data: DATA }, ...chosen);
+    Object.assign(
+      chart,
+      { label: 'Orders this week', summary: 'Friday had the most orders, with 810 in total.', series: SERIES, data: DATA },
+      type && { type },
+      ...chosen,
+    );
     place.replaceChildren(chart);
   };
   const controls = make('p', 'browser-choices', make('label', '', 'Chart ', list), ...choices.map(({ label }) => label));
@@ -72,14 +78,16 @@ const first = (prefix: string): readonly HTMLElement[] => [
   make(
     'p',
     '',
-    'Put the tag of a chart in your page and give it a name and its data. The chart draws the axes, the legend, the tooltip and the table.',
+    ...marked(
+      `Add the tag \`${prefix}-chart\` to your HTML and set its label. In JavaScript, give each group a key and a display name in \`chart.series\`. Use those keys in \`chart.data\` to set the values.`,
+    ),
   ),
   block(
-    `<${prefix}-bar-chart label="Orders this week"></${prefix}-bar-chart>`,
+    `<${prefix}-chart label="Orders this week"></${prefix}-chart>`,
     '',
-    `const chart = document.querySelector('${prefix}-bar-chart');`,
+    `const chart = document.querySelector('${prefix}-chart');`,
     "chart.series = [{ key: 'web', label: 'Web' }, { key: 'phone', label: 'Phone' }];",
-    "chart.data = [{ label: 'Mon', values: { web: 420, phone: 180 } }];",
+    "chart.data = [{ label: 'Thu', values: { web: 610, phone: 190 } }];",
   ),
 ];
 
@@ -109,7 +117,9 @@ const formats = ({ formats: rows }: ChartPage): readonly HTMLElement[] => [
   make(
     'p',
     '',
-    ...marked('Charts of the same row take the same list in `data`, so you can change one for another. A value that is missing is `null`.'),
+    ...marked(
+      'Find your chart in the last column and check which fields it needs. Use `data` for a list and `value` for the gauge. Use `null` for a missing value.',
+    ),
   ),
   table(
     ['Format', 'What it holds', 'Example', 'Charts'],
@@ -118,7 +128,7 @@ const formats = ({ formats: rows }: ChartPage): readonly HTMLElement[] => [
 ];
 
 const event = (prefix: string): readonly HTMLElement[] => [
-  make('h2', '', 'Hear which value a person reads'),
+  make('h2', '', 'When a chart value gets focus'),
   make(
     'p',
     '',
@@ -138,7 +148,7 @@ export const showCharts = (page: ChartPage): HTMLElement =>
     make(
       'p',
       '',
-      'Every chart of this library is used in the same way: a name, a list of data, and the same settings for notes, lines, the tooltip, the legend and the table. Learn it once and choose the chart that fits your data. You never draw anything yourself.',
+      'Confection draws charts from the data you supply. This page shows which settings the charts share and which data formats each chart accepts.',
     ),
     ...first(page.prefix),
     ...(page.sample.length > 0 ? trySample(page.sample) : []),

@@ -7,8 +7,8 @@
 ## When not to use
 
 - One amount that gets smaller in each step: use `funnel-chart`.
-- Parts of a whole with no flow between them: use `treemap` or `bar-chart` with `stacked`.
-- Amounts that must be compared exactly: use `bar-chart`. A band is harder to compare than a bar.
+- Parts of a whole with no flow between them: use `treemap` or `chart` with `stacked`.
+- Amounts that must be compared exactly: use `chart`. A band is harder to compare than a bar.
 - Steps of a process, with no amounts: use `diagram-canvas`.
 - A flow that leads back to an earlier stage. The chart cannot show it. It draws nothing and writes the flow to the console.
 
@@ -58,5 +58,5 @@ from.
 
 - `funnel-chart`: one amount through the steps of a process.
 - `treemap`: parts of a whole.
-- `bar-chart`: parts of a few wholes.
+- `chart`: parts of a few wholes.
 - `echart`: a Sankey chart with options of its own.

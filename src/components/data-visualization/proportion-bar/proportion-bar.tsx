@@ -2,7 +2,7 @@
 // table, legend, and proportion bar classes inside its shadow root.
 import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { CfChart } from '../../../shared/chart';
+import { CfRowChart } from '../../../shared/chart';
 import { colorClass, swatchClass, isSeverity, formatValue, GLYPH } from '../../../shared/chart.helpers';
 import type { ChartReading } from '../../../shared/chart.helpers';
 import { MAX_PARTS, GAP, FONT, TALL, THIN, DENSE, MIN_TARGET, pct, block } from './proportion-bar.helpers';
@@ -36,7 +36,7 @@ import type { TextKey } from '../../../shared/language/english';
   ],
   shadow: true,
 })
-export class CfProportionBar extends CfChart {
+export class CfProportionBar extends CfRowChart {
   @Element() host!: HTMLElement;
 
   /** The form of the bar: tall (prints the share of each part) or thin (prints no text). */

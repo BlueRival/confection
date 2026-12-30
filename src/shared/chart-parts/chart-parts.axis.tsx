@@ -211,7 +211,8 @@ export function endLabel({
 }
 
 // Moves through a rows-by-columns grid with the arrow keys, Home and End (Control with Home or End goes to the first or
-// last cell). Returns the new index, -1 for Escape, or undefined when the key is not a grid key. The edges do not wrap.
+// last cell). Returns the new index, -1 for Escape, or undefined when the key is not a grid key. Without an active cell, Escape is left for the dialog
+// around the chart. The edges do not wrap.
 export function gridIndex(event: Pick<KeyboardEvent, 'key' | 'ctrlKey' | 'metaKey'>, active: number, rows: number, cols: number): number | undefined {
   // Every caller draws a grid only when it has a row and a column.
   const at = active < 0 ? 0 : active;
@@ -232,7 +233,7 @@ export function gridIndex(event: Pick<KeyboardEvent, 'key' | 'ctrlKey' | 'metaKe
     case 'End':
       return event.ctrlKey || event.metaKey ? rows * cols - 1 : to(r, cols - 1);
     case 'Escape':
-      return -1;
+      return active < 0 ? undefined : -1;
     default:
       return undefined;
   }

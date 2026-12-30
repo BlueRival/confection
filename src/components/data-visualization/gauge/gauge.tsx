@@ -2,7 +2,7 @@
 // table, legend, and gauge classes inside its shadow root.
 import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { CfChart } from '../../../shared/chart';
+import { CfRowChart } from '../../../shared/chart';
 import { formatValue } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
 import { applyDefaults } from '../../../shared/defaults';
@@ -43,7 +43,7 @@ const DEFAULTS = { bands: [] as GaugeBand[] };
   ],
   shadow: true,
 })
-export class CfGauge extends CfChart {
+export class CfGauge extends CfRowChart {
   @Element() host!: HTMLElement;
 
   /** The number the dial shows, between the lowest and the highest value. */

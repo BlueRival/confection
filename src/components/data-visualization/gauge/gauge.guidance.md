@@ -12,10 +12,10 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
 
 - Progress toward a target: use `progress-chart`, which shows the same fact in a bar that is easier to read.
 - A single headline number, with or without a change: use `stat-block`, with a `delta-indicator` for the change.
-- Several values: use `bar-chart` with horizontal bars. A gauge never has more than 1 value or needle.
+- Several values: use `chart` with horizontal bars. A gauge never has more than 1 value or needle.
 - A value with no bands that matter: use `stat-block`.
-- A value over time: use `line-chart` or `sparkline`.
-- A value in a table row or a small space: use `progress-bar` with `measure`, or `sparkline` with `min` 0 and `max` 100.
+- A value over time: use `chart` with `type="line"`.
+- A value in a table row or a small space: use `progress-bar` with `measure`, or `chart` with `display="spark"`, `min` 0 and `max` 100.
 
 ## Content rules
 
@@ -48,5 +48,4 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
 - `delta-indicator`: the change shown beside a headline number.
 - `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
 - `legend`: the key that it draws.
-- `bar-chart`: several values.
-- `line-chart`: a value over time.
+- `chart`: several values, or one value over time.

@@ -1,6 +1,6 @@
 import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { CfChart } from '../../../shared/chart';
+import { CfRowChart } from '../../../shared/chart';
 import { formatValue } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading, ChartRow } from '../../../shared/chart.helpers';
 import { applyDefaults } from '../../../shared/defaults';
@@ -44,7 +44,7 @@ const COLORS = 8;
   ],
   shadow: true,
 })
-export class CfRadialLineChart extends CfChart {
+export class CfRadialLineChart extends CfRowChart {
   @Element() host!: HTMLElement;
 
   /** The lines to draw, each with its name and the key of its values in each row. */

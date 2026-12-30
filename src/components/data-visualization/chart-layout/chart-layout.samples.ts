@@ -44,7 +44,7 @@ export const samples: readonly Sample[] = [
     },
     html:
       MENU +
-      '<cf-line-chart data-inner="spend" label="Daily spend, October 2026" format="currency" summary="Storefront spent the most each day. Records team spend grew fastest."></cf-line-chart>',
+      '<cf-chart type="line" data-inner="spend" label="Daily spend, October 2026" format="currency" summary="Storefront spent the most each day. Records team spend grew fastest."></cf-chart>',
     inner: { menu: { items: ACTIONS }, spend: { series: SERIES, data: DATA, references: [{ value: 2600, label: 'Daily budget' }] } },
   },
   {
@@ -59,14 +59,14 @@ export const samples: readonly Sample[] = [
     },
     html:
       MENU +
-      '<cf-bar-chart data-inner="findings" label="Open findings by severity" category-label="Severity" value-label="Open findings" summary="Low severity findings are the most common."></cf-bar-chart>',
+      '<cf-chart data-inner="findings" label="Open findings by severity" category-label="Severity" value-label="Open findings" summary="Low severity findings are the most common."></cf-chart>',
     inner: { menu: { items: ACTIONS }, findings: { data: FINDINGS } },
   },
   {
     name: 'Heading only',
     tag: 'cf-chart-layout',
     settings: { eyebrow: 'Last 8 days', heading: 'Signed-in sessions' },
-    html: '<cf-bar-chart data-inner="sessions" label="Signed-in sessions" category-label="Day" value-label="Sessions" size="sm" color="2" summary="Sessions drop on weekends."></cf-bar-chart>',
+    html: '<cf-chart data-inner="sessions" label="Signed-in sessions" category-label="Day" value-label="Sessions" size="sm" color="2" summary="Sessions drop on weekends."></cf-chart>',
     inner: { sessions: { data: SESSIONS } },
   },
 ];

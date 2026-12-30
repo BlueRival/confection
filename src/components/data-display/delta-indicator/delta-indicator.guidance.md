@@ -6,7 +6,7 @@
 ## When not to use
 
 - A headline figure with its change: use `stat-block`, which has the same delta in its footer.
-- A trend over many periods: use `sparkline` or a line chart.
+- A trend over many periods: use `chart`, with `display="spark"` where there is little room.
 - A status that is not a change: use `status`.
 
 ## Content rules

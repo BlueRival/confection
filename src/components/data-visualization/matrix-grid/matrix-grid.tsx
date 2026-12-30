@@ -3,7 +3,7 @@
 import { ChartEmpty } from '../../../shared/chart-parts/chart-parts.empty';
 import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { CfChart } from '../../../shared/chart';
+import { CfRowChart } from '../../../shared/chart';
 import type { ChartReading, ChartRow } from '../../../shared/chart.helpers';
 import { gridIndex, textWidth, fitLines, wrapOrCut, thinEvery, AXIS_GLYPH } from '../../../shared/chart-parts/chart-parts';
 import { FONT, GAP, HEADER, LABEL_FONT, ROW, HALF, DEFAULT_STATUSES } from './matrix-grid.helpers';
@@ -45,7 +45,7 @@ const DEFAULT_LIST: MatrixStatus[] = [...DEFAULT_STATUSES];
   ],
   shadow: true,
 })
-export class CfMatrixGrid extends CfChart {
+export class CfMatrixGrid extends CfRowChart {
   @Element() host!: HTMLElement;
 
   /** The rows to show, as a list of { key, label }. */

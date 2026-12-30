@@ -43,12 +43,12 @@ const card = (heading: string, takeaway: string, chart: string, eyebrow = 'Last 
 const TREND = card(
   'Daily spend compared with the budget',
   'Daily spend stayed under the daily budget.',
-  '<cf-line-chart data-inner="daily" label="Daily spend, October 2026" format="currency" summary="Spend rose slowly through October and stayed under the daily budget."></cf-line-chart>',
+  '<cf-chart type="line" data-inner="daily" label="Daily spend, October 2026" format="currency" summary="Spend rose slowly through October and stayed under the daily budget."></cf-chart>',
 );
 const SERVICE = card(
   'Spend by service',
   'Compute is the largest service.',
-  '<cf-bar-chart orientation="horizontal" sort="value" data-inner="service" label="Spend by service" format="currency" category-label="Service" value-label="Spend, last 30 days" summary="Compute is the largest service."></cf-bar-chart>',
+  '<cf-chart orientation="horizontal" sort="value" data-inner="service" label="Spend by service" format="currency" category-label="Service" value-label="Spend, last 30 days" summary="Compute is the largest service."></cf-chart>',
 );
 const ENVIRONMENT = card(
   'Spend by environment',

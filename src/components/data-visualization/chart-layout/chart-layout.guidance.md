@@ -30,7 +30,7 @@
 ## Related items
 
 - `card`: the frame around it on a page.
-- `line-chart`, `bar-chart`, `pie-chart`: the charts it holds.
+- `chart`, `pie-chart`: the charts it holds.
 - `dropdown-menu`: the actions menu.
 - `legend`: the legend slot.
 - `card`: the frame of a chart on a page of several charts.

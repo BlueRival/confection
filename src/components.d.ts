@@ -11,10 +11,8 @@ import { ChartNote } from "./shared/chart-notes";
 import { ChartReference } from "./shared/reference-line.types";
 import { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
 import { ChartFocus, ChartRow } from "./shared/chart.helpers";
-import { LineSeries } from "./shared/line-chart/line-chart.types";
 import { Ratio } from "./shared/ratio";
 import { GroupPerson } from "./components/media/avatar-group/avatar-group.types";
-import { BarSeries } from "./components/data-visualization/bar-chart/bar-chart.types";
 import { BottomNavigationItem } from "./components/navigation/bottom-navigation/bottom-navigation.types";
 import { BreadcrumbLevel } from "./components/navigation/breadcrumb/breadcrumb.types";
 import { ScatterGroupInput } from "./shared/scatter-plot/scatter-plot.types";
@@ -24,13 +22,13 @@ import { CopyState } from "./components/actions/button/button.copy";
 import { CalendarSelectDetail, DateDisabled } from "./components/inputs/calendar/calendar.types";
 import { CalloutColor, CalloutVariant } from "./components/callouts/callout/callout.types";
 import { CollectionCard, SortOption } from "./components/data-display/card-collection/card-collection.types";
+import { ChartSeries, SeriesType } from "./components/data-visualization/chart/chart.types";
 import { FieldAnswer, FieldProblem } from "./shared/field.types";
 import { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
 import { ClockFaceSelectDetail, MinuteStep } from "./components/inputs/clock-face/clock-face.types";
 import { ColorChoice } from "./components/inputs/color-picker/color-picker.types";
 import { ChooserColumn } from "./components/data-display/column-chooser/column-chooser.types";
 import { DropdownMenuItem, MenuChoice } from "./shared/dropdown-menu/dropdown-menu.types";
-import { BarLineSeries } from "./shared/combo-chart/combo-chart.types";
 import { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
 import { NamedSide } from "./components/diagram/connector/connector.helpers";
 import { DataColumn, DataRow, RowFilter, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
@@ -56,7 +54,6 @@ import { MatrixLine, MatrixStatus } from "./components/data-visualization/matrix
 import { MediaChapter, MediaItem, MediaKind, MediaPlace, MediaQuality, MediaTrack } from "./components/media/media-player/media-player.types";
 import { MenubarMenu } from "./components/navigation/menubar/menubar.types";
 import { StatBlockData } from "./shared/stat-block/stat-block.types";
-import { MiniBarInput } from "./components/data-visualization/mini-bars/mini-bars.types";
 import { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
 import { CodeCharacters } from "./components/inputs/one-time-code-input/one-time-code-input.helpers";
 import { PasswordRule } from "./components/inputs/password-strength/password-strength.types";
@@ -69,7 +66,6 @@ import { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-
 import { MapFile, OpenedRegion } from "./components/data-visualization/region-map/region-map.types";
 import { SelectItem } from "./components/inputs/select/select.types";
 import { SideNavigationItem } from "./components/navigation/side-navigation/side-navigation.types";
-import { SparkValue } from "./components/data-visualization/sparkline/sparkline.types";
 import { StepperStep } from "./components/navigation/stepper/stepper.types";
 import { TableCell, TableColumn } from "./components/data-display/table/table.types";
 import { TimelineEvent, TimelineStatus } from "./components/data-display/timeline/timeline.types";
@@ -81,10 +77,8 @@ export { ChartNote } from "./shared/chart-notes";
 export { ChartReference } from "./shared/reference-line.types";
 export { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
 export { ChartFocus, ChartRow } from "./shared/chart.helpers";
-export { LineSeries } from "./shared/line-chart/line-chart.types";
 export { Ratio } from "./shared/ratio";
 export { GroupPerson } from "./components/media/avatar-group/avatar-group.types";
-export { BarSeries } from "./components/data-visualization/bar-chart/bar-chart.types";
 export { BottomNavigationItem } from "./components/navigation/bottom-navigation/bottom-navigation.types";
 export { BreadcrumbLevel } from "./components/navigation/breadcrumb/breadcrumb.types";
 export { ScatterGroupInput } from "./shared/scatter-plot/scatter-plot.types";
@@ -94,13 +88,13 @@ export { CopyState } from "./components/actions/button/button.copy";
 export { CalendarSelectDetail, DateDisabled } from "./components/inputs/calendar/calendar.types";
 export { CalloutColor, CalloutVariant } from "./components/callouts/callout/callout.types";
 export { CollectionCard, SortOption } from "./components/data-display/card-collection/card-collection.types";
+export { ChartSeries, SeriesType } from "./components/data-visualization/chart/chart.types";
 export { FieldAnswer, FieldProblem } from "./shared/field.types";
 export { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
 export { ClockFaceSelectDetail, MinuteStep } from "./components/inputs/clock-face/clock-face.types";
 export { ColorChoice } from "./components/inputs/color-picker/color-picker.types";
 export { ChooserColumn } from "./components/data-display/column-chooser/column-chooser.types";
 export { DropdownMenuItem, MenuChoice } from "./shared/dropdown-menu/dropdown-menu.types";
-export { BarLineSeries } from "./shared/combo-chart/combo-chart.types";
 export { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
 export { NamedSide } from "./components/diagram/connector/connector.helpers";
 export { DataColumn, DataRow, RowFilter, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
@@ -126,7 +120,6 @@ export { MatrixLine, MatrixStatus } from "./components/data-visualization/matrix
 export { MediaChapter, MediaItem, MediaKind, MediaPlace, MediaQuality, MediaTrack } from "./components/media/media-player/media-player.types";
 export { MenubarMenu } from "./components/navigation/menubar/menubar.types";
 export { StatBlockData } from "./shared/stat-block/stat-block.types";
-export { MiniBarInput } from "./components/data-visualization/mini-bars/mini-bars.types";
 export { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
 export { CodeCharacters } from "./components/inputs/one-time-code-input/one-time-code-input.helpers";
 export { PasswordRule } from "./components/inputs/password-strength/password-strength.types";
@@ -139,7 +132,6 @@ export { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-
 export { MapFile, OpenedRegion } from "./components/data-visualization/region-map/region-map.types";
 export { SelectItem } from "./components/inputs/select/select.types";
 export { SideNavigationItem } from "./components/navigation/side-navigation/side-navigation.types";
-export { SparkValue } from "./components/data-visualization/sparkline/sparkline.types";
 export { StepperStep } from "./components/navigation/stepper/stepper.types";
 export { TableCell, TableColumn } from "./components/data-display/table/table.types";
 export { TimelineEvent, TimelineStatus } from "./components/data-display/timeline/timeline.types";
@@ -329,99 +321,6 @@ export namespace Components {
         "skipLabel"?: string;
     }
     /**
-     * A chart that shows the size of a measure over time as a filled area. One series is one area from zero. Two or more series are parts of a total: each is a
-     * band on the one before it, the first series at the bottom, and a missing value counts as 0. `series` is [{ key, label, slot? }]. `data` is
-     * [{ label, values: { [key]: number } }] in order. Labels that are days, such as 2026-10-01, are placed by date, and any others evenly.
-     */
-    interface CfAreaChart {
-        /**
-          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
-          * @default []
-         */
-        "annotations": ChartNote[];
-        /**
-          * The name of the first column in the table of the data. Without it, "Date" when the labels are days, and "Category" when they are not.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data": ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * Leaves out the lines and the labels of the axes.
-          * @default false
-         */
-        "hideAxes": boolean;
-        /**
-          * Leaves out the legend.
-          * @default false
-         */
-        "hideLegend": boolean;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable": boolean;
-        /**
-          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
-          * @default false
-         */
-        "hideTooltip": boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The highest value of the value axis.
-         */
-        "max"?: number;
-        /**
-          * The lowest value of the value axis.
-         */
-        "min"?: number;
-        /**
-          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
-          * @default []
-         */
-        "references": ChartReference[];
-        /**
-          * The series to draw, each with its name and values.
-          * @default []
-         */
-        "series": LineSeries[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary": string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
-    }
-    /**
      * A box that keeps its shape at every width, whatever is in it: a map, a frame from another site, a video, or a picture. The page does not move when the
      * content arrives, because the box has its height from the start. The content fills the box, also when it has a width and a height of its own.
      */
@@ -536,120 +435,6 @@ export namespace Components {
           * @default 'neutral'
          */
         "tone": BadgeTone;
-    }
-    /**
-     * A chart that compares values across categories as bars. `data` is [{ label, value }]. With `series`, [{ key, label, color }], a row is
-     * [{ label, values: { [key]: number } }], and its bars are side by side, or in one stack with `stacked`. A label that is a day, such as 2026-10-01, is written
-     * as a date.
-     */
-    interface CfBarChart {
-        /**
-          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
-          * @default []
-         */
-        "annotations": ChartNote[];
-        /**
-          * The name of the category column in the table of the data. Without it, the text `category` of the language of the page, or `date` when the labels are days.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The color of the bars of a chart without series, from 1 to 8.
-          * @default 1
-         */
-        "color": number;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data": ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * Leaves out the lines and the labels of the axes.
-          * @default false
-         */
-        "hideAxes": boolean;
-        /**
-          * Leaves out the legend.
-          * @default false
-         */
-        "hideLegend": boolean;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable": boolean;
-        /**
-          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
-          * @default false
-         */
-        "hideTooltip": boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * Which values show at the bars: auto (all where they fit, or the highest), all, or none.
-          * @default 'auto'
-         */
-        "labels": 'auto' | 'all' | 'none';
-        /**
-          * Whether the bars stand (vertical) or lie, with the names of the categories at the left (horizontal).
-          * @default 'vertical'
-         */
-        "orientation": 'vertical' | 'horizontal';
-        /**
-          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
-          * @default []
-         */
-        "references": ChartReference[];
-        /**
-          * The series to draw, each with its key in the values of a row, its name and its color. Without series, each row has one value.
-          * @default []
-         */
-        "series": BarSeries[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * The order of the categories: none (the order of the data) or value (the largest first).
-          * @default 'none'
-         */
-        "sort": 'none' | 'value';
-        /**
-          * Puts the series of a category in one bar, one on the other, and shows their total.
-          * @default false
-         */
-        "stacked": boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary": string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
-        /**
-          * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
-         */
-        "valueLabel"?: string;
     }
     /**
      * A block quote sets a passage from another source apart from the text around it. The quote is the content between
@@ -1502,6 +1287,163 @@ export namespace Components {
         "row"?: number;
     }
     /**
+     * A chart of bars, lines and areas on one axis of values. `data` is [{ label, value }]. With `series`, [{ key, label, type, color }], a row is
+     * [{ label, values: { [key]: number } }], and each series is drawn as its `type` says: bar, line or area. A label that is a day, such as 2026-10-01, is written as a
+     * date. With `display="spark"` the chart is as high as a line of text and has no axes.
+     */
+    interface CfChart {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations": ChartNote[];
+        /**
+          * The name of the category column in the table of the data. Without it, the text `category` of the language of the page, or `date` when the labels are days.
+         */
+        "categoryLabel"?: string;
+        /**
+          * The color of a chart without series, from 1 to 8, or sign: one color for bars above zero, another for those below, and a sign at each value.
+          * @default 1
+         */
+        "color": number | 'sign';
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data": ChartRow[];
+        /**
+          * With `display="spark"`: hides the chart from assistive technology, for one beside a number that says the same.
+          * @default false
+         */
+        "decorative": boolean;
+        /**
+          * The full chart, or spark: a small one for a line of text, a table cell or a card, with no axes, legend or table.
+          * @default 'full'
+         */
+        "display": 'full' | 'spark';
+        /**
+          * Draws every bar but the last in a quiet color.
+          * @default false
+         */
+        "emphasizeLast": boolean;
+        /**
+          * With `display="spark"`: a press on the small chart opens the full one in a dialog.
+          * @default false
+         */
+        "expandable": boolean;
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format": NumberFormat;
+        /**
+          * The level of the headings of the small charts, from 1 to 6, that fits the outline of the page.
+          * @default 3
+         */
+        "headingLevel": number;
+        /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes": boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable": boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip": boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Which values show at the bars: auto (all where they fit, or the highest), all, or none.
+          * @default 'auto'
+         */
+        "labels": 'auto' | 'all' | 'none';
+        /**
+          * One chart with all series, or a small chart for each: auto (small charts for more than 4 lines), single, or multiples.
+          * @default 'auto'
+         */
+        "layout": 'auto' | 'single' | 'multiples';
+        /**
+          * The highest value of the value axis.
+         */
+        "max"?: number;
+        /**
+          * The lowest value of the value axis. A chart with a bar or an area always holds zero.
+         */
+        "min"?: number;
+        /**
+          * The direction of the bars: vertical, or horizontal with the names of the categories at the left. A chart with a line or an area is always vertical.
+          * @default 'vertical'
+         */
+        "orientation": 'vertical' | 'horizontal';
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references": ChartReference[];
+        /**
+          * The series to draw, each with its key in the values of a row, its name, its type (bar, line, or area) and its color (1 to 8, or a severity). One with `plan` is a dashed line. Without series, each row has one value.
+          * @default []
+         */
+        "series": ChartSeries[];
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": Size;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * The order of the categories: none (the order of the data) or value (the largest first).
+          * @default 'none'
+         */
+        "sort": 'none' | 'value';
+        /**
+          * Puts the bars of a category in one bar, one on the other, or the areas in bands, and shows their total.
+          * @default false
+         */
+        "stacked": boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * How a series is drawn that does not say it itself, and the values of a chart without series: bar, line, or area.
+          * @default 'bar'
+         */
+        "type": SeriesType;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit": string;
+        /**
+          * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
+         */
+        "valueLabel"?: string;
+    }
+    /**
      * The arrangement around one chart: its title, a one-sentence takeaway, a legend, the date of the data, and actions. It has no frame of its
      * own. Put it in a `cf-card`, on a slide, in a report, or on the page.
      */
@@ -2006,91 +1948,6 @@ export namespace Components {
           * @default 'primary'
          */
         "variant": MenuButtonVariant;
-    }
-    /**
-     * A chart that shows bars and lines on one value scale, such as monthly spend as bars and the budget as a line. It has
-     * one value axis and never a second one. `series` is [{ key, label, type: 'bar' | 'line', slot }]. `data` is
-     * [{ label, values: { [key]: number } }].
-     */
-    interface CfComboChart {
-        /**
-          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
-          * @default []
-         */
-        "annotations": ChartNote[];
-        /**
-          * The name of the category column in the table of the data. Without it, the text `period` of the language of the page: "Period" in English.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data": ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * Leaves out the lines and the labels of the axes.
-          * @default false
-         */
-        "hideAxes": boolean;
-        /**
-          * Leaves out the legend.
-          * @default false
-         */
-        "hideLegend": boolean;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable": boolean;
-        /**
-          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
-          * @default false
-         */
-        "hideTooltip": boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
-          * @default []
-         */
-        "references": ChartReference[];
-        /**
-          * The series to draw, each with its name and values.
-          * @default []
-         */
-        "series": BarLineSeries[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary": string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
     }
     /**
      * An editable combobox with a list of suggestions. The user types, the list narrows to the matching options, and the
@@ -2935,102 +2792,6 @@ export namespace Components {
           * @default ''
          */
         "statusText": string;
-    }
-    /**
-     * A chart that compares a change across categories as horizontal bars that run right (increase) or left (decrease) from
-     * a zero line. `data` is [{ label, value }].
-     */
-    interface CfDivergingBarChart {
-        /**
-          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
-          * @default []
-         */
-        "annotations": ChartNote[];
-        /**
-          * The name of the category column in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data": ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'percent'
-         */
-        "format": NumberFormat;
-        /**
-          * Leaves out the lines and the labels of the axes.
-          * @default false
-         */
-        "hideAxes": boolean;
-        /**
-          * Leaves out the legend.
-          * @default false
-         */
-        "hideLegend": boolean;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable": boolean;
-        /**
-          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
-          * @default false
-         */
-        "hideTooltip": boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The name of the bars below zero. Without it, the text `decrease` of the language of the page: "Decrease" in English.
-         */
-        "negativeLabel"?: string;
-        /**
-          * The name of the bars above zero. Without it, the text `increase` of the language of the page: "Increase" in English.
-         */
-        "positiveLabel"?: string;
-        /**
-          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
-          * @default []
-         */
-        "references": ChartReference[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * The order of the bars: value (largest increase first) or none (the order of the data).
-          * @default 'value'
-         */
-        "sort": 'value' | 'none';
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary": string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
-        /**
-          * The name of the value column in the table of the data. Without it, the text `change` of the language of the page: "Change" in English.
-         */
-        "valueLabel"?: string;
     }
     /**
      * A document canvas shows the content between its tags as a document on paper. It splits the content into sheets by itself,
@@ -4138,113 +3899,6 @@ export namespace Components {
         "valueLabel"?: string;
     }
     /**
-     * A chart that shows how many values fall into each range. `data` is an array of numbers. The chart picks clean bin
-     * edges, or uses `bin-width` or `bin-count`. `format` and `unit` describe the measured values, and the vertical axis
-     * counts them.
-     */
-    interface CfHistogram {
-        /**
-          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
-          * @default []
-         */
-        "annotations": ChartNote[];
-        /**
-          * The number of bins. 0 lets the chart choose.
-          * @default 0
-         */
-        "binCount": number;
-        /**
-          * The width of a bin, in the unit of the data. 0 lets the chart choose.
-          * @default 0
-         */
-        "binWidth": number;
-        /**
-          * The categorical color of the bars, from 1 to 8.
-          * @default 1
-         */
-        "color": number;
-        /**
-          * The name of the count column in the table of the data. Without it, the text `count` of the language of the page: "Count" in English.
-         */
-        "countLabel"?: string;
-        /**
-          * The numbers to count, in any order.
-          * @default []
-         */
-        "data": number[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * Leaves out the lines and the labels of the axes.
-          * @default false
-         */
-        "hideAxes": boolean;
-        /**
-          * Leaves out the legend.
-          * @default false
-         */
-        "hideLegend": boolean;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable": boolean;
-        /**
-          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
-          * @default false
-         */
-        "hideTooltip": boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The highest value, the end of the last bin. Left out, the highest value of the data.
-         */
-        "max"?: number;
-        /**
-          * The lowest value, the start of the first bin. Left out, the lowest value of the data.
-         */
-        "min"?: number;
-        /**
-          * The name of the range column in the table of the data. Without it, the text `range` of the language of the page: "Range" in English.
-         */
-        "rangeLabel"?: string;
-        /**
-          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
-          * @default []
-         */
-        "references": ChartReference[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary": string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
-    }
-    /**
      * A card with a preview of what a link leads to. It opens when a mouse rests on the link or the keyboard focus reaches
      * it, and stays open while the pointer or the focus is on the link or the card. Escape closes it. A touch does not open
      * it: the touch follows the link. Everything in the card is therefore also on the page that the link leads to.
@@ -4662,113 +4316,6 @@ export namespace Components {
           * @default ''
          */
         "trigger": string;
-    }
-    /**
-     * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
-     * [{ label, values: { [key]: number } }] in order. Labels that are days, such as 2026-10-01, are placed by date, and any others evenly. A series takes the categorical color of its
-     * position in `series`, or of its `slot` (1 to 8) when it has one, so a series keeps its color when others are removed.
-     * A series with `plan: true` is a plan, a target or a forecast: its line is dashed, in a neutral color, with no label at its end.
-     * `references` is [{ value, label, variant }] and draws a reference line for each. `annotations`
-     * is [{ at, series, text }] and labels the point of a series. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
-     * With more than 4 series, or with `layout` set to `multiples`, each series gets a small chart of its own, with its name as a heading, and all of them share one scale.
-     */
-    interface CfLineChart {
-        /**
-          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
-          * @default []
-         */
-        "annotations": ChartNote[];
-        /**
-          * The name of the first column in the table of the data. Without it, "Date" when the labels are days, and "Category" when they are not.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data": ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * The level of the headings of the small charts, from 1 to 6, that fits the outline of the page.
-          * @default 3
-         */
-        "headingLevel": number;
-        /**
-          * Leaves out the lines and the labels of the axes.
-          * @default false
-         */
-        "hideAxes": boolean;
-        /**
-          * Leaves out the legend.
-          * @default false
-         */
-        "hideLegend": boolean;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable": boolean;
-        /**
-          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
-          * @default false
-         */
-        "hideTooltip": boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * One chart with all series, or a small chart for each: auto (one chart for up to 4 series), single, or multiples.
-          * @default 'auto'
-         */
-        "layout": 'auto' | 'single' | 'multiples';
-        /**
-          * The highest value of the value axis.
-         */
-        "max"?: number;
-        /**
-          * The lowest value of the value axis.
-         */
-        "min"?: number;
-        /**
-          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
-          * @default []
-         */
-        "references": ChartReference[];
-        /**
-          * The series to draw, each with its name and values.
-          * @default []
-         */
-        "series": LineSeries[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary": string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
     }
     /**
      * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
@@ -5260,57 +4807,6 @@ export namespace Components {
           * @default ''
          */
         "period": string;
-    }
-    /**
-     * A tiny bar series with no axes, for a table cell or a tile. Its size comes from its container: the height is 1.5em of
-     * the text around it, and the width is 6em unless the container sets it. `data` is an array of numbers or of
-     * { label, value }.
-     */
-    interface CfMiniBars {
-        /**
-          * The categorical color of the bars, from 1 to 8.
-          * @default 1
-         */
-        "color": number;
-        /**
-          * The data to draw: a list of numbers, or of { label, value }.
-          * @default []
-         */
-        "data": MiniBarInput[];
-        /**
-          * Hides the drawing from assistive technology, for bars that sit beside a number that says the same.
-          * @default false
-         */
-        "decorative": boolean;
-        /**
-          * Draws every bar but the last one in a muted color.
-          * @default false
-         */
-        "emphasizeLast": boolean;
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
     }
     /**
      * A window that blocks the page until the user responds. It uses the native dialog element and `showModal()`.
@@ -7737,75 +7233,6 @@ export namespace Components {
         "value": string;
     }
     /**
-     * A tiny line with no axes that shows a trend beside a number. Its size comes from its container: the height is
-     * 1.5em of the text around it, and the width is 6em unless the container sets it. The large size is 3em by 12em.
-     * The line fills the height between its lowest and highest value. With `min` and `max` the scale is fixed, such as 0 to 100
-     * for a percent, so sparklines can be compared with each other. `target` draws a line at a value to reach.
-     */
-    interface CfSparkline {
-        /**
-          * Fills the area under the line.
-          * @default false
-         */
-        "area": boolean;
-        /**
-          * The categorical color of the line, from 1 to 8.
-          * @default 1
-         */
-        "color": number;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data": SparkValue[];
-        /**
-          * Hides the drawing from assistive technology, for a sparkline that sits beside a number that says the same.
-          * @default false
-         */
-        "decorative": boolean;
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The value at the top of the scale, drawn as a line. Without it, the scale ends at the highest value.
-         */
-        "max"?: number;
-        /**
-          * The value at the bottom of the scale, drawn as a line. Without it, the scale starts at the lowest value.
-         */
-        "min"?: number;
-        /**
-          * The size of the sparkline: md, or lg for 3em by 12em.
-          * @default 'md'
-         */
-        "size": 'md' | 'lg';
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * A target to draw as a line across the scale.
-         */
-        "target"?: number;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
-    }
-    /**
      * A turning ring that shows work in progress in a button-sized or small region. The host has `role="status"`.
      */
     interface CfSpinner {
@@ -9310,14 +8737,6 @@ export interface CfAppShellCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfAppShellElement;
 }
-export interface CfAreaChartCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfAreaChartElement;
-}
-export interface CfBarChartCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfBarChartElement;
-}
 export interface CfBottomNavigationCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfBottomNavigationElement;
@@ -9358,6 +8777,10 @@ export interface CfCellGridCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfCellGridElement;
 }
+export interface CfChartCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfChartElement;
+}
 export interface CfChatCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfChatElement;
@@ -9394,10 +8817,6 @@ export interface CfComboButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfComboButtonElement;
 }
-export interface CfComboChartCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfComboChartElement;
-}
 export interface CfComboboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfComboboxElement;
@@ -9425,10 +8844,6 @@ export interface CfDateRangePickerCustomEvent<T> extends CustomEvent<T> {
 export interface CfDetailsCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfDetailsElement;
-}
-export interface CfDivergingBarChartCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfDivergingBarChartElement;
 }
 export interface CfDocumentCanvasCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -9494,10 +8909,6 @@ export interface CfHeatmapCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfHeatmapElement;
 }
-export interface CfHistogramCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfHistogramElement;
-}
 export interface CfHoverCardCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfHoverCardElement;
@@ -9530,10 +8941,6 @@ export interface CfLightboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfLightboxElement;
 }
-export interface CfLineChartCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfLineChartElement;
-}
 export interface CfLinkCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfLinkElement;
@@ -9565,10 +8972,6 @@ export interface CfMediaPlayerCustomEvent<T> extends CustomEvent<T> {
 export interface CfMenubarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfMenubarElement;
-}
-export interface CfMiniBarsCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfMiniBarsElement;
 }
 export interface CfModalDialogCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -9677,10 +9080,6 @@ export interface CfSideNavigationCustomEvent<T> extends CustomEvent<T> {
 export interface CfSliderCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfSliderElement;
-}
-export interface CfSparklineCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfSparklineElement;
 }
 export interface CfSplitPanelScreenCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -9887,33 +9286,6 @@ declare global {
         prototype: HTMLCfAppShellElement;
         new (): HTMLCfAppShellElement;
     };
-    interface HTMLCfAreaChartElementEventMap {
-        "cf-click": HeldKeys;
-        "cf-key-down": KeyDetail;
-        "cf-key-up": KeyDetail;
-        "cf-focus": void;
-        "cf-blur": void;
-        "cf-point-focus": ChartFocus;
-    }
-    /**
-     * A chart that shows the size of a measure over time as a filled area. One series is one area from zero. Two or more series are parts of a total: each is a
-     * band on the one before it, the first series at the bottom, and a missing value counts as 0. `series` is [{ key, label, slot? }]. `data` is
-     * [{ label, values: { [key]: number } }] in order. Labels that are days, such as 2026-10-01, are placed by date, and any others evenly.
-     */
-    interface HTMLCfAreaChartElement extends Components.CfAreaChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfAreaChartElementEventMap>(type: K, listener: (this: HTMLCfAreaChartElement, ev: CfAreaChartCustomEvent<HTMLCfAreaChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfAreaChartElementEventMap>(type: K, listener: (this: HTMLCfAreaChartElement, ev: CfAreaChartCustomEvent<HTMLCfAreaChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfAreaChartElement: {
-        prototype: HTMLCfAreaChartElement;
-        new (): HTMLCfAreaChartElement;
-    };
     /**
      * A box that keeps its shape at every width, whatever is in it: a map, a frame from another site, a video, or a picture. The page does not move when the
      * content arrives, because the box has its height from the start. The content fills the box, also when it has a width and a height of its own.
@@ -9956,33 +9328,6 @@ declare global {
     var HTMLCfBadgeElement: {
         prototype: HTMLCfBadgeElement;
         new (): HTMLCfBadgeElement;
-    };
-    interface HTMLCfBarChartElementEventMap {
-        "cf-click": HeldKeys;
-        "cf-key-down": KeyDetail;
-        "cf-key-up": KeyDetail;
-        "cf-focus": void;
-        "cf-blur": void;
-        "cf-point-focus": ChartFocus;
-    }
-    /**
-     * A chart that compares values across categories as bars. `data` is [{ label, value }]. With `series`, [{ key, label, color }], a row is
-     * [{ label, values: { [key]: number } }], and its bars are side by side, or in one stack with `stacked`. A label that is a day, such as 2026-10-01, is written
-     * as a date.
-     */
-    interface HTMLCfBarChartElement extends Components.CfBarChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfBarChartElementEventMap>(type: K, listener: (this: HTMLCfBarChartElement, ev: CfBarChartCustomEvent<HTMLCfBarChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfBarChartElementEventMap>(type: K, listener: (this: HTMLCfBarChartElement, ev: CfBarChartCustomEvent<HTMLCfBarChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfBarChartElement: {
-        prototype: HTMLCfBarChartElement;
-        new (): HTMLCfBarChartElement;
     };
     /**
      * A block quote sets a passage from another source apart from the text around it. The quote is the content between
@@ -10324,6 +9669,33 @@ declare global {
         prototype: HTMLCfCellGridCellElement;
         new (): HTMLCfCellGridCellElement;
     };
+    interface HTMLCfChartElementEventMap {
+        "cf-click": HeldKeys;
+        "cf-key-down": KeyDetail;
+        "cf-key-up": KeyDetail;
+        "cf-focus": void;
+        "cf-blur": void;
+        "cf-point-focus": ChartFocus;
+    }
+    /**
+     * A chart of bars, lines and areas on one axis of values. `data` is [{ label, value }]. With `series`, [{ key, label, type, color }], a row is
+     * [{ label, values: { [key]: number } }], and each series is drawn as its `type` says: bar, line or area. A label that is a day, such as 2026-10-01, is written as a
+     * date. With `display="spark"` the chart is as high as a line of text and has no axes.
+     */
+    interface HTMLCfChartElement extends Components.CfChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfChartElementEventMap>(type: K, listener: (this: HTMLCfChartElement, ev: CfChartCustomEvent<HTMLCfChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfChartElementEventMap>(type: K, listener: (this: HTMLCfChartElement, ev: CfChartCustomEvent<HTMLCfChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCfChartElement: {
+        prototype: HTMLCfChartElement;
+        new (): HTMLCfChartElement;
+    };
     /**
      * The arrangement around one chart: its title, a one-sentence takeaway, a legend, the date of the data, and actions. It has no frame of its
      * own. Put it in a `cf-card`, on a slide, in a report, or on the page.
@@ -10583,33 +9955,6 @@ declare global {
     var HTMLCfComboButtonElement: {
         prototype: HTMLCfComboButtonElement;
         new (): HTMLCfComboButtonElement;
-    };
-    interface HTMLCfComboChartElementEventMap {
-        "cf-click": HeldKeys;
-        "cf-key-down": KeyDetail;
-        "cf-key-up": KeyDetail;
-        "cf-focus": void;
-        "cf-blur": void;
-        "cf-point-focus": ChartFocus;
-    }
-    /**
-     * A chart that shows bars and lines on one value scale, such as monthly spend as bars and the budget as a line. It has
-     * one value axis and never a second one. `series` is [{ key, label, type: 'bar' | 'line', slot }]. `data` is
-     * [{ label, values: { [key]: number } }].
-     */
-    interface HTMLCfComboChartElement extends Components.CfComboChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfComboChartElementEventMap>(type: K, listener: (this: HTMLCfComboChartElement, ev: CfComboChartCustomEvent<HTMLCfComboChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfComboChartElementEventMap>(type: K, listener: (this: HTMLCfComboChartElement, ev: CfComboChartCustomEvent<HTMLCfComboChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfComboChartElement: {
-        prototype: HTMLCfComboChartElement;
-        new (): HTMLCfComboChartElement;
     };
     interface HTMLCfComboboxElementEventMap {
         "cf-click": HeldKeys;
@@ -10894,32 +10239,6 @@ declare global {
     var HTMLCfDiagramNodeElement: {
         prototype: HTMLCfDiagramNodeElement;
         new (): HTMLCfDiagramNodeElement;
-    };
-    interface HTMLCfDivergingBarChartElementEventMap {
-        "cf-click": HeldKeys;
-        "cf-key-down": KeyDetail;
-        "cf-key-up": KeyDetail;
-        "cf-focus": void;
-        "cf-blur": void;
-        "cf-point-focus": ChartFocus;
-    }
-    /**
-     * A chart that compares a change across categories as horizontal bars that run right (increase) or left (decrease) from
-     * a zero line. `data` is [{ label, value }].
-     */
-    interface HTMLCfDivergingBarChartElement extends Components.CfDivergingBarChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfDivergingBarChartElementEventMap>(type: K, listener: (this: HTMLCfDivergingBarChartElement, ev: CfDivergingBarChartCustomEvent<HTMLCfDivergingBarChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfDivergingBarChartElementEventMap>(type: K, listener: (this: HTMLCfDivergingBarChartElement, ev: CfDivergingBarChartCustomEvent<HTMLCfDivergingBarChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfDivergingBarChartElement: {
-        prototype: HTMLCfDivergingBarChartElement;
-        new (): HTMLCfDivergingBarChartElement;
     };
     interface HTMLCfDocumentCanvasElementEventMap {
         "cf-change": { pages: number };
@@ -11443,33 +10762,6 @@ declare global {
         prototype: HTMLCfHeatmapElement;
         new (): HTMLCfHeatmapElement;
     };
-    interface HTMLCfHistogramElementEventMap {
-        "cf-click": HeldKeys;
-        "cf-key-down": KeyDetail;
-        "cf-key-up": KeyDetail;
-        "cf-focus": void;
-        "cf-blur": void;
-        "cf-point-focus": ChartFocus;
-    }
-    /**
-     * A chart that shows how many values fall into each range. `data` is an array of numbers. The chart picks clean bin
-     * edges, or uses `bin-width` or `bin-count`. `format` and `unit` describe the measured values, and the vertical axis
-     * counts them.
-     */
-    interface HTMLCfHistogramElement extends Components.CfHistogram, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfHistogramElementEventMap>(type: K, listener: (this: HTMLCfHistogramElement, ev: CfHistogramCustomEvent<HTMLCfHistogramElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfHistogramElementEventMap>(type: K, listener: (this: HTMLCfHistogramElement, ev: CfHistogramCustomEvent<HTMLCfHistogramElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfHistogramElement: {
-        prototype: HTMLCfHistogramElement;
-        new (): HTMLCfHistogramElement;
-    };
     interface HTMLCfHoverCardElementEventMap {
         "cf-open": void;
         "cf-close": void;
@@ -11712,37 +11004,6 @@ declare global {
     var HTMLCfLightboxElement: {
         prototype: HTMLCfLightboxElement;
         new (): HTMLCfLightboxElement;
-    };
-    interface HTMLCfLineChartElementEventMap {
-        "cf-click": HeldKeys;
-        "cf-key-down": KeyDetail;
-        "cf-key-up": KeyDetail;
-        "cf-focus": void;
-        "cf-blur": void;
-        "cf-point-focus": ChartFocus;
-    }
-    /**
-     * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
-     * [{ label, values: { [key]: number } }] in order. Labels that are days, such as 2026-10-01, are placed by date, and any others evenly. A series takes the categorical color of its
-     * position in `series`, or of its `slot` (1 to 8) when it has one, so a series keeps its color when others are removed.
-     * A series with `plan: true` is a plan, a target or a forecast: its line is dashed, in a neutral color, with no label at its end.
-     * `references` is [{ value, label, variant }] and draws a reference line for each. `annotations`
-     * is [{ at, series, text }] and labels the point of a series. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
-     * With more than 4 series, or with `layout` set to `multiples`, each series gets a small chart of its own, with its name as a heading, and all of them share one scale.
-     */
-    interface HTMLCfLineChartElement extends Components.CfLineChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfLineChartElementEventMap>(type: K, listener: (this: HTMLCfLineChartElement, ev: CfLineChartCustomEvent<HTMLCfLineChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfLineChartElementEventMap>(type: K, listener: (this: HTMLCfLineChartElement, ev: CfLineChartCustomEvent<HTMLCfLineChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfLineChartElement: {
-        prototype: HTMLCfLineChartElement;
-        new (): HTMLCfLineChartElement;
     };
     interface HTMLCfLinkElementEventMap {
         "cf-click": HeldKeys;
@@ -12013,32 +11274,6 @@ declare global {
     var HTMLCfMetricStripElement: {
         prototype: HTMLCfMetricStripElement;
         new (): HTMLCfMetricStripElement;
-    };
-    interface HTMLCfMiniBarsElementEventMap {
-        "cf-click": HeldKeys;
-        "cf-key-down": KeyDetail;
-        "cf-key-up": KeyDetail;
-        "cf-focus": void;
-        "cf-blur": void;
-    }
-    /**
-     * A tiny bar series with no axes, for a table cell or a tile. Its size comes from its container: the height is 1.5em of
-     * the text around it, and the width is 6em unless the container sets it. `data` is an array of numbers or of
-     * { label, value }.
-     */
-    interface HTMLCfMiniBarsElement extends Components.CfMiniBars, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfMiniBarsElementEventMap>(type: K, listener: (this: HTMLCfMiniBarsElement, ev: CfMiniBarsCustomEvent<HTMLCfMiniBarsElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfMiniBarsElementEventMap>(type: K, listener: (this: HTMLCfMiniBarsElement, ev: CfMiniBarsCustomEvent<HTMLCfMiniBarsElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfMiniBarsElement: {
-        prototype: HTMLCfMiniBarsElement;
-        new (): HTMLCfMiniBarsElement;
     };
     interface HTMLCfModalDialogElementEventMap {
         "cf-click": HeldKeys;
@@ -12973,33 +12208,6 @@ declare global {
         prototype: HTMLCfSliderElement;
         new (): HTMLCfSliderElement;
     };
-    interface HTMLCfSparklineElementEventMap {
-        "cf-click": HeldKeys;
-        "cf-key-down": KeyDetail;
-        "cf-key-up": KeyDetail;
-        "cf-focus": void;
-        "cf-blur": void;
-    }
-    /**
-     * A tiny line with no axes that shows a trend beside a number. Its size comes from its container: the height is
-     * 1.5em of the text around it, and the width is 6em unless the container sets it. The large size is 3em by 12em.
-     * The line fills the height between its lowest and highest value. With `min` and `max` the scale is fixed, such as 0 to 100
-     * for a percent, so sparklines can be compared with each other. `target` draws a line at a value to reach.
-     */
-    interface HTMLCfSparklineElement extends Components.CfSparkline, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfSparklineElementEventMap>(type: K, listener: (this: HTMLCfSparklineElement, ev: CfSparklineCustomEvent<HTMLCfSparklineElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfSparklineElementEventMap>(type: K, listener: (this: HTMLCfSparklineElement, ev: CfSparklineCustomEvent<HTMLCfSparklineElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfSparklineElement: {
-        prototype: HTMLCfSparklineElement;
-        new (): HTMLCfSparklineElement;
-    };
     /**
      * A turning ring that shows work in progress in a button-sized or small region. The host has `role="status"`.
      */
@@ -13651,12 +12859,10 @@ declare global {
         "cf-alert-banner": HTMLCfAlertBannerElement;
         "cf-alluvial-chart": HTMLCfAlluvialChartElement;
         "cf-app-shell": HTMLCfAppShellElement;
-        "cf-area-chart": HTMLCfAreaChartElement;
         "cf-aspect-ratio": HTMLCfAspectRatioElement;
         "cf-avatar": HTMLCfAvatarElement;
         "cf-avatar-group": HTMLCfAvatarGroupElement;
         "cf-badge": HTMLCfBadgeElement;
-        "cf-bar-chart": HTMLCfBarChartElement;
         "cf-block-quote": HTMLCfBlockQuoteElement;
         "cf-bottom-navigation": HTMLCfBottomNavigationElement;
         "cf-breadcrumb": HTMLCfBreadcrumbElement;
@@ -13672,6 +12878,7 @@ declare global {
         "cf-carousel": HTMLCfCarouselElement;
         "cf-cell-grid": HTMLCfCellGridElement;
         "cf-cell-grid-cell": HTMLCfCellGridCellElement;
+        "cf-chart": HTMLCfChartElement;
         "cf-chart-layout": HTMLCfChartLayoutElement;
         "cf-chat": HTMLCfChatElement;
         "cf-chat-message": HTMLCfChatMessageElement;
@@ -13682,7 +12889,6 @@ declare global {
         "cf-color-picker": HTMLCfColorPickerElement;
         "cf-column-chooser": HTMLCfColumnChooserElement;
         "cf-combo-button": HTMLCfComboButtonElement;
-        "cf-combo-chart": HTMLCfComboChartElement;
         "cf-combobox": HTMLCfComboboxElement;
         "cf-confidence-indicator": HTMLCfConfidenceIndicatorElement;
         "cf-confirmation-dialog": HTMLCfConfirmationDialogElement;
@@ -13696,7 +12902,6 @@ declare global {
         "cf-diagram-canvas": HTMLCfDiagramCanvasElement;
         "cf-diagram-group": HTMLCfDiagramGroupElement;
         "cf-diagram-node": HTMLCfDiagramNodeElement;
-        "cf-diverging-bar-chart": HTMLCfDivergingBarChartElement;
         "cf-document-canvas": HTMLCfDocumentCanvasElement;
         "cf-drawer": HTMLCfDrawerElement;
         "cf-drill-down": HTMLCfDrillDownElement;
@@ -13718,7 +12923,6 @@ declare global {
         "cf-gantt-chart": HTMLCfGanttChartElement;
         "cf-gauge": HTMLCfGaugeElement;
         "cf-heatmap": HTMLCfHeatmapElement;
-        "cf-histogram": HTMLCfHistogramElement;
         "cf-hover-card": HTMLCfHoverCardElement;
         "cf-image": HTMLCfImageElement;
         "cf-image-gallery": HTMLCfImageGalleryElement;
@@ -13730,7 +12934,6 @@ declare global {
         "cf-legend": HTMLCfLegendElement;
         "cf-legend-item": HTMLCfLegendItemElement;
         "cf-lightbox": HTMLCfLightboxElement;
-        "cf-line-chart": HTMLCfLineChartElement;
         "cf-link": HTMLCfLinkElement;
         "cf-link-list": HTMLCfLinkListElement;
         "cf-link-list-item": HTMLCfLinkListItemElement;
@@ -13743,7 +12946,6 @@ declare global {
         "cf-media-player": HTMLCfMediaPlayerElement;
         "cf-menubar": HTMLCfMenubarElement;
         "cf-metric-strip": HTMLCfMetricStripElement;
-        "cf-mini-bars": HTMLCfMiniBarsElement;
         "cf-modal-dialog": HTMLCfModalDialogElement;
         "cf-multiselect": HTMLCfMultiselectElement;
         "cf-number-input": HTMLCfNumberInputElement;
@@ -13785,7 +12987,6 @@ declare global {
         "cf-signature-block-signer": HTMLCfSignatureBlockSignerElement;
         "cf-skeleton": HTMLCfSkeletonElement;
         "cf-slider": HTMLCfSliderElement;
-        "cf-sparkline": HTMLCfSparklineElement;
         "cf-spinner": HTMLCfSpinnerElement;
         "cf-split-panel-screen": HTMLCfSplitPanelScreenElement;
         "cf-split-panel-trigger": HTMLCfSplitPanelTriggerElement;
@@ -14113,119 +13314,6 @@ declare namespace LocalJSX {
         "skipLabel"?: string;
     }
     /**
-     * A chart that shows the size of a measure over time as a filled area. One series is one area from zero. Two or more series are parts of a total: each is a
-     * band on the one before it, the first series at the bottom, and a missing value counts as 0. `series` is [{ key, label, slot? }]. `data` is
-     * [{ label, values: { [key]: number } }] in order. Labels that are days, such as 2026-10-01, are placed by date, and any others evenly.
-     */
-    interface CfAreaChart {
-        /**
-          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
-          * @default []
-         */
-        "annotations"?: ChartNote[];
-        /**
-          * The name of the first column in the table of the data. Without it, "Date" when the labels are days, and "Category" when they are not.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data"?: ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * Leaves out the lines and the labels of the axes.
-          * @default false
-         */
-        "hideAxes"?: boolean;
-        /**
-          * Leaves out the legend.
-          * @default false
-         */
-        "hideLegend"?: boolean;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable"?: boolean;
-        /**
-          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
-          * @default false
-         */
-        "hideTooltip"?: boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The highest value of the value axis.
-         */
-        "max"?: number;
-        /**
-          * The lowest value of the value axis.
-         */
-        "min"?: number;
-        /**
-          * After it loses the focus.
-         */
-        "onCf-blur"?: (event: CfAreaChartCustomEvent<void>) => void;
-        /**
-          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
-         */
-        "onCf-click"?: (event: CfAreaChartCustomEvent<HeldKeys>) => void;
-        /**
-          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
-         */
-        "onCf-focus"?: (event: CfAreaChartCustomEvent<void>) => void;
-        /**
-          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
-         */
-        "onCf-key-down"?: (event: CfAreaChartCustomEvent<KeyDetail>) => void;
-        /**
-          * When a key comes up while it has the focus. `detail.key` is the key.
-         */
-        "onCf-key-up"?: (event: CfAreaChartCustomEvent<KeyDetail>) => void;
-        /**
-          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
-         */
-        "onCf-point-focus"?: (event: CfAreaChartCustomEvent<ChartFocus>) => void;
-        /**
-          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
-          * @default []
-         */
-        "references"?: ChartReference[];
-        /**
-          * The series to draw, each with its name and values.
-          * @default []
-         */
-        "series"?: LineSeries[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary"?: string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
-    }
-    /**
      * A box that keeps its shape at every width, whatever is in it: a map, a frame from another site, a video, or a picture. The page does not move when the
      * content arrives, because the box has its height from the start. The content fills the box, also when it has a width and a height of its own.
      */
@@ -14340,140 +13428,6 @@ declare namespace LocalJSX {
           * @default 'neutral'
          */
         "tone"?: BadgeTone;
-    }
-    /**
-     * A chart that compares values across categories as bars. `data` is [{ label, value }]. With `series`, [{ key, label, color }], a row is
-     * [{ label, values: { [key]: number } }], and its bars are side by side, or in one stack with `stacked`. A label that is a day, such as 2026-10-01, is written
-     * as a date.
-     */
-    interface CfBarChart {
-        /**
-          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
-          * @default []
-         */
-        "annotations"?: ChartNote[];
-        /**
-          * The name of the category column in the table of the data. Without it, the text `category` of the language of the page, or `date` when the labels are days.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The color of the bars of a chart without series, from 1 to 8.
-          * @default 1
-         */
-        "color"?: number;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data"?: ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * Leaves out the lines and the labels of the axes.
-          * @default false
-         */
-        "hideAxes"?: boolean;
-        /**
-          * Leaves out the legend.
-          * @default false
-         */
-        "hideLegend"?: boolean;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable"?: boolean;
-        /**
-          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
-          * @default false
-         */
-        "hideTooltip"?: boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * Which values show at the bars: auto (all where they fit, or the highest), all, or none.
-          * @default 'auto'
-         */
-        "labels"?: 'auto' | 'all' | 'none';
-        /**
-          * After it loses the focus.
-         */
-        "onCf-blur"?: (event: CfBarChartCustomEvent<void>) => void;
-        /**
-          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
-         */
-        "onCf-click"?: (event: CfBarChartCustomEvent<HeldKeys>) => void;
-        /**
-          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
-         */
-        "onCf-focus"?: (event: CfBarChartCustomEvent<void>) => void;
-        /**
-          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
-         */
-        "onCf-key-down"?: (event: CfBarChartCustomEvent<KeyDetail>) => void;
-        /**
-          * When a key comes up while it has the focus. `detail.key` is the key.
-         */
-        "onCf-key-up"?: (event: CfBarChartCustomEvent<KeyDetail>) => void;
-        /**
-          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
-         */
-        "onCf-point-focus"?: (event: CfBarChartCustomEvent<ChartFocus>) => void;
-        /**
-          * Whether the bars stand (vertical) or lie, with the names of the categories at the left (horizontal).
-          * @default 'vertical'
-         */
-        "orientation"?: 'vertical' | 'horizontal';
-        /**
-          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
-          * @default []
-         */
-        "references"?: ChartReference[];
-        /**
-          * The series to draw, each with its key in the values of a row, its name and its color. Without series, each row has one value.
-          * @default []
-         */
-        "series"?: BarSeries[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * The order of the categories: none (the order of the data) or value (the largest first).
-          * @default 'none'
-         */
-        "sort"?: 'none' | 'value';
-        /**
-          * Puts the series of a category in one bar, one on the other, and shows their total.
-          * @default false
-         */
-        "stacked"?: boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary"?: string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
-        /**
-          * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
-         */
-        "valueLabel"?: string;
     }
     /**
      * A block quote sets a passage from another source apart from the text around it. The quote is the content between
@@ -15549,6 +14503,183 @@ declare namespace LocalJSX {
         "row"?: number;
     }
     /**
+     * A chart of bars, lines and areas on one axis of values. `data` is [{ label, value }]. With `series`, [{ key, label, type, color }], a row is
+     * [{ label, values: { [key]: number } }], and each series is drawn as its `type` says: bar, line or area. A label that is a day, such as 2026-10-01, is written as a
+     * date. With `display="spark"` the chart is as high as a line of text and has no axes.
+     */
+    interface CfChart {
+        /**
+          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
+          * @default []
+         */
+        "annotations"?: ChartNote[];
+        /**
+          * The name of the category column in the table of the data. Without it, the text `category` of the language of the page, or `date` when the labels are days.
+         */
+        "categoryLabel"?: string;
+        /**
+          * The color of a chart without series, from 1 to 8, or sign: one color for bars above zero, another for those below, and a sign at each value.
+          * @default 1
+         */
+        "color"?: number | 'sign';
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data"?: ChartRow[];
+        /**
+          * With `display="spark"`: hides the chart from assistive technology, for one beside a number that says the same.
+          * @default false
+         */
+        "decorative"?: boolean;
+        /**
+          * The full chart, or spark: a small one for a line of text, a table cell or a card, with no axes, legend or table.
+          * @default 'full'
+         */
+        "display"?: 'full' | 'spark';
+        /**
+          * Draws every bar but the last in a quiet color.
+          * @default false
+         */
+        "emphasizeLast"?: boolean;
+        /**
+          * With `display="spark"`: a press on the small chart opens the full one in a dialog.
+          * @default false
+         */
+        "expandable"?: boolean;
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format"?: NumberFormat;
+        /**
+          * The level of the headings of the small charts, from 1 to 6, that fits the outline of the page.
+          * @default 3
+         */
+        "headingLevel"?: number;
+        /**
+          * Leaves out the lines and the labels of the axes.
+          * @default false
+         */
+        "hideAxes"?: boolean;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable"?: boolean;
+        /**
+          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
+          * @default false
+         */
+        "hideTooltip"?: boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Which values show at the bars: auto (all where they fit, or the highest), all, or none.
+          * @default 'auto'
+         */
+        "labels"?: 'auto' | 'all' | 'none';
+        /**
+          * One chart with all series, or a small chart for each: auto (small charts for more than 4 lines), single, or multiples.
+          * @default 'auto'
+         */
+        "layout"?: 'auto' | 'single' | 'multiples';
+        /**
+          * The highest value of the value axis.
+         */
+        "max"?: number;
+        /**
+          * The lowest value of the value axis. A chart with a bar or an area always holds zero.
+         */
+        "min"?: number;
+        /**
+          * After it loses the focus.
+         */
+        "onCf-blur"?: (event: CfChartCustomEvent<void>) => void;
+        /**
+          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
+         */
+        "onCf-click"?: (event: CfChartCustomEvent<HeldKeys>) => void;
+        /**
+          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
+         */
+        "onCf-focus"?: (event: CfChartCustomEvent<void>) => void;
+        /**
+          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
+         */
+        "onCf-key-down"?: (event: CfChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a key comes up while it has the focus. `detail.key` is the key.
+         */
+        "onCf-key-up"?: (event: CfChartCustomEvent<KeyDetail>) => void;
+        /**
+          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
+         */
+        "onCf-point-focus"?: (event: CfChartCustomEvent<ChartFocus>) => void;
+        /**
+          * The direction of the bars: vertical, or horizontal with the names of the categories at the left. A chart with a line or an area is always vertical.
+          * @default 'vertical'
+         */
+        "orientation"?: 'vertical' | 'horizontal';
+        /**
+          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
+          * @default []
+         */
+        "references"?: ChartReference[];
+        /**
+          * The series to draw, each with its key in the values of a row, its name, its type (bar, line, or area) and its color (1 to 8, or a severity). One with `plan` is a dashed line. Without series, each row has one value.
+          * @default []
+         */
+        "series"?: ChartSeries[];
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: Size;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * The order of the categories: none (the order of the data) or value (the largest first).
+          * @default 'none'
+         */
+        "sort"?: 'none' | 'value';
+        /**
+          * Puts the bars of a category in one bar, one on the other, or the areas in bands, and shows their total.
+          * @default false
+         */
+        "stacked"?: boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * How a series is drawn that does not say it itself, and the values of a chart without series: bar, line, or area.
+          * @default 'bar'
+         */
+        "type"?: SeriesType;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit"?: string;
+        /**
+          * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
+         */
+        "valueLabel"?: string;
+    }
+    /**
      * The arrangement around one chart: its title, a one-sentence takeaway, a legend, the date of the data, and actions. It has no frame of its
      * own. Put it in a `cf-card`, on a slide, in a report, or on the page.
      */
@@ -16256,111 +15387,6 @@ declare namespace LocalJSX {
           * @default 'primary'
          */
         "variant"?: MenuButtonVariant;
-    }
-    /**
-     * A chart that shows bars and lines on one value scale, such as monthly spend as bars and the budget as a line. It has
-     * one value axis and never a second one. `series` is [{ key, label, type: 'bar' | 'line', slot }]. `data` is
-     * [{ label, values: { [key]: number } }].
-     */
-    interface CfComboChart {
-        /**
-          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
-          * @default []
-         */
-        "annotations"?: ChartNote[];
-        /**
-          * The name of the category column in the table of the data. Without it, the text `period` of the language of the page: "Period" in English.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data"?: ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * Leaves out the lines and the labels of the axes.
-          * @default false
-         */
-        "hideAxes"?: boolean;
-        /**
-          * Leaves out the legend.
-          * @default false
-         */
-        "hideLegend"?: boolean;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable"?: boolean;
-        /**
-          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
-          * @default false
-         */
-        "hideTooltip"?: boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * After it loses the focus.
-         */
-        "onCf-blur"?: (event: CfComboChartCustomEvent<void>) => void;
-        /**
-          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
-         */
-        "onCf-click"?: (event: CfComboChartCustomEvent<HeldKeys>) => void;
-        /**
-          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
-         */
-        "onCf-focus"?: (event: CfComboChartCustomEvent<void>) => void;
-        /**
-          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
-         */
-        "onCf-key-down"?: (event: CfComboChartCustomEvent<KeyDetail>) => void;
-        /**
-          * When a key comes up while it has the focus. `detail.key` is the key.
-         */
-        "onCf-key-up"?: (event: CfComboChartCustomEvent<KeyDetail>) => void;
-        /**
-          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
-         */
-        "onCf-point-focus"?: (event: CfComboChartCustomEvent<ChartFocus>) => void;
-        /**
-          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
-          * @default []
-         */
-        "references"?: ChartReference[];
-        /**
-          * The series to draw, each with its name and values.
-          * @default []
-         */
-        "series"?: BarLineSeries[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary"?: string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
     }
     /**
      * An editable combobox with a list of suggestions. The user types, the list narrows to the matching options, and the
@@ -17346,122 +16372,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "statusText"?: string;
-    }
-    /**
-     * A chart that compares a change across categories as horizontal bars that run right (increase) or left (decrease) from
-     * a zero line. `data` is [{ label, value }].
-     */
-    interface CfDivergingBarChart {
-        /**
-          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
-          * @default []
-         */
-        "annotations"?: ChartNote[];
-        /**
-          * The name of the category column in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data"?: ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'percent'
-         */
-        "format"?: NumberFormat;
-        /**
-          * Leaves out the lines and the labels of the axes.
-          * @default false
-         */
-        "hideAxes"?: boolean;
-        /**
-          * Leaves out the legend.
-          * @default false
-         */
-        "hideLegend"?: boolean;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable"?: boolean;
-        /**
-          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
-          * @default false
-         */
-        "hideTooltip"?: boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The name of the bars below zero. Without it, the text `decrease` of the language of the page: "Decrease" in English.
-         */
-        "negativeLabel"?: string;
-        /**
-          * After it loses the focus.
-         */
-        "onCf-blur"?: (event: CfDivergingBarChartCustomEvent<void>) => void;
-        /**
-          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
-         */
-        "onCf-click"?: (event: CfDivergingBarChartCustomEvent<HeldKeys>) => void;
-        /**
-          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
-         */
-        "onCf-focus"?: (event: CfDivergingBarChartCustomEvent<void>) => void;
-        /**
-          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
-         */
-        "onCf-key-down"?: (event: CfDivergingBarChartCustomEvent<KeyDetail>) => void;
-        /**
-          * When a key comes up while it has the focus. `detail.key` is the key.
-         */
-        "onCf-key-up"?: (event: CfDivergingBarChartCustomEvent<KeyDetail>) => void;
-        /**
-          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
-         */
-        "onCf-point-focus"?: (event: CfDivergingBarChartCustomEvent<ChartFocus>) => void;
-        /**
-          * The name of the bars above zero. Without it, the text `increase` of the language of the page: "Increase" in English.
-         */
-        "positiveLabel"?: string;
-        /**
-          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
-          * @default []
-         */
-        "references"?: ChartReference[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * The order of the bars: value (largest increase first) or none (the order of the data).
-          * @default 'value'
-         */
-        "sort"?: 'value' | 'none';
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary"?: string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
-        /**
-          * The name of the value column in the table of the data. Without it, the text `change` of the language of the page: "Change" in English.
-         */
-        "valueLabel"?: string;
     }
     /**
      * A document canvas shows the content between its tags as a document on paper. It splits the content into sheets by itself,
@@ -18877,133 +17787,6 @@ declare namespace LocalJSX {
         "valueLabel"?: string;
     }
     /**
-     * A chart that shows how many values fall into each range. `data` is an array of numbers. The chart picks clean bin
-     * edges, or uses `bin-width` or `bin-count`. `format` and `unit` describe the measured values, and the vertical axis
-     * counts them.
-     */
-    interface CfHistogram {
-        /**
-          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
-          * @default []
-         */
-        "annotations"?: ChartNote[];
-        /**
-          * The number of bins. 0 lets the chart choose.
-          * @default 0
-         */
-        "binCount"?: number;
-        /**
-          * The width of a bin, in the unit of the data. 0 lets the chart choose.
-          * @default 0
-         */
-        "binWidth"?: number;
-        /**
-          * The categorical color of the bars, from 1 to 8.
-          * @default 1
-         */
-        "color"?: number;
-        /**
-          * The name of the count column in the table of the data. Without it, the text `count` of the language of the page: "Count" in English.
-         */
-        "countLabel"?: string;
-        /**
-          * The numbers to count, in any order.
-          * @default []
-         */
-        "data"?: number[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * Leaves out the lines and the labels of the axes.
-          * @default false
-         */
-        "hideAxes"?: boolean;
-        /**
-          * Leaves out the legend.
-          * @default false
-         */
-        "hideLegend"?: boolean;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable"?: boolean;
-        /**
-          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
-          * @default false
-         */
-        "hideTooltip"?: boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The highest value, the end of the last bin. Left out, the highest value of the data.
-         */
-        "max"?: number;
-        /**
-          * The lowest value, the start of the first bin. Left out, the lowest value of the data.
-         */
-        "min"?: number;
-        /**
-          * After it loses the focus.
-         */
-        "onCf-blur"?: (event: CfHistogramCustomEvent<void>) => void;
-        /**
-          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
-         */
-        "onCf-click"?: (event: CfHistogramCustomEvent<HeldKeys>) => void;
-        /**
-          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
-         */
-        "onCf-focus"?: (event: CfHistogramCustomEvent<void>) => void;
-        /**
-          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
-         */
-        "onCf-key-down"?: (event: CfHistogramCustomEvent<KeyDetail>) => void;
-        /**
-          * When a key comes up while it has the focus. `detail.key` is the key.
-         */
-        "onCf-key-up"?: (event: CfHistogramCustomEvent<KeyDetail>) => void;
-        /**
-          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
-         */
-        "onCf-point-focus"?: (event: CfHistogramCustomEvent<ChartFocus>) => void;
-        /**
-          * The name of the range column in the table of the data. Without it, the text `range` of the language of the page: "Range" in English.
-         */
-        "rangeLabel"?: string;
-        /**
-          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
-          * @default []
-         */
-        "references"?: ChartReference[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary"?: string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
-    }
-    /**
      * A card with a preview of what a link leads to. It opens when a mouse rests on the link or the keyboard focus reaches
      * it, and stays open while the pointer or the focus is on the link or the card. Escape closes it. A touch does not open
      * it: the touch follows the link. Everything in the card is therefore also on the page that the link leads to.
@@ -19541,133 +18324,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "trigger"?: string;
-    }
-    /**
-     * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
-     * [{ label, values: { [key]: number } }] in order. Labels that are days, such as 2026-10-01, are placed by date, and any others evenly. A series takes the categorical color of its
-     * position in `series`, or of its `slot` (1 to 8) when it has one, so a series keeps its color when others are removed.
-     * A series with `plan: true` is a plan, a target or a forecast: its line is dashed, in a neutral color, with no label at its end.
-     * `references` is [{ value, label, variant }] and draws a reference line for each. `annotations`
-     * is [{ at, series, text }] and labels the point of a series. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
-     * With more than 4 series, or with `layout` set to `multiples`, each series gets a small chart of its own, with its name as a heading, and all of them share one scale.
-     */
-    interface CfLineChart {
-        /**
-          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
-          * @default []
-         */
-        "annotations"?: ChartNote[];
-        /**
-          * The name of the first column in the table of the data. Without it, "Date" when the labels are days, and "Category" when they are not.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data"?: ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * The level of the headings of the small charts, from 1 to 6, that fits the outline of the page.
-          * @default 3
-         */
-        "headingLevel"?: number;
-        /**
-          * Leaves out the lines and the labels of the axes.
-          * @default false
-         */
-        "hideAxes"?: boolean;
-        /**
-          * Leaves out the legend.
-          * @default false
-         */
-        "hideLegend"?: boolean;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable"?: boolean;
-        /**
-          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
-          * @default false
-         */
-        "hideTooltip"?: boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * One chart with all series, or a small chart for each: auto (one chart for up to 4 series), single, or multiples.
-          * @default 'auto'
-         */
-        "layout"?: 'auto' | 'single' | 'multiples';
-        /**
-          * The highest value of the value axis.
-         */
-        "max"?: number;
-        /**
-          * The lowest value of the value axis.
-         */
-        "min"?: number;
-        /**
-          * After it loses the focus.
-         */
-        "onCf-blur"?: (event: CfLineChartCustomEvent<void>) => void;
-        /**
-          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
-         */
-        "onCf-click"?: (event: CfLineChartCustomEvent<HeldKeys>) => void;
-        /**
-          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
-         */
-        "onCf-focus"?: (event: CfLineChartCustomEvent<void>) => void;
-        /**
-          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
-         */
-        "onCf-key-down"?: (event: CfLineChartCustomEvent<KeyDetail>) => void;
-        /**
-          * When a key comes up while it has the focus. `detail.key` is the key.
-         */
-        "onCf-key-up"?: (event: CfLineChartCustomEvent<KeyDetail>) => void;
-        /**
-          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
-         */
-        "onCf-point-focus"?: (event: CfLineChartCustomEvent<ChartFocus>) => void;
-        /**
-          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
-          * @default []
-         */
-        "references"?: ChartReference[];
-        /**
-          * The series to draw, each with its name and values.
-          * @default []
-         */
-        "series"?: LineSeries[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary"?: string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
     }
     /**
      * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
@@ -20318,73 +18974,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "period"?: string;
-    }
-    /**
-     * A tiny bar series with no axes, for a table cell or a tile. Its size comes from its container: the height is 1.5em of
-     * the text around it, and the width is 6em unless the container sets it. `data` is an array of numbers or of
-     * { label, value }.
-     */
-    interface CfMiniBars {
-        /**
-          * The categorical color of the bars, from 1 to 8.
-          * @default 1
-         */
-        "color"?: number;
-        /**
-          * The data to draw: a list of numbers, or of { label, value }.
-          * @default []
-         */
-        "data"?: MiniBarInput[];
-        /**
-          * Hides the drawing from assistive technology, for bars that sit beside a number that says the same.
-          * @default false
-         */
-        "decorative"?: boolean;
-        /**
-          * Draws every bar but the last one in a muted color.
-          * @default false
-         */
-        "emphasizeLast"?: boolean;
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * After it loses the focus.
-         */
-        "onCf-blur"?: (event: CfMiniBarsCustomEvent<void>) => void;
-        /**
-          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
-         */
-        "onCf-click"?: (event: CfMiniBarsCustomEvent<HeldKeys>) => void;
-        /**
-          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
-         */
-        "onCf-focus"?: (event: CfMiniBarsCustomEvent<void>) => void;
-        /**
-          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
-         */
-        "onCf-key-down"?: (event: CfMiniBarsCustomEvent<KeyDetail>) => void;
-        /**
-          * When a key comes up while it has the focus. `detail.key` is the key.
-         */
-        "onCf-key-up"?: (event: CfMiniBarsCustomEvent<KeyDetail>) => void;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
     }
     /**
      * A window that blocks the page until the user responds. It uses the native dialog element and `showModal()`.
@@ -23499,91 +22088,6 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
-     * A tiny line with no axes that shows a trend beside a number. Its size comes from its container: the height is
-     * 1.5em of the text around it, and the width is 6em unless the container sets it. The large size is 3em by 12em.
-     * The line fills the height between its lowest and highest value. With `min` and `max` the scale is fixed, such as 0 to 100
-     * for a percent, so sparklines can be compared with each other. `target` draws a line at a value to reach.
-     */
-    interface CfSparkline {
-        /**
-          * Fills the area under the line.
-          * @default false
-         */
-        "area"?: boolean;
-        /**
-          * The categorical color of the line, from 1 to 8.
-          * @default 1
-         */
-        "color"?: number;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data"?: SparkValue[];
-        /**
-          * Hides the drawing from assistive technology, for a sparkline that sits beside a number that says the same.
-          * @default false
-         */
-        "decorative"?: boolean;
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The value at the top of the scale, drawn as a line. Without it, the scale ends at the highest value.
-         */
-        "max"?: number;
-        /**
-          * The value at the bottom of the scale, drawn as a line. Without it, the scale starts at the lowest value.
-         */
-        "min"?: number;
-        /**
-          * After it loses the focus.
-         */
-        "onCf-blur"?: (event: CfSparklineCustomEvent<void>) => void;
-        /**
-          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
-         */
-        "onCf-click"?: (event: CfSparklineCustomEvent<HeldKeys>) => void;
-        /**
-          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
-         */
-        "onCf-focus"?: (event: CfSparklineCustomEvent<void>) => void;
-        /**
-          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
-         */
-        "onCf-key-down"?: (event: CfSparklineCustomEvent<KeyDetail>) => void;
-        /**
-          * When a key comes up while it has the focus. `detail.key` is the key.
-         */
-        "onCf-key-up"?: (event: CfSparklineCustomEvent<KeyDetail>) => void;
-        /**
-          * The size of the sparkline: md, or lg for 3em by 12em.
-          * @default 'md'
-         */
-        "size"?: 'md' | 'lg';
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * A target to draw as a line across the scale.
-         */
-        "target"?: number;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
-    }
-    /**
      * A turning ring that shows work in progress in a button-sized or small region. The host has `role="status"`.
      */
     interface CfSpinner {
@@ -25546,21 +24050,6 @@ declare namespace LocalJSX {
         "skipLabel": string;
         "paneLabel": string;
     }
-    interface CfAreaChartAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "summary": string;
-        "format": NumberFormat;
-        "unit": string;
-        "size": Size;
-        "hideTable": boolean;
-        "hideTooltip": boolean;
-        "hideLegend": boolean;
-        "hideAxes": boolean;
-        "min": number;
-        "max": number;
-        "categoryLabel": string;
-    }
     interface CfAspectRatioAttributes {
         "ratio": Ratio;
         "fit": 'cover' | 'contain';
@@ -25585,25 +24074,6 @@ declare namespace LocalJSX {
         "counts": string;
         "tone": BadgeTone;
         "solid": boolean;
-    }
-    interface CfBarChartAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "summary": string;
-        "format": NumberFormat;
-        "unit": string;
-        "size": Size;
-        "hideTable": boolean;
-        "hideTooltip": boolean;
-        "hideLegend": boolean;
-        "hideAxes": boolean;
-        "orientation": 'vertical' | 'horizontal';
-        "stacked": boolean;
-        "sort": 'none' | 'value';
-        "color": number;
-        "labels": 'auto' | 'all' | 'none';
-        "categoryLabel": string;
-        "valueLabel": string;
     }
     interface CfBlockQuoteAttributes {
         "name": string;
@@ -25770,6 +24240,34 @@ declare namespace LocalJSX {
         "emphasis": boolean;
         "participant": number;
     }
+    interface CfChartAttributes {
+        "skeletonActive": boolean;
+        "label": string;
+        "summary": string;
+        "format": NumberFormat;
+        "unit": string;
+        "size": Size;
+        "hideTable": boolean;
+        "hideTooltip": boolean;
+        "hideLegend": boolean;
+        "hideAxes": boolean;
+        "type": SeriesType;
+        "stacked": boolean;
+        "orientation": 'vertical' | 'horizontal';
+        "sort": 'none' | 'value';
+        "color": string;
+        "labels": 'auto' | 'all' | 'none';
+        "emphasizeLast": boolean;
+        "min": number;
+        "max": number;
+        "categoryLabel": string;
+        "valueLabel": string;
+        "layout": 'auto' | 'single' | 'multiples';
+        "headingLevel": number;
+        "display": 'full' | 'spark';
+        "expandable": boolean;
+        "decorative": boolean;
+    }
     interface CfChartLayoutAttributes {
         "eyebrow": string;
         "heading": string;
@@ -25866,19 +24364,6 @@ declare namespace LocalJSX {
         "disabled": boolean;
         "loading": boolean;
         "loadingLabel": string;
-    }
-    interface CfComboChartAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "summary": string;
-        "format": NumberFormat;
-        "unit": string;
-        "size": Size;
-        "hideTable": boolean;
-        "hideTooltip": boolean;
-        "hideLegend": boolean;
-        "hideAxes": boolean;
-        "categoryLabel": string;
     }
     interface CfComboboxAttributes {
         "label": string;
@@ -26032,23 +24517,6 @@ declare namespace LocalJSX {
         "statusText": string;
         "badge": string;
         "retired": boolean;
-    }
-    interface CfDivergingBarChartAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "summary": string;
-        "unit": string;
-        "size": Size;
-        "hideTable": boolean;
-        "hideTooltip": boolean;
-        "hideLegend": boolean;
-        "hideAxes": boolean;
-        "format": NumberFormat;
-        "sort": 'value' | 'none';
-        "categoryLabel": string;
-        "valueLabel": string;
-        "positiveLabel": string;
-        "negativeLabel": string;
     }
     interface CfDocumentCanvasAttributes {
         "size": PaperSize;
@@ -26247,25 +24715,6 @@ declare namespace LocalJSX {
         "emptyHeading": string;
         "emptyText": string;
     }
-    interface CfHistogramAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "summary": string;
-        "format": NumberFormat;
-        "unit": string;
-        "size": Size;
-        "hideTable": boolean;
-        "hideTooltip": boolean;
-        "hideLegend": boolean;
-        "hideAxes": boolean;
-        "color": number;
-        "binWidth": number;
-        "binCount": number;
-        "min": number;
-        "max": number;
-        "countLabel": string;
-        "rangeLabel": string;
-    }
     interface CfHoverCardAttributes {
         "label": string;
         "delay": number;
@@ -26344,23 +24793,6 @@ declare namespace LocalJSX {
         "current": number;
         "label": string;
         "trigger": string;
-    }
-    interface CfLineChartAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "summary": string;
-        "format": NumberFormat;
-        "unit": string;
-        "size": Size;
-        "hideTable": boolean;
-        "hideTooltip": boolean;
-        "hideLegend": boolean;
-        "hideAxes": boolean;
-        "min": number;
-        "max": number;
-        "categoryLabel": string;
-        "layout": 'auto' | 'single' | 'multiples';
-        "headingLevel": number;
     }
     interface CfLinkAttributes {
         "href": string;
@@ -26447,15 +24879,6 @@ declare namespace LocalJSX {
     }
     interface CfMetricStripAttributes {
         "period": string;
-    }
-    interface CfMiniBarsAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "format": NumberFormat;
-        "unit": string;
-        "color": number;
-        "emphasizeLast": boolean;
-        "decorative": boolean;
     }
     interface CfModalDialogAttributes {
         "open": boolean;
@@ -26906,19 +25329,6 @@ declare namespace LocalJSX {
         "showInput": boolean;
         "hideScale": boolean;
     }
-    interface CfSparklineAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "format": NumberFormat;
-        "unit": string;
-        "color": number;
-        "area": boolean;
-        "decorative": boolean;
-        "min": number;
-        "max": number;
-        "target": number;
-        "size": 'md' | 'lg';
-    }
     interface CfSpinnerAttributes {
         "label": string;
         "size": Size;
@@ -27213,12 +25623,10 @@ declare namespace LocalJSX {
         "cf-alert-banner": Omit<CfAlertBanner, keyof CfAlertBannerAttributes> & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes]?: CfAlertBanner[K] } & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes as `attr:${K}`]?: CfAlertBannerAttributes[K] } & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes as `prop:${K}`]?: CfAlertBanner[K] };
         "cf-alluvial-chart": Omit<CfAlluvialChart, keyof CfAlluvialChartAttributes> & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes]?: CfAlluvialChart[K] } & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes as `attr:${K}`]?: CfAlluvialChartAttributes[K] } & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes as `prop:${K}`]?: CfAlluvialChart[K] };
         "cf-app-shell": Omit<CfAppShell, keyof CfAppShellAttributes> & { [K in keyof CfAppShell & keyof CfAppShellAttributes]?: CfAppShell[K] } & { [K in keyof CfAppShell & keyof CfAppShellAttributes as `attr:${K}`]?: CfAppShellAttributes[K] } & { [K in keyof CfAppShell & keyof CfAppShellAttributes as `prop:${K}`]?: CfAppShell[K] };
-        "cf-area-chart": Omit<CfAreaChart, keyof CfAreaChartAttributes> & { [K in keyof CfAreaChart & keyof CfAreaChartAttributes]?: CfAreaChart[K] } & { [K in keyof CfAreaChart & keyof CfAreaChartAttributes as `attr:${K}`]?: CfAreaChartAttributes[K] } & { [K in keyof CfAreaChart & keyof CfAreaChartAttributes as `prop:${K}`]?: CfAreaChart[K] };
         "cf-aspect-ratio": Omit<CfAspectRatio, keyof CfAspectRatioAttributes> & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes]?: CfAspectRatio[K] } & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes as `attr:${K}`]?: CfAspectRatioAttributes[K] } & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes as `prop:${K}`]?: CfAspectRatio[K] };
         "cf-avatar": Omit<CfAvatar, keyof CfAvatarAttributes> & { [K in keyof CfAvatar & keyof CfAvatarAttributes]?: CfAvatar[K] } & { [K in keyof CfAvatar & keyof CfAvatarAttributes as `attr:${K}`]?: CfAvatarAttributes[K] } & { [K in keyof CfAvatar & keyof CfAvatarAttributes as `prop:${K}`]?: CfAvatar[K] };
         "cf-avatar-group": Omit<CfAvatarGroup, keyof CfAvatarGroupAttributes> & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes]?: CfAvatarGroup[K] } & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes as `attr:${K}`]?: CfAvatarGroupAttributes[K] } & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes as `prop:${K}`]?: CfAvatarGroup[K] };
         "cf-badge": Omit<CfBadge, keyof CfBadgeAttributes> & { [K in keyof CfBadge & keyof CfBadgeAttributes]?: CfBadge[K] } & { [K in keyof CfBadge & keyof CfBadgeAttributes as `attr:${K}`]?: CfBadgeAttributes[K] } & { [K in keyof CfBadge & keyof CfBadgeAttributes as `prop:${K}`]?: CfBadge[K] };
-        "cf-bar-chart": Omit<CfBarChart, keyof CfBarChartAttributes> & { [K in keyof CfBarChart & keyof CfBarChartAttributes]?: CfBarChart[K] } & { [K in keyof CfBarChart & keyof CfBarChartAttributes as `attr:${K}`]?: CfBarChartAttributes[K] } & { [K in keyof CfBarChart & keyof CfBarChartAttributes as `prop:${K}`]?: CfBarChart[K] };
         "cf-block-quote": Omit<CfBlockQuote, keyof CfBlockQuoteAttributes> & { [K in keyof CfBlockQuote & keyof CfBlockQuoteAttributes]?: CfBlockQuote[K] } & { [K in keyof CfBlockQuote & keyof CfBlockQuoteAttributes as `attr:${K}`]?: CfBlockQuoteAttributes[K] } & { [K in keyof CfBlockQuote & keyof CfBlockQuoteAttributes as `prop:${K}`]?: CfBlockQuote[K] };
         "cf-bottom-navigation": Omit<CfBottomNavigation, keyof CfBottomNavigationAttributes> & { [K in keyof CfBottomNavigation & keyof CfBottomNavigationAttributes]?: CfBottomNavigation[K] } & { [K in keyof CfBottomNavigation & keyof CfBottomNavigationAttributes as `attr:${K}`]?: CfBottomNavigationAttributes[K] } & { [K in keyof CfBottomNavigation & keyof CfBottomNavigationAttributes as `prop:${K}`]?: CfBottomNavigation[K] };
         "cf-breadcrumb": Omit<CfBreadcrumb, keyof CfBreadcrumbAttributes> & { [K in keyof CfBreadcrumb & keyof CfBreadcrumbAttributes]?: CfBreadcrumb[K] } & { [K in keyof CfBreadcrumb & keyof CfBreadcrumbAttributes as `attr:${K}`]?: CfBreadcrumbAttributes[K] } & { [K in keyof CfBreadcrumb & keyof CfBreadcrumbAttributes as `prop:${K}`]?: CfBreadcrumb[K] };
@@ -27234,6 +25642,7 @@ declare namespace LocalJSX {
         "cf-carousel": Omit<CfCarousel, keyof CfCarouselAttributes> & { [K in keyof CfCarousel & keyof CfCarouselAttributes]?: CfCarousel[K] } & { [K in keyof CfCarousel & keyof CfCarouselAttributes as `attr:${K}`]?: CfCarouselAttributes[K] } & { [K in keyof CfCarousel & keyof CfCarouselAttributes as `prop:${K}`]?: CfCarousel[K] };
         "cf-cell-grid": Omit<CfCellGrid, keyof CfCellGridAttributes> & { [K in keyof CfCellGrid & keyof CfCellGridAttributes]?: CfCellGrid[K] } & { [K in keyof CfCellGrid & keyof CfCellGridAttributes as `attr:${K}`]?: CfCellGridAttributes[K] } & { [K in keyof CfCellGrid & keyof CfCellGridAttributes as `prop:${K}`]?: CfCellGrid[K] };
         "cf-cell-grid-cell": Omit<CfCellGridCell, keyof CfCellGridCellAttributes> & { [K in keyof CfCellGridCell & keyof CfCellGridCellAttributes]?: CfCellGridCell[K] } & { [K in keyof CfCellGridCell & keyof CfCellGridCellAttributes as `attr:${K}`]?: CfCellGridCellAttributes[K] } & { [K in keyof CfCellGridCell & keyof CfCellGridCellAttributes as `prop:${K}`]?: CfCellGridCell[K] };
+        "cf-chart": Omit<CfChart, keyof CfChartAttributes> & { [K in keyof CfChart & keyof CfChartAttributes]?: CfChart[K] } & { [K in keyof CfChart & keyof CfChartAttributes as `attr:${K}`]?: CfChartAttributes[K] } & { [K in keyof CfChart & keyof CfChartAttributes as `prop:${K}`]?: CfChart[K] };
         "cf-chart-layout": Omit<CfChartLayout, keyof CfChartLayoutAttributes> & { [K in keyof CfChartLayout & keyof CfChartLayoutAttributes]?: CfChartLayout[K] } & { [K in keyof CfChartLayout & keyof CfChartLayoutAttributes as `attr:${K}`]?: CfChartLayoutAttributes[K] } & { [K in keyof CfChartLayout & keyof CfChartLayoutAttributes as `prop:${K}`]?: CfChartLayout[K] };
         "cf-chat": Omit<CfChat, keyof CfChatAttributes> & { [K in keyof CfChat & keyof CfChatAttributes]?: CfChat[K] } & { [K in keyof CfChat & keyof CfChatAttributes as `attr:${K}`]?: CfChatAttributes[K] } & { [K in keyof CfChat & keyof CfChatAttributes as `prop:${K}`]?: CfChat[K] };
         "cf-chat-message": Omit<CfChatMessage, keyof CfChatMessageAttributes> & { [K in keyof CfChatMessage & keyof CfChatMessageAttributes]?: CfChatMessage[K] } & { [K in keyof CfChatMessage & keyof CfChatMessageAttributes as `attr:${K}`]?: CfChatMessageAttributes[K] } & { [K in keyof CfChatMessage & keyof CfChatMessageAttributes as `prop:${K}`]?: CfChatMessage[K] };
@@ -27244,7 +25653,6 @@ declare namespace LocalJSX {
         "cf-color-picker": Omit<CfColorPicker, keyof CfColorPickerAttributes> & { [K in keyof CfColorPicker & keyof CfColorPickerAttributes]?: CfColorPicker[K] } & { [K in keyof CfColorPicker & keyof CfColorPickerAttributes as `attr:${K}`]?: CfColorPickerAttributes[K] } & { [K in keyof CfColorPicker & keyof CfColorPickerAttributes as `prop:${K}`]?: CfColorPicker[K] };
         "cf-column-chooser": Omit<CfColumnChooser, keyof CfColumnChooserAttributes> & { [K in keyof CfColumnChooser & keyof CfColumnChooserAttributes]?: CfColumnChooser[K] } & { [K in keyof CfColumnChooser & keyof CfColumnChooserAttributes as `attr:${K}`]?: CfColumnChooserAttributes[K] } & { [K in keyof CfColumnChooser & keyof CfColumnChooserAttributes as `prop:${K}`]?: CfColumnChooser[K] };
         "cf-combo-button": Omit<CfComboButton, keyof CfComboButtonAttributes> & { [K in keyof CfComboButton & keyof CfComboButtonAttributes]?: CfComboButton[K] } & { [K in keyof CfComboButton & keyof CfComboButtonAttributes as `attr:${K}`]?: CfComboButtonAttributes[K] } & { [K in keyof CfComboButton & keyof CfComboButtonAttributes as `prop:${K}`]?: CfComboButton[K] };
-        "cf-combo-chart": Omit<CfComboChart, keyof CfComboChartAttributes> & { [K in keyof CfComboChart & keyof CfComboChartAttributes]?: CfComboChart[K] } & { [K in keyof CfComboChart & keyof CfComboChartAttributes as `attr:${K}`]?: CfComboChartAttributes[K] } & { [K in keyof CfComboChart & keyof CfComboChartAttributes as `prop:${K}`]?: CfComboChart[K] };
         "cf-combobox": Omit<CfCombobox, keyof CfComboboxAttributes> & { [K in keyof CfCombobox & keyof CfComboboxAttributes]?: CfCombobox[K] } & { [K in keyof CfCombobox & keyof CfComboboxAttributes as `attr:${K}`]?: CfComboboxAttributes[K] } & { [K in keyof CfCombobox & keyof CfComboboxAttributes as `prop:${K}`]?: CfCombobox[K] };
         "cf-confidence-indicator": Omit<CfConfidenceIndicator, keyof CfConfidenceIndicatorAttributes> & { [K in keyof CfConfidenceIndicator & keyof CfConfidenceIndicatorAttributes]?: CfConfidenceIndicator[K] } & { [K in keyof CfConfidenceIndicator & keyof CfConfidenceIndicatorAttributes as `attr:${K}`]?: CfConfidenceIndicatorAttributes[K] } & { [K in keyof CfConfidenceIndicator & keyof CfConfidenceIndicatorAttributes as `prop:${K}`]?: CfConfidenceIndicator[K] };
         "cf-confirmation-dialog": Omit<CfConfirmationDialog, keyof CfConfirmationDialogAttributes> & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes]?: CfConfirmationDialog[K] } & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes as `attr:${K}`]?: CfConfirmationDialogAttributes[K] } & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes as `prop:${K}`]?: CfConfirmationDialog[K] };
@@ -27258,7 +25666,6 @@ declare namespace LocalJSX {
         "cf-diagram-canvas": Omit<CfDiagramCanvas, keyof CfDiagramCanvasAttributes> & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes]?: CfDiagramCanvas[K] } & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes as `attr:${K}`]?: CfDiagramCanvasAttributes[K] } & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes as `prop:${K}`]?: CfDiagramCanvas[K] };
         "cf-diagram-group": Omit<CfDiagramGroup, keyof CfDiagramGroupAttributes> & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes]?: CfDiagramGroup[K] } & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes as `attr:${K}`]?: CfDiagramGroupAttributes[K] } & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes as `prop:${K}`]?: CfDiagramGroup[K] };
         "cf-diagram-node": Omit<CfDiagramNode, keyof CfDiagramNodeAttributes> & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes]?: CfDiagramNode[K] } & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes as `attr:${K}`]?: CfDiagramNodeAttributes[K] } & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes as `prop:${K}`]?: CfDiagramNode[K] };
-        "cf-diverging-bar-chart": Omit<CfDivergingBarChart, keyof CfDivergingBarChartAttributes> & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes]?: CfDivergingBarChart[K] } & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes as `attr:${K}`]?: CfDivergingBarChartAttributes[K] } & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes as `prop:${K}`]?: CfDivergingBarChart[K] };
         "cf-document-canvas": Omit<CfDocumentCanvas, keyof CfDocumentCanvasAttributes> & { [K in keyof CfDocumentCanvas & keyof CfDocumentCanvasAttributes]?: CfDocumentCanvas[K] } & { [K in keyof CfDocumentCanvas & keyof CfDocumentCanvasAttributes as `attr:${K}`]?: CfDocumentCanvasAttributes[K] } & { [K in keyof CfDocumentCanvas & keyof CfDocumentCanvasAttributes as `prop:${K}`]?: CfDocumentCanvas[K] };
         "cf-drawer": Omit<CfDrawer, keyof CfDrawerAttributes> & { [K in keyof CfDrawer & keyof CfDrawerAttributes]?: CfDrawer[K] } & { [K in keyof CfDrawer & keyof CfDrawerAttributes as `attr:${K}`]?: CfDrawerAttributes[K] } & { [K in keyof CfDrawer & keyof CfDrawerAttributes as `prop:${K}`]?: CfDrawer[K] };
         "cf-drill-down": Omit<CfDrillDown, keyof CfDrillDownAttributes> & { [K in keyof CfDrillDown & keyof CfDrillDownAttributes]?: CfDrillDown[K] } & { [K in keyof CfDrillDown & keyof CfDrillDownAttributes as `attr:${K}`]?: CfDrillDownAttributes[K] } & { [K in keyof CfDrillDown & keyof CfDrillDownAttributes as `prop:${K}`]?: CfDrillDown[K] };
@@ -27280,7 +25687,6 @@ declare namespace LocalJSX {
         "cf-gantt-chart": Omit<CfGanttChart, keyof CfGanttChartAttributes> & { [K in keyof CfGanttChart & keyof CfGanttChartAttributes]?: CfGanttChart[K] } & { [K in keyof CfGanttChart & keyof CfGanttChartAttributes as `attr:${K}`]?: CfGanttChartAttributes[K] } & { [K in keyof CfGanttChart & keyof CfGanttChartAttributes as `prop:${K}`]?: CfGanttChart[K] };
         "cf-gauge": Omit<CfGauge, keyof CfGaugeAttributes> & { [K in keyof CfGauge & keyof CfGaugeAttributes]?: CfGauge[K] } & { [K in keyof CfGauge & keyof CfGaugeAttributes as `attr:${K}`]?: CfGaugeAttributes[K] } & { [K in keyof CfGauge & keyof CfGaugeAttributes as `prop:${K}`]?: CfGauge[K] };
         "cf-heatmap": Omit<CfHeatmap, keyof CfHeatmapAttributes> & { [K in keyof CfHeatmap & keyof CfHeatmapAttributes]?: CfHeatmap[K] } & { [K in keyof CfHeatmap & keyof CfHeatmapAttributes as `attr:${K}`]?: CfHeatmapAttributes[K] } & { [K in keyof CfHeatmap & keyof CfHeatmapAttributes as `prop:${K}`]?: CfHeatmap[K] };
-        "cf-histogram": Omit<CfHistogram, keyof CfHistogramAttributes> & { [K in keyof CfHistogram & keyof CfHistogramAttributes]?: CfHistogram[K] } & { [K in keyof CfHistogram & keyof CfHistogramAttributes as `attr:${K}`]?: CfHistogramAttributes[K] } & { [K in keyof CfHistogram & keyof CfHistogramAttributes as `prop:${K}`]?: CfHistogram[K] };
         "cf-hover-card": Omit<CfHoverCard, keyof CfHoverCardAttributes> & { [K in keyof CfHoverCard & keyof CfHoverCardAttributes]?: CfHoverCard[K] } & { [K in keyof CfHoverCard & keyof CfHoverCardAttributes as `attr:${K}`]?: CfHoverCardAttributes[K] } & { [K in keyof CfHoverCard & keyof CfHoverCardAttributes as `prop:${K}`]?: CfHoverCard[K] };
         "cf-image": Omit<CfImage, keyof CfImageAttributes> & { [K in keyof CfImage & keyof CfImageAttributes]?: CfImage[K] } & { [K in keyof CfImage & keyof CfImageAttributes as `attr:${K}`]?: CfImageAttributes[K] } & { [K in keyof CfImage & keyof CfImageAttributes as `prop:${K}`]?: CfImage[K] };
         "cf-image-gallery": Omit<CfImageGallery, keyof CfImageGalleryAttributes> & { [K in keyof CfImageGallery & keyof CfImageGalleryAttributes]?: CfImageGallery[K] } & { [K in keyof CfImageGallery & keyof CfImageGalleryAttributes as `attr:${K}`]?: CfImageGalleryAttributes[K] } & { [K in keyof CfImageGallery & keyof CfImageGalleryAttributes as `prop:${K}`]?: CfImageGallery[K] };
@@ -27292,7 +25698,6 @@ declare namespace LocalJSX {
         "cf-legend": Omit<CfLegend, keyof CfLegendAttributes> & { [K in keyof CfLegend & keyof CfLegendAttributes]?: CfLegend[K] } & { [K in keyof CfLegend & keyof CfLegendAttributes as `attr:${K}`]?: CfLegendAttributes[K] } & { [K in keyof CfLegend & keyof CfLegendAttributes as `prop:${K}`]?: CfLegend[K] };
         "cf-legend-item": Omit<CfLegendItem, keyof CfLegendItemAttributes> & { [K in keyof CfLegendItem & keyof CfLegendItemAttributes]?: CfLegendItem[K] } & { [K in keyof CfLegendItem & keyof CfLegendItemAttributes as `attr:${K}`]?: CfLegendItemAttributes[K] } & { [K in keyof CfLegendItem & keyof CfLegendItemAttributes as `prop:${K}`]?: CfLegendItem[K] };
         "cf-lightbox": Omit<CfLightbox, keyof CfLightboxAttributes> & { [K in keyof CfLightbox & keyof CfLightboxAttributes]?: CfLightbox[K] } & { [K in keyof CfLightbox & keyof CfLightboxAttributes as `attr:${K}`]?: CfLightboxAttributes[K] } & { [K in keyof CfLightbox & keyof CfLightboxAttributes as `prop:${K}`]?: CfLightbox[K] };
-        "cf-line-chart": Omit<CfLineChart, keyof CfLineChartAttributes> & { [K in keyof CfLineChart & keyof CfLineChartAttributes]?: CfLineChart[K] } & { [K in keyof CfLineChart & keyof CfLineChartAttributes as `attr:${K}`]?: CfLineChartAttributes[K] } & { [K in keyof CfLineChart & keyof CfLineChartAttributes as `prop:${K}`]?: CfLineChart[K] };
         "cf-link": Omit<CfLink, keyof CfLinkAttributes> & { [K in keyof CfLink & keyof CfLinkAttributes]?: CfLink[K] } & { [K in keyof CfLink & keyof CfLinkAttributes as `attr:${K}`]?: CfLinkAttributes[K] } & { [K in keyof CfLink & keyof CfLinkAttributes as `prop:${K}`]?: CfLink[K] };
         "cf-link-list": Omit<CfLinkList, keyof CfLinkListAttributes> & { [K in keyof CfLinkList & keyof CfLinkListAttributes]?: CfLinkList[K] } & { [K in keyof CfLinkList & keyof CfLinkListAttributes as `attr:${K}`]?: CfLinkListAttributes[K] } & { [K in keyof CfLinkList & keyof CfLinkListAttributes as `prop:${K}`]?: CfLinkList[K] };
         "cf-link-list-item": Omit<CfLinkListItem, keyof CfLinkListItemAttributes> & { [K in keyof CfLinkListItem & keyof CfLinkListItemAttributes]?: CfLinkListItem[K] } & { [K in keyof CfLinkListItem & keyof CfLinkListItemAttributes as `attr:${K}`]?: CfLinkListItemAttributes[K] } & { [K in keyof CfLinkListItem & keyof CfLinkListItemAttributes as `prop:${K}`]?: CfLinkListItem[K] };
@@ -27305,7 +25710,6 @@ declare namespace LocalJSX {
         "cf-media-player": Omit<CfMediaPlayer, keyof CfMediaPlayerAttributes> & { [K in keyof CfMediaPlayer & keyof CfMediaPlayerAttributes]?: CfMediaPlayer[K] } & { [K in keyof CfMediaPlayer & keyof CfMediaPlayerAttributes as `attr:${K}`]?: CfMediaPlayerAttributes[K] } & { [K in keyof CfMediaPlayer & keyof CfMediaPlayerAttributes as `prop:${K}`]?: CfMediaPlayer[K] };
         "cf-menubar": Omit<CfMenubar, keyof CfMenubarAttributes> & { [K in keyof CfMenubar & keyof CfMenubarAttributes]?: CfMenubar[K] } & { [K in keyof CfMenubar & keyof CfMenubarAttributes as `attr:${K}`]?: CfMenubarAttributes[K] } & { [K in keyof CfMenubar & keyof CfMenubarAttributes as `prop:${K}`]?: CfMenubar[K] };
         "cf-metric-strip": Omit<CfMetricStrip, keyof CfMetricStripAttributes> & { [K in keyof CfMetricStrip & keyof CfMetricStripAttributes]?: CfMetricStrip[K] } & { [K in keyof CfMetricStrip & keyof CfMetricStripAttributes as `attr:${K}`]?: CfMetricStripAttributes[K] } & { [K in keyof CfMetricStrip & keyof CfMetricStripAttributes as `prop:${K}`]?: CfMetricStrip[K] };
-        "cf-mini-bars": Omit<CfMiniBars, keyof CfMiniBarsAttributes> & { [K in keyof CfMiniBars & keyof CfMiniBarsAttributes]?: CfMiniBars[K] } & { [K in keyof CfMiniBars & keyof CfMiniBarsAttributes as `attr:${K}`]?: CfMiniBarsAttributes[K] } & { [K in keyof CfMiniBars & keyof CfMiniBarsAttributes as `prop:${K}`]?: CfMiniBars[K] };
         "cf-modal-dialog": Omit<CfModalDialog, keyof CfModalDialogAttributes> & { [K in keyof CfModalDialog & keyof CfModalDialogAttributes]?: CfModalDialog[K] } & { [K in keyof CfModalDialog & keyof CfModalDialogAttributes as `attr:${K}`]?: CfModalDialogAttributes[K] } & { [K in keyof CfModalDialog & keyof CfModalDialogAttributes as `prop:${K}`]?: CfModalDialog[K] };
         "cf-multiselect": Omit<CfMultiselect, keyof CfMultiselectAttributes> & { [K in keyof CfMultiselect & keyof CfMultiselectAttributes]?: CfMultiselect[K] } & { [K in keyof CfMultiselect & keyof CfMultiselectAttributes as `attr:${K}`]?: CfMultiselectAttributes[K] } & { [K in keyof CfMultiselect & keyof CfMultiselectAttributes as `prop:${K}`]?: CfMultiselect[K] };
         "cf-number-input": Omit<CfNumberInput, keyof CfNumberInputAttributes> & { [K in keyof CfNumberInput & keyof CfNumberInputAttributes]?: CfNumberInput[K] } & { [K in keyof CfNumberInput & keyof CfNumberInputAttributes as `attr:${K}`]?: CfNumberInputAttributes[K] } & { [K in keyof CfNumberInput & keyof CfNumberInputAttributes as `prop:${K}`]?: CfNumberInput[K] };
@@ -27347,7 +25751,6 @@ declare namespace LocalJSX {
         "cf-signature-block-signer": Omit<CfSignatureBlockSigner, keyof CfSignatureBlockSignerAttributes> & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes]?: CfSignatureBlockSigner[K] } & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes as `attr:${K}`]?: CfSignatureBlockSignerAttributes[K] } & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes as `prop:${K}`]?: CfSignatureBlockSigner[K] };
         "cf-skeleton": Omit<CfSkeleton, keyof CfSkeletonAttributes> & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes]?: CfSkeleton[K] } & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes as `attr:${K}`]?: CfSkeletonAttributes[K] } & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes as `prop:${K}`]?: CfSkeleton[K] };
         "cf-slider": Omit<CfSlider, keyof CfSliderAttributes> & { [K in keyof CfSlider & keyof CfSliderAttributes]?: CfSlider[K] } & { [K in keyof CfSlider & keyof CfSliderAttributes as `attr:${K}`]?: CfSliderAttributes[K] } & { [K in keyof CfSlider & keyof CfSliderAttributes as `prop:${K}`]?: CfSlider[K] };
-        "cf-sparkline": Omit<CfSparkline, keyof CfSparklineAttributes> & { [K in keyof CfSparkline & keyof CfSparklineAttributes]?: CfSparkline[K] } & { [K in keyof CfSparkline & keyof CfSparklineAttributes as `attr:${K}`]?: CfSparklineAttributes[K] } & { [K in keyof CfSparkline & keyof CfSparklineAttributes as `prop:${K}`]?: CfSparkline[K] };
         "cf-spinner": Omit<CfSpinner, keyof CfSpinnerAttributes> & { [K in keyof CfSpinner & keyof CfSpinnerAttributes]?: CfSpinner[K] } & { [K in keyof CfSpinner & keyof CfSpinnerAttributes as `attr:${K}`]?: CfSpinnerAttributes[K] } & { [K in keyof CfSpinner & keyof CfSpinnerAttributes as `prop:${K}`]?: CfSpinner[K] };
         "cf-split-panel-screen": Omit<CfSplitPanelScreen, keyof CfSplitPanelScreenAttributes> & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes]?: CfSplitPanelScreen[K] } & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes as `attr:${K}`]?: CfSplitPanelScreenAttributes[K] } & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes as `prop:${K}`]?: CfSplitPanelScreen[K] };
         "cf-split-panel-trigger": Omit<CfSplitPanelTrigger, keyof CfSplitPanelTriggerAttributes> & { [K in keyof CfSplitPanelTrigger & keyof CfSplitPanelTriggerAttributes]?: CfSplitPanelTrigger[K] } & { [K in keyof CfSplitPanelTrigger & keyof CfSplitPanelTriggerAttributes as `attr:${K}`]?: CfSplitPanelTriggerAttributes[K] } & { [K in keyof CfSplitPanelTrigger & keyof CfSplitPanelTriggerAttributes as `prop:${K}`]?: CfSplitPanelTrigger[K] };
@@ -27411,12 +25814,6 @@ declare module "@stencil/core" {
              */
             "cf-app-shell": LocalJSX.IntrinsicElements["cf-app-shell"] & JSXBase.HTMLAttributes<HTMLCfAppShellElement>;
             /**
-             * A chart that shows the size of a measure over time as a filled area. One series is one area from zero. Two or more series are parts of a total: each is a
-             * band on the one before it, the first series at the bottom, and a missing value counts as 0. `series` is [{ key, label, slot? }]. `data` is
-             * [{ label, values: { [key]: number } }] in order. Labels that are days, such as 2026-10-01, are placed by date, and any others evenly.
-             */
-            "cf-area-chart": LocalJSX.IntrinsicElements["cf-area-chart"] & JSXBase.HTMLAttributes<HTMLCfAreaChartElement>;
-            /**
              * A box that keeps its shape at every width, whatever is in it: a map, a frame from another site, a video, or a picture. The page does not move when the
              * content arrives, because the box has its height from the start. The content fills the box, also when it has a width and a height of its own.
              */
@@ -27439,12 +25836,6 @@ declare module "@stencil/core" {
              * counts when `counts` says it.
              */
             "cf-badge": LocalJSX.IntrinsicElements["cf-badge"] & JSXBase.HTMLAttributes<HTMLCfBadgeElement>;
-            /**
-             * A chart that compares values across categories as bars. `data` is [{ label, value }]. With `series`, [{ key, label, color }], a row is
-             * [{ label, values: { [key]: number } }], and its bars are side by side, or in one stack with `stacked`. A label that is a day, such as 2026-10-01, is written
-             * as a date.
-             */
-            "cf-bar-chart": LocalJSX.IntrinsicElements["cf-bar-chart"] & JSXBase.HTMLAttributes<HTMLCfBarChartElement>;
             /**
              * A block quote sets a passage from another source apart from the text around it. The quote is the content between
              * the tags. The name, the detail, and the source label are attributes. A quote with no `name` has no attribution.
@@ -27546,6 +25937,12 @@ declare module "@stencil/core" {
              */
             "cf-cell-grid-cell": LocalJSX.IntrinsicElements["cf-cell-grid-cell"] & JSXBase.HTMLAttributes<HTMLCfCellGridCellElement>;
             /**
+             * A chart of bars, lines and areas on one axis of values. `data` is [{ label, value }]. With `series`, [{ key, label, type, color }], a row is
+             * [{ label, values: { [key]: number } }], and each series is drawn as its `type` says: bar, line or area. A label that is a day, such as 2026-10-01, is written as a
+             * date. With `display="spark"` the chart is as high as a line of text and has no axes.
+             */
+            "cf-chart": LocalJSX.IntrinsicElements["cf-chart"] & JSXBase.HTMLAttributes<HTMLCfChartElement>;
+            /**
              * The arrangement around one chart: its title, a one-sentence takeaway, a legend, the date of the data, and actions. It has no frame of its
              * own. Put it in a `cf-card`, on a slide, in a report, or on the page.
              */
@@ -27609,12 +26006,6 @@ declare module "@stencil/core" {
              * Each entry of `items` is an entry of the dropdown menu: `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`.
              */
             "cf-combo-button": LocalJSX.IntrinsicElements["cf-combo-button"] & JSXBase.HTMLAttributes<HTMLCfComboButtonElement>;
-            /**
-             * A chart that shows bars and lines on one value scale, such as monthly spend as bars and the budget as a line. It has
-             * one value axis and never a second one. `series` is [{ key, label, type: 'bar' | 'line', slot }]. `data` is
-             * [{ label, values: { [key]: number } }].
-             */
-            "cf-combo-chart": LocalJSX.IntrinsicElements["cf-combo-chart"] & JSXBase.HTMLAttributes<HTMLCfComboChartElement>;
             /**
              * An editable combobox with a list of suggestions. The user types, the list narrows to the matching options, and the
              * user chooses one. The control submits the value of the chosen option. Follows the Editable Combobox With List
@@ -27714,11 +26105,6 @@ declare module "@stencil/core" {
              * Give it an `id` and join it to others with `connector`.
              */
             "cf-diagram-node": LocalJSX.IntrinsicElements["cf-diagram-node"] & JSXBase.HTMLAttributes<HTMLCfDiagramNodeElement>;
-            /**
-             * A chart that compares a change across categories as horizontal bars that run right (increase) or left (decrease) from
-             * a zero line. `data` is [{ label, value }].
-             */
-            "cf-diverging-bar-chart": LocalJSX.IntrinsicElements["cf-diverging-bar-chart"] & JSXBase.HTMLAttributes<HTMLCfDivergingBarChartElement>;
             /**
              * A document canvas shows the content between its tags as a document on paper. It splits the content into sheets by itself,
              * repeats the running header and footer on each, and counts the pages. When the content changes, it splits it again. Printed,
@@ -27888,12 +26274,6 @@ declare module "@stencil/core" {
              */
             "cf-heatmap": LocalJSX.IntrinsicElements["cf-heatmap"] & JSXBase.HTMLAttributes<HTMLCfHeatmapElement>;
             /**
-             * A chart that shows how many values fall into each range. `data` is an array of numbers. The chart picks clean bin
-             * edges, or uses `bin-width` or `bin-count`. `format` and `unit` describe the measured values, and the vertical axis
-             * counts them.
-             */
-            "cf-histogram": LocalJSX.IntrinsicElements["cf-histogram"] & JSXBase.HTMLAttributes<HTMLCfHistogramElement>;
-            /**
              * A card with a preview of what a link leads to. It opens when a mouse rests on the link or the keyboard focus reaches
              * it, and stays open while the pointer or the focus is on the link or the card. Escape closes it. A touch does not open
              * it: the touch follows the link. Everything in the card is therefore also on the page that the link leads to.
@@ -27963,16 +26343,6 @@ declare module "@stencil/core" {
              * until the lightbox opens. With more than one item, buttons, the arrow keys and a swipe go to the one before and after. A picture can be made larger.
              */
             "cf-lightbox": LocalJSX.IntrinsicElements["cf-lightbox"] & JSXBase.HTMLAttributes<HTMLCfLightboxElement>;
-            /**
-             * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
-             * [{ label, values: { [key]: number } }] in order. Labels that are days, such as 2026-10-01, are placed by date, and any others evenly. A series takes the categorical color of its
-             * position in `series`, or of its `slot` (1 to 8) when it has one, so a series keeps its color when others are removed.
-             * A series with `plan: true` is a plan, a target or a forecast: its line is dashed, in a neutral color, with no label at its end.
-             * `references` is [{ value, label, variant }] and draws a reference line for each. `annotations`
-             * is [{ at, series, text }] and labels the point of a series. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
-             * With more than 4 series, or with `layout` set to `multiples`, each series gets a small chart of its own, with its name as a heading, and all of them share one scale.
-             */
-            "cf-line-chart": LocalJSX.IntrinsicElements["cf-line-chart"] & JSXBase.HTMLAttributes<HTMLCfLineChartElement>;
             /**
              * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
              * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
@@ -28056,12 +26426,6 @@ declare module "@stencil/core" {
              * context, href }]. An entry with an `href` has its label as a link that covers the whole item, as in a drill-down.
              */
             "cf-metric-strip": LocalJSX.IntrinsicElements["cf-metric-strip"] & JSXBase.HTMLAttributes<HTMLCfMetricStripElement>;
-            /**
-             * A tiny bar series with no axes, for a table cell or a tile. Its size comes from its container: the height is 1.5em of
-             * the text around it, and the width is 6em unless the container sets it. `data` is an array of numbers or of
-             * { label, value }.
-             */
-            "cf-mini-bars": LocalJSX.IntrinsicElements["cf-mini-bars"] & JSXBase.HTMLAttributes<HTMLCfMiniBarsElement>;
             /**
              * A window that blocks the page until the user responds. It uses the native dialog element and `showModal()`.
              */
@@ -28321,13 +26685,6 @@ declare module "@stencil/core" {
              * @fires change - When the user commits a value.
              */
             "cf-slider": LocalJSX.IntrinsicElements["cf-slider"] & JSXBase.HTMLAttributes<HTMLCfSliderElement>;
-            /**
-             * A tiny line with no axes that shows a trend beside a number. Its size comes from its container: the height is
-             * 1.5em of the text around it, and the width is 6em unless the container sets it. The large size is 3em by 12em.
-             * The line fills the height between its lowest and highest value. With `min` and `max` the scale is fixed, such as 0 to 100
-             * for a percent, so sparklines can be compared with each other. `target` draws a line at a value to reach.
-             */
-            "cf-sparkline": LocalJSX.IntrinsicElements["cf-sparkline"] & JSXBase.HTMLAttributes<HTMLCfSparklineElement>;
             /**
              * A turning ring that shows work in progress in a button-sized or small region. The host has `role="status"`.
              */

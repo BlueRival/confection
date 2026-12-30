@@ -77,19 +77,20 @@ export interface LabelBoxesOptions {
   values?: readonly { x: number; y: number; text: Printable }[];
   references?: readonly { at: number; from: number; to: number; text: Printable }[];
   marks?: readonly Box[];
+  avoid?: readonly Path[];
 }
 
 /**
  * The boxes that the annotations of a chart keep clear of: its value labels, as [{ x, y, text }] (x the center of the text, y its baseline), and its horizontal
  * reference lines, as [{ at, from, to, text }]: each line itself, as a box with no height, and its label where referenceLine draws it when it is given `marks` as its
- * `taken`: the boxes of the marks of the chart, such as its bars.
+ * `taken`, and `avoid`: the boxes of the marks of the chart, such as its bars, and its lines.
  */
-export function labelBoxes({ values = [], references = [], marks = [] }: LabelBoxesOptions): Box[] {
+export function labelBoxes({ values = [], references = [], marks = [], avoid = [] }: LabelBoxesOptions): Box[] {
   return [
     ...values.map(({ x, y, text }) => valueBox({ x, y, text, anchor: 'middle' })),
     ...references.flatMap(({ at, from, to, text }) => {
       const pos = Math.round(at) + 0.5;
-      return [{ x0: from, y0: pos, x1: to, y1: pos }, referenceLabelAt({ at: pos, from, to, text, taken: marks }).box];
+      return [{ x0: from, y0: pos, x1: to, y1: pos }, referenceLabelAt({ at: pos, from, to, text, avoid, taken: marks }).box];
     }),
   ];
 }

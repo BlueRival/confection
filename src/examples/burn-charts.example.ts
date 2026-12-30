@@ -38,12 +38,13 @@ export const example: Example = {
   title: 'Burn-down and burn-up',
   group: 'Charts',
   description:
-    'The work of a sprint or a project against its plan. Both are a `line-chart`: the measured series is a line in color, and the series with `plan: true` is the dashed ideal line. Dates that have not come yet hold `null`, so the measured line stops at today.',
+    'The work of a sprint or a project against its plan. Both are a `chart` with `type="line"`: the measured series is a line in color, and the series with `plan: true` is the dashed ideal line. Dates that have not come yet hold `null`, so the measured line stops at today.',
   samples: [
     {
       name: 'Burn-down: the work that is left',
-      tag: 'cf-line-chart',
+      tag: 'cf-chart',
       settings: {
+        type: 'line',
         label: 'Story points remaining, sprint 41',
         series: [
           { key: 'left', label: 'Story points remaining' },
@@ -57,12 +58,13 @@ export const example: Example = {
     },
     {
       name: 'Burn-up: the work that is done, against a scope that grew',
-      tag: 'cf-line-chart',
+      tag: 'cf-chart',
       settings: {
+        type: 'line',
         label: 'Roadmap items completed, portal project',
         series: [
           { key: 'done', label: 'Completed' },
-          { key: 'scope', label: 'Scope', slot: 2 },
+          { key: 'scope', label: 'Scope', color: 2 },
           { key: 'ideal', label: 'Ideal', plan: true },
         ],
         data: BURN_UP,
@@ -74,8 +76,9 @@ export const example: Example = {
     },
     {
       name: 'Burn-down, small',
-      tag: 'cf-line-chart',
+      tag: 'cf-chart',
       settings: {
+        type: 'line',
         label: 'Story points remaining, sprint 41',
         size: 'sm',
         series: [
