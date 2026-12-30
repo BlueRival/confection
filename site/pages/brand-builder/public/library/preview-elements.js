@@ -1,8 +1,8 @@
 import { defineCustomElement as define0 } from './html/cf-alert-banner.js';
 import { defineCustomElement as define1 } from './html/cf-badge.js';
-import { defineCustomElement as define2 } from './html/cf-bar-chart.js';
-import { defineCustomElement as define3 } from './html/cf-button.js';
-import { defineCustomElement as define4 } from './html/cf-card.js';
+import { defineCustomElement as define2 } from './html/cf-button.js';
+import { defineCustomElement as define3 } from './html/cf-card.js';
+import { defineCustomElement as define4 } from './html/cf-chart.js';
 import { defineCustomElement as define5 } from './html/cf-checkbox.js';
 import { defineCustomElement as define6 } from './html/cf-code-block.js';
 import { defineCustomElement as define7 } from './html/cf-data-table.js';

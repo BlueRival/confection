@@ -1,0 +1,2 @@
+import"./p-Ba8qbIXm.js";const n=(n,t)=>{if(!t){return}n.preventDefault();if(t.tabIndex<0&&!t.hasAttribute("tabindex")){t.setAttribute("tabindex","-1")}t.focus();t.scrollIntoView({block:"start"})};const t=n=>{if(n===""){return document.querySelector('main, [role="main"]')}return n.startsWith("#")?document.getElementById(decodeURIComponent(n.slice(1))):null};export{t as r,n as s};
+//# sourceMappingURL=p-DNwqnT8W.js.map

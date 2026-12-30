@@ -1,2 +1,0 @@
-const t="button, a[href], input, select, textarea, summary, [tabindex]";const e=e=>{let s=e;for(;;){const e=s.shadowRoot?.querySelector(t);if(!e){return s}s=e}};const s=t=>!t.hidden&&!Reflect.get(t,"disabled")&&!t.hasAttribute("disabled");export{e as f,s as i};
-//# sourceMappingURL=p-_rb1y_kn.js.map

@@ -1,2 +1,0 @@
-function e(e,t){for(const c of Object.keys(t)){if(Reflect.get(e,c)!==null&&Reflect.get(e,c)!==undefined){continue}const n=Reflect.get(t,c);Reflect.set(e,c,typeof n==="object"&&n!==null?structuredClone(n):n)}}export{e as a};
-//# sourceMappingURL=p-8E6wIisf.js.map
