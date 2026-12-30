@@ -63,7 +63,7 @@ describe('the folder that a build works in', () => {
     expect(fs.existsSync(path.join(work, 'src', 'index.ts'))).toBe(true);
     expect(fs.existsSync(path.join(work, 'src', 'generated'))).toBe(false);
     expect(JSON.parse(fs.readFileSync(path.join(work, 'package.json'), 'utf8'))).toEqual({ name: 'ui' });
-    expect(['@stencil/core', 'echarts', 'zod'].filter((name) => packageFolder(name, path.join(work, 'package.json')) === undefined)).toEqual([]);
+    expect(['@stencil/core', 'esbuild', 'zod'].filter((name) => packageFolder(name, path.join(work, 'package.json')) === undefined)).toEqual([]);
     removeWhole(work);
     // Removing the folder removes the links in it and not what they point to.
     expect(packageFolder('zod', path.join(CONFECTION, 'package.json'))).toBeDefined();
