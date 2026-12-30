@@ -1,5 +1,5 @@
-// Implements components/meter-and-progress-chart/spec.md, spec version 0.1.0. Renders the css-elements chart axis,
-// tooltip, data table, and meter and progress chart classes inside its shadow root.
+// Implements components/progress-chart/spec.md, spec version 0.1.0. Renders the css-elements chart axis,
+// tooltip, data table, and progress chart classes inside its shadow root.
 import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
@@ -7,8 +7,8 @@ import { CfChart } from '../../../shared/chart';
 import { niceTicks, wrapLabel, formatValue, barPath, GLYPH } from '../../../shared/chart.helpers';
 import type { ChartReading } from '../../../shared/chart.helpers';
 import { nth } from '../../../shared/chart-parts/chart-parts.labels';
-import { FONT, LABEL_CHARS, ROW, MARK, TOP, TICK_OVERHANG } from './meter-and-progress-chart.helpers';
-import type { MeterPlot, MeterPoint } from './meter-and-progress-chart.types';
+import { FONT, LABEL_CHARS, ROW, MARK, TOP, TICK_OVERHANG } from './progress-chart.helpers';
+import type { MeterPlot, MeterPoint } from './progress-chart.types';
 import { textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
 
@@ -24,7 +24,7 @@ import type { TextKey } from '../../../shared/language/english';
  * @part table - The data table below, which opens and closes.
  */
 @Component({
-  tag: 'cf-meter-and-progress-chart',
+  tag: 'cf-progress-chart',
   styleUrls: [
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
@@ -32,13 +32,13 @@ import type { TextKey } from '../../../shared/language/english';
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
-    'meter-and-progress-chart.css',
+    'progress-chart.css',
     '../../../shared/skeleton-shape.css',
-    'meter-and-progress-chart.host.css',
+    'progress-chart.host.css',
   ],
   shadow: true,
 })
-export class CfMeterAndProgressChart extends CfChart {
+export class CfProgressChart extends CfChart {
   @Element() host!: HTMLElement;
 
   /** The highest value, the end of the track. 0 lets the chart choose. */
@@ -208,12 +208,12 @@ export class CfMeterAndProgressChart extends CfChart {
           ))}
         </text>
         <path
-          class={`cf-meter-and-progress-chart__track cf-meter-and-progress-chart__track--s${slot}`}
+          class={`cf-progress-chart__track cf-progress-chart__track--s${slot}`}
           d={barPath(left, by, right - left, mark, { horizontal: true })}
           pointer-events="none"
         ></path>
         <path
-          class={`cf-meter-and-progress-chart__fill cf-meter-and-progress-chart__fill--s${slot} ${active ? 'cf-meter-and-progress-chart__fill--active' : ''}`}
+          class={`cf-progress-chart__fill cf-progress-chart__fill--s${slot} ${active ? 'cf-progress-chart__fill--active' : ''}`}
           d={barPath(left, by, x(p.value) - left, mark, { horizontal: true })}
           pointer-events="none"
         ></path>
@@ -222,7 +222,7 @@ export class CfMeterAndProgressChart extends CfChart {
           {m.text(p.value)}
         </text>
         {p.target ? (
-          <text class="cf-meter-and-progress-chart__target-label" x={right + 12} y={cy + 14} pointer-events="none">
+          <text class="cf-progress-chart__target-label" x={right + 12} y={cy + 14} pointer-events="none">
             {textOf(this.host, 'targetValue', { value: m.text(p.target) })}
           </text>
         ) : null}
@@ -235,21 +235,14 @@ export class CfMeterAndProgressChart extends CfChart {
     return (
       <Fragment>
         <line
-          class="cf-meter-and-progress-chart__target-ring"
+          class="cf-progress-chart__target-ring"
           x1={tx}
           x2={tx}
           y1={by - TICK_OVERHANG}
           y2={by + m.mark + TICK_OVERHANG}
           pointer-events="none"
         ></line>
-        <line
-          class="cf-meter-and-progress-chart__target"
-          x1={tx}
-          x2={tx}
-          y1={by - TICK_OVERHANG}
-          y2={by + m.mark + TICK_OVERHANG}
-          pointer-events="none"
-        ></line>
+        <line class="cf-progress-chart__target" x1={tx} x2={tx} y1={by - TICK_OVERHANG} y2={by + m.mark + TICK_OVERHANG} pointer-events="none"></line>
       </Fragment>
     );
   }

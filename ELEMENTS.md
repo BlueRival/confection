@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (234)
+## Components and layouts (233)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -127,7 +127,6 @@ each spec file.
 | data-display/drill-down                      | [elements/components/data-display/drill-down.md](elements/components/data-display/drill-down.md)                                           |
 | data-display/legend                          | [elements/components/data-display/legend.md](elements/components/data-display/legend.md)                                                   |
 | data-display/marker                          | [elements/components/data-display/marker.md](elements/components/data-display/marker.md)                                                   |
-| data-display/meter-bar                       | [elements/components/data-display/meter-bar.md](elements/components/data-display/meter-bar.md)                                             |
 | data-display/metric-strip                    | [elements/components/data-display/metric-strip.md](elements/components/data-display/metric-strip.md)                                       |
 | data-display/ranked-bar-list                 | [elements/components/data-display/ranked-bar-list.md](elements/components/data-display/ranked-bar-list.md)                                 |
 | data-display/stat-block                      | [elements/components/data-display/stat-block.md](elements/components/data-display/stat-block.md)                                           |
@@ -154,7 +153,7 @@ each spec file.
 | data-visualization/histogram                 | [elements/components/data-visualization/histogram.md](elements/components/data-visualization/histogram.md)                                 |
 | data-visualization/line-chart                | [elements/components/data-visualization/line-chart.md](elements/components/data-visualization/line-chart.md)                               |
 | data-visualization/matrix-grid               | [elements/components/data-visualization/matrix-grid.md](elements/components/data-visualization/matrix-grid.md)                             |
-| data-visualization/meter-and-progress-chart  | [elements/components/data-visualization/meter-and-progress-chart.md](elements/components/data-visualization/meter-and-progress-chart.md)   |
+| data-visualization/progress-chart            | [elements/components/data-visualization/progress-chart.md](elements/components/data-visualization/progress-chart.md)                       |
 | data-visualization/mini-bars                 | [elements/components/data-visualization/mini-bars.md](elements/components/data-visualization/mini-bars.md)                                 |
 | data-visualization/pie-chart                 | [elements/components/data-visualization/pie-chart.md](elements/components/data-visualization/pie-chart.md)                                 |
 | data-visualization/proportion-bar            | [elements/components/data-visualization/proportion-bar.md](elements/components/data-visualization/proportion-bar.md)                       |
