@@ -1,2 +1,0 @@
-import"./p-Ba8qbIXm.js";import{r as o}from"./p-C1PrEy0g.js";function r(r){const s=o(r);const t=()=>{s.disconnect();window.removeEventListener("resize",r)};const n=o=>{t();for(const r of o){s.observe(r)}window.addEventListener("resize",r)};return{start:n,stop:t}}export{r as p};
-//# sourceMappingURL=p-Cpf4raf3.js.map

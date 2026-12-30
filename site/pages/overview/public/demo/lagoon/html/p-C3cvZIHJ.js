@@ -1,0 +1,2 @@
+import"./p-14A1NQIB.js";import{r as s}from"./p-DdRsAqso.js";const t=".cf-band--sticky";class i{header=null;sizes=s((()=>this.measure()));watch(s){this.stop();if(s){this.sizes.observe(document.documentElement)}}stop(){this.sizes.disconnect();this.header=null}measure(){const s=document.querySelector(t);if(s&&s!==this.header){this.sizes.observe(s)}this.header=s;const i=s&&getComputedStyle(s).position==="sticky"?s.offsetHeight:0;document.documentElement.style.setProperty("--_header-size",`${i}px`)}}export{i as S};
+//# sourceMappingURL=p-C3cvZIHJ.js.map

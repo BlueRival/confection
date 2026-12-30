@@ -1,0 +1,2 @@
+import{t}from"./p-14A1NQIB.js";const e="cf-element".replace("element","");const s="hydrated";const n=n=>n.isConnected&&n.localName.startsWith(e)&&customElements.get(t(n.localName))!==undefined&&!n.classList.contains(s);const r=t=>{if(!n(t)){return Promise.resolve()}return new Promise((e=>{const s=new MutationObserver((()=>{if(!n(t)){s.disconnect();e()}}));s.observe(t,{attributes:true,attributeFilter:["class"]})}))};const o="cf-field-drawn";const c="cf-rows-drawn";export{o as F,c as R,r as w};
+//# sourceMappingURL=p-bpi8Ca3k.js.map

@@ -1,0 +1,2 @@
+import"./p-14A1NQIB.js";const s=s=>`calc(${s}px * var(--_on-screen, 1))`;const e=Symbol.for("design-system.sheet-parts");const t=(s,t)=>{Reflect.set(s,e,t)};const c=s=>Reflect.get(s,e);export{t as a,s as r,c as s};
+//# sourceMappingURL=p-NFalF_6W.js.map

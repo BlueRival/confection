@@ -1,0 +1,2 @@
+import"./p-14A1NQIB.js";function o(o,n){const t=o.getRootNode();const c=t instanceof ShadowRoot?t.querySelector(n):null;return c??document.querySelector(n)}export{o as e};
+//# sourceMappingURL=p-OFQ7kV_p.js.map

@@ -1,0 +1,2 @@
+import"./p-14A1NQIB.js";function n(n){const e=typeof document==="undefined"?undefined:document.fonts;if(!e?.addEventListener){return()=>undefined}const o=new AbortController;const d=()=>{void e.ready.then((()=>o.signal.aborted?undefined:n()))};e.addEventListener("loading",d,{signal:o.signal});e.addEventListener("loadingdone",n,{signal:o.signal});if(e.status==="loading"){d()}return()=>o.abort()}export{n as w};
+//# sourceMappingURL=p-B9J8NozH.js.map

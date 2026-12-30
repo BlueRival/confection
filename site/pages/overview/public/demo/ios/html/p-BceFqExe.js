@@ -1,2 +1,0 @@
-import"./p-Ba8qbIXm.js";const o=(o,t)=>Array.from({length:t},((t,a)=>`${o}-${a+1}`));const t=[...o("categorical",8),...o("on-categorical",8),...o("scale",9),...["good","caution","serious","bad","info","neutral"].map((o=>`status-${o}`)),"direction-up","direction-down"];const a=o=>o===undefined?{}:Object.fromEntries(t.map((t=>[`--cf-color-dataviz-${t}`,`var(--cf-color-dataviz-palette-${o}-${t})`])));export{a as p};
-//# sourceMappingURL=p-BceFqExe.js.map
