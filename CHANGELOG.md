@@ -6,6 +6,11 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.42.2 - 2026-12-30
+
+- Fixed: The context menu is no longer cut off inside a modal dialog or by a part of the page that scrolls or clips.
+- Fixed: The popup of the date picker, the date range picker and the color picker stays inside a window that has too little room above and under the field.
+
 ## 0.42.1 - 2026-12-30
 
 - Fixed: the popup of `cf-date-picker`, `cf-date-range-picker` and `cf-color-picker` is whole inside a modal dialog and inside a part of the page that scrolls.
