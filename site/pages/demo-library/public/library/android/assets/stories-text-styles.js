@@ -240,7 +240,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - Text that a reader needs in order to finish the task: use [\`body-text\`](?path=/docs/components-text-styles-body-text--docs), because helper text is small and muted.
 - A description or source for a figure, a table, or a chart: use [\`caption-text\`](?path=/docs/components-text-styles-caption-text--docs).
-- An error message for a field: use [\`inline-validation-message\`](?path=/docs/components-feedback-inline-validation-message--docs).
+- An error message for a field: use [\`inline-message\`](?path=/docs/components-feedback-inline-message--docs).
 - The name of a field or a control: use [\`label-text\`](?path=/docs/components-text-styles-label-text--docs).
 
 ## Content rules
