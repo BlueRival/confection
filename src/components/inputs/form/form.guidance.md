@@ -7,7 +7,7 @@
 ## When not to use
 
 - A search box or the filters of a list: they have nothing to fix. Use `search-input` or `filter-bar`.
-- The page is one long flow with a review at the end: use `multi-step-form`. In a step, put this element around a `form` with the fields of the step.
+- The page is one long flow with a review at the end: use `stepper`. In a step, put this element around a `form` with the fields of the step.
 - Fields stand beside each other: put a `form-layout` between the tags of this element.
 
 ## Content rules
@@ -32,6 +32,6 @@
 ## Related items
 
 - `form-layout`: fields in columns.
-- `form-page`: the page around a form.
-- `multi-step-form`: a form in steps. Its Continue button checks the form of the step.
+- `stepper`: a form in steps. Its Continue button checks the form of the step.
+- `form-layout`: fields side by side.
 - `form-field`: a label, a hint and a message for a native field.

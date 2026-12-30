@@ -7,7 +7,7 @@
 ## When not to use
 
 - Navigation inside a web application or a site: use `side-navigation` or `primary-navigation`.
-- The steps of a form: use `multi-step-form`.
+- The steps of a form: use `stepper`.
 - A document of 3 pages or fewer: leave the table out.
 - A short list of links to related pages: use `unordered-list`.
 

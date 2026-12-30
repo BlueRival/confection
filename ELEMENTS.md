@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (238)
+## Components and layouts (236)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -260,8 +260,6 @@ each spec file.
 | overlays/onboarding-tour                     | [elements/components/overlays/onboarding-tour.md](elements/components/overlays/onboarding-tour.md)                                         |
 | overlays/popover                             | [elements/components/overlays/popover.md](elements/components/overlays/popover.md)                                                         |
 | overlays/tooltip                             | [elements/components/overlays/tooltip.md](elements/components/overlays/tooltip.md)                                                         |
-| page/form-page                               | [elements/components/page/form-page.md](elements/components/page/form-page.md)                                                             |
-| page/multi-step-form                         | [elements/components/page/multi-step-form.md](elements/components/page/multi-step-form.md)                                                 |
 | screen/app-shell                             | [elements/components/screen/app-shell.md](elements/components/screen/app-shell.md)                                                         |
 | screen/list-and-detail                       | [elements/components/screen/list-and-detail.md](elements/components/screen/list-and-detail.md)                                             |
 | screen/split-panel-screen                    | [elements/components/screen/split-panel-screen.md](elements/components/screen/split-panel-screen.md)                                       |

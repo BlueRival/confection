@@ -17,7 +17,7 @@ const heading = (eyebrow: string, between = ''): string => `<header class="cf-st
     </header>`;
 
 export const example: Example = {
-  title: 'Form on a page',
+  title: 'Form page',
   group: 'Pages',
   description:
     'A page that holds one form, or one step of a longer form. A text `container` keeps it at the width of a line of text. From the top: a `breadcrumb`, or a Back `button` on a step; the `eyebrow-label`, the `page-title` and a `lead-paragraph`; then a `form` with its fields in a `stack`, and a `cluster` with the button that sends the form first and Cancel after it. The `form` checks the fields and lists the problems above them. Help that the reader may need while filling in the form is a subtle `card` in the side column of a `grid`. A step shows a `progress-bar` under the eyebrow, and the result of the last save as a `callout` with `role="status"`.',

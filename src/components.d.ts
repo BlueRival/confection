@@ -57,7 +57,6 @@ import { MediaChapter, MediaItem, MediaKind, MediaPlace, MediaQuality, MediaTrac
 import { MenubarMenu } from "./components/navigation/menubar/menubar.types";
 import { StatBlockData } from "./shared/stat-block/stat-block.types";
 import { MiniBarInput } from "./components/data-visualization/mini-bars/mini-bars.types";
-import { FormView, StepError } from "./components/page/multi-step-form/multi-step-form.types";
 import { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
 import { CodeCharacters } from "./components/inputs/one-time-code-input/one-time-code-input.helpers";
 import { PasswordRule } from "./components/inputs/password-strength/password-strength.types";
@@ -131,7 +130,6 @@ export { MediaChapter, MediaItem, MediaKind, MediaPlace, MediaQuality, MediaTrac
 export { MenubarMenu } from "./components/navigation/menubar/menubar.types";
 export { StatBlockData } from "./shared/stat-block/stat-block.types";
 export { MiniBarInput } from "./components/data-visualization/mini-bars/mini-bars.types";
-export { FormView, StepError } from "./components/page/multi-step-form/multi-step-form.types";
 export { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
 export { CodeCharacters } from "./components/inputs/one-time-code-input/one-time-code-input.helpers";
 export { PasswordRule } from "./components/inputs/password-strength/password-strength.types";
@@ -3755,56 +3753,6 @@ export namespace Components {
         "wrapBelow": string;
     }
     /**
-     * A form page is the layout of a page that holds one form or one step of a form: a navigation line, a message,
-     * the heading group (eyebrow, progress, heading, and lead), the fields, the actions, and an optional aside. The eyebrow,
-     * heading, and lead are attributes. The fields are the content between the tags. The `form` element is the page's own:
-     * put the tag inside `<form novalidate>`, and the fields and the submit button between the tags join that form, so the
-     * browser submits it and the page validates on its `submit` event. Put the form in the main region of the page, for
-     * example inside a `cf-app-shell`.
-     */
-    interface CfFormPage {
-        /**
-          * The heading of the side section. Without it, the text `getHelp` of the language of the page: "Get help" in English.
-         */
-        "asideHeading"?: string;
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * Moves focus to the heading. A page that shows a new step calls this, so a screen reader starts at the new heading.
-         */
-        "focusHeading": () => Promise<void>;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The opening sentence under the title.
-          * @default ''
-         */
-        "lead": string;
-    }
-    /**
-     * One step of a `cf-multi-step-form`. It holds the fields of the step between the tags and draws nothing itself: the form
-     * draws the current step. A step asks 1 question or a few related questions, at most 5 fields. The `heading` is the
-     * question or the short noun phrase that names the step.
-     */
-    interface CfFormStep {
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-    }
-    /**
      * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
      * [{ label, value }], first stage first. Each stage also shows its share of the first stage. A stage without a value has no bar and
      * reads "No data".
@@ -5475,80 +5423,6 @@ export namespace Components {
           * @default 'md'
          */
         "size": Size | 'full';
-    }
-    /**
-     * A multi-step form splits a long request into short steps with a visible position, a way back, and a final review. The
-     * steps are `cf-form-step` tags between the tags, and each holds the fields of one step. The tag owns the position: it
-     * shows the current step with its Back button, the step indicator, the progress bar, and the Continue button, and it
-     * moves between the steps, the review page, and the saved page. The page keeps the answers and checks them: it listens
-     * for `cf-continue`, shows errors with the `errors` property, and cancels the event to stay on the step. The review page
-     * is the content of the `review` slot: the answers with a link to change each, and the button that submits. To open the
-     * step of an answer from there, the page sets `step`, `returning` and `view`. The `view` says which page shows: `step`,
-     * `review`, `saved`, or `done`.
-     * @fires cf-continue - The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.
-     * @fires cf-save - The reader chose the save button. Cancelable. The detail holds `step`.
-     * @fires cf-step-change - The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
-     */
-    interface CfMultiStepForm {
-        /**
-          * The text of the link that goes back. Without it, the text `back` of the language of the page: "Back" in English.
-         */
-        "backLabel"?: string;
-        /**
-          * The text of the button that goes to the next step. Without it, the text `continue` of the language of the page: "Continue" in English.
-         */
-        "continueLabel"?: string;
-        /**
-          * The problems to show, as a list: `[{ href, message }]`, for the list of problems above the heading. The page sets them. A step with a `cf-form` in it needs none: that form checks the step.
-          * @default []
-         */
-        "errors": StepError[];
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The accessible name of the progress indicator. Without it, the text `progress` of the language of the page: "Progress" in English.
-         */
-        "progressLabel"?: string;
-        /**
-          * The text of the button on the saved page that returns to the form. Without it, the text `continue` of the language of the page: "Continue" in English.
-         */
-        "resumeLabel"?: string;
-        /**
-          * Marks a reader who came to change one answer, so the next step is the review. The reader came from a Change link: Continue and Back return to the review page.
-          * @default false
-         */
-        "returning": boolean;
-        /**
-          * The text of the button that saves for later. Without it no such button is shown.
-          * @default ''
-         */
-        "saveLabel": string;
-        /**
-          * The heading of the saved page. Without it, the text `requestSaved` of the language of the page: "Your request is saved" in English.
-         */
-        "savedHeading"?: string;
-        /**
-          * The number of the current step, counted from 0.
-          * @default 0
-         */
-        "step": number;
-        /**
-          * The word before the position of the step, as in "Step 2 of 5". Without it, the text `step` of the language of the page: "Step" in English.
-         */
-        "stepLabel"?: string;
-        /**
-          * The page shown: step, review, saved, or done.
-          * @default 'step'
-         */
-        "view": FormView;
     }
     /**
      * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
@@ -8004,13 +7878,32 @@ export namespace Components {
         "unit": string;
     }
     /**
-     * A stepper shows the steps of a process and where the user is. Each step is a `cf-stepper-step` between the tags. The
-     * `current` attribute is the position of the current step: the steps before it are completed and the steps after it
-     * have not started. A completed step with an `href` is a link back to it, unless `no-links` is set.
+     * A stepper shows the steps of a process and where the user is. Each step is a `cf-stepper-step` between the tags, with its
+     * name in `label`. The `current` attribute is the position of the current step: the steps before it are completed and the
+     * steps after it have not started. The steps run across, or down with `vertical`.
+     * A step may hold content: the fields of a form, text, a table, anything. Then the stepper is a workflow. It shows the
+     * content of the current step, under the steps when they run across and inside the step when they run down, with a
+     * Continue and a Back button. Continue sends `cf-continue`, which the page cancels to stay on the step. A step that holds
+     * a `cf-form` goes on only when that form finds nothing wrong. After the last step the stepper sends `cf-finish` and shows
+     * the `done` slot. A completed step is a way back to it, until the steps are finished. Focus moves to the content of the new step. With `no-actions` the stepper draws no buttons, and the page
+     * moves through the steps by setting `current`.
+     * Without content the stepper only shows the position, for a process whose steps are pages of their own: a completed step
+     * with an `href` is a link back to it.
+     * @fires cf-continue - The user chose Continue. Cancelable: the page checks the step and cancels the event to stay. The detail holds `step`, counted from 1.
+     * @fires cf-step-change - The stepper moved to another step. The detail holds `step`, counted from 1.
+     * @fires cf-finish - The user went on from the last step.
      */
     interface CfStepper {
         /**
-          * The position of the current step, counted from 1.
+          * The text of the button that goes back. Without it, the text `back` of the language of the page: "Back" in English.
+         */
+        "backLabel"?: string;
+        /**
+          * The text of the button that goes to the next step. Without it, the text `continue` of the language of the page: "Continue" in English.
+         */
+        "continueLabel"?: string;
+        /**
+          * The position of the current step, counted from 1. One more than the number of steps means that all are completed.
           * @default 1
          */
         "current": number;
@@ -8020,28 +7913,38 @@ export namespace Components {
          */
         "errorStep": number;
         /**
+          * The text of that button on the last step. Without it, the text `done` of the language of the page: "Done" in English.
+         */
+        "finishLabel"?: string;
+        /**
           * The accessible name of the stepper. Without it, the text `progress` of the language of the page: "Progress" in English.
          */
         "label"?: string;
         /**
-          * Leaves out the links of the completed steps.
+          * Draws no Continue and Back buttons. The page moves through the steps by setting `current`.
+          * @default false
+         */
+        "noActions": boolean;
+        /**
+          * Leaves out the links and buttons of the completed steps.
           * @default false
          */
         "noLinks": boolean;
         /**
-          * Set this array of { label, href } instead of the child tags.
+          * Set this array of { label, href } instead of the child tags, for steps without content.
           * @default []
          */
         "steps": StepperStep[];
         /**
-          * Draws the steps one under the other.
+          * Draws the steps one under the other, with the content of the current step inside it.
           * @default false
          */
         "vertical": boolean;
     }
     /**
-     * One step of a stepper. The text between the tags is the name of the step. The `href` attribute makes the step a link
-     * when it is completed or has errors. The stepper draws it, so this tag shows nothing by itself.
+     * One step of a `cf-stepper`. `label` is the name of the step. What stands between the tags is the content of the step: a
+     * form, text, a table, anything. The stepper shows the content of the current step. A step without content only names a
+     * place in the process, and its `href` makes it a link when it is completed or has errors.
      */
     interface CfStepperStep {
         /**
@@ -8049,6 +7952,11 @@ export namespace Components {
           * @default ''
          */
         "href": string;
+        /**
+          * The name of the step.
+          * @default ''
+         */
+        "label": string;
     }
     /**
      * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
@@ -9398,10 +9306,6 @@ export interface CfModalDialogCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfModalDialogElement;
 }
-export interface CfMultiStepFormCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfMultiStepFormElement;
-}
 export interface CfMultiselectCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfMultiselectElement;
@@ -9477,6 +9381,10 @@ export interface CfSplitterCustomEvent<T> extends CustomEvent<T> {
 export interface CfStatusStripCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfStatusStripElement;
+}
+export interface CfStepperCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfStepperElement;
 }
 export interface CfTabsCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -10738,31 +10646,6 @@ declare global {
         prototype: HTMLCfFormLayoutElement;
         new (): HTMLCfFormLayoutElement;
     };
-    /**
-     * A form page is the layout of a page that holds one form or one step of a form: a navigation line, a message,
-     * the heading group (eyebrow, progress, heading, and lead), the fields, the actions, and an optional aside. The eyebrow,
-     * heading, and lead are attributes. The fields are the content between the tags. The `form` element is the page's own:
-     * put the tag inside `<form novalidate>`, and the fields and the submit button between the tags join that form, so the
-     * browser submits it and the page validates on its `submit` event. Put the form in the main region of the page, for
-     * example inside a `cf-app-shell`.
-     */
-    interface HTMLCfFormPageElement extends Components.CfFormPage, HTMLStencilElement {
-    }
-    var HTMLCfFormPageElement: {
-        prototype: HTMLCfFormPageElement;
-        new (): HTMLCfFormPageElement;
-    };
-    /**
-     * One step of a `cf-multi-step-form`. It holds the fields of the step between the tags and draws nothing itself: the form
-     * draws the current step. A step asks 1 question or a few related questions, at most 5 fields. The `heading` is the
-     * question or the short noun phrase that names the step.
-     */
-    interface HTMLCfFormStepElement extends Components.CfFormStep, HTMLStencilElement {
-    }
-    var HTMLCfFormStepElement: {
-        prototype: HTMLCfFormStepElement;
-        new (): HTMLCfFormStepElement;
-    };
     interface HTMLCfFunnelChartElementEventMap {
         "cf-point-focus": FunnelPointFocus;
     }
@@ -11431,42 +11314,6 @@ declare global {
     var HTMLCfModalDialogElement: {
         prototype: HTMLCfModalDialogElement;
         new (): HTMLCfModalDialogElement;
-    };
-    interface HTMLCfMultiStepFormElementEventMap {
-        "cf-continue": { step: number };
-        "cf-save": { step: number };
-        "cf-step-change": {
-    step: number;
-    view: FormView;
-    returning: boolean;
-  };
-    }
-    /**
-     * A multi-step form splits a long request into short steps with a visible position, a way back, and a final review. The
-     * steps are `cf-form-step` tags between the tags, and each holds the fields of one step. The tag owns the position: it
-     * shows the current step with its Back button, the step indicator, the progress bar, and the Continue button, and it
-     * moves between the steps, the review page, and the saved page. The page keeps the answers and checks them: it listens
-     * for `cf-continue`, shows errors with the `errors` property, and cancels the event to stay on the step. The review page
-     * is the content of the `review` slot: the answers with a link to change each, and the button that submits. To open the
-     * step of an answer from there, the page sets `step`, `returning` and `view`. The `view` says which page shows: `step`,
-     * `review`, `saved`, or `done`.
-     * @fires cf-continue - The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.
-     * @fires cf-save - The reader chose the save button. Cancelable. The detail holds `step`.
-     * @fires cf-step-change - The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
-     */
-    interface HTMLCfMultiStepFormElement extends Components.CfMultiStepForm, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfMultiStepFormElementEventMap>(type: K, listener: (this: HTMLCfMultiStepFormElement, ev: CfMultiStepFormCustomEvent<HTMLCfMultiStepFormElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfMultiStepFormElementEventMap>(type: K, listener: (this: HTMLCfMultiStepFormElement, ev: CfMultiStepFormCustomEvent<HTMLCfMultiStepFormElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfMultiStepFormElement: {
-        prototype: HTMLCfMultiStepFormElement;
-        new (): HTMLCfMultiStepFormElement;
     };
     interface HTMLCfMultiselectElementEventMap {
         "cf-filter-error": {
@@ -12279,20 +12126,45 @@ declare global {
         prototype: HTMLCfStatusStripElement;
         new (): HTMLCfStatusStripElement;
     };
+    interface HTMLCfStepperElementEventMap {
+        "cf-continue": { step: number };
+        "cf-step-change": { step: number };
+        "cf-finish": void;
+    }
     /**
-     * A stepper shows the steps of a process and where the user is. Each step is a `cf-stepper-step` between the tags. The
-     * `current` attribute is the position of the current step: the steps before it are completed and the steps after it
-     * have not started. A completed step with an `href` is a link back to it, unless `no-links` is set.
+     * A stepper shows the steps of a process and where the user is. Each step is a `cf-stepper-step` between the tags, with its
+     * name in `label`. The `current` attribute is the position of the current step: the steps before it are completed and the
+     * steps after it have not started. The steps run across, or down with `vertical`.
+     * A step may hold content: the fields of a form, text, a table, anything. Then the stepper is a workflow. It shows the
+     * content of the current step, under the steps when they run across and inside the step when they run down, with a
+     * Continue and a Back button. Continue sends `cf-continue`, which the page cancels to stay on the step. A step that holds
+     * a `cf-form` goes on only when that form finds nothing wrong. After the last step the stepper sends `cf-finish` and shows
+     * the `done` slot. A completed step is a way back to it, until the steps are finished. Focus moves to the content of the new step. With `no-actions` the stepper draws no buttons, and the page
+     * moves through the steps by setting `current`.
+     * Without content the stepper only shows the position, for a process whose steps are pages of their own: a completed step
+     * with an `href` is a link back to it.
+     * @fires cf-continue - The user chose Continue. Cancelable: the page checks the step and cancels the event to stay. The detail holds `step`, counted from 1.
+     * @fires cf-step-change - The stepper moved to another step. The detail holds `step`, counted from 1.
+     * @fires cf-finish - The user went on from the last step.
      */
     interface HTMLCfStepperElement extends Components.CfStepper, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfStepperElementEventMap>(type: K, listener: (this: HTMLCfStepperElement, ev: CfStepperCustomEvent<HTMLCfStepperElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfStepperElementEventMap>(type: K, listener: (this: HTMLCfStepperElement, ev: CfStepperCustomEvent<HTMLCfStepperElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfStepperElement: {
         prototype: HTMLCfStepperElement;
         new (): HTMLCfStepperElement;
     };
     /**
-     * One step of a stepper. The text between the tags is the name of the step. The `href` attribute makes the step a link
-     * when it is completed or has errors. The stepper draws it, so this tag shows nothing by itself.
+     * One step of a `cf-stepper`. `label` is the name of the step. What stands between the tags is the content of the step: a
+     * form, text, a table, anything. The stepper shows the content of the current step. A step without content only names a
+     * place in the process, and its `href` makes it a link when it is completed or has errors.
      */
     interface HTMLCfStepperStepElement extends Components.CfStepperStep, HTMLStencilElement {
     }
@@ -12717,8 +12589,6 @@ declare global {
         "cf-form": HTMLCfFormElement;
         "cf-form-field": HTMLCfFormFieldElement;
         "cf-form-layout": HTMLCfFormLayoutElement;
-        "cf-form-page": HTMLCfFormPageElement;
-        "cf-form-step": HTMLCfFormStepElement;
         "cf-funnel-chart": HTMLCfFunnelChartElement;
         "cf-gantt-chart": HTMLCfGanttChartElement;
         "cf-gauge": HTMLCfGaugeElement;
@@ -12753,7 +12623,6 @@ declare global {
         "cf-metric-strip": HTMLCfMetricStripElement;
         "cf-mini-bars": HTMLCfMiniBarsElement;
         "cf-modal-dialog": HTMLCfModalDialogElement;
-        "cf-multi-step-form": HTMLCfMultiStepFormElement;
         "cf-multiselect": HTMLCfMultiselectElement;
         "cf-number-input": HTMLCfNumberInputElement;
         "cf-onboarding-tour": HTMLCfOnboardingTourElement;
@@ -16500,52 +16369,6 @@ declare namespace LocalJSX {
         "wrapBelow"?: string;
     }
     /**
-     * A form page is the layout of a page that holds one form or one step of a form: a navigation line, a message,
-     * the heading group (eyebrow, progress, heading, and lead), the fields, the actions, and an optional aside. The eyebrow,
-     * heading, and lead are attributes. The fields are the content between the tags. The `form` element is the page's own:
-     * put the tag inside `<form novalidate>`, and the fields and the submit button between the tags join that form, so the
-     * browser submits it and the page validates on its `submit` event. Put the form in the main region of the page, for
-     * example inside a `cf-app-shell`.
-     */
-    interface CfFormPage {
-        /**
-          * The heading of the side section. Without it, the text `getHelp` of the language of the page: "Get help" in English.
-         */
-        "asideHeading"?: string;
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The opening sentence under the title.
-          * @default ''
-         */
-        "lead"?: string;
-    }
-    /**
-     * One step of a `cf-multi-step-form`. It holds the fields of the step between the tags and draws nothing itself: the form
-     * draws the current step. A step asks 1 question or a few related questions, at most 5 fields. The `heading` is the
-     * question or the short noun phrase that names the step.
-     */
-    interface CfFormStep {
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-    }
-    /**
      * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
      * [{ label, value }], first stage first. Each stage also shows its share of the first stage. A stage without a value has no bar and
      * reads "No data".
@@ -18260,96 +18083,6 @@ declare namespace LocalJSX {
           * @default 'md'
          */
         "size"?: Size | 'full';
-    }
-    /**
-     * A multi-step form splits a long request into short steps with a visible position, a way back, and a final review. The
-     * steps are `cf-form-step` tags between the tags, and each holds the fields of one step. The tag owns the position: it
-     * shows the current step with its Back button, the step indicator, the progress bar, and the Continue button, and it
-     * moves between the steps, the review page, and the saved page. The page keeps the answers and checks them: it listens
-     * for `cf-continue`, shows errors with the `errors` property, and cancels the event to stay on the step. The review page
-     * is the content of the `review` slot: the answers with a link to change each, and the button that submits. To open the
-     * step of an answer from there, the page sets `step`, `returning` and `view`. The `view` says which page shows: `step`,
-     * `review`, `saved`, or `done`.
-     * @fires cf-continue - The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.
-     * @fires cf-save - The reader chose the save button. Cancelable. The detail holds `step`.
-     * @fires cf-step-change - The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
-     */
-    interface CfMultiStepForm {
-        /**
-          * The text of the link that goes back. Without it, the text `back` of the language of the page: "Back" in English.
-         */
-        "backLabel"?: string;
-        /**
-          * The text of the button that goes to the next step. Without it, the text `continue` of the language of the page: "Continue" in English.
-         */
-        "continueLabel"?: string;
-        /**
-          * The problems to show, as a list: `[{ href, message }]`, for the list of problems above the heading. The page sets them. A step with a `cf-form` in it needs none: that form checks the step.
-          * @default []
-         */
-        "errors"?: StepError[];
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.
-         */
-        "onCf-continue"?: (event: CfMultiStepFormCustomEvent<{ step: number }>) => void;
-        /**
-          * The reader chose the save button. Cancelable. The detail holds `step`.
-         */
-        "onCf-save"?: (event: CfMultiStepFormCustomEvent<{ step: number }>) => void;
-        /**
-          * The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
-         */
-        "onCf-step-change"?: (event: CfMultiStepFormCustomEvent<{
-    step: number;
-    view: FormView;
-    returning: boolean;
-  }>) => void;
-        /**
-          * The accessible name of the progress indicator. Without it, the text `progress` of the language of the page: "Progress" in English.
-         */
-        "progressLabel"?: string;
-        /**
-          * The text of the button on the saved page that returns to the form. Without it, the text `continue` of the language of the page: "Continue" in English.
-         */
-        "resumeLabel"?: string;
-        /**
-          * Marks a reader who came to change one answer, so the next step is the review. The reader came from a Change link: Continue and Back return to the review page.
-          * @default false
-         */
-        "returning"?: boolean;
-        /**
-          * The text of the button that saves for later. Without it no such button is shown.
-          * @default ''
-         */
-        "saveLabel"?: string;
-        /**
-          * The heading of the saved page. Without it, the text `requestSaved` of the language of the page: "Your request is saved" in English.
-         */
-        "savedHeading"?: string;
-        /**
-          * The number of the current step, counted from 0.
-          * @default 0
-         */
-        "step"?: number;
-        /**
-          * The word before the position of the step, as in "Step 2 of 5". Without it, the text `step` of the language of the page: "Step" in English.
-         */
-        "stepLabel"?: string;
-        /**
-          * The page shown: step, review, saved, or done.
-          * @default 'step'
-         */
-        "view"?: FormView;
     }
     /**
      * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
@@ -20859,13 +20592,32 @@ declare namespace LocalJSX {
         "unit"?: string;
     }
     /**
-     * A stepper shows the steps of a process and where the user is. Each step is a `cf-stepper-step` between the tags. The
-     * `current` attribute is the position of the current step: the steps before it are completed and the steps after it
-     * have not started. A completed step with an `href` is a link back to it, unless `no-links` is set.
+     * A stepper shows the steps of a process and where the user is. Each step is a `cf-stepper-step` between the tags, with its
+     * name in `label`. The `current` attribute is the position of the current step: the steps before it are completed and the
+     * steps after it have not started. The steps run across, or down with `vertical`.
+     * A step may hold content: the fields of a form, text, a table, anything. Then the stepper is a workflow. It shows the
+     * content of the current step, under the steps when they run across and inside the step when they run down, with a
+     * Continue and a Back button. Continue sends `cf-continue`, which the page cancels to stay on the step. A step that holds
+     * a `cf-form` goes on only when that form finds nothing wrong. After the last step the stepper sends `cf-finish` and shows
+     * the `done` slot. A completed step is a way back to it, until the steps are finished. Focus moves to the content of the new step. With `no-actions` the stepper draws no buttons, and the page
+     * moves through the steps by setting `current`.
+     * Without content the stepper only shows the position, for a process whose steps are pages of their own: a completed step
+     * with an `href` is a link back to it.
+     * @fires cf-continue - The user chose Continue. Cancelable: the page checks the step and cancels the event to stay. The detail holds `step`, counted from 1.
+     * @fires cf-step-change - The stepper moved to another step. The detail holds `step`, counted from 1.
+     * @fires cf-finish - The user went on from the last step.
      */
     interface CfStepper {
         /**
-          * The position of the current step, counted from 1.
+          * The text of the button that goes back. Without it, the text `back` of the language of the page: "Back" in English.
+         */
+        "backLabel"?: string;
+        /**
+          * The text of the button that goes to the next step. Without it, the text `continue` of the language of the page: "Continue" in English.
+         */
+        "continueLabel"?: string;
+        /**
+          * The position of the current step, counted from 1. One more than the number of steps means that all are completed.
           * @default 1
          */
         "current"?: number;
@@ -20875,28 +20627,50 @@ declare namespace LocalJSX {
          */
         "errorStep"?: number;
         /**
+          * The text of that button on the last step. Without it, the text `done` of the language of the page: "Done" in English.
+         */
+        "finishLabel"?: string;
+        /**
           * The accessible name of the stepper. Without it, the text `progress` of the language of the page: "Progress" in English.
          */
         "label"?: string;
         /**
-          * Leaves out the links of the completed steps.
+          * Draws no Continue and Back buttons. The page moves through the steps by setting `current`.
+          * @default false
+         */
+        "noActions"?: boolean;
+        /**
+          * Leaves out the links and buttons of the completed steps.
           * @default false
          */
         "noLinks"?: boolean;
         /**
-          * Set this array of { label, href } instead of the child tags.
+          * The user chose Continue. Cancelable: the page checks the step and cancels the event to stay. The detail holds `step`, counted from 1.
+         */
+        "onCf-continue"?: (event: CfStepperCustomEvent<{ step: number }>) => void;
+        /**
+          * The user went on from the last step.
+         */
+        "onCf-finish"?: (event: CfStepperCustomEvent<void>) => void;
+        /**
+          * The stepper moved to another step. The detail holds `step`, counted from 1.
+         */
+        "onCf-step-change"?: (event: CfStepperCustomEvent<{ step: number }>) => void;
+        /**
+          * Set this array of { label, href } instead of the child tags, for steps without content.
           * @default []
          */
         "steps"?: StepperStep[];
         /**
-          * Draws the steps one under the other.
+          * Draws the steps one under the other, with the content of the current step inside it.
           * @default false
          */
         "vertical"?: boolean;
     }
     /**
-     * One step of a stepper. The text between the tags is the name of the step. The `href` attribute makes the step a link
-     * when it is completed or has errors. The stepper draws it, so this tag shows nothing by itself.
+     * One step of a `cf-stepper`. `label` is the name of the step. What stands between the tags is the content of the step: a
+     * form, text, a table, anything. The stepper shows the content of the current step. A step without content only names a
+     * place in the process, and its `href` makes it a link when it is completed or has errors.
      */
     interface CfStepperStep {
         /**
@@ -20904,6 +20678,11 @@ declare namespace LocalJSX {
           * @default ''
          */
         "href"?: string;
+        /**
+          * The name of the step.
+          * @default ''
+         */
+        "label"?: string;
     }
     /**
      * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
@@ -22754,16 +22533,6 @@ declare namespace LocalJSX {
         "columns": number;
         "wrapBelow": string;
     }
-    interface CfFormPageAttributes {
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "lead": string;
-        "asideHeading": string;
-    }
-    interface CfFormStepAttributes {
-        "heading": string;
-    }
     interface CfFunnelChartAttributes {
         "skeletonActive": boolean;
         "label": string;
@@ -23061,20 +22830,6 @@ declare namespace LocalJSX {
         "size": Size | 'full';
         "persistent": boolean;
         "alert": boolean;
-    }
-    interface CfMultiStepFormAttributes {
-        "heading": string;
-        "headingLevel": number;
-        "step": number;
-        "view": FormView;
-        "returning": boolean;
-        "stepLabel": string;
-        "progressLabel": string;
-        "backLabel": string;
-        "continueLabel": string;
-        "saveLabel": string;
-        "resumeLabel": string;
-        "savedHeading": string;
     }
     interface CfMultiselectAttributes {
         "label": string;
@@ -23553,8 +23308,13 @@ declare namespace LocalJSX {
         "errorStep": number;
         "vertical": boolean;
         "noLinks": boolean;
+        "noActions": boolean;
+        "backLabel": string;
+        "continueLabel": string;
+        "finishLabel": string;
     }
     interface CfStepperStepAttributes {
+        "label": string;
         "href": string;
     }
     interface CfSwitchAttributes {
@@ -23850,8 +23610,6 @@ declare namespace LocalJSX {
         "cf-form": Omit<CfForm, keyof CfFormAttributes> & { [K in keyof CfForm & keyof CfFormAttributes]?: CfForm[K] } & { [K in keyof CfForm & keyof CfFormAttributes as `attr:${K}`]?: CfFormAttributes[K] } & { [K in keyof CfForm & keyof CfFormAttributes as `prop:${K}`]?: CfForm[K] };
         "cf-form-field": Omit<CfFormField, keyof CfFormFieldAttributes> & { [K in keyof CfFormField & keyof CfFormFieldAttributes]?: CfFormField[K] } & { [K in keyof CfFormField & keyof CfFormFieldAttributes as `attr:${K}`]?: CfFormFieldAttributes[K] } & { [K in keyof CfFormField & keyof CfFormFieldAttributes as `prop:${K}`]?: CfFormField[K] };
         "cf-form-layout": Omit<CfFormLayout, keyof CfFormLayoutAttributes> & { [K in keyof CfFormLayout & keyof CfFormLayoutAttributes]?: CfFormLayout[K] } & { [K in keyof CfFormLayout & keyof CfFormLayoutAttributes as `attr:${K}`]?: CfFormLayoutAttributes[K] } & { [K in keyof CfFormLayout & keyof CfFormLayoutAttributes as `prop:${K}`]?: CfFormLayout[K] };
-        "cf-form-page": Omit<CfFormPage, keyof CfFormPageAttributes> & { [K in keyof CfFormPage & keyof CfFormPageAttributes]?: CfFormPage[K] } & { [K in keyof CfFormPage & keyof CfFormPageAttributes as `attr:${K}`]?: CfFormPageAttributes[K] } & { [K in keyof CfFormPage & keyof CfFormPageAttributes as `prop:${K}`]?: CfFormPage[K] };
-        "cf-form-step": Omit<CfFormStep, keyof CfFormStepAttributes> & { [K in keyof CfFormStep & keyof CfFormStepAttributes]?: CfFormStep[K] } & { [K in keyof CfFormStep & keyof CfFormStepAttributes as `attr:${K}`]?: CfFormStepAttributes[K] } & { [K in keyof CfFormStep & keyof CfFormStepAttributes as `prop:${K}`]?: CfFormStep[K] };
         "cf-funnel-chart": Omit<CfFunnelChart, keyof CfFunnelChartAttributes> & { [K in keyof CfFunnelChart & keyof CfFunnelChartAttributes]?: CfFunnelChart[K] } & { [K in keyof CfFunnelChart & keyof CfFunnelChartAttributes as `attr:${K}`]?: CfFunnelChartAttributes[K] } & { [K in keyof CfFunnelChart & keyof CfFunnelChartAttributes as `prop:${K}`]?: CfFunnelChart[K] };
         "cf-gantt-chart": Omit<CfGanttChart, keyof CfGanttChartAttributes> & { [K in keyof CfGanttChart & keyof CfGanttChartAttributes]?: CfGanttChart[K] } & { [K in keyof CfGanttChart & keyof CfGanttChartAttributes as `attr:${K}`]?: CfGanttChartAttributes[K] } & { [K in keyof CfGanttChart & keyof CfGanttChartAttributes as `prop:${K}`]?: CfGanttChart[K] };
         "cf-gauge": Omit<CfGauge, keyof CfGaugeAttributes> & { [K in keyof CfGauge & keyof CfGaugeAttributes]?: CfGauge[K] } & { [K in keyof CfGauge & keyof CfGaugeAttributes as `attr:${K}`]?: CfGaugeAttributes[K] } & { [K in keyof CfGauge & keyof CfGaugeAttributes as `prop:${K}`]?: CfGauge[K] };
@@ -23886,7 +23644,6 @@ declare namespace LocalJSX {
         "cf-metric-strip": Omit<CfMetricStrip, keyof CfMetricStripAttributes> & { [K in keyof CfMetricStrip & keyof CfMetricStripAttributes]?: CfMetricStrip[K] } & { [K in keyof CfMetricStrip & keyof CfMetricStripAttributes as `attr:${K}`]?: CfMetricStripAttributes[K] } & { [K in keyof CfMetricStrip & keyof CfMetricStripAttributes as `prop:${K}`]?: CfMetricStrip[K] };
         "cf-mini-bars": Omit<CfMiniBars, keyof CfMiniBarsAttributes> & { [K in keyof CfMiniBars & keyof CfMiniBarsAttributes]?: CfMiniBars[K] } & { [K in keyof CfMiniBars & keyof CfMiniBarsAttributes as `attr:${K}`]?: CfMiniBarsAttributes[K] } & { [K in keyof CfMiniBars & keyof CfMiniBarsAttributes as `prop:${K}`]?: CfMiniBars[K] };
         "cf-modal-dialog": Omit<CfModalDialog, keyof CfModalDialogAttributes> & { [K in keyof CfModalDialog & keyof CfModalDialogAttributes]?: CfModalDialog[K] } & { [K in keyof CfModalDialog & keyof CfModalDialogAttributes as `attr:${K}`]?: CfModalDialogAttributes[K] } & { [K in keyof CfModalDialog & keyof CfModalDialogAttributes as `prop:${K}`]?: CfModalDialog[K] };
-        "cf-multi-step-form": Omit<CfMultiStepForm, keyof CfMultiStepFormAttributes> & { [K in keyof CfMultiStepForm & keyof CfMultiStepFormAttributes]?: CfMultiStepForm[K] } & { [K in keyof CfMultiStepForm & keyof CfMultiStepFormAttributes as `attr:${K}`]?: CfMultiStepFormAttributes[K] } & { [K in keyof CfMultiStepForm & keyof CfMultiStepFormAttributes as `prop:${K}`]?: CfMultiStepForm[K] };
         "cf-multiselect": Omit<CfMultiselect, keyof CfMultiselectAttributes> & { [K in keyof CfMultiselect & keyof CfMultiselectAttributes]?: CfMultiselect[K] } & { [K in keyof CfMultiselect & keyof CfMultiselectAttributes as `attr:${K}`]?: CfMultiselectAttributes[K] } & { [K in keyof CfMultiselect & keyof CfMultiselectAttributes as `prop:${K}`]?: CfMultiselect[K] };
         "cf-number-input": Omit<CfNumberInput, keyof CfNumberInputAttributes> & { [K in keyof CfNumberInput & keyof CfNumberInputAttributes]?: CfNumberInput[K] } & { [K in keyof CfNumberInput & keyof CfNumberInputAttributes as `attr:${K}`]?: CfNumberInputAttributes[K] } & { [K in keyof CfNumberInput & keyof CfNumberInputAttributes as `prop:${K}`]?: CfNumberInput[K] };
         "cf-onboarding-tour": Omit<CfOnboardingTour, keyof CfOnboardingTourAttributes> & { [K in keyof CfOnboardingTour & keyof CfOnboardingTourAttributes]?: CfOnboardingTour[K] } & { [K in keyof CfOnboardingTour & keyof CfOnboardingTourAttributes as `attr:${K}`]?: CfOnboardingTourAttributes[K] } & { [K in keyof CfOnboardingTour & keyof CfOnboardingTourAttributes as `prop:${K}`]?: CfOnboardingTour[K] };
@@ -24492,21 +24249,6 @@ declare module "@stencil/core" {
              */
             "cf-form-layout": LocalJSX.IntrinsicElements["cf-form-layout"] & JSXBase.HTMLAttributes<HTMLCfFormLayoutElement>;
             /**
-             * A form page is the layout of a page that holds one form or one step of a form: a navigation line, a message,
-             * the heading group (eyebrow, progress, heading, and lead), the fields, the actions, and an optional aside. The eyebrow,
-             * heading, and lead are attributes. The fields are the content between the tags. The `form` element is the page's own:
-             * put the tag inside `<form novalidate>`, and the fields and the submit button between the tags join that form, so the
-             * browser submits it and the page validates on its `submit` event. Put the form in the main region of the page, for
-             * example inside a `cf-app-shell`.
-             */
-            "cf-form-page": LocalJSX.IntrinsicElements["cf-form-page"] & JSXBase.HTMLAttributes<HTMLCfFormPageElement>;
-            /**
-             * One step of a `cf-multi-step-form`. It holds the fields of the step between the tags and draws nothing itself: the form
-             * draws the current step. A step asks 1 question or a few related questions, at most 5 fields. The `heading` is the
-             * question or the short noun phrase that names the step.
-             */
-            "cf-form-step": LocalJSX.IntrinsicElements["cf-form-step"] & JSXBase.HTMLAttributes<HTMLCfFormStepElement>;
-            /**
              * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
              * [{ label, value }], first stage first. Each stage also shows its share of the first stage. A stage without a value has no bar and
              * reads "No data".
@@ -24757,20 +24499,6 @@ declare module "@stencil/core" {
              * @fires cf-close - When the dialog has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
              */
             "cf-modal-dialog": LocalJSX.IntrinsicElements["cf-modal-dialog"] & JSXBase.HTMLAttributes<HTMLCfModalDialogElement>;
-            /**
-             * A multi-step form splits a long request into short steps with a visible position, a way back, and a final review. The
-             * steps are `cf-form-step` tags between the tags, and each holds the fields of one step. The tag owns the position: it
-             * shows the current step with its Back button, the step indicator, the progress bar, and the Continue button, and it
-             * moves between the steps, the review page, and the saved page. The page keeps the answers and checks them: it listens
-             * for `cf-continue`, shows errors with the `errors` property, and cancels the event to stay on the step. The review page
-             * is the content of the `review` slot: the answers with a link to change each, and the button that submits. To open the
-             * step of an answer from there, the page sets `step`, `returning` and `view`. The `view` says which page shows: `step`,
-             * `review`, `saved`, or `done`.
-             * @fires cf-continue - The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.
-             * @fires cf-save - The reader chose the save button. Cancelable. The detail holds `step`.
-             * @fires cf-step-change - The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
-             */
-            "cf-multi-step-form": LocalJSX.IntrinsicElements["cf-multi-step-form"] & JSXBase.HTMLAttributes<HTMLCfMultiStepFormElement>;
             /**
              * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
              * open while the user chooses, and each option shows a check box. The control submits one entry for each chosen value
@@ -25102,14 +24830,26 @@ declare module "@stencil/core" {
              */
             "cf-status-strip": LocalJSX.IntrinsicElements["cf-status-strip"] & JSXBase.HTMLAttributes<HTMLCfStatusStripElement>;
             /**
-             * A stepper shows the steps of a process and where the user is. Each step is a `cf-stepper-step` between the tags. The
-             * `current` attribute is the position of the current step: the steps before it are completed and the steps after it
-             * have not started. A completed step with an `href` is a link back to it, unless `no-links` is set.
+             * A stepper shows the steps of a process and where the user is. Each step is a `cf-stepper-step` between the tags, with its
+             * name in `label`. The `current` attribute is the position of the current step: the steps before it are completed and the
+             * steps after it have not started. The steps run across, or down with `vertical`.
+             * A step may hold content: the fields of a form, text, a table, anything. Then the stepper is a workflow. It shows the
+             * content of the current step, under the steps when they run across and inside the step when they run down, with a
+             * Continue and a Back button. Continue sends `cf-continue`, which the page cancels to stay on the step. A step that holds
+             * a `cf-form` goes on only when that form finds nothing wrong. After the last step the stepper sends `cf-finish` and shows
+             * the `done` slot. A completed step is a way back to it, until the steps are finished. Focus moves to the content of the new step. With `no-actions` the stepper draws no buttons, and the page
+             * moves through the steps by setting `current`.
+             * Without content the stepper only shows the position, for a process whose steps are pages of their own: a completed step
+             * with an `href` is a link back to it.
+             * @fires cf-continue - The user chose Continue. Cancelable: the page checks the step and cancels the event to stay. The detail holds `step`, counted from 1.
+             * @fires cf-step-change - The stepper moved to another step. The detail holds `step`, counted from 1.
+             * @fires cf-finish - The user went on from the last step.
              */
             "cf-stepper": LocalJSX.IntrinsicElements["cf-stepper"] & JSXBase.HTMLAttributes<HTMLCfStepperElement>;
             /**
-             * One step of a stepper. The text between the tags is the name of the step. The `href` attribute makes the step a link
-             * when it is completed or has errors. The stepper draws it, so this tag shows nothing by itself.
+             * One step of a `cf-stepper`. `label` is the name of the step. What stands between the tags is the content of the step: a
+             * form, text, a table, anything. The stepper shows the content of the current step. A step without content only names a
+             * place in the process, and its `href` makes it a link when it is completed or has errors.
              */
             "cf-stepper-step": LocalJSX.IntrinsicElements["cf-stepper-step"] & JSXBase.HTMLAttributes<HTMLCfStepperStepElement>;
             /**
