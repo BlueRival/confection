@@ -1,3 +1,9 @@
+## 0.42.3 - 2026-12-30
+
+- Fixed: numeric text (`cf-numeric-text`) stood at the end of its line. It now starts where the other text styles start. Upgrade: set `text-align: end` where a list of your own needs it.
+- Fixed: seven examples in the component library showed no drawing and no code: Burn-down and burn-up, Throughput, Settings menu, User menu, Address form, Command palette, and Form in steps.
+- Fixed: in the component library, the example Create a record opens its dialog from the button, every time. Its code shows the script.
+
 ## 0.42.2 - 2026-12-30
 
 - Fixed: The context menu is no longer cut off inside a modal dialog or by a part of the page that scrolls or clips.
