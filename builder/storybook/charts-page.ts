@@ -128,8 +128,11 @@ const MANY_DATA = ['Mon', 'Tue', 'Wed'].map((label, day) => ({
 }));
 const HEAT = ['North', 'South'].map((label, row) => ({ label, values: Object.fromEntries(MANY.map(({ key }, i) => [key, i * 10 + row * 6])) }));
 
-const STATES = ['operational', 'operational', 'degraded', 'operational', 'outage', 'operational', 'operational', 'nodata'];
-const STATE_DATA = STATES.map((status, i) => ({ label: `2026-10-0${i + 1}`, status }));
+// A strip of 11 days with one block of each status.
+const STATE_DATA = ['degraded', 'partial', 'outage', 'maintenance', 'nodata'].map((status, i) => {
+  const day = `2026-10-${String(2 * i + 2).padStart(2, '0')}`;
+  return { start: day, end: day, status };
+});
 
 const drawn = (tag: string, values: Readonly<Record<string, SampleValue>>): HTMLElement => Object.assign(document.createElement(tag), values);
 
@@ -142,7 +145,7 @@ const paletteCard = (prefix: string, { name, use }: ChartPage['palettes'][number
     make('p', '', use),
     drawn(`${prefix}-chart`, { ...quiet, label: `Series in ${name}`, series: MANY, data: MANY_DATA, stacked: true }),
     drawn(`${prefix}-heatmap`, { ...quiet, label: `Amounts in ${name}`, series: MANY, data: HEAT }),
-    drawn(`${prefix}-status-strip`, { ...quiet, label: `States in ${name}`, data: STATE_DATA }),
+    drawn(`${prefix}-status-strip`, { ...quiet, label: `States in ${name}`, start: '2026-10-01', end: '2026-10-11', data: STATE_DATA }),
   );
 };
 

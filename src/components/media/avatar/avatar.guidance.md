@@ -8,7 +8,7 @@
 
 - A logo for an account or a service: use `image`. This system draws no logo.
 - An icon that stands for a thing: use `icon`.
-- A count or a state: use `badge`.
+- A count or a state: use `tag`.
 - Several people in one place: use `avatar-group`.
 - A control that opens an account menu: use a `button` that contains the avatar.
 

@@ -7,8 +7,8 @@ export interface TableColumn {
 }
 
 /**
- * One cell of a table: a text, a number, or an object. `{ text, tone }` is a status pill, `{ amount, direction, sentiment }`
- * is a delta indicator, `{ text, href }` is a link, and `{ slot }` holds content of your own.
+ * One cell of a table: a text, a number, or an object. `{ text, tone }` is a tag that names a state, `{ amount, direction, sentiment }`
+ * is a tag that says a change, `{ text, href }` is a link, and `{ slot }` holds content of your own.
  */
 export type TableCell =
   | string

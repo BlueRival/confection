@@ -22,6 +22,9 @@ export function indexNodes(nodes: readonly TreeNode[]): Map<string, TreeInfo> {
   return map;
 }
 
+/** The texts that a node shows in columns at the end of its row. */
+export const columnsOf = ({ detail }: TreeNode): readonly string[] => (typeof detail === 'string' ? [] : (detail ?? []));
+
 // The nodes that show now, in order: a node shows when every parent is expanded.
 export function visibleNodes(nodes: readonly TreeNode[], expanded: readonly string[]): TreeNode[] {
   const out: TreeNode[] = [];

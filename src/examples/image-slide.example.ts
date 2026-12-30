@@ -1,5 +1,5 @@
 import type { Example } from '../../spec-support/sample.ts';
-import { footer, slide } from './slide.ts';
+import { footer, frame, slide } from './slide.ts';
 
 const PICTURE = `<svg viewBox="0 0 960 300" role="img" aria-label="Home page of the storefront portal with a banner and 3 task cards." style="inline-size: 100%; block-size: auto; display: block">
   <rect width="960" height="300" style="fill: var(--cf-color-background-surface-subtle)"></rect>
@@ -16,7 +16,7 @@ export const example: Example = {
   title: 'Image slide',
   group: 'Slides',
   description:
-    'One picture that proves the title, with a caption that says what it shows and where it comes from. It is a `slide-frame` with a `figure-and-caption` in its body. For a picture beside the text, the body is a `grid` of two columns with the caption in the first and the picture in the second. The picture has a text for people who cannot see it.',
+    'One picture that proves the title, with a caption that says what it shows and where it comes from. It is a slide with a `figure-and-caption` in its body. For a picture beside the text, the body is a `grid` of two columns with the caption in the first and the picture in the second. The picture has a text for people who cannot see it.',
   samples: [
     {
       name: 'A picture with its caption',
@@ -29,18 +29,17 @@ export const example: Example = {
     },
     {
       name: 'The picture beside the text',
-      html: `<section class="cf-slide-frame" aria-labelledby="image-split">
-  <div class="cf-slide-frame__body">
-    <div class="cf-grid cf-grid--cols-2">
-      <div class="cf-stack">
-        <h2 class="cf-slide-frame__title" id="image-split">The portal served 3.1 million filers in October</h2>
-        <p class="cf-body-text">${CAPTION}</p>
-      </div>
-      ${PICTURE}
+      html: frame(
+        { name: 'aria-labelledby="image-split"' },
+        `<div class="cf-grid cf-grid--cols-2" style="flex: 1; align-content: center">
+    <div class="cf-stack">
+      <h2 class="cf-heading cf-heading--display-sm" id="image-split">The portal served 3.1 million filers in October</h2>
+      <p class="cf-body-text">${CAPTION}</p>
     </div>
-  </div>
-  ${footer(16)}
-</section>`,
+    ${PICTURE}
+  </div>`,
+        footer(16),
+      ),
     },
   ],
 };

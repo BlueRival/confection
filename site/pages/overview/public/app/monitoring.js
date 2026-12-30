@@ -83,7 +83,7 @@ const incident = () =>
           el(
             'cf-key-value-list',
             {},
-            AFFECTED.map(([label, state]) => el('cf-key-value-list-row', { label }, el('cf-status', { form: 'pill', state }))),
+            AFFECTED.map(([label, state]) => el('cf-key-value-list-row', { label }, el('cf-status', { state }))),
           ),
           el('p', { class: 'cf-body-text' }, el('strong', {}, 'Next update by ', el('time', { dateTime: `${TODAY}T15:30:00Z` }, '10:30 a.m.'))),
         ),
@@ -120,19 +120,18 @@ const history = () =>
     { eyebrow: 'Last 90 days', heading: 'Tracking service', takeaway: 'Customers could follow their parcels on 88 of 90 days.' },
     el('cf-status-strip', {
       label: 'Tracking service, status for the last 90 days',
-      data: Array.from({ length: 90 }, (_, index) => {
-        const status = index === 31 ? 'outage' : index === 74 ? 'degraded' : 'operational';
-        return {
-          label: day(index - 89),
-          status,
-          note: status === 'outage' ? 'No tracking for 2 hours' : status === 'degraded' ? 'Slow pages in the morning' : '',
-        };
-      }),
+      start: day(-89),
+      end: day(0),
+      finest: 'hour',
+      data: [
+        { start: `${day(-58)}T14:20Z`, end: `${day(-58)}T16:20Z`, status: 'outage', note: 'No tracking for 2 hours' },
+        { start: `${day(-15)}T08:00Z`, end: `${day(-15)}T10:45Z`, status: 'degraded', note: 'Slow pages in the morning' },
+      ],
     }),
   );
 
 // The network: the row and the column of each hub, from the east at the top to the west, and the ways that trucks drive between them.
-const PLACES = { ewr: '1 / 1', atl: '1 / 2', chi: '2 / 1', dal: '2 / 2', den: '3 / 1', lax: '3 / 2' };
+const PLACES = { ewr: [1, 1], atl: [1, 2], chi: [2, 1], dal: [2, 2], den: [3, 1], lax: [3, 2] };
 const [WEST, SOUTH] = [
   { fromSide: 'bottom', toSide: 'top' },
   { fromSide: 'end', toSide: 'start' },
@@ -147,14 +146,14 @@ const WAYS = [
   { from: 'hub-den', to: 'hub-lax', ...SOUTH },
 ];
 
-const hubNode = ({ id, name, load, status }) =>
-  el('cf-diagram-node', {
-    id: `hub-${id}`,
-    style: `grid-area: ${PLACES[id]}`,
-    label: name,
-    detail: `${load}% full`,
-    ...(status === 'Operational' ? {} : { status: 'warning', statusText: 'Delayed' }),
-  });
+const hubNode = ({ id, name, load, status }) => ({
+  id: `hub-${id}`,
+  row: PLACES[id][0],
+  column: PLACES[id][1],
+  label: name,
+  detail: `${load}% full`,
+  ...(status === 'Operational' ? {} : { status: 'warning', statusText: 'Delayed' }),
+});
 
 const network = () =>
   chartCard(
@@ -163,12 +162,10 @@ const network = () =>
       heading: 'How trucks move between the hubs',
       takeaway: 'With Interstate 70 closed, parcels for the west go through Dallas.',
     },
-    el(
-      'cf-diagram-canvas',
-      { label: 'Trucks drive from Newark to Chicago and Denver, from Atlanta to Dallas and Los Angeles, and south from each northern hub.' },
-      el('cf-diagram-group', { label: 'Hubs, from east to west' }, ...hubs.map(hubNode)),
-      ...WAYS.map((way) => el('cf-connector', way)),
-    ),
+    el('cf-diagram-canvas', {
+      label: 'Trucks drive from Newark to Chicago and Denver, from Atlanta to Dallas and Los Angeles, and south from each northern hub.',
+      data: { nodes: [{ label: 'Hubs, from east to west', nodes: hubs.map(hubNode) }], links: WAYS },
+    }),
   );
 
 function live() {

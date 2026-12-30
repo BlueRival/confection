@@ -18,6 +18,8 @@
 3. Give every top-level item an icon when the navigation can be collapsed. Do not use an icon for a child link.
 4. The button text is "In this section". The nav's accessible name names the section, such as "Projects section".
 
+5. Set `sticky` for a menu beside a long page: it stays in view, below a header that stays at the top, and scrolls by itself when it is longer than the window.
+
 ## Accessibility
 
 - 1.4.3 Contrast (minimum): link text meets 4.5:1 on `color.background.surface` and on `color.state.selected`.
@@ -32,7 +34,8 @@
 ## Related items
 
 - `primary-navigation`: the main sections, above the section navigation.
-- `app-shell`: holds the side navigation beside the main region, below the header.
+- `grid`: puts the menu beside the content, with `cf-grid--side-start cf-grid--side-fit`.
+- `band`: the bar of the header, which stays at the top of the window with `cf-band--sticky`.
 - `tabs`: switches views on one page.
 - `breadcrumb`: shows the path to the current page.
 - `tree-view`: for a hierarchy deeper than 2 levels.

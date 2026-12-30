@@ -3,7 +3,7 @@
 - Show 5 or more records that share the same fields, such as service projects, budgets, findings, or approvals.
 - Let people find a record by sorting a column or by searching and filtering in the toolbar.
 - Let people choose several records and act on them together, such as exporting or requesting a review.
-- Show status and counts next to each record with `status` and `badge`.
+- Show a state or a count next to each record with `tag`.
 - Let people open a row to read more about a record without leaving the table: set `expandable` and put the detail of each row in the slot `detail-<id>`.
 
 ## When not to use
@@ -20,7 +20,7 @@
 2. Column labels are nouns in sentence case with no final punctuation: "Monthly cost", "Open findings", "Last deployed".
 3. Put the record's name in the first column. It is the row header and the name of the row's checkbox.
 4. Align numbers to the end and use the same number of decimals in a column. Put the unit in the label or format the value as currency: "$48,200".
-5. Show a status with `status` and `form="pill"`, never with color alone. Show a count with `badge`. Write dates in full, such as "Oct 22, 2026".
+5. Show a state with a `tag` that has `mark="tone"`, never with color alone. Show a count with a `tag` that has `count`. Write dates in full, such as "Oct 22, 2026".
 6. The empty message says why the table is empty and what to do: "No projects match your filters. Clear a filter to see more projects."
 7. Name bulk actions with a verb and a result: "Export", "Request review". With `item-name`, the line below the table reads "2 of 12 projects selected".
 8. The detail of a row holds what does not fit a column: a sentence or two, a short list, or a few fields. Every fact people compare between records stays in a column.
@@ -41,7 +41,7 @@
 ## Related items
 
 - `table`: the static table that the data table builds on.
-- `status`, `badge`: the content of cells.
+- `tag`: a state or a count in a cell.
 - `checkbox`: the look of the selection boxes.
 - `pagination`: goes in the footer slot.
 - `search-input`, `filter-bar`: go in the toolbar slot.

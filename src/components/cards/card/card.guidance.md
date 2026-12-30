@@ -38,5 +38,5 @@
 
 - `link-list`: links as rows of text.
 - `stat-block`: one figure with its change, a chart and a link, as the body of a card.
-- `key-value-list`, `status`: the content of a card about a record, a contact or a service. The examples "Summary card", "Contact card" and "Status card" show them.
+- `key-value-list`, `tag`: the content of a card about a record, a contact or a service. The examples "Summary card", "Contact card" and "Status card" show them.
 - `grid`: lays out several cards in columns.

@@ -2,8 +2,8 @@
 // files of the same folder. The demo carries only these, so the website does not serve the whole library three times.
 
 // The word `from` of an import stands after a space or a bracket. In "copy-from" it is the end of a string, and so it is in "Choose from", where the next
-// text starts with a comma.
-const IMPORT = /(?:(?<=[\s}])from\s*|\bimport\s*(?:\(\s*)?)["']([^"',]+)["']/gu;
+// text starts with a comma. A name with a value in it, as in `The link from "${from}"`, is a sentence of a template.
+const IMPORT = /(?:(?<=[\s}])from\s*|\bimport\s*(?:\(\s*)?)["']([^"',${]+)["']/gu;
 
 /** What the first group of a pattern finds in a text, each once, in order of name. */
 function namesFound(text: string, pattern: RegExp): string[] {

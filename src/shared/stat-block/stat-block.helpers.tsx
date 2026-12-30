@@ -2,13 +2,14 @@
 import { h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { Icon } from '../icon/icon';
+import { changeWord } from '../language/change-words';
 import type { StatBlockData } from './stat-block.types';
-
-const HIDDEN: Record<string, string> = { increase: 'Increase of ', decrease: 'Decrease of ', none: 'No change, ' };
 
 // What the block that draws the stat block adds: whether the link of the label covers this block, and whether a chart
 // was put in the `chart` slot.
 export interface StatBlockFrame {
+  /** The element that draws the block, which knows the language of the page. */
+  readonly host: HTMLElement;
   readonly cover?: boolean;
   readonly hasChart?: boolean;
 }
@@ -28,11 +29,11 @@ function renderLabel({ label = '', href = '', linkText = '' }: StatBlockData): V
   );
 }
 
-function renderChange({ direction = 'none', sentiment = 'neutral', delta = '', context = '' }: StatBlockData): VNode | null {
+function renderChange({ direction = 'none', sentiment = 'neutral', delta = '', context = '' }: StatBlockData, host: HTMLElement): VNode | null {
   if (!(delta || context)) {
     return null;
   }
-  const kind = HIDDEN[direction] ? direction : 'none';
+  const kind = direction === 'increase' || direction === 'decrease' ? direction : 'none';
   const classes = {
     'cf-stat-block__delta': true,
     [`cf-stat-block__delta--${kind}`]: true,
@@ -42,7 +43,7 @@ function renderChange({ direction = 'none', sentiment = 'neutral', delta = '', c
     <p part="footer" class="cf-stat-block__footer">
       {delta ? (
         <span part="delta" class={classes}>
-          <span class="cf-visually-hidden-text">{HIDDEN[kind]}</span>
+          <span class="cf-visually-hidden-text">{changeWord(host, kind)}</span>
           {delta}
         </span>
       ) : null}
@@ -68,7 +69,7 @@ function renderMore({ href = '', linkText = '' }: StatBlockData): VNode | null {
   );
 }
 
-export function statBlockTemplate(data: StatBlockData, frame: StatBlockFrame = {}): VNode {
+export function statBlockTemplate(data: StatBlockData, frame: StatBlockFrame): VNode {
   const { value = '', unit = '', size = 'medium', centered = false, variant = 'default', href = '', linkText = '' } = data;
   const classes = {
     'cf-stat-block': true,
@@ -89,7 +90,7 @@ export function statBlockTemplate(data: StatBlockData, frame: StatBlockFrame = {
           </span>
         ) : null}
       </p>
-      {renderChange(data)}
+      {renderChange(data, frame.host)}
       {frame.hasChart ? (
         <div part="chart" class="cf-stat-block__chart">
           <slot name="chart"></slot>

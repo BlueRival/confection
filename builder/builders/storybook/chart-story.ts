@@ -60,10 +60,16 @@ export const FORMATS: readonly Format[] = [
     items: ['range-bar-chart', 'candlestick-chart'],
   },
   {
-    name: 'A status for each label',
-    holds: 'A list of days, each with the name of a status. A matrix grid takes the keys of a row and a column instead of a label.',
-    example: "[{ label: '2026-10-01', status: 'degraded' }]",
-    items: ['status-strip', 'matrix-grid'],
+    name: 'Ranges of time with a status',
+    holds: 'A list of the ranges that were not operational, exact to the minute. The settings `start` and `end` say which period the strip shows.',
+    example: "[{ start: '2026-09-08T02:10Z', end: '2026-09-08T04:25Z', status: 'outage' }]",
+    items: ['status-strip'],
+  },
+  {
+    name: 'A status for each cell',
+    holds: 'A list of cells, each with the key of its row, the key of its column, and a status.',
+    example: "[{ row: 'login', column: 'monday', status: 'approved' }]",
+    items: ['matrix-grid'],
   },
   {
     name: 'Points',

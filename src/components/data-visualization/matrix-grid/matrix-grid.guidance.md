@@ -7,9 +7,9 @@
 ## When not to use
 
 - A number in each cell, where the size of the value matters: use `heatmap`.
-- One status for each item with no second dimension: use `data-table` with `status`.
+- One status for each item with no second dimension: use `data-table` with `tag`.
 - More than 15 rows or 10 columns: use `data-table`.
-- A single status of a single item: use `status`.
+- A single state of a single item: use `tag`.
 
 ## Content rules
 
@@ -34,6 +34,6 @@
 ## Related items
 
 - `heatmap`: a grid with a number in each cell.
-- `status`: one status with text and a shape.
+- `tag`: one state with text and a shape.
 - `empty-state`: the display when there is no data.
 - `legend`: the key that it draws.

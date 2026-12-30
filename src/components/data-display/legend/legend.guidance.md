@@ -9,7 +9,7 @@
 ## When not to use
 
 - A chart with room for direct labels: label the marks directly.
-- Status meanings: use `status` or `badge`, which carry text and a shape.
+- The meaning of states: use `tag`, which carries text and a shape.
 - A list of categories on a card: use `tag`.
 
 ## Content rules
@@ -35,4 +35,4 @@
 ## Related items
 
 - `stat-block`, `metric-strip`: figures shown beside a chart.
-- `status`, `badge`: status words, which a legend does not state.
+- `tag`: a state in a word, which a legend does not give.

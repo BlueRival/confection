@@ -6,7 +6,7 @@
 ## When not to use
 
 - One size is right for everyone: use `grid`.
-- A table with a panel that opens and closes for the chosen row: use `split-panel-screen`. It has a title, a close button and the same handle.
+- A table with a panel that opens and closes for the chosen row: use `split-panel`. It has a title, a close button and the same handle.
 - The user compares two pictures of the same thing.
 - On a phone. The panes come under each other there, and the user cannot resize them.
 
@@ -30,6 +30,6 @@
 
 ## Related items
 
-- `split-panel-screen`: a table with a detail panel that opens and closes.
+- `split-panel`: a table with a detail panel that opens and closes.
 - `list-and-detail`: a list and its detail, which become two views on a phone.
 - `grid`: columns that the user does not resize.

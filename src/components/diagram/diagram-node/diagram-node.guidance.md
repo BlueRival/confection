@@ -1,7 +1,7 @@
 ## When to use
 
 - Show one thing in a diagram: a system, a step, a decision, a person, a document or a store of data.
-- Join it to others with `connector`.
+- A `diagram-canvas` draws its nodes from data, with the settings below as the fields of each node. Use the tag itself in a drawing that you lay out yourself.
 
 ## When not to use
 
@@ -30,7 +30,7 @@
 4. The status is one word: "Healthy", "Slow". The badge is 1 or 2 words: "New", "Phase 2".
 5. Give each color one meaning, such as one team, and say it in a `legend`.
 6. A note states one point in 1 or 2 sentences, in its `detail`. Join it to its node with `line="dotted"` and `arrows="none"`. Show at most 5 notes.
-7. Put a logo in the `icon` slot. Hide it from assistive technology, because the label has the name.
+7. `src` is the address of a logo. A screen reader does not hear it, because the label has the name.
 
 ## Accessibility
 
@@ -43,5 +43,5 @@
 ## Related items
 
 - `connector`: joins two nodes.
-- `diagram-canvas`: places the nodes by itself.
+- `diagram-canvas`: draws and places the nodes from data.
 - `legend`: explains the shapes and the colors of a drawing.

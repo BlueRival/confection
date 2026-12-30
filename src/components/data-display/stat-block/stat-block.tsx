@@ -75,6 +75,6 @@ export class CfStatBlock {
   }
 
   render(): VNode {
-    return statBlockTemplate(this, { hasChart: this.slots.has('chart') });
+    return statBlockTemplate(this, { host: this.host, hasChart: this.slots.has('chart') });
   }
 }

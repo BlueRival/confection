@@ -17,7 +17,7 @@ export const example: Example = {
   title: 'Metrics slide',
   group: 'Slides',
   description:
-    'The 3 to 6 figures of one period, under a title that says what they add up to. It is a `slide-frame` with a `grid` of cards, and each `card` holds a `stat-block`, which names the change and says whether it is good. A slide with one figure shows it alone, with `size="display"`.',
+    'The 3 to 6 figures of one period, under a title that says what they add up to. It is a slide with a `grid` of cards, and each `card` holds a `stat-block`, which names the change and says whether it is good. A slide with one figure shows it alone, with `size="display"`.',
   samples: [
     {
       name: 'Six figures of a month',

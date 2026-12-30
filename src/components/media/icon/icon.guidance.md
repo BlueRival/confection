@@ -1,7 +1,7 @@
 ## When to use
 
 - Mark a status, a type of content, or an action next to a text label.
-- Add a symbol inside a button, a link, a callout, or a badge.
+- Add a symbol inside a button, a link, a callout, or a tag.
 
 ## When not to use
 
@@ -29,5 +29,5 @@
 ## Related items
 
 - `button`: with `show="icon"`, a control whose only content is an icon.
-- `badge`: a status label that can hold an icon.
+- `tag`: a short label that can hold an icon.
 - `callout`: uses the large size.

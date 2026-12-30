@@ -1,5 +1,5 @@
 import type { Example } from '../../spec-support/sample.ts';
-import { slide } from './slide.ts';
+import { frame, leadLine, middle, slide } from './slide.ts';
 
 const step = ([what, owner, date]: readonly [string, string, string]): string =>
   `<cf-card heading="${what}"><cf-key-value-list><cf-key-value-list-row label="Owner">${owner}</cf-key-value-list-row><cf-key-value-list-row label="Date">${date}</cf-key-value-list-row></cf-key-value-list></cf-card>`;
@@ -8,7 +8,7 @@ export const example: Example = {
   title: 'Closing slide',
   group: 'Slides',
   description:
-    'The last slide of a talk: what to remember and who does what next. It is a `slide-frame` with a `grid` of two columns. The first holds the takeaways as an `unordered-list` under an `eyebrow-label`. The second holds the next steps, each a `card` with a `key-value-list` of its owner and its date. The title is the decision the talk asks for.',
+    'The last slide of a talk: what to remember and who does what next. It is a slide with a `grid` of two columns. The first holds the takeaways as an `unordered-list` under an `eyebrow-label`. The second holds the next steps, each a `card` with a `key-value-list` of its owner and its date. The title is the decision the talk asks for.',
   samples: [
     {
       name: 'Takeaways and next steps',
@@ -35,12 +35,11 @@ export const example: Example = {
     },
     {
       name: 'Questions and a contact',
-      html: `<section class="cf-slide-frame" aria-labelledby="closing-questions">
-  <header class="cf-slide-frame__header cf-slide-frame__header--centered">
-    <h2 class="cf-slide-frame__title cf-slide-frame__title--display-sm" id="closing-questions">Questions</h2>
-    <p class="cf-slide-frame__lead">Alex Morgan, Platform team. platform@example.test</p>
-  </header>
-</section>`,
+      html: frame(
+        { name: 'aria-labelledby="closing-questions"' },
+        middle(`<h2 class="cf-heading cf-heading--display-md" id="closing-questions">Questions</h2>
+${leadLine('Alex Morgan, Platform team. platform@example.test')}`),
+      ),
     },
   ],
 };

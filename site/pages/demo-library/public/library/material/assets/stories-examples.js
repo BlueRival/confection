@@ -219,14 +219,14 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...u.parameters?.docs?.source}}}})))()}var et=e({Sample1:()=>d,Sample2:()=>f,Sample3:()=>p,__namedExportsOrder:()=>nt,default:()=>tt}),tt,d,f,p,nt;function rt(){return(rt=t((()=>{r(),tt={render:o,title:`Examples/Cards/Incident notice`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A notice of one incident for the people it affects: what is wrong, what to do now, which services it touches, and when the next update comes. It is a [`card`](?path=/docs/components-cards-card--docs) whose heading is the incident, with a [`status`](?path=/docs/components-status-status--docs) pill for the stage. A [`grid`](?path=/docs/components-layout-primitives-grid--docs) with a side column holds a [`callout`](?path=/docs/components-callouts-callout--docs) with what to do and a [`timeline`](?path=/docs/components-data-display-timeline--docs) of the updates, newest first, beside a [`key-value-list`](?path=/docs/components-content-key-value-list--docs) of the services with a [`status`](?path=/docs/components-status-status--docs) pill each. Give every update its time, and say when the next one comes."}},confection:{guidance:``,components:{},events:[]}}},d={name:`The cause is found`,args:{innerHTML:`<cf-card
+}`,...u.parameters?.docs?.source}}}})))()}var et=e({Sample1:()=>d,Sample2:()=>f,Sample3:()=>p,__namedExportsOrder:()=>nt,default:()=>tt}),tt,d,f,p,nt;function rt(){return(rt=t((()=>{r(),tt={render:o,title:`Examples/Cards/Incident notice`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A notice of one incident for the people it affects: what is wrong, what to do now, which services it touches, and when the next update comes. It is a [`card`](?path=/docs/components-cards-card--docs) whose heading is the incident, with a [`tag`](?path=/docs/components-data-display-tag--docs) for the stage. A [`grid`](?path=/docs/components-layout-primitives-grid--docs) with a side column holds a [`callout`](?path=/docs/components-callouts-callout--docs) with what to do and a [`timeline`](?path=/docs/components-data-display-timeline--docs) of the updates, newest first, beside a [`key-value-list`](?path=/docs/components-content-key-value-list--docs) of the services with a [`status`](?path=/docs/components-data-display-status--docs) each. Give every update its time, and say when the next one comes."}},confection:{guidance:``,components:{},events:[]}}},d={name:`The cause is found`,args:{innerHTML:`<cf-card
   eyebrow="Incident on October 30, 2026"
   heading="Payment confirmations are slow"
   heading-level="2"
 >
   <div class="cf-stack">
     <div class="cf-cluster">
-      <cf-status form="pill" tone="warning" label="Identified"></cf-status>
+      <cf-tag mark="tone" tone="warning" label="Identified"></cf-tag>
       <span class="cf-body-text">
         Payment confirmations take up to 90 seconds. Filings are not affected.
       </span>
@@ -263,10 +263,10 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
         <h3 class="cf-heading cf-heading--title-sm">Affected services</h3>
         <cf-key-value-list>
           <cf-key-value-list-row label="Payment confirmations">
-            <cf-status form="pill" state="degraded"></cf-status>
+            <cf-status state="degraded"></cf-status>
           </cf-key-value-list-row>
           <cf-key-value-list-row label="Online filing">
-            <cf-status form="pill" state="operational"></cf-status>
+            <cf-status state="operational"></cf-status>
           </cf-key-value-list-row>
         </cf-key-value-list>
         <p class="cf-body-text">
@@ -281,7 +281,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
 </cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},f={name:`The first notice`,args:{innerHTML:`<cf-card heading="The booking phone line is down" heading-level="2">
   <div class="cf-stack">
     <div class="cf-cluster">
-      <cf-status form="pill" tone="error" label="Investigating"></cf-status>
+      <cf-tag mark="tone" tone="error" label="Investigating"></cf-tag>
       <span class="cf-body-text">
         Callers cannot reach the booking line. The on-call team is looking for
         the cause.
@@ -289,7 +289,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
     </div>
     <cf-key-value-list>
       <cf-key-value-list-row label="Booking phone line">
-        <cf-status form="pill" state="outage"></cf-status>
+        <cf-status state="outage"></cf-status>
       </cf-key-value-list-row>
     </cf-key-value-list>
   </div>
@@ -300,7 +300,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
 >
   <div class="cf-stack">
     <div class="cf-cluster">
-      <cf-status form="pill" tone="success" label="Resolved"></cf-status>
+      <cf-tag mark="tone" tone="success" label="Resolved"></cf-tag>
       <span class="cf-body-text">
         The incident lasted 1 hour and 55 minutes.
       </span>
@@ -319,7 +319,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
 </cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},nt=[`Sample1`,`Sample2`,`Sample3`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
   "name": "The cause is found",
   "args": {
-    "innerHTML": "<cf-card\\n  eyebrow=\\"Incident on October 30, 2026\\"\\n  heading=\\"Payment confirmations are slow\\"\\n  heading-level=\\"2\\"\\n>\\n  <div class=\\"cf-stack\\">\\n    <div class=\\"cf-cluster\\">\\n      <cf-status form=\\"pill\\" tone=\\"warning\\" label=\\"Identified\\"></cf-status>\\n      <span class=\\"cf-body-text\\">\\n        Payment confirmations take up to 90 seconds. Filings are not affected.\\n      </span>\\n    </div>\\n    <div class=\\"cf-grid cf-grid--side-end cf-grid--loose\\">\\n      <div class=\\"cf-stack\\">\\n        <cf-callout variant=\\"neutral\\" heading=\\"What to do now\\">\\n          <p>\\n            You can still file. Wait for the confirmation before you pay again.\\n          </p>\\n        </cf-callout>\\n        <h3 class=\\"cf-heading cf-heading--title-sm\\">Updates, newest first</h3>\\n        <cf-timeline heading-level=\\"4\\" label=\\"Updates, newest first\\">\\n          <cf-timeline-event\\n            heading=\\"Identified\\"\\n            status=\\"warning\\"\\n            time=\\"10:20 a.m. UTC\\"\\n            datetime=\\"2026-10-30T10:20:00Z\\"\\n          >\\n            A full disk on the payment queue is the cause. Engineers are adding\\n            capacity.\\n          </cf-timeline-event>\\n          <cf-timeline-event\\n            heading=\\"Investigating\\"\\n            status=\\"error\\"\\n            time=\\"9:45 a.m. UTC\\"\\n            datetime=\\"2026-10-30T09:45:00Z\\"\\n          >\\n            Payment confirmations are slow. Engineers are looking for the cause.\\n          </cf-timeline-event>\\n        </cf-timeline>\\n      </div>\\n      <div class=\\"cf-stack\\">\\n        <h3 class=\\"cf-heading cf-heading--title-sm\\">Affected services</h3>\\n        <cf-key-value-list>\\n          <cf-key-value-list-row label=\\"Payment confirmations\\">\\n            <cf-status form=\\"pill\\" state=\\"degraded\\"></cf-status>\\n          </cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Online filing\\">\\n            <cf-status form=\\"pill\\" state=\\"operational\\"></cf-status>\\n          </cf-key-value-list-row>\\n        </cf-key-value-list>\\n        <p class=\\"cf-body-text\\">\\n          <strong>\\n            Next update by <time datetime=\\"2026-10-30T11:00:00Z\\">11:00 a.m.\\n            UTC</time>\\n          </strong>\\n        </p>\\n      </div>\\n    </div>\\n  </div>\\n</cf-card>"
+    "innerHTML": "<cf-card\\n  eyebrow=\\"Incident on October 30, 2026\\"\\n  heading=\\"Payment confirmations are slow\\"\\n  heading-level=\\"2\\"\\n>\\n  <div class=\\"cf-stack\\">\\n    <div class=\\"cf-cluster\\">\\n      <cf-tag mark=\\"tone\\" tone=\\"warning\\" label=\\"Identified\\"></cf-tag>\\n      <span class=\\"cf-body-text\\">\\n        Payment confirmations take up to 90 seconds. Filings are not affected.\\n      </span>\\n    </div>\\n    <div class=\\"cf-grid cf-grid--side-end cf-grid--loose\\">\\n      <div class=\\"cf-stack\\">\\n        <cf-callout variant=\\"neutral\\" heading=\\"What to do now\\">\\n          <p>\\n            You can still file. Wait for the confirmation before you pay again.\\n          </p>\\n        </cf-callout>\\n        <h3 class=\\"cf-heading cf-heading--title-sm\\">Updates, newest first</h3>\\n        <cf-timeline heading-level=\\"4\\" label=\\"Updates, newest first\\">\\n          <cf-timeline-event\\n            heading=\\"Identified\\"\\n            status=\\"warning\\"\\n            time=\\"10:20 a.m. UTC\\"\\n            datetime=\\"2026-10-30T10:20:00Z\\"\\n          >\\n            A full disk on the payment queue is the cause. Engineers are adding\\n            capacity.\\n          </cf-timeline-event>\\n          <cf-timeline-event\\n            heading=\\"Investigating\\"\\n            status=\\"error\\"\\n            time=\\"9:45 a.m. UTC\\"\\n            datetime=\\"2026-10-30T09:45:00Z\\"\\n          >\\n            Payment confirmations are slow. Engineers are looking for the cause.\\n          </cf-timeline-event>\\n        </cf-timeline>\\n      </div>\\n      <div class=\\"cf-stack\\">\\n        <h3 class=\\"cf-heading cf-heading--title-sm\\">Affected services</h3>\\n        <cf-key-value-list>\\n          <cf-key-value-list-row label=\\"Payment confirmations\\">\\n            <cf-status state=\\"degraded\\"></cf-status>\\n          </cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Online filing\\">\\n            <cf-status state=\\"operational\\"></cf-status>\\n          </cf-key-value-list-row>\\n        </cf-key-value-list>\\n        <p class=\\"cf-body-text\\">\\n          <strong>\\n            Next update by <time datetime=\\"2026-10-30T11:00:00Z\\">11:00 a.m.\\n            UTC</time>\\n          </strong>\\n        </p>\\n      </div>\\n    </div>\\n  </div>\\n</cf-card>"
   },
   "parameters": {
     "controls": {
@@ -332,7 +332,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
 }`,...d.parameters?.docs?.source}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
   "name": "The first notice",
   "args": {
-    "innerHTML": "<cf-card heading=\\"The booking phone line is down\\" heading-level=\\"2\\">\\n  <div class=\\"cf-stack\\">\\n    <div class=\\"cf-cluster\\">\\n      <cf-status form=\\"pill\\" tone=\\"error\\" label=\\"Investigating\\"></cf-status>\\n      <span class=\\"cf-body-text\\">\\n        Callers cannot reach the booking line. The on-call team is looking for\\n        the cause.\\n      </span>\\n    </div>\\n    <cf-key-value-list>\\n      <cf-key-value-list-row label=\\"Booking phone line\\">\\n        <cf-status form=\\"pill\\" state=\\"outage\\"></cf-status>\\n      </cf-key-value-list-row>\\n    </cf-key-value-list>\\n  </div>\\n</cf-card>"
+    "innerHTML": "<cf-card heading=\\"The booking phone line is down\\" heading-level=\\"2\\">\\n  <div class=\\"cf-stack\\">\\n    <div class=\\"cf-cluster\\">\\n      <cf-tag mark=\\"tone\\" tone=\\"error\\" label=\\"Investigating\\"></cf-tag>\\n      <span class=\\"cf-body-text\\">\\n        Callers cannot reach the booking line. The on-call team is looking for\\n        the cause.\\n      </span>\\n    </div>\\n    <cf-key-value-list>\\n      <cf-key-value-list-row label=\\"Booking phone line\\">\\n        <cf-status state=\\"outage\\"></cf-status>\\n      </cf-key-value-list-row>\\n    </cf-key-value-list>\\n  </div>\\n</cf-card>"
   },
   "parameters": {
     "controls": {
@@ -345,7 +345,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
 }`,...f.parameters?.docs?.source}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
   "name": "Resolved",
   "args": {
-    "innerHTML": "<cf-card\\n  eyebrow=\\"Incident on October 30, 2026\\"\\n  heading=\\"Payment confirmations are back to normal\\"\\n  heading-level=\\"2\\"\\n>\\n  <div class=\\"cf-stack\\">\\n    <div class=\\"cf-cluster\\">\\n      <cf-status form=\\"pill\\" tone=\\"success\\" label=\\"Resolved\\"></cf-status>\\n      <span class=\\"cf-body-text\\">\\n        The incident lasted 1 hour and 55 minutes.\\n      </span>\\n    </div>\\n    <cf-timeline heading-level=\\"4\\" label=\\"Updates, newest first\\">\\n      <cf-timeline-event\\n        heading=\\"Resolved\\"\\n        status=\\"success\\"\\n        time=\\"11:40 a.m. UTC\\"\\n        datetime=\\"2026-10-30T11:40:00Z\\"\\n      >\\n        Capacity was added and confirmations take under 2 seconds again.\\n      </cf-timeline-event>\\n    </cf-timeline>\\n  </div>\\n</cf-card>"
+    "innerHTML": "<cf-card\\n  eyebrow=\\"Incident on October 30, 2026\\"\\n  heading=\\"Payment confirmations are back to normal\\"\\n  heading-level=\\"2\\"\\n>\\n  <div class=\\"cf-stack\\">\\n    <div class=\\"cf-cluster\\">\\n      <cf-tag mark=\\"tone\\" tone=\\"success\\" label=\\"Resolved\\"></cf-tag>\\n      <span class=\\"cf-body-text\\">\\n        The incident lasted 1 hour and 55 minutes.\\n      </span>\\n    </div>\\n    <cf-timeline heading-level=\\"4\\" label=\\"Updates, newest first\\">\\n      <cf-timeline-event\\n        heading=\\"Resolved\\"\\n        status=\\"success\\"\\n        time=\\"11:40 a.m. UTC\\"\\n        datetime=\\"2026-10-30T11:40:00Z\\"\\n      >\\n        Capacity was added and confirmations take under 2 seconds again.\\n      </cf-timeline-event>\\n    </cf-timeline>\\n  </div>\\n</cf-card>"
   },
   "parameters": {
     "controls": {
@@ -432,15 +432,15 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...h.parameters?.docs?.source}}}})))()}var ct=e({Sample1:()=>g,Sample2:()=>_,__namedExportsOrder:()=>ut,default:()=>lt}),lt,g,_,ut;function dt(){return(dt=t((()=>{r(),lt={render:o,title:`Examples/Cards/Status card`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The health of one service: its state in a word, what that means for the people who use it, and when it was checked. It is a [`card`](?path=/docs/components-cards-card--docs) with a [`status`](?path=/docs/components-status-status--docs), a sentence, and the time of the check as a line of text with a `time` element. A [`status`](?path=/docs/components-status-status--docs) beside the time warns when the check is old."}},confection:{guidance:``,components:{},events:[]}}},g={name:`Operational`,args:{innerHTML:`<cf-card eyebrow="Records team" heading="Online filing">
-  <cf-status form="pill" state="operational" detail="All checks pass"></cf-status>
+}`,...h.parameters?.docs?.source}}}})))()}var ct=e({Sample1:()=>g,Sample2:()=>_,__namedExportsOrder:()=>ut,default:()=>lt}),lt,g,_,ut;function dt(){return(dt=t((()=>{r(),lt={render:o,title:`Examples/Cards/Status card`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The health of one service: its state in a word, what that means for the people who use it, and when it was checked. It is a [`card`](?path=/docs/components-cards-card--docs) with a [`status`](?path=/docs/components-data-display-status--docs), a sentence, and the time of the check as a line of text with a `time` element. A [`status`](?path=/docs/components-data-display-status--docs) beside the time warns when the check is old."}},confection:{guidance:``,components:{},events:[]}}},g={name:`Operational`,args:{innerHTML:`<cf-card eyebrow="Records team" heading="Online filing">
+  <cf-status state="operational" detail="All checks pass"></cf-status>
   <p>Filings and payments work as usual.</p>
   <p slot="footer" class="cf-caption-text">
     Checked <time datetime="2026-10-31T09:40:00Z">9:40 a.m. UTC, October 31,
     2026</time>
   </p>
 </cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},_={name:`Outage, with a check that is old`,args:{innerHTML:`<cf-card eyebrow="Contact center" heading="Appointment phone line">
-  <cf-status form="pill" state="outage" detail="Service unavailable"></cf-status>
+  <cf-status state="outage" detail="Service unavailable"></cf-status>
   <p>
     Callers cannot reach the booking line. The on-call team started a failover.
   </p>
@@ -454,7 +454,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
 </cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ut=[`Sample1`,`Sample2`],g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
   "name": "Operational",
   "args": {
-    "innerHTML": "<cf-card eyebrow=\\"Records team\\" heading=\\"Online filing\\">\\n  <cf-status form=\\"pill\\" state=\\"operational\\" detail=\\"All checks pass\\"></cf-status>\\n  <p>Filings and payments work as usual.</p>\\n  <p slot=\\"footer\\" class=\\"cf-caption-text\\">\\n    Checked <time datetime=\\"2026-10-31T09:40:00Z\\">9:40 a.m. UTC, October 31,\\n    2026</time>\\n  </p>\\n</cf-card>"
+    "innerHTML": "<cf-card eyebrow=\\"Records team\\" heading=\\"Online filing\\">\\n  <cf-status state=\\"operational\\" detail=\\"All checks pass\\"></cf-status>\\n  <p>Filings and payments work as usual.</p>\\n  <p slot=\\"footer\\" class=\\"cf-caption-text\\">\\n    Checked <time datetime=\\"2026-10-31T09:40:00Z\\">9:40 a.m. UTC, October 31,\\n    2026</time>\\n  </p>\\n</cf-card>"
   },
   "parameters": {
     "controls": {
@@ -467,7 +467,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
 }`,...g.parameters?.docs?.source}}},_.parameters={..._.parameters,docs:{..._.parameters?.docs,source:{originalSource:`{
   "name": "Outage, with a check that is old",
   "args": {
-    "innerHTML": "<cf-card eyebrow=\\"Contact center\\" heading=\\"Appointment phone line\\">\\n  <cf-status form=\\"pill\\" state=\\"outage\\" detail=\\"Service unavailable\\"></cf-status>\\n  <p>\\n    Callers cannot reach the booking line. The on-call team started a failover.\\n  </p>\\n  <p slot=\\"footer\\" class=\\"cf-caption-text cf-cluster cf-cluster--tight\\">\\n    <span>\\n      Checked <time datetime=\\"2026-10-31T06:42:00Z\\">6:42 a.m. UTC, October 31,\\n      2026</time>\\n    </span>\\n    <cf-status tone=\\"warning\\" label=\\"Older than 3 hours\\"></cf-status>\\n  </p>\\n</cf-card>"
+    "innerHTML": "<cf-card eyebrow=\\"Contact center\\" heading=\\"Appointment phone line\\">\\n  <cf-status state=\\"outage\\" detail=\\"Service unavailable\\"></cf-status>\\n  <p>\\n    Callers cannot reach the booking line. The on-call team started a failover.\\n  </p>\\n  <p slot=\\"footer\\" class=\\"cf-caption-text cf-cluster cf-cluster--tight\\">\\n    <span>\\n      Checked <time datetime=\\"2026-10-31T06:42:00Z\\">6:42 a.m. UTC, October 31,\\n      2026</time>\\n    </span>\\n    <cf-status tone=\\"warning\\" label=\\"Older than 3 hours\\"></cf-status>\\n  </p>\\n</cf-card>"
   },
   "parameters": {
     "controls": {
@@ -6157,59 +6157,66 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...sa.parameters?.docs?.source}}}})))()}var ua=e({Sample1:()=>fa,__namedExportsOrder:()=>pa,default:()=>da}),da,fa,pa;function ma(){return(ma=t((()=>{r(),da={render:o,title:`Examples/Diagrams/Ownership chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"Which company owns which, and how much of it. It is a [`diagram-canvas`](?path=/docs/components-canvases-diagram-canvas--docs) that runs down, with the share as the label of each [`connector`](?path=/docs/components-diagram-connector--docs). A dashed line is a part and a solid line the whole. The companies are made up."}},confection:{guidance:``,components:{},events:[]}}},fa={name:`A holding and three companies`,args:{innerHTML:`<cf-diagram-canvas
-  direction="down"
-  label="The holding owns all of Brightcart and Coinwell, and part of Northhaul"
->
-  <cf-diagram-node
-    id="own-top"
-    label="Orchard Holding"
-    icon="briefcase"
-    emphasis="strong"
-  ></cf-diagram-node>
-  <cf-diagram-node id="own-shop" label="Brightcart" color="2">
-    <svg slot="icon" viewBox="0 0 24 24" aria-hidden="true">
-      <rect
-        width="24"
-        height="24"
-        rx="6"
-        fill="var(--cf-color-dataviz-categorical-2)"
-      />
-      <path d="M6 8h12l-1.5 8h-9z" fill="white" />
-    </svg>
-  </cf-diagram-node>
-  <cf-diagram-node id="own-pay" label="Coinwell" color="5">
-    <svg slot="icon" viewBox="0 0 24 24" aria-hidden="true">
-      <circle
-        cx="9"
-        cy="12"
-        r="7"
-        fill="var(--cf-color-dataviz-categorical-5)"
-      />
-      <circle
-        cx="16"
-        cy="12"
-        r="6"
-        fill="var(--cf-color-dataviz-categorical-4)"
-        fill-opacity="0.85"
-      />
-    </svg>
-  </cf-diagram-node>
-  <cf-diagram-node id="own-ship" label="Northhaul" color="1" badge="New">
-    <svg slot="icon" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 1l11 21H1z" fill="var(--cf-color-dataviz-categorical-1)" />
-      <path d="M12 9l5 10H7z" fill="white" />
-    </svg>
-  </cf-diagram-node>
-  <cf-connector from="own-top" to="own-shop" label="100%"></cf-connector>
-  <cf-connector from="own-top" to="own-pay" label="100%"></cf-connector>
-  <cf-connector from="own-top" to="own-ship" label="35%" line="dashed"></cf-connector>
-</cf-diagram-canvas>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},pa=[`Sample1`],fa.parameters={...fa.parameters,docs:{...fa.parameters?.docs,source:{originalSource:`{
+}`,...sa.parameters?.docs?.source}}}})))()}var ua=e({Sample1:()=>fa,__namedExportsOrder:()=>pa,default:()=>da}),da,fa,pa;function ma(){return(ma=t((()=>{r(),da={render:o,title:`Examples/Diagrams/Ownership chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"Which company owns which, and how much of it. It is a [`diagram-canvas`](?path=/docs/components-canvases-diagram-canvas--docs) that runs down, with the share as the label of each link. A dashed line is a part and a solid line the whole. The companies are made up."}},confection:{guidance:``,components:{"cf-diagram-canvas":{attributes:{align:`align`,direction:`direction`,label:`label`,lanes:`lanes`},defaults:{align:`center`,data:{nodes:[]},direction:`across`,label:``,lanes:!1}}},events:[]}}},fa={name:`A holding and three companies`,args:{align:`center`,data:{nodes:[{id:`top`,label:`Orchard Holding`,icon:`briefcase`,emphasis:`strong`},{id:`shop`,label:`Brightcart`,color:2,src:`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%23c2410c%22%2F%3E%3Cpath%20d%3D%22M6%208h12l-1.5%208h-9z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E`},{id:`pay`,label:`Coinwell`,color:5,src:`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2212%22%20r%3D%227%22%20fill%3D%22%236d28d9%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2212%22%20r%3D%226%22%20fill%3D%22%230e9488%22%20fill-opacity%3D%220.85%22%2F%3E%3C%2Fsvg%3E`},{id:`ship`,label:`Northhaul`,color:1,badge:`New`,src:`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%201l11%2021H1z%22%20fill%3D%22%231d4ed8%22%2F%3E%3Cpath%20d%3D%22M12%209l5%2010H7z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E`}],links:[{from:`top`,to:`shop`,label:`100%`},{from:`top`,to:`pay`,label:`100%`},{from:`top`,to:`ship`,label:`35%`,line:`dashed`}]},direction:`down`,label:`The holding owns all of Brightcart and Coinwell, and part of Northhaul`,lanes:!1,innerHTML:``},parameters:{confection:{tag:`cf-diagram-canvas`},controls:{include:[`HTML`,`Data in the HTML`]}}},pa=[`Sample1`],fa.parameters={...fa.parameters,docs:{...fa.parameters?.docs,source:{originalSource:`{
   "name": "A holding and three companies",
   "args": {
-    "innerHTML": "<cf-diagram-canvas\\n  direction=\\"down\\"\\n  label=\\"The holding owns all of Brightcart and Coinwell, and part of Northhaul\\"\\n>\\n  <cf-diagram-node\\n    id=\\"own-top\\"\\n    label=\\"Orchard Holding\\"\\n    icon=\\"briefcase\\"\\n    emphasis=\\"strong\\"\\n  ></cf-diagram-node>\\n  <cf-diagram-node id=\\"own-shop\\" label=\\"Brightcart\\" color=\\"2\\">\\n    <svg slot=\\"icon\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\">\\n      <rect\\n        width=\\"24\\"\\n        height=\\"24\\"\\n        rx=\\"6\\"\\n        fill=\\"var(--cf-color-dataviz-categorical-2)\\"\\n      />\\n      <path d=\\"M6 8h12l-1.5 8h-9z\\" fill=\\"white\\" />\\n    </svg>\\n  </cf-diagram-node>\\n  <cf-diagram-node id=\\"own-pay\\" label=\\"Coinwell\\" color=\\"5\\">\\n    <svg slot=\\"icon\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\">\\n      <circle\\n        cx=\\"9\\"\\n        cy=\\"12\\"\\n        r=\\"7\\"\\n        fill=\\"var(--cf-color-dataviz-categorical-5)\\"\\n      />\\n      <circle\\n        cx=\\"16\\"\\n        cy=\\"12\\"\\n        r=\\"6\\"\\n        fill=\\"var(--cf-color-dataviz-categorical-4)\\"\\n        fill-opacity=\\"0.85\\"\\n      />\\n    </svg>\\n  </cf-diagram-node>\\n  <cf-diagram-node id=\\"own-ship\\" label=\\"Northhaul\\" color=\\"1\\" badge=\\"New\\">\\n    <svg slot=\\"icon\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\">\\n      <path d=\\"M12 1l11 21H1z\\" fill=\\"var(--cf-color-dataviz-categorical-1)\\" />\\n      <path d=\\"M12 9l5 10H7z\\" fill=\\"white\\" />\\n    </svg>\\n  </cf-diagram-node>\\n  <cf-connector from=\\"own-top\\" to=\\"own-shop\\" label=\\"100%\\"></cf-connector>\\n  <cf-connector from=\\"own-top\\" to=\\"own-pay\\" label=\\"100%\\"></cf-connector>\\n  <cf-connector from=\\"own-top\\" to=\\"own-ship\\" label=\\"35%\\" line=\\"dashed\\"></cf-connector>\\n</cf-diagram-canvas>"
+    "align": "center",
+    "data": {
+      "nodes": [
+        {
+          "id": "top",
+          "label": "Orchard Holding",
+          "icon": "briefcase",
+          "emphasis": "strong"
+        },
+        {
+          "id": "shop",
+          "label": "Brightcart",
+          "color": 2,
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%23c2410c%22%2F%3E%3Cpath%20d%3D%22M6%208h12l-1.5%208h-9z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "pay",
+          "label": "Coinwell",
+          "color": 5,
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2212%22%20r%3D%227%22%20fill%3D%22%236d28d9%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2212%22%20r%3D%226%22%20fill%3D%22%230e9488%22%20fill-opacity%3D%220.85%22%2F%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "ship",
+          "label": "Northhaul",
+          "color": 1,
+          "badge": "New",
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%201l11%2021H1z%22%20fill%3D%22%231d4ed8%22%2F%3E%3Cpath%20d%3D%22M12%209l5%2010H7z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E"
+        }
+      ],
+      "links": [
+        {
+          "from": "top",
+          "to": "shop",
+          "label": "100%"
+        },
+        {
+          "from": "top",
+          "to": "pay",
+          "label": "100%"
+        },
+        {
+          "from": "top",
+          "to": "ship",
+          "label": "35%",
+          "line": "dashed"
+        }
+      ]
+    },
+    "direction": "down",
+    "label": "The holding owns all of Brightcart and Coinwell, and part of Northhaul",
+    "lanes": false,
+    "innerHTML": ""
   },
   "parameters": {
+    "confection": {
+      "tag": "cf-diagram-canvas"
+    },
     "controls": {
       "include": [
         "HTML",
@@ -6217,107 +6224,81 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...fa.parameters?.docs?.source}}}})))()}var ha=e({Sample1:()=>_a,__namedExportsOrder:()=>eo,default:()=>ga}),ga,_a,eo;function to(){return(to=t((()=>{r(),ga={render:o,title:`Examples/Diagrams/Supply chain`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'Who delivers what to whom, and where it is stuck. It is a [`diagram-canvas`](?path=/docs/components-canvases-diagram-canvas--docs) with one [`diagram-node`](?path=/docs/components-diagram-diagram-node--docs) for each company. The connector with `state="broken"` shows a delivery that does not arrive. The companies are made up.'}},confection:{guidance:``,components:{},events:[]}}},_a={name:`Two suppliers, a factory and two ways to sell`,args:{innerHTML:`<cf-diagram-canvas label="Two suppliers deliver to the factory, which delivers to two shops">
-  <cf-diagram-node
-    id="chain-wood"
-    label="Mapleworks"
-    detail="Wood, 60% of the cost"
-    color="8"
-  >
-    <svg slot="icon" viewBox="0 0 24 24" aria-hidden="true">
-      <rect
-        x="1"
-        y="1"
-        width="10"
-        height="10"
-        fill="var(--cf-color-dataviz-categorical-8)"
-      />
-      <rect
-        x="13"
-        y="1"
-        width="10"
-        height="10"
-        rx="5"
-        fill="var(--cf-color-dataviz-categorical-8)"
-      />
-      <rect
-        x="1"
-        y="13"
-        width="10"
-        height="10"
-        rx="5"
-        fill="var(--cf-color-dataviz-categorical-8)"
-      />
-      <rect
-        x="13"
-        y="13"
-        width="10"
-        height="10"
-        fill="var(--cf-color-dataviz-categorical-8)"
-      />
-    </svg>
-  </cf-diagram-node>
-  <cf-diagram-node
-    id="chain-cloth"
-    label="Fibra"
-    detail="Cloth, 25% of the cost"
-    color="7"
-  >
-    <svg slot="icon" viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M2 6c5-5 15 5 20 0M2 12c5-5 15 5 20 0M2 18c5-5 15 5 20 0"
-        fill="none"
-        stroke="var(--cf-color-dataviz-categorical-7)"
-        stroke-width="3"
-        stroke-linecap="round"
-      />
-    </svg>
-  </cf-diagram-node>
-  <cf-diagram-node
-    id="chain-factory"
-    label="Our factory"
-    icon="wrench"
-    emphasis="strong"
-    detail="Chairs"
-  ></cf-diagram-node>
-  <cf-diagram-node
-    id="chain-shop"
-    label="Brightcart"
-    detail="Sells online"
-    color="2"
-  >
-    <svg slot="icon" viewBox="0 0 24 24" aria-hidden="true">
-      <rect
-        width="24"
-        height="24"
-        rx="6"
-        fill="var(--cf-color-dataviz-categorical-2)"
-      />
-      <path d="M6 8h12l-1.5 8h-9z" fill="white" />
-    </svg>
-  </cf-diagram-node>
-  <cf-diagram-node
-    id="chain-store"
-    label="Own stores"
-    icon="bag"
-    detail="12 stores"
-  ></cf-diagram-node>
-  <cf-connector from="chain-wood" to="chain-factory" label="Weekly" color="8"></cf-connector>
-  <cf-connector
-    from="chain-cloth"
-    to="chain-factory"
-    label="Monthly"
-    color="7"
-    state="broken"
-  ></cf-connector>
-  <cf-connector from="chain-factory" to="chain-shop" color="2"></cf-connector>
-  <cf-connector from="chain-factory" to="chain-store"></cf-connector>
-</cf-diagram-canvas>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},eo=[`Sample1`],_a.parameters={..._a.parameters,docs:{..._a.parameters?.docs,source:{originalSource:`{
+}`,...fa.parameters?.docs?.source}}}})))()}var ha=e({Sample1:()=>_a,__namedExportsOrder:()=>eo,default:()=>ga}),ga,_a,eo;function to(){return(to=t((()=>{r(),ga={render:o,title:`Examples/Diagrams/Supply chain`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"Who delivers what to whom, and where it is stuck. It is a [`diagram-canvas`](?path=/docs/components-canvases-diagram-canvas--docs) with one node for each company. The link with the state `broken` shows a delivery that does not arrive. The companies are made up."}},confection:{guidance:``,components:{"cf-diagram-canvas":{attributes:{align:`align`,direction:`direction`,label:`label`,lanes:`lanes`},defaults:{align:`center`,data:{nodes:[]},direction:`across`,label:``,lanes:!1}}},events:[]}}},_a={name:`Two suppliers, a factory and two ways to sell`,args:{align:`center`,data:{nodes:[{id:`wood`,label:`Mapleworks`,detail:`Wood, 60% of the cost`,color:8,src:`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20fill%3D%22%23a16207%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2210%22%20height%3D%2210%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%221%22%20width%3D%2210%22%20height%3D%2210%22%20rx%3D%225%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2213%22%20width%3D%2210%22%20height%3D%2210%22%20rx%3D%225%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2213%22%20width%3D%2210%22%20height%3D%2210%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E`},{id:`cloth`,label:`Fibra`,detail:`Cloth, 25% of the cost`,color:7,src:`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M2%206c5-5%2015%205%2020%200M2%2012c5-5%2015%205%2020%200M2%2018c5-5%2015%205%2020%200%22%20fill%3D%22none%22%20stroke%3D%22%23be185d%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E`},{id:`factory`,label:`Our factory`,icon:`wrench`,emphasis:`strong`,detail:`Chairs`},{id:`shop`,label:`Brightcart`,detail:`Sells online`,color:2,src:`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%23c2410c%22%2F%3E%3Cpath%20d%3D%22M6%208h12l-1.5%208h-9z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E`},{id:`store`,label:`Own stores`,icon:`bag`,detail:`12 stores`}],links:[{from:`wood`,to:`factory`,label:`Weekly`,color:8},{from:`cloth`,to:`factory`,label:`Monthly`,color:7,state:`broken`},{from:`factory`,to:`shop`,color:2},{from:`factory`,to:`store`}]},direction:`across`,label:`Two suppliers deliver to the factory, which delivers to two shops`,lanes:!1,innerHTML:``},parameters:{confection:{tag:`cf-diagram-canvas`},controls:{include:[`HTML`,`Data in the HTML`]}}},eo=[`Sample1`],_a.parameters={..._a.parameters,docs:{..._a.parameters?.docs,source:{originalSource:`{
   "name": "Two suppliers, a factory and two ways to sell",
   "args": {
-    "innerHTML": "<cf-diagram-canvas label=\\"Two suppliers deliver to the factory, which delivers to two shops\\">\\n  <cf-diagram-node\\n    id=\\"chain-wood\\"\\n    label=\\"Mapleworks\\"\\n    detail=\\"Wood, 60% of the cost\\"\\n    color=\\"8\\"\\n  >\\n    <svg slot=\\"icon\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\">\\n      <rect\\n        x=\\"1\\"\\n        y=\\"1\\"\\n        width=\\"10\\"\\n        height=\\"10\\"\\n        fill=\\"var(--cf-color-dataviz-categorical-8)\\"\\n      />\\n      <rect\\n        x=\\"13\\"\\n        y=\\"1\\"\\n        width=\\"10\\"\\n        height=\\"10\\"\\n        rx=\\"5\\"\\n        fill=\\"var(--cf-color-dataviz-categorical-8)\\"\\n      />\\n      <rect\\n        x=\\"1\\"\\n        y=\\"13\\"\\n        width=\\"10\\"\\n        height=\\"10\\"\\n        rx=\\"5\\"\\n        fill=\\"var(--cf-color-dataviz-categorical-8)\\"\\n      />\\n      <rect\\n        x=\\"13\\"\\n        y=\\"13\\"\\n        width=\\"10\\"\\n        height=\\"10\\"\\n        fill=\\"var(--cf-color-dataviz-categorical-8)\\"\\n      />\\n    </svg>\\n  </cf-diagram-node>\\n  <cf-diagram-node\\n    id=\\"chain-cloth\\"\\n    label=\\"Fibra\\"\\n    detail=\\"Cloth, 25% of the cost\\"\\n    color=\\"7\\"\\n  >\\n    <svg slot=\\"icon\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\">\\n      <path\\n        d=\\"M2 6c5-5 15 5 20 0M2 12c5-5 15 5 20 0M2 18c5-5 15 5 20 0\\"\\n        fill=\\"none\\"\\n        stroke=\\"var(--cf-color-dataviz-categorical-7)\\"\\n        stroke-width=\\"3\\"\\n        stroke-linecap=\\"round\\"\\n      />\\n    </svg>\\n  </cf-diagram-node>\\n  <cf-diagram-node\\n    id=\\"chain-factory\\"\\n    label=\\"Our factory\\"\\n    icon=\\"wrench\\"\\n    emphasis=\\"strong\\"\\n    detail=\\"Chairs\\"\\n  ></cf-diagram-node>\\n  <cf-diagram-node\\n    id=\\"chain-shop\\"\\n    label=\\"Brightcart\\"\\n    detail=\\"Sells online\\"\\n    color=\\"2\\"\\n  >\\n    <svg slot=\\"icon\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\">\\n      <rect\\n        width=\\"24\\"\\n        height=\\"24\\"\\n        rx=\\"6\\"\\n        fill=\\"var(--cf-color-dataviz-categorical-2)\\"\\n      />\\n      <path d=\\"M6 8h12l-1.5 8h-9z\\" fill=\\"white\\" />\\n    </svg>\\n  </cf-diagram-node>\\n  <cf-diagram-node\\n    id=\\"chain-store\\"\\n    label=\\"Own stores\\"\\n    icon=\\"bag\\"\\n    detail=\\"12 stores\\"\\n  ></cf-diagram-node>\\n  <cf-connector from=\\"chain-wood\\" to=\\"chain-factory\\" label=\\"Weekly\\" color=\\"8\\"></cf-connector>\\n  <cf-connector\\n    from=\\"chain-cloth\\"\\n    to=\\"chain-factory\\"\\n    label=\\"Monthly\\"\\n    color=\\"7\\"\\n    state=\\"broken\\"\\n  ></cf-connector>\\n  <cf-connector from=\\"chain-factory\\" to=\\"chain-shop\\" color=\\"2\\"></cf-connector>\\n  <cf-connector from=\\"chain-factory\\" to=\\"chain-store\\"></cf-connector>\\n</cf-diagram-canvas>"
+    "align": "center",
+    "data": {
+      "nodes": [
+        {
+          "id": "wood",
+          "label": "Mapleworks",
+          "detail": "Wood, 60% of the cost",
+          "color": 8,
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20fill%3D%22%23a16207%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2210%22%20height%3D%2210%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%221%22%20width%3D%2210%22%20height%3D%2210%22%20rx%3D%225%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2213%22%20width%3D%2210%22%20height%3D%2210%22%20rx%3D%225%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2213%22%20width%3D%2210%22%20height%3D%2210%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "cloth",
+          "label": "Fibra",
+          "detail": "Cloth, 25% of the cost",
+          "color": 7,
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M2%206c5-5%2015%205%2020%200M2%2012c5-5%2015%205%2020%200M2%2018c5-5%2015%205%2020%200%22%20fill%3D%22none%22%20stroke%3D%22%23be185d%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "factory",
+          "label": "Our factory",
+          "icon": "wrench",
+          "emphasis": "strong",
+          "detail": "Chairs"
+        },
+        {
+          "id": "shop",
+          "label": "Brightcart",
+          "detail": "Sells online",
+          "color": 2,
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%23c2410c%22%2F%3E%3Cpath%20d%3D%22M6%208h12l-1.5%208h-9z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "store",
+          "label": "Own stores",
+          "icon": "bag",
+          "detail": "12 stores"
+        }
+      ],
+      "links": [
+        {
+          "from": "wood",
+          "to": "factory",
+          "label": "Weekly",
+          "color": 8
+        },
+        {
+          "from": "cloth",
+          "to": "factory",
+          "label": "Monthly",
+          "color": 7,
+          "state": "broken"
+        },
+        {
+          "from": "factory",
+          "to": "shop",
+          "color": 2
+        },
+        {
+          "from": "factory",
+          "to": "store"
+        }
+      ]
+    },
+    "direction": "across",
+    "label": "Two suppliers deliver to the factory, which delivers to two shops",
+    "lanes": false,
+    "innerHTML": ""
   },
   "parameters": {
+    "confection": {
+      "tag": "cf-diagram-canvas"
+    },
     "controls": {
       "include": [
         "HTML",
@@ -6325,90 +6306,106 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,..._a.parameters?.docs?.source}}}})))()}var no=e({Sample1:()=>io,__namedExportsOrder:()=>ao,default:()=>ro}),ro,io,ao;function oo(){return(oo=t((()=>{r(),ro={render:o,title:`Examples/Diagrams/System with partners`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A system that hands work to other companies, each with its own logo and color. It is a [`diagram-canvas`](?path=/docs/components-canvases-diagram-canvas--docs) with a [`diagram-group`](?path=/docs/components-diagram-diagram-group--docs) for our side and one for the partners. The logo of a company goes into the slot [`icon`](?path=/docs/components-media-icon--docs) of its [`diagram-node`](?path=/docs/components-diagram-diagram-node--docs), and the connector to it has the same color. The companies are made up."}},confection:{guidance:``,components:{},events:[]}}},io={name:`An online shop and three partners`,args:{innerHTML:`<cf-diagram-canvas label="Brightcart takes an order. Coinwell takes the money, Northhaul brings the parcel, and Pingpost tells the customer.">
-  <cf-diagram-node id="shop-customer" label="Customer" icon="person"></cf-diagram-node>
-  <cf-diagram-group label="Brightcart" detail="Our own systems" color="2">
-    <cf-diagram-node
-      id="shop-site"
-      label="Online shop"
-      detail="Website"
-      color="2"
-    >
-      <svg slot="icon" viewBox="0 0 24 24" aria-hidden="true">
-        <rect
-          width="24"
-          height="24"
-          rx="6"
-          fill="var(--cf-color-dataviz-categorical-2)"
-        />
-        <path d="M6 8h12l-1.5 8h-9z" fill="white" />
-      </svg>
-    </cf-diagram-node>
-    <cf-diagram-node id="shop-orders" label="Orders" icon="server"></cf-diagram-node>
-  </cf-diagram-group>
-  <cf-diagram-group label="Partners" border="dashed">
-    <cf-diagram-node id="shop-pay" label="Coinwell" detail="Payments" color="5">
-      <svg slot="icon" viewBox="0 0 24 24" aria-hidden="true">
-        <circle
-          cx="9"
-          cy="12"
-          r="7"
-          fill="var(--cf-color-dataviz-categorical-5)"
-        />
-        <circle
-          cx="16"
-          cy="12"
-          r="6"
-          fill="var(--cf-color-dataviz-categorical-4)"
-          fill-opacity="0.85"
-        />
-      </svg>
-    </cf-diagram-node>
-    <cf-diagram-node
-      id="shop-ship"
-      label="Northhaul"
-      detail="Delivery"
-      color="1"
-    >
-      <svg slot="icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 1l11 21H1z" fill="var(--cf-color-dataviz-categorical-1)" />
-        <path d="M12 9l5 10H7z" fill="white" />
-      </svg>
-    </cf-diagram-node>
-    <cf-diagram-node
-      id="shop-mail"
-      label="Pingpost"
-      detail="Messages"
-      color="3"
-    >
-      <svg slot="icon" viewBox="0 0 24 24" aria-hidden="true">
-        <circle
-          cx="12"
-          cy="12"
-          r="11"
-          fill="var(--cf-color-dataviz-categorical-3)"
-        />
-        <path d="M5 9l7 5 7-5v7H5z" fill="white" />
-      </svg>
-    </cf-diagram-node>
-  </cf-diagram-group>
-  <cf-connector from="shop-customer" to="shop-site"></cf-connector>
-  <cf-connector from="shop-site" to="shop-orders"></cf-connector>
-  <cf-connector from="shop-orders" to="shop-pay" label="Charge" color="5"></cf-connector>
-  <cf-connector from="shop-orders" to="shop-ship" label="Parcel" color="1"></cf-connector>
-  <cf-connector
-    from="shop-orders"
-    to="shop-mail"
-    label="Order sent"
-    line="dashed"
-    color="3"
-  ></cf-connector>
-</cf-diagram-canvas>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ao=[`Sample1`],io.parameters={...io.parameters,docs:{...io.parameters?.docs,source:{originalSource:`{
+}`,..._a.parameters?.docs?.source}}}})))()}var no=e({Sample1:()=>io,Sample2:()=>ao,__namedExportsOrder:()=>oo,default:()=>ro}),ro,io,ao,oo;function so(){return(so=t((()=>{r(),ro={render:o,title:`Examples/Diagrams/System with partners`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A system that hands work to other companies, each with its own logo and color. It is a [`diagram-canvas`](?path=/docs/components-canvases-diagram-canvas--docs) with one group for our side and one for the partners. The logo of a company is the `src` of its node, and the link to it has the same color. In the second sample a card stands in the place of a node: it is in the canvas with `slot` set to the id of that node. The companies are made up."}},confection:{guidance:``,components:{"cf-diagram-canvas":{attributes:{align:`align`,direction:`direction`,label:`label`,lanes:`lanes`},defaults:{align:`center`,data:{nodes:[]},direction:`across`,label:``,lanes:!1}}},events:[]}}},io={name:`An online shop and three partners`,args:{align:`center`,data:{nodes:[{id:`customer`,label:`Customer`,icon:`person`},{label:`Brightcart`,detail:`Our own systems`,color:2,nodes:[{id:`site`,label:`Online shop`,detail:`Website`,color:2,src:`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%23c2410c%22%2F%3E%3Cpath%20d%3D%22M6%208h12l-1.5%208h-9z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E`},{id:`orders`,label:`Orders`,icon:`server`}]},{label:`Partners`,border:`dashed`,nodes:[{id:`pay`,label:`Coinwell`,detail:`Payments`,color:5,src:`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2212%22%20r%3D%227%22%20fill%3D%22%236d28d9%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2212%22%20r%3D%226%22%20fill%3D%22%230e9488%22%20fill-opacity%3D%220.85%22%2F%3E%3C%2Fsvg%3E`},{id:`ship`,label:`Northhaul`,detail:`Delivery`,color:1,src:`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%201l11%2021H1z%22%20fill%3D%22%231d4ed8%22%2F%3E%3Cpath%20d%3D%22M12%209l5%2010H7z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E`},{id:`mail`,label:`Pingpost`,detail:`Messages`,color:3,src:`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2211%22%20fill%3D%22%2315803d%22%2F%3E%3Cpath%20d%3D%22M5%209l7%205%207-5v7H5z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E`}]}],links:[{from:`customer`,to:`site`},{from:`site`,to:`orders`},{from:`orders`,to:`pay`,label:`Charge`,color:5},{from:`orders`,to:`ship`,label:`Parcel`,color:1},{from:`orders`,to:`mail`,label:`Order sent`,line:`dashed`,color:3}]},direction:`across`,label:`Brightcart takes an order. Coinwell takes the money, Northhaul brings the parcel, and Pingpost tells the customer.`,lanes:!1,innerHTML:``},parameters:{confection:{tag:`cf-diagram-canvas`},controls:{include:[`HTML`,`Data in the HTML`]}}},ao={name:`A card in the place of a node`,args:{align:`center`,data:{nodes:[{id:`shop`,label:`Brightcart`,detail:`Online shop`,color:2,src:`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%23c2410c%22%2F%3E%3Cpath%20d%3D%22M6%208h12l-1.5%208h-9z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E`},{id:`order`,label:`Order 4812`},{id:`carrier`,label:`Northhaul`,detail:`Delivery`,color:1,src:`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%201l11%2021H1z%22%20fill%3D%22%231d4ed8%22%2F%3E%3Cpath%20d%3D%22M12%209l5%2010H7z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E`}],links:[{from:`shop`,to:`order`,label:`Paid`},{from:`order`,to:`carrier`,label:`Parcel`}]},direction:`across`,label:`The online shop sends an order, which a person can pause, to Northhaul.`,lanes:!1,innerHTML:`<cf-card slot="order" heading="Order 4812">
+  <p>3 chairs, ready to ship.</p>
+  <cf-button slot="footer" variant="secondary" size="sm">Pause the order</cf-button>
+</cf-card>`},parameters:{confection:{tag:`cf-diagram-canvas`},controls:{include:[`HTML`,`Data in the HTML`]}}},oo=[`Sample1`,`Sample2`],io.parameters={...io.parameters,docs:{...io.parameters?.docs,source:{originalSource:`{
   "name": "An online shop and three partners",
   "args": {
-    "innerHTML": "<cf-diagram-canvas label=\\"Brightcart takes an order. Coinwell takes the money, Northhaul brings the parcel, and Pingpost tells the customer.\\">\\n  <cf-diagram-node id=\\"shop-customer\\" label=\\"Customer\\" icon=\\"person\\"></cf-diagram-node>\\n  <cf-diagram-group label=\\"Brightcart\\" detail=\\"Our own systems\\" color=\\"2\\">\\n    <cf-diagram-node\\n      id=\\"shop-site\\"\\n      label=\\"Online shop\\"\\n      detail=\\"Website\\"\\n      color=\\"2\\"\\n    >\\n      <svg slot=\\"icon\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\">\\n        <rect\\n          width=\\"24\\"\\n          height=\\"24\\"\\n          rx=\\"6\\"\\n          fill=\\"var(--cf-color-dataviz-categorical-2)\\"\\n        />\\n        <path d=\\"M6 8h12l-1.5 8h-9z\\" fill=\\"white\\" />\\n      </svg>\\n    </cf-diagram-node>\\n    <cf-diagram-node id=\\"shop-orders\\" label=\\"Orders\\" icon=\\"server\\"></cf-diagram-node>\\n  </cf-diagram-group>\\n  <cf-diagram-group label=\\"Partners\\" border=\\"dashed\\">\\n    <cf-diagram-node id=\\"shop-pay\\" label=\\"Coinwell\\" detail=\\"Payments\\" color=\\"5\\">\\n      <svg slot=\\"icon\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\">\\n        <circle\\n          cx=\\"9\\"\\n          cy=\\"12\\"\\n          r=\\"7\\"\\n          fill=\\"var(--cf-color-dataviz-categorical-5)\\"\\n        />\\n        <circle\\n          cx=\\"16\\"\\n          cy=\\"12\\"\\n          r=\\"6\\"\\n          fill=\\"var(--cf-color-dataviz-categorical-4)\\"\\n          fill-opacity=\\"0.85\\"\\n        />\\n      </svg>\\n    </cf-diagram-node>\\n    <cf-diagram-node\\n      id=\\"shop-ship\\"\\n      label=\\"Northhaul\\"\\n      detail=\\"Delivery\\"\\n      color=\\"1\\"\\n    >\\n      <svg slot=\\"icon\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\">\\n        <path d=\\"M12 1l11 21H1z\\" fill=\\"var(--cf-color-dataviz-categorical-1)\\" />\\n        <path d=\\"M12 9l5 10H7z\\" fill=\\"white\\" />\\n      </svg>\\n    </cf-diagram-node>\\n    <cf-diagram-node\\n      id=\\"shop-mail\\"\\n      label=\\"Pingpost\\"\\n      detail=\\"Messages\\"\\n      color=\\"3\\"\\n    >\\n      <svg slot=\\"icon\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\">\\n        <circle\\n          cx=\\"12\\"\\n          cy=\\"12\\"\\n          r=\\"11\\"\\n          fill=\\"var(--cf-color-dataviz-categorical-3)\\"\\n        />\\n        <path d=\\"M5 9l7 5 7-5v7H5z\\" fill=\\"white\\" />\\n      </svg>\\n    </cf-diagram-node>\\n  </cf-diagram-group>\\n  <cf-connector from=\\"shop-customer\\" to=\\"shop-site\\"></cf-connector>\\n  <cf-connector from=\\"shop-site\\" to=\\"shop-orders\\"></cf-connector>\\n  <cf-connector from=\\"shop-orders\\" to=\\"shop-pay\\" label=\\"Charge\\" color=\\"5\\"></cf-connector>\\n  <cf-connector from=\\"shop-orders\\" to=\\"shop-ship\\" label=\\"Parcel\\" color=\\"1\\"></cf-connector>\\n  <cf-connector\\n    from=\\"shop-orders\\"\\n    to=\\"shop-mail\\"\\n    label=\\"Order sent\\"\\n    line=\\"dashed\\"\\n    color=\\"3\\"\\n  ></cf-connector>\\n</cf-diagram-canvas>"
+    "align": "center",
+    "data": {
+      "nodes": [
+        {
+          "id": "customer",
+          "label": "Customer",
+          "icon": "person"
+        },
+        {
+          "label": "Brightcart",
+          "detail": "Our own systems",
+          "color": 2,
+          "nodes": [
+            {
+              "id": "site",
+              "label": "Online shop",
+              "detail": "Website",
+              "color": 2,
+              "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%23c2410c%22%2F%3E%3Cpath%20d%3D%22M6%208h12l-1.5%208h-9z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E"
+            },
+            {
+              "id": "orders",
+              "label": "Orders",
+              "icon": "server"
+            }
+          ]
+        },
+        {
+          "label": "Partners",
+          "border": "dashed",
+          "nodes": [
+            {
+              "id": "pay",
+              "label": "Coinwell",
+              "detail": "Payments",
+              "color": 5,
+              "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2212%22%20r%3D%227%22%20fill%3D%22%236d28d9%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2212%22%20r%3D%226%22%20fill%3D%22%230e9488%22%20fill-opacity%3D%220.85%22%2F%3E%3C%2Fsvg%3E"
+            },
+            {
+              "id": "ship",
+              "label": "Northhaul",
+              "detail": "Delivery",
+              "color": 1,
+              "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%201l11%2021H1z%22%20fill%3D%22%231d4ed8%22%2F%3E%3Cpath%20d%3D%22M12%209l5%2010H7z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E"
+            },
+            {
+              "id": "mail",
+              "label": "Pingpost",
+              "detail": "Messages",
+              "color": 3,
+              "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2211%22%20fill%3D%22%2315803d%22%2F%3E%3Cpath%20d%3D%22M5%209l7%205%207-5v7H5z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "customer",
+          "to": "site"
+        },
+        {
+          "from": "site",
+          "to": "orders"
+        },
+        {
+          "from": "orders",
+          "to": "pay",
+          "label": "Charge",
+          "color": 5
+        },
+        {
+          "from": "orders",
+          "to": "ship",
+          "label": "Parcel",
+          "color": 1
+        },
+        {
+          "from": "orders",
+          "to": "mail",
+          "label": "Order sent",
+          "line": "dashed",
+          "color": 3
+        }
+      ]
+    },
+    "direction": "across",
+    "label": "Brightcart takes an order. Coinwell takes the money, Northhaul brings the parcel, and Pingpost tells the customer.",
+    "lanes": false,
+    "innerHTML": ""
   },
   "parameters": {
+    "confection": {
+      "tag": "cf-diagram-canvas"
+    },
     "controls": {
       "include": [
         "HTML",
@@ -6416,48 +6413,65 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...io.parameters?.docs?.source}}}})))()}var so=e({Sample1:()=>lo,__namedExportsOrder:()=>uo,default:()=>co}),co,lo,uo;function fo(){return(fo=t((()=>{r(),co={render:o,title:`Examples/Documents/Architecture sheet`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A drawing of a system for a review, with everything a reader needs beside it. It is a [`diagram-canvas`](?path=/docs/components-canvases-diagram-canvas--docs) over a numbered list and a list of open points, closed by a [`drawing-title-block`](?path=/docs/components-diagram-drawing-title-block--docs). The numbers in the list are the steps on the connectors."}},confection:{guidance:``,components:{},events:[]}}},lo={name:`A booking system in review`,args:{innerHTML:`<div class="cf-stack">
-  <cf-diagram-canvas label="Staff reach the booking service over a VPN, and every booking is copied to the data warehouse">
-    <cf-diagram-group label="Office network" border="dashed">
-      <cf-diagram-node
-        id="sheet-staff"
-        shape="stack"
-        label="Booking staff"
-        icon="users"
-      ></cf-diagram-node>
-    </cf-diagram-group>
-    <cf-diagram-group
-      label="Service network"
-      detail="Run by the platform team"
-      border="dashed"
-    >
-      <cf-diagram-node id="sheet-gateway" label="VPN gateway" icon="shield"></cf-diagram-node>
-      <cf-diagram-group label="Project: booking" color="1">
-        <cf-diagram-node
-          id="sheet-app"
-          label="Booking service"
-          icon="server"
-          badge="New"
-        ></cf-diagram-node>
-        <cf-diagram-node
-          id="sheet-data"
-          shape="cylinder"
-          label="Bookings"
-          detail="Database"
-        ></cf-diagram-node>
-        <cf-diagram-node
-          id="sheet-copy"
-          shape="cylinder"
-          label="Data warehouse"
-          detail="Reports"
-        ></cf-diagram-node>
-      </cf-diagram-group>
-    </cf-diagram-group>
-    <cf-connector from="sheet-staff" to="sheet-gateway" step="1" arrows="both"></cf-connector>
-    <cf-connector from="sheet-gateway" to="sheet-app" step="2" arrows="both"></cf-connector>
-    <cf-connector from="sheet-app" to="sheet-data" step="3" arrows="both"></cf-connector>
-    <cf-connector from="sheet-app" to="sheet-copy" step="4" line="dashed"></cf-connector>
-  </cf-diagram-canvas>
+}`,...io.parameters?.docs?.source}}},ao.parameters={...ao.parameters,docs:{...ao.parameters?.docs,source:{originalSource:`{
+  "name": "A card in the place of a node",
+  "args": {
+    "align": "center",
+    "data": {
+      "nodes": [
+        {
+          "id": "shop",
+          "label": "Brightcart",
+          "detail": "Online shop",
+          "color": 2,
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%23c2410c%22%2F%3E%3Cpath%20d%3D%22M6%208h12l-1.5%208h-9z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "order",
+          "label": "Order 4812"
+        },
+        {
+          "id": "carrier",
+          "label": "Northhaul",
+          "detail": "Delivery",
+          "color": 1,
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%201l11%2021H1z%22%20fill%3D%22%231d4ed8%22%2F%3E%3Cpath%20d%3D%22M12%209l5%2010H7z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E"
+        }
+      ],
+      "links": [
+        {
+          "from": "shop",
+          "to": "order",
+          "label": "Paid"
+        },
+        {
+          "from": "order",
+          "to": "carrier",
+          "label": "Parcel"
+        }
+      ]
+    },
+    "direction": "across",
+    "label": "The online shop sends an order, which a person can pause, to Northhaul.",
+    "lanes": false,
+    "innerHTML": "<cf-card slot=\\"order\\" heading=\\"Order 4812\\">\\n  <p>3 chairs, ready to ship.</p>\\n  <cf-button slot=\\"footer\\" variant=\\"secondary\\" size=\\"sm\\">Pause the order</cf-button>\\n</cf-card>"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-diagram-canvas"
+    },
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...ao.parameters?.docs?.source}}}})))()}var co=e({Sample1:()=>uo,__namedExportsOrder:()=>fo,default:()=>lo}),lo,uo,fo;function po(){return(po=t((()=>{r(),lo={render:o,title:`Examples/Documents/Architecture sheet`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A drawing of a system for a review, with everything a reader needs beside it. It is a [`diagram-canvas`](?path=/docs/components-canvases-diagram-canvas--docs) over a numbered list and a list of open points, closed by a [`drawing-title-block`](?path=/docs/components-diagram-drawing-title-block--docs). The numbers in the list are the steps on the links."}},confection:{guidance:``,components:{},events:[]}}},uo={name:`A booking system in review`,args:{innerHTML:`<div class="cf-stack">
+  <cf-diagram-canvas
+    data-inner="drawing"
+    label="Staff reach the booking service over a VPN, and every booking is copied to the data warehouse"
+  ></cf-diagram-canvas>
   <div class="cf-grid">
     <section aria-label="Flow">
       <ol>
@@ -6507,10 +6521,92 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </div>
     </dl>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},uo=[`Sample1`],lo.parameters={...lo.parameters,docs:{...lo.parameters?.docs,source:{originalSource:`{
+</div>`,innerSettings:{drawing:{data:{nodes:[{label:`Office network`,border:`dashed`,nodes:[{id:`staff`,label:`Booking staff`,shape:`stack`,icon:`users`}]},{label:`Service network`,detail:`Run by the platform team`,border:`dashed`,nodes:[{id:`gateway`,label:`VPN gateway`,icon:`shield`},{label:`Project: booking`,color:1,nodes:[{id:`app`,label:`Booking service`,icon:`server`,badge:`New`},{id:`data`,label:`Bookings`,detail:`Database`,shape:`cylinder`},{id:`copy`,label:`Data warehouse`,detail:`Reports`,shape:`cylinder`}]}]}],links:[{from:`staff`,to:`gateway`,step:1,arrows:`both`},{from:`gateway`,to:`app`,step:2,arrows:`both`},{from:`app`,to:`data`,step:3,arrows:`both`},{from:`app`,to:`copy`,step:4,line:`dashed`}]}}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},fo=[`Sample1`],uo.parameters={...uo.parameters,docs:{...uo.parameters?.docs,source:{originalSource:`{
   "name": "A booking system in review",
   "args": {
-    "innerHTML": "<div class=\\"cf-stack\\">\\n  <cf-diagram-canvas label=\\"Staff reach the booking service over a VPN, and every booking is copied to the data warehouse\\">\\n    <cf-diagram-group label=\\"Office network\\" border=\\"dashed\\">\\n      <cf-diagram-node\\n        id=\\"sheet-staff\\"\\n        shape=\\"stack\\"\\n        label=\\"Booking staff\\"\\n        icon=\\"users\\"\\n      ></cf-diagram-node>\\n    </cf-diagram-group>\\n    <cf-diagram-group\\n      label=\\"Service network\\"\\n      detail=\\"Run by the platform team\\"\\n      border=\\"dashed\\"\\n    >\\n      <cf-diagram-node id=\\"sheet-gateway\\" label=\\"VPN gateway\\" icon=\\"shield\\"></cf-diagram-node>\\n      <cf-diagram-group label=\\"Project: booking\\" color=\\"1\\">\\n        <cf-diagram-node\\n          id=\\"sheet-app\\"\\n          label=\\"Booking service\\"\\n          icon=\\"server\\"\\n          badge=\\"New\\"\\n        ></cf-diagram-node>\\n        <cf-diagram-node\\n          id=\\"sheet-data\\"\\n          shape=\\"cylinder\\"\\n          label=\\"Bookings\\"\\n          detail=\\"Database\\"\\n        ></cf-diagram-node>\\n        <cf-diagram-node\\n          id=\\"sheet-copy\\"\\n          shape=\\"cylinder\\"\\n          label=\\"Data warehouse\\"\\n          detail=\\"Reports\\"\\n        ></cf-diagram-node>\\n      </cf-diagram-group>\\n    </cf-diagram-group>\\n    <cf-connector from=\\"sheet-staff\\" to=\\"sheet-gateway\\" step=\\"1\\" arrows=\\"both\\"></cf-connector>\\n    <cf-connector from=\\"sheet-gateway\\" to=\\"sheet-app\\" step=\\"2\\" arrows=\\"both\\"></cf-connector>\\n    <cf-connector from=\\"sheet-app\\" to=\\"sheet-data\\" step=\\"3\\" arrows=\\"both\\"></cf-connector>\\n    <cf-connector from=\\"sheet-app\\" to=\\"sheet-copy\\" step=\\"4\\" line=\\"dashed\\"></cf-connector>\\n  </cf-diagram-canvas>\\n  <div class=\\"cf-grid\\">\\n    <section aria-label=\\"Flow\\">\\n      <ol>\\n        <li>Staff connect from the office network.</li>\\n        <li>The gateway sends the request to the booking service.</li>\\n        <li>The service reads and writes the bookings.</li>\\n        <li>Each new booking is copied to the data warehouse.</li>\\n      </ol>\\n    </section>\\n    <section aria-label=\\"Open points\\">\\n      <ul>\\n        <li>Who approves access to the data warehouse?</li>\\n        <li>The gateway has one tunnel until the second line is ready.</li>\\n      </ul>\\n    </section>\\n  </div>\\n  <div class=\\"cf-drawing-title-block\\">\\n    <div class=\\"cf-drawing-title-block__header\\">\\n      <h2 class=\\"cf-drawing-title-block__title\\">\\n        Booking system, network and data\\n      </h2>\\n    </div>\\n    <dl class=\\"cf-drawing-title-block__fields\\">\\n      <div class=\\"cf-drawing-title-block__field\\">\\n        <dt class=\\"cf-drawing-title-block__field-label\\">Project</dt>\\n        <dd class=\\"cf-drawing-title-block__field-value\\">Booking</dd>\\n      </div>\\n      <div class=\\"cf-drawing-title-block__field\\">\\n        <dt class=\\"cf-drawing-title-block__field-label\\">Status</dt>\\n        <dd class=\\"cf-drawing-title-block__field-value\\">In review</dd>\\n      </div>\\n      <div class=\\"cf-drawing-title-block__field\\">\\n        <dt class=\\"cf-drawing-title-block__field-label\\">Date</dt>\\n        <dd class=\\"cf-drawing-title-block__field-value\\">October 28, 2026</dd>\\n      </div>\\n      <div class=\\"cf-drawing-title-block__field\\">\\n        <dt class=\\"cf-drawing-title-block__field-label\\">Owner</dt>\\n        <dd class=\\"cf-drawing-title-block__field-value\\">Platform team</dd>\\n      </div>\\n      <div class=\\"cf-drawing-title-block__field\\">\\n        <dt class=\\"cf-drawing-title-block__field-label\\">Version</dt>\\n        <dd class=\\"cf-drawing-title-block__field-value\\">0.3.0</dd>\\n      </div>\\n      <div class=\\"cf-drawing-title-block__field\\">\\n        <dt class=\\"cf-drawing-title-block__field-label\\">Sheet</dt>\\n        <dd class=\\"cf-drawing-title-block__field-value\\">1 of 1</dd>\\n      </div>\\n    </dl>\\n  </div>\\n</div>"
+    "innerHTML": "<div class=\\"cf-stack\\">\\n  <cf-diagram-canvas\\n    data-inner=\\"drawing\\"\\n    label=\\"Staff reach the booking service over a VPN, and every booking is copied to the data warehouse\\"\\n  ></cf-diagram-canvas>\\n  <div class=\\"cf-grid\\">\\n    <section aria-label=\\"Flow\\">\\n      <ol>\\n        <li>Staff connect from the office network.</li>\\n        <li>The gateway sends the request to the booking service.</li>\\n        <li>The service reads and writes the bookings.</li>\\n        <li>Each new booking is copied to the data warehouse.</li>\\n      </ol>\\n    </section>\\n    <section aria-label=\\"Open points\\">\\n      <ul>\\n        <li>Who approves access to the data warehouse?</li>\\n        <li>The gateway has one tunnel until the second line is ready.</li>\\n      </ul>\\n    </section>\\n  </div>\\n  <div class=\\"cf-drawing-title-block\\">\\n    <div class=\\"cf-drawing-title-block__header\\">\\n      <h2 class=\\"cf-drawing-title-block__title\\">\\n        Booking system, network and data\\n      </h2>\\n    </div>\\n    <dl class=\\"cf-drawing-title-block__fields\\">\\n      <div class=\\"cf-drawing-title-block__field\\">\\n        <dt class=\\"cf-drawing-title-block__field-label\\">Project</dt>\\n        <dd class=\\"cf-drawing-title-block__field-value\\">Booking</dd>\\n      </div>\\n      <div class=\\"cf-drawing-title-block__field\\">\\n        <dt class=\\"cf-drawing-title-block__field-label\\">Status</dt>\\n        <dd class=\\"cf-drawing-title-block__field-value\\">In review</dd>\\n      </div>\\n      <div class=\\"cf-drawing-title-block__field\\">\\n        <dt class=\\"cf-drawing-title-block__field-label\\">Date</dt>\\n        <dd class=\\"cf-drawing-title-block__field-value\\">October 28, 2026</dd>\\n      </div>\\n      <div class=\\"cf-drawing-title-block__field\\">\\n        <dt class=\\"cf-drawing-title-block__field-label\\">Owner</dt>\\n        <dd class=\\"cf-drawing-title-block__field-value\\">Platform team</dd>\\n      </div>\\n      <div class=\\"cf-drawing-title-block__field\\">\\n        <dt class=\\"cf-drawing-title-block__field-label\\">Version</dt>\\n        <dd class=\\"cf-drawing-title-block__field-value\\">0.3.0</dd>\\n      </div>\\n      <div class=\\"cf-drawing-title-block__field\\">\\n        <dt class=\\"cf-drawing-title-block__field-label\\">Sheet</dt>\\n        <dd class=\\"cf-drawing-title-block__field-value\\">1 of 1</dd>\\n      </div>\\n    </dl>\\n  </div>\\n</div>",
+    "innerSettings": {
+      "drawing": {
+        "data": {
+          "nodes": [
+            {
+              "label": "Office network",
+              "border": "dashed",
+              "nodes": [
+                {
+                  "id": "staff",
+                  "label": "Booking staff",
+                  "shape": "stack",
+                  "icon": "users"
+                }
+              ]
+            },
+            {
+              "label": "Service network",
+              "detail": "Run by the platform team",
+              "border": "dashed",
+              "nodes": [
+                {
+                  "id": "gateway",
+                  "label": "VPN gateway",
+                  "icon": "shield"
+                },
+                {
+                  "label": "Project: booking",
+                  "color": 1,
+                  "nodes": [
+                    {
+                      "id": "app",
+                      "label": "Booking service",
+                      "icon": "server",
+                      "badge": "New"
+                    },
+                    {
+                      "id": "data",
+                      "label": "Bookings",
+                      "detail": "Database",
+                      "shape": "cylinder"
+                    },
+                    {
+                      "id": "copy",
+                      "label": "Data warehouse",
+                      "detail": "Reports",
+                      "shape": "cylinder"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "staff",
+              "to": "gateway",
+              "step": 1,
+              "arrows": "both"
+            },
+            {
+              "from": "gateway",
+              "to": "app",
+              "step": 2,
+              "arrows": "both"
+            },
+            {
+              "from": "app",
+              "to": "data",
+              "step": 3,
+              "arrows": "both"
+            },
+            {
+              "from": "app",
+              "to": "copy",
+              "step": 4,
+              "line": "dashed"
+            }
+          ]
+        }
+      }
+    }
   },
   "parameters": {
     "controls": {
@@ -6520,7 +6616,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...lo.parameters?.docs?.source}}}})))()}var po=e({Sample1:()=>ho,Sample2:()=>go,__namedExportsOrder:()=>_o,default:()=>mo}),mo,ho,go,_o;function es(){return(es=t((()=>{r(),mo={render:o,title:`Examples/Documents/Cover page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The first page of a report: whose it is, what it is, and the facts a reader files it by. It is a [`document-page`](?path=/docs/components-document-document-page--docs) with a [`stack`](?path=/docs/components-layout-primitives-stack--docs): the logo, an [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs), the [`page-title`](?path=/docs/components-text-styles-page-title--docs), a [`lead-paragraph`](?path=/docs/components-text-styles-lead-paragraph--docs), and under a [`divider`](?path=/docs/components-content-divider--docs) a [`key-value-list`](?path=/docs/components-content-key-value-list--docs) with the date, the version, the handling level and the author. The cover has no page number."}},confection:{guidance:``,components:{},events:[]}}},ho={name:`A report with four facts`,args:{innerHTML:`<div class="cf-document-page__canvas">
+}`,...uo.parameters?.docs?.source}}}})))()}var mo=e({Sample1:()=>go,Sample2:()=>_o,__namedExportsOrder:()=>es,default:()=>ho}),ho,go,_o,es;function ts(){return(ts=t((()=>{r(),ho={render:o,title:`Examples/Documents/Cover page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The first page of a report: whose it is, what it is, and the facts a reader files it by. It is a [`document-page`](?path=/docs/components-document-document-page--docs) with a [`stack`](?path=/docs/components-layout-primitives-stack--docs): the logo, an [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs), the [`page-title`](?path=/docs/components-text-styles-page-title--docs), a [`lead-paragraph`](?path=/docs/components-text-styles-lead-paragraph--docs), and under a [`divider`](?path=/docs/components-content-divider--docs) a [`key-value-list`](?path=/docs/components-content-key-value-list--docs) with the date, the version, the handling level and the author. The cover has no page number."}},confection:{guidance:``,components:{},events:[]}}},go={name:`A report with four facts`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section class="cf-document-page" aria-label="Cover page">
     <div class="cf-document-page__body">
       <div class="cf-stack cf-stack--loose">
@@ -6568,7 +6664,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},go={name:`A draft with two facts`,args:{innerHTML:`<div class="cf-document-page__canvas">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},_o={name:`A draft with two facts`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section class="cf-document-page" aria-label="Cover page">
     <div class="cf-document-page__body">
       <div class="cf-stack cf-stack--loose">
@@ -6614,7 +6710,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},_o=[`Sample1`,`Sample2`],ho.parameters={...ho.parameters,docs:{...ho.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},es=[`Sample1`,`Sample2`],go.parameters={...go.parameters,docs:{...go.parameters?.docs,source:{originalSource:`{
   "name": "A report with four facts",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section class=\\"cf-document-page\\" aria-label=\\"Cover page\\">\\n    <div class=\\"cf-document-page__body\\">\\n      <div class=\\"cf-stack cf-stack--loose\\">\\n        <svg\\n          width=\\"64\\"\\n          height=\\"64\\"\\n          viewBox=\\"0 0 48 48\\"\\n          role=\\"img\\"\\n          aria-label=\\"Logo\\"\\n        >\\n          <rect\\n            width=\\"48\\"\\n            height=\\"48\\"\\n            rx=\\"10\\"\\n            style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n          ></rect>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"11\\"\\n            style=\\"fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5\\"\\n          ></circle>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"3\\"\\n            style=\\"fill: var(--cf-color-text-on-brand)\\"\\n          ></circle>\\n        </svg>\\n        <header class=\\"cf-stack\\">\\n          <p class=\\"cf-eyebrow-label\\">Records office</p>\\n          <h1 class=\\"cf-page-title\\">Quarterly platform report</h1>\\n          <p class=\\"cf-lead-paragraph\\">\\n            Spend, security findings and recommendations for July 1 to September\\n            30, 2026, with a decision on a virtual machine commitment.\\n          </p>\\n        </header>\\n        <hr class=\\"cf-divider\\">\\n        <cf-key-value-list>\\n          <cf-key-value-list-row label=\\"Date\\">October 30, 2026</cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Version\\">1.0</cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Classification\\">Internal</cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Prepared by\\">Records office platform team</cf-key-value-list-row>\\n        </cf-key-value-list>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -6627,7 +6723,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...ho.parameters?.docs?.source}}},go.parameters={...go.parameters,docs:{...go.parameters?.docs,source:{originalSource:`{
+}`,...go.parameters?.docs?.source}}},_o.parameters={..._o.parameters,docs:{..._o.parameters?.docs,source:{originalSource:`{
   "name": "A draft with two facts",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section class=\\"cf-document-page\\" aria-label=\\"Cover page\\">\\n    <div class=\\"cf-document-page__body\\">\\n      <div class=\\"cf-stack cf-stack--loose\\">\\n        <svg\\n          width=\\"64\\"\\n          height=\\"64\\"\\n          viewBox=\\"0 0 48 48\\"\\n          role=\\"img\\"\\n          aria-label=\\"Logo\\"\\n        >\\n          <rect\\n            width=\\"48\\"\\n            height=\\"48\\"\\n            rx=\\"10\\"\\n            style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n          ></rect>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"11\\"\\n            style=\\"fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5\\"\\n          ></circle>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"3\\"\\n            style=\\"fill: var(--cf-color-text-on-brand)\\"\\n          ></circle>\\n        </svg>\\n        <header class=\\"cf-stack\\">\\n          <p class=\\"cf-eyebrow-label\\">Records office</p>\\n          <h1 class=\\"cf-page-title\\">Storefront migration plan</h1>\\n          <p class=\\"cf-lead-paragraph\\">\\n            How the storefront portal moves to the landing zone in 3 phases in\\n            2027.\\n          </p>\\n        </header>\\n        <hr class=\\"cf-divider\\">\\n        <cf-key-value-list>\\n          <cf-key-value-list-row label=\\"Date\\">November 12, 2026</cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Version\\">Draft 3</cf-key-value-list-row>\\n        </cf-key-value-list>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -6640,7 +6736,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...go.parameters?.docs?.source}}}})))()}var ts=e({Sample1:()=>rs,Sample2:()=>is,__namedExportsOrder:()=>as,default:()=>ns}),ns,rs,is,as;function os(){return(os=t((()=>{r(),ns={render:o,title:`Examples/Documents/Decision request`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"One decision that a named person makes by a date: the question, the facts, the options in a [`table`](?path=/docs/components-data-display-table--docs), and the recommendation. It is a [`card`](?path=/docs/components-cards-card--docs) with an [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs), a [`heading`](?path=/docs/components-content-heading--docs) and a [`key-value-list`](?path=/docs/components-content-key-value-list--docs)."}},confection:{guidance:``,components:{},events:[]}}},rs={name:`Full decision request`,args:{innerHTML:`<cf-card>
+}`,..._o.parameters?.docs?.source}}}})))()}var ns=e({Sample1:()=>is,Sample2:()=>as,__namedExportsOrder:()=>os,default:()=>rs}),rs,is,as,os;function ss(){return(ss=t((()=>{r(),rs={render:o,title:`Examples/Documents/Decision request`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"One decision that a named person makes by a date: the question, the facts, the options in a [`table`](?path=/docs/components-data-display-table--docs), and the recommendation. It is a [`card`](?path=/docs/components-cards-card--docs) with an [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs), a [`heading`](?path=/docs/components-content-heading--docs) and a [`key-value-list`](?path=/docs/components-content-key-value-list--docs)."}},confection:{guidance:``,components:{},events:[]}}},is={name:`Full decision request`,args:{innerHTML:`<cf-card>
   <section class="cf-stack" aria-labelledby="decision-question-full">
     <p class="cf-eyebrow-label">Decision needed</p>
     <h2 class="cf-heading cf-heading--headline-md" id="decision-question-full">
@@ -6717,7 +6813,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       prices.
     </p>
   </section>
-</cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},is={name:`Decision request with approval line`,args:{innerHTML:`<cf-card>
+</cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},as={name:`Decision request with approval line`,args:{innerHTML:`<cf-card>
   <section class="cf-stack" aria-labelledby="decision-question-approval">
     <p class="cf-eyebrow-label">Decision needed</p>
     <h2
@@ -6815,7 +6911,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},as=[`Sample1`,`Sample2`],rs.parameters={...rs.parameters,docs:{...rs.parameters?.docs,source:{originalSource:`{
+</cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},os=[`Sample1`,`Sample2`],is.parameters={...is.parameters,docs:{...is.parameters?.docs,source:{originalSource:`{
   "name": "Full decision request",
   "args": {
     "innerHTML": "<cf-card>\\n  <section class=\\"cf-stack\\" aria-labelledby=\\"decision-question-full\\">\\n    <p class=\\"cf-eyebrow-label\\">Decision needed</p>\\n    <h2 class=\\"cf-heading cf-heading--headline-md\\" id=\\"decision-question-full\\">\\n      Do you approve a 12-month virtual machine commitment of $18,500 per month?\\n    </h2>\\n    <cf-key-value-list>\\n      <cf-key-value-list-row label=\\"Decision needed by\\">November 20, 2026</cf-key-value-list-row>\\n      <cf-key-value-list-row label=\\"Decision maker\\">Chief Technology Officer</cf-key-value-list-row>\\n      <cf-key-value-list-row label=\\"Requested by\\">Records office platform team</cf-key-value-list-row>\\n    </cf-key-value-list>\\n    <p class=\\"cf-paragraph\\">\\n      The current discount price ends on November 30, 2026. The 41 workloads in\\n      scope cost $70,750 at on-demand prices in the third quarter.\\n    </p>\\n    <div class=\\"cf-table__wrapper\\">\\n      <table class=\\"cf-table cf-table--compact\\">\\n        <caption class=\\"cf-table__caption\\">\\n          Options for the virtual machine commitment\\n        </caption>\\n        <thead class=\\"cf-table__head\\">\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Option</th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">What happens</th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Cost</th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Risk</th>\\n          </tr>\\n        </thead>\\n        <tbody class=\\"cf-table__body\\">\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              Recommended: A. Commit for 12 months\\n            </th>\\n            <td class=\\"cf-table__cell\\">\\n              The office buys 12 months of capacity at $18,500 per month\\n            </td>\\n            <td class=\\"cf-table__cell\\">\\n              $222,000 over 12 months, saves about $61,000\\n            </td>\\n            <td class=\\"cf-table__cell\\">\\n              Low. The 41 workloads have run for more than 12 months\\n            </td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              B. Commit for 36 months\\n            </th>\\n            <td class=\\"cf-table__cell\\">\\n              The office buys 36 months at $15,000 per month\\n            </td>\\n            <td class=\\"cf-table__cell\\">\\n              $540,000 over 36 months, saves about $309,000\\n            </td>\\n            <td class=\\"cf-table__cell\\">Medium. 6 workloads move in 2027</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              C. Do nothing\\n            </th>\\n            <td class=\\"cf-table__cell\\">The office pays on-demand prices</td>\\n            <td class=\\"cf-table__cell\\">$0 committed</td>\\n            <td class=\\"cf-table__cell\\">\\n              Low. Costs stay about $61,000 higher per year\\n            </td>\\n          </tr>\\n        </tbody>\\n      </table>\\n    </div>\\n    <p class=\\"cf-paragraph\\">\\n      The platform team recommends option A, because it saves about $61,000 and\\n      carries the lowest risk.\\n    </p>\\n    <p class=\\"cf-paragraph\\">\\n      If no decision is made by November 20, 2026, the office pays on-demand\\n      prices.\\n    </p>\\n  </section>\\n</cf-card>"
@@ -6828,7 +6924,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...rs.parameters?.docs?.source}}},is.parameters={...is.parameters,docs:{...is.parameters?.docs,source:{originalSource:`{
+}`,...is.parameters?.docs?.source}}},as.parameters={...as.parameters,docs:{...as.parameters?.docs,source:{originalSource:`{
   "name": "Decision request with approval line",
   "args": {
     "innerHTML": "<cf-card>\\n  <section class=\\"cf-stack\\" aria-labelledby=\\"decision-question-approval\\">\\n    <p class=\\"cf-eyebrow-label\\">Decision needed</p>\\n    <h2\\n      class=\\"cf-heading cf-heading--headline-md\\"\\n      id=\\"decision-question-approval\\"\\n    >\\n      Do you approve a 12-month virtual machine commitment of $18,500 per month?\\n    </h2>\\n    <cf-key-value-list>\\n      <cf-key-value-list-row label=\\"Decision needed by\\">November 20, 2026</cf-key-value-list-row>\\n      <cf-key-value-list-row label=\\"Decision maker\\">Chief Technology Officer</cf-key-value-list-row>\\n      <cf-key-value-list-row label=\\"Requested by\\">Records office platform team</cf-key-value-list-row>\\n    </cf-key-value-list>\\n    <p class=\\"cf-paragraph\\">\\n      The current discount price ends on November 30, 2026. The 41 workloads in\\n      scope cost $70,750 at on-demand prices in the third quarter.\\n    </p>\\n    <div class=\\"cf-table__wrapper\\">\\n      <table class=\\"cf-table cf-table--compact\\">\\n        <caption class=\\"cf-table__caption\\">\\n          Options for the virtual machine commitment\\n        </caption>\\n        <thead class=\\"cf-table__head\\">\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Option</th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">What happens</th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Cost</th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Risk</th>\\n          </tr>\\n        </thead>\\n        <tbody class=\\"cf-table__body\\">\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              Recommended: A. Commit for 12 months\\n            </th>\\n            <td class=\\"cf-table__cell\\">\\n              The office buys 12 months of capacity at $18,500 per month\\n            </td>\\n            <td class=\\"cf-table__cell\\">\\n              $222,000 over 12 months, saves about $61,000\\n            </td>\\n            <td class=\\"cf-table__cell\\">\\n              Low. The 41 workloads have run for more than 12 months\\n            </td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              B. Commit for 36 months\\n            </th>\\n            <td class=\\"cf-table__cell\\">\\n              The office buys 36 months at $15,000 per month\\n            </td>\\n            <td class=\\"cf-table__cell\\">\\n              $540,000 over 36 months, saves about $309,000\\n            </td>\\n            <td class=\\"cf-table__cell\\">Medium. 6 workloads move in 2027</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              C. Do nothing\\n            </th>\\n            <td class=\\"cf-table__cell\\">The office pays on-demand prices</td>\\n            <td class=\\"cf-table__cell\\">$0 committed</td>\\n            <td class=\\"cf-table__cell\\">\\n              Low. Costs stay about $61,000 higher per year\\n            </td>\\n          </tr>\\n        </tbody>\\n      </table>\\n    </div>\\n    <p class=\\"cf-paragraph\\">\\n      The platform team recommends option A, because it saves about $61,000 and\\n      carries the lowest risk.\\n    </p>\\n    <p class=\\"cf-paragraph\\">\\n      If no decision is made by November 20, 2026, the office pays on-demand\\n      prices.\\n    </p>\\n    <div class=\\"cf-grid cf-grid--cols-4\\">\\n      <div class=\\"cf-stack cf-stack--tight\\">\\n        <hr class=\\"cf-divider cf-divider--strong\\" />\\n        <p class=\\"cf-caption-text\\">Decision (Approve / Decline)</p>\\n      </div>\\n      <div class=\\"cf-stack cf-stack--tight\\">\\n        <hr class=\\"cf-divider cf-divider--strong\\" />\\n        <p class=\\"cf-caption-text\\">Name</p>\\n      </div>\\n      <div class=\\"cf-stack cf-stack--tight\\">\\n        <hr class=\\"cf-divider cf-divider--strong\\" />\\n        <p class=\\"cf-caption-text\\">Title</p>\\n      </div>\\n      <div class=\\"cf-stack cf-stack--tight\\">\\n        <hr class=\\"cf-divider cf-divider--strong\\" />\\n        <p class=\\"cf-caption-text\\">Date</p>\\n      </div>\\n    </div>\\n  </section>\\n</cf-card>"
@@ -6841,7 +6937,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...is.parameters?.docs?.source}}}})))()}var ss=e({Sample1:()=>ls,Sample2:()=>us,__namedExportsOrder:()=>ds,default:()=>cs}),cs,ls,us,ds;function fs(){return(fs=t((()=>{r(),cs={render:o,title:`Examples/Documents/Document title block`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The title of a document with the office, a subtitle and the facts of the document. It is a [`stack`](?path=/docs/components-layout-primitives-stack--docs) with a brand [`divider`](?path=/docs/components-content-divider--docs) at its top, an [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs), a [`heading`](?path=/docs/components-content-heading--docs) and a [`key-value-list`](?path=/docs/components-content-key-value-list--docs)."}},confection:{guidance:``,components:{},events:[]}}},ls={name:`Title block with all facts`,args:{innerHTML:`<header class="cf-stack">
+}`,...as.parameters?.docs?.source}}}})))()}var cs=e({Sample1:()=>us,Sample2:()=>ds,__namedExportsOrder:()=>fs,default:()=>ls}),ls,us,ds,fs;function ps(){return(ps=t((()=>{r(),ls={render:o,title:`Examples/Documents/Document title block`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The title of a document with the office, a subtitle and the facts of the document. It is a [`stack`](?path=/docs/components-layout-primitives-stack--docs) with a brand [`divider`](?path=/docs/components-content-divider--docs) at its top, an [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs), a [`heading`](?path=/docs/components-content-heading--docs) and a [`key-value-list`](?path=/docs/components-content-key-value-list--docs)."}},confection:{guidance:``,components:{},events:[]}}},us={name:`Title block with all facts`,args:{innerHTML:`<header class="cf-stack">
   <hr class="cf-divider cf-divider--brand cf-divider--thick" />
   <p class="cf-eyebrow-label">Records office</p>
   <h1 class="cf-heading cf-heading--display-sm">
@@ -6856,10 +6952,10 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
     <cf-key-value-list-row label="Classification">Internal</cf-key-value-list-row>
     <cf-key-value-list-row label="Prepared by">Platform team</cf-key-value-list-row>
   </cf-key-value-list>
-</header>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},us={name:`Title block with the title only`,args:{innerHTML:`<header class="cf-stack">
+</header>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ds={name:`Title block with the title only`,args:{innerHTML:`<header class="cf-stack">
   <hr class="cf-divider cf-divider--brand cf-divider--thick" />
   <h1 class="cf-heading cf-heading--display-sm">Annual security report</h1>
-</header>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ds=[`Sample1`,`Sample2`],ls.parameters={...ls.parameters,docs:{...ls.parameters?.docs,source:{originalSource:`{
+</header>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},fs=[`Sample1`,`Sample2`],us.parameters={...us.parameters,docs:{...us.parameters?.docs,source:{originalSource:`{
   "name": "Title block with all facts",
   "args": {
     "innerHTML": "<header class=\\"cf-stack\\">\\n  <hr class=\\"cf-divider cf-divider--brand cf-divider--thick\\" />\\n  <p class=\\"cf-eyebrow-label\\">Records office</p>\\n  <h1 class=\\"cf-heading cf-heading--display-sm\\">\\n    Cloud landing zone assessment\\n  </h1>\\n  <p class=\\"cf-lead-paragraph\\">\\n    Network, logging, and identity settings for 19 department workloads.\\n  </p>\\n  <cf-key-value-list variant=\\"inline\\">\\n    <cf-key-value-list-row label=\\"Date\\">October 28, 2026</cf-key-value-list-row>\\n    <cf-key-value-list-row label=\\"Version\\">1.2</cf-key-value-list-row>\\n    <cf-key-value-list-row label=\\"Classification\\">Internal</cf-key-value-list-row>\\n    <cf-key-value-list-row label=\\"Prepared by\\">Platform team</cf-key-value-list-row>\\n  </cf-key-value-list>\\n</header>"
@@ -6872,7 +6968,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...ls.parameters?.docs?.source}}},us.parameters={...us.parameters,docs:{...us.parameters?.docs,source:{originalSource:`{
+}`,...us.parameters?.docs?.source}}},ds.parameters={...ds.parameters,docs:{...ds.parameters?.docs,source:{originalSource:`{
   "name": "Title block with the title only",
   "args": {
     "innerHTML": "<header class=\\"cf-stack\\">\\n  <hr class=\\"cf-divider cf-divider--brand cf-divider--thick\\" />\\n  <h1 class=\\"cf-heading cf-heading--display-sm\\">Annual security report</h1>\\n</header>"
@@ -6885,18 +6981,18 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...us.parameters?.docs?.source}}}})))()}var ps=e({Sample1:()=>hs,Sample2:()=>gs,__namedExportsOrder:()=>_s,default:()=>ms}),ms,hs,gs,_s;function ec(){return(ec=t((()=>{r(),ms={render:o,title:`Examples/Documents/Draft marker`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'A mark that says a document is not approved yet, with its version. It is a [`tag`](?path=/docs/components-status-tag--docs) with the word "Draft" and a line of [`caption-text`](?path=/docs/components-text-styles-caption-text--docs). Take it away when the document is approved.'}},confection:{guidance:``,components:{},events:[]}}},hs={name:`Beside the title of a document`,args:{innerHTML:`<div class="cf-stack">
+}`,...ds.parameters?.docs?.source}}}})))()}var ms=e({Sample1:()=>gs,Sample2:()=>_s,__namedExportsOrder:()=>ec,default:()=>hs}),hs,gs,_s,ec;function tc(){return(tc=t((()=>{r(),hs={render:o,title:`Examples/Documents/Draft marker`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'A mark that says a document is not approved yet, with its version. It is a [`tag`](?path=/docs/components-data-display-tag--docs) with the word "Draft" and a line of [`caption-text`](?path=/docs/components-text-styles-caption-text--docs). Take it away when the document is approved.'}},confection:{guidance:``,components:{},events:[]}}},gs={name:`Beside the title of a document`,args:{innerHTML:`<div class="cf-stack">
   <div class="cf-cluster">
     <cf-tag label="Draft" icon-name="edit"></cf-tag>
     <span class="cf-caption-text">Version 0.3, October 30, 2026</span>
   </div>
   <h2 class="cf-heading">Remote work policy</h2>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},gs={name:`Above a page under review`,args:{innerHTML:`<div class="cf-cluster">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},_s={name:`Above a page under review`,args:{innerHTML:`<div class="cf-cluster">
   <cf-tag label="Draft" icon-name="edit"></cf-tag>
   <span class="cf-caption-text">
     Not approved. Do not share outside the team.
   </span>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},_s=[`Sample1`,`Sample2`],hs.parameters={...hs.parameters,docs:{...hs.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ec=[`Sample1`,`Sample2`],gs.parameters={...gs.parameters,docs:{...gs.parameters?.docs,source:{originalSource:`{
   "name": "Beside the title of a document",
   "args": {
     "innerHTML": "<div class=\\"cf-stack\\">\\n  <div class=\\"cf-cluster\\">\\n    <cf-tag label=\\"Draft\\" icon-name=\\"edit\\"></cf-tag>\\n    <span class=\\"cf-caption-text\\">Version 0.3, October 30, 2026</span>\\n  </div>\\n  <h2 class=\\"cf-heading\\">Remote work policy</h2>\\n</div>"
@@ -6909,7 +7005,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...hs.parameters?.docs?.source}}},gs.parameters={...gs.parameters,docs:{...gs.parameters?.docs,source:{originalSource:`{
+}`,...gs.parameters?.docs?.source}}},_s.parameters={..._s.parameters,docs:{..._s.parameters?.docs,source:{originalSource:`{
   "name": "Above a page under review",
   "args": {
     "innerHTML": "<div class=\\"cf-cluster\\">\\n  <cf-tag label=\\"Draft\\" icon-name=\\"edit\\"></cf-tag>\\n  <span class=\\"cf-caption-text\\">\\n    Not approved. Do not share outside the team.\\n  </span>\\n</div>"
@@ -6922,7 +7018,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...gs.parameters?.docs?.source}}}})))()}var tc=e({Sample1:()=>rc,Sample2:()=>ic,__namedExportsOrder:()=>ac,default:()=>nc}),nc,rc,ic,ac;function oc(){return(oc=t((()=>{r(),nc={render:o,title:`Examples/Documents/Executive summary`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The page of a report that a reader with one minute reads: the conclusion, the figures, the main points, and the decision that is asked. It is a [`document-page`](?path=/docs/components-document-document-page--docs) with a [`heading`](?path=/docs/components-content-heading--docs), [`stat-block`](?path=/docs/components-data-display-stat-block--docs) figures and an [`unordered-list`](?path=/docs/components-content-unordered-list--docs)."}},confection:{guidance:``,components:{},events:[]}}},rc={name:`Summary with a decision request`,args:{innerHTML:`<div class="cf-document-page__canvas">
+}`,..._s.parameters?.docs?.source}}}})))()}var nc=e({Sample1:()=>ic,Sample2:()=>ac,__namedExportsOrder:()=>oc,default:()=>rc}),rc,ic,ac,oc;function sc(){return(sc=t((()=>{r(),rc={render:o,title:`Examples/Documents/Executive summary`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The page of a report that a reader with one minute reads: the conclusion, the figures, the main points, and the decision that is asked. It is a [`document-page`](?path=/docs/components-document-document-page--docs) with a [`heading`](?path=/docs/components-content-heading--docs), [`stat-block`](?path=/docs/components-data-display-stat-block--docs) figures and an [`unordered-list`](?path=/docs/components-content-unordered-list--docs)."}},confection:{guidance:``,components:{},events:[]}}},ic={name:`Summary with a decision request`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section class="cf-document-page" aria-label="Page 3 of 26">
     <div class="cf-document-page__header">
       <div class="cf-running-header-and-footer__header">
@@ -7046,7 +7142,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ic={name:`Summary with a warning`,args:{innerHTML:`<div class="cf-document-page__canvas">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ac={name:`Summary with a warning`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section class="cf-document-page" aria-label="Page 3 of 26">
     <div class="cf-document-page__header">
       <div class="cf-running-header-and-footer__header">
@@ -7176,7 +7272,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ac=[`Sample1`,`Sample2`],rc.parameters={...rc.parameters,docs:{...rc.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},oc=[`Sample1`,`Sample2`],ic.parameters={...ic.parameters,docs:{...ic.parameters?.docs,source:{originalSource:`{
   "name": "Summary with a decision request",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section class=\\"cf-document-page\\" aria-label=\\"Page 3 of 26\\">\\n    <div class=\\"cf-document-page__header\\">\\n      <div class=\\"cf-running-header-and-footer__header\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">\\n          Quarterly platform report\\n        </p>\\n        <p class=\\"cf-running-header-and-footer__end\\">Executive summary</p>\\n      </div>\\n    </div>\\n    <div class=\\"cf-document-page__body\\">\\n      <section class=\\"cf-stack\\" aria-labelledby=\\"exec-summary-decision\\">\\n        <h1\\n          class=\\"cf-heading cf-heading--headline-lg\\"\\n          id=\\"exec-summary-decision\\"\\n        >\\n          Executive summary\\n        </h1>\\n        <p class=\\"cf-lead-paragraph\\">\\n          Platform spend was $1,284,600 in the third quarter of 2026, which is\\n          8.0 percent more than the second quarter and $34,600 under the\\n          approved budget. The platform team asks the Chief Technology Officer\\n          to decide by November 20, 2026 whether to commit to 12 months of\\n          virtual machine capacity.\\n        </p>\\n        <section class=\\"cf-document-page__figures\\" aria-label=\\"Key figures\\">\\n          <p class=\\"cf-document-page__figures-period\\">\\n            Third quarter of 2026, compared with earlier periods\\n          </p>\\n          <ul class=\\"cf-document-page__figure-list\\" role=\\"list\\">\\n            <li class=\\"cf-document-page__figure\\">\\n              <div class=\\"cf-stat-block\\">\\n                <p class=\\"cf-stat-block__label\\">Total spend</p>\\n                <p class=\\"cf-stat-block__value\\">$1.28M</p>\\n                <p class=\\"cf-stat-block__footer\\">\\n                  <span class=\\"cf-stat-block__delta cf-stat-block__delta--increase\\"><span class=\\"cf-visually-hidden-text\\">Increase\\n                  of </span>8.0\\n                  percent</span><span class=\\"cf-stat-block__context\\">since Q2\\n                  2026</span>\\n                </p>\\n              </div>\\n            </li>\\n            <li class=\\"cf-document-page__figure\\">\\n              <div class=\\"cf-stat-block\\">\\n                <p class=\\"cf-stat-block__label\\">Under budget</p>\\n                <p class=\\"cf-stat-block__value\\">$34.6K</p>\\n                <p class=\\"cf-stat-block__footer\\">\\n                  <span class=\\"cf-stat-block__delta cf-stat-block__delta--none\\"><span class=\\"cf-visually-hidden-text\\"></span>Of\\n                  $1.32M</span><span class=\\"cf-stat-block__context\\">approved</span>\\n                </p>\\n              </div>\\n            </li>\\n            <li class=\\"cf-document-page__figure\\">\\n              <div class=\\"cf-stat-block\\">\\n                <p class=\\"cf-stat-block__label\\">Open findings</p>\\n                <p class=\\"cf-stat-block__value\\">154</p>\\n                <p class=\\"cf-stat-block__footer\\">\\n                  <span class=\\"cf-stat-block__delta cf-stat-block__delta--increase\\"><span class=\\"cf-visually-hidden-text\\">Increase\\n                  of </span>2</span><span class=\\"cf-stat-block__context\\">since\\n                  September</span>\\n                </p>\\n              </div>\\n            </li>\\n            <li class=\\"cf-document-page__figure\\">\\n              <div class=\\"cf-stat-block\\">\\n                <p class=\\"cf-stat-block__label\\">Critical findings</p>\\n                <p class=\\"cf-stat-block__value\\">3</p>\\n                <p class=\\"cf-stat-block__footer\\">\\n                  <span class=\\"cf-stat-block__delta cf-stat-block__delta--decrease cf-stat-block__delta--positive\\"><span class=\\"cf-visually-hidden-text\\">Decrease\\n                  of </span>2</span><span class=\\"cf-stat-block__context\\">since\\n                  September</span>\\n                </p>\\n              </div>\\n            </li>\\n          </ul>\\n        </section>\\n        <ul class=\\"cf-unordered-list\\">\\n          <li>\\n            The Water utility grew fastest, up 32.5 percent to $189,400, because\\n            2 billing systems moved to the platform (Section 3).\\n          </li>\\n          <li>\\n            Critical findings fell from 5 to 3, and 1 of the 3 is past its 7-day\\n            target (Section 4).\\n          </li>\\n          <li>\\n            Four actions close 2 Critical and 10 High findings by January 15,\\n            2027 (Section 5).\\n          </li>\\n        </ul>\\n        <cf-card>\\n          <section class=\\"cf-stack\\" aria-labelledby=\\"decision-question-short\\">\\n            <p class=\\"cf-eyebrow-label\\">Decision needed</p>\\n            <h2\\n              class=\\"cf-heading cf-heading--headline-md\\"\\n              id=\\"decision-question-short\\"\\n            >\\n              Do you approve a 12-month virtual machine commitment of $18,500\\n              per month?\\n            </h2>\\n            <cf-key-value-list>\\n              <cf-key-value-list-row label=\\"Decision needed by\\">November 20, 2026</cf-key-value-list-row>\\n              <cf-key-value-list-row label=\\"Decision maker\\">Chief Technology Officer</cf-key-value-list-row>\\n              <cf-key-value-list-row label=\\"Requested by\\">Records office platform team</cf-key-value-list-row>\\n            </cf-key-value-list>\\n            <p class=\\"cf-paragraph\\">\\n              The platform team recommends option A, because it saves about\\n              $61,000 and carries the lowest risk.\\n            </p>\\n          </section>\\n        </cf-card>\\n        <p class=\\"cf-caption-text\\">\\n          Prepared by the Records office platform team, October 30, 2026.\\n          Detail: Sections 1 to 6.\\n        </p>\\n      </section>\\n    </div>\\n    <div class=\\"cf-document-page__footer\\">\\n      <div class=\\"cf-running-header-and-footer__footer\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">Internal</p>\\n        <p class=\\"cf-running-header-and-footer__end\\">Page 3 of 26</p>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -7189,7 +7285,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...rc.parameters?.docs?.source}}},ic.parameters={...ic.parameters,docs:{...ic.parameters?.docs,source:{originalSource:`{
+}`,...ic.parameters?.docs?.source}}},ac.parameters={...ac.parameters,docs:{...ac.parameters?.docs,source:{originalSource:`{
   "name": "Summary with a warning",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section class=\\"cf-document-page\\" aria-label=\\"Page 3 of 26\\">\\n    <div class=\\"cf-document-page__header\\">\\n      <div class=\\"cf-running-header-and-footer__header\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">\\n          Quarterly platform report\\n        </p>\\n        <p class=\\"cf-running-header-and-footer__end\\">Executive summary</p>\\n      </div>\\n    </div>\\n    <div class=\\"cf-document-page__body\\">\\n      <section class=\\"cf-stack\\" aria-labelledby=\\"exec-summary-status\\">\\n        <h1 class=\\"cf-heading cf-heading--headline-lg\\" id=\\"exec-summary-status\\">\\n          Executive summary\\n        </h1>\\n        <p class=\\"cf-lead-paragraph\\">\\n          Platform spend was $1,284,600 in the third quarter of 2026, which is\\n          8.0 percent more than the second quarter and $34,600 under the\\n          approved budget. The platform team asks the Chief Technology Officer\\n          to decide by November 20, 2026 whether to commit to 12 months of\\n          virtual machine capacity.\\n        </p>\\n        <section class=\\"cf-document-page__figures\\" aria-label=\\"Key figures\\">\\n          <p class=\\"cf-document-page__figures-period\\">\\n            Third quarter of 2026, compared with earlier periods\\n          </p>\\n          <ul class=\\"cf-document-page__figure-list\\" role=\\"list\\">\\n            <li class=\\"cf-document-page__figure\\">\\n              <div class=\\"cf-stat-block\\">\\n                <p class=\\"cf-stat-block__label\\">Total spend</p>\\n                <p class=\\"cf-stat-block__value\\">$1.28M</p>\\n                <p class=\\"cf-stat-block__footer\\">\\n                  <span class=\\"cf-stat-block__delta cf-stat-block__delta--increase\\"><span class=\\"cf-visually-hidden-text\\">Increase\\n                  of </span>8.0\\n                  percent</span><span class=\\"cf-stat-block__context\\">since Q2\\n                  2026</span>\\n                </p>\\n              </div>\\n            </li>\\n            <li class=\\"cf-document-page__figure\\">\\n              <div class=\\"cf-stat-block\\">\\n                <p class=\\"cf-stat-block__label\\">Under budget</p>\\n                <p class=\\"cf-stat-block__value\\">$34.6K</p>\\n                <p class=\\"cf-stat-block__footer\\">\\n                  <span class=\\"cf-stat-block__delta cf-stat-block__delta--none\\"><span class=\\"cf-visually-hidden-text\\"></span>Of\\n                  $1.32M</span><span class=\\"cf-stat-block__context\\">approved</span>\\n                </p>\\n              </div>\\n            </li>\\n            <li class=\\"cf-document-page__figure\\">\\n              <div class=\\"cf-stat-block\\">\\n                <p class=\\"cf-stat-block__label\\">Open findings</p>\\n                <p class=\\"cf-stat-block__value\\">154</p>\\n                <p class=\\"cf-stat-block__footer\\">\\n                  <span class=\\"cf-stat-block__delta cf-stat-block__delta--increase\\"><span class=\\"cf-visually-hidden-text\\">Increase\\n                  of </span>2</span><span class=\\"cf-stat-block__context\\">since\\n                  September</span>\\n                </p>\\n              </div>\\n            </li>\\n            <li class=\\"cf-document-page__figure\\">\\n              <div class=\\"cf-stat-block\\">\\n                <p class=\\"cf-stat-block__label\\">Critical findings</p>\\n                <p class=\\"cf-stat-block__value\\">3</p>\\n                <p class=\\"cf-stat-block__footer\\">\\n                  <span class=\\"cf-stat-block__delta cf-stat-block__delta--decrease cf-stat-block__delta--positive\\"><span class=\\"cf-visually-hidden-text\\">Decrease\\n                  of </span>2</span><span class=\\"cf-stat-block__context\\">since\\n                  September</span>\\n                </p>\\n              </div>\\n            </li>\\n          </ul>\\n        </section>\\n        <ul class=\\"cf-unordered-list\\">\\n          <li>\\n            The Water utility grew fastest, up 32.5 percent to $189,400, because\\n            2 billing systems moved to the platform (Section 3).\\n          </li>\\n          <li>\\n            Critical findings fell from 5 to 3, and 1 of the 3 is past its 7-day\\n            target (Section 4).\\n          </li>\\n          <li>\\n            Four actions close 2 Critical and 10 High findings by January 15,\\n            2027 (Section 5).\\n          </li>\\n        </ul>\\n        <div class=\\"cf-callout cf-callout--warning\\" role=\\"note\\">\\n          <svg\\n            class=\\"cf-callout__icon\\"\\n            viewBox=\\"0 0 24 24\\"\\n            width=\\"24\\"\\n            height=\\"24\\"\\n            aria-hidden=\\"true\\"\\n          >\\n            <circle\\n              cx=\\"12\\"\\n              cy=\\"12\\"\\n              r=\\"9\\"\\n              fill=\\"none\\"\\n              stroke=\\"currentColor\\"\\n              stroke-width=\\"2\\"\\n            ></circle>\\n            <path d=\\"M12 7v6M12 16v1\\" stroke=\\"currentColor\\" stroke-width=\\"2\\"></path>\\n          </svg>\\n          <div class=\\"cf-callout__content\\">\\n            <p class=\\"cf-callout__title\\">\\n              The virtual machine discount ends on November 30, 2026\\n            </p>\\n            <div class=\\"cf-callout__body\\">\\n              <p>\\n                A decision by November 20, 2026 keeps the price. Section 6\\n                states the options.\\n              </p>\\n            </div>\\n          </div>\\n        </div>\\n        <p class=\\"cf-caption-text\\">\\n          Prepared by the Records office platform team, October 30, 2026.\\n          Detail: Sections 1 to 6.\\n        </p>\\n      </section>\\n    </div>\\n    <div class=\\"cf-document-page__footer\\">\\n      <div class=\\"cf-running-header-and-footer__footer\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">Internal</p>\\n        <p class=\\"cf-running-header-and-footer__end\\">Page 3 of 26</p>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -7202,7 +7298,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...ic.parameters?.docs?.source}}}})))()}var sc=e({Sample1:()=>lc,Sample2:()=>uc,__namedExportsOrder:()=>dc,default:()=>cc}),cc,lc,uc,dc;function fc(){return(fc=t((()=>{r(),cc={render:o,title:`Examples/Documents/Findings summary`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"Open findings by severity, with the total, the change and what is late. It is a [`stat-block`](?path=/docs/components-data-display-stat-block--docs), a [`table`](?path=/docs/components-data-display-table--docs) with a [`status`](?path=/docs/components-status-status--docs) in each row, and a [`callout`](?path=/docs/components-callouts-callout--docs) for the most urgent finding."}},confection:{guidance:``,components:{},events:[]}}},lc={name:`Severity table only`,args:{innerHTML:`<div class="cf-container">
+}`,...ac.parameters?.docs?.source}}}})))()}var cc=e({Sample1:()=>uc,Sample2:()=>dc,__namedExportsOrder:()=>fc,default:()=>lc}),lc,uc,dc,fc;function pc(){return(pc=t((()=>{r(),lc={render:o,title:`Examples/Documents/Findings summary`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"Open findings by severity, with the total, the change and what is late. It is a [`stat-block`](?path=/docs/components-data-display-stat-block--docs), a [`table`](?path=/docs/components-data-display-table--docs) with a [`tag`](?path=/docs/components-data-display-tag--docs) in each row, and a [`callout`](?path=/docs/components-callouts-callout--docs) for the most urgent finding."}},confection:{guidance:``,components:{},events:[]}}},uc={name:`Severity table only`,args:{innerHTML:`<div class="cf-container">
   <div class="cf-stack">
     <p class="cf-caption-text">
       Security findings export, 212 projects in 4 departments, October 1 to
@@ -7329,7 +7425,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},uc={name:`Severity table with top findings`,args:{innerHTML:`<div class="cf-container">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},dc={name:`Severity table with top findings`,args:{innerHTML:`<div class="cf-container">
   <div class="cf-stack">
     <p class="cf-caption-text">
       Security findings export, 212 projects in 4 departments, October 1 to
@@ -7545,7 +7641,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},dc=[`Sample1`,`Sample2`],lc.parameters={...lc.parameters,docs:{...lc.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},fc=[`Sample1`,`Sample2`],uc.parameters={...uc.parameters,docs:{...uc.parameters?.docs,source:{originalSource:`{
   "name": "Severity table only",
   "args": {
     "innerHTML": "<div class=\\"cf-container\\">\\n  <div class=\\"cf-stack\\">\\n    <p class=\\"cf-caption-text\\">\\n      Security findings export, 212 projects in 4 departments, October 1 to\\n      October 28, 2026. Export read 2026-10-28 06:00 UTC.\\n    </p>\\n    <div class=\\"cf-stat-block\\">\\n      <p class=\\"cf-stat-block__label\\">Open findings, October 28, 2026</p>\\n      <p class=\\"cf-stat-block__value\\">154</p>\\n      <p class=\\"cf-stat-block__footer\\">\\n        <span class=\\"cf-stat-block__delta cf-stat-block__delta--increase\\"><span class=\\"cf-visually-hidden-text\\">Increase\\n        of </span>2</span><span class=\\"cf-stat-block__context\\">since\\n        September</span>\\n      </p>\\n    </div>\\n    <div class=\\"cf-table__wrapper\\">\\n      <table class=\\"cf-table cf-table--compact\\">\\n        <caption class=\\"cf-table__caption\\">\\n          Open findings by severity, October 2026\\n        </caption>\\n        <thead class=\\"cf-table__head\\">\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Severity</th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell cf-numeric-cell\\">\\n              Findings\\n            </th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">\\n              Change since September\\n            </th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell cf-numeric-cell\\">\\n              Overdue\\n            </th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Fix target</th>\\n          </tr>\\n        </thead>\\n        <tbody class=\\"cf-table__body\\">\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              <cf-status form=\\"dot\\" tone=\\"error\\" label=\\"Critical\\"></cf-status>\\n            </th>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">3</td>\\n            <td class=\\"cf-table__cell\\">down 2</td>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">\\n              <strong>1</strong>\\n            </td>\\n            <td class=\\"cf-table__cell\\">7 days</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              <cf-status form=\\"dot\\" tone=\\"warning\\" label=\\"High\\"></cf-status>\\n            </th>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">14</td>\\n            <td class=\\"cf-table__cell\\">down 5</td>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">\\n              <strong>4</strong>\\n            </td>\\n            <td class=\\"cf-table__cell\\">30 days</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              <cf-status form=\\"dot\\" tone=\\"info\\" label=\\"Medium\\"></cf-status>\\n            </th>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">41</td>\\n            <td class=\\"cf-table__cell\\">up 3</td>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">\\n              <strong>6</strong>\\n            </td>\\n            <td class=\\"cf-table__cell\\">90 days</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              <cf-status form=\\"dot\\" tone=\\"neutral\\" label=\\"Low\\"></cf-status>\\n            </th>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">96</td>\\n            <td class=\\"cf-table__cell\\">up 6</td>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">0</td>\\n            <td class=\\"cf-table__cell\\">180 days</td>\\n          </tr>\\n        </tbody>\\n        <tfoot class=\\"cf-table__foot\\">\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              Total\\n            </th>\\n            <td class=\\"cf-table__cell cf-numeric-cell cf-numeric-cell--total\\">\\n              154\\n            </td>\\n            <td class=\\"cf-table__cell\\">up 2</td>\\n            <td class=\\"cf-table__cell cf-numeric-cell cf-numeric-cell--total\\">\\n              11\\n            </td>\\n            <td class=\\"cf-table__cell\\"></td>\\n          </tr>\\n        </tfoot>\\n      </table>\\n    </div>\\n    <div class=\\"cf-callout cf-callout--error\\" role=\\"note\\">\\n      <svg\\n        class=\\"cf-callout__icon\\"\\n        viewBox=\\"0 0 24 24\\"\\n        width=\\"24\\"\\n        height=\\"24\\"\\n        aria-hidden=\\"true\\"\\n      >\\n        <circle\\n          cx=\\"12\\"\\n          cy=\\"12\\"\\n          r=\\"9\\"\\n          fill=\\"none\\"\\n          stroke=\\"currentColor\\"\\n          stroke-width=\\"2\\"\\n        ></circle>\\n        <path d=\\"M12 7v6M12 16v1\\" stroke=\\"currentColor\\" stroke-width=\\"2\\"></path>\\n      </svg>\\n      <div class=\\"cf-callout__content\\">\\n        <p class=\\"cf-callout__title\\">\\n          1 Critical finding is past its 7-day fix target\\n        </p>\\n        <div class=\\"cf-callout__body\\">\\n          <p>\\n            The public storage bucket in parks-portal-prod has been open for 21\\n            days. The Parks department project owner group fixes it.\\n          </p>\\n        </div>\\n      </div>\\n    </div>\\n  </div>\\n</div>"
@@ -7558,7 +7654,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...lc.parameters?.docs?.source}}},uc.parameters={...uc.parameters,docs:{...uc.parameters?.docs,source:{originalSource:`{
+}`,...uc.parameters?.docs?.source}}},dc.parameters={...dc.parameters,docs:{...dc.parameters?.docs,source:{originalSource:`{
   "name": "Severity table with top findings",
   "args": {
     "innerHTML": "<div class=\\"cf-container\\">\\n  <div class=\\"cf-stack\\">\\n    <p class=\\"cf-caption-text\\">\\n      Security findings export, 212 projects in 4 departments, October 1 to\\n      October 28, 2026. Export read 2026-10-28 06:00 UTC.\\n    </p>\\n    <div class=\\"cf-stat-block\\">\\n      <p class=\\"cf-stat-block__label\\">Open findings, October 28, 2026</p>\\n      <p class=\\"cf-stat-block__value\\">154</p>\\n      <p class=\\"cf-stat-block__footer\\">\\n        <span class=\\"cf-stat-block__delta cf-stat-block__delta--increase\\"><span class=\\"cf-visually-hidden-text\\">Increase\\n        of </span>2</span><span class=\\"cf-stat-block__context\\">since\\n        September</span>\\n      </p>\\n    </div>\\n    <div class=\\"cf-table__wrapper\\">\\n      <table class=\\"cf-table cf-table--compact\\">\\n        <caption class=\\"cf-table__caption\\">\\n          Open findings by severity, October 2026\\n        </caption>\\n        <thead class=\\"cf-table__head\\">\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Severity</th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell cf-numeric-cell\\">\\n              Findings\\n            </th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">\\n              Change since September\\n            </th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell cf-numeric-cell\\">\\n              Overdue\\n            </th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Fix target</th>\\n          </tr>\\n        </thead>\\n        <tbody class=\\"cf-table__body\\">\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              <cf-status form=\\"dot\\" tone=\\"error\\" label=\\"Critical\\"></cf-status>\\n            </th>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">3</td>\\n            <td class=\\"cf-table__cell\\">down 2</td>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">\\n              <strong>1</strong>\\n            </td>\\n            <td class=\\"cf-table__cell\\">7 days</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              <cf-status form=\\"dot\\" tone=\\"warning\\" label=\\"High\\"></cf-status>\\n            </th>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">14</td>\\n            <td class=\\"cf-table__cell\\">down 5</td>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">\\n              <strong>4</strong>\\n            </td>\\n            <td class=\\"cf-table__cell\\">30 days</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              <cf-status form=\\"dot\\" tone=\\"info\\" label=\\"Medium\\"></cf-status>\\n            </th>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">41</td>\\n            <td class=\\"cf-table__cell\\">up 3</td>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">\\n              <strong>6</strong>\\n            </td>\\n            <td class=\\"cf-table__cell\\">90 days</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              <cf-status form=\\"dot\\" tone=\\"neutral\\" label=\\"Low\\"></cf-status>\\n            </th>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">96</td>\\n            <td class=\\"cf-table__cell\\">up 6</td>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">0</td>\\n            <td class=\\"cf-table__cell\\">180 days</td>\\n          </tr>\\n        </tbody>\\n        <tfoot class=\\"cf-table__foot\\">\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              Total\\n            </th>\\n            <td class=\\"cf-table__cell cf-numeric-cell cf-numeric-cell--total\\">\\n              154\\n            </td>\\n            <td class=\\"cf-table__cell\\">up 2</td>\\n            <td class=\\"cf-table__cell cf-numeric-cell cf-numeric-cell--total\\">\\n              11\\n            </td>\\n            <td class=\\"cf-table__cell\\"></td>\\n          </tr>\\n        </tfoot>\\n      </table>\\n    </div>\\n    <div class=\\"cf-table__wrapper\\">\\n      <table class=\\"cf-table cf-table--compact\\">\\n        <caption class=\\"cf-table__caption\\">\\n          Highest findings, October 2026\\n        </caption>\\n        <thead class=\\"cf-table__head\\">\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">ID</th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Finding</th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Severity</th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell cf-numeric-cell\\">\\n              Age\\n            </th>\\n          </tr>\\n        </thead>\\n        <tbody class=\\"cf-table__body\\">\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              SEC-2026-1042\\n            </th>\\n            <td class=\\"cf-table__cell\\">\\n              Storage bucket allows public\\n              access<br><span class=\\"cf-caption-text\\">parks-portal-prod, Parks\\n              department application team</span>\\n            </td>\\n            <td class=\\"cf-table__cell\\">\\n              <cf-status form=\\"dot\\" tone=\\"error\\" label=\\"Critical\\"></cf-status>\\n            </td>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">21 days</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              SEC-2026-1088\\n            </th>\\n            <td class=\\"cf-table__cell\\">\\n              Firewall rule allows remote desktop from any\\n              address<br><span class=\\"cf-caption-text\\">water-billing-prod, Water\\n              utility application team</span>\\n            </td>\\n            <td class=\\"cf-table__cell\\">\\n              <cf-status form=\\"dot\\" tone=\\"error\\" label=\\"Critical\\"></cf-status>\\n            </td>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">5 days</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              SEC-2026-1091\\n            </th>\\n            <td class=\\"cf-table__cell\\">\\n              Database instance has a public IP\\n              address<br><span class=\\"cf-caption-text\\">library-catalog-prod,\\n              Library district application team</span>\\n            </td>\\n            <td class=\\"cf-table__cell\\">\\n              <cf-status form=\\"dot\\" tone=\\"error\\" label=\\"Critical\\"></cf-status>\\n            </td>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">2 days</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              SEC-2026-0931\\n            </th>\\n            <td class=\\"cf-table__cell\\">\\n              Service account key older than 90\\n              days<br><span class=\\"cf-caption-text\\">transit-trip-planner-prod,\\n              Transit agency application team</span>\\n            </td>\\n            <td class=\\"cf-table__cell\\">\\n              <cf-status form=\\"dot\\" tone=\\"warning\\" label=\\"High\\"></cf-status>\\n            </td>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">64 days</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              SEC-2026-0987\\n            </th>\\n            <td class=\\"cf-table__cell\\">\\n              Data access audit logs are\\n              off<br><span class=\\"cf-caption-text\\">water-meters-prod, Water\\n              utility application team</span>\\n            </td>\\n            <td class=\\"cf-table__cell\\">\\n              <cf-status form=\\"dot\\" tone=\\"warning\\" label=\\"High\\"></cf-status>\\n            </td>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">41 days</td>\\n          </tr>\\n        </tbody>\\n      </table>\\n    </div>\\n    <div class=\\"cf-callout cf-callout--error\\" role=\\"note\\">\\n      <svg\\n        class=\\"cf-callout__icon\\"\\n        viewBox=\\"0 0 24 24\\"\\n        width=\\"24\\"\\n        height=\\"24\\"\\n        aria-hidden=\\"true\\"\\n      >\\n        <circle\\n          cx=\\"12\\"\\n          cy=\\"12\\"\\n          r=\\"9\\"\\n          fill=\\"none\\"\\n          stroke=\\"currentColor\\"\\n          stroke-width=\\"2\\"\\n        ></circle>\\n        <path d=\\"M12 7v6M12 16v1\\" stroke=\\"currentColor\\" stroke-width=\\"2\\"></path>\\n      </svg>\\n      <div class=\\"cf-callout__content\\">\\n        <p class=\\"cf-callout__title\\">\\n          1 Critical finding is past its 7-day fix target\\n        </p>\\n        <div class=\\"cf-callout__body\\">\\n          <p>\\n            The public storage bucket in parks-portal-prod has been open for 21\\n            days. The Parks department project owner group fixes it.\\n          </p>\\n        </div>\\n      </div>\\n    </div>\\n  </div>\\n</div>"
@@ -7571,19 +7667,19 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...uc.parameters?.docs?.source}}}})))()}var pc=e({Sample1:()=>hc,Sample2:()=>gc,Sample3:()=>_c,__namedExportsOrder:()=>el,default:()=>mc}),mc,hc,gc,_c,el;function tl(){return(tl=t((()=>{r(),mc={render:o,title:`Examples/Documents/Handling level`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The handling level of a page, a report or an export, in words and with a lock. It is a [`tag`](?path=/docs/components-status-tag--docs) with the icon `lock`; the setting `solid` makes the stricter level stand out. The handling instruction is a line of text beside it."}},confection:{guidance:``,components:{},events:[]}}},hc={name:`Confidential`,args:{innerHTML:`<cf-tag icon-name="lock" label="Confidential"></cf-tag>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},gc={name:`Restricted, with the handling instruction`,args:{innerHTML:`<p class="cf-cluster cf-cluster--tight">
+}`,...dc.parameters?.docs?.source}}}})))()}var mc=e({Sample1:()=>gc,Sample2:()=>_c,Sample3:()=>el,__namedExportsOrder:()=>tl,default:()=>hc}),hc,gc,_c,el,tl;function nl(){return(nl=t((()=>{r(),hc={render:o,title:`Examples/Documents/Handling level`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The handling level of a page, a report or an export, in words and with a lock. It is a [`tag`](?path=/docs/components-data-display-tag--docs) with the icon `lock`; the setting `solid` makes the stricter level stand out. The handling instruction is a line of text beside it."}},confection:{guidance:``,components:{},events:[]}}},gc={name:`Confidential`,args:{innerHTML:`<cf-tag icon-name="lock" label="Confidential"></cf-tag>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},_c={name:`Restricted, with the handling instruction`,args:{innerHTML:`<p class="cf-cluster cf-cluster--tight">
   <cf-tag icon-name="lock" solid label="Restricted"></cf-tag>
   <span class="cf-caption-text">
     Do not forward. For the finance committee only.
   </span>
-</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},_c={name:`Above a report`,args:{innerHTML:`<div class="cf-stack">
+</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},el={name:`Above a report`,args:{innerHTML:`<div class="cf-stack">
   <cf-tag icon-name="lock" label="Confidential"></cf-tag>
   <h2 class="cf-section-heading">Quarterly access review</h2>
   <p>
     14 accounts kept access they no longer need. The owners of the systems
     removed 11 of them in October.
   </p>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},el=[`Sample1`,`Sample2`,`Sample3`],hc.parameters={...hc.parameters,docs:{...hc.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},tl=[`Sample1`,`Sample2`,`Sample3`],gc.parameters={...gc.parameters,docs:{...gc.parameters?.docs,source:{originalSource:`{
   "name": "Confidential",
   "args": {
     "innerHTML": "<cf-tag icon-name=\\"lock\\" label=\\"Confidential\\"></cf-tag>"
@@ -7596,7 +7692,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...hc.parameters?.docs?.source}}},gc.parameters={...gc.parameters,docs:{...gc.parameters?.docs,source:{originalSource:`{
+}`,...gc.parameters?.docs?.source}}},_c.parameters={..._c.parameters,docs:{..._c.parameters?.docs,source:{originalSource:`{
   "name": "Restricted, with the handling instruction",
   "args": {
     "innerHTML": "<p class=\\"cf-cluster cf-cluster--tight\\">\\n  <cf-tag icon-name=\\"lock\\" solid label=\\"Restricted\\"></cf-tag>\\n  <span class=\\"cf-caption-text\\">\\n    Do not forward. For the finance committee only.\\n  </span>\\n</p>"
@@ -7609,7 +7705,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...gc.parameters?.docs?.source}}},_c.parameters={..._c.parameters,docs:{..._c.parameters?.docs,source:{originalSource:`{
+}`,..._c.parameters?.docs?.source}}},el.parameters={...el.parameters,docs:{...el.parameters?.docs,source:{originalSource:`{
   "name": "Above a report",
   "args": {
     "innerHTML": "<div class=\\"cf-stack\\">\\n  <cf-tag icon-name=\\"lock\\" label=\\"Confidential\\"></cf-tag>\\n  <h2 class=\\"cf-section-heading\\">Quarterly access review</h2>\\n  <p>\\n    14 accounts kept access they no longer need. The owners of the systems\\n    removed 11 of them in October.\\n  </p>\\n</div>"
@@ -7622,7 +7718,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,..._c.parameters?.docs?.source}}}})))()}var nl=e({Sample1:()=>il,Sample2:()=>al,__namedExportsOrder:()=>ol,default:()=>rl}),rl,il,al,ol;function sl(){return(sl=t((()=>{r(),rl={render:o,title:`Examples/Documents/Letter document`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A letter with the sender, the address for a window envelope, a subject line and a signature. It is a [`document-page`](?path=/docs/components-document-document-page--docs) with a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs) for the logo and the sender, an `address` in [`caption-text`](?path=/docs/components-text-styles-caption-text--docs) for the sender and in [`body-text`](?path=/docs/components-text-styles-body-text--docs) for the recipient, [`paragraph`](?path=/docs/components-content-paragraph--docs) text and the [`signature-block`](?path=/docs/components-document-signature-block--docs)."}},confection:{guidance:``,components:{},events:[]}}},il={name:`Letter for a window envelope`,args:{innerHTML:`<div class="cf-document-page__canvas">
+}`,...el.parameters?.docs?.source}}}})))()}var rl=e({Sample1:()=>al,Sample2:()=>ol,__namedExportsOrder:()=>sl,default:()=>il}),il,al,ol,sl;function cl(){return(cl=t((()=>{r(),il={render:o,title:`Examples/Documents/Letter document`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A letter with the sender, the address for a window envelope, a subject line and a signature. It is a [`document-page`](?path=/docs/components-document-document-page--docs) with a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs) for the logo and the sender, an `address` in [`caption-text`](?path=/docs/components-text-styles-caption-text--docs) for the sender and in [`body-text`](?path=/docs/components-text-styles-body-text--docs) for the recipient, [`paragraph`](?path=/docs/components-content-paragraph--docs) text and the [`signature-block`](?path=/docs/components-document-signature-block--docs)."}},confection:{guidance:``,components:{},events:[]}}},al={name:`Letter for a window envelope`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section class="cf-document-page" aria-label="Letter, page 1 of 2">
     <div class="cf-document-page__body">
       <header class="cf-cluster cf-cluster--between">
@@ -7727,7 +7823,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},al={name:`Letter with a digital signature`,args:{innerHTML:`<div class="cf-document-page__canvas">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ol={name:`Letter with a digital signature`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section class="cf-document-page" aria-label="Letter, page 1 of 2">
     <div class="cf-document-page__body">
       <header class="cf-cluster cf-cluster--between">
@@ -7833,7 +7929,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ol=[`Sample1`,`Sample2`],il.parameters={...il.parameters,docs:{...il.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},sl=[`Sample1`,`Sample2`],al.parameters={...al.parameters,docs:{...al.parameters?.docs,source:{originalSource:`{
   "name": "Letter for a window envelope",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section class=\\"cf-document-page\\" aria-label=\\"Letter, page 1 of 2\\">\\n    <div class=\\"cf-document-page__body\\">\\n      <header class=\\"cf-cluster cf-cluster--between\\">\\n        <svg\\n          width=\\"48\\"\\n          height=\\"48\\"\\n          viewBox=\\"0 0 48 48\\"\\n          role=\\"img\\"\\n          aria-label=\\"Logo\\"\\n        >\\n          <rect\\n            width=\\"48\\"\\n            height=\\"48\\"\\n            rx=\\"10\\"\\n            style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n          ></rect>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"11\\"\\n            style=\\"fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5\\"\\n          ></circle>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"3\\"\\n            style=\\"fill: var(--cf-color-text-on-brand)\\"\\n          ></circle>\\n        </svg>\\n        <address class=\\"cf-caption-text\\">\\n          <strong>Records office</strong><br /> 100 Example Avenue<br />\\n          Exampleville, CO 80000<br /> records.example\\n        </address>\\n      </header>\\n      <p class=\\"cf-paragraph\\">November 2, 2026</p>\\n      <address class=\\"cf-body-text\\" style=\\"min-block-size: 6em\\">\\n        Ms. Priya Raman, Director<br /> Parks department<br /> 200 Sample\\n        Street<br /> Exampleville, CO 80001\\n      </address>\\n      <p class=\\"cf-paragraph\\">\\n        <strong>\\n          Re: Migration date for parks-portal-prod, November 14, 2026\\n        </strong>\\n      </p>\\n      <p class=\\"cf-paragraph\\">Dear Ms. Raman:</p>\\n      <div class=\\"cf-stack\\">\\n        <p class=\\"cf-paragraph\\">\\n          The Records office will move the parks portal, the project\\n          parks-portal-prod, to the new organization on Saturday, November 14,\\n          2026. The move starts at 6:00 a.m. UTC and ends by 2:00 p.m. UTC.\\n        </p>\\n        <p class=\\"cf-paragraph\\">\\n          The portal stays available for residents except for a 45-minute window\\n          between 9:00 a.m. and 10:00 a.m. UTC, when the production database\\n          moves. During that window the portal shows a maintenance page, and\\n          permit requests that are in progress resume afterward.\\n        </p>\\n        <p class=\\"cf-paragraph\\">\\n          The platform team has rehearsed the move in the test environment 3\\n          times. The last rehearsal finished in 38 minutes and the Parks\\n          department application team confirmed the results.\\n        </p>\\n      </div>\\n    </div>\\n  </section>\\n</div>\\n<div class=\\"cf-document-page__canvas\\">\\n  <section class=\\"cf-document-page\\" aria-label=\\"Letter, page 2 of 2\\">\\n    <div class=\\"cf-document-page__header\\">\\n      <div class=\\"cf-running-header-and-footer__header\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">\\n          Ms. Priya Raman | November 2, 2026\\n        </p>\\n        <p class=\\"cf-running-header-and-footer__end\\">Page 2</p>\\n      </div>\\n    </div>\\n    <div class=\\"cf-document-page__body\\">\\n      <div class=\\"cf-stack\\">\\n        <p class=\\"cf-paragraph\\">\\n          Before November 14, 2026, the department needs to complete 2 tasks.\\n          Name 1 person on the application team who is on call during the move,\\n          and tell us by November 9, 2026. Approve the maintenance page text\\n          that is attached to this letter, by November 11, 2026.\\n        </p>\\n        <p class=\\"cf-paragraph\\">\\n          If either date cannot be met, the platform team will move the portal\\n          on November 21, 2026 instead. Send your answer to the Records office\\n          mailbox, or call 303-555-0142 on weekdays from 8:00 a.m. to 5:00 p.m.\\n          UTC.\\n        </p>\\n      </div>\\n      <cf-signature-block closing=\\"Sincerely,\\">\\n        <cf-signature-block-signer\\n          name=\\"Maria Torres\\"\\n          job-title=\\"Chief Technology Officer\\"\\n          organization=\\"Records office\\"\\n        ></cf-signature-block-signer>\\n      </cf-signature-block>\\n      <div class=\\"cf-caption-text\\">\\n        <p>Enclosure: Maintenance page text</p>\\n        <p>cc: Chief Information Security Officer</p>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -7846,7 +7942,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...il.parameters?.docs?.source}}},al.parameters={...al.parameters,docs:{...al.parameters?.docs,source:{originalSource:`{
+}`,...al.parameters?.docs?.source}}},ol.parameters={...ol.parameters,docs:{...ol.parameters?.docs,source:{originalSource:`{
   "name": "Letter with a digital signature",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section class=\\"cf-document-page\\" aria-label=\\"Letter, page 1 of 2\\">\\n    <div class=\\"cf-document-page__body\\">\\n      <header class=\\"cf-cluster cf-cluster--between\\">\\n        <svg\\n          width=\\"48\\"\\n          height=\\"48\\"\\n          viewBox=\\"0 0 48 48\\"\\n          role=\\"img\\"\\n          aria-label=\\"Logo\\"\\n        >\\n          <rect\\n            width=\\"48\\"\\n            height=\\"48\\"\\n            rx=\\"10\\"\\n            style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n          ></rect>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"11\\"\\n            style=\\"fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5\\"\\n          ></circle>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"3\\"\\n            style=\\"fill: var(--cf-color-text-on-brand)\\"\\n          ></circle>\\n        </svg>\\n        <address class=\\"cf-caption-text\\">\\n          <strong>Records office</strong><br /> 100 Example Avenue<br />\\n          Exampleville, CO 80000<br /> records.example\\n        </address>\\n      </header>\\n      <p class=\\"cf-paragraph\\">November 2, 2026</p>\\n      <address class=\\"cf-body-text\\" style=\\"min-block-size: 6em\\">\\n        Ms. Priya Raman, Director<br /> Parks department<br /> 200 Sample\\n        Street<br /> Exampleville, CO 80001\\n      </address>\\n      <p class=\\"cf-paragraph\\">\\n        <strong>\\n          Re: Migration date for parks-portal-prod, November 14, 2026\\n        </strong>\\n      </p>\\n      <p class=\\"cf-paragraph\\">Dear Ms. Raman:</p>\\n      <div class=\\"cf-stack\\">\\n        <p class=\\"cf-paragraph\\">\\n          The Records office will move the parks portal, the project\\n          parks-portal-prod, to the new organization on Saturday, November 14,\\n          2026. The move starts at 6:00 a.m. UTC and ends by 2:00 p.m. UTC.\\n        </p>\\n        <p class=\\"cf-paragraph\\">\\n          The portal stays available for residents except for a 45-minute window\\n          between 9:00 a.m. and 10:00 a.m. UTC, when the production database\\n          moves. During that window the portal shows a maintenance page, and\\n          permit requests that are in progress resume afterward.\\n        </p>\\n        <p class=\\"cf-paragraph\\">\\n          The platform team has rehearsed the move in the test environment 3\\n          times. The last rehearsal finished in 38 minutes and the Parks\\n          department application team confirmed the results.\\n        </p>\\n      </div>\\n    </div>\\n  </section>\\n</div>\\n<div class=\\"cf-document-page__canvas\\">\\n  <section class=\\"cf-document-page\\" aria-label=\\"Letter, page 2 of 2\\">\\n    <div class=\\"cf-document-page__header\\">\\n      <div class=\\"cf-running-header-and-footer__header\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">\\n          Ms. Priya Raman | November 2, 2026\\n        </p>\\n        <p class=\\"cf-running-header-and-footer__end\\">Page 2</p>\\n      </div>\\n    </div>\\n    <div class=\\"cf-document-page__body\\">\\n      <div class=\\"cf-stack\\">\\n        <p class=\\"cf-paragraph\\">\\n          Before November 14, 2026, the department needs to complete 2 tasks.\\n          Name 1 person on the application team who is on call during the move,\\n          and tell us by November 9, 2026. Approve the maintenance page text\\n          that is attached to this letter, by November 11, 2026.\\n        </p>\\n        <p class=\\"cf-paragraph\\">\\n          If either date cannot be met, the platform team will move the portal\\n          on November 21, 2026 instead. Send your answer to the Records office\\n          mailbox, or call 303-555-0142 on weekdays from 8:00 a.m. to 5:00 p.m.\\n          UTC.\\n        </p>\\n      </div>\\n      <cf-signature-block signing=\\"typed\\" closing=\\"Sincerely,\\">\\n        <cf-signature-block-signer\\n          name=\\"Maria Torres\\"\\n          job-title=\\"Chief Technology Officer\\"\\n          organization=\\"Records office\\"\\n          date=\\"2026-11-02\\"\\n        ></cf-signature-block-signer>\\n      </cf-signature-block>\\n      <div class=\\"cf-caption-text\\">\\n        <p>Enclosure: Maintenance page text</p>\\n        <p>cc: Chief Information Security Officer</p>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -7859,7 +7955,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...al.parameters?.docs?.source}}}})))()}var cl=e({Sample1:()=>ul,Sample2:()=>dl,__namedExportsOrder:()=>fl,default:()=>ll}),ll,ul,dl,fl;function pl(){return(pl=t((()=>{r(),ll={render:o,title:`Examples/Documents/Letterhead`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The top of the first page of a letter: the logo of the sender on the left, the name and address on the right, and a line under them. It is a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs) with an `address` in [`caption-text`](?path=/docs/components-text-styles-caption-text--docs), and a [`divider`](?path=/docs/components-content-divider--docs). Put your own logo in place of the drawing."}},confection:{guidance:``,components:{},events:[]}}},ul={name:`Letterhead`,args:{innerHTML:`<header class="cf-stack">
+}`,...ol.parameters?.docs?.source}}}})))()}var ll=e({Sample1:()=>dl,Sample2:()=>fl,__namedExportsOrder:()=>pl,default:()=>ul}),ul,dl,fl,pl;function ml(){return(ml=t((()=>{r(),ul={render:o,title:`Examples/Documents/Letterhead`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The top of the first page of a letter: the logo of the sender on the left, the name and address on the right, and a line under them. It is a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs) with an `address` in [`caption-text`](?path=/docs/components-text-styles-caption-text--docs), and a [`divider`](?path=/docs/components-content-divider--docs). Put your own logo in place of the drawing."}},confection:{guidance:``,components:{},events:[]}}},dl={name:`Letterhead`,args:{innerHTML:`<header class="cf-stack">
   <div class="cf-cluster cf-cluster--between">
     <svg
       width="48"
@@ -7888,7 +7984,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
     </address>
   </div>
   <hr class="cf-divider" />
-</header>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},dl={name:`On the first page of a letter`,args:{innerHTML:`<div class="cf-document-page__canvas">
+</header>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},fl={name:`On the first page of a letter`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section class="cf-document-page" aria-label="Letter">
     <div class="cf-document-page__body">
       <header class="cf-stack">
@@ -7942,7 +8038,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </p>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},fl=[`Sample1`,`Sample2`],ul.parameters={...ul.parameters,docs:{...ul.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},pl=[`Sample1`,`Sample2`],dl.parameters={...dl.parameters,docs:{...dl.parameters?.docs,source:{originalSource:`{
   "name": "Letterhead",
   "args": {
     "innerHTML": "<header class=\\"cf-stack\\">\\n  <div class=\\"cf-cluster cf-cluster--between\\">\\n    <svg\\n      width=\\"48\\"\\n      height=\\"48\\"\\n      viewBox=\\"0 0 48 48\\"\\n      role=\\"img\\"\\n      aria-label=\\"Records office\\"\\n    >\\n      <rect\\n        width=\\"48\\"\\n        height=\\"48\\"\\n        rx=\\"10\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <circle\\n        cx=\\"24\\"\\n        cy=\\"24\\"\\n        r=\\"11\\"\\n        style=\\"fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5\\"\\n      ></circle>\\n      <circle cx=\\"24\\" cy=\\"24\\" r=\\"3\\" style=\\"fill: var(--cf-color-text-on-brand)\\"></circle>\\n    </svg>\\n    <address class=\\"cf-caption-text\\">\\n      <strong>Records office</strong><br /> 100 Example Avenue<br />\\n      Exampleville, CO 80000<br /> records.example\\n    </address>\\n  </div>\\n  <hr class=\\"cf-divider\\" />\\n</header>"
@@ -7955,7 +8051,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...ul.parameters?.docs?.source}}},dl.parameters={...dl.parameters,docs:{...dl.parameters?.docs,source:{originalSource:`{
+}`,...dl.parameters?.docs?.source}}},fl.parameters={...fl.parameters,docs:{...fl.parameters?.docs,source:{originalSource:`{
   "name": "On the first page of a letter",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section class=\\"cf-document-page\\" aria-label=\\"Letter\\">\\n    <div class=\\"cf-document-page__body\\">\\n      <header class=\\"cf-stack\\">\\n        <div class=\\"cf-cluster cf-cluster--between\\">\\n          <svg\\n            width=\\"48\\"\\n            height=\\"48\\"\\n            viewBox=\\"0 0 48 48\\"\\n            role=\\"img\\"\\n            aria-label=\\"Records office\\"\\n          >\\n            <rect\\n              width=\\"48\\"\\n              height=\\"48\\"\\n              rx=\\"10\\"\\n              style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n            ></rect>\\n            <circle\\n              cx=\\"24\\"\\n              cy=\\"24\\"\\n              r=\\"11\\"\\n              style=\\"fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5\\"\\n            ></circle>\\n            <circle\\n              cx=\\"24\\"\\n              cy=\\"24\\"\\n              r=\\"3\\"\\n              style=\\"fill: var(--cf-color-text-on-brand)\\"\\n            ></circle>\\n          </svg>\\n          <address class=\\"cf-caption-text\\">\\n            <strong>Records office</strong><br /> 100 Example Avenue<br />\\n            Exampleville, CO 80000<br /> records.example\\n          </address>\\n        </div>\\n        <hr class=\\"cf-divider\\" />\\n      </header>\\n      <p class=\\"cf-paragraph\\">November 2, 2026</p>\\n      <address class=\\"cf-body-text\\" style=\\"min-block-size: 6em\\">\\n        Ms. Priya Raman, Director<br /> Parks department<br /> 200 Sample\\n        Street<br /> Exampleville, CO 80001\\n      </address>\\n      <p class=\\"cf-paragraph\\">\\n        <strong>Re: Approval of project parks-portal-prod</strong>\\n      </p>\\n      <p class=\\"cf-paragraph\\">Dear Ms. Raman:</p>\\n      <p class=\\"cf-paragraph\\">\\n        The Records office approved your request for the project\\n        parks-portal-prod on November 2, 2026. The platform team will create the\\n        project by November 9, 2026.\\n      </p>\\n    </div>\\n  </section>\\n</div>"
@@ -7968,7 +8064,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...dl.parameters?.docs?.source}}}})))()}var ml=e({Sample1:()=>gl,Sample2:()=>_l,__namedExportsOrder:()=>eu,default:()=>hl}),hl,gl,_l,eu;function tu(){return(tu=t((()=>{r(),hl={render:o,title:`Examples/Documents/Memo document`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"An internal memo with To, From, Date and Subject. It is a [`document-page`](?path=/docs/components-document-document-page--docs) with a [`key-value-list`](?path=/docs/components-content-key-value-list--docs) for the first lines, a [`divider`](?path=/docs/components-content-divider--docs), and a [`heading`](?path=/docs/components-content-heading--docs) for each section."}},confection:{guidance:``,components:{},events:[]}}},gl={name:`Memo that asks readers to act`,args:{innerHTML:`<div class="cf-document-page__canvas">
+}`,...fl.parameters?.docs?.source}}}})))()}var hl=e({Sample1:()=>_l,Sample2:()=>eu,__namedExportsOrder:()=>tu,default:()=>gl}),gl,_l,eu,tu;function nu(){return(nu=t((()=>{r(),gl={render:o,title:`Examples/Documents/Memo document`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"An internal memo with To, From, Date and Subject. It is a [`document-page`](?path=/docs/components-document-document-page--docs) with a [`key-value-list`](?path=/docs/components-content-key-value-list--docs) for the first lines, a [`divider`](?path=/docs/components-content-divider--docs), and a [`heading`](?path=/docs/components-content-heading--docs) for each section."}},confection:{guidance:``,components:{},events:[]}}},_l={name:`Memo that asks readers to act`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section class="cf-document-page" aria-label="Memo, page 1 of 2">
     <div class="cf-document-page__body">
       <div class="cf-cluster cf-cluster--between">
@@ -8112,7 +8208,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},_l={name:`Memo that asks for a decision`,args:{innerHTML:`<div class="cf-document-page__canvas">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},eu={name:`Memo that asks for a decision`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section class="cf-document-page" aria-label="Memo, page 1 of 2">
     <div class="cf-document-page__body">
       <div class="cf-cluster cf-cluster--between">
@@ -8302,7 +8398,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},eu=[`Sample1`,`Sample2`],gl.parameters={...gl.parameters,docs:{...gl.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},tu=[`Sample1`,`Sample2`],_l.parameters={..._l.parameters,docs:{..._l.parameters?.docs,source:{originalSource:`{
   "name": "Memo that asks readers to act",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section class=\\"cf-document-page\\" aria-label=\\"Memo, page 1 of 2\\">\\n    <div class=\\"cf-document-page__body\\">\\n      <div class=\\"cf-cluster cf-cluster--between\\">\\n        <svg\\n          width=\\"48\\"\\n          height=\\"48\\"\\n          viewBox=\\"0 0 48 48\\"\\n          role=\\"img\\"\\n          aria-label=\\"Logo\\"\\n        >\\n          <rect\\n            width=\\"48\\"\\n            height=\\"48\\"\\n            rx=\\"10\\"\\n            style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n          ></rect>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"11\\"\\n            style=\\"fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5\\"\\n          ></circle>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"3\\"\\n            style=\\"fill: var(--cf-color-text-on-brand)\\"\\n          ></circle>\\n        </svg>\\n        <p class=\\"cf-caption-text\\">Internal</p>\\n      </div>\\n      <p class=\\"cf-eyebrow-label\\">Memorandum</p>\\n      <cf-key-value-list>\\n        <cf-key-value-list-row label=\\"To\\">Department IT directors</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"From\\">Records office platform team</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Date\\">November 2, 2026</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Subject\\">\\n          <h1 class=\\"cf-heading cf-heading--headline-sm\\">\\n            Project portal opens November 16, 2026\\n          </h1>\\n        </cf-key-value-list-row>\\n      </cf-key-value-list>\\n      <hr class=\\"cf-divider\\" />\\n      <p class=\\"cf-lead-paragraph\\">\\n        The project portal opens to all departments on November 16, 2026.\\n        Departments request projects, track approvals, and see monthly cost\\n        there. Each department names 2 portal administrators by November 13,\\n        2026.\\n      </p>\\n      <div class=\\"cf-callout cf-callout--brand\\" role=\\"note\\">\\n        <svg\\n          class=\\"cf-callout__icon\\"\\n          viewBox=\\"0 0 24 24\\"\\n          width=\\"24\\"\\n          height=\\"24\\"\\n          aria-hidden=\\"true\\"\\n        >\\n          <circle\\n            cx=\\"12\\"\\n            cy=\\"12\\"\\n            r=\\"9\\"\\n            fill=\\"none\\"\\n            stroke=\\"currentColor\\"\\n            stroke-width=\\"2\\"\\n          ></circle>\\n          <path d=\\"M12 7v6M12 16v1\\" stroke=\\"currentColor\\" stroke-width=\\"2\\"></path>\\n        </svg>\\n        <div class=\\"cf-callout__content\\">\\n          <p class=\\"cf-callout__title\\">\\n            Name 2 portal administrators by November 13, 2026\\n          </p>\\n          <div class=\\"cf-callout__body\\">\\n            <p>Send the 2 names to the Records office mailbox.</p>\\n          </div>\\n        </div>\\n      </div>\\n      <section class=\\"cf-stack\\">\\n        <h2 class=\\"cf-heading cf-heading--title-md\\">What changes</h2>\\n        <p class=\\"cf-paragraph\\">\\n          Starting November 16, 2026, departments request projects in the portal\\n          instead of by email. The portal shows the status of each request and\\n          the monthly cost of each project.\\n        </p>\\n        <p class=\\"cf-paragraph\\">\\n          The platform team approves a request in 2 business days on average.\\n        </p>\\n      </section>\\n      <section class=\\"cf-stack\\">\\n        <h2 class=\\"cf-heading cf-heading--title-md\\">What you need to do</h2>\\n        <ol class=\\"cf-ordered-list\\">\\n          <li>\\n            Name 2 portal administrators for your department by November 13,\\n            2026.\\n          </li>\\n          <li>\\n            Sign in to the portal and select <strong>Department\\n            settings</strong>.\\n          </li>\\n          <li>\\n            Select <strong>Add administrator</strong> to confirm each name.\\n          </li>\\n        </ol>\\n      </section>\\n    </div>\\n    <div class=\\"cf-document-page__footer\\">\\n      <div class=\\"cf-running-header-and-footer__footer\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">Internal</p>\\n        <p class=\\"cf-running-header-and-footer__end\\">Page 1 of 2</p>\\n      </div>\\n    </div>\\n  </section>\\n</div>\\n<div class=\\"cf-document-page__canvas\\">\\n  <section class=\\"cf-document-page\\" aria-label=\\"Memo, page 2 of 2\\">\\n    <div class=\\"cf-document-page__header\\">\\n      <div class=\\"cf-running-header-and-footer__header\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">\\n          Project portal opens November 16, 2026\\n        </p>\\n        <p class=\\"cf-running-header-and-footer__end\\">November 2, 2026</p>\\n      </div>\\n    </div>\\n    <div class=\\"cf-document-page__body\\">\\n      <section class=\\"cf-stack\\">\\n        <h2 class=\\"cf-heading cf-heading--title-md\\">Support</h2>\\n        <p class=\\"cf-paragraph\\">\\n          Write to the Records office mailbox, weekdays 8:00 to 17:00 UTC. The\\n          platform team holds an open session for department IT directors on\\n          November 9, 2026 at 10:00 UTC.\\n        </p>\\n      </section>\\n      <p class=\\"cf-caption-text\\">\\n        Attachment: Portal administrator checklist<br />cc: Department chief\\n        information security officers\\n      </p>\\n    </div>\\n    <div class=\\"cf-document-page__footer\\">\\n      <div class=\\"cf-running-header-and-footer__footer\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">Internal</p>\\n        <p class=\\"cf-running-header-and-footer__end\\">Page 2 of 2</p>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -8315,7 +8411,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...gl.parameters?.docs?.source}}},_l.parameters={..._l.parameters,docs:{..._l.parameters?.docs,source:{originalSource:`{
+}`,..._l.parameters?.docs?.source}}},eu.parameters={...eu.parameters,docs:{...eu.parameters?.docs,source:{originalSource:`{
   "name": "Memo that asks for a decision",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section class=\\"cf-document-page\\" aria-label=\\"Memo, page 1 of 2\\">\\n    <div class=\\"cf-document-page__body\\">\\n      <div class=\\"cf-cluster cf-cluster--between\\">\\n        <svg\\n          width=\\"48\\"\\n          height=\\"48\\"\\n          viewBox=\\"0 0 48 48\\"\\n          role=\\"img\\"\\n          aria-label=\\"Logo\\"\\n        >\\n          <rect\\n            width=\\"48\\"\\n            height=\\"48\\"\\n            rx=\\"10\\"\\n            style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n          ></rect>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"11\\"\\n            style=\\"fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5\\"\\n          ></circle>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"3\\"\\n            style=\\"fill: var(--cf-color-text-on-brand)\\"\\n          ></circle>\\n        </svg>\\n        <p class=\\"cf-caption-text\\">Internal</p>\\n      </div>\\n      <p class=\\"cf-eyebrow-label\\">Memorandum</p>\\n      <cf-key-value-list>\\n        <cf-key-value-list-row label=\\"To\\">Chief Technology Officer</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"From\\">Records office platform team</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Date\\">November 2, 2026</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Subject\\">\\n          <h1 class=\\"cf-heading cf-heading--headline-sm\\">\\n            Decision needed on virtual machine commitment\\n          </h1>\\n        </cf-key-value-list-row>\\n      </cf-key-value-list>\\n      <hr class=\\"cf-divider\\" />\\n      <p class=\\"cf-lead-paragraph\\">\\n        The platform team asks for a decision by November 20, 2026 on a 12-month\\n        commitment that saves about $61,000.\\n      </p>\\n      <section class=\\"cf-stack\\">\\n        <h2 class=\\"cf-heading cf-heading--title-md\\">Background</h2>\\n        <p class=\\"cf-paragraph\\">\\n          The discount price for the 41 virtual machine workloads ends on\\n          November 30, 2026. From December 1, 2026 the office pays on-demand\\n          prices unless it commits to a term.\\n        </p>\\n        <p class=\\"cf-paragraph\\">\\n          The platform team compared 3 options. The decision request on page 2\\n          gives the cost and the risk of each.\\n        </p>\\n      </section>\\n    </div>\\n    <div class=\\"cf-document-page__footer\\">\\n      <div class=\\"cf-running-header-and-footer__footer\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">Internal</p>\\n        <p class=\\"cf-running-header-and-footer__end\\">Page 1 of 2</p>\\n      </div>\\n    </div>\\n  </section>\\n</div>\\n<div class=\\"cf-document-page__canvas\\">\\n  <section class=\\"cf-document-page\\" aria-label=\\"Memo, page 2 of 2\\">\\n    <div class=\\"cf-document-page__header\\">\\n      <div class=\\"cf-running-header-and-footer__header\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">\\n          Decision needed on virtual machine commitment\\n        </p>\\n        <p class=\\"cf-running-header-and-footer__end\\">November 2, 2026</p>\\n      </div>\\n    </div>\\n    <div class=\\"cf-document-page__body\\">\\n      <cf-card>\\n        <section class=\\"cf-stack\\" aria-labelledby=\\"decision-question-full\\">\\n          <p class=\\"cf-eyebrow-label\\">Decision needed</p>\\n          <h2\\n            class=\\"cf-heading cf-heading--headline-md\\"\\n            id=\\"decision-question-full\\"\\n          >\\n            Do you approve a 12-month virtual machine commitment of $18,500 per\\n            month?\\n          </h2>\\n          <cf-key-value-list>\\n            <cf-key-value-list-row label=\\"Decision needed by\\">November 20, 2026</cf-key-value-list-row>\\n            <cf-key-value-list-row label=\\"Decision maker\\">Chief Technology Officer</cf-key-value-list-row>\\n            <cf-key-value-list-row label=\\"Requested by\\">Records office platform team</cf-key-value-list-row>\\n          </cf-key-value-list>\\n          <p class=\\"cf-paragraph\\">\\n            The current discount price ends on November 30, 2026. The 41\\n            workloads in scope cost $70,750 at on-demand prices in the third\\n            quarter.\\n          </p>\\n          <div class=\\"cf-table__wrapper\\">\\n            <table class=\\"cf-table cf-table--compact\\">\\n              <caption class=\\"cf-table__caption\\">\\n                Options for the virtual machine commitment\\n              </caption>\\n              <thead class=\\"cf-table__head\\">\\n                <tr class=\\"cf-table__row\\">\\n                  <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Option</th>\\n                  <th scope=\\"col\\" class=\\"cf-table__header-cell\\">\\n                    What happens\\n                  </th>\\n                  <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Cost</th>\\n                  <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Risk</th>\\n                </tr>\\n              </thead>\\n              <tbody class=\\"cf-table__body\\">\\n                <tr class=\\"cf-table__row\\">\\n                  <th\\n                    scope=\\"row\\"\\n                    class=\\"cf-table__cell cf-table__cell--row-header\\"\\n                  >\\n                    Recommended: A. Commit for 12 months\\n                  </th>\\n                  <td class=\\"cf-table__cell\\">\\n                    The office buys 12 months of capacity at $18,500 per month\\n                  </td>\\n                  <td class=\\"cf-table__cell\\">\\n                    $222,000 over 12 months, saves about $61,000\\n                  </td>\\n                  <td class=\\"cf-table__cell\\">\\n                    Low. The 41 workloads have run for more than 12 months\\n                  </td>\\n                </tr>\\n                <tr class=\\"cf-table__row\\">\\n                  <th\\n                    scope=\\"row\\"\\n                    class=\\"cf-table__cell cf-table__cell--row-header\\"\\n                  >\\n                    B. Commit for 36 months\\n                  </th>\\n                  <td class=\\"cf-table__cell\\">\\n                    The office buys 36 months at $15,000 per month\\n                  </td>\\n                  <td class=\\"cf-table__cell\\">\\n                    $540,000 over 36 months, saves about $309,000\\n                  </td>\\n                  <td class=\\"cf-table__cell\\">\\n                    Medium. 6 workloads move in 2027\\n                  </td>\\n                </tr>\\n                <tr class=\\"cf-table__row\\">\\n                  <th\\n                    scope=\\"row\\"\\n                    class=\\"cf-table__cell cf-table__cell--row-header\\"\\n                  >\\n                    C. Do nothing\\n                  </th>\\n                  <td class=\\"cf-table__cell\\">\\n                    The office pays on-demand prices\\n                  </td>\\n                  <td class=\\"cf-table__cell\\">$0 committed</td>\\n                  <td class=\\"cf-table__cell\\">\\n                    Low. Costs stay about $61,000 higher per year\\n                  </td>\\n                </tr>\\n              </tbody>\\n            </table>\\n          </div>\\n          <p class=\\"cf-paragraph\\">\\n            The platform team recommends option A, because it saves about\\n            $61,000 and carries the lowest risk.\\n          </p>\\n          <p class=\\"cf-paragraph\\">\\n            If no decision is made by November 20, 2026, the office pays\\n            on-demand prices.\\n          </p>\\n        </section>\\n      </cf-card>\\n      <p class=\\"cf-caption-text\\">\\n        Attachment: Cost comparison of the 3 options<br />cc: Chief Financial\\n        Officer\\n      </p>\\n    </div>\\n    <div class=\\"cf-document-page__footer\\">\\n      <div class=\\"cf-running-header-and-footer__footer\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">Internal</p>\\n        <p class=\\"cf-running-header-and-footer__end\\">Page 2 of 2</p>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -8328,7 +8424,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,..._l.parameters?.docs?.source}}}})))()}var nu=e({Sample1:()=>iu,Sample2:()=>au,__namedExportsOrder:()=>ou,default:()=>ru}),ru,iu,au,ou;function su(){return(su=t((()=>{r(),ru={render:o,title:`Examples/Documents/One-pager`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A fact sheet on one page: what it is, who it is for, and how to use it. It is a [`document-page`](?path=/docs/components-document-document-page--docs) with [`stat-block`](?path=/docs/components-data-display-stat-block--docs) figures, and a [`grid`](?path=/docs/components-layout-primitives-grid--docs) or a [`stack`](?path=/docs/components-layout-primitives-stack--docs) for the sections."}},confection:{guidance:``,components:{},events:[]}}},iu={name:`Fact sheet with two columns`,args:{innerHTML:`<div class="cf-document-page__canvas">
+}`,...eu.parameters?.docs?.source}}}})))()}var ru=e({Sample1:()=>au,Sample2:()=>ou,__namedExportsOrder:()=>su,default:()=>iu}),iu,au,ou,su;function cu(){return(cu=t((()=>{r(),iu={render:o,title:`Examples/Documents/One-pager`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A fact sheet on one page: what it is, who it is for, and how to use it. It is a [`document-page`](?path=/docs/components-document-document-page--docs) with [`stat-block`](?path=/docs/components-data-display-stat-block--docs) figures, and a [`grid`](?path=/docs/components-layout-primitives-grid--docs) or a [`stack`](?path=/docs/components-layout-primitives-stack--docs) for the sections."}},confection:{guidance:``,components:{},events:[]}}},au={name:`Fact sheet with two columns`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section
     class="cf-document-page cf-document-page--compact-margins"
     aria-label="One-pager, 1 page"
@@ -8467,7 +8563,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},au={name:`Fact sheet with one column`,args:{innerHTML:`<div class="cf-document-page__canvas">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ou={name:`Fact sheet with one column`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section
     class="cf-document-page cf-document-page--compact-margins"
     aria-label="One-pager, 1 page"
@@ -8606,7 +8702,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ou=[`Sample1`,`Sample2`],iu.parameters={...iu.parameters,docs:{...iu.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},su=[`Sample1`,`Sample2`],au.parameters={...au.parameters,docs:{...au.parameters?.docs,source:{originalSource:`{
   "name": "Fact sheet with two columns",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section\\n    class=\\"cf-document-page cf-document-page--compact-margins\\"\\n    aria-label=\\"One-pager, 1 page\\"\\n  >\\n    <div class=\\"cf-document-page__body\\">\\n      <header class=\\"cf-cluster cf-cluster--between\\">\\n        <svg\\n          width=\\"48\\"\\n          height=\\"48\\"\\n          viewBox=\\"0 0 48 48\\"\\n          role=\\"img\\"\\n          aria-label=\\"Logo\\"\\n        >\\n          <rect\\n            width=\\"48\\"\\n            height=\\"48\\"\\n            rx=\\"10\\"\\n            style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n          ></rect>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"11\\"\\n            style=\\"fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5\\"\\n          ></circle>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"3\\"\\n            style=\\"fill: var(--cf-color-text-on-brand)\\"\\n          ></circle>\\n        </svg>\\n        <p class=\\"cf-caption-text\\">Fact sheet, October 30, 2026</p>\\n      </header>\\n      <h1 class=\\"cf-heading cf-heading--headline-lg\\">Project portal</h1>\\n      <p class=\\"cf-lead-paragraph\\">\\n        The project portal is the single place where department staff request\\n        projects, track approvals, and see their monthly cost.\\n      </p>\\n      <section class=\\"cf-document-page__figures\\" aria-label=\\"Key facts\\">\\n        <p class=\\"cf-document-page__figures-period\\">\\n          Third quarter of 2026, compared with the second quarter\\n        </p>\\n        <ul class=\\"cf-document-page__figure-list\\" role=\\"list\\">\\n          <li class=\\"cf-document-page__figure\\">\\n            <div class=\\"cf-stat-block\\">\\n              <p class=\\"cf-stat-block__label\\">Departments on the platform</p>\\n              <p class=\\"cf-stat-block__value\\">4</p>\\n              <p class=\\"cf-stat-block__footer\\">\\n                <span class=\\"cf-stat-block__delta cf-stat-block__delta--none\\"><span class=\\"cf-visually-hidden-text\\"></span>No\\n                change</span><span class=\\"cf-stat-block__context\\">since Q2\\n                2026</span>\\n              </p>\\n            </div>\\n          </li>\\n          <li class=\\"cf-document-page__figure\\">\\n            <div class=\\"cf-stat-block\\">\\n              <p class=\\"cf-stat-block__label\\">Projects</p>\\n              <p class=\\"cf-stat-block__value\\">212</p>\\n              <p class=\\"cf-stat-block__footer\\">\\n                <span class=\\"cf-stat-block__delta cf-stat-block__delta--increase\\"><span class=\\"cf-visually-hidden-text\\">Increase\\n                of </span>19</span><span class=\\"cf-stat-block__context\\">since Q2\\n                2026</span>\\n              </p>\\n            </div>\\n          </li>\\n          <li class=\\"cf-document-page__figure\\">\\n            <div class=\\"cf-stat-block\\">\\n              <p class=\\"cf-stat-block__label\\">Quarterly spend</p>\\n              <p class=\\"cf-stat-block__value\\">$1.28M</p>\\n              <p class=\\"cf-stat-block__footer\\">\\n                <span class=\\"cf-stat-block__delta cf-stat-block__delta--increase\\"><span class=\\"cf-visually-hidden-text\\">Increase\\n                of </span>8.0\\n                percent</span><span class=\\"cf-stat-block__context\\">since Q2\\n                2026</span>\\n              </p>\\n            </div>\\n          </li>\\n          <li class=\\"cf-document-page__figure\\">\\n            <div class=\\"cf-stat-block\\">\\n              <p class=\\"cf-stat-block__label\\">Days to approve</p>\\n              <p class=\\"cf-stat-block__value\\">1.8</p>\\n              <p class=\\"cf-stat-block__footer\\">\\n                <span class=\\"cf-stat-block__delta cf-stat-block__delta--decrease cf-stat-block__delta--positive\\"><span class=\\"cf-visually-hidden-text\\">Decrease\\n                of </span>0.4</span><span class=\\"cf-stat-block__context\\">since\\n                Q2 2026</span>\\n              </p>\\n            </div>\\n          </li>\\n        </ul>\\n      </section>\\n      <div class=\\"cf-grid cf-grid--cols-2\\">\\n        <section class=\\"cf-stack\\">\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">What it is</h2>\\n          <p>\\n            The project portal is where department staff request projects, track\\n            approvals, and see monthly cost. It replaces requests by email and\\n            spreadsheet.\\n          </p>\\n        </section>\\n        <section class=\\"cf-stack\\">\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">Who can use it</h2>\\n          <p>\\n            Department chief technology officers, IT directors, and the project\\n            owners they name. Each department names 2 portal administrators.\\n          </p>\\n        </section>\\n        <section class=\\"cf-stack\\">\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">\\n            How to request a project\\n          </h2>\\n          <ol class=\\"cf-ordered-list\\">\\n            <li>Sign in to the portal with your office account.</li>\\n            <li>Select <strong>Request a project</strong>.</li>\\n            <li>\\n              Enter the department, workload, environment, and cost center.\\n            </li>\\n            <li>\\n              Select <strong>Submit request</strong>. The platform team replies\\n              in 2 business days.\\n            </li>\\n          </ol>\\n        </section>\\n      </div>\\n      <cf-key-value-list variant=\\"inline\\">\\n        <cf-key-value-list-row label=\\"Team\\">Records office platform team</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Mailbox\\">Records office mailbox</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Web\\">Project portal</cf-key-value-list-row>\\n      </cf-key-value-list>\\n    </div>\\n    <div class=\\"cf-document-page__footer\\">\\n      <div class=\\"cf-running-header-and-footer__footer\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">\\n          Internal | OFC-FS-001 | Updated October 30, 2026\\n        </p>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -8619,7 +8715,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...iu.parameters?.docs?.source}}},au.parameters={...au.parameters,docs:{...au.parameters?.docs,source:{originalSource:`{
+}`,...au.parameters?.docs?.source}}},ou.parameters={...ou.parameters,docs:{...ou.parameters?.docs,source:{originalSource:`{
   "name": "Fact sheet with one column",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section\\n    class=\\"cf-document-page cf-document-page--compact-margins\\"\\n    aria-label=\\"One-pager, 1 page\\"\\n  >\\n    <div class=\\"cf-document-page__body\\">\\n      <header class=\\"cf-cluster cf-cluster--between\\">\\n        <svg\\n          width=\\"48\\"\\n          height=\\"48\\"\\n          viewBox=\\"0 0 48 48\\"\\n          role=\\"img\\"\\n          aria-label=\\"Logo\\"\\n        >\\n          <rect\\n            width=\\"48\\"\\n            height=\\"48\\"\\n            rx=\\"10\\"\\n            style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n          ></rect>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"11\\"\\n            style=\\"fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5\\"\\n          ></circle>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"3\\"\\n            style=\\"fill: var(--cf-color-text-on-brand)\\"\\n          ></circle>\\n        </svg>\\n        <p class=\\"cf-caption-text\\">Fact sheet, October 30, 2026</p>\\n      </header>\\n      <h1 class=\\"cf-heading cf-heading--headline-lg\\">Project portal</h1>\\n      <p class=\\"cf-lead-paragraph\\">\\n        The project portal is the single place where department staff request\\n        projects, track approvals, and see their monthly cost.\\n      </p>\\n      <section class=\\"cf-document-page__figures\\" aria-label=\\"Key facts\\">\\n        <p class=\\"cf-document-page__figures-period\\">\\n          Third quarter of 2026, compared with the second quarter\\n        </p>\\n        <ul class=\\"cf-document-page__figure-list\\" role=\\"list\\">\\n          <li class=\\"cf-document-page__figure\\">\\n            <div class=\\"cf-stat-block\\">\\n              <p class=\\"cf-stat-block__label\\">Departments on the platform</p>\\n              <p class=\\"cf-stat-block__value\\">4</p>\\n              <p class=\\"cf-stat-block__footer\\">\\n                <span class=\\"cf-stat-block__delta cf-stat-block__delta--none\\"><span class=\\"cf-visually-hidden-text\\"></span>No\\n                change</span><span class=\\"cf-stat-block__context\\">since Q2\\n                2026</span>\\n              </p>\\n            </div>\\n          </li>\\n          <li class=\\"cf-document-page__figure\\">\\n            <div class=\\"cf-stat-block\\">\\n              <p class=\\"cf-stat-block__label\\">Projects</p>\\n              <p class=\\"cf-stat-block__value\\">212</p>\\n              <p class=\\"cf-stat-block__footer\\">\\n                <span class=\\"cf-stat-block__delta cf-stat-block__delta--increase\\"><span class=\\"cf-visually-hidden-text\\">Increase\\n                of </span>19</span><span class=\\"cf-stat-block__context\\">since Q2\\n                2026</span>\\n              </p>\\n            </div>\\n          </li>\\n          <li class=\\"cf-document-page__figure\\">\\n            <div class=\\"cf-stat-block\\">\\n              <p class=\\"cf-stat-block__label\\">Quarterly spend</p>\\n              <p class=\\"cf-stat-block__value\\">$1.28M</p>\\n              <p class=\\"cf-stat-block__footer\\">\\n                <span class=\\"cf-stat-block__delta cf-stat-block__delta--increase\\"><span class=\\"cf-visually-hidden-text\\">Increase\\n                of </span>8.0\\n                percent</span><span class=\\"cf-stat-block__context\\">since Q2\\n                2026</span>\\n              </p>\\n            </div>\\n          </li>\\n          <li class=\\"cf-document-page__figure\\">\\n            <div class=\\"cf-stat-block\\">\\n              <p class=\\"cf-stat-block__label\\">Days to approve</p>\\n              <p class=\\"cf-stat-block__value\\">1.8</p>\\n              <p class=\\"cf-stat-block__footer\\">\\n                <span class=\\"cf-stat-block__delta cf-stat-block__delta--decrease cf-stat-block__delta--positive\\"><span class=\\"cf-visually-hidden-text\\">Decrease\\n                of </span>0.4</span><span class=\\"cf-stat-block__context\\">since\\n                Q2 2026</span>\\n              </p>\\n            </div>\\n          </li>\\n        </ul>\\n      </section>\\n      <div class=\\"cf-stack\\">\\n        <section class=\\"cf-stack\\">\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">What it is</h2>\\n          <p>\\n            The project portal is where department staff request projects, track\\n            approvals, and see monthly cost. It replaces requests by email and\\n            spreadsheet.\\n          </p>\\n        </section>\\n        <section class=\\"cf-stack\\">\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">Who can use it</h2>\\n          <p>\\n            Department chief technology officers, IT directors, and the project\\n            owners they name. Each department names 2 portal administrators.\\n          </p>\\n        </section>\\n        <section class=\\"cf-stack\\">\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">\\n            How to request a project\\n          </h2>\\n          <ol class=\\"cf-ordered-list\\">\\n            <li>Sign in to the portal with your office account.</li>\\n            <li>Select <strong>Request a project</strong>.</li>\\n            <li>\\n              Enter the department, workload, environment, and cost center.\\n            </li>\\n            <li>\\n              Select <strong>Submit request</strong>. The platform team replies\\n              in 2 business days.\\n            </li>\\n          </ol>\\n        </section>\\n      </div>\\n      <cf-key-value-list variant=\\"inline\\">\\n        <cf-key-value-list-row label=\\"Team\\">Records office platform team</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Mailbox\\">Records office mailbox</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Web\\">Project portal</cf-key-value-list-row>\\n      </cf-key-value-list>\\n    </div>\\n    <div class=\\"cf-document-page__footer\\">\\n      <div class=\\"cf-running-header-and-footer__footer\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">\\n          Internal | OFC-FS-001 | Updated October 30, 2026\\n        </p>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -8632,7 +8728,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...au.parameters?.docs?.source}}}})))()}var cu=e({Sample1:()=>uu,Sample2:()=>du,__namedExportsOrder:()=>fu,default:()=>lu}),lu,uu,du,fu;function pu(){return(pu=t((()=>{r(),lu={render:o,title:`Examples/Documents/Policy document`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A policy with an owner, a review date and numbered clauses. It is a [`document-page`](?path=/docs/components-document-document-page--docs) with an inline [`key-value-list`](?path=/docs/components-content-key-value-list--docs) between two [`divider`](?path=/docs/components-content-divider--docs) lines for the facts, and an [`ordered-list`](?path=/docs/components-content-ordered-list--docs) whose levels number the clauses."}},confection:{guidance:``,components:{},events:[]}}},uu={name:`First page of a policy`,args:{innerHTML:`<div class="cf-document-page__canvas">
+}`,...ou.parameters?.docs?.source}}}})))()}var lu=e({Sample1:()=>du,Sample2:()=>fu,__namedExportsOrder:()=>pu,default:()=>uu}),uu,du,fu,pu;function mu(){return(mu=t((()=>{r(),uu={render:o,title:`Examples/Documents/Policy document`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A policy with an owner, a review date and numbered clauses. It is a [`document-page`](?path=/docs/components-document-document-page--docs) with an inline [`key-value-list`](?path=/docs/components-content-key-value-list--docs) between two [`divider`](?path=/docs/components-content-divider--docs) lines for the facts, and an [`ordered-list`](?path=/docs/components-content-ordered-list--docs) whose levels number the clauses."}},confection:{guidance:``,components:{},events:[]}}},du={name:`First page of a policy`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section
     class="cf-document-page"
     aria-label="Project naming standard, page 1 of 3"
@@ -8723,7 +8819,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},du={name:`Second page of a policy`,args:{innerHTML:`<div class="cf-document-page__canvas">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},fu={name:`Second page of a policy`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section
     class="cf-document-page"
     aria-label="Project naming standard, page 2 of 3"
@@ -8784,7 +8880,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},fu=[`Sample1`,`Sample2`],uu.parameters={...uu.parameters,docs:{...uu.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},pu=[`Sample1`,`Sample2`],du.parameters={...du.parameters,docs:{...du.parameters?.docs,source:{originalSource:`{
   "name": "First page of a policy",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section\\n    class=\\"cf-document-page\\"\\n    aria-label=\\"Project naming standard, page 1 of 3\\"\\n  >\\n    <div class=\\"cf-document-page__body\\">\\n      <svg\\n        width=\\"48\\"\\n        height=\\"48\\"\\n        viewBox=\\"0 0 48 48\\"\\n        role=\\"img\\"\\n        aria-label=\\"Logo\\"\\n      >\\n        <rect\\n          width=\\"48\\"\\n          height=\\"48\\"\\n          rx=\\"10\\"\\n          style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n        ></rect>\\n        <circle\\n          cx=\\"24\\"\\n          cy=\\"24\\"\\n          r=\\"11\\"\\n          style=\\"fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5\\"\\n        ></circle>\\n        <circle\\n          cx=\\"24\\"\\n          cy=\\"24\\"\\n          r=\\"3\\"\\n          style=\\"fill: var(--cf-color-text-on-brand)\\"\\n        ></circle>\\n      </svg>\\n      <header class=\\"cf-stack\\">\\n        <p class=\\"cf-eyebrow-label\\">Records office</p>\\n        <h1 class=\\"cf-heading cf-heading--headline-lg\\">\\n          Project naming standard\\n        </h1>\\n      </header>\\n      <hr class=\\"cf-divider\\" />\\n      <cf-key-value-list variant=\\"inline\\">\\n        <cf-key-value-list-row label=\\"Document ID\\">PLAT-STD-009</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Version\\">1.0</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Effective date\\">November 16, 2026</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Owner\\">Records office platform team lead</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Approved by\\">Chief Technology Officer</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Next review\\">November 16, 2027</cf-key-value-list-row>\\n      </cf-key-value-list>\\n      <hr class=\\"cf-divider\\" />\\n      <ol class=\\"cf-ordered-list cf-ordered-list--spaced\\" start=\\"1\\">\\n        <li>\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">Purpose</h2>\\n          <ol class=\\"cf-ordered-list cf-ordered-list--nested\\">\\n            <li>\\n              This standard sets how every project is named, so that the\\n              department, the workload, and the environment are readable from\\n              the project ID.\\n            </li>\\n          </ol>\\n        </li>\\n        <li>\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">Scope</h2>\\n          <ol class=\\"cf-ordered-list cf-ordered-list--nested\\">\\n            <li>\\n              This standard covers every project created on or after November\\n              16, 2026.\\n            </li>\\n            <li>\\n              This standard does not cover projects in the legacy organization.\\n            </li>\\n            <li>\\n              In this standard:\\n              <ol class=\\"cf-ordered-list cf-ordered-list--nested\\">\\n                <li><strong>Must</strong> means the rule is required.</li>\\n                <li>\\n                  <strong>Should</strong> means the rule is expected, and a team\\n                  that does not follow it records the reason.\\n                </li>\\n                <li><strong>May</strong> means the choice is the team's.</li>\\n              </ol>\\n            </li>\\n          </ol>\\n        </li>\\n      </ol>\\n    </div>\\n    <div class=\\"cf-document-page__footer\\">\\n      <div class=\\"cf-running-header-and-footer__footer\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">Internal</p>\\n        <p class=\\"cf-running-header-and-footer__end\\">Page 1 of 3</p>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -8797,7 +8893,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...uu.parameters?.docs?.source}}},du.parameters={...du.parameters,docs:{...du.parameters?.docs,source:{originalSource:`{
+}`,...du.parameters?.docs?.source}}},fu.parameters={...fu.parameters,docs:{...fu.parameters?.docs,source:{originalSource:`{
   "name": "Second page of a policy",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section\\n    class=\\"cf-document-page\\"\\n    aria-label=\\"Project naming standard, page 2 of 3\\"\\n  >\\n    <div class=\\"cf-document-page__header\\">\\n      <div class=\\"cf-running-header-and-footer__header\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">\\n          PLAT-STD-009 Project naming standard\\n        </p>\\n        <p class=\\"cf-running-header-and-footer__end\\">Version 1.0</p>\\n      </div>\\n    </div>\\n    <div class=\\"cf-document-page__body\\">\\n      <ol class=\\"cf-ordered-list cf-ordered-list--spaced\\" start=\\"3\\">\\n        <li>\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">Definitions</h2>\\n          <ol class=\\"cf-ordered-list cf-ordered-list--nested\\">\\n            <li>\\n              <strong>Project ID</strong> is the unique name of a project, such\\n              as parks-portal-prod.\\n            </li>\\n            <li>\\n              <strong>Department code</strong> is the lowercase abbreviation of\\n              a department: parks, library, transit, or water.\\n            </li>\\n            <li>\\n              <strong>Workload name</strong> is the name of the service that the\\n              project runs, such as portal.\\n            </li>\\n            <li>\\n              <strong>Environment</strong> is the stage of the workload: dev,\\n              test, stage, or prod.\\n            </li>\\n          </ol>\\n        </li>\\n        <li>\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">Requirements</h2>\\n          <ol class=\\"cf-ordered-list cf-ordered-list--nested\\">\\n            <li>\\n              Every project ID must have the form\\n              department-workload-environment.\\n            </li>\\n            <li>The department code must be the code defined in clause 3b.</li>\\n            <li>\\n              The workload name must use lowercase letters, digits, and hyphens,\\n              and must have at most 20 characters.\\n            </li>\\n            <li>The environment must be dev, test, stage, or prod.</li>\\n            <li>The project display name must equal the project ID.</li>\\n          </ol>\\n        </li>\\n      </ol>\\n    </div>\\n    <div class=\\"cf-document-page__footer\\">\\n      <div class=\\"cf-running-header-and-footer__footer\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">Internal</p>\\n        <p class=\\"cf-running-header-and-footer__end\\">Page 2 of 3</p>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -8810,7 +8906,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...du.parameters?.docs?.source}}}})))()}var mu=e({Sample1:()=>gu,Sample2:()=>_u,__namedExportsOrder:()=>ed,default:()=>hu}),hu,gu,_u,ed;function td(){return(td=t((()=>{r(),hu={render:o,title:`Examples/Documents/Recommendation`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"One action for the reader of a report: what to do, why, who does it, by when, and what it changes. It is a [`callout`](?path=/docs/components-callouts-callout--docs) of the type `brand` with the action as its title, the reason as text, and the facts in a [`key-value-list`](?path=/docs/components-content-key-value-list--docs). Several in a row are `plain` callouts in a list, so the page does not fill with boxes."}},confection:{guidance:``,components:{},events:[]}}},gu={name:`One recommendation at the end of a section`,args:{innerHTML:`<cf-callout
+}`,...fu.parameters?.docs?.source}}}})))()}var hu=e({Sample1:()=>_u,Sample2:()=>ed,__namedExportsOrder:()=>td,default:()=>gu}),gu,_u,ed,td;function nd(){return(nd=t((()=>{r(),gu={render:o,title:`Examples/Documents/Recommendation`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"One action for the reader of a report: what to do, why, who does it, by when, and what it changes. It is a [`callout`](?path=/docs/components-callouts-callout--docs) of the type `brand` with the action as its title, the reason as text, and the facts in a [`key-value-list`](?path=/docs/components-content-key-value-list--docs). Several in a row are `plain` callouts in a list, so the page does not fill with boxes."}},confection:{guidance:``,components:{},events:[]}}},_u={name:`One recommendation at the end of a section`,args:{innerHTML:`<cf-callout
   variant="brand"
   icon="arrow-right"
   heading="Remove public access from the object storage bucket parks-portal-exports."
@@ -8827,7 +8923,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
     <cf-key-value-list-row label="Effect">Closes 1 of 3 Critical findings</cf-key-value-list-row>
   </cf-key-value-list>
   <p class="cf-caption-text">Finding SEC-2026-1042, Section 4</p>
-</cf-callout>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},_u={name:`A list of recommendations`,args:{innerHTML:`<ol class="cf-stack" style="margin: 0; padding: 0; list-style: none">
+</cf-callout>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ed={name:`A list of recommendations`,args:{innerHTML:`<ol class="cf-stack" style="margin: 0; padding: 0; list-style: none">
   <li>
     <cf-callout
       variant="brand"
@@ -8867,7 +8963,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       <p class="cf-caption-text">Finding SEC-2026-0931, Section 4</p>
     </cf-callout>
   </li>
-</ol>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ed=[`Sample1`,`Sample2`],gu.parameters={...gu.parameters,docs:{...gu.parameters?.docs,source:{originalSource:`{
+</ol>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},td=[`Sample1`,`Sample2`],_u.parameters={..._u.parameters,docs:{..._u.parameters?.docs,source:{originalSource:`{
   "name": "One recommendation at the end of a section",
   "args": {
     "innerHTML": "<cf-callout\\n  variant=\\"brand\\"\\n  icon=\\"arrow-right\\"\\n  heading=\\"Remove public access from the object storage bucket parks-portal-exports.\\"\\n>\\n  <p class=\\"cf-caption-text\\">Recommendation 1, do first</p>\\n  <p>\\n    The bucket holds 2,300 files and any internet user can read them. The\\n    finding is 21 days old, which is 14 days past the 7-day target for Critical\\n    findings.\\n  </p>\\n  <cf-key-value-list>\\n    <cf-key-value-list-row label=\\"Owner\\">Parks department application team</cf-key-value-list-row>\\n    <cf-key-value-list-row label=\\"Due\\">November 6, 2026</cf-key-value-list-row>\\n    <cf-key-value-list-row label=\\"Effect\\">Closes 1 of 3 Critical findings</cf-key-value-list-row>\\n  </cf-key-value-list>\\n  <p class=\\"cf-caption-text\\">Finding SEC-2026-1042, Section 4</p>\\n</cf-callout>"
@@ -8880,7 +8976,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...gu.parameters?.docs?.source}}},_u.parameters={..._u.parameters,docs:{..._u.parameters?.docs,source:{originalSource:`{
+}`,..._u.parameters?.docs?.source}}},ed.parameters={...ed.parameters,docs:{...ed.parameters?.docs,source:{originalSource:`{
   "name": "A list of recommendations",
   "args": {
     "innerHTML": "<ol class=\\"cf-stack\\" style=\\"margin: 0; padding: 0; list-style: none\\">\\n  <li>\\n    <cf-callout\\n      variant=\\"brand\\"\\n      plain\\n      heading=\\"Restrict remote desktop access on the firewall rules of the project water-billing-prod to the office network ranges.\\"\\n    >\\n      <p class=\\"cf-caption-text\\">Recommendation 2, do first</p>\\n      <p>\\n        Any internet address can open a remote desktop session to 3 virtual\\n        machines. The finding is 5 days old and the 7-day target ends on\\n        November 2, 2026.\\n      </p>\\n      <cf-key-value-list>\\n        <cf-key-value-list-row label=\\"Owner\\">Water utility application team</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Due\\">November 2, 2026</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Effect\\">Closes 1 of 3 Critical findings</cf-key-value-list-row>\\n      </cf-key-value-list>\\n      <p class=\\"cf-caption-text\\">Finding SEC-2026-1088, Section 4</p>\\n    </cf-callout>\\n  </li>\\n  <li>\\n    <cf-callout\\n      variant=\\"brand\\"\\n      plain\\n      heading=\\"Rotate the 6 service account keys older than 90 days in the project transit-trip-planner-prod.\\"\\n    >\\n      <p class=\\"cf-caption-text\\">Recommendation 3, do next</p>\\n      <p>\\n        The oldest key is 214 days old. Keys older than 90 days cause 6 of the\\n        14 High findings.\\n      </p>\\n      <cf-key-value-list>\\n        <cf-key-value-list-row label=\\"Owner\\">Transit agency application team</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Due\\">December 4, 2026</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Effect\\">Closes 6 High findings</cf-key-value-list-row>\\n      </cf-key-value-list>\\n      <p class=\\"cf-caption-text\\">Finding SEC-2026-0931, Section 4</p>\\n    </cf-callout>\\n  </li>\\n</ol>"
@@ -8893,7 +8989,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,..._u.parameters?.docs?.source}}}})))()}var nd=e({Sample1:()=>id,Sample2:()=>ad,__namedExportsOrder:()=>od,default:()=>rd}),rd,id,ad,od;function sd(){return(sd=t((()=>{r(),rd={render:o,title:`Examples/Documents/Revision history table`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The approved versions of a document, the newest first, with a [`tag`](?path=/docs/components-status-tag--docs) on the current one. It is a [`heading`](?path=/docs/components-content-heading--docs) and a [`table`](?path=/docs/components-data-display-table--docs)."}},confection:{guidance:``,components:{},events:[]}}},id={name:`Three versions`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
+}`,...ed.parameters?.docs?.source}}}})))()}var rd=e({Sample1:()=>ad,Sample2:()=>od,__namedExportsOrder:()=>sd,default:()=>id}),id,ad,od,sd;function cd(){return(cd=t((()=>{r(),id={render:o,title:`Examples/Documents/Revision history table`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The approved versions of a document, the newest first, with a [`tag`](?path=/docs/components-data-display-tag--docs) on the current one. It is a [`heading`](?path=/docs/components-content-heading--docs) and a [`table`](?path=/docs/components-data-display-table--docs)."}},confection:{guidance:``,components:{},events:[]}}},ad={name:`Three versions`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
   <header class="cf-running-header-and-footer__header">
     <span class="cf-running-header-and-footer__start">Quarterly cost
     report</span><span class="cf-running-header-and-footer__end">Revision
@@ -8983,7 +9079,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
     <span class="cf-running-header-and-footer__start">Internal</span><span class="cf-running-header-and-footer__end">Page
     5 of 24</span>
   </footer>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ad={name:`Newest version marked current`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},od={name:`Newest version marked current`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
   <header class="cf-running-header-and-footer__header">
     <span class="cf-running-header-and-footer__start">Quarterly cost
     report</span><span class="cf-running-header-and-footer__end">Revision
@@ -9074,7 +9170,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
     <span class="cf-running-header-and-footer__start">Internal</span><span class="cf-running-header-and-footer__end">Page
     5 of 24</span>
   </footer>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},od=[`Sample1`,`Sample2`],id.parameters={...id.parameters,docs:{...id.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},sd=[`Sample1`,`Sample2`],ad.parameters={...ad.parameters,docs:{...ad.parameters?.docs,source:{originalSource:`{
   "name": "Three versions",
   "args": {
     "innerHTML": "<div class=\\"cf-running-header-and-footer cf-running-header-and-footer--preview\\">\\n  <header class=\\"cf-running-header-and-footer__header\\">\\n    <span class=\\"cf-running-header-and-footer__start\\">Quarterly cost\\n    report</span><span class=\\"cf-running-header-and-footer__end\\">Revision\\n    history</span>\\n  </header>\\n  <div class=\\"cf-running-header-and-footer__body\\">\\n    <section class=\\"cf-stack\\" aria-labelledby=\\"rev-heading-a\\">\\n      <h2 class=\\"cf-heading cf-heading--headline-md\\" id=\\"rev-heading-a\\">\\n        Revision history\\n      </h2>\\n      <div\\n        class=\\"cf-table__wrapper\\"\\n        tabindex=\\"0\\"\\n        role=\\"region\\"\\n        aria-labelledby=\\"rev-heading-a\\"\\n      >\\n        <table class=\\"cf-table cf-table--compact\\">\\n          <thead class=\\"cf-table__head\\">\\n            <tr class=\\"cf-table__row\\">\\n              <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Version</th>\\n              <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Date</th>\\n              <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Change</th>\\n              <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Approved by</th>\\n            </tr>\\n          </thead>\\n          <tbody class=\\"cf-table__body\\">\\n            <tr class=\\"cf-table__row\\">\\n              <th\\n                scope=\\"row\\"\\n                class=\\"cf-table__cell cf-table__cell--row-header\\"\\n                data-label=\\"Version\\"\\n              >\\n                1.2\\n              </th>\\n              <td class=\\"cf-table__cell\\" data-label=\\"Date\\">\\n                Oct&nbsp;30,&nbsp;2026\\n              </td>\\n              <td class=\\"cf-table__cell\\" data-label=\\"Change\\">\\n                Added clause 4.6 on label values.\\n              </td>\\n              <td class=\\"cf-table__cell\\" data-label=\\"Approved by\\">\\n                Chief Information Security Officer\\n              </td>\\n            </tr>\\n            <tr class=\\"cf-table__row\\">\\n              <th\\n                scope=\\"row\\"\\n                class=\\"cf-table__cell cf-table__cell--row-header\\"\\n                data-label=\\"Version\\"\\n              >\\n                1.1\\n              </th>\\n              <td class=\\"cf-table__cell\\" data-label=\\"Date\\">\\n                Aug&nbsp;14,&nbsp;2026\\n              </td>\\n              <td class=\\"cf-table__cell\\" data-label=\\"Change\\">\\n                Clarified the scope in clause 1.2 to include container services.\\n              </td>\\n              <td class=\\"cf-table__cell\\" data-label=\\"Approved by\\">\\n                Chief Information Security Officer\\n              </td>\\n            </tr>\\n            <tr class=\\"cf-table__row\\">\\n              <th\\n                scope=\\"row\\"\\n                class=\\"cf-table__cell cf-table__cell--row-header\\"\\n                data-label=\\"Version\\"\\n              >\\n                1.0\\n              </th>\\n              <td class=\\"cf-table__cell\\" data-label=\\"Date\\">\\n                May&nbsp;7,&nbsp;2026\\n              </td>\\n              <td class=\\"cf-table__cell\\" data-label=\\"Change\\">\\n                First approved version.\\n              </td>\\n              <td class=\\"cf-table__cell\\" data-label=\\"Approved by\\">\\n                Chief Technology Officer\\n              </td>\\n            </tr>\\n          </tbody>\\n        </table>\\n      </div>\\n    </section>\\n  </div>\\n  <footer class=\\"cf-running-header-and-footer__footer\\">\\n    <span class=\\"cf-running-header-and-footer__start\\">Internal</span><span class=\\"cf-running-header-and-footer__end\\">Page\\n    5 of 24</span>\\n  </footer>\\n</div>"
@@ -9087,7 +9183,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...id.parameters?.docs?.source}}},ad.parameters={...ad.parameters,docs:{...ad.parameters?.docs,source:{originalSource:`{
+}`,...ad.parameters?.docs?.source}}},od.parameters={...od.parameters,docs:{...od.parameters?.docs,source:{originalSource:`{
   "name": "Newest version marked current",
   "args": {
     "innerHTML": "<div class=\\"cf-running-header-and-footer cf-running-header-and-footer--preview\\">\\n  <header class=\\"cf-running-header-and-footer__header\\">\\n    <span class=\\"cf-running-header-and-footer__start\\">Quarterly cost\\n    report</span><span class=\\"cf-running-header-and-footer__end\\">Revision\\n    history</span>\\n  </header>\\n  <div class=\\"cf-running-header-and-footer__body\\">\\n    <section class=\\"cf-stack\\" aria-labelledby=\\"rev-heading-b\\">\\n      <h2 class=\\"cf-heading cf-heading--headline-md\\" id=\\"rev-heading-b\\">\\n        Revision history\\n      </h2>\\n      <div\\n        class=\\"cf-table__wrapper\\"\\n        tabindex=\\"0\\"\\n        role=\\"region\\"\\n        aria-labelledby=\\"rev-heading-b\\"\\n      >\\n        <table class=\\"cf-table cf-table--compact\\">\\n          <thead class=\\"cf-table__head\\">\\n            <tr class=\\"cf-table__row\\">\\n              <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Version</th>\\n              <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Date</th>\\n              <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Change</th>\\n              <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Approved by</th>\\n            </tr>\\n          </thead>\\n          <tbody class=\\"cf-table__body\\">\\n            <tr class=\\"cf-table__row\\">\\n              <th\\n                scope=\\"row\\"\\n                class=\\"cf-table__cell cf-table__cell--row-header\\"\\n                data-label=\\"Version\\"\\n              >\\n                1.2\\n                <cf-tag label=\\"Current\\"></cf-tag>\\n              </th>\\n              <td class=\\"cf-table__cell\\" data-label=\\"Date\\">\\n                Oct&nbsp;30,&nbsp;2026\\n              </td>\\n              <td class=\\"cf-table__cell\\" data-label=\\"Change\\">\\n                Added clause 4.6 on label values.\\n              </td>\\n              <td class=\\"cf-table__cell\\" data-label=\\"Approved by\\">\\n                Chief Information Security Officer\\n              </td>\\n            </tr>\\n            <tr class=\\"cf-table__row\\">\\n              <th\\n                scope=\\"row\\"\\n                class=\\"cf-table__cell cf-table__cell--row-header\\"\\n                data-label=\\"Version\\"\\n              >\\n                1.1\\n              </th>\\n              <td class=\\"cf-table__cell\\" data-label=\\"Date\\">\\n                Aug&nbsp;14,&nbsp;2026\\n              </td>\\n              <td class=\\"cf-table__cell\\" data-label=\\"Change\\">\\n                Clarified the scope in clause 1.2 to include container services.\\n              </td>\\n              <td class=\\"cf-table__cell\\" data-label=\\"Approved by\\">\\n                Chief Information Security Officer\\n              </td>\\n            </tr>\\n            <tr class=\\"cf-table__row\\">\\n              <th\\n                scope=\\"row\\"\\n                class=\\"cf-table__cell cf-table__cell--row-header\\"\\n                data-label=\\"Version\\"\\n              >\\n                1.0\\n              </th>\\n              <td class=\\"cf-table__cell\\" data-label=\\"Date\\">\\n                May&nbsp;7,&nbsp;2026\\n              </td>\\n              <td class=\\"cf-table__cell\\" data-label=\\"Change\\">\\n                First approved version.\\n              </td>\\n              <td class=\\"cf-table__cell\\" data-label=\\"Approved by\\">\\n                Chief Technology Officer\\n              </td>\\n            </tr>\\n          </tbody>\\n        </table>\\n      </div>\\n    </section>\\n  </div>\\n  <footer class=\\"cf-running-header-and-footer__footer\\">\\n    <span class=\\"cf-running-header-and-footer__start\\">Internal</span><span class=\\"cf-running-header-and-footer__end\\">Page\\n    5 of 24</span>\\n  </footer>\\n</div>"
@@ -9100,7 +9196,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...ad.parameters?.docs?.source}}}})))()}var cd=e({Sample1:()=>ud,Sample2:()=>dd,Sample3:()=>fd,Sample4:()=>pd,__namedExportsOrder:()=>md,default:()=>ld}),ld,ud,dd,fd,pd,md;function hd(){return(hd=t((()=>{r(),ld={render:o,title:`Examples/Emails/Emails`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"Whole emails as plain HTML, each made from one message by `renderEmail(layout, message)` of `confection/email`. Mail programs run no scripts and know no custom properties, so an email holds no components: `renderEmail` writes the colors and sizes of your brand as values, adds the line that an inbox shows beside the subject, and gives a text part too. The layouts are `alert-email`, `announcement-email`, `digest-email` and `single-column-email`."}},confection:{guidance:``,components:{},events:[]}}},ud={name:`Alert, with what happened and what to do`,args:{innerHTML:`<div
+}`,...od.parameters?.docs?.source}}}})))()}var ld=e({Sample1:()=>dd,Sample2:()=>fd,Sample3:()=>pd,Sample4:()=>md,__namedExportsOrder:()=>hd,default:()=>ud}),ud,dd,fd,pd,md,hd;function gd(){return(gd=t((()=>{r(),ud={render:o,title:`Examples/Emails/Emails`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"Whole emails as plain HTML, each made from one message by `renderEmail(layout, message)` of `confection/email`. Mail programs run no scripts and know no custom properties, so an email holds no components: `renderEmail` writes the colors and sizes of your brand as values, adds the line that an inbox shows beside the subject, and gives a text part too. The layouts are `alert-email`, `announcement-email`, `digest-email` and `single-column-email`."}},confection:{guidance:``,components:{},events:[]}}},dd={name:`Alert, with what happened and what to do`,args:{innerHTML:`<div
   role="article"
   aria-roledescription="email"
   aria-label="Records search was unavailable from 14:05 to 14:40 UTC"
@@ -9426,7 +9522,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </td>
     </tr>
   </table>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},dd={name:`Announcement, with a button and a way to unsubscribe`,args:{innerHTML:`<div
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},fd={name:`Announcement, with a button and a way to unsubscribe`,args:{innerHTML:`<div
   role="article"
   aria-roledescription="email"
   aria-label="The project portal opens on November 16"
@@ -9795,7 +9891,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </td>
     </tr>
   </table>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},fd={name:`Digest of a week`,args:{innerHTML:`<div
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},pd={name:`Digest of a week`,args:{innerHTML:`<div
   role="article"
   aria-roledescription="email"
   aria-label="Platform weekly, November 9, 2026"
@@ -10221,7 +10317,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </td>
     </tr>
   </table>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},pd={name:`Message in one column`,args:{innerHTML:`<div
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},md={name:`Message in one column`,args:{innerHTML:`<div
   role="article"
   aria-roledescription="email"
   aria-label="Your project parks-portal-prod is ready"
@@ -10507,7 +10603,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </td>
     </tr>
   </table>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},md=[`Sample1`,`Sample2`,`Sample3`,`Sample4`],ud.parameters={...ud.parameters,docs:{...ud.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},hd=[`Sample1`,`Sample2`,`Sample3`,`Sample4`],dd.parameters={...dd.parameters,docs:{...dd.parameters?.docs,source:{originalSource:`{
   "name": "Alert, with what happened and what to do",
   "args": {
     "innerHTML": "<div\\n  role=\\"article\\"\\n  aria-roledescription=\\"email\\"\\n  aria-label=\\"Records search was unavailable from 14:05 to 14:40 UTC\\"\\n  lang=\\"en\\"\\n  style=\\"background-color: var(--cf-color-background-surface-subtle)\\"\\n>\\n  <table\\n    role=\\"presentation\\"\\n    width=\\"100%\\"\\n    cellpadding=\\"0\\"\\n    cellspacing=\\"0\\"\\n    border=\\"0\\"\\n    style=\\"width: 100%; background-color: var(--cf-color-background-surface-subtle)\\"\\n  >\\n    <tr>\\n      <td\\n        align=\\"center\\"\\n        style=\\"padding: var(--cf-space-300) var(--cf-space-200)\\"\\n      >\\n        <table\\n          role=\\"presentation\\"\\n          width=\\"600\\"\\n          align=\\"center\\"\\n          cellpadding=\\"0\\"\\n          cellspacing=\\"0\\"\\n          border=\\"0\\"\\n          style=\\"width: 100%; max-width: 600px; margin: 0 auto\\"\\n        >\\n          <tr>\\n            <td style=\\"background-color: var(--cf-color-background-brand); padding: var(--cf-space-300)\\">\\n              <table\\n                role=\\"presentation\\"\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n              >\\n                <tr>\\n                  <td\\n                    width=\\"180\\"\\n                    height=\\"56\\"\\n                    style=\\"\\n                      width: 180px;\\n                      height: 56px;\\n                      vertical-align: middle;\\n                      background-color: var(--cf-color-background-brand);\\n                    \\"\\n                  ></td>\\n                  <td\\n                    align=\\"right\\"\\n                    style=\\"\\n                      vertical-align: middle;\\n                      text-align: right;\\n                      color: var(--cf-color-text-on-brand);\\n                      font-family: var(--cf-type-label-md-font-family);\\n                      font-size: var(--cf-type-label-md-font-size);\\n                      font-weight: var(--cf-type-label-md-font-weight);\\n                      line-height: var(--cf-type-label-md-line-height);\\n                    \\"\\n                  >\\n                    Example service\\n                  </td>\\n                </tr>\\n              </table>\\n            </td>\\n          </tr>\\n          <tr>\\n            <td style=\\"\\n                background-color: var(--cf-color-background-surface);\\n                padding: var(--cf-space-400) var(--cf-space-400) var(--cf-space-200);\\n              \\">\\n              <table\\n                role=\\"presentation\\"\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n                style=\\"width: 100%; margin: 0 0 var(--cf-space-300)\\"\\n              >\\n                <tr>\\n                  <td style=\\"\\n                      background-color: var(--cf-color-status-success-background);\\n                      border-left: var(--cf-border-width-heavy) solid var(--cf-color-status-success-icon);\\n                      padding: var(--cf-space-150) var(--cf-space-200);\\n                      color: var(--cf-color-status-success-text);\\n                      font-family: var(--cf-type-title-md-font-family);\\n                      font-size: var(--cf-type-title-md-font-size);\\n                      font-weight: var(--cf-type-title-md-font-weight);\\n                      line-height: var(--cf-type-title-md-line-height);\\n                    \\">\\n                    Resolved, November 9, 2026, 14:40 UTC\\n                  </td>\\n                </tr>\\n              </table>\\n              <h1 style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-headline-sm-font-family);\\n                  font-size: var(--cf-type-headline-sm-font-size);\\n                  font-weight: var(--cf-type-headline-sm-font-weight);\\n                  line-height: var(--cf-type-headline-sm-line-height);\\n                  letter-spacing: var(--cf-type-headline-sm-letter-spacing);\\n                \\">\\n                Records search was unavailable for 35 minutes\\n              </h1>\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-300);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-lg-font-family);\\n                  font-size: var(--cf-type-body-lg-font-size);\\n                  font-weight: var(--cf-type-body-lg-font-weight);\\n                  line-height: var(--cf-type-body-lg-line-height);\\n                \\">\\n                Between 14:05 and 14:40 UTC nobody could sign in to the search.\\n                No data was lost.\\n              </p>\\n              <table\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n                style=\\"\\n                  width: 100%;\\n                  margin: 0 0 var(--cf-space-200);\\n                  background-color: var(--cf-color-background-surface-subtle);\\n                  border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                \\"\\n              >\\n                <tr>\\n                  <th\\n                    scope=\\"row\\"\\n                    align=\\"left\\"\\n                    valign=\\"top\\"\\n                    width=\\"160\\"\\n                    style=\\"\\n                      width: 160px;\\n                      padding: var(--cf-space-150) var(--cf-space-200);\\n                      border-bottom: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                      text-align: left;\\n                      vertical-align: top;\\n                      color: var(--cf-color-text-secondary);\\n                      font-family: var(--cf-type-label-md-font-family);\\n                      font-size: var(--cf-type-label-md-font-size);\\n                      font-weight: var(--cf-type-label-md-font-weight);\\n                      line-height: var(--cf-type-label-md-line-height);\\n                    \\"\\n                  >\\n                    Start\\n                  </th>\\n                  <td\\n                    valign=\\"top\\"\\n                    style=\\"\\n                      padding: var(--cf-space-150) var(--cf-space-200);\\n                      border-bottom: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                      vertical-align: top;\\n                      color: var(--cf-color-text-primary);\\n                      font-family: var(--cf-type-body-md-font-family);\\n                      font-size: var(--cf-type-body-md-font-size);\\n                      font-weight: var(--cf-type-body-md-font-weight);\\n                      line-height: var(--cf-type-body-md-line-height);\\n                    \\"\\n                  >\\n                    14:05 UTC\\n                  </td>\\n                </tr>\\n                <tr>\\n                  <th\\n                    scope=\\"row\\"\\n                    align=\\"left\\"\\n                    valign=\\"top\\"\\n                    width=\\"160\\"\\n                    style=\\"\\n                      width: 160px;\\n                      padding: var(--cf-space-150) var(--cf-space-200);\\n                      border-bottom: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                      text-align: left;\\n                      vertical-align: top;\\n                      color: var(--cf-color-text-secondary);\\n                      font-family: var(--cf-type-label-md-font-family);\\n                      font-size: var(--cf-type-label-md-font-size);\\n                      font-weight: var(--cf-type-label-md-font-weight);\\n                      line-height: var(--cf-type-label-md-line-height);\\n                    \\"\\n                  >\\n                    End\\n                  </th>\\n                  <td\\n                    valign=\\"top\\"\\n                    style=\\"\\n                      padding: var(--cf-space-150) var(--cf-space-200);\\n                      border-bottom: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                      vertical-align: top;\\n                      color: var(--cf-color-text-primary);\\n                      font-family: var(--cf-type-body-md-font-family);\\n                      font-size: var(--cf-type-body-md-font-size);\\n                      font-weight: var(--cf-type-body-md-font-weight);\\n                      line-height: var(--cf-type-body-md-line-height);\\n                    \\"\\n                  >\\n                    14:40 UTC\\n                  </td>\\n                </tr>\\n              </table>\\n              <h2 style=\\"\\n                  margin: var(--cf-space-300) 0 var(--cf-space-100);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-title-sm-font-family);\\n                  font-size: var(--cf-type-title-sm-font-size);\\n                  font-weight: var(--cf-type-title-sm-font-weight);\\n                  line-height: var(--cf-type-title-sm-line-height);\\n                \\">\\n                What we are doing\\n              </h2>\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-md-font-family);\\n                  font-size: var(--cf-type-body-md-font-size);\\n                  font-weight: var(--cf-type-body-md-font-weight);\\n                  line-height: var(--cf-type-body-md-line-height);\\n                \\">\\n                We took back the change that blocked the sign-in. A test now\\n                covers it.\\n              </p>\\n              <h2 style=\\"\\n                  margin: var(--cf-space-300) 0 var(--cf-space-100);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-title-sm-font-family);\\n                  font-size: var(--cf-type-title-sm-font-size);\\n                  font-weight: var(--cf-type-title-sm-font-weight);\\n                  line-height: var(--cf-type-title-sm-line-height);\\n                \\">\\n                What you need to do\\n              </h2>\\n              <ol style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  padding: 0 0 0 var(--cf-space-300);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-md-font-family);\\n                  font-size: var(--cf-type-body-md-font-size);\\n                  line-height: var(--cf-type-body-md-line-height);\\n                \\">\\n                <li style=\\"margin: 0 0 var(--cf-space-050); padding: 0\\">\\n                  Sign in again.\\n                </li>\\n                <li style=\\"margin: 0 0 var(--cf-space-050); padding: 0\\">\\n                  Repeat a search that failed.\\n                </li>\\n              </ol>\\n              <p style=\\"\\n                  margin: var(--cf-space-100) 0 0;\\n                  color: var(--cf-color-text-secondary);\\n                  font-family: var(--cf-type-body-sm-font-family);\\n                  font-size: var(--cf-type-body-sm-font-size);\\n                  line-height: var(--cf-type-body-sm-line-height);\\n                \\">\\n                Questions: write to <a\\n                                  href=\\"mailto:platform@example.com\\"\\n                                  style=\\"color: var(--cf-color-text-link); text-decoration: underline\\"\\n                                  >platform@example.com</a                 >.\\n                For an urgent question, call 303-555-0142.\\n              </p>\\n            </td>\\n          </tr>\\n          <tr>\\n            <td\\n              height=\\"32\\"\\n              style=\\"height: 32px; font-size: 0; line-height: 0; background-color: var(--cf-color-background-surface)\\"\\n            >\\n              &nbsp;\\n            </td>\\n          </tr>\\n          <tr>\\n            <td style=\\"\\n                background-color: var(--cf-color-background-surface-subtle);\\n                padding: var(--cf-space-300) var(--cf-space-400);\\n                color: var(--cf-color-text-secondary);\\n                font-family: var(--cf-type-caption-font-family);\\n                font-size: var(--cf-type-caption-font-size);\\n                font-weight: var(--cf-type-caption-font-weight);\\n                line-height: var(--cf-type-caption-line-height);\\n              \\">\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-sm-font-family);\\n                  font-size: var(--cf-type-body-sm-font-size);\\n                  line-height: var(--cf-type-body-sm-line-height);\\n                \\">\\n                You received this alert because you are a contact of the search\\n                service.\\n              </p>\\n              <p\\n                data-tight\\n                style=\\"margin: 0; color: var(--cf-color-text-primary); font-weight: var(--cf-font-weight-semibold)\\"\\n              >\\n                Example service\\n              </p>\\n              <p style=\\"margin: 0 0 var(--cf-space-200)\\">\\n                100 Example Street, Exampleville, EX 00000\\n              </p>\\n              <p style=\\"margin: 0 0 var(--cf-space-200)\\">\\n                <a                   href=\\"https://example.com/message\\"\\n                                  style=\\"color: var(--cf-color-text-link); text-decoration: underline\\"\\n                                  >View in browser</a\\n                                ><span style=\\"padding: 0 var(--cf-space-100); color: var(--cf-color-border-strong)\\">|</span\\n                                ><a\\n                                  href=\\"https://example.com/privacy\\"\\n                                  style=\\"color: var(--cf-color-text-link); text-decoration: underline\\"\\n                                  >Privacy policy</a                 >\\n              </p>\\n              <p style=\\"\\n                  margin: 0;\\n                  padding-top: var(--cf-space-200);\\n                  border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                \\">\\n                This message is for the person it is addressed to. If you\\n                received it by mistake, tell the sender and delete it.\\n              </p>\\n            </td>\\n          </tr>\\n        </table>\\n      </td>\\n    </tr>\\n  </table>\\n</div>"
@@ -10520,7 +10616,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...ud.parameters?.docs?.source}}},dd.parameters={...dd.parameters,docs:{...dd.parameters?.docs,source:{originalSource:`{
+}`,...dd.parameters?.docs?.source}}},fd.parameters={...fd.parameters,docs:{...fd.parameters?.docs,source:{originalSource:`{
   "name": "Announcement, with a button and a way to unsubscribe",
   "args": {
     "innerHTML": "<div\\n  role=\\"article\\"\\n  aria-roledescription=\\"email\\"\\n  aria-label=\\"The project portal opens on November 16\\"\\n  lang=\\"en\\"\\n  style=\\"background-color: var(--cf-color-background-surface-subtle)\\"\\n>\\n  <table\\n    role=\\"presentation\\"\\n    width=\\"100%\\"\\n    cellpadding=\\"0\\"\\n    cellspacing=\\"0\\"\\n    border=\\"0\\"\\n    style=\\"width: 100%; background-color: var(--cf-color-background-surface-subtle)\\"\\n  >\\n    <tr>\\n      <td\\n        align=\\"center\\"\\n        style=\\"padding: var(--cf-space-300) var(--cf-space-200)\\"\\n      >\\n        <table\\n          role=\\"presentation\\"\\n          width=\\"600\\"\\n          align=\\"center\\"\\n          cellpadding=\\"0\\"\\n          cellspacing=\\"0\\"\\n          border=\\"0\\"\\n          style=\\"width: 100%; max-width: 600px; margin: 0 auto\\"\\n        >\\n          <tr>\\n            <td style=\\"background-color: var(--cf-color-background-brand); padding: var(--cf-space-300)\\">\\n              <table\\n                role=\\"presentation\\"\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n              >\\n                <tr>\\n                  <td\\n                    width=\\"180\\"\\n                    height=\\"56\\"\\n                    style=\\"\\n                      width: 180px;\\n                      height: 56px;\\n                      vertical-align: middle;\\n                      background-color: var(--cf-color-background-brand);\\n                    \\"\\n                  ></td>\\n                  <td\\n                    align=\\"right\\"\\n                    style=\\"\\n                      vertical-align: middle;\\n                      text-align: right;\\n                      color: var(--cf-color-text-on-brand);\\n                      font-family: var(--cf-type-label-md-font-family);\\n                      font-size: var(--cf-type-label-md-font-size);\\n                      font-weight: var(--cf-type-label-md-font-weight);\\n                      line-height: var(--cf-type-label-md-line-height);\\n                    \\"\\n                  >\\n                    Example service\\n                  </td>\\n                </tr>\\n              </table>\\n            </td>\\n          </tr>\\n          <tr>\\n            <td style=\\"\\n                background-color: var(--cf-color-background-surface);\\n                padding: var(--cf-space-400) var(--cf-space-400) var(--cf-space-200);\\n              \\">\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-100);\\n                  color: var(--cf-color-text-brand);\\n                  font-family: var(--cf-type-eyebrow-font-family);\\n                  font-size: var(--cf-type-eyebrow-font-size);\\n                  font-weight: var(--cf-type-eyebrow-font-weight);\\n                  line-height: var(--cf-type-eyebrow-line-height);\\n                  letter-spacing: var(--cf-type-eyebrow-letter-spacing);\\n                  text-transform: var(--cf-type-eyebrow-text-transform);\\n                \\">\\n                New service\\n              </p>\\n              <h1 style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-headline-sm-font-family);\\n                  font-size: var(--cf-type-headline-sm-font-size);\\n                  font-weight: var(--cf-type-headline-sm-font-weight);\\n                  line-height: var(--cf-type-headline-sm-line-height);\\n                  letter-spacing: var(--cf-type-headline-sm-letter-spacing);\\n                \\">\\n                The project portal opens on November 16\\n              </h1>\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-300);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-lg-font-family);\\n                  font-size: var(--cf-type-body-lg-font-size);\\n                  font-weight: var(--cf-type-body-lg-font-weight);\\n                  line-height: var(--cf-type-body-lg-line-height);\\n                \\">\\n                Request projects, follow approvals and see the cost of each\\n                month in one place.\\n              </p>\\n              <table\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n                style=\\"\\n                  width: 100%;\\n                  margin: 0 0 var(--cf-space-200);\\n                  background-color: var(--cf-color-background-surface-subtle);\\n                  border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                \\"\\n              >\\n                <tr>\\n                  <th\\n                    scope=\\"row\\"\\n                    align=\\"left\\"\\n                    valign=\\"top\\"\\n                    width=\\"160\\"\\n                    style=\\"\\n                      width: 160px;\\n                      padding: var(--cf-space-150) var(--cf-space-200);\\n                      border-bottom: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                      text-align: left;\\n                      vertical-align: top;\\n                      color: var(--cf-color-text-secondary);\\n                      font-family: var(--cf-type-label-md-font-family);\\n                      font-size: var(--cf-type-label-md-font-size);\\n                      font-weight: var(--cf-type-label-md-font-weight);\\n                      line-height: var(--cf-type-label-md-line-height);\\n                    \\"\\n                  >\\n                    Opens\\n                  </th>\\n                  <td\\n                    valign=\\"top\\"\\n                    style=\\"\\n                      padding: var(--cf-space-150) var(--cf-space-200);\\n                      border-bottom: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                      vertical-align: top;\\n                      color: var(--cf-color-text-primary);\\n                      font-family: var(--cf-type-body-md-font-family);\\n                      font-size: var(--cf-type-body-md-font-size);\\n                      font-weight: var(--cf-type-body-md-font-weight);\\n                      line-height: var(--cf-type-body-md-line-height);\\n                    \\"\\n                  >\\n                    November 16, 2026\\n                  </td>\\n                </tr>\\n                <tr>\\n                  <th\\n                    scope=\\"row\\"\\n                    align=\\"left\\"\\n                    valign=\\"top\\"\\n                    width=\\"160\\"\\n                    style=\\"\\n                      width: 160px;\\n                      padding: var(--cf-space-150) var(--cf-space-200);\\n                      border-bottom: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                      text-align: left;\\n                      vertical-align: top;\\n                      color: var(--cf-color-text-secondary);\\n                      font-family: var(--cf-type-label-md-font-family);\\n                      font-size: var(--cf-type-label-md-font-size);\\n                      font-weight: var(--cf-type-label-md-font-weight);\\n                      line-height: var(--cf-type-label-md-line-height);\\n                    \\"\\n                  >\\n                    For\\n                  </th>\\n                  <td\\n                    valign=\\"top\\"\\n                    style=\\"\\n                      padding: var(--cf-space-150) var(--cf-space-200);\\n                      border-bottom: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                      vertical-align: top;\\n                      color: var(--cf-color-text-primary);\\n                      font-family: var(--cf-type-body-md-font-family);\\n                      font-size: var(--cf-type-body-md-font-size);\\n                      font-weight: var(--cf-type-body-md-font-weight);\\n                      line-height: var(--cf-type-body-md-line-height);\\n                    \\"\\n                  >\\n                    All departments\\n                  </td>\\n                </tr>\\n              </table>\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-md-font-family);\\n                  font-size: var(--cf-type-body-md-font-size);\\n                  font-weight: var(--cf-type-body-md-font-weight);\\n                  line-height: var(--cf-type-body-md-line-height);\\n                \\">\\n                The portal takes the place of requests by email.\\n              </p>\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-md-font-family);\\n                  font-size: var(--cf-type-body-md-font-size);\\n                  font-weight: var(--cf-type-body-md-font-weight);\\n                  line-height: var(--cf-type-body-md-line-height);\\n                \\">\\n                Each department names 2 administrators, who add the owners of\\n                its projects.\\n              </p>\\n              <table\\n                role=\\"presentation\\"\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n              >\\n                <tr>\\n                  <td style=\\"padding: var(--cf-space-100) 0 var(--cf-space-300)\\">\\n                    <table\\n                      role=\\"presentation\\"\\n                      cellpadding=\\"0\\"\\n                      cellspacing=\\"0\\"\\n                      border=\\"0\\"\\n                      style=\\"margin: 0\\"\\n                    >\\n                      <tr>\\n                        <td style=\\"\\n                            background-color: var(--cf-color-action-primary-background);\\n                            border-radius: var(--cf-radius-action);\\n                            mso-padding-alt: var(--cf-space-150) var(--cf-space-300);\\n                          \\">\\n                          <a\\n                            data-button\\n                            href=\\"https://example.com/portal\\"\\n                            style=\\"\\n                              display: inline-block;\\n                              padding: var(--cf-space-150) var(--cf-space-300);\\n                              min-height: 44px;\\n                              box-sizing: border-box;\\n                              color: var(--cf-color-action-primary-text);\\n                              background-color: var(--cf-color-action-primary-background);\\n                              border-radius: var(--cf-radius-action);\\n                              font-family: var(--cf-type-label-lg-font-family);\\n                              font-size: var(--cf-type-label-lg-font-size);\\n                              font-weight: var(--cf-type-label-lg-font-weight);\\n                              line-height: var(--cf-type-label-lg-line-height);\\n                              text-decoration: none;\\n                            \\"\\n                          >\\n                            Name your administrators\\n                          </a\\n                          >\\n                        </td>\\n                      </tr>\\n                    </table>\\n                  </td>\\n                </tr>\\n              </table>\\n              <p style=\\"\\n                  margin: var(--cf-space-100) 0 0;\\n                  color: var(--cf-color-text-secondary);\\n                  font-family: var(--cf-type-body-sm-font-family);\\n                  font-size: var(--cf-type-body-sm-font-size);\\n                  line-height: var(--cf-type-body-sm-line-height);\\n                \\">\\n                Questions: write to <a\\n                                  href=\\"mailto:platform@example.com\\"\\n                                  style=\\"color: var(--cf-color-text-link); text-decoration: underline\\"\\n                                  >platform@example.com</a                 >,\\n                weekdays from 8:00 to 17:00.\\n              </p>\\n            </td>\\n          </tr>\\n          <tr>\\n            <td\\n              height=\\"32\\"\\n              style=\\"height: 32px; font-size: 0; line-height: 0; background-color: var(--cf-color-background-surface)\\"\\n            >\\n              &nbsp;\\n            </td>\\n          </tr>\\n          <tr>\\n            <td style=\\"\\n                background-color: var(--cf-color-background-surface-subtle);\\n                padding: var(--cf-space-300) var(--cf-space-400);\\n                color: var(--cf-color-text-secondary);\\n                font-family: var(--cf-type-caption-font-family);\\n                font-size: var(--cf-type-caption-font-size);\\n                font-weight: var(--cf-type-caption-font-weight);\\n                line-height: var(--cf-type-caption-line-height);\\n              \\">\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-sm-font-family);\\n                  font-size: var(--cf-type-body-sm-font-size);\\n                  line-height: var(--cf-type-body-sm-line-height);\\n                \\">\\n                You received this email because you own a project.\\n              </p>\\n              <p\\n                data-tight\\n                style=\\"margin: 0; color: var(--cf-color-text-primary); font-weight: var(--cf-font-weight-semibold)\\"\\n              >\\n                Example service\\n              </p>\\n              <p style=\\"margin: 0 0 var(--cf-space-200)\\">\\n                100 Example Street, Exampleville, EX 00000\\n              </p>\\n              <p style=\\"margin: 0 0 var(--cf-space-200)\\">\\n                <a                   href=\\"https://example.com/message\\"\\n                                  style=\\"color: var(--cf-color-text-link); text-decoration: underline\\"\\n                                  >View in browser</a\\n                                ><span style=\\"padding: 0 var(--cf-space-100); color: var(--cf-color-border-strong)\\">|</span\\n                                ><a\\n                                  href=\\"https://example.com/privacy\\"\\n                                  style=\\"color: var(--cf-color-text-link); text-decoration: underline\\"\\n                                  >Privacy policy</a                 >\\n              </p>\\n              <p style=\\"\\n                  margin: 0;\\n                  padding-top: var(--cf-space-200);\\n                  border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                \\">\\n                This message is for the person it is addressed to. If you\\n                received it by mistake, tell the sender and delete it.\\n              </p>\\n            </td>\\n          </tr>\\n          <tr>\\n            <td style=\\"\\n                background-color: var(--cf-color-background-surface-subtle);\\n                border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                padding: var(--cf-space-200) var(--cf-space-400);\\n                color: var(--cf-color-text-secondary);\\n                font-family: var(--cf-type-caption-font-family);\\n                font-size: var(--cf-type-caption-font-size);\\n                font-weight: var(--cf-type-caption-font-weight);\\n                line-height: var(--cf-type-caption-line-height);\\n              \\">\\n              <p style=\\"margin: 0\\">\\n                You are on the list for platform updates. <a\\n                                  href=\\"https://example.com/unsubscribe\\"\\n                                  style=\\"\\n                                    color: var(--cf-color-text-link);\\n                                    font-weight: var(--cf-font-weight-semibold);\\n                                    text-decoration: underline;\\n                                  \\"                   >Unsubscribe</a\\n                                ><span style=\\"padding: 0 var(--cf-space-100); color: var(--cf-color-border-strong)\\">|</span\\n                                ><a\\n                                  href=\\"https://example.com/preferences\\"\\n                                  style=\\"\\n                                    color: var(--cf-color-text-link);\\n                                    font-weight: var(--cf-font-weight-semibold);\\n                                    text-decoration: underline;\\n                                  \\"                   >Manage preferences</a\\n                                >\\n              </p>\\n            </td>\\n          </tr>\\n        </table>\\n      </td>\\n    </tr>\\n  </table>\\n</div>"
@@ -10533,7 +10629,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...dd.parameters?.docs?.source}}},fd.parameters={...fd.parameters,docs:{...fd.parameters?.docs,source:{originalSource:`{
+}`,...fd.parameters?.docs?.source}}},pd.parameters={...pd.parameters,docs:{...pd.parameters?.docs,source:{originalSource:`{
   "name": "Digest of a week",
   "args": {
     "innerHTML": "<div\\n  role=\\"article\\"\\n  aria-roledescription=\\"email\\"\\n  aria-label=\\"Platform weekly, November 9, 2026\\"\\n  lang=\\"en\\"\\n  style=\\"background-color: var(--cf-color-background-surface-subtle)\\"\\n>\\n  <table\\n    role=\\"presentation\\"\\n    width=\\"100%\\"\\n    cellpadding=\\"0\\"\\n    cellspacing=\\"0\\"\\n    border=\\"0\\"\\n    style=\\"width: 100%; background-color: var(--cf-color-background-surface-subtle)\\"\\n  >\\n    <tr>\\n      <td\\n        align=\\"center\\"\\n        style=\\"padding: var(--cf-space-300) var(--cf-space-200)\\"\\n      >\\n        <table\\n          role=\\"presentation\\"\\n          width=\\"600\\"\\n          align=\\"center\\"\\n          cellpadding=\\"0\\"\\n          cellspacing=\\"0\\"\\n          border=\\"0\\"\\n          style=\\"width: 100%; max-width: 600px; margin: 0 auto\\"\\n        >\\n          <tr>\\n            <td style=\\"background-color: var(--cf-color-background-brand); padding: var(--cf-space-300)\\">\\n              <table\\n                role=\\"presentation\\"\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n              >\\n                <tr>\\n                  <td\\n                    width=\\"180\\"\\n                    height=\\"56\\"\\n                    style=\\"\\n                      width: 180px;\\n                      height: 56px;\\n                      vertical-align: middle;\\n                      background-color: var(--cf-color-background-brand);\\n                    \\"\\n                  ></td>\\n                  <td\\n                    align=\\"right\\"\\n                    style=\\"\\n                      vertical-align: middle;\\n                      text-align: right;\\n                      color: var(--cf-color-text-on-brand);\\n                      font-family: var(--cf-type-label-md-font-family);\\n                      font-size: var(--cf-type-label-md-font-size);\\n                      font-weight: var(--cf-type-label-md-font-weight);\\n                      line-height: var(--cf-type-label-md-line-height);\\n                    \\"\\n                  >\\n                    Example service\\n                  </td>\\n                </tr>\\n              </table>\\n            </td>\\n          </tr>\\n          <tr>\\n            <td style=\\"\\n                background-color: var(--cf-color-background-surface);\\n                padding: var(--cf-space-400) var(--cf-space-400) var(--cf-space-200);\\n              \\">\\n              <h1 style=\\"\\n                  margin: 0 0 var(--cf-space-050);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-headline-sm-font-family);\\n                  font-size: var(--cf-type-headline-sm-font-size);\\n                  font-weight: var(--cf-type-headline-sm-font-weight);\\n                  line-height: var(--cf-type-headline-sm-line-height);\\n                  letter-spacing: var(--cf-type-headline-sm-letter-spacing);\\n                \\">\\n                Platform weekly\\n              </h1>\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  color: var(--cf-color-text-brand);\\n                  font-family: var(--cf-type-eyebrow-font-family);\\n                  font-size: var(--cf-type-eyebrow-font-size);\\n                  font-weight: var(--cf-type-eyebrow-font-weight);\\n                  line-height: var(--cf-type-eyebrow-line-height);\\n                  letter-spacing: var(--cf-type-eyebrow-letter-spacing);\\n                  text-transform: var(--cf-type-eyebrow-text-transform);\\n                \\">\\n                November 9, 2026\\n              </p>\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-300);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-lg-font-family);\\n                  font-size: var(--cf-type-body-lg-font-size);\\n                  font-weight: var(--cf-type-body-lg-font-weight);\\n                  line-height: var(--cf-type-body-lg-line-height);\\n                \\">\\n                Two changes this week, and one decision.\\n              </p>\\n              <table\\n                role=\\"presentation\\"\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n                style=\\"width: 100%; margin: 0 0 var(--cf-space-200)\\"\\n              >\\n                <tr>\\n                  <td style=\\"\\n                      background-color: var(--cf-color-status-warning-background);\\n                      border-left: var(--cf-border-width-heavy) solid var(--cf-color-status-warning-icon);\\n                      padding: var(--cf-space-200);\\n                      color: var(--cf-color-status-warning-text);\\n                      font-family: var(--cf-type-body-md-font-family);\\n                      font-size: var(--cf-type-body-md-font-size);\\n                      line-height: var(--cf-type-body-md-line-height);\\n                    \\">\\n                    <p style=\\"\\n                        margin: 0 0 var(--cf-space-050);\\n                        color: var(--cf-color-status-warning-text);\\n                        font-family: var(--cf-type-title-sm-font-family);\\n                        font-size: var(--cf-type-title-sm-font-size);\\n                        font-weight: var(--cf-type-title-sm-font-weight);\\n                        line-height: var(--cf-type-title-sm-line-height);\\n                      \\">\\n                      Decision by November 20\\n                    </p>\\n                    <p style=\\"margin: 0; color: var(--cf-color-status-warning-text)\\">\\n                      Approve or decline the discount for virtual machines.\\n                    </p>\\n                  </td>\\n                </tr>\\n              </table>\\n              <table\\n                role=\\"presentation\\"\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n                style=\\"width: 100%; margin: 0 0 var(--cf-space-200)\\"\\n              >\\n                <tr>\\n                  <td\\n                    width=\\"33%\\"\\n                    valign=\\"top\\"\\n                    style=\\"\\n                      width: 33%;\\n                      background-color: var(--cf-color-background-surface-subtle);\\n                      padding: var(--cf-space-150) var(--cf-space-200);\\n                      border-left: var(--cf-border-width-thick) solid var(--cf-color-background-surface);\\n                    \\"\\n                  >\\n                    <p style=\\"\\n                        margin: 0;\\n                        color: var(--cf-color-text-secondary);\\n                        font-family: var(--cf-type-label-md-font-family);\\n                        font-size: var(--cf-type-label-md-font-size);\\n                        font-weight: var(--cf-type-label-md-font-weight);\\n                        line-height: var(--cf-type-label-md-line-height);\\n                      \\">\\n                      Projects\\n                    </p>\\n                    <p style=\\"\\n                        margin: var(--cf-space-050) 0 0;\\n                        color: var(--cf-color-text-primary);\\n                        font-family: var(--cf-type-headline-sm-font-family);\\n                        font-size: var(--cf-type-metric-md-font-size);\\n                        font-weight: var(--cf-type-metric-md-font-weight);\\n                        line-height: var(--cf-type-metric-md-line-height);\\n                        letter-spacing: var(--cf-type-metric-md-letter-spacing);\\n                      \\">\\n                      212\\n                    </p>\\n                  </td>\\n                  <td\\n                    width=\\"33%\\"\\n                    valign=\\"top\\"\\n                    style=\\"\\n                      width: 33%;\\n                      background-color: var(--cf-color-background-surface-subtle);\\n                      padding: var(--cf-space-150) var(--cf-space-200);\\n                      border-left: var(--cf-border-width-thick) solid var(--cf-color-background-surface);\\n                    \\"\\n                  >\\n                    <p style=\\"\\n                        margin: 0;\\n                        color: var(--cf-color-text-secondary);\\n                        font-family: var(--cf-type-label-md-font-family);\\n                        font-size: var(--cf-type-label-md-font-size);\\n                        font-weight: var(--cf-type-label-md-font-weight);\\n                        line-height: var(--cf-type-label-md-line-height);\\n                      \\">\\n                      Critical findings\\n                    </p>\\n                    <p style=\\"\\n                        margin: var(--cf-space-050) 0 0;\\n                        color: var(--cf-color-text-primary);\\n                        font-family: var(--cf-type-headline-sm-font-family);\\n                        font-size: var(--cf-type-metric-md-font-size);\\n                        font-weight: var(--cf-type-metric-md-font-weight);\\n                        line-height: var(--cf-type-metric-md-line-height);\\n                        letter-spacing: var(--cf-type-metric-md-letter-spacing);\\n                      \\">\\n                      3\\n                    </p>\\n                  </td>\\n                </tr>\\n              </table>\\n              <table\\n                role=\\"presentation\\"\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n                style=\\"width: 100%\\"\\n              >\\n                <tr>\\n                  <td style=\\"\\n                      padding: var(--cf-space-300) 0;\\n                      border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                    \\">\\n                    <p style=\\"\\n                        margin: 0 0 var(--cf-space-050);\\n                        color: var(--cf-color-text-brand);\\n                        font-family: var(--cf-type-eyebrow-font-family);\\n                        font-size: var(--cf-type-eyebrow-font-size);\\n                        font-weight: var(--cf-type-eyebrow-font-weight);\\n                        line-height: var(--cf-type-eyebrow-line-height);\\n                        letter-spacing: var(--cf-type-eyebrow-letter-spacing);\\n                        text-transform: var(--cf-type-eyebrow-text-transform);\\n                      \\">\\n                      Security\\n                    </p>\\n                    <p style=\\"\\n                        margin: 0 0 var(--cf-space-100);\\n                        font-family: var(--cf-type-title-md-font-family);\\n                        font-size: var(--cf-type-title-md-font-size);\\n                        font-weight: var(--cf-type-title-md-font-weight);\\n                        line-height: var(--cf-type-title-md-line-height);\\n                      \\">\\n                      <a\\n                        href=\\"https://example.com/findings\\"\\n                        style=\\"color: var(--cf-color-text-link); text-decoration: underline\\"\\n                      >\\n                        Critical findings fell from 5 to 3\\n                      </a\\n                      >\\n                    </p>\\n                    <p style=\\"\\n                        margin: 0 0 var(--cf-space-100);\\n                        color: var(--cf-color-text-primary);\\n                        font-family: var(--cf-type-body-md-font-family);\\n                        font-size: var(--cf-type-body-md-font-size);\\n                        font-weight: var(--cf-type-body-md-font-weight);\\n                        line-height: var(--cf-type-body-md-line-height);\\n                      \\">\\n                      One of them is past its target of 7 days.\\n                    </p>\\n                    <p style=\\"\\n                        margin: 0;\\n                        color: var(--cf-color-text-secondary);\\n                        font-family: var(--cf-type-caption-font-family);\\n                        font-size: var(--cf-type-caption-font-size);\\n                        font-weight: var(--cf-type-caption-font-weight);\\n                        line-height: var(--cf-type-caption-line-height);\\n                      \\">\\n                      November 6\\n                    </p>\\n                  </td>\\n                </tr>\\n              </table>\\n              <table\\n                role=\\"presentation\\"\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n                style=\\"width: 100%\\"\\n              >\\n                <tr>\\n                  <td style=\\"\\n                      padding: var(--cf-space-300) 0;\\n                      border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                    \\">\\n                    <p style=\\"\\n                        margin: 0 0 var(--cf-space-050);\\n                        color: var(--cf-color-text-brand);\\n                        font-family: var(--cf-type-eyebrow-font-family);\\n                        font-size: var(--cf-type-eyebrow-font-size);\\n                        font-weight: var(--cf-type-eyebrow-font-weight);\\n                        line-height: var(--cf-type-eyebrow-line-height);\\n                        letter-spacing: var(--cf-type-eyebrow-letter-spacing);\\n                        text-transform: var(--cf-type-eyebrow-text-transform);\\n                      \\">\\n                      Cost\\n                    </p>\\n                    <p style=\\"\\n                        margin: 0 0 var(--cf-space-100);\\n                        font-family: var(--cf-type-title-md-font-family);\\n                        font-size: var(--cf-type-title-md-font-size);\\n                        font-weight: var(--cf-type-title-md-font-weight);\\n                        line-height: var(--cf-type-title-md-line-height);\\n                      \\">\\n                      <a\\n                        href=\\"https://example.com/cost\\"\\n                        style=\\"color: var(--cf-color-text-link); text-decoration: underline\\"\\n                      >\\n                        Spend rose 8.0 percent in the third quarter\\n                      </a\\n                      >\\n                    </p>\\n                    <p style=\\"\\n                        margin: 0 0 var(--cf-space-100);\\n                        color: var(--cf-color-text-primary);\\n                        font-family: var(--cf-type-body-md-font-family);\\n                        font-size: var(--cf-type-body-md-font-size);\\n                        font-weight: var(--cf-type-body-md-font-weight);\\n                        line-height: var(--cf-type-body-md-line-height);\\n                      \\">\\n                      It is $34,600 under the approved budget.\\n                    </p>\\n                    <p style=\\"\\n                        margin: 0;\\n                        color: var(--cf-color-text-secondary);\\n                        font-family: var(--cf-type-caption-font-family);\\n                        font-size: var(--cf-type-caption-font-size);\\n                        font-weight: var(--cf-type-caption-font-weight);\\n                        line-height: var(--cf-type-caption-line-height);\\n                      \\">\\n                      November 4\\n                    </p>\\n                  </td>\\n                </tr>\\n              </table>\\n            </td>\\n          </tr>\\n          <tr>\\n            <td style=\\"\\n                background-color: var(--cf-color-background-surface-subtle);\\n                padding: var(--cf-space-300) var(--cf-space-400);\\n                color: var(--cf-color-text-secondary);\\n                font-family: var(--cf-type-caption-font-family);\\n                font-size: var(--cf-type-caption-font-size);\\n                font-weight: var(--cf-type-caption-font-weight);\\n                line-height: var(--cf-type-caption-line-height);\\n              \\">\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-sm-font-family);\\n                  font-size: var(--cf-type-body-sm-font-size);\\n                  line-height: var(--cf-type-body-sm-line-height);\\n                \\">\\n                You received this email because you subscribed to the weekly\\n                digest.\\n              </p>\\n              <p\\n                data-tight\\n                style=\\"margin: 0; color: var(--cf-color-text-primary); font-weight: var(--cf-font-weight-semibold)\\"\\n              >\\n                Example service\\n              </p>\\n              <p style=\\"margin: 0 0 var(--cf-space-200)\\">\\n                100 Example Street, Exampleville, EX 00000\\n              </p>\\n              <p style=\\"margin: 0 0 var(--cf-space-200)\\">\\n                <a                   href=\\"https://example.com/message\\"\\n                                  style=\\"color: var(--cf-color-text-link); text-decoration: underline\\"\\n                                  >View in browser</a\\n                                ><span style=\\"padding: 0 var(--cf-space-100); color: var(--cf-color-border-strong)\\">|</span\\n                                ><a\\n                                  href=\\"https://example.com/privacy\\"\\n                                  style=\\"color: var(--cf-color-text-link); text-decoration: underline\\"\\n                                  >Privacy policy</a                 >\\n              </p>\\n              <p style=\\"\\n                  margin: 0;\\n                  padding-top: var(--cf-space-200);\\n                  border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                \\">\\n                This message is for the person it is addressed to. If you\\n                received it by mistake, tell the sender and delete it.\\n              </p>\\n            </td>\\n          </tr>\\n          <tr>\\n            <td style=\\"\\n                background-color: var(--cf-color-background-surface-subtle);\\n                border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                padding: var(--cf-space-200) var(--cf-space-400);\\n                color: var(--cf-color-text-secondary);\\n                font-family: var(--cf-type-caption-font-family);\\n                font-size: var(--cf-type-caption-font-size);\\n                font-weight: var(--cf-type-caption-font-weight);\\n                line-height: var(--cf-type-caption-line-height);\\n              \\">\\n              <p style=\\"margin: 0\\">\\n                You are on the list for platform updates. <a\\n                                  href=\\"https://example.com/unsubscribe\\"\\n                                  style=\\"\\n                                    color: var(--cf-color-text-link);\\n                                    font-weight: var(--cf-font-weight-semibold);\\n                                    text-decoration: underline;\\n                                  \\"                   >Unsubscribe</a\\n                                ><span style=\\"padding: 0 var(--cf-space-100); color: var(--cf-color-border-strong)\\">|</span\\n                                ><a\\n                                  href=\\"https://example.com/preferences\\"\\n                                  style=\\"\\n                                    color: var(--cf-color-text-link);\\n                                    font-weight: var(--cf-font-weight-semibold);\\n                                    text-decoration: underline;\\n                                  \\"                   >Manage preferences</a\\n                                >\\n              </p>\\n            </td>\\n          </tr>\\n        </table>\\n      </td>\\n    </tr>\\n  </table>\\n</div>"
@@ -10546,7 +10642,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...fd.parameters?.docs?.source}}},pd.parameters={...pd.parameters,docs:{...pd.parameters?.docs,source:{originalSource:`{
+}`,...pd.parameters?.docs?.source}}},md.parameters={...md.parameters,docs:{...md.parameters?.docs,source:{originalSource:`{
   "name": "Message in one column",
   "args": {
     "innerHTML": "<div\\n  role=\\"article\\"\\n  aria-roledescription=\\"email\\"\\n  aria-label=\\"Your project parks-portal-prod is ready\\"\\n  lang=\\"en\\"\\n  style=\\"background-color: var(--cf-color-background-surface-subtle)\\"\\n>\\n  <table\\n    role=\\"presentation\\"\\n    width=\\"100%\\"\\n    cellpadding=\\"0\\"\\n    cellspacing=\\"0\\"\\n    border=\\"0\\"\\n    style=\\"width: 100%; background-color: var(--cf-color-background-surface-subtle)\\"\\n  >\\n    <tr>\\n      <td\\n        align=\\"center\\"\\n        style=\\"padding: var(--cf-space-300) var(--cf-space-200)\\"\\n      >\\n        <table\\n          role=\\"presentation\\"\\n          width=\\"600\\"\\n          align=\\"center\\"\\n          cellpadding=\\"0\\"\\n          cellspacing=\\"0\\"\\n          border=\\"0\\"\\n          style=\\"width: 100%; max-width: 600px; margin: 0 auto\\"\\n        >\\n          <tr>\\n            <td style=\\"background-color: var(--cf-color-background-brand); padding: var(--cf-space-300)\\">\\n              <table\\n                role=\\"presentation\\"\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n              >\\n                <tr>\\n                  <td\\n                    width=\\"180\\"\\n                    height=\\"56\\"\\n                    style=\\"\\n                      width: 180px;\\n                      height: 56px;\\n                      vertical-align: middle;\\n                      background-color: var(--cf-color-background-brand);\\n                    \\"\\n                  ></td>\\n                  <td\\n                    align=\\"right\\"\\n                    style=\\"\\n                      vertical-align: middle;\\n                      text-align: right;\\n                      color: var(--cf-color-text-on-brand);\\n                      font-family: var(--cf-type-label-md-font-family);\\n                      font-size: var(--cf-type-label-md-font-size);\\n                      font-weight: var(--cf-type-label-md-font-weight);\\n                      line-height: var(--cf-type-label-md-line-height);\\n                    \\"\\n                  >\\n                    Example service\\n                  </td>\\n                </tr>\\n              </table>\\n            </td>\\n          </tr>\\n          <tr>\\n            <td style=\\"\\n                background-color: var(--cf-color-background-surface);\\n                padding: var(--cf-space-400) var(--cf-space-400) var(--cf-space-200);\\n              \\">\\n              <h1 style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-headline-sm-font-family);\\n                  font-size: var(--cf-type-headline-sm-font-size);\\n                  font-weight: var(--cf-type-headline-sm-font-weight);\\n                  line-height: var(--cf-type-headline-sm-line-height);\\n                  letter-spacing: var(--cf-type-headline-sm-letter-spacing);\\n                \\">\\n                Your project is ready\\n              </h1>\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-lg-font-family);\\n                  font-size: var(--cf-type-body-lg-font-size);\\n                  font-weight: var(--cf-type-body-lg-font-weight);\\n                  line-height: var(--cf-type-body-lg-line-height);\\n                \\">\\n                The project parks-portal-prod was made on November 2, 2026.\\n              </p>\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-md-font-family);\\n                  font-size: var(--cf-type-body-md-font-size);\\n                  font-weight: var(--cf-type-body-md-font-weight);\\n                  line-height: var(--cf-type-body-md-line-height);\\n                \\">\\n                Sign in with your office account to add the people who work on\\n                it.\\n              </p>\\n              <ul style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  padding: 0 0 0 var(--cf-space-300);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-md-font-family);\\n                  font-size: var(--cf-type-body-md-font-size);\\n                  line-height: var(--cf-type-body-md-line-height);\\n                \\">\\n                <li style=\\"margin: 0 0 var(--cf-space-050); padding: 0\\">\\n                  The budget is $4,000 a month.\\n                </li>\\n                <li style=\\"margin: 0 0 var(--cf-space-050); padding: 0\\">\\n                  The first cost report comes on December 1.\\n                </li>\\n              </ul>\\n              <table\\n                role=\\"presentation\\"\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n                style=\\"width: 100%; margin: 0 0 var(--cf-space-200)\\"\\n              >\\n                <tr>\\n                  <td style=\\"\\n                      background-color: var(--cf-color-status-info-background);\\n                      border-left: var(--cf-border-width-heavy) solid var(--cf-color-status-info-icon);\\n                      padding: var(--cf-space-200);\\n                      color: var(--cf-color-status-info-text);\\n                      font-family: var(--cf-type-body-md-font-family);\\n                      font-size: var(--cf-type-body-md-font-size);\\n                      line-height: var(--cf-type-body-md-line-height);\\n                    \\">\\n                    <p style=\\"\\n                        margin: 0 0 var(--cf-space-050);\\n                        color: var(--cf-color-status-info-text);\\n                        font-family: var(--cf-type-title-sm-font-family);\\n                        font-size: var(--cf-type-title-sm-font-size);\\n                        font-weight: var(--cf-type-title-sm-font-weight);\\n                        line-height: var(--cf-type-title-sm-line-height);\\n                      \\">\\n                      Backups\\n                    </p>\\n                    <p style=\\"margin: 0; color: var(--cf-color-status-info-text)\\">\\n                      A backup is made each night and kept for 30 days.\\n                    </p>\\n                  </td>\\n                </tr>\\n              </table>\\n              <table\\n                role=\\"presentation\\"\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n              >\\n                <tr>\\n                  <td style=\\"padding: var(--cf-space-100) 0 var(--cf-space-300)\\">\\n                    <table\\n                      role=\\"presentation\\"\\n                      cellpadding=\\"0\\"\\n                      cellspacing=\\"0\\"\\n                      border=\\"0\\"\\n                      style=\\"margin: 0\\"\\n                    >\\n                      <tr>\\n                        <td style=\\"\\n                            background-color: var(--cf-color-action-primary-background);\\n                            border-radius: var(--cf-radius-action);\\n                            mso-padding-alt: var(--cf-space-150) var(--cf-space-300);\\n                          \\">\\n                          <a\\n                            data-button\\n                            href=\\"https://example.com/projects/parks-portal-prod\\"\\n                            style=\\"\\n                              display: inline-block;\\n                              padding: var(--cf-space-150) var(--cf-space-300);\\n                              min-height: 44px;\\n                              box-sizing: border-box;\\n                              color: var(--cf-color-action-primary-text);\\n                              background-color: var(--cf-color-action-primary-background);\\n                              border-radius: var(--cf-radius-action);\\n                              font-family: var(--cf-type-label-lg-font-family);\\n                              font-size: var(--cf-type-label-lg-font-size);\\n                              font-weight: var(--cf-type-label-lg-font-weight);\\n                              line-height: var(--cf-type-label-lg-line-height);\\n                              text-decoration: none;\\n                            \\"\\n                          >\\n                            Open the project\\n                          </a\\n                          >\\n                        </td>\\n                      </tr>\\n                    </table>\\n                  </td>\\n                </tr>\\n              </table>\\n              <p style=\\"\\n                  margin: var(--cf-space-100) 0 0;\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-md-font-family);\\n                  font-size: var(--cf-type-body-md-font-size);\\n                  font-weight: var(--cf-font-weight-semibold);\\n                  line-height: var(--cf-type-body-md-line-height);\\n                \\">\\n                The platform team\\n              </p>\\n              <p style=\\"\\n                  margin: 0;\\n                  color: var(--cf-color-text-secondary);\\n                  font-family: var(--cf-type-body-sm-font-family);\\n                  font-size: var(--cf-type-body-sm-font-size);\\n                  line-height: var(--cf-type-body-sm-line-height);\\n                \\">\\n                Questions: write to <a\\n                                  href=\\"mailto:platform@example.com\\"\\n                                  style=\\"color: var(--cf-color-text-link); text-decoration: underline\\"\\n                                  >platform@example.com</a                 >\\n              </p>\\n            </td>\\n          </tr>\\n          <tr>\\n            <td\\n              height=\\"32\\"\\n              style=\\"height: 32px; font-size: 0; line-height: 0; background-color: var(--cf-color-background-surface)\\"\\n            >\\n              &nbsp;\\n            </td>\\n          </tr>\\n          <tr>\\n            <td style=\\"\\n                background-color: var(--cf-color-background-surface-subtle);\\n                padding: var(--cf-space-300) var(--cf-space-400);\\n                color: var(--cf-color-text-secondary);\\n                font-family: var(--cf-type-caption-font-family);\\n                font-size: var(--cf-type-caption-font-size);\\n                font-weight: var(--cf-type-caption-font-weight);\\n                line-height: var(--cf-type-caption-line-height);\\n              \\">\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-sm-font-family);\\n                  font-size: var(--cf-type-body-sm-font-size);\\n                  line-height: var(--cf-type-body-sm-line-height);\\n                \\">\\n                You received this email because you asked for the project.\\n              </p>\\n              <p\\n                data-tight\\n                style=\\"margin: 0; color: var(--cf-color-text-primary); font-weight: var(--cf-font-weight-semibold)\\"\\n              >\\n                Example service\\n              </p>\\n              <p style=\\"margin: 0 0 var(--cf-space-200)\\">\\n                100 Example Street, Exampleville, EX 00000\\n              </p>\\n              <p style=\\"margin: 0 0 var(--cf-space-200)\\">\\n                <a                   href=\\"https://example.com/message\\"\\n                                  style=\\"color: var(--cf-color-text-link); text-decoration: underline\\"\\n                                  >View in browser</a\\n                                ><span style=\\"padding: 0 var(--cf-space-100); color: var(--cf-color-border-strong)\\">|</span\\n                                ><a\\n                                  href=\\"https://example.com/privacy\\"\\n                                  style=\\"color: var(--cf-color-text-link); text-decoration: underline\\"\\n                                  >Privacy policy</a                 >\\n              </p>\\n              <p style=\\"\\n                  margin: 0;\\n                  padding-top: var(--cf-space-200);\\n                  border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                \\">\\n                This message is for the person it is addressed to. If you\\n                received it by mistake, tell the sender and delete it.\\n              </p>\\n            </td>\\n          </tr>\\n        </table>\\n      </td>\\n    </tr>\\n  </table>\\n</div>"
@@ -10559,7 +10655,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...pd.parameters?.docs?.source}}}})))()}var gd=e({Sample1:()=>ef,Sample2:()=>tf,__namedExportsOrder:()=>nf,default:()=>_d}),_d,ef,tf,nf;function rf(){return(rf=t((()=>{r(),_d={render:o,title:`Examples/Emails/Newsletter`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A newsletter on paper: a masthead, and articles that run from one column to the next. It is a [`document-page`](?path=/docs/components-document-document-page--docs) with a [`heading`](?path=/docs/components-content-heading--docs) and a [`divider`](?path=/docs/components-content-divider--docs) over [`text-columns`](?path=/docs/components-layout-primitives-text-columns--docs)."}},confection:{guidance:``,components:{},events:[]}}},ef={name:`First page of a newsletter`,args:{innerHTML:`<div class="cf-document-page__canvas">
+}`,...md.parameters?.docs?.source}}}})))()}var _d=e({Sample1:()=>tf,Sample2:()=>nf,__namedExportsOrder:()=>rf,default:()=>ef}),ef,tf,nf,rf;function af(){return(af=t((()=>{r(),ef={render:o,title:`Examples/Emails/Newsletter`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A newsletter on paper: a masthead, and articles that run from one column to the next. It is a [`document-page`](?path=/docs/components-document-document-page--docs) with a [`heading`](?path=/docs/components-content-heading--docs) and a [`divider`](?path=/docs/components-content-divider--docs) over [`text-columns`](?path=/docs/components-layout-primitives-text-columns--docs)."}},confection:{guidance:``,components:{},events:[]}}},tf={name:`First page of a newsletter`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section
     class="cf-document-page cf-document-page--narrow-margins"
     aria-label="Platform Update, page 1 of 2"
@@ -10661,7 +10757,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},tf={name:`Second page, with a table across both columns`,args:{innerHTML:`<div class="cf-document-page__canvas">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},nf={name:`Second page, with a table across both columns`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section
     class="cf-document-page cf-document-page--narrow-margins"
     aria-label="Platform Update, page 2 of 2"
@@ -10769,7 +10865,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},nf=[`Sample1`,`Sample2`],ef.parameters={...ef.parameters,docs:{...ef.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},rf=[`Sample1`,`Sample2`],tf.parameters={...tf.parameters,docs:{...tf.parameters?.docs,source:{originalSource:`{
   "name": "First page of a newsletter",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section\\n    class=\\"cf-document-page cf-document-page--narrow-margins\\"\\n    aria-label=\\"Platform Update, page 1 of 2\\"\\n  >\\n    <div class=\\"cf-document-page__body\\">\\n      <svg\\n        width=\\"48\\"\\n        height=\\"48\\"\\n        viewBox=\\"0 0 48 48\\"\\n        role=\\"img\\"\\n        aria-label=\\"Logo\\"\\n      >\\n        <rect\\n          width=\\"48\\"\\n          height=\\"48\\"\\n          rx=\\"10\\"\\n          style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n        ></rect>\\n        <circle\\n          cx=\\"24\\"\\n          cy=\\"24\\"\\n          r=\\"11\\"\\n          style=\\"fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5\\"\\n        ></circle>\\n        <circle\\n          cx=\\"24\\"\\n          cy=\\"24\\"\\n          r=\\"3\\"\\n          style=\\"fill: var(--cf-color-text-on-brand)\\"\\n        ></circle>\\n      </svg>\\n      <header class=\\"cf-stack cf-stack--tight\\">\\n        <h1 class=\\"cf-heading cf-heading--display-sm\\">Platform Update</h1>\\n        <p class=\\"cf-eyebrow-label\\">November 2026 | Issue 11</p>\\n      </header>\\n      <hr class=\\"cf-divider cf-divider--strong\\" />\\n      <div class=\\"cf-text-columns\\">\\n        <article>\\n          <h2 class=\\"cf-heading cf-heading--headline-sm cf-text-columns__across\\">\\n            Project portal opens November 16\\n          </h2>\\n          <p class=\\"cf-lead-paragraph\\">\\n            Requests move from email to the portal, and every department gets a\\n            monthly cost view.\\n          </p>\\n          <p>\\n            The project portal opens to all departments on November 16, 2026.\\n            Staff request projects, track approvals, and see monthly cost in one\\n            place.\\n          </p>\\n          <p>\\n            Each department names 2 portal administrators by November 13, 2026.\\n            Administrators add the project owners who may submit requests.\\n          </p>\\n        </article>\\n        <article>\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">\\n            Project IDs follow a new naming standard\\n          </h2>\\n          <p>\\n            Standard PLAT-STD-009 takes effect on November 16, 2026. Every new\\n            project ID has the form department-workload-environment, such as\\n            parks-portal-prod.\\n          </p>\\n          <p>\\n            Existing projects keep their IDs. The portal rejects a request whose\\n            ID does not follow the standard.\\n          </p>\\n        </article>\\n        <article>\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">\\n            Virtual machine discount ends November 30\\n          </h2>\\n          <p>\\n            The current committed use discount price ends on November 30, 2026.\\n            The office asks the Chief Technology Officer for a decision by\\n            November 20.\\n          </p>\\n          <p>\\n            A 12-month commitment of $18,500 per month saves about $61,000 over\\n            the year.\\n          </p>\\n        </article>\\n        <article>\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">\\n            Critical findings fell to 3\\n          </h2>\\n          <p>\\n            Open Critical security findings fell from 5 to 3 in October 2026.\\n            One of the 3 is past its 7-day fix target.\\n          </p>\\n        </article>\\n      </div>\\n    </div>\\n    <div class=\\"cf-document-page__footer\\">\\n      <div class=\\"cf-running-header-and-footer__footer\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">Public</p>\\n        <p class=\\"cf-running-header-and-footer__end\\">Page 1 of 2</p>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -10782,7 +10878,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...ef.parameters?.docs?.source}}},tf.parameters={...tf.parameters,docs:{...tf.parameters?.docs,source:{originalSource:`{
+}`,...tf.parameters?.docs?.source}}},nf.parameters={...nf.parameters,docs:{...nf.parameters?.docs,source:{originalSource:`{
   "name": "Second page, with a table across both columns",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section\\n    class=\\"cf-document-page cf-document-page--narrow-margins\\"\\n    aria-label=\\"Platform Update, page 2 of 2\\"\\n  >\\n    <div class=\\"cf-document-page__header\\">\\n      <div class=\\"cf-running-header-and-footer__header\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">Platform Update</p>\\n        <p class=\\"cf-running-header-and-footer__end\\">\\n          November 2026 | Issue 11\\n        </p>\\n      </div>\\n    </div>\\n    <div class=\\"cf-document-page__body\\">\\n      <div class=\\"cf-text-columns\\">\\n        <div class=\\"cf-text-columns__across\\">\\n          <div class=\\"cf-table__wrapper\\">\\n            <table class=\\"cf-table cf-table--compact\\">\\n              <caption class=\\"cf-table__caption\\">\\n                Spend by department, third quarter of 2026\\n              </caption>\\n              <thead class=\\"cf-table__head\\">\\n                <tr class=\\"cf-table__row\\">\\n                  <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Department</th>\\n                  <th scope=\\"col\\" class=\\"cf-table__header-cell cf-numeric-cell\\">\\n                    Q3 2026 (USD)\\n                  </th>\\n                  <th scope=\\"col\\" class=\\"cf-table__header-cell cf-numeric-cell\\">\\n                    Change\\n                  </th>\\n                </tr>\\n              </thead>\\n              <tbody class=\\"cf-table__body\\">\\n                <tr class=\\"cf-table__row\\">\\n                  <th\\n                    scope=\\"row\\"\\n                    class=\\"cf-table__cell cf-table__cell--row-header\\"\\n                  >\\n                    Parks department\\n                  </th>\\n                  <td class=\\"cf-table__cell cf-numeric-cell\\">412,300</td>\\n                  <td class=\\"cf-table__cell cf-numeric-cell\\">up 6.1 percent</td>\\n                </tr>\\n                <tr class=\\"cf-table__row\\">\\n                  <th\\n                    scope=\\"row\\"\\n                    class=\\"cf-table__cell cf-table__cell--row-header\\"\\n                  >\\n                    Transit agency\\n                  </th>\\n                  <td class=\\"cf-table__cell cf-numeric-cell\\">318,900</td>\\n                  <td class=\\"cf-table__cell cf-numeric-cell\\">up 5.9 percent</td>\\n                </tr>\\n                <tr class=\\"cf-table__row\\">\\n                  <th\\n                    scope=\\"row\\"\\n                    class=\\"cf-table__cell cf-table__cell--row-header\\"\\n                  >\\n                    Library district\\n                  </th>\\n                  <td class=\\"cf-table__cell cf-numeric-cell\\">287,100</td>\\n                  <td class=\\"cf-table__cell cf-numeric-cell\\">up 9.4 percent</td>\\n                </tr>\\n                <tr class=\\"cf-table__row\\">\\n                  <th\\n                    scope=\\"row\\"\\n                    class=\\"cf-table__cell cf-table__cell--row-header\\"\\n                  >\\n                    Water utility\\n                  </th>\\n                  <td class=\\"cf-table__cell cf-numeric-cell\\">189,400</td>\\n                  <td class=\\"cf-table__cell cf-numeric-cell\\">\\n                    up 32.5 percent\\n                  </td>\\n                </tr>\\n              </tbody>\\n            </table>\\n          </div>\\n        </div>\\n        <article>\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">\\n            Office hours for department IT directors\\n          </h2>\\n          <p>\\n            The platform team holds an open session on November 9, 2026 at 10:00\\n            UTC. Bring questions about the portal, project IDs, or the cost\\n            view.\\n          </p>\\n        </article>\\n        <article>\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">\\n            Audit logs are on in 200 of 212 projects\\n          </h2>\\n          <p>\\n            The 12 projects that do not export data access audit logs to the\\n            organization log sink are in 3 departments. The platform team\\n            contacts each owner by November 20, 2026.\\n          </p>\\n        </article>\\n      </div>\\n    </div>\\n    <div class=\\"cf-document-page__footer\\">\\n      <div class=\\"cf-running-header-and-footer__footer\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">Public</p>\\n        <p class=\\"cf-running-header-and-footer__end\\">Page 2 of 2</p>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -10795,7 +10891,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...tf.parameters?.docs?.source}}}})))()}var af=e({Sample1:()=>sf,Sample2:()=>cf,Sample3:()=>lf,__namedExportsOrder:()=>uf,default:()=>of}),of,sf,cf,lf,uf;function df(){return(df=t((()=>{r(),of={render:o,title:`Examples/Forms/Address form`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A postal address made of general fields: a [`fieldset`](?path=/docs/components-inputs-fieldset--docs) names the address, a [`form-layout`](?path=/docs/components-layout-primitives-form-layout--docs) of 12 columns puts short fields on one line, and the rules of the [`form`](?path=/docs/components-inputs-form--docs) check the answers. The fields, their order and their rules differ by country, so each country is a form of its own: here the United States and the United Kingdom. Each field names its part of the address in `autocomplete`, so the browser fills it in."}},confection:{guidance:``,components:{"cf-form":{attributes:{rules:`rules`,summaryHeading:`summary-heading`},defaults:{errors:{},rules:``}}},events:[`cf-invalid`,`cf-submit`]}}},sf={name:`United States: city, state and ZIP code share a line`,args:{errors:{},rules:{street:{required:!0,message:`Enter a street address`},city:{required:!0,message:`Enter a city`},state:{required:!0,message:`Choose a state`},zip:{required:!0,pattern:`\\d{5}(-\\d{4})?`,message:{required:`Enter a ZIP code`,pattern:`Enter a ZIP code with 5 digits, such as 10001`}}},innerHTML:`<form>
+}`,...nf.parameters?.docs?.source}}}})))()}var of=e({Sample1:()=>cf,Sample2:()=>lf,Sample3:()=>uf,__namedExportsOrder:()=>df,default:()=>sf}),sf,cf,lf,uf,df;function ff(){return(ff=t((()=>{r(),sf={render:o,title:`Examples/Forms/Address form`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A postal address made of general fields: a [`fieldset`](?path=/docs/components-inputs-fieldset--docs) names the address, a [`form-layout`](?path=/docs/components-layout-primitives-form-layout--docs) of 12 columns puts short fields on one line, and the rules of the [`form`](?path=/docs/components-inputs-form--docs) check the answers. The fields, their order and their rules differ by country, so each country is a form of its own: here the United States and the United Kingdom. Each field names its part of the address in `autocomplete`, so the browser fills it in."}},confection:{guidance:``,components:{"cf-form":{attributes:{rules:`rules`,summaryHeading:`summary-heading`},defaults:{errors:{},rules:``}}},events:[`cf-invalid`,`cf-submit`]}}},cf={name:`United States: city, state and ZIP code share a line`,args:{errors:{},rules:{street:{required:!0,message:`Enter a street address`},city:{required:!0,message:`Enter a city`},state:{required:!0,message:`Choose a state`},zip:{required:!0,pattern:`\\d{5}(-\\d{4})?`,message:{required:`Enter a ZIP code`,pattern:`Enter a ZIP code with 5 digits, such as 10001`}}},innerHTML:`<form>
   <cf-fieldset legend="Mailing address">
     <cf-form-layout columns="12">
       <cf-text-input
@@ -10837,7 +10933,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   <div>
     <cf-button type="submit">Save the address</cf-button>
   </div>
-</form>`,innerSettings:{state:{options:[{value:`AL`,label:`Alabama`},{value:`AK`,label:`Alaska`},{value:`AZ`,label:`Arizona`},{value:`AR`,label:`Arkansas`},{value:`CA`,label:`California`},{value:`CO`,label:`Colorado`},{value:`CT`,label:`Connecticut`},{value:`DE`,label:`Delaware`},{value:`DC`,label:`District of Columbia`},{value:`FL`,label:`Florida`},{value:`GA`,label:`Georgia`},{value:`HI`,label:`Hawaii`},{value:`ID`,label:`Idaho`},{value:`IL`,label:`Illinois`},{value:`IN`,label:`Indiana`},{value:`IA`,label:`Iowa`},{value:`KS`,label:`Kansas`},{value:`KY`,label:`Kentucky`},{value:`LA`,label:`Louisiana`},{value:`ME`,label:`Maine`},{value:`MD`,label:`Maryland`},{value:`MA`,label:`Massachusetts`},{value:`MI`,label:`Michigan`},{value:`MN`,label:`Minnesota`},{value:`MS`,label:`Mississippi`},{value:`MO`,label:`Missouri`},{value:`MT`,label:`Montana`},{value:`NE`,label:`Nebraska`},{value:`NV`,label:`Nevada`},{value:`NH`,label:`New Hampshire`},{value:`NJ`,label:`New Jersey`},{value:`NM`,label:`New Mexico`},{value:`NY`,label:`New York`},{value:`NC`,label:`North Carolina`},{value:`ND`,label:`North Dakota`},{value:`OH`,label:`Ohio`},{value:`OK`,label:`Oklahoma`},{value:`OR`,label:`Oregon`},{value:`PA`,label:`Pennsylvania`},{value:`RI`,label:`Rhode Island`},{value:`SC`,label:`South Carolina`},{value:`SD`,label:`South Dakota`},{value:`TN`,label:`Tennessee`},{value:`TX`,label:`Texas`},{value:`UT`,label:`Utah`},{value:`VT`,label:`Vermont`},{value:`VA`,label:`Virginia`},{value:`WA`,label:`Washington`},{value:`WV`,label:`West Virginia`},{value:`WI`,label:`Wisconsin`},{value:`WY`,label:`Wyoming`}]}}},parameters:{confection:{tag:`cf-form`},controls:{include:[`HTML`,`Data in the HTML`]}}},cf={name:`United Kingdom: no state, a county that is optional, and a postcode of letters and digits`,args:{errors:{},rules:{line1:{required:!0,message:`Enter the first line of the address`},town:{required:!0,message:`Enter a town or city`},postcode:{required:!0,pattern:`[A-Za-z]{1,2}[0-9][A-Za-z0-9]? ?[0-9][A-Za-z]{2}`,message:{required:`Enter a postcode`,pattern:`Enter a full UK postcode, such as SW1A 2AA`}}},innerHTML:`<form>
+</form>`,innerSettings:{state:{options:[{value:`AL`,label:`Alabama`},{value:`AK`,label:`Alaska`},{value:`AZ`,label:`Arizona`},{value:`AR`,label:`Arkansas`},{value:`CA`,label:`California`},{value:`CO`,label:`Colorado`},{value:`CT`,label:`Connecticut`},{value:`DE`,label:`Delaware`},{value:`DC`,label:`District of Columbia`},{value:`FL`,label:`Florida`},{value:`GA`,label:`Georgia`},{value:`HI`,label:`Hawaii`},{value:`ID`,label:`Idaho`},{value:`IL`,label:`Illinois`},{value:`IN`,label:`Indiana`},{value:`IA`,label:`Iowa`},{value:`KS`,label:`Kansas`},{value:`KY`,label:`Kentucky`},{value:`LA`,label:`Louisiana`},{value:`ME`,label:`Maine`},{value:`MD`,label:`Maryland`},{value:`MA`,label:`Massachusetts`},{value:`MI`,label:`Michigan`},{value:`MN`,label:`Minnesota`},{value:`MS`,label:`Mississippi`},{value:`MO`,label:`Missouri`},{value:`MT`,label:`Montana`},{value:`NE`,label:`Nebraska`},{value:`NV`,label:`Nevada`},{value:`NH`,label:`New Hampshire`},{value:`NJ`,label:`New Jersey`},{value:`NM`,label:`New Mexico`},{value:`NY`,label:`New York`},{value:`NC`,label:`North Carolina`},{value:`ND`,label:`North Dakota`},{value:`OH`,label:`Ohio`},{value:`OK`,label:`Oklahoma`},{value:`OR`,label:`Oregon`},{value:`PA`,label:`Pennsylvania`},{value:`RI`,label:`Rhode Island`},{value:`SC`,label:`South Carolina`},{value:`SD`,label:`South Dakota`},{value:`TN`,label:`Tennessee`},{value:`TX`,label:`Texas`},{value:`UT`,label:`Utah`},{value:`VT`,label:`Vermont`},{value:`VA`,label:`Virginia`},{value:`WA`,label:`Washington`},{value:`WV`,label:`West Virginia`},{value:`WI`,label:`Wisconsin`},{value:`WY`,label:`Wyoming`}]}}},parameters:{confection:{tag:`cf-form`},controls:{include:[`HTML`,`Data in the HTML`]}}},lf={name:`United Kingdom: no state, a county that is optional, and a postcode of letters and digits`,args:{errors:{},rules:{line1:{required:!0,message:`Enter the first line of the address`},town:{required:!0,message:`Enter a town or city`},postcode:{required:!0,pattern:`[A-Za-z]{1,2}[0-9][A-Za-z0-9]? ?[0-9][A-Za-z]{2}`,message:{required:`Enter a postcode`,pattern:`Enter a full UK postcode, such as SW1A 2AA`}}},innerHTML:`<form>
   <cf-fieldset legend="Delivery address">
     <cf-form-layout columns="12">
       <cf-text-input
@@ -10877,7 +10973,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   <div>
     <cf-button type="submit">Save the address</cf-button>
   </div>
-</form>`},parameters:{confection:{tag:`cf-form`},controls:{include:[`HTML`,`Data in the HTML`]}}},lf={name:`United States, with what the form found wrong`,args:{errors:{street2:`Enter a street address`,zip2:`Enter a ZIP code with 5 digits, such as 10001`},rules:``,innerHTML:`<form>
+</form>`},parameters:{confection:{tag:`cf-form`},controls:{include:[`HTML`,`Data in the HTML`]}}},uf={name:`United States, with what the form found wrong`,args:{errors:{street2:`Enter a street address`,zip2:`Enter a ZIP code with 5 digits, such as 10001`},rules:``,innerHTML:`<form>
   <cf-fieldset legend="Billing address">
     <cf-form-layout columns="12">
       <cf-text-input
@@ -10913,7 +11009,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   <div>
     <cf-button type="submit">Save the address</cf-button>
   </div>
-</form>`},parameters:{confection:{tag:`cf-form`},controls:{include:[`HTML`,`Data in the HTML`]}}},uf=[`Sample1`,`Sample2`,`Sample3`],sf.parameters={...sf.parameters,docs:{...sf.parameters?.docs,source:{originalSource:`{
+</form>`},parameters:{confection:{tag:`cf-form`},controls:{include:[`HTML`,`Data in the HTML`]}}},df=[`Sample1`,`Sample2`,`Sample3`],cf.parameters={...cf.parameters,docs:{...cf.parameters?.docs,source:{originalSource:`{
   "name": "United States: city, state and ZIP code share a line",
   "args": {
     "errors": {},
@@ -11162,7 +11258,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...sf.parameters?.docs?.source}}},cf.parameters={...cf.parameters,docs:{...cf.parameters?.docs,source:{originalSource:`{
+}`,...cf.parameters?.docs?.source}}},lf.parameters={...lf.parameters,docs:{...lf.parameters?.docs,source:{originalSource:`{
   "name": "United Kingdom: no state, a county that is optional, and a postcode of letters and digits",
   "args": {
     "errors": {},
@@ -11197,7 +11293,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...cf.parameters?.docs?.source}}},lf.parameters={...lf.parameters,docs:{...lf.parameters?.docs,source:{originalSource:`{
+}`,...lf.parameters?.docs?.source}}},uf.parameters={...uf.parameters,docs:{...uf.parameters?.docs,source:{originalSource:`{
   "name": "United States, with what the form found wrong",
   "args": {
     "errors": {
@@ -11218,7 +11314,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...lf.parameters?.docs?.source}}}})))()}var ff=e({Sample1:()=>mf,Sample2:()=>hf,__namedExportsOrder:()=>gf,default:()=>pf}),pf,mf,hf,gf;function _f(){return(_f=t((()=>{r(),pf={render:o,title:`Examples/Forms/Check your answers`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The last page of a form in steps: every answer the reader gave, in sections, with a link to change each one, a box to confirm, and the button that submits. The top is a Back [`button`](?path=/docs/components-actions-button--docs), an [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs), a [`progress-bar`](?path=/docs/components-feedback-progress-bar--docs) and the [`page-title`](?path=/docs/components-text-styles-page-title--docs). Each section is a [`section-heading`](?path=/docs/components-text-styles-section-heading--docs) with a [`key-value-list`](?path=/docs/components-content-key-value-list--docs), and each row holds the answer and a link whose hidden text names the answer. The box and the button stand in a [`form`](?path=/docs/components-inputs-form--docs), which shows the error when the box is not selected. The page opens the step of an answer when its link is chosen, and returns here after it."}},confection:{guidance:``,components:{},events:[]}}},mf={name:`Every answer, each with a link to change it`,args:{innerHTML:`<div class="cf-container cf-container--flush">
+}`,...uf.parameters?.docs?.source}}}})))()}var pf=e({Sample1:()=>hf,Sample2:()=>gf,__namedExportsOrder:()=>_f,default:()=>mf}),mf,hf,gf,_f;function ep(){return(ep=t((()=>{r(),mf={render:o,title:`Examples/Forms/Check your answers`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The last page of a form in steps: every answer the reader gave, in sections, with a link to change each one, a box to confirm, and the button that submits. The top is a Back [`button`](?path=/docs/components-actions-button--docs), an [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs), a [`progress-bar`](?path=/docs/components-feedback-progress-bar--docs) and the [`page-title`](?path=/docs/components-text-styles-page-title--docs). Each section is a [`section-heading`](?path=/docs/components-text-styles-section-heading--docs) with a [`key-value-list`](?path=/docs/components-content-key-value-list--docs), and each row holds the answer and a link whose hidden text names the answer. The box and the button stand in a [`form`](?path=/docs/components-inputs-form--docs), which shows the error when the box is not selected. The page opens the step of an answer when its link is chosen, and returns here after it."}},confection:{guidance:``,components:{},events:[]}}},hf={name:`Every answer, each with a link to change it`,args:{innerHTML:`<div class="cf-container cf-container--flush">
   <div class="cf-stack cf-stack--loose">
     <div class="cf-cluster">
       <cf-button variant="tertiary" icon-start="arrow-left" href="#contact">Back</cf-button>
@@ -11286,7 +11382,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </form>
     </cf-form>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},hf={name:`An answer is missing, and the box was not selected`,args:{innerHTML:`<div class="cf-container cf-container--flush">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},gf={name:`An answer is missing, and the box was not selected`,args:{innerHTML:`<div class="cf-container cf-container--flush">
   <div class="cf-stack cf-stack--loose">
     <div class="cf-cluster">
       <cf-button variant="tertiary" icon-start="arrow-left" href="#contact">Back</cf-button>
@@ -11333,7 +11429,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </form>
     </cf-form>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},gf=[`Sample1`,`Sample2`],mf.parameters={...mf.parameters,docs:{...mf.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},_f=[`Sample1`,`Sample2`],hf.parameters={...hf.parameters,docs:{...hf.parameters?.docs,source:{originalSource:`{
   "name": "Every answer, each with a link to change it",
   "args": {
     "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-stack cf-stack--loose\\">\\n    <div class=\\"cf-cluster\\">\\n      <cf-button variant=\\"tertiary\\" icon-start=\\"arrow-left\\" href=\\"#contact\\">Back</cf-button>\\n    </div>\\n    <div class=\\"cf-stack\\">\\n      <p class=\\"cf-eyebrow-label\\">Project request</p>\\n      <cf-progress-bar\\n        label=\\"Request progress\\"\\n        value=\\"100\\"\\n        value-text=\\"100 percent complete\\"\\n      ></cf-progress-bar>\\n      <h1 class=\\"cf-page-title\\">Check your answers before you submit</h1>\\n    </div>\\n    <section class=\\"cf-stack\\">\\n      <h2 class=\\"cf-section-heading\\">Project</h2>\\n      <cf-key-value-list variant=\\"bordered\\">\\n        <cf-key-value-list-row label=\\"Project name\\">\\n          <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n            <span>records-storefront-prod</span><a class=\\"cf-link\\" href=\\"#name\\">Change<span class=\\"cf-visually-hidden-text\\">\\n            project name</span></a>\\n          </div>\\n        </cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Environment\\">\\n          <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n            <span>Production</span><a class=\\"cf-link\\" href=\\"#environment\\">Change<span class=\\"cf-visually-hidden-text\\">\\n            environment</span></a>\\n          </div>\\n        </cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Monthly budget\\">\\n          <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n            <span>$12,000</span><a class=\\"cf-link\\" href=\\"#budget\\">Change<span class=\\"cf-visually-hidden-text\\">\\n            monthly budget</span></a>\\n          </div>\\n        </cf-key-value-list-row>\\n      </cf-key-value-list>\\n    </section>\\n    <section class=\\"cf-stack\\">\\n      <h2 class=\\"cf-section-heading\\">Contact</h2>\\n      <cf-key-value-list variant=\\"bordered\\">\\n        <cf-key-value-list-row label=\\"Technical contact\\">\\n          <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n            <span>Dana\\n            Ortiz</span><a class=\\"cf-link\\" href=\\"#contact\\">Change<span class=\\"cf-visually-hidden-text\\">\\n            technical contact</span></a>\\n          </div>\\n        </cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Email address\\">\\n          <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n            <span>dana.ortiz@example.test</span><a class=\\"cf-link\\" href=\\"#email\\">Change<span class=\\"cf-visually-hidden-text\\">\\n            email address</span></a>\\n          </div>\\n        </cf-key-value-list-row>\\n      </cf-key-value-list>\\n    </section>\\n    <cf-form>\\n      <form novalidate class=\\"cf-stack\\">\\n        <cf-checkbox\\n          name=\\"declared\\"\\n          label=\\"I confirm that the details are correct and the budget is approved.\\"\\n          required\\n        ></cf-checkbox>\\n        <div class=\\"cf-cluster\\">\\n          <cf-button type=\\"submit\\">Submit request</cf-button>\\n        </div>\\n      </form>\\n    </cf-form>\\n  </div>\\n</div>"
@@ -11346,7 +11442,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...mf.parameters?.docs?.source}}},hf.parameters={...hf.parameters,docs:{...hf.parameters?.docs,source:{originalSource:`{
+}`,...hf.parameters?.docs?.source}}},gf.parameters={...gf.parameters,docs:{...gf.parameters?.docs,source:{originalSource:`{
   "name": "An answer is missing, and the box was not selected",
   "args": {
     "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-stack cf-stack--loose\\">\\n    <div class=\\"cf-cluster\\">\\n      <cf-button variant=\\"tertiary\\" icon-start=\\"arrow-left\\" href=\\"#contact\\">Back</cf-button>\\n    </div>\\n    <div class=\\"cf-stack\\">\\n      <p class=\\"cf-eyebrow-label\\">Project request</p>\\n      <cf-progress-bar\\n        label=\\"Request progress\\"\\n        value=\\"100\\"\\n        value-text=\\"100 percent complete\\"\\n      ></cf-progress-bar>\\n      <h1 class=\\"cf-page-title\\">Check your answers</h1>\\n    </div>\\n    <section class=\\"cf-stack\\">\\n      <h2 class=\\"cf-section-heading\\">Contact</h2>\\n      <cf-key-value-list variant=\\"bordered\\">\\n        <cf-key-value-list-row label=\\"Technical contact\\">\\n          <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n            <span>Dana\\n            Ortiz</span><a class=\\"cf-link\\" href=\\"#contact-2\\">Change<span class=\\"cf-visually-hidden-text\\">\\n            technical contact</span></a>\\n          </div>\\n        </cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Email address\\">\\n          <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n            <span>Not\\n            provided</span><a class=\\"cf-link\\" href=\\"#email-2\\">Add<span class=\\"cf-visually-hidden-text\\">\\n            email address</span></a>\\n          </div>\\n        </cf-key-value-list-row>\\n      </cf-key-value-list>\\n    </section>\\n    <cf-form>\\n      <form novalidate class=\\"cf-stack\\">\\n        <cf-checkbox\\n          name=\\"declared\\"\\n          label=\\"I confirm that the details are correct and the budget is approved.\\"\\n          required\\n          error=\\"Confirm that the details are correct to submit the request\\"\\n        ></cf-checkbox>\\n        <div class=\\"cf-cluster\\">\\n          <cf-button type=\\"submit\\">Submit request</cf-button>\\n        </div>\\n      </form>\\n    </cf-form>\\n  </div>\\n</div>"
@@ -11359,7 +11455,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...hf.parameters?.docs?.source}}}})))()}var ep=e({Sample1:()=>np,Sample2:()=>rp,Sample3:()=>ip,__namedExportsOrder:()=>ap,default:()=>tp}),tp,np,rp,ip,ap;function op(){return(op=t((()=>{r(),tp={render:o,title:`Examples/Forms/Date and time`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"One moment, such as the start of a maintenance window, asked as a date and a time. It is a [`fieldset`](?path=/docs/components-inputs-fieldset--docs) with a [`date-picker`](?path=/docs/components-inputs-date-picker--docs) and a [`time-picker`](?path=/docs/components-inputs-time-picker--docs) in its `row` slot: the legend is the question, and each picker has its own short label. The page joins the two values into one, such as `2026-10-30T09:30`. A problem of one picker shows at that picker. A problem of the two together, such as a moment in the past, is the `error` of the fieldset. On the first and the last day the page sets `min` and `max` of the time picker to the limits of that day."}},confection:{guidance:``,components:{"cf-fieldset":{attributes:{disabled:`disabled`,error:`error`,headingLevel:`heading-level`,hint:`hint`,legend:`legend`,size:`size`},defaults:{disabled:!1,error:``,headingLevel:1,hint:``,legend:``,size:`normal`}}},events:[]}}},np={name:`Empty, required`,args:{disabled:!1,error:``,headingLevel:1,hint:`Choose a time when few people use the system.`,legend:`Maintenance window start`,size:`normal`,innerHTML:`<cf-date-picker
+}`,...gf.parameters?.docs?.source}}}})))()}var tp=e({Sample1:()=>rp,Sample2:()=>ip,Sample3:()=>ap,__namedExportsOrder:()=>op,default:()=>np}),np,rp,ip,ap,op;function sp(){return(sp=t((()=>{r(),np={render:o,title:`Examples/Forms/Date and time`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"One moment, such as the start of a maintenance window, asked as a date and a time. It is a [`fieldset`](?path=/docs/components-inputs-fieldset--docs) with a [`date-picker`](?path=/docs/components-inputs-date-picker--docs) and a [`time-picker`](?path=/docs/components-inputs-time-picker--docs) in its `row` slot: the legend is the question, and each picker has its own short label. The page joins the two values into one, such as `2026-10-30T09:30`. A problem of one picker shows at that picker. A problem of the two together, such as a moment in the past, is the `error` of the fieldset. On the first and the last day the page sets `min` and `max` of the time picker to the limits of that day."}},confection:{guidance:``,components:{"cf-fieldset":{attributes:{disabled:`disabled`,error:`error`,headingLevel:`heading-level`,hint:`hint`,legend:`legend`,size:`size`},defaults:{disabled:!1,error:``,headingLevel:1,hint:``,legend:``,size:`normal`}}},events:[]}}},rp={name:`Empty, required`,args:{disabled:!1,error:``,headingLevel:1,hint:`Choose a time when few people use the system.`,legend:`Maintenance window start`,size:`normal`,innerHTML:`<cf-date-picker
   slot="row"
   name="date"
   label="Date"
@@ -11375,7 +11471,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   step="15"
   zone="UTC"
   required
-></cf-time-picker>`},parameters:{confection:{tag:`cf-fieldset`},controls:{include:[`HTML`,`Data in the HTML`]}}},rp={name:`With a date and a time`,args:{disabled:!1,error:``,headingLevel:1,hint:``,legend:`Appointment`,size:`normal`,innerHTML:`<cf-date-picker
+></cf-time-picker>`},parameters:{confection:{tag:`cf-fieldset`},controls:{include:[`HTML`,`Data in the HTML`]}}},ip={name:`With a date and a time`,args:{disabled:!1,error:``,headingLevel:1,hint:``,legend:`Appointment`,size:`normal`,innerHTML:`<cf-date-picker
   slot="row"
   name="date"
   label="Date"
@@ -11391,7 +11487,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   step="15"
   zone="UTC"
   value="09:30"
-></cf-time-picker>`},parameters:{confection:{tag:`cf-fieldset`},controls:{include:[`HTML`,`Data in the HTML`]}}},ip={name:`With an error of the two together`,args:{disabled:!1,error:`Choose a date and time at least 1 hour from now`,headingLevel:1,hint:``,legend:`Report run`,size:`normal`,innerHTML:`<cf-date-picker
+></cf-time-picker>`},parameters:{confection:{tag:`cf-fieldset`},controls:{include:[`HTML`,`Data in the HTML`]}}},ap={name:`With an error of the two together`,args:{disabled:!1,error:`Choose a date and time at least 1 hour from now`,headingLevel:1,hint:``,legend:`Report run`,size:`normal`,innerHTML:`<cf-date-picker
   slot="row"
   name="date"
   label="Date"
@@ -11407,7 +11503,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   step="15"
   zone="UTC"
   value="00:15"
-></cf-time-picker>`},parameters:{confection:{tag:`cf-fieldset`},controls:{include:[`HTML`,`Data in the HTML`]}}},ap=[`Sample1`,`Sample2`,`Sample3`],np.parameters={...np.parameters,docs:{...np.parameters?.docs,source:{originalSource:`{
+></cf-time-picker>`},parameters:{confection:{tag:`cf-fieldset`},controls:{include:[`HTML`,`Data in the HTML`]}}},op=[`Sample1`,`Sample2`,`Sample3`],rp.parameters={...rp.parameters,docs:{...rp.parameters?.docs,source:{originalSource:`{
   "name": "Empty, required",
   "args": {
     "disabled": false,
@@ -11429,7 +11525,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...np.parameters?.docs?.source}}},rp.parameters={...rp.parameters,docs:{...rp.parameters?.docs,source:{originalSource:`{
+}`,...rp.parameters?.docs?.source}}},ip.parameters={...ip.parameters,docs:{...ip.parameters?.docs,source:{originalSource:`{
   "name": "With a date and a time",
   "args": {
     "disabled": false,
@@ -11451,7 +11547,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...rp.parameters?.docs?.source}}},ip.parameters={...ip.parameters,docs:{...ip.parameters?.docs,source:{originalSource:`{
+}`,...ip.parameters?.docs?.source}}},ap.parameters={...ap.parameters,docs:{...ap.parameters?.docs,source:{originalSource:`{
   "name": "With an error of the two together",
   "args": {
     "disabled": false,
@@ -11473,7 +11569,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...ip.parameters?.docs?.source}}}})))()}var sp=e({Sample1:()=>lp,Sample2:()=>up,Sample3:()=>dp,__namedExportsOrder:()=>fp,default:()=>cp}),cp,lp,up,dp,fp;function pp(){return(pp=t((()=>{r(),cp={render:o,title:`Examples/Forms/Form in steps`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A long request in short steps, with a way back and the answers to check before it is sent. It is a [`stepper`](?path=/docs/components-navigation-stepper--docs) whose steps hold content. Each step holds a [`form`](?path=/docs/components-inputs-form--docs) with a few fields: Continue checks that form, and stays on the step while it finds a problem. The last step shows the answers in a [`key-value-list`](?path=/docs/components-content-key-value-list--docs), each with a link that changes it: the page sets `current` of the stepper to the step of that answer. `finish-label` names the button of the last step. When the stepper sends `cf-complete`, the page sends the answers, and the `done` slot shows the confirmation. A button that saves the request for later goes in the `actions` slot. With `vertical` the steps run down the side, and the fields stand inside the current step."}},confection:{guidance:``,components:{"cf-stepper":{attributes:{backLabel:`back-label`,continueLabel:`continue-label`,current:`current`,errorStep:`error-step`,finishLabel:`finish-label`,label:`label`,noActions:`no-actions`,noLinks:`no-links`,vertical:`vertical`},defaults:{current:1,errorStep:0,noActions:!1,noLinks:!1,steps:[],vertical:!1}}},events:[`cf-blur`,`cf-change`,`cf-click`,`cf-complete`,`cf-continue`,`cf-focus`,`cf-key-down`,`cf-key-up`]}}},lp={name:`A step with its fields`,args:{current:2,errorStep:0,noActions:!1,noLinks:!1,steps:[],vertical:!1,label:`Request a workload`,finishLabel:`Submit request`,innerHTML:`<cf-stepper-step label="Workload">
+}`,...ap.parameters?.docs?.source}}}})))()}var cp=e({Sample1:()=>up,Sample2:()=>dp,Sample3:()=>fp,__namedExportsOrder:()=>pp,default:()=>lp}),lp,up,dp,fp,pp;function mp(){return(mp=t((()=>{r(),lp={render:o,title:`Examples/Forms/Form in steps`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A long request in short steps, with a way back and the answers to check before it is sent. It is a [`stepper`](?path=/docs/components-navigation-stepper--docs) whose steps hold content. Each step holds a [`form`](?path=/docs/components-inputs-form--docs) with a few fields: Continue checks that form, and stays on the step while it finds a problem. The last step shows the answers in a [`key-value-list`](?path=/docs/components-content-key-value-list--docs), each with a link that changes it: the page sets `current` of the stepper to the step of that answer. `finish-label` names the button of the last step. When the stepper sends `cf-complete`, the page sends the answers, and the `done` slot shows the confirmation. A button that saves the request for later goes in the `actions` slot. With `vertical` the steps run down the side, and the fields stand inside the current step."}},confection:{guidance:``,components:{"cf-stepper":{attributes:{backLabel:`back-label`,continueLabel:`continue-label`,current:`current`,errorStep:`error-step`,finishLabel:`finish-label`,label:`label`,noActions:`no-actions`,noLinks:`no-links`,vertical:`vertical`},defaults:{current:1,errorStep:0,noActions:!1,noLinks:!1,steps:[],vertical:!1}}},events:[`cf-blur`,`cf-change`,`cf-click`,`cf-complete`,`cf-continue`,`cf-focus`,`cf-key-down`,`cf-key-up`]}}},up={name:`A step with its fields`,args:{current:2,errorStep:0,noActions:!1,noLinks:!1,steps:[],vertical:!1,label:`Request a workload`,finishLabel:`Submit request`,innerHTML:`<cf-stepper-step label="Workload">
   <cf-form>
     <form novalidate class="cf-stack">
       <cf-text-input
@@ -11553,7 +11649,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   <div class="cf-cluster">
     <cf-button variant="secondary" href="#requests">See all requests</cf-button>
   </div>
-</div>`},parameters:{confection:{tag:`cf-stepper`},controls:{include:[`HTML`,`Data in the HTML`]}}},up={name:`The last step: the answers to check, steps down the side`,args:{current:3,errorStep:0,noActions:!1,noLinks:!1,steps:[],vertical:!0,label:`Request a workload`,finishLabel:`Submit request`,innerHTML:`<cf-stepper-step label="Workload">
+</div>`},parameters:{confection:{tag:`cf-stepper`},controls:{include:[`HTML`,`Data in the HTML`]}}},dp={name:`The last step: the answers to check, steps down the side`,args:{current:3,errorStep:0,noActions:!1,noLinks:!1,steps:[],vertical:!0,label:`Request a workload`,finishLabel:`Submit request`,innerHTML:`<cf-stepper-step label="Workload">
   <cf-form>
     <form novalidate class="cf-stack">
       <cf-text-input
@@ -11632,7 +11728,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   <div class="cf-cluster">
     <cf-button variant="secondary" href="#requests">See all requests</cf-button>
   </div>
-</div>`},parameters:{confection:{tag:`cf-stepper`},controls:{include:[`HTML`,`Data in the HTML`]}}},dp={name:`After the last step`,args:{current:4,errorStep:0,noActions:!1,noLinks:!1,steps:[],vertical:!1,label:`Request a workload`,innerHTML:`<cf-stepper-step label="Workload">
+</div>`},parameters:{confection:{tag:`cf-stepper`},controls:{include:[`HTML`,`Data in the HTML`]}}},fp={name:`After the last step`,args:{current:4,errorStep:0,noActions:!1,noLinks:!1,steps:[],vertical:!1,label:`Request a workload`,innerHTML:`<cf-stepper-step label="Workload">
   <cf-form>
     <form novalidate class="cf-stack">
       <cf-text-input
@@ -11711,7 +11807,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   <div class="cf-cluster">
     <cf-button variant="secondary" href="#requests">See all requests</cf-button>
   </div>
-</div>`},parameters:{confection:{tag:`cf-stepper`},controls:{include:[`HTML`,`Data in the HTML`]}}},fp=[`Sample1`,`Sample2`,`Sample3`],lp.parameters={...lp.parameters,docs:{...lp.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{confection:{tag:`cf-stepper`},controls:{include:[`HTML`,`Data in the HTML`]}}},pp=[`Sample1`,`Sample2`,`Sample3`],up.parameters={...up.parameters,docs:{...up.parameters?.docs,source:{originalSource:`{
   "name": "A step with its fields",
   "args": {
     "current": 2,
@@ -11735,7 +11831,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...lp.parameters?.docs?.source}}},up.parameters={...up.parameters,docs:{...up.parameters?.docs,source:{originalSource:`{
+}`,...up.parameters?.docs?.source}}},dp.parameters={...dp.parameters,docs:{...dp.parameters?.docs,source:{originalSource:`{
   "name": "The last step: the answers to check, steps down the side",
   "args": {
     "current": 3,
@@ -11759,7 +11855,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...up.parameters?.docs?.source}}},dp.parameters={...dp.parameters,docs:{...dp.parameters?.docs,source:{originalSource:`{
+}`,...dp.parameters?.docs?.source}}},fp.parameters={...fp.parameters,docs:{...fp.parameters?.docs,source:{originalSource:`{
   "name": "After the last step",
   "args": {
     "current": 4,
@@ -11782,7 +11878,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...dp.parameters?.docs?.source}}}})))()}var mp=e({Sample1:()=>gp,Sample2:()=>_p,Sample3:()=>$,__namedExportsOrder:()=>em,default:()=>hp}),hp,gp,_p,$,em;function tm(){return(tm=t((()=>{r(),hp={render:o,title:`Examples/Forms/Page feedback`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'A question at the end of a page, "Was this page helpful?", with Yes and No, then a place for a comment, then thanks. The question is a [`label-text`](?path=/docs/components-text-styles-label-text--docs) above a [`button-group`](?path=/docs/components-actions-button-group--docs) that keeps one choice. After No, the page shows a [`textarea`](?path=/docs/components-inputs-textarea--docs) and a button under it. After the reader sends, an [`inline-message`](?path=/docs/components-feedback-inline-message--docs) takes the place of all of it and a screen reader says it. The page listens for `change` on the group, shows the next part, and sends the answer and the comment.'}},confection:{guidance:``,components:{},events:[]}}},gp={name:`The question`,args:{innerHTML:`<cf-card>
+}`,...fp.parameters?.docs?.source}}}})))()}var hp=e({Sample1:()=>_p,Sample2:()=>em,Sample3:()=>tm,__namedExportsOrder:()=>nm,default:()=>gp}),gp,_p,em,tm,nm;function rm(){return(rm=t((()=>{r(),gp={render:o,title:`Examples/Forms/Page feedback`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'A question at the end of a page, "Was this page helpful?", with Yes and No, then a place for a comment, then thanks. The question is a [`label-text`](?path=/docs/components-text-styles-label-text--docs) above a [`button-group`](?path=/docs/components-actions-button-group--docs) that keeps one choice. After No, the page shows a [`textarea`](?path=/docs/components-inputs-textarea--docs) and a button under it. After the reader sends, an [`inline-message`](?path=/docs/components-feedback-inline-message--docs) takes the place of all of it and a screen reader says it. The page listens for `change` on the group, shows the next part, and sends the answer and the comment.'}},confection:{guidance:``,components:{},events:[]}}},_p={name:`The question`,args:{innerHTML:`<cf-card>
   <div class="cf-stack">
     <span class="cf-label-text">Was this page helpful?</span>
     <cf-button-group label="Was this page helpful?" selection="single">
@@ -11790,7 +11886,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       <cf-button value="no">No</cf-button>
     </cf-button-group>
   </div>
-</cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},_p={name:`After No: a place for a comment`,args:{innerHTML:`<cf-card>
+</cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},em={name:`After No: a place for a comment`,args:{innerHTML:`<cf-card>
   <div class="cf-stack">
     <span class="cf-label-text">Did this guide answer your question?</span>
     <cf-button-group
@@ -11815,9 +11911,9 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       <cf-button variant="tertiary">Skip</cf-button>
     </div>
   </div>
-</cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},$={name:`After sending`,args:{innerHTML:`<cf-card>
+</cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},tm={name:`After sending`,args:{innerHTML:`<cf-card>
   <cf-inline-message variant="success" live="status">Thank you for your feedback.</cf-inline-message>
-</cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},em=[`Sample1`,`Sample2`,`Sample3`],gp.parameters={...gp.parameters,docs:{...gp.parameters?.docs,source:{originalSource:`{
+</cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},nm=[`Sample1`,`Sample2`,`Sample3`],_p.parameters={..._p.parameters,docs:{..._p.parameters?.docs,source:{originalSource:`{
   "name": "The question",
   "args": {
     "innerHTML": "<cf-card>\\n  <div class=\\"cf-stack\\">\\n    <span class=\\"cf-label-text\\">Was this page helpful?</span>\\n    <cf-button-group label=\\"Was this page helpful?\\" selection=\\"single\\">\\n      <cf-button value=\\"yes\\">Yes</cf-button>\\n      <cf-button value=\\"no\\">No</cf-button>\\n    </cf-button-group>\\n  </div>\\n</cf-card>"
@@ -11830,7 +11926,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...gp.parameters?.docs?.source}}},_p.parameters={..._p.parameters,docs:{..._p.parameters?.docs,source:{originalSource:`{
+}`,..._p.parameters?.docs?.source}}},em.parameters={...em.parameters,docs:{...em.parameters?.docs,source:{originalSource:`{
   "name": "After No: a place for a comment",
   "args": {
     "innerHTML": "<cf-card>\\n  <div class=\\"cf-stack\\">\\n    <span class=\\"cf-label-text\\">Did this guide answer your question?</span>\\n    <cf-button-group\\n      label=\\"Did this guide answer your question?\\"\\n      selection=\\"single\\"\\n      value=\\"no\\"\\n    >\\n      <cf-button value=\\"yes\\">Yes</cf-button>\\n      <cf-button value=\\"no\\">No</cf-button>\\n    </cf-button-group>\\n    <hr class=\\"cf-divider\\">\\n    <cf-textarea\\n      name=\\"comment\\"\\n      label=\\"How can we improve this page?\\"\\n      optional\\n      hint=\\"Do not include personal information such as your password or payment card number.\\"\\n      rows=\\"3\\"\\n      maxlength=\\"500\\"\\n    ></cf-textarea>\\n    <div class=\\"cf-cluster\\">\\n      <cf-button>Send feedback</cf-button>\\n      <cf-button variant=\\"tertiary\\">Skip</cf-button>\\n    </div>\\n  </div>\\n</cf-card>"
@@ -11843,7 +11939,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,..._p.parameters?.docs?.source}}},$.parameters={...$.parameters,docs:{...$.parameters?.docs,source:{originalSource:`{
+}`,...em.parameters?.docs?.source}}},tm.parameters={...tm.parameters,docs:{...tm.parameters?.docs,source:{originalSource:`{
   "name": "After sending",
   "args": {
     "innerHTML": "<cf-card>\\n  <cf-inline-message variant=\\"success\\" live=\\"status\\">Thank you for your feedback.</cf-inline-message>\\n</cf-card>"
@@ -11856,7 +11952,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...$.parameters?.docs?.source}}}})))()}var nm=e({Sample1:()=>im,Sample2:()=>am,Sample3:()=>om,__namedExportsOrder:()=>sm,default:()=>rm}),rm,im,am,om,sm;function cm(){return(cm=t((()=>{r(),rm={render:o,title:`Examples/Forms/Start and end time`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A start and an end time on one day, such as opening hours or a room booking. It is a [`fieldset`](?path=/docs/components-inputs-fieldset--docs) with two [`time-picker`](?path=/docs/components-inputs-time-picker--docs) elements in its `row` slot. When the start changes, the page sets `min` of the end picker to it, so the list of end times begins at the start. A problem of the two together, such as a window that is too short, is the `error` of the fieldset. A range of days is a [`date-range-picker`](?path=/docs/components-inputs-date-range-picker--docs)."}},confection:{guidance:``,components:{"cf-fieldset":{attributes:{disabled:`disabled`,error:`error`,headingLevel:`heading-level`,hint:`hint`,legend:`legend`,size:`size`},defaults:{disabled:!1,error:``,headingLevel:1,hint:``,legend:``,size:`normal`}}},events:[]}}},im={name:`Empty, required`,args:{disabled:!1,error:``,headingLevel:1,hint:`The hours when someone answers the phone.`,legend:`Support hours`,size:`normal`,innerHTML:`<cf-time-picker
+}`,...tm.parameters?.docs?.source}}}})))()}var im=e({Sample1:()=>om,Sample2:()=>sm,Sample3:()=>$,__namedExportsOrder:()=>cm,default:()=>am}),am,om,sm,$,cm;function lm(){return(lm=t((()=>{r(),am={render:o,title:`Examples/Forms/Start and end time`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A start and an end time on one day, such as opening hours or a room booking. It is a [`fieldset`](?path=/docs/components-inputs-fieldset--docs) with two [`time-picker`](?path=/docs/components-inputs-time-picker--docs) elements in its `row` slot. When the start changes, the page sets `min` of the end picker to it, so the list of end times begins at the start. A problem of the two together, such as a window that is too short, is the `error` of the fieldset. A range of days is a [`date-range-picker`](?path=/docs/components-inputs-date-range-picker--docs)."}},confection:{guidance:``,components:{"cf-fieldset":{attributes:{disabled:`disabled`,error:`error`,headingLevel:`heading-level`,hint:`hint`,legend:`legend`,size:`size`},defaults:{disabled:!1,error:``,headingLevel:1,hint:``,legend:``,size:`normal`}}},events:[]}}},om={name:`Empty, required`,args:{disabled:!1,error:``,headingLevel:1,hint:`The hours when someone answers the phone.`,legend:`Support hours`,size:`normal`,innerHTML:`<cf-time-picker
   slot="row"
   name="start"
   label="From"
@@ -11873,7 +11969,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   step="15"
   min="08:00"
   required
-></cf-time-picker>`},parameters:{confection:{tag:`cf-fieldset`},controls:{include:[`HTML`,`Data in the HTML`]}}},am={name:`With a start and an end`,args:{disabled:!1,error:``,headingLevel:1,hint:``,legend:`Room booking`,size:`normal`,innerHTML:`<cf-time-picker
+></cf-time-picker>`},parameters:{confection:{tag:`cf-fieldset`},controls:{include:[`HTML`,`Data in the HTML`]}}},sm={name:`With a start and an end`,args:{disabled:!1,error:``,headingLevel:1,hint:``,legend:`Room booking`,size:`normal`,innerHTML:`<cf-time-picker
   slot="row"
   name="start"
   label="From"
@@ -11890,7 +11986,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   step="15"
   min="09:30"
   value="11:00"
-></cf-time-picker>`},parameters:{confection:{tag:`cf-fieldset`},controls:{include:[`HTML`,`Data in the HTML`]}}},om={name:`With an error of the two together`,args:{disabled:!1,error:`Choose a window of at least 2 hours`,headingLevel:1,hint:``,legend:`Delivery window`,size:`normal`,innerHTML:`<cf-time-picker
+></cf-time-picker>`},parameters:{confection:{tag:`cf-fieldset`},controls:{include:[`HTML`,`Data in the HTML`]}}},$={name:`With an error of the two together`,args:{disabled:!1,error:`Choose a window of at least 2 hours`,headingLevel:1,hint:``,legend:`Delivery window`,size:`normal`,innerHTML:`<cf-time-picker
   slot="row"
   name="start"
   label="From"
@@ -11907,7 +12003,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   step="15"
   min="13:00"
   value="13:30"
-></cf-time-picker>`},parameters:{confection:{tag:`cf-fieldset`},controls:{include:[`HTML`,`Data in the HTML`]}}},sm=[`Sample1`,`Sample2`,`Sample3`],im.parameters={...im.parameters,docs:{...im.parameters?.docs,source:{originalSource:`{
+></cf-time-picker>`},parameters:{confection:{tag:`cf-fieldset`},controls:{include:[`HTML`,`Data in the HTML`]}}},cm=[`Sample1`,`Sample2`,`Sample3`],om.parameters={...om.parameters,docs:{...om.parameters?.docs,source:{originalSource:`{
   "name": "Empty, required",
   "args": {
     "disabled": false,
@@ -11929,7 +12025,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...im.parameters?.docs?.source}}},am.parameters={...am.parameters,docs:{...am.parameters?.docs,source:{originalSource:`{
+}`,...om.parameters?.docs?.source}}},sm.parameters={...sm.parameters,docs:{...sm.parameters?.docs,source:{originalSource:`{
   "name": "With a start and an end",
   "args": {
     "disabled": false,
@@ -11951,7 +12047,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...am.parameters?.docs?.source}}},om.parameters={...om.parameters,docs:{...om.parameters?.docs,source:{originalSource:`{
+}`,...sm.parameters?.docs?.source}}},$.parameters={...$.parameters,docs:{...$.parameters?.docs,source:{originalSource:`{
   "name": "With an error of the two together",
   "args": {
     "disabled": false,
@@ -11973,7 +12069,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...om.parameters?.docs?.source}}}})))()}var lm=e({Sample1:()=>dm,Sample2:()=>fm,__namedExportsOrder:()=>pm,default:()=>um}),um,dm,fm,pm;function mm(){return(mm=t((()=>{r(),um={render:o,title:`Examples/Forms/Task list`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The tasks of one piece of work that a reader may do in any order and over several days, with the state of each and what is left before it can be submitted. A sentence and a [`progress-bar`](?path=/docs/components-feedback-progress-bar--docs) give the count. Each group of tasks is a [`table`](?path=/docs/components-data-display-table--docs): a link to the task, a note, and a status pill. A task that waits on others has no link, and its note says what to complete first. A [`callout`](?path=/docs/components-callouts-callout--docs) at the end holds the button, which the page enables when every task is complete."}},confection:{guidance:``,components:{},events:[]}}},dm={name:`Some tasks wait on others`,args:{innerHTML:`<div class="cf-container cf-container--flush">
+}`,...$.parameters?.docs?.source}}}})))()}var um=e({Sample1:()=>fm,Sample2:()=>pm,__namedExportsOrder:()=>mm,default:()=>dm}),dm,fm,pm,mm;function hm(){return(hm=t((()=>{r(),dm={render:o,title:`Examples/Forms/Task list`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The tasks of one piece of work that a reader may do in any order and over several days, with the state of each and what is left before it can be submitted. A sentence and a [`progress-bar`](?path=/docs/components-feedback-progress-bar--docs) give the count. Each group of tasks is a [`table`](?path=/docs/components-data-display-table--docs): a link to the task, a note, and a [`tag`](?path=/docs/components-data-display-tag--docs) with the state. A task that waits on others has no link, and its note says what to complete first. A [`callout`](?path=/docs/components-callouts-callout--docs) at the end holds the button, which the page enables when every task is complete."}},confection:{guidance:``,components:{},events:[]}}},fm={name:`Some tasks wait on others`,args:{innerHTML:`<div class="cf-container cf-container--flush">
   <div class="cf-stack cf-stack--loose">
     <cf-progress-bar
       label="You have completed 1 of 4 tasks"
@@ -11988,7 +12084,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       <cf-button slot="actions" disabled>Submit request</cf-button>
     </cf-callout>
   </div>
-</div>`,innerSettings:{prepare:{columns:[{label:`Task`},{label:`Note`},{label:`Status`}],rows:[[{text:`Name the project owner`,href:`#owner`},``,{text:`Completed`,tone:`success`}],[{text:`Add the cost center`,href:`#cost-center`},`Ask the Finance team if you do not know it.`,{text:`In progress`,tone:`info`}]]},"set-up":{columns:[{label:`Task`},{label:`Note`},{label:`Status`}],rows:[[{text:`Choose the network`,href:`#network`},``,{text:`Not started`,tone:`neutral`}],[`Add team access`,`Complete the owner and the cost center first.`,`Cannot start yet`]]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},fm={name:`Every task is complete`,args:{innerHTML:`<div class="cf-container cf-container--flush">
+</div>`,innerSettings:{prepare:{columns:[{label:`Task`},{label:`Note`},{label:`Status`}],rows:[[{text:`Name the project owner`,href:`#owner`},``,{text:`Completed`,tone:`success`}],[{text:`Add the cost center`,href:`#cost-center`},`Ask the Finance team if you do not know it.`,{text:`In progress`,tone:`info`}]]},"set-up":{columns:[{label:`Task`},{label:`Note`},{label:`Status`}],rows:[[{text:`Choose the network`,href:`#network`},``,{text:`Not started`,tone:`neutral`}],[`Add team access`,`Complete the owner and the cost center first.`,`Cannot start yet`]]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},pm={name:`Every task is complete`,args:{innerHTML:`<div class="cf-container cf-container--flush">
   <div class="cf-stack cf-stack--loose">
     <cf-progress-bar
       label="You have completed 3 of 3 tasks"
@@ -12003,7 +12099,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       <cf-button slot="actions">Submit request</cf-button>
     </cf-callout>
   </div>
-</div>`,innerSettings:{"all-done":{columns:[{label:`Task`},{label:`Note`},{label:`Status`}],rows:[[{text:`Name the project owner`,href:`#owner-2`},``,{text:`Completed`,tone:`success`}],[{text:`Add the cost center`,href:`#cost-center-2`},``,{text:`Completed`,tone:`success`}],[{text:`Choose the network`,href:`#network-2`},``,{text:`Completed`,tone:`success`}]]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},pm=[`Sample1`,`Sample2`],dm.parameters={...dm.parameters,docs:{...dm.parameters?.docs,source:{originalSource:`{
+</div>`,innerSettings:{"all-done":{columns:[{label:`Task`},{label:`Note`},{label:`Status`}],rows:[[{text:`Name the project owner`,href:`#owner-2`},``,{text:`Completed`,tone:`success`}],[{text:`Add the cost center`,href:`#cost-center-2`},``,{text:`Completed`,tone:`success`}],[{text:`Choose the network`,href:`#network-2`},``,{text:`Completed`,tone:`success`}]]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},mm=[`Sample1`,`Sample2`],fm.parameters={...fm.parameters,docs:{...fm.parameters?.docs,source:{originalSource:`{
   "name": "Some tasks wait on others",
   "args": {
     "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-stack cf-stack--loose\\">\\n    <cf-progress-bar\\n      label=\\"You have completed 1 of 4 tasks\\"\\n      value=\\"1\\"\\n      max=\\"4\\"\\n      value-text=\\"1 of 4\\"\\n    ></cf-progress-bar>\\n    <cf-table data-inner=\\"prepare\\" caption=\\"1. Prepare the request\\" stacked></cf-table>\\n    <cf-table data-inner=\\"set-up\\" caption=\\"2. Set up the project\\" stacked></cf-table>\\n    <cf-callout variant=\\"neutral\\" heading=\\"Submit the request\\">\\n      <p>Complete all 4 tasks to submit the request. 3 tasks remain.</p>\\n      <cf-button slot=\\"actions\\" disabled>Submit request</cf-button>\\n    </cf-callout>\\n  </div>\\n</div>",
@@ -12086,7 +12182,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...dm.parameters?.docs?.source}}},fm.parameters={...fm.parameters,docs:{...fm.parameters?.docs,source:{originalSource:`{
+}`,...fm.parameters?.docs?.source}}},pm.parameters={...pm.parameters,docs:{...pm.parameters?.docs,source:{originalSource:`{
   "name": "Every task is complete",
   "args": {
     "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-stack cf-stack--loose\\">\\n    <cf-progress-bar\\n      label=\\"You have completed 3 of 3 tasks\\"\\n      value=\\"3\\"\\n      max=\\"3\\"\\n      value-text=\\"3 of 3\\"\\n      variant=\\"success\\"\\n    ></cf-progress-bar>\\n    <cf-table data-inner=\\"all-done\\" caption=\\"Prepare the request\\" stacked></cf-table>\\n    <cf-callout variant=\\"success\\" heading=\\"Submit the request\\">\\n      <p>All 3 tasks are complete.</p>\\n      <cf-button slot=\\"actions\\">Submit request</cf-button>\\n    </cf-callout>\\n  </div>\\n</div>",
@@ -12149,19 +12245,19 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...fm.parameters?.docs?.source}}}})))()}var hm=e({Sample1:()=>_m,Sample2:()=>eh,__namedExportsOrder:()=>th,default:()=>gm}),gm,_m,eh,th;function nh(){return(nh=t((()=>{r(),gm={render:o,title:`Examples/Navigation/Command palette`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A window that finds a command or a page by a few typed letters and runs it, without leaving the keyboard. It is a [`combobox`](?path=/docs/components-inputs-combobox--docs) in a [`modal-dialog`](?path=/docs/components-overlays-modal-dialog--docs). The page opens the dialog from a button and from a shortcut such as Ctrl + K, and on `cf-open` it puts the focus in the combobox and sets its `open`. The options are the commands: `group` puts them under headings, [`icon`](?path=/docs/components-media-icon--docs) and `hint` describe them, and `keywords` are words that find a command and are not shown. On `change` the page runs the command of the value, empties the combobox and closes the dialog, which gives the focus back to where it was. The list is drawn above the edge of the dialog, so a long list is not cut off."}},confection:{guidance:``,components:{"cf-modal-dialog":{attributes:{alert:`alert`,heading:`heading`,open:`open`,persistent:`persistent`,size:`size`},defaults:{alert:!1,heading:``,open:!1,persistent:!1,size:`md`}}},events:[`cf-before-close`,`cf-blur`,`cf-click`,`cf-close`,`cf-focus`,`cf-key-down`,`cf-key-up`,`cf-open`]}}},_m={name:`Open, with commands in groups`,args:{alert:!1,heading:`Commands`,open:!0,persistent:!1,size:`md`,innerHTML:`<cf-combobox
+}`,...pm.parameters?.docs?.source}}}})))()}var gm=e({Sample1:()=>eh,Sample2:()=>th,__namedExportsOrder:()=>nh,default:()=>_m}),_m,eh,th,nh;function rh(){return(rh=t((()=>{r(),_m={render:o,title:`Examples/Navigation/Command palette`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A window that finds a command or a page by a few typed letters and runs it, without leaving the keyboard. It is a [`combobox`](?path=/docs/components-inputs-combobox--docs) in a [`modal-dialog`](?path=/docs/components-overlays-modal-dialog--docs). The page opens the dialog from a button and from a shortcut such as Ctrl + K, and on `cf-open` it puts the focus in the combobox and sets its `open`. The options are the commands: `group` puts them under headings, [`icon`](?path=/docs/components-media-icon--docs) and `hint` describe them, and `keywords` are words that find a command and are not shown. On `change` the page runs the command of the value, empties the combobox and closes the dialog, which gives the focus back to where it was. The list is drawn above the edge of the dialog, so a long list is not cut off."}},confection:{guidance:``,components:{"cf-modal-dialog":{attributes:{alert:`alert`,heading:`heading`,open:`open`,persistent:`persistent`,size:`size`},defaults:{alert:!1,heading:``,open:!1,persistent:!1,size:`md`}}},events:[`cf-before-close`,`cf-blur`,`cf-click`,`cf-close`,`cf-focus`,`cf-key-down`,`cf-key-up`,`cf-open`]}}},eh={name:`Open, with commands in groups`,args:{alert:!1,heading:`Commands`,open:!0,persistent:!1,size:`md`,innerHTML:`<cf-combobox
   data-inner="palette-commands"
   label="Search commands"
   placeholder="Type a command or a page"
   no-results-text="No commands found. Try another word."
   open
-></cf-combobox>`,innerSettings:{"palette-commands":{options:[{group:`Create`,options:[{value:`new-project`,label:`New project`,icon:`plus`,keywords:`add start`},{value:`new-invoice`,label:`New invoice`,icon:`plus`,keywords:`add bill`}]},{group:`Go to`,options:[{value:`#projects`,label:`Projects`,icon:`folder`,hint:`All open and closed projects`},{value:`#invoices`,label:`Invoices`,icon:`receipt`,hint:`Sent, paid, and overdue`}]},{group:`This page`,options:[{value:`download`,label:`Download this page`,icon:`download`,keywords:`export save`}]}]}}},parameters:{confection:{tag:`cf-modal-dialog`},controls:{include:[`HTML`,`Data in the HTML`]}}},eh={name:`The button that opens it, with its shortcut`,args:{innerHTML:`<div class="cf-cluster">
+></cf-combobox>`,innerSettings:{"palette-commands":{options:[{group:`Create`,options:[{value:`new-project`,label:`New project`,icon:`plus`,keywords:`add start`},{value:`new-invoice`,label:`New invoice`,icon:`plus`,keywords:`add bill`}]},{group:`Go to`,options:[{value:`#projects`,label:`Projects`,icon:`folder`,hint:`All open and closed projects`},{value:`#invoices`,label:`Invoices`,icon:`receipt`,hint:`Sent, paid, and overdue`}]},{group:`This page`,options:[{value:`download`,label:`Download this page`,icon:`download`,keywords:`export save`}]}]}}},parameters:{confection:{tag:`cf-modal-dialog`},controls:{include:[`HTML`,`Data in the HTML`]}}},th={name:`The button that opens it, with its shortcut`,args:{innerHTML:`<div class="cf-cluster">
   <cf-button variant="secondary" icon-start="search">Search commands</cf-button>
   <span class="cf-helper-text">
     <kbd class="cf-keyboard-key">Ctrl</kbd> +
     <kbd class="cf-keyboard-key">K</kbd>
   </span>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},th=[`Sample1`,`Sample2`],_m.parameters={..._m.parameters,docs:{..._m.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},nh=[`Sample1`,`Sample2`],eh.parameters={...eh.parameters,docs:{...eh.parameters?.docs,source:{originalSource:`{
   "name": "Open, with commands in groups",
   "args": {
     "alert": false,
@@ -12233,7 +12329,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,..._m.parameters?.docs?.source}}},eh.parameters={...eh.parameters,docs:{...eh.parameters?.docs,source:{originalSource:`{
+}`,...eh.parameters?.docs?.source}}},th.parameters={...th.parameters,docs:{...th.parameters?.docs,source:{originalSource:`{
   "name": "The button that opens it, with its shortcut",
   "args": {
     "innerHTML": "<div class=\\"cf-cluster\\">\\n  <cf-button variant=\\"secondary\\" icon-start=\\"search\\">Search commands</cf-button>\\n  <span class=\\"cf-helper-text\\">\\n    <kbd class=\\"cf-keyboard-key\\">Ctrl</kbd> +\\n    <kbd class=\\"cf-keyboard-key\\">K</kbd>\\n  </span>\\n</div>"
@@ -12246,7 +12342,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...eh.parameters?.docs?.source}}}})))()}var rh=e({Sample1:()=>ah,Sample2:()=>oh,Sample3:()=>sh,__namedExportsOrder:()=>ch,default:()=>ih}),ih,ah,oh,sh,ch;function lh(){return(lh=t((()=>{r(),ih={render:o,title:`Examples/Navigation/Footer`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`The bottom of an application or a site. It is no component, because every product has its own footer: a band holds the background, a container lines it up with the page, a grid of link lists holds the columns, and a cluster holds the legal line with its links. In an application shell it goes in the footer region.`}},confection:{guidance:``,components:{},events:[]}}},ah={name:`Columns of links, and a legal line`,args:{innerHTML:`<footer class="cf-band cf-band--subtle cf-band--line-above">
+}`,...th.parameters?.docs?.source}}}})))()}var ih=e({Sample1:()=>oh,Sample2:()=>sh,Sample3:()=>ch,__namedExportsOrder:()=>lh,default:()=>ah}),ah,oh,sh,ch,lh;function uh(){return(uh=t((()=>{r(),ah={render:o,title:`Examples/Navigation/Footer`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`The bottom of an application or a site. It is no component, because every product has its own footer: a band holds the background, a container lines it up with the page, a grid of link lists holds the columns, and a cluster holds the legal line with its links.`}},confection:{guidance:``,components:{},events:[]}}},oh={name:`Columns of links, and a legal line`,args:{innerHTML:`<footer class="cf-band cf-band--subtle cf-band--line-above">
   <div class="cf-container cf-stack cf-stack--loose">
     <div class="cf-grid cf-grid--cols-3">
       <cf-link-list heading="Services" heading-level="2" compact>
@@ -12273,7 +12369,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </nav>
     </div>
   </div>
-</footer>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},oh={name:`One line, for an application`,args:{innerHTML:`<footer class="cf-band cf-band--tight cf-band--line-above">
+</footer>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},sh={name:`One line, for an application`,args:{innerHTML:`<footer class="cf-band cf-band--tight cf-band--line-above">
   <div class="cf-container">
     <div class="cf-cluster cf-cluster--between">
       <p class="cf-caption-text">Copyright 2026 Parcel desk.</p>
@@ -12282,7 +12378,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </nav>
     </div>
   </div>
-</footer>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},sh={name:`On the brand color`,args:{innerHTML:`<footer class="cf-band cf-band--brand">
+</footer>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ch={name:`On the brand color`,args:{innerHTML:`<footer class="cf-band cf-band--brand">
   <div class="cf-container cf-cluster cf-cluster--between">
     <div class="cf-stack cf-stack--tight">
       <strong class="cf-heading cf-heading--title-md">Parcel desk</strong>
@@ -12293,7 +12389,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       us</a>
     </nav>
   </div>
-</footer>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ch=[`Sample1`,`Sample2`,`Sample3`],ah.parameters={...ah.parameters,docs:{...ah.parameters?.docs,source:{originalSource:`{
+</footer>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},lh=[`Sample1`,`Sample2`,`Sample3`],oh.parameters={...oh.parameters,docs:{...oh.parameters?.docs,source:{originalSource:`{
   "name": "Columns of links, and a legal line",
   "args": {
     "innerHTML": "<footer class=\\"cf-band cf-band--subtle cf-band--line-above\\">\\n  <div class=\\"cf-container cf-stack cf-stack--loose\\">\\n    <div class=\\"cf-grid cf-grid--cols-3\\">\\n      <cf-link-list heading=\\"Services\\" heading-level=\\"2\\" compact>\\n        <cf-link-list-item href=\\"#send-a-parcel\\">Send a parcel</cf-link-list-item>\\n        <cf-link-list-item href=\\"#track-a-parcel\\">Track a parcel</cf-link-list-item>\\n        <cf-link-list-item href=\\"#prices\\">Prices</cf-link-list-item>\\n      </cf-link-list>\\n      <cf-link-list heading=\\"Company\\" heading-level=\\"2\\" compact>\\n        <cf-link-list-item href=\\"#about-us\\">About us</cf-link-list-item>\\n        <cf-link-list-item href=\\"#careers\\">Careers</cf-link-list-item>\\n        <cf-link-list-item href=\\"#press\\">Press</cf-link-list-item>\\n      </cf-link-list>\\n      <cf-link-list heading=\\"Help\\" heading-level=\\"2\\" compact>\\n        <cf-link-list-item href=\\"#contact-us\\">Contact us</cf-link-list-item>\\n        <cf-link-list-item href=\\"#delivery-times\\">Delivery times</cf-link-list-item>\\n        <cf-link-list-item href=\\"#report-a-problem\\">Report a problem</cf-link-list-item>\\n      </cf-link-list>\\n    </div>\\n    <hr class=\\"cf-divider\\" />\\n    <div class=\\"cf-cluster cf-cluster--between\\">\\n      <p class=\\"cf-caption-text\\">Copyright 2026 Parcel desk.</p>\\n      <nav class=\\"cf-cluster\\" aria-label=\\"Legal\\">\\n        <a class=\\"cf-link\\" href=\\"#privacy\\">Privacy</a><a class=\\"cf-link\\" href=\\"#terms\\">Terms</a><a class=\\"cf-link\\" href=\\"#accessibility\\">Accessibility</a>\\n      </nav>\\n    </div>\\n  </div>\\n</footer>"
@@ -12306,7 +12402,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...ah.parameters?.docs?.source}}},oh.parameters={...oh.parameters,docs:{...oh.parameters?.docs,source:{originalSource:`{
+}`,...oh.parameters?.docs?.source}}},sh.parameters={...sh.parameters,docs:{...sh.parameters?.docs,source:{originalSource:`{
   "name": "One line, for an application",
   "args": {
     "innerHTML": "<footer class=\\"cf-band cf-band--tight cf-band--line-above\\">\\n  <div class=\\"cf-container\\">\\n    <div class=\\"cf-cluster cf-cluster--between\\">\\n      <p class=\\"cf-caption-text\\">Copyright 2026 Parcel desk.</p>\\n      <nav class=\\"cf-cluster\\" aria-label=\\"Legal\\">\\n        <a class=\\"cf-link\\" href=\\"#privacy\\">Privacy</a><a class=\\"cf-link\\" href=\\"#terms\\">Terms</a><a class=\\"cf-link\\" href=\\"#accessibility\\">Accessibility</a>\\n      </nav>\\n    </div>\\n  </div>\\n</footer>"
@@ -12319,7 +12415,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...oh.parameters?.docs?.source}}},sh.parameters={...sh.parameters,docs:{...sh.parameters?.docs,source:{originalSource:`{
+}`,...sh.parameters?.docs?.source}}},ch.parameters={...ch.parameters,docs:{...ch.parameters?.docs,source:{originalSource:`{
   "name": "On the brand color",
   "args": {
     "innerHTML": "<footer class=\\"cf-band cf-band--brand\\">\\n  <div class=\\"cf-container cf-cluster cf-cluster--between\\">\\n    <div class=\\"cf-stack cf-stack--tight\\">\\n      <strong class=\\"cf-heading cf-heading--title-md\\">Parcel desk</strong>\\n      <span class=\\"cf-caption-text\\">Every parcel, one screen.</span>\\n    </div>\\n    <nav class=\\"cf-cluster\\" aria-label=\\"Legal\\">\\n      <a class=\\"cf-link\\" href=\\"#privacy\\">Privacy</a><a class=\\"cf-link\\" href=\\"#terms\\">Terms</a><a class=\\"cf-link\\" href=\\"#contact\\">Contact\\n      us</a>\\n    </nav>\\n  </div>\\n</footer>"
@@ -12332,7 +12428,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...sh.parameters?.docs?.source}}}})))()}var uh=e({Sample1:()=>fh,Sample2:()=>ph,Sample3:()=>mh,__namedExportsOrder:()=>hh,default:()=>dh}),dh,fh,ph,mh,hh;function gh(){return(gh=t((()=>{r(),dh={render:o,title:`Examples/Navigation/Header`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`The top of an application or a site. It is no component, because every product arranges its header in its own way: a band holds the background, a container lines it up with the page, a cluster puts the name at one end and the actions at the other, and the primary navigation folds behind a menu button where there is little room. In an application shell it goes in the header region, which keeps it at the top of the window.`}},confection:{guidance:``,components:{},events:[]}}},fh={name:`On the brand color, with a search, actions and navigation`,args:{innerHTML:`<header>
+}`,...ch.parameters?.docs?.source}}}})))()}var dh=e({Sample1:()=>ph,Sample2:()=>mh,Sample3:()=>hh,__namedExportsOrder:()=>gh,default:()=>fh}),fh,ph,mh,hh,gh;function _h(){return(_h=t((()=>{r(),fh={render:o,title:`Examples/Navigation/Header`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The top of an application or a site. It is no component, because every product arranges its header in its own way: a band holds the background, a container lines it up with the page, a cluster puts the name at one end and the actions at the other, and the primary navigation folds behind a menu button where there is little room. With `cf-band--sticky` the band stays at the top of the window."}},confection:{guidance:``,components:{},events:[]}}},ph={name:`On the brand color, with a search, actions and navigation`,args:{innerHTML:`<header>
   <hr class="cf-divider cf-divider--brand" aria-hidden="true" />
   <div class="cf-band cf-band--brand cf-band--tight">
     <div class="cf-container cf-stack cf-stack--tight">
@@ -12361,7 +12457,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ></cf-primary-navigation>
     </div>
   </div>
-</header>`,innerSettings:{brand:{items:[{href:`#overview`,label:`Overview`,current:!0},{href:`#shipments`,label:`Shipments`},{href:`#planning`,label:`Planning`},{href:`#finance`,label:`Finance`},{href:`#help`,label:`Help`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ph={name:`Light, with a line in the brand color below`,args:{innerHTML:`<header class="cf-band cf-band--tight cf-band--line-below">
+</header>`,innerSettings:{brand:{items:[{href:`#overview`,label:`Overview`,current:!0},{href:`#shipments`,label:`Shipments`},{href:`#planning`,label:`Planning`},{href:`#finance`,label:`Finance`},{href:`#help`,label:`Help`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},mh={name:`Light, with a line in the brand color below`,args:{innerHTML:`<header class="cf-band cf-band--tight cf-band--line-below">
   <div class="cf-container cf-stack cf-stack--tight">
     <div class="cf-cluster cf-cluster--between">
       <div class="cf-stack cf-stack--tight">
@@ -12374,7 +12470,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
     </div>
     <cf-primary-navigation collapsible label="Main" data-inner="light"></cf-primary-navigation>
   </div>
-</header>`,innerSettings:{light:{items:[{href:`#overview`,label:`Overview`,current:!0},{href:`#shipments`,label:`Shipments`},{href:`#planning`,label:`Planning`},{href:`#finance`,label:`Finance`},{href:`#help`,label:`Help`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},mh={name:`Only the name, for a tool with one screen`,args:{innerHTML:`<header class="cf-band cf-band--brand cf-band--tight">
+</header>`,innerSettings:{light:{items:[{href:`#overview`,label:`Overview`,current:!0},{href:`#shipments`,label:`Shipments`},{href:`#planning`,label:`Planning`},{href:`#finance`,label:`Finance`},{href:`#help`,label:`Help`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},hh={name:`Only the name, for a tool with one screen`,args:{innerHTML:`<header class="cf-band cf-band--brand cf-band--tight">
   <div class="cf-container cf-cluster cf-cluster--between">
     <div class="cf-stack cf-stack--tight">
       <a class="cf-link cf-link--standalone" href="#home">
@@ -12384,7 +12480,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
     </div>
     <a class="cf-link" href="#help">Help</a>
   </div>
-</header>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},hh=[`Sample1`,`Sample2`,`Sample3`],fh.parameters={...fh.parameters,docs:{...fh.parameters?.docs,source:{originalSource:`{
+</header>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},gh=[`Sample1`,`Sample2`,`Sample3`],ph.parameters={...ph.parameters,docs:{...ph.parameters?.docs,source:{originalSource:`{
   "name": "On the brand color, with a search, actions and navigation",
   "args": {
     "innerHTML": "<header>\\n  <hr class=\\"cf-divider cf-divider--brand\\" aria-hidden=\\"true\\" />\\n  <div class=\\"cf-band cf-band--brand cf-band--tight\\">\\n    <div class=\\"cf-container cf-stack cf-stack--tight\\">\\n      <div class=\\"cf-cluster cf-cluster--between\\">\\n        <div class=\\"cf-stack cf-stack--tight\\">\\n          <a class=\\"cf-link cf-link--standalone\\" href=\\"#home\\">\\n            <strong class=\\"cf-heading cf-heading--title-md\\">Parcel desk</strong>\\n          </a>\\n          <span class=\\"cf-caption-text\\">Operations</span>\\n        </div>\\n        <div class=\\"cf-cluster\\">\\n          <cf-search-input\\n            label=\\"Search shipments\\"\\n            hide-label\\n            size=\\"sm\\"\\n            placeholder=\\"Search shipments\\"\\n          ></cf-search-input>\\n          <cf-button variant=\\"secondary\\" size=\\"sm\\" icon-start=\\"help\\">Help</cf-button>\\n        </div>\\n      </div>\\n      <cf-primary-navigation\\n        variant=\\"on-brand\\"\\n        collapsible\\n        label=\\"Main\\"\\n        data-inner=\\"brand\\"\\n      ></cf-primary-navigation>\\n    </div>\\n  </div>\\n</header>",
@@ -12424,7 +12520,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...fh.parameters?.docs?.source}}},ph.parameters={...ph.parameters,docs:{...ph.parameters?.docs,source:{originalSource:`{
+}`,...ph.parameters?.docs?.source}}},mh.parameters={...mh.parameters,docs:{...mh.parameters?.docs,source:{originalSource:`{
   "name": "Light, with a line in the brand color below",
   "args": {
     "innerHTML": "<header class=\\"cf-band cf-band--tight cf-band--line-below\\">\\n  <div class=\\"cf-container cf-stack cf-stack--tight\\">\\n    <div class=\\"cf-cluster cf-cluster--between\\">\\n      <div class=\\"cf-stack cf-stack--tight\\">\\n        <a class=\\"cf-link cf-link--standalone\\" href=\\"#home\\">\\n          <strong class=\\"cf-heading cf-heading--title-md\\">Parcel desk</strong>\\n        </a>\\n        <span class=\\"cf-caption-text\\">Operations</span>\\n      </div>\\n      <cf-button variant=\\"secondary\\" size=\\"sm\\">Sign out</cf-button>\\n    </div>\\n    <cf-primary-navigation collapsible label=\\"Main\\" data-inner=\\"light\\"></cf-primary-navigation>\\n  </div>\\n</header>",
@@ -12464,7 +12560,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...ph.parameters?.docs?.source}}},mh.parameters={...mh.parameters,docs:{...mh.parameters?.docs,source:{originalSource:`{
+}`,...mh.parameters?.docs?.source}}},hh.parameters={...hh.parameters,docs:{...hh.parameters?.docs,source:{originalSource:`{
   "name": "Only the name, for a tool with one screen",
   "args": {
     "innerHTML": "<header class=\\"cf-band cf-band--brand cf-band--tight\\">\\n  <div class=\\"cf-container cf-cluster cf-cluster--between\\">\\n    <div class=\\"cf-stack cf-stack--tight\\">\\n      <a class=\\"cf-link cf-link--standalone\\" href=\\"#home\\">\\n        <strong class=\\"cf-heading cf-heading--title-md\\">Parcel desk</strong>\\n      </a>\\n      <span class=\\"cf-caption-text\\">Operations</span>\\n    </div>\\n    <a class=\\"cf-link\\" href=\\"#help\\">Help</a>\\n  </div>\\n</header>"
@@ -12477,7 +12573,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...mh.parameters?.docs?.source}}}})))()}var _h=e({Sample1:()=>tg,Sample2:()=>ng,Sample3:()=>rg,__namedExportsOrder:()=>ig,default:()=>eg}),eg,tg,ng,rg,ig;function ag(){return(ag=t((()=>{r(),eg={render:o,title:`Examples/Navigation/Screen title`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`The start of a screen: the title, what stands above and below it, and the actions of the screen at the other end. A cluster holds the two ends and moves the actions below the title where there is little room. A stack holds the lines of text. The title is the h1 of the page, and the first button is the primary action.`}},confection:{guidance:``,components:{},events:[]}}},tg={name:`Title, lead text and one action`,args:{innerHTML:`<header class="cf-cluster cf-cluster--between cf-cluster--bottom">
+}`,...hh.parameters?.docs?.source}}}})))()}var eg=e({Sample1:()=>ng,Sample2:()=>rg,Sample3:()=>ig,__namedExportsOrder:()=>ag,default:()=>tg}),tg,ng,rg,ig,ag;function og(){return(og=t((()=>{r(),tg={render:o,title:`Examples/Navigation/Screen title`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`The start of a screen: the title, what stands above and below it, and the actions of the screen at the other end. A cluster holds the two ends and moves the actions below the title where there is little room. A stack holds the lines of text. The title is the h1 of the page, and the first button is the primary action.`}},confection:{guidance:``,components:{},events:[]}}},ng={name:`Title, lead text and one action`,args:{innerHTML:`<header class="cf-cluster cf-cluster--between cf-cluster--bottom">
   <div class="cf-stack cf-stack--tight">
     <p class="cf-eyebrow-label">Records portal</p>
     <h1 class="cf-page-title">Overview</h1>
@@ -12487,15 +12583,15 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
     </p>
   </div>
   <cf-button icon-start="plus">Request a project</cf-button>
-</header>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ng={name:`Title with two actions`,args:{innerHTML:`<header class="cf-cluster cf-cluster--between cf-cluster--bottom">
+</header>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},rg={name:`Title with two actions`,args:{innerHTML:`<header class="cf-cluster cf-cluster--between cf-cluster--bottom">
   <h1 class="cf-page-title">Shipments</h1>
   <div class="cf-cluster">
     <cf-button variant="secondary" icon-start="download">Export</cf-button>
     <cf-button icon-start="plus">New shipment</cf-button>
   </div>
-</header>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},rg={name:`Title alone`,args:{innerHTML:`<header>
+</header>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ig={name:`Title alone`,args:{innerHTML:`<header>
   <h1 class="cf-page-title">Settings</h1>
-</header>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ig=[`Sample1`,`Sample2`,`Sample3`],tg.parameters={...tg.parameters,docs:{...tg.parameters?.docs,source:{originalSource:`{
+</header>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ag=[`Sample1`,`Sample2`,`Sample3`],ng.parameters={...ng.parameters,docs:{...ng.parameters?.docs,source:{originalSource:`{
   "name": "Title, lead text and one action",
   "args": {
     "innerHTML": "<header class=\\"cf-cluster cf-cluster--between cf-cluster--bottom\\">\\n  <div class=\\"cf-stack cf-stack--tight\\">\\n    <p class=\\"cf-eyebrow-label\\">Records portal</p>\\n    <h1 class=\\"cf-page-title\\">Overview</h1>\\n    <p class=\\"cf-lead-paragraph\\">\\n      You manage 4 projects for 3 teams. 1 project needs a budget review before\\n      November 15, 2026.\\n    </p>\\n  </div>\\n  <cf-button icon-start=\\"plus\\">Request a project</cf-button>\\n</header>"
@@ -12508,7 +12604,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...tg.parameters?.docs?.source}}},ng.parameters={...ng.parameters,docs:{...ng.parameters?.docs,source:{originalSource:`{
+}`,...ng.parameters?.docs?.source}}},rg.parameters={...rg.parameters,docs:{...rg.parameters?.docs,source:{originalSource:`{
   "name": "Title with two actions",
   "args": {
     "innerHTML": "<header class=\\"cf-cluster cf-cluster--between cf-cluster--bottom\\">\\n  <h1 class=\\"cf-page-title\\">Shipments</h1>\\n  <div class=\\"cf-cluster\\">\\n    <cf-button variant=\\"secondary\\" icon-start=\\"download\\">Export</cf-button>\\n    <cf-button icon-start=\\"plus\\">New shipment</cf-button>\\n  </div>\\n</header>"
@@ -12521,7 +12617,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...ng.parameters?.docs?.source}}},rg.parameters={...rg.parameters,docs:{...rg.parameters?.docs,source:{originalSource:`{
+}`,...rg.parameters?.docs?.source}}},ig.parameters={...ig.parameters,docs:{...ig.parameters?.docs,source:{originalSource:`{
   "name": "Title alone",
   "args": {
     "innerHTML": "<header>\\n  <h1 class=\\"cf-page-title\\">Settings</h1>\\n</header>"
@@ -12534,7 +12630,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...rg.parameters?.docs?.source}}}})))()}var og=e({Sample1:()=>cg,Sample2:()=>lg,__namedExportsOrder:()=>ug,default:()=>sg}),sg,cg,lg,ug;function dg(){return(dg=t((()=>{r(),sg={render:o,title:`Examples/Navigation/Settings menu`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'A few settings that a person changes often, behind one icon in a header or a toolbar. It is a [`dropdown-menu`](?path=/docs/components-navigation-dropdown-menu--docs) with `show="icon"`: settings that go on and off are checkboxes, one choice out of a few is a group of radios, and the last item goes to the page with every setting. The page listens for [`cf-select`](?path=/docs/components-inputs-select--docs) and applies each choice.'}},confection:{guidance:``,components:{"cf-dropdown-menu":{attributes:{align:`align`,disabled:`disabled`,iconStart:`icon-start`,label:`label`,open:`open`,show:`show`,size:`size`,variant:`variant`},defaults:{align:`start`,disabled:!1,items:[],open:!1,show:`both`,size:`md`,variant:`secondary`}}},events:[`cf-blur`,`cf-click`,`cf-focus`,`cf-key-down`,`cf-key-up`,`cf-select`]}}},cg={name:`With a label, small, closed`,args:{align:`end`,disabled:!1,items:[{label:`Compact rows`,value:`compact`,type:`checkbox`,checked:!0,heading:`Display`},{label:`Show weekends`,value:`weekends`,type:`checkbox`},{label:`Light`,value:`light`,type:`radio`,heading:`Theme`,divider:!0},{label:`Dark`,value:`dark`,type:`radio`},{label:`Same as the device`,value:`system`,type:`radio`,checked:!0},{label:`Language`,divider:!0,items:[{label:`English`,value:`en`,type:`radio`,checked:!0},{label:`Spanish`,value:`es`,type:`radio`}]},{label:`All settings`,value:`all`,divider:!0}],open:!1,show:`both`,size:`sm`,variant:`secondary`,label:`View settings`,iconStart:`sliders`,innerHTML:``},parameters:{confection:{tag:`cf-dropdown-menu`},controls:{include:[`HTML`,`Data in the HTML`]}}},lg={name:`Behind the settings icon, open`,args:{align:`start`,disabled:!1,items:[{label:`Compact rows`,value:`compact`,type:`checkbox`,checked:!0,heading:`Display`},{label:`Show weekends`,value:`weekends`,type:`checkbox`},{label:`Light`,value:`light`,type:`radio`,heading:`Theme`,divider:!0},{label:`Dark`,value:`dark`,type:`radio`},{label:`Same as the device`,value:`system`,type:`radio`,checked:!0},{label:`Language`,divider:!0,items:[{label:`English`,value:`en`,type:`radio`,checked:!0},{label:`Spanish`,value:`es`,type:`radio`}]},{label:`All settings`,value:`all`,divider:!0}],open:!0,show:`icon`,size:`md`,variant:`tertiary`,label:`Settings`,iconStart:`settings`,innerHTML:``},parameters:{confection:{tag:`cf-dropdown-menu`},controls:{include:[`HTML`,`Data in the HTML`]}}},ug=[`Sample1`,`Sample2`],cg.parameters={...cg.parameters,docs:{...cg.parameters?.docs,source:{originalSource:`{
+}`,...ig.parameters?.docs?.source}}}})))()}var sg=e({Sample1:()=>lg,Sample2:()=>ug,__namedExportsOrder:()=>dg,default:()=>cg}),cg,lg,ug,dg;function fg(){return(fg=t((()=>{r(),cg={render:o,title:`Examples/Navigation/Settings menu`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'A few settings that a person changes often, behind one icon in a header or a toolbar. It is a [`dropdown-menu`](?path=/docs/components-navigation-dropdown-menu--docs) with `show="icon"`: settings that go on and off are checkboxes, one choice out of a few is a group of radios, and the last item goes to the page with every setting. The page listens for [`cf-select`](?path=/docs/components-inputs-select--docs) and applies each choice.'}},confection:{guidance:``,components:{"cf-dropdown-menu":{attributes:{align:`align`,disabled:`disabled`,iconStart:`icon-start`,label:`label`,open:`open`,show:`show`,size:`size`,variant:`variant`},defaults:{align:`start`,disabled:!1,items:[],open:!1,show:`both`,size:`md`,variant:`secondary`}}},events:[`cf-blur`,`cf-click`,`cf-focus`,`cf-key-down`,`cf-key-up`,`cf-select`]}}},lg={name:`With a label, small, closed`,args:{align:`end`,disabled:!1,items:[{label:`Compact rows`,value:`compact`,type:`checkbox`,checked:!0,heading:`Display`},{label:`Show weekends`,value:`weekends`,type:`checkbox`},{label:`Light`,value:`light`,type:`radio`,heading:`Theme`,divider:!0},{label:`Dark`,value:`dark`,type:`radio`},{label:`Same as the device`,value:`system`,type:`radio`,checked:!0},{label:`Language`,divider:!0,items:[{label:`English`,value:`en`,type:`radio`,checked:!0},{label:`Spanish`,value:`es`,type:`radio`}]},{label:`All settings`,value:`all`,divider:!0}],open:!1,show:`both`,size:`sm`,variant:`secondary`,label:`View settings`,iconStart:`sliders`,innerHTML:``},parameters:{confection:{tag:`cf-dropdown-menu`},controls:{include:[`HTML`,`Data in the HTML`]}}},ug={name:`Behind the settings icon, open`,args:{align:`start`,disabled:!1,items:[{label:`Compact rows`,value:`compact`,type:`checkbox`,checked:!0,heading:`Display`},{label:`Show weekends`,value:`weekends`,type:`checkbox`},{label:`Light`,value:`light`,type:`radio`,heading:`Theme`,divider:!0},{label:`Dark`,value:`dark`,type:`radio`},{label:`Same as the device`,value:`system`,type:`radio`,checked:!0},{label:`Language`,divider:!0,items:[{label:`English`,value:`en`,type:`radio`,checked:!0},{label:`Spanish`,value:`es`,type:`radio`}]},{label:`All settings`,value:`all`,divider:!0}],open:!0,show:`icon`,size:`md`,variant:`tertiary`,label:`Settings`,iconStart:`settings`,innerHTML:``},parameters:{confection:{tag:`cf-dropdown-menu`},controls:{include:[`HTML`,`Data in the HTML`]}}},dg=[`Sample1`,`Sample2`],lg.parameters={...lg.parameters,docs:{...lg.parameters?.docs,source:{originalSource:`{
   "name": "With a label, small, closed",
   "args": {
     "align": "end",
@@ -12612,7 +12708,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...cg.parameters?.docs?.source}}},lg.parameters={...lg.parameters,docs:{...lg.parameters?.docs,source:{originalSource:`{
+}`,...lg.parameters?.docs?.source}}},ug.parameters={...ug.parameters,docs:{...ug.parameters?.docs,source:{originalSource:`{
   "name": "Behind the settings icon, open",
   "args": {
     "align": "start",
@@ -12690,7 +12786,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...lg.parameters?.docs?.source}}}})))()}var fg=e({Sample1:()=>mg,Sample2:()=>hg,Sample3:()=>gg,__namedExportsOrder:()=>_g,default:()=>pg}),pg,mg,hg,gg,_g;function e_(){return(e_=t((()=>{r(),pg={render:o,title:`Examples/Navigation/Site search`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'The search of a whole site or application, with suggestions while a person types. It is a [`combobox`](?path=/docs/components-inputs-combobox--docs) in a form with the role `search`, and a [`button`](?path=/docs/components-actions-button--docs) that sends it. `allow-custom` lets the typed text be the value, and `auto-highlight="false"` leaves every suggestion inactive until an arrow key, so Enter sends the query to the results page of the form. Each suggestion holds the address of its page as its value: the page listens for `change`, and goes to the value when it is one of the suggestions. For suggestions from a server, give the combobox a `filter` function; it can also return nothing before the second letter. `custom-text` names the last entry of the list, which sends the query.'}},confection:{guidance:``,components:{},events:[]}}},mg={name:`With suggestions open`,args:{innerHTML:`<form role="search" action="#search" class="cf-cluster cf-cluster--bottom">
+}`,...ug.parameters?.docs?.source}}}})))()}var pg=e({Sample1:()=>hg,Sample2:()=>gg,Sample3:()=>_g,__namedExportsOrder:()=>e_,default:()=>mg}),mg,hg,gg,_g,e_;function t_(){return(t_=t((()=>{r(),mg={render:o,title:`Examples/Navigation/Site search`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'The search of a whole site or application, with suggestions while a person types. It is a [`combobox`](?path=/docs/components-inputs-combobox--docs) in a form with the role `search`, and a [`button`](?path=/docs/components-actions-button--docs) that sends it. `allow-custom` lets the typed text be the value, and `auto-highlight="false"` leaves every suggestion inactive until an arrow key, so Enter sends the query to the results page of the form. Each suggestion holds the address of its page as its value: the page listens for `change`, and goes to the value when it is one of the suggestions. For suggestions from a server, give the combobox a `filter` function; it can also return nothing before the second letter. `custom-text` names the last entry of the list, which sends the query.'}},confection:{guidance:``,components:{},events:[]}}},hg={name:`With suggestions open`,args:{innerHTML:`<form role="search" action="#search" class="cf-cluster cf-cluster--bottom">
   <cf-combobox
     data-inner="search-open"
     name="q"
@@ -12702,7 +12798,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
     open
   ></cf-combobox>
   <cf-button type="submit" icon-start="search">Search</cf-button>
-</form>`,innerSettings:{"search-open":{options:[{group:`Reports`,options:[{value:`#budget-2026`,label:`Budget 2026`,hint:`Yearly planning`,icon:`file`}]},{group:`Meetings`,options:[{value:`#budget-review`,label:`Budget review`,icon:`calendar`}]},{group:`Projects`,options:[{value:`#storefront`,label:`Storefront launch`,icon:`folder`}]},{group:`Teams`,options:[{value:`#records-team`,label:`Records team`,icon:`users`}]}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},hg={name:`Empty, with words in the field`,args:{innerHTML:`<form role="search" action="#search" class="cf-cluster cf-cluster--bottom">
+</form>`,innerSettings:{"search-open":{options:[{group:`Reports`,options:[{value:`#budget-2026`,label:`Budget 2026`,hint:`Yearly planning`,icon:`file`}]},{group:`Meetings`,options:[{value:`#budget-review`,label:`Budget review`,icon:`calendar`}]},{group:`Projects`,options:[{value:`#storefront`,label:`Storefront launch`,icon:`folder`}]},{group:`Teams`,options:[{value:`#records-team`,label:`Records team`,icon:`users`}]}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},gg={name:`Empty, with words in the field`,args:{innerHTML:`<form role="search" action="#search" class="cf-cluster cf-cluster--bottom">
   <cf-combobox
     data-inner="search-empty"
     name="q"
@@ -12713,7 +12809,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
     placeholder="Reports and projects"
   ></cf-combobox>
   <cf-button type="submit" icon-start="search">Search</cf-button>
-</form>`,innerSettings:{"search-empty":{options:[{group:`Reports`,options:[{value:`#budget-2026`,label:`Budget 2026`,hint:`Yearly planning`,icon:`file`}]},{group:`Meetings`,options:[{value:`#budget-review`,label:`Budget review`,icon:`calendar`}]},{group:`Projects`,options:[{value:`#storefront`,label:`Storefront launch`,icon:`folder`}]},{group:`Teams`,options:[{value:`#records-team`,label:`Records team`,icon:`users`}]}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},gg={name:`Not available`,args:{innerHTML:`<form role="search" action="#search" class="cf-cluster cf-cluster--bottom">
+</form>`,innerSettings:{"search-empty":{options:[{group:`Reports`,options:[{value:`#budget-2026`,label:`Budget 2026`,hint:`Yearly planning`,icon:`file`}]},{group:`Meetings`,options:[{value:`#budget-review`,label:`Budget review`,icon:`calendar`}]},{group:`Projects`,options:[{value:`#storefront`,label:`Storefront launch`,icon:`folder`}]},{group:`Teams`,options:[{value:`#records-team`,label:`Records team`,icon:`users`}]}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},_g={name:`Not available`,args:{innerHTML:`<form role="search" action="#search" class="cf-cluster cf-cluster--bottom">
   <cf-combobox
     data-inner="search-off"
     name="q"
@@ -12725,7 +12821,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
     disabled
   ></cf-combobox>
   <cf-button type="submit" icon-start="search" disabled>Search</cf-button>
-</form>`,innerSettings:{"search-off":{options:[{group:`Reports`,options:[{value:`#budget-2026`,label:`Budget 2026`,hint:`Yearly planning`,icon:`file`}]},{group:`Meetings`,options:[{value:`#budget-review`,label:`Budget review`,icon:`calendar`}]},{group:`Projects`,options:[{value:`#storefront`,label:`Storefront launch`,icon:`folder`}]},{group:`Teams`,options:[{value:`#records-team`,label:`Records team`,icon:`users`}]}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},_g=[`Sample1`,`Sample2`,`Sample3`],mg.parameters={...mg.parameters,docs:{...mg.parameters?.docs,source:{originalSource:`{
+</form>`,innerSettings:{"search-off":{options:[{group:`Reports`,options:[{value:`#budget-2026`,label:`Budget 2026`,hint:`Yearly planning`,icon:`file`}]},{group:`Meetings`,options:[{value:`#budget-review`,label:`Budget review`,icon:`calendar`}]},{group:`Projects`,options:[{value:`#storefront`,label:`Storefront launch`,icon:`folder`}]},{group:`Teams`,options:[{value:`#records-team`,label:`Records team`,icon:`users`}]}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},e_=[`Sample1`,`Sample2`,`Sample3`],hg.parameters={...hg.parameters,docs:{...hg.parameters?.docs,source:{originalSource:`{
   "name": "With suggestions open",
   "args": {
     "innerHTML": "<form role=\\"search\\" action=\\"#search\\" class=\\"cf-cluster cf-cluster--bottom\\">\\n  <cf-combobox\\n    data-inner=\\"search-open\\"\\n    name=\\"q\\"\\n    allow-custom\\n    auto-highlight=\\"false\\"\\n    custom-text='See all results for \\"{text}\\"'\\n    label=\\"Search the portal\\"\\n    value=\\"bud\\"\\n    open\\n  ></cf-combobox>\\n  <cf-button type=\\"submit\\" icon-start=\\"search\\">Search</cf-button>\\n</form>",
@@ -12785,7 +12881,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...mg.parameters?.docs?.source}}},hg.parameters={...hg.parameters,docs:{...hg.parameters?.docs,source:{originalSource:`{
+}`,...hg.parameters?.docs?.source}}},gg.parameters={...gg.parameters,docs:{...gg.parameters?.docs,source:{originalSource:`{
   "name": "Empty, with words in the field",
   "args": {
     "innerHTML": "<form role=\\"search\\" action=\\"#search\\" class=\\"cf-cluster cf-cluster--bottom\\">\\n  <cf-combobox\\n    data-inner=\\"search-empty\\"\\n    name=\\"q\\"\\n    allow-custom\\n    auto-highlight=\\"false\\"\\n    custom-text='See all results for \\"{text}\\"'\\n    label=\\"Search\\"\\n    placeholder=\\"Reports and projects\\"\\n  ></cf-combobox>\\n  <cf-button type=\\"submit\\" icon-start=\\"search\\">Search</cf-button>\\n</form>",
@@ -12845,7 +12941,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...hg.parameters?.docs?.source}}},gg.parameters={...gg.parameters,docs:{...gg.parameters?.docs,source:{originalSource:`{
+}`,...gg.parameters?.docs?.source}}},_g.parameters={..._g.parameters,docs:{..._g.parameters?.docs,source:{originalSource:`{
   "name": "Not available",
   "args": {
     "innerHTML": "<form role=\\"search\\" action=\\"#search\\" class=\\"cf-cluster cf-cluster--bottom\\">\\n  <cf-combobox\\n    data-inner=\\"search-off\\"\\n    name=\\"q\\"\\n    allow-custom\\n    auto-highlight=\\"false\\"\\n    custom-text='See all results for \\"{text}\\"'\\n    label=\\"Search\\"\\n    value=\\"quarterly\\"\\n    disabled\\n  ></cf-combobox>\\n  <cf-button type=\\"submit\\" icon-start=\\"search\\" disabled>Search</cf-button>\\n</form>",
@@ -12905,21 +13001,21 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...gg.parameters?.docs?.source}}}})))()}var t_=e({Sample1:()=>r_,Sample2:()=>i_,Sample3:()=>a_,__namedExportsOrder:()=>o_,default:()=>n_}),n_,r_,i_,a_,o_;function s_(){return(s_=t((()=>{r(),n_={render:o,title:`Examples/Navigation/User menu`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'The menu of the person who is signed in, for the end of a header. It is a [`dropdown-menu`](?path=/docs/components-navigation-dropdown-menu--docs): an [`avatar`](?path=/docs/components-media-avatar--docs) and the name stand in its `trigger` slot, `variant="plain"` leaves only them to see, and the name and the account stand above the items in the [`header`](?path=/docs/examples-navigation-header--docs) slot. The page listens for [`cf-select`](?path=/docs/components-inputs-select--docs) and signs the person out when the value is `sign-out`.'}},confection:{guidance:``,components:{"cf-dropdown-menu":{attributes:{align:`align`,disabled:`disabled`,iconStart:`icon-start`,label:`label`,open:`open`,show:`show`,size:`size`,variant:`variant`},defaults:{align:`start`,disabled:!1,items:[],open:!1,show:`both`,size:`md`,variant:`secondary`}}},events:[`cf-blur`,`cf-click`,`cf-focus`,`cf-key-down`,`cf-key-up`,`cf-select`]}}},r_={name:`As a button with a frame, closed`,args:{align:`start`,disabled:!1,items:[{label:`Profile`,value:`profile`,icon:`person`},{label:`Settings`,value:`settings`,icon:`settings`},{label:`Help`,value:`help`,icon:`help`},{label:`Sign out`,value:`sign-out`,icon:`log-out`,divider:!0}],open:!1,show:`both`,size:`md`,variant:`secondary`,innerHTML:`<span slot="trigger" class="cf-cluster">
+}`,..._g.parameters?.docs?.source}}}})))()}var n_=e({Sample1:()=>i_,Sample2:()=>a_,Sample3:()=>o_,__namedExportsOrder:()=>s_,default:()=>r_}),r_,i_,a_,o_,s_;function c_(){return(c_=t((()=>{r(),r_={render:o,title:`Examples/Navigation/User menu`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'The menu of the person who is signed in, for the end of a header. It is a [`dropdown-menu`](?path=/docs/components-navigation-dropdown-menu--docs): an [`avatar`](?path=/docs/components-media-avatar--docs) and the name stand in its `trigger` slot, `variant="plain"` leaves only them to see, and the name and the account stand above the items in the [`header`](?path=/docs/examples-navigation-header--docs) slot. The page listens for [`cf-select`](?path=/docs/components-inputs-select--docs) and signs the person out when the value is `sign-out`.'}},confection:{guidance:``,components:{"cf-dropdown-menu":{attributes:{align:`align`,disabled:`disabled`,iconStart:`icon-start`,label:`label`,open:`open`,show:`show`,size:`size`,variant:`variant`},defaults:{align:`start`,disabled:!1,items:[],open:!1,show:`both`,size:`md`,variant:`secondary`}}},events:[`cf-blur`,`cf-click`,`cf-focus`,`cf-key-down`,`cf-key-up`,`cf-select`]}}},i_={name:`As a button with a frame, closed`,args:{align:`start`,disabled:!1,items:[{label:`Profile`,value:`profile`,icon:`person`},{label:`Settings`,value:`settings`,icon:`settings`},{label:`Help`,value:`help`,icon:`help`},{label:`Sign out`,value:`sign-out`,icon:`log-out`,divider:!0}],open:!1,show:`both`,size:`md`,variant:`secondary`,innerHTML:`<span slot="trigger" class="cf-cluster">
   <cf-avatar name="Alex Morgan" size="sm" decorative></cf-avatar>
   <span>Alex Morgan</span>
-</span>`},parameters:{confection:{tag:`cf-dropdown-menu`},controls:{include:[`HTML`,`Data in the HTML`]}}},i_={name:`Only the avatar, with a label that names the menu, closed`,args:{align:`start`,disabled:!1,items:[{label:`Profile`,value:`profile`,icon:`person`},{label:`Settings`,value:`settings`,icon:`settings`},{label:`Help`,value:`help`,icon:`help`},{label:`Sign out`,value:`sign-out`,icon:`log-out`,divider:!0}],open:!1,show:`both`,size:`md`,variant:`plain`,label:`Account of Jordan Rivera`,innerHTML:`<cf-avatar slot="trigger" name="Jordan Rivera" decorative></cf-avatar>
+</span>`},parameters:{confection:{tag:`cf-dropdown-menu`},controls:{include:[`HTML`,`Data in the HTML`]}}},a_={name:`Only the avatar, with a label that names the menu, closed`,args:{align:`start`,disabled:!1,items:[{label:`Profile`,value:`profile`,icon:`person`},{label:`Settings`,value:`settings`,icon:`settings`},{label:`Help`,value:`help`,icon:`help`},{label:`Sign out`,value:`sign-out`,icon:`log-out`,divider:!0}],open:!1,show:`both`,size:`md`,variant:`plain`,label:`Account of Jordan Rivera`,innerHTML:`<cf-avatar slot="trigger" name="Jordan Rivera" decorative></cf-avatar>
 <div slot="header" class="cf-stack cf-stack--tight">
   <span class="cf-label-text cf-label-text--lg">Jordan Rivera</span>
   <span class="cf-helper-text">Records team</span>
-</div>`},parameters:{confection:{tag:`cf-dropdown-menu`},controls:{include:[`HTML`,`Data in the HTML`]}}},a_={name:`An avatar and the name open the menu, with the name and the account above the items`,args:{align:`start`,disabled:!1,items:[{label:`Profile`,value:`profile`,icon:`person`},{label:`Settings`,value:`settings`,icon:`settings`},{label:`Help`,value:`help`,icon:`help`},{label:`Sign out`,value:`sign-out`,icon:`log-out`,divider:!0}],open:!0,show:`both`,size:`md`,variant:`plain`,innerHTML:`<span slot="trigger" class="cf-cluster">
+</div>`},parameters:{confection:{tag:`cf-dropdown-menu`},controls:{include:[`HTML`,`Data in the HTML`]}}},o_={name:`An avatar and the name open the menu, with the name and the account above the items`,args:{align:`start`,disabled:!1,items:[{label:`Profile`,value:`profile`,icon:`person`},{label:`Settings`,value:`settings`,icon:`settings`},{label:`Help`,value:`help`,icon:`help`},{label:`Sign out`,value:`sign-out`,icon:`log-out`,divider:!0}],open:!0,show:`both`,size:`md`,variant:`plain`,innerHTML:`<span slot="trigger" class="cf-cluster">
   <cf-avatar name="Jordan Rivera" size="sm" decorative></cf-avatar>
   <span class="cf-label-text">Jordan Rivera</span>
 </span>
 <div slot="header" class="cf-stack cf-stack--tight">
   <span class="cf-label-text cf-label-text--lg">Jordan Rivera</span>
   <span class="cf-helper-text">Records team</span>
-</div>`},parameters:{confection:{tag:`cf-dropdown-menu`},controls:{include:[`HTML`,`Data in the HTML`]}}},o_=[`Sample1`,`Sample2`,`Sample3`],r_.parameters={...r_.parameters,docs:{...r_.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{confection:{tag:`cf-dropdown-menu`},controls:{include:[`HTML`,`Data in the HTML`]}}},s_=[`Sample1`,`Sample2`,`Sample3`],i_.parameters={...i_.parameters,docs:{...i_.parameters?.docs,source:{originalSource:`{
   "name": "As a button with a frame, closed",
   "args": {
     "align": "start",
@@ -12964,7 +13060,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...r_.parameters?.docs?.source}}},i_.parameters={...i_.parameters,docs:{...i_.parameters?.docs,source:{originalSource:`{
+}`,...i_.parameters?.docs?.source}}},a_.parameters={...a_.parameters,docs:{...a_.parameters?.docs,source:{originalSource:`{
   "name": "Only the avatar, with a label that names the menu, closed",
   "args": {
     "align": "start",
@@ -13010,7 +13106,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...i_.parameters?.docs?.source}}},a_.parameters={...a_.parameters,docs:{...a_.parameters?.docs,source:{originalSource:`{
+}`,...a_.parameters?.docs?.source}}},o_.parameters={...o_.parameters,docs:{...o_.parameters?.docs,source:{originalSource:`{
   "name": "An avatar and the name open the menu, with the name and the account above the items",
   "args": {
     "align": "start",
@@ -13055,7 +13151,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...a_.parameters?.docs?.source}}}})))()}var c_=e({Sample1:()=>u_,Sample2:()=>d_,__namedExportsOrder:()=>f_,default:()=>l_}),l_,u_,d_,f_;function p_(){return(p_=t((()=>{r(),l_={render:o,title:`Examples/Pages/Access page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A page that tells a reader who can use a system and how to ask for access. The top is the breadcrumb, an [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs), the [`page-title`](?path=/docs/components-text-styles-page-title--docs), a [`lead-paragraph`](?path=/docs/components-text-styles-lead-paragraph--docs), and a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs) with the button and the date of the last review. Under a [`divider`](?path=/docs/components-content-divider--docs), a [`grid`](?path=/docs/components-layout-primitives-grid--docs) with a narrow side column holds the [`in-page-navigation`](?path=/docs/components-navigation-in-page-navigation--docs) beside the sections. Each section is a [`section-heading`](?path=/docs/components-text-styles-section-heading--docs) with an id, which the navigation links to, and any content under it: a list, a [`process-list`](?path=/docs/components-content-process-list--docs), a [`callout`](?path=/docs/components-callouts-callout--docs), a [`key-value-list`](?path=/docs/components-content-key-value-list--docs). Any page that explains one thing in sections is built the same way."}},confection:{guidance:``,components:{},events:[]}}},u_={name:`With the list of sections at the side`,args:{innerHTML:`<div class="cf-container cf-container--flush">
+}`,...o_.parameters?.docs?.source}}}})))()}var l_=e({Sample1:()=>d_,Sample2:()=>f_,__namedExportsOrder:()=>p_,default:()=>u_}),u_,d_,f_,p_;function m_(){return(m_=t((()=>{r(),u_={render:o,title:`Examples/Pages/Access page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A page that tells a reader who can use a system and how to ask for access. The top is the breadcrumb, an [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs), the [`page-title`](?path=/docs/components-text-styles-page-title--docs), a [`lead-paragraph`](?path=/docs/components-text-styles-lead-paragraph--docs), and a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs) with the button and the date of the last review. Under a [`divider`](?path=/docs/components-content-divider--docs), a [`grid`](?path=/docs/components-layout-primitives-grid--docs) with a narrow side column holds the [`in-page-navigation`](?path=/docs/components-navigation-in-page-navigation--docs) beside the sections. Each section is a [`section-heading`](?path=/docs/components-text-styles-section-heading--docs) with an id, which the navigation links to, and any content under it: a list, a [`process-list`](?path=/docs/components-content-process-list--docs), a [`callout`](?path=/docs/components-callouts-callout--docs), a [`key-value-list`](?path=/docs/components-content-key-value-list--docs). Any page that explains one thing in sections is built the same way."}},confection:{guidance:``,components:{},events:[]}}},d_={name:`With the list of sections at the side`,args:{innerHTML:`<div class="cf-container cf-container--flush">
   <div class="cf-stack cf-stack--loose">
     <cf-breadcrumb>
       <cf-breadcrumb-item href="#home">Home</cf-breadcrumb-item>
@@ -13124,7 +13220,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </div>
-</div>`,innerSettings:{sections:{items:[{id:`access-before`,label:`Before you ask`},{id:`access-how`,label:`How to request access`},{id:`access-help`,label:`Get help`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},d_={name:`A short page, with no list of sections`,args:{innerHTML:`<div class="cf-container cf-container--flush">
+</div>`,innerSettings:{sections:{items:[{id:`access-before`,label:`Before you ask`},{id:`access-how`,label:`How to request access`},{id:`access-help`,label:`Get help`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},f_={name:`A short page, with no list of sections`,args:{innerHTML:`<div class="cf-container cf-container--flush">
   <div class="cf-stack cf-stack--loose">
     <div class="cf-stack">
       <h1 class="cf-page-title">Who can use the budget alerts</h1>
@@ -13151,7 +13247,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </cf-key-value-list>
     </section>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},f_=[`Sample1`,`Sample2`],u_.parameters={...u_.parameters,docs:{...u_.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},p_=[`Sample1`,`Sample2`],d_.parameters={...d_.parameters,docs:{...d_.parameters?.docs,source:{originalSource:`{
   "name": "With the list of sections at the side",
   "args": {
     "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-stack cf-stack--loose\\">\\n    <cf-breadcrumb>\\n      <cf-breadcrumb-item href=\\"#home\\">Home</cf-breadcrumb-item>\\n      <cf-breadcrumb-item href=\\"#guides\\">Guides</cf-breadcrumb-item>\\n      <cf-breadcrumb-item>Who can use the storefront project</cf-breadcrumb-item>\\n    </cf-breadcrumb>\\n    <div class=\\"cf-stack\\">\\n      <p class=\\"cf-eyebrow-label\\">Cloud platform</p>\\n      <h1 class=\\"cf-page-title\\">Who can use the storefront project</h1>\\n      <p class=\\"cf-lead-paragraph\\">\\n        Employees and contractors can get access to a project through its access\\n        group. Access always goes to a group and never to an individual account.\\n      </p>\\n      <div class=\\"cf-cluster\\">\\n        <cf-button icon-start=\\"lock\\" href=\\"#request\\">Request access</cf-button>\\n        <span class=\\"cf-caption-text\\">\\n          Rules last reviewed October 20, 2026\\n        </span>\\n      </div>\\n    </div>\\n    <hr class=\\"cf-divider\\">\\n    <div class=\\"cf-grid cf-grid--side-start cf-grid--side-narrow cf-grid--loose\\">\\n      <cf-in-page-navigation data-inner=\\"sections\\" sticky></cf-in-page-navigation>\\n      <div class=\\"cf-stack cf-stack--loose\\">\\n        <section class=\\"cf-stack\\">\\n          <h2 id=\\"access-before\\" class=\\"cf-section-heading\\">Before you ask</h2>\\n          <cf-unordered-list>\\n            <li>A company sign-in. Contractors need a sponsor.</li>\\n            <li>Your manager agrees that you need the access.</li>\\n            <li>The annual security awareness training is complete.</li>\\n          </cf-unordered-list>\\n        </section>\\n        <section class=\\"cf-stack\\">\\n          <h2 id=\\"access-how\\" class=\\"cf-section-heading\\">\\n            How to request access\\n          </h2>\\n          <cf-process-list>\\n            <cf-process-list-step heading=\\"Find the access group for the project.\\">\\n              The Access tab of the project names the viewer, contributor, and\\n              owner groups.\\n            </cf-process-list-step>\\n            <cf-process-list-step heading=\\"Select Request access.\\">\\n              Choose the group for the level you need.\\n            </cf-process-list-step>\\n            <cf-process-list-step heading=\\"Wait for approval.\\">\\n              Members of the project owner group approve or return the request.\\n            </cf-process-list-step>\\n          </cf-process-list>\\n          <cf-callout heading=\\"How long it takes\\">\\n            <p>\\n              Most requests finish within 3 business days. Access ends after 90\\n              days unless the owner renews it.\\n            </p>\\n          </cf-callout>\\n        </section>\\n        <section class=\\"cf-stack\\">\\n          <h2 id=\\"access-help\\" class=\\"cf-section-heading\\">Get help</h2>\\n          <cf-key-value-list variant=\\"bordered\\">\\n            <cf-key-value-list-row label=\\"Contact\\">The platform support team</cf-key-value-list-row>\\n            <cf-key-value-list-row label=\\"Office hours\\">\\n              Tuesdays and Thursdays, 1 p.m. to 3 p.m. UTC\\n            </cf-key-value-list-row>\\n            <cf-key-value-list-row label=\\"Response time\\">Within 1 business day</cf-key-value-list-row>\\n          </cf-key-value-list>\\n        </section>\\n      </div>\\n    </div>\\n  </div>\\n</div>",
@@ -13182,7 +13278,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...u_.parameters?.docs?.source}}},d_.parameters={...d_.parameters,docs:{...d_.parameters?.docs,source:{originalSource:`{
+}`,...d_.parameters?.docs?.source}}},f_.parameters={...f_.parameters,docs:{...f_.parameters?.docs,source:{originalSource:`{
   "name": "A short page, with no list of sections",
   "args": {
     "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-stack cf-stack--loose\\">\\n    <div class=\\"cf-stack\\">\\n      <h1 class=\\"cf-page-title\\">Who can use the budget alerts</h1>\\n      <p class=\\"cf-lead-paragraph\\">\\n        Project owner groups and budget analysts receive the alerts.\\n      </p>\\n      <span class=\\"cf-caption-text\\">Rules last reviewed November 3, 2026</span>\\n    </div>\\n    <hr class=\\"cf-divider\\">\\n    <section class=\\"cf-stack\\">\\n      <h2 class=\\"cf-section-heading\\">Before you ask</h2>\\n      <cf-unordered-list>\\n        <li>A company sign-in. Contractors need a sponsor.</li>\\n        <li>Your manager agrees that you need the access.</li>\\n        <li>The annual security awareness training is complete.</li>\\n      </cf-unordered-list>\\n    </section>\\n    <section class=\\"cf-stack\\">\\n      <h2 class=\\"cf-section-heading\\">Get help</h2>\\n      <cf-key-value-list variant=\\"bordered\\">\\n        <cf-key-value-list-row label=\\"Contact\\">The platform support team</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Office hours\\">Tuesdays and Thursdays, 1 p.m. to 3 p.m. UTC</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Response time\\">Within 1 business day</cf-key-value-list-row>\\n      </cf-key-value-list>\\n    </section>\\n  </div>\\n</div>"
@@ -13195,7 +13291,236 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...d_.parameters?.docs?.source}}}})))()}var m_=e({Sample1:()=>g_,Sample2:()=>__,__namedExportsOrder:()=>e1,default:()=>h_}),h_,g_,__,e1;function t1(){return(t1=t((()=>{r(),h_={render:o,title:`Examples/Pages/Chart page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'Several charts of one subject under shared filters. Under the [`page-title`](?path=/docs/components-text-styles-page-title--docs) and a [`lead-paragraph`](?path=/docs/components-text-styles-lead-paragraph--docs), a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs) holds the filters, two or three [`select`](?path=/docs/components-inputs-select--docs)s that apply to every chart. A line with `role="status"` says which period and scope the charts show, so that a screen reader hears it when a filter changes. Each chart is a [`card`](?path=/docs/components-cards-card--docs) with one [`chart-layout`](?path=/docs/components-data-visualization-chart-layout--docs): the heading, the one thing to take from the chart, the chart, the source and the time of the data. The charts stand in a [`grid`](?path=/docs/components-layout-primitives-grid--docs) of two columns, and a chart of a trend over time takes a row of its own. Show at most six charts on a page.'}},confection:{guidance:``,components:{},events:[]}}},g_={name:`Filters and three charts`,args:{innerHTML:`<div class="cf-stack">
+}`,...f_.parameters?.docs?.source}}}})))()}var h_=e({Sample1:()=>__,Sample2:()=>e1,Sample3:()=>t1,__namedExportsOrder:()=>n1,default:()=>g_}),g_,__,e1,t1,n1;function r1(){return(r1=t((()=>{r(),g_={render:o,title:`Examples/Pages/App shell`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'The frame around every screen of an application: a header, a menu at the side, the content and a footer. A [`link`](?path=/docs/components-actions-link--docs) of the kind skip comes first and takes a keyboard user past the header and the menu. The header is a [`band`](?path=/docs/components-layout-primitives-band--docs) that stays at the top of the window. The menu is a [`side-navigation`](?path=/docs/components-navigation-side-navigation--docs) with `sticky`, so it stays in view below the header, and on a narrow screen it folds behind a button. A [`grid`](?path=/docs/components-layout-primitives-grid--docs) with a side column as wide as the menu puts the content beside it, and the [`container`](?path=/docs/components-layout-primitives-container--docs) in each band puts the header, the content and the footer on one line. For denser rows in the tools of a staff, set `data-density="compact"` on the page.'}},confection:{guidance:``,components:{},events:[]}}},__={name:`A header, a menu and a footer`,args:{innerHTML:`<cf-link variant="skip"></cf-link>
+<header class="cf-band cf-band--tight cf-band--brand cf-band--sticky">
+  <div class="cf-container cf-cluster cf-cluster--between">
+    <a class="cf-link cf-link--standalone" href="#home">
+      <strong class="cf-heading cf-heading--title-md">Records portal</strong>
+    </a>
+    <cf-button variant="secondary" size="sm">Sign out</cf-button>
+  </div>
+</header>
+<div class="cf-band cf-band--canvas">
+  <div class="cf-container">
+    <div class="cf-grid cf-grid--side-start cf-grid--side-fit cf-grid--loose">
+      <cf-side-navigation sticky label="Workspace" data-inner="menu"></cf-side-navigation>
+      <main class="cf-stack">
+        <div class="cf-cluster cf-cluster--between">
+          <div class="cf-stack cf-stack--tight">
+            <p class="cf-eyebrow-label">Records portal</p>
+            <h1 class="cf-page-title">Overview</h1>
+          </div>
+          <cf-button icon-start="plus">Request a project</cf-button>
+        </div>
+        <p class="cf-lead-paragraph">
+          You manage 4 projects for 3 teams. 1 project needs a budget review
+          before November 15, 2026.
+        </p>
+        <cf-card heading="This month" heading-level="2">
+          <cf-key-value-list variant="bordered">
+            <cf-key-value-list-row label="Projects">4 across 3 teams</cf-key-value-list-row>
+            <cf-key-value-list-row label="Spend this month">$149,360 of $185,000 budgeted</cf-key-value-list-row>
+            <cf-key-value-list-row label="Open findings">24, and 3 need action this week</cf-key-value-list-row>
+          </cf-key-value-list>
+        </cf-card>
+      </main>
+    </div>
+  </div>
+</div>
+<footer class="cf-band cf-band--subtle cf-band--tight cf-band--line-above">
+  <div class="cf-container cf-cluster cf-cluster--between">
+    <p class="cf-caption-text">Copyright 2026 Records team.</p>
+    <nav class="cf-cluster" aria-label="Legal">
+      <a class="cf-link" href="#privacy">Privacy</a><a class="cf-link" href="#terms">Terms</a>
+    </nav>
+  </div>
+</footer>`,innerSettings:{menu:{items:[{label:`Overview`,href:`#overview`,icon:`home`,current:!0},{label:`Projects`,href:`#projects`,icon:`folder`},{label:`Reports`,href:`#reports`,icon:`chart`},{label:`Settings`,href:`#settings`,icon:`settings`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},e1={name:`With a panel of help beside the content`,args:{innerHTML:`<cf-link variant="skip"></cf-link>
+<header class="cf-band cf-band--tight cf-band--brand cf-band--sticky">
+  <div class="cf-container cf-cluster cf-cluster--between">
+    <a class="cf-link cf-link--standalone" href="#home">
+      <strong class="cf-heading cf-heading--title-md">Records portal</strong>
+    </a>
+    <cf-button variant="secondary" size="sm">Sign out</cf-button>
+  </div>
+</header>
+<div class="cf-band cf-band--canvas">
+  <div class="cf-container">
+    <div class="cf-grid cf-grid--side-start cf-grid--side-fit cf-grid--loose">
+      <cf-side-navigation sticky label="Workspace" data-inner="menu"></cf-side-navigation>
+      <div class="cf-grid cf-grid--side-end">
+        <main class="cf-stack">
+          <div class="cf-cluster cf-cluster--between">
+            <div class="cf-stack cf-stack--tight">
+              <p class="cf-eyebrow-label">Records portal</p>
+              <h1 class="cf-page-title">Overview</h1>
+            </div>
+            <cf-button icon-start="plus">Request a project</cf-button>
+          </div>
+          <p class="cf-lead-paragraph">
+            You manage 4 projects for 3 teams. 1 project needs a budget review
+            before November 15, 2026.
+          </p>
+          <cf-card heading="This month" heading-level="2">
+            <cf-key-value-list variant="bordered">
+              <cf-key-value-list-row label="Projects">4 across 3 teams</cf-key-value-list-row>
+              <cf-key-value-list-row label="Spend this month">$149,360 of $185,000 budgeted</cf-key-value-list-row>
+              <cf-key-value-list-row label="Open findings">24, and 3 need action this week</cf-key-value-list-row>
+            </cf-key-value-list>
+          </cf-card>
+        </main>
+        <aside aria-label="Help">
+          <cf-card heading="Need help?" heading-level="2">
+            <p class="cf-body-text">
+              The platform team answers requests within 1 business day.
+            </p>
+            <cf-link href="#ticket">Submit a ticket</cf-link>
+          </cf-card>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="cf-band cf-band--subtle cf-band--tight cf-band--line-above">
+  <div class="cf-container cf-cluster cf-cluster--between">
+    <p class="cf-caption-text">Copyright 2026 Records team.</p>
+    <nav class="cf-cluster" aria-label="Legal">
+      <a class="cf-link" href="#privacy">Privacy</a><a class="cf-link" href="#terms">Terms</a>
+    </nav>
+  </div>
+</footer>`,innerSettings:{menu:{items:[{label:`Overview`,href:`#overview`,icon:`home`,current:!0},{label:`Projects`,href:`#projects`,icon:`folder`},{label:`Reports`,href:`#reports`,icon:`chart`},{label:`Settings`,href:`#settings`,icon:`settings`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},t1={name:`A light header that moves with the page, without a menu`,args:{innerHTML:`<cf-link variant="skip"></cf-link>
+<header class="cf-band cf-band--tight cf-band--line-below">
+  <div class="cf-container cf-cluster cf-cluster--between">
+    <a class="cf-link cf-link--standalone" href="#home">
+      <strong class="cf-heading cf-heading--title-md">Records portal</strong>
+    </a>
+    <cf-button variant="secondary" size="sm">Sign out</cf-button>
+  </div>
+</header>
+<div class="cf-band cf-band--canvas">
+  <div class="cf-container">
+    <main class="cf-stack">
+      <div class="cf-cluster cf-cluster--between">
+        <div class="cf-stack cf-stack--tight">
+          <p class="cf-eyebrow-label">Records portal</p>
+          <h1 class="cf-page-title">Overview</h1>
+        </div>
+        <cf-button icon-start="plus">Request a project</cf-button>
+      </div>
+      <p class="cf-lead-paragraph">
+        You manage 4 projects for 3 teams. 1 project needs a budget review
+        before November 15, 2026.
+      </p>
+      <cf-card heading="This month" heading-level="2">
+        <cf-key-value-list variant="bordered">
+          <cf-key-value-list-row label="Projects">4 across 3 teams</cf-key-value-list-row>
+          <cf-key-value-list-row label="Spend this month">$149,360 of $185,000 budgeted</cf-key-value-list-row>
+          <cf-key-value-list-row label="Open findings">24, and 3 need action this week</cf-key-value-list-row>
+        </cf-key-value-list>
+      </cf-card>
+    </main>
+  </div>
+</div>
+<footer class="cf-band cf-band--subtle cf-band--tight cf-band--line-above">
+  <div class="cf-container cf-cluster cf-cluster--between">
+    <p class="cf-caption-text">Copyright 2026 Records team.</p>
+    <nav class="cf-cluster" aria-label="Legal">
+      <a class="cf-link" href="#privacy">Privacy</a><a class="cf-link" href="#terms">Terms</a>
+    </nav>
+  </div>
+</footer>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},n1=[`Sample1`,`Sample2`,`Sample3`],__.parameters={...__.parameters,docs:{...__.parameters?.docs,source:{originalSource:`{
+  "name": "A header, a menu and a footer",
+  "args": {
+    "innerHTML": "<cf-link variant=\\"skip\\"></cf-link>\\n<header class=\\"cf-band cf-band--tight cf-band--brand cf-band--sticky\\">\\n  <div class=\\"cf-container cf-cluster cf-cluster--between\\">\\n    <a class=\\"cf-link cf-link--standalone\\" href=\\"#home\\">\\n      <strong class=\\"cf-heading cf-heading--title-md\\">Records portal</strong>\\n    </a>\\n    <cf-button variant=\\"secondary\\" size=\\"sm\\">Sign out</cf-button>\\n  </div>\\n</header>\\n<div class=\\"cf-band cf-band--canvas\\">\\n  <div class=\\"cf-container\\">\\n    <div class=\\"cf-grid cf-grid--side-start cf-grid--side-fit cf-grid--loose\\">\\n      <cf-side-navigation sticky label=\\"Workspace\\" data-inner=\\"menu\\"></cf-side-navigation>\\n      <main class=\\"cf-stack\\">\\n        <div class=\\"cf-cluster cf-cluster--between\\">\\n          <div class=\\"cf-stack cf-stack--tight\\">\\n            <p class=\\"cf-eyebrow-label\\">Records portal</p>\\n            <h1 class=\\"cf-page-title\\">Overview</h1>\\n          </div>\\n          <cf-button icon-start=\\"plus\\">Request a project</cf-button>\\n        </div>\\n        <p class=\\"cf-lead-paragraph\\">\\n          You manage 4 projects for 3 teams. 1 project needs a budget review\\n          before November 15, 2026.\\n        </p>\\n        <cf-card heading=\\"This month\\" heading-level=\\"2\\">\\n          <cf-key-value-list variant=\\"bordered\\">\\n            <cf-key-value-list-row label=\\"Projects\\">4 across 3 teams</cf-key-value-list-row>\\n            <cf-key-value-list-row label=\\"Spend this month\\">$149,360 of $185,000 budgeted</cf-key-value-list-row>\\n            <cf-key-value-list-row label=\\"Open findings\\">24, and 3 need action this week</cf-key-value-list-row>\\n          </cf-key-value-list>\\n        </cf-card>\\n      </main>\\n    </div>\\n  </div>\\n</div>\\n<footer class=\\"cf-band cf-band--subtle cf-band--tight cf-band--line-above\\">\\n  <div class=\\"cf-container cf-cluster cf-cluster--between\\">\\n    <p class=\\"cf-caption-text\\">Copyright 2026 Records team.</p>\\n    <nav class=\\"cf-cluster\\" aria-label=\\"Legal\\">\\n      <a class=\\"cf-link\\" href=\\"#privacy\\">Privacy</a><a class=\\"cf-link\\" href=\\"#terms\\">Terms</a>\\n    </nav>\\n  </div>\\n</footer>",
+    "innerSettings": {
+      "menu": {
+        "items": [
+          {
+            "label": "Overview",
+            "href": "#overview",
+            "icon": "home",
+            "current": true
+          },
+          {
+            "label": "Projects",
+            "href": "#projects",
+            "icon": "folder"
+          },
+          {
+            "label": "Reports",
+            "href": "#reports",
+            "icon": "chart"
+          },
+          {
+            "label": "Settings",
+            "href": "#settings",
+            "icon": "settings"
+          }
+        ]
+      }
+    }
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...__.parameters?.docs?.source}}},e1.parameters={...e1.parameters,docs:{...e1.parameters?.docs,source:{originalSource:`{
+  "name": "With a panel of help beside the content",
+  "args": {
+    "innerHTML": "<cf-link variant=\\"skip\\"></cf-link>\\n<header class=\\"cf-band cf-band--tight cf-band--brand cf-band--sticky\\">\\n  <div class=\\"cf-container cf-cluster cf-cluster--between\\">\\n    <a class=\\"cf-link cf-link--standalone\\" href=\\"#home\\">\\n      <strong class=\\"cf-heading cf-heading--title-md\\">Records portal</strong>\\n    </a>\\n    <cf-button variant=\\"secondary\\" size=\\"sm\\">Sign out</cf-button>\\n  </div>\\n</header>\\n<div class=\\"cf-band cf-band--canvas\\">\\n  <div class=\\"cf-container\\">\\n    <div class=\\"cf-grid cf-grid--side-start cf-grid--side-fit cf-grid--loose\\">\\n      <cf-side-navigation sticky label=\\"Workspace\\" data-inner=\\"menu\\"></cf-side-navigation>\\n      <div class=\\"cf-grid cf-grid--side-end\\">\\n        <main class=\\"cf-stack\\">\\n          <div class=\\"cf-cluster cf-cluster--between\\">\\n            <div class=\\"cf-stack cf-stack--tight\\">\\n              <p class=\\"cf-eyebrow-label\\">Records portal</p>\\n              <h1 class=\\"cf-page-title\\">Overview</h1>\\n            </div>\\n            <cf-button icon-start=\\"plus\\">Request a project</cf-button>\\n          </div>\\n          <p class=\\"cf-lead-paragraph\\">\\n            You manage 4 projects for 3 teams. 1 project needs a budget review\\n            before November 15, 2026.\\n          </p>\\n          <cf-card heading=\\"This month\\" heading-level=\\"2\\">\\n            <cf-key-value-list variant=\\"bordered\\">\\n              <cf-key-value-list-row label=\\"Projects\\">4 across 3 teams</cf-key-value-list-row>\\n              <cf-key-value-list-row label=\\"Spend this month\\">$149,360 of $185,000 budgeted</cf-key-value-list-row>\\n              <cf-key-value-list-row label=\\"Open findings\\">24, and 3 need action this week</cf-key-value-list-row>\\n            </cf-key-value-list>\\n          </cf-card>\\n        </main>\\n        <aside aria-label=\\"Help\\">\\n          <cf-card heading=\\"Need help?\\" heading-level=\\"2\\">\\n            <p class=\\"cf-body-text\\">\\n              The platform team answers requests within 1 business day.\\n            </p>\\n            <cf-link href=\\"#ticket\\">Submit a ticket</cf-link>\\n          </cf-card>\\n        </aside>\\n      </div>\\n    </div>\\n  </div>\\n</div>\\n<footer class=\\"cf-band cf-band--subtle cf-band--tight cf-band--line-above\\">\\n  <div class=\\"cf-container cf-cluster cf-cluster--between\\">\\n    <p class=\\"cf-caption-text\\">Copyright 2026 Records team.</p>\\n    <nav class=\\"cf-cluster\\" aria-label=\\"Legal\\">\\n      <a class=\\"cf-link\\" href=\\"#privacy\\">Privacy</a><a class=\\"cf-link\\" href=\\"#terms\\">Terms</a>\\n    </nav>\\n  </div>\\n</footer>",
+    "innerSettings": {
+      "menu": {
+        "items": [
+          {
+            "label": "Overview",
+            "href": "#overview",
+            "icon": "home",
+            "current": true
+          },
+          {
+            "label": "Projects",
+            "href": "#projects",
+            "icon": "folder"
+          },
+          {
+            "label": "Reports",
+            "href": "#reports",
+            "icon": "chart"
+          },
+          {
+            "label": "Settings",
+            "href": "#settings",
+            "icon": "settings"
+          }
+        ]
+      }
+    }
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...e1.parameters?.docs?.source}}},t1.parameters={...t1.parameters,docs:{...t1.parameters?.docs,source:{originalSource:`{
+  "name": "A light header that moves with the page, without a menu",
+  "args": {
+    "innerHTML": "<cf-link variant=\\"skip\\"></cf-link>\\n<header class=\\"cf-band cf-band--tight cf-band--line-below\\">\\n  <div class=\\"cf-container cf-cluster cf-cluster--between\\">\\n    <a class=\\"cf-link cf-link--standalone\\" href=\\"#home\\">\\n      <strong class=\\"cf-heading cf-heading--title-md\\">Records portal</strong>\\n    </a>\\n    <cf-button variant=\\"secondary\\" size=\\"sm\\">Sign out</cf-button>\\n  </div>\\n</header>\\n<div class=\\"cf-band cf-band--canvas\\">\\n  <div class=\\"cf-container\\">\\n    <main class=\\"cf-stack\\">\\n      <div class=\\"cf-cluster cf-cluster--between\\">\\n        <div class=\\"cf-stack cf-stack--tight\\">\\n          <p class=\\"cf-eyebrow-label\\">Records portal</p>\\n          <h1 class=\\"cf-page-title\\">Overview</h1>\\n        </div>\\n        <cf-button icon-start=\\"plus\\">Request a project</cf-button>\\n      </div>\\n      <p class=\\"cf-lead-paragraph\\">\\n        You manage 4 projects for 3 teams. 1 project needs a budget review\\n        before November 15, 2026.\\n      </p>\\n      <cf-card heading=\\"This month\\" heading-level=\\"2\\">\\n        <cf-key-value-list variant=\\"bordered\\">\\n          <cf-key-value-list-row label=\\"Projects\\">4 across 3 teams</cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Spend this month\\">$149,360 of $185,000 budgeted</cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Open findings\\">24, and 3 need action this week</cf-key-value-list-row>\\n        </cf-key-value-list>\\n      </cf-card>\\n    </main>\\n  </div>\\n</div>\\n<footer class=\\"cf-band cf-band--subtle cf-band--tight cf-band--line-above\\">\\n  <div class=\\"cf-container cf-cluster cf-cluster--between\\">\\n    <p class=\\"cf-caption-text\\">Copyright 2026 Records team.</p>\\n    <nav class=\\"cf-cluster\\" aria-label=\\"Legal\\">\\n      <a class=\\"cf-link\\" href=\\"#privacy\\">Privacy</a><a class=\\"cf-link\\" href=\\"#terms\\">Terms</a>\\n    </nav>\\n  </div>\\n</footer>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...t1.parameters?.docs?.source}}}})))()}var i1=e({Sample1:()=>o1,Sample2:()=>s1,__namedExportsOrder:()=>c1,default:()=>a1}),a1,o1,s1,c1;function l1(){return(l1=t((()=>{r(),a1={render:o,title:`Examples/Pages/Chart page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'Several charts of one subject under shared filters. Under the [`page-title`](?path=/docs/components-text-styles-page-title--docs) and a [`lead-paragraph`](?path=/docs/components-text-styles-lead-paragraph--docs), a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs) holds the filters, two or three [`select`](?path=/docs/components-inputs-select--docs)s that apply to every chart. A line with `role="status"` says which period and scope the charts show, so that a screen reader hears it when a filter changes. Each chart is a [`card`](?path=/docs/components-cards-card--docs) with one [`chart-layout`](?path=/docs/components-data-visualization-chart-layout--docs): the heading, the one thing to take from the chart, the chart, the source and the time of the data. The charts stand in a [`grid`](?path=/docs/components-layout-primitives-grid--docs) of two columns, and a chart of a trend over time takes a row of its own. Show at most six charts on a page.'}},confection:{guidance:``,components:{},events:[]}}},o1={name:`Filters and three charts`,args:{innerHTML:`<div class="cf-stack">
   <header class="cf-stack cf-stack--tight">
     <p class="cf-eyebrow-label">Budgets and security</p>
     <h1 class="cf-page-title">Platform spend</h1>
@@ -13277,7 +13602,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </cf-chart-layout>
     </cf-card>
   </div>
-</div>`,innerSettings:{period:{options:[{value:`7`,label:`Last 7 days`},{value:`30`,label:`Last 30 days`},{value:`60`,label:`Last 60 days`}],value:`30`},team:{options:[{value:`all`,label:`All teams`},{value:`storefront`,label:`Storefront`},{value:`booking`,label:`Booking`}],value:`all`},daily:{series:[{key:`storefront`,label:`Storefront`},{key:`booking`,label:`Booking`},{key:`records`,label:`Records team`}],data:[{label:`2026-10-01`,values:{storefront:2230,booking:1736,records:1558}},{label:`2026-10-02`,values:{storefront:2312,booking:1892,records:1663}},{label:`2026-10-03`,values:{storefront:2198,booking:1822,records:1726}},{label:`2026-10-04`,values:{storefront:2370,booking:1946,records:1609}},{label:`2026-10-05`,values:{storefront:2282,booking:1784,records:1668}},{label:`2026-10-06`,values:{storefront:2166,booking:1884,records:1665}},{label:`2026-10-07`,values:{storefront:2324,booking:1942,records:1750}},{label:`2026-10-08`,values:{storefront:2256,booking:1820,records:1639}},{label:`2026-10-09`,values:{storefront:2382,booking:1874,records:1814}},{label:`2026-10-10`,values:{storefront:2222,booking:1866,records:1729}},{label:`2026-10-11`,values:{storefront:2324,booking:1946,records:1616}},{label:`2026-10-12`,values:{storefront:2384,booking:1830,records:1777}},{label:`2026-10-13`,values:{storefront:2264,booking:2e3,records:1712}},{label:`2026-10-14`,values:{storefront:2320,booking:1910,records:1841}},{label:`2026-10-15`,values:{storefront:2314,booking:1792,records:1684}},{label:`2026-10-16`,values:{storefront:2396,booking:1948,records:1789}},{label:`2026-10-17`,values:{storefront:2282,booking:1878,records:1852}},{label:`2026-10-18`,values:{storefront:2454,booking:2002,records:1735}},{label:`2026-10-19`,values:{storefront:2366,booking:1840,records:1794}},{label:`2026-10-20`,values:{storefront:2250,booking:1940,records:1791}},{label:`2026-10-21`,values:{storefront:2408,booking:1998,records:1876}},{label:`2026-10-22`,values:{storefront:2340,booking:1876,records:1765}},{label:`2026-10-23`,values:{storefront:2466,booking:1930,records:1940}},{label:`2026-10-24`,values:{storefront:2306,booking:1922,records:1855}},{label:`2026-10-25`,values:{storefront:2408,booking:2002,records:1742}},{label:`2026-10-26`,values:{storefront:2468,booking:1886,records:1903}},{label:`2026-10-27`,values:{storefront:2348,booking:2056,records:1838}},{label:`2026-10-28`,values:{storefront:2404,booking:1966,records:1967}},{label:`2026-10-29`,values:{storefront:2398,booking:1848,records:1810}},{label:`2026-10-30`,values:{storefront:2480,booking:2004,records:1915}}],references:[{value:2600,label:`Daily budget`}]},service:{data:[{label:`Compute`,value:142300},{label:`Analytics`,value:96800},{label:`Storage`,value:41200},{label:`Networking`,value:18700},{label:`Other`,value:12400}]},environment:{data:[{label:`Production`,value:189e3},{label:`Test`,value:64e3},{label:`Development`,value:58e3}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},__={name:`Two charts without filters`,args:{innerHTML:`<div class="cf-stack">
+</div>`,innerSettings:{period:{options:[{value:`7`,label:`Last 7 days`},{value:`30`,label:`Last 30 days`},{value:`60`,label:`Last 60 days`}],value:`30`},team:{options:[{value:`all`,label:`All teams`},{value:`storefront`,label:`Storefront`},{value:`booking`,label:`Booking`}],value:`all`},daily:{series:[{key:`storefront`,label:`Storefront`},{key:`booking`,label:`Booking`},{key:`records`,label:`Records team`}],data:[{label:`2026-10-01`,values:{storefront:2230,booking:1736,records:1558}},{label:`2026-10-02`,values:{storefront:2312,booking:1892,records:1663}},{label:`2026-10-03`,values:{storefront:2198,booking:1822,records:1726}},{label:`2026-10-04`,values:{storefront:2370,booking:1946,records:1609}},{label:`2026-10-05`,values:{storefront:2282,booking:1784,records:1668}},{label:`2026-10-06`,values:{storefront:2166,booking:1884,records:1665}},{label:`2026-10-07`,values:{storefront:2324,booking:1942,records:1750}},{label:`2026-10-08`,values:{storefront:2256,booking:1820,records:1639}},{label:`2026-10-09`,values:{storefront:2382,booking:1874,records:1814}},{label:`2026-10-10`,values:{storefront:2222,booking:1866,records:1729}},{label:`2026-10-11`,values:{storefront:2324,booking:1946,records:1616}},{label:`2026-10-12`,values:{storefront:2384,booking:1830,records:1777}},{label:`2026-10-13`,values:{storefront:2264,booking:2e3,records:1712}},{label:`2026-10-14`,values:{storefront:2320,booking:1910,records:1841}},{label:`2026-10-15`,values:{storefront:2314,booking:1792,records:1684}},{label:`2026-10-16`,values:{storefront:2396,booking:1948,records:1789}},{label:`2026-10-17`,values:{storefront:2282,booking:1878,records:1852}},{label:`2026-10-18`,values:{storefront:2454,booking:2002,records:1735}},{label:`2026-10-19`,values:{storefront:2366,booking:1840,records:1794}},{label:`2026-10-20`,values:{storefront:2250,booking:1940,records:1791}},{label:`2026-10-21`,values:{storefront:2408,booking:1998,records:1876}},{label:`2026-10-22`,values:{storefront:2340,booking:1876,records:1765}},{label:`2026-10-23`,values:{storefront:2466,booking:1930,records:1940}},{label:`2026-10-24`,values:{storefront:2306,booking:1922,records:1855}},{label:`2026-10-25`,values:{storefront:2408,booking:2002,records:1742}},{label:`2026-10-26`,values:{storefront:2468,booking:1886,records:1903}},{label:`2026-10-27`,values:{storefront:2348,booking:2056,records:1838}},{label:`2026-10-28`,values:{storefront:2404,booking:1966,records:1967}},{label:`2026-10-29`,values:{storefront:2398,booking:1848,records:1810}},{label:`2026-10-30`,values:{storefront:2480,booking:2004,records:1915}}],references:[{value:2600,label:`Daily budget`}]},service:{data:[{label:`Compute`,value:142300},{label:`Analytics`,value:96800},{label:`Storage`,value:41200},{label:`Networking`,value:18700},{label:`Other`,value:12400}]},environment:{data:[{label:`Production`,value:189e3},{label:`Test`,value:64e3},{label:`Development`,value:58e3}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},s1={name:`Two charts without filters`,args:{innerHTML:`<div class="cf-stack">
   <header class="cf-stack cf-stack--tight">
     <p class="cf-eyebrow-label">Budgets and security</p>
     <h1 class="cf-page-title">Spend by service and environment</h1>
@@ -13327,7 +13652,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </cf-chart-layout>
     </cf-card>
   </div>
-</div>`,innerSettings:{service:{data:[{label:`Compute`,value:142300},{label:`Analytics`,value:96800},{label:`Storage`,value:41200},{label:`Networking`,value:18700},{label:`Other`,value:12400}]},environment:{data:[{label:`Production`,value:189e3},{label:`Test`,value:64e3},{label:`Development`,value:58e3}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},e1=[`Sample1`,`Sample2`],g_.parameters={...g_.parameters,docs:{...g_.parameters?.docs,source:{originalSource:`{
+</div>`,innerSettings:{service:{data:[{label:`Compute`,value:142300},{label:`Analytics`,value:96800},{label:`Storage`,value:41200},{label:`Networking`,value:18700},{label:`Other`,value:12400}]},environment:{data:[{label:`Production`,value:189e3},{label:`Test`,value:64e3},{label:`Development`,value:58e3}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},c1=[`Sample1`,`Sample2`],o1.parameters={...o1.parameters,docs:{...o1.parameters?.docs,source:{originalSource:`{
   "name": "Filters and three charts",
   "args": {
     "innerHTML": "<div class=\\"cf-stack\\">\\n  <header class=\\"cf-stack cf-stack--tight\\">\\n    <p class=\\"cf-eyebrow-label\\">Budgets and security</p>\\n    <h1 class=\\"cf-page-title\\">Platform spend</h1>\\n    <p class=\\"cf-lead-paragraph\\">\\n      Spend of the teams on the platform. The filters apply to every chart on\\n      this page.\\n    </p>\\n  </header>\\n  <div\\n    class=\\"cf-cluster cf-cluster--bottom\\"\\n    role=\\"group\\"\\n    aria-label=\\"Filter the charts\\"\\n  >\\n    <cf-select data-inner=\\"period\\" label=\\"Period\\"></cf-select>\\n    <cf-select data-inner=\\"team\\" label=\\"Team\\"></cf-select>\\n  </div>\\n  <p class=\\"cf-label-text\\" role=\\"status\\">\\n    October 1, 2026 to October 30, 2026, all teams\\n  </p>\\n  <cf-card>\\n    <cf-chart-layout\\n      eyebrow=\\"Last 30 days\\"\\n      heading=\\"Daily spend compared with the budget\\"\\n      level=\\"2\\"\\n      takeaway=\\"Daily spend stayed under the daily budget.\\"\\n      as-of=\\"October 30, 2026, 6:00 a.m. UTC\\"\\n      source=\\"Billing export\\"\\n    >\\n      <cf-chart\\n        type=\\"line\\"\\n        data-inner=\\"daily\\"\\n        label=\\"Daily spend, October 2026\\"\\n        format=\\"currency\\"\\n        summary=\\"Spend rose slowly through October and stayed under the daily budget.\\"\\n      ></cf-chart>\\n    </cf-chart-layout>\\n  </cf-card>\\n  <div class=\\"cf-grid cf-grid--cols-2\\">\\n    <cf-card>\\n      <cf-chart-layout\\n        eyebrow=\\"Last 30 days\\"\\n        heading=\\"Spend by service\\"\\n        level=\\"2\\"\\n        takeaway=\\"Compute is the largest service.\\"\\n        as-of=\\"October 30, 2026, 6:00 a.m. UTC\\"\\n        source=\\"Billing export\\"\\n      >\\n        <cf-chart\\n          orientation=\\"horizontal\\"\\n          sort=\\"value\\"\\n          data-inner=\\"service\\"\\n          label=\\"Spend by service\\"\\n          format=\\"currency\\"\\n          category-label=\\"Service\\"\\n          value-label=\\"Spend, last 30 days\\"\\n          summary=\\"Compute is the largest service.\\"\\n        ></cf-chart>\\n      </cf-chart-layout>\\n    </cf-card>\\n    <cf-card>\\n      <cf-chart-layout\\n        eyebrow=\\"Last 30 days\\"\\n        heading=\\"Spend by environment\\"\\n        level=\\"2\\"\\n        takeaway=\\"Production is 61 percent of spend.\\"\\n        as-of=\\"October 30, 2026, 6:00 a.m. UTC\\"\\n        source=\\"Billing export\\"\\n      >\\n        <cf-pie-chart\\n          donut\\n          data-inner=\\"environment\\"\\n          label=\\"Spend by environment\\"\\n          center-label=\\"Spend\\"\\n          format=\\"currency\\"\\n          category-label=\\"Environment\\"\\n          value-label=\\"Spend\\"\\n          summary=\\"Production is the largest environment of 3.\\"\\n        ></cf-pie-chart>\\n      </cf-chart-layout>\\n    </cf-card>\\n  </div>\\n</div>",
@@ -13680,7 +14005,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...g_.parameters?.docs?.source}}},__.parameters={...__.parameters,docs:{...__.parameters?.docs,source:{originalSource:`{
+}`,...o1.parameters?.docs?.source}}},s1.parameters={...s1.parameters,docs:{...s1.parameters?.docs,source:{originalSource:`{
   "name": "Two charts without filters",
   "args": {
     "innerHTML": "<div class=\\"cf-stack\\">\\n  <header class=\\"cf-stack cf-stack--tight\\">\\n    <p class=\\"cf-eyebrow-label\\">Budgets and security</p>\\n    <h1 class=\\"cf-page-title\\">Spend by service and environment</h1>\\n    <p class=\\"cf-lead-paragraph\\">September 2026, production and test.</p>\\n  </header>\\n  <div class=\\"cf-grid cf-grid--cols-2\\">\\n    <cf-card>\\n      <cf-chart-layout\\n        eyebrow=\\"Last 30 days\\"\\n        heading=\\"Spend by service\\"\\n        level=\\"2\\"\\n        takeaway=\\"Compute is the largest service.\\"\\n        as-of=\\"October 30, 2026, 6:00 a.m. UTC\\"\\n        source=\\"Billing export\\"\\n      >\\n        <cf-chart\\n          orientation=\\"horizontal\\"\\n          sort=\\"value\\"\\n          data-inner=\\"service\\"\\n          label=\\"Spend by service\\"\\n          format=\\"currency\\"\\n          category-label=\\"Service\\"\\n          value-label=\\"Spend, last 30 days\\"\\n          summary=\\"Compute is the largest service.\\"\\n        ></cf-chart>\\n      </cf-chart-layout>\\n    </cf-card>\\n    <cf-card>\\n      <cf-chart-layout\\n        eyebrow=\\"Last 30 days\\"\\n        heading=\\"Spend by environment\\"\\n        level=\\"2\\"\\n        takeaway=\\"Production is 61 percent of spend.\\"\\n        as-of=\\"October 30, 2026, 6:00 a.m. UTC\\"\\n        source=\\"Billing export\\"\\n      >\\n        <cf-pie-chart\\n          donut\\n          data-inner=\\"environment\\"\\n          label=\\"Spend by environment\\"\\n          center-label=\\"Spend\\"\\n          format=\\"currency\\"\\n          category-label=\\"Environment\\"\\n          value-label=\\"Spend\\"\\n          summary=\\"Production is the largest environment of 3.\\"\\n        ></cf-pie-chart>\\n      </cf-chart-layout>\\n    </cf-card>\\n  </div>\\n</div>",
@@ -13735,7 +14060,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...__.parameters?.docs?.source}}}})))()}var n1=e({Sample1:()=>i1,Sample2:()=>a1,__namedExportsOrder:()=>o1,default:()=>r1}),r1,i1,a1,o1;function s1(){return(s1=t((()=>{r(),r1={render:o,title:`Examples/Pages/Confirmation page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The page after a reader submits a form: that it worked, the reference number, and what happens next. The [`page-title`](?path=/docs/components-text-styles-page-title--docs) says what is done. A strong [`callout`](?path=/docs/components-callouts-callout--docs) in the color of success holds the reference number and where the confirmation went. The steps that follow are an [`ordered-list`](?path=/docs/components-content-ordered-list--docs) under a [`section-heading`](?path=/docs/components-text-styles-section-heading--docs), and the ways onward are a [`link-list`](?path=/docs/components-content-link-list--docs) under a [`divider`](?path=/docs/components-content-divider--docs). Say every step with who does it and how long it takes."}},confection:{guidance:``,components:{},events:[]}}},i1={name:`With the reference number and the next steps`,args:{innerHTML:`<div class="cf-container cf-container--flush">
+}`,...s1.parameters?.docs?.source}}}})))()}var u1=e({Sample1:()=>f1,Sample2:()=>p1,__namedExportsOrder:()=>m1,default:()=>d1}),d1,f1,p1,m1;function h1(){return(h1=t((()=>{r(),d1={render:o,title:`Examples/Pages/Confirmation page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The page after a reader submits a form: that it worked, the reference number, and what happens next. The [`page-title`](?path=/docs/components-text-styles-page-title--docs) says what is done. A strong [`callout`](?path=/docs/components-callouts-callout--docs) in the color of success holds the reference number and where the confirmation went. The steps that follow are an [`ordered-list`](?path=/docs/components-content-ordered-list--docs) under a [`section-heading`](?path=/docs/components-text-styles-section-heading--docs), and the ways onward are a [`link-list`](?path=/docs/components-content-link-list--docs) under a [`divider`](?path=/docs/components-content-divider--docs). Say every step with who does it and how long it takes."}},confection:{guidance:``,components:{},events:[]}}},f1={name:`With the reference number and the next steps`,args:{innerHTML:`<div class="cf-container cf-container--flush">
   <div class="cf-stack cf-stack--loose">
     <h1 class="cf-page-title">Request submitted</h1>
     <cf-callout
@@ -13766,7 +14091,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       <cf-link-list-item href="#new">Start another request</cf-link-list-item>
     </cf-link-list>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},a1={name:`Short, with one way onward`,args:{innerHTML:`<div class="cf-container cf-container--flush">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},p1={name:`Short, with one way onward`,args:{innerHTML:`<div class="cf-container cf-container--flush">
   <div class="cf-stack cf-stack--loose">
     <h1 class="cf-page-title">Budget alert saved</h1>
     <cf-callout variant="success" strong heading="The alert is on">
@@ -13779,7 +14104,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       <cf-button variant="secondary" href="#alerts">Back to budget alerts</cf-button>
     </div>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},o1=[`Sample1`,`Sample2`],i1.parameters={...i1.parameters,docs:{...i1.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},m1=[`Sample1`,`Sample2`],f1.parameters={...f1.parameters,docs:{...f1.parameters?.docs,source:{originalSource:`{
   "name": "With the reference number and the next steps",
   "args": {
     "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-stack cf-stack--loose\\">\\n    <h1 class=\\"cf-page-title\\">Request submitted</h1>\\n    <cf-callout\\n      variant=\\"success\\"\\n      strong\\n      heading=\\"Your reference number is REQ-2026-04817\\"\\n    >\\n      <p>We sent a confirmation to dana.ortiz@example.test.</p>\\n    </cf-callout>\\n    <section class=\\"cf-stack\\">\\n      <h2 class=\\"cf-section-heading\\">What happens next</h2>\\n      <cf-ordered-list>\\n        <li>\\n          The platform support team reviews your request within 2 business days.\\n          A reviewer may email you with questions.\\n        </li>\\n        <li>The security officer approves the production environment.</li>\\n        <li>\\n          The team creates the project and adds your group. This takes up to 3\\n          business days after approval.\\n        </li>\\n        <li>You receive an email with the project ID.</li>\\n      </cf-ordered-list>\\n    </section>\\n    <hr class=\\"cf-divider\\">\\n    <cf-link-list>\\n      <cf-link-list-item href=\\"#requests\\">View your requests</cf-link-list-item>\\n      <cf-link-list-item href=\\"#new\\">Start another request</cf-link-list-item>\\n    </cf-link-list>\\n  </div>\\n</div>"
@@ -13792,7 +14117,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...i1.parameters?.docs?.source}}},a1.parameters={...a1.parameters,docs:{...a1.parameters?.docs,source:{originalSource:`{
+}`,...f1.parameters?.docs?.source}}},p1.parameters={...p1.parameters,docs:{...p1.parameters?.docs,source:{originalSource:`{
   "name": "Short, with one way onward",
   "args": {
     "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-stack cf-stack--loose\\">\\n    <h1 class=\\"cf-page-title\\">Budget alert saved</h1>\\n    <cf-callout variant=\\"success\\" strong heading=\\"The alert is on\\">\\n      <p>\\n        Project owners receive an email at 50, 90 and 100 percent of the monthly\\n        budget.\\n      </p>\\n    </cf-callout>\\n    <div class=\\"cf-cluster\\">\\n      <cf-button variant=\\"secondary\\" href=\\"#alerts\\">Back to budget alerts</cf-button>\\n    </div>\\n  </div>\\n</div>"
@@ -13805,7 +14130,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...a1.parameters?.docs?.source}}}})))()}var c1=e({Sample1:()=>u1,Sample2:()=>d1,__namedExportsOrder:()=>f1,default:()=>l1}),l1,u1,d1,f1;function p1(){return(p1=t((()=>{r(),l1={render:o,title:`Examples/Pages/Create a record`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The way from the primary button of a list, through a form, to the new record in the list. A form of three fields or fewer opens in a [`modal-dialog`](?path=/docs/components-overlays-modal-dialog--docs): the dialog moves the focus to the form and back to the button, and Escape closes it. Its fields stand in a [`form`](?path=/docs/components-inputs-form--docs) with a [`stack`](?path=/docs/components-layout-primitives-stack--docs), and its [`footer`](?path=/docs/examples-navigation-footer--docs) slot holds Cancel and the button that creates the record. A longer form is a page of its own, as the example of a form on a page shows, with the list as the level above it in the [`breadcrumb`](?path=/docs/components-navigation-breadcrumb--docs). While the record is being created the button is `loading`. Afterward the list shows the new record, and a [`toast`](?path=/docs/components-feedback-toast--docs) says that it was created."}},confection:{guidance:``,components:{},events:[]}}},u1={name:`A short form in a dialog that the button opens`,args:{innerHTML:`<div class="cf-stack">
+}`,...p1.parameters?.docs?.source}}}})))()}var g1=e({Sample1:()=>e0,Sample2:()=>t0,__namedExportsOrder:()=>n0,default:()=>_1}),_1,e0,t0,n0;function r0(){return(r0=t((()=>{r(),_1={render:o,title:`Examples/Pages/Create a record`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The way from the primary button of a list, through a form, to the new record in the list. A form of three fields or fewer opens in a [`modal-dialog`](?path=/docs/components-overlays-modal-dialog--docs): the dialog moves the focus to the form and back to the button, and Escape closes it. Its fields stand in a [`form`](?path=/docs/components-inputs-form--docs) with a [`stack`](?path=/docs/components-layout-primitives-stack--docs), and its [`footer`](?path=/docs/examples-navigation-footer--docs) slot holds Cancel and the button that creates the record. A longer form is a page of its own, as the example of a form on a page shows, with the list as the level above it in the [`breadcrumb`](?path=/docs/components-navigation-breadcrumb--docs). While the record is being created the button is `loading`. Afterward the list shows the new record, and a [`toast`](?path=/docs/components-feedback-toast--docs) says that it was created."}},confection:{guidance:``,components:{},events:[]}}},e0={name:`A short form in a dialog that the button opens`,args:{innerHTML:`<div class="cf-stack">
   <header class="cf-cluster cf-cluster--between">
     <div class="cf-stack cf-stack--tight">
       <p class="cf-eyebrow-label">records-storefront-prod</p>
@@ -13848,7 +14173,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   </cf-form>
   <cf-button id="create-record-cancel" slot="footer" variant="tertiary">Cancel</cf-button>
   <cf-button slot="footer" type="submit" form="create-record-alert">Create budget alert</cf-button>
-</cf-modal-dialog>`,innerSettings:{alerts:{columns:[{key:`name`,label:`Alert name`},{key:`threshold`,label:`Threshold`,numeric:!0},{key:`notify`,label:`Notifies`},{key:`created`,label:`Created`}],rows:[{id:`spend-50`,name:`spend-50`,threshold:`50 percent`,notify:`owners@example.test`,created:`Sep 8, 2026`},{id:`spend-90`,name:`spend-90`,threshold:`90 percent`,notify:`finance@example.test`,created:`Sep 8, 2026`},{id:`spend-100`,name:`spend-100`,threshold:`100 percent`,notify:`support@example.test`,created:`Oct 2, 2026`}]},notify:{options:[{value:`owners`,label:`owners@example.test`},{value:`finance`,label:`finance@example.test`},{value:`support`,label:`support@example.test`}]}}},parameters:{confection:{actions:[{from:`create-record-open`,on:`click`,does:`show`,to:`create-record-dialog`},{from:`create-record-cancel`,on:`click`,does:`close`,to:`create-record-dialog`},{from:`create-record-alert`,on:`submit`,does:`close`,to:`create-record-dialog`}]},controls:{include:[`HTML`,`Data in the HTML`]}}},d1={name:`A longer form as a page of its own, while the record is created`,args:{innerHTML:`<div class="cf-container cf-container--text">
+</cf-modal-dialog>`,innerSettings:{alerts:{columns:[{key:`name`,label:`Alert name`},{key:`threshold`,label:`Threshold`,numeric:!0},{key:`notify`,label:`Notifies`},{key:`created`,label:`Created`}],rows:[{id:`spend-50`,name:`spend-50`,threshold:`50 percent`,notify:`owners@example.test`,created:`Sep 8, 2026`},{id:`spend-90`,name:`spend-90`,threshold:`90 percent`,notify:`finance@example.test`,created:`Sep 8, 2026`},{id:`spend-100`,name:`spend-100`,threshold:`100 percent`,notify:`support@example.test`,created:`Oct 2, 2026`}]},notify:{options:[{value:`owners`,label:`owners@example.test`},{value:`finance`,label:`finance@example.test`},{value:`support`,label:`support@example.test`}]}}},parameters:{confection:{actions:[{from:`create-record-open`,on:`click`,does:`show`,to:`create-record-dialog`},{from:`create-record-cancel`,on:`click`,does:`close`,to:`create-record-dialog`},{from:`create-record-alert`,on:`submit`,does:`close`,to:`create-record-dialog`}]},controls:{include:[`HTML`,`Data in the HTML`]}}},t0={name:`A longer form as a page of its own, while the record is created`,args:{innerHTML:`<div class="cf-container cf-container--text">
   <div class="cf-stack cf-stack--loose">
     <cf-breadcrumb>
       <cf-breadcrumb-item href="#projects">Projects</cf-breadcrumb-item>
@@ -13895,7 +14220,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </form>
     </cf-form>
   </div>
-</div>`,innerSettings:{project:{options:[{value:`records-phone-prod`,label:`records-phone-prod`},{value:`records-phone-test`,label:`records-phone-test`}]},rotation:{options:[{value:`30`,label:`30 days`},{value:`90`,label:`90 days`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},f1=[`Sample1`,`Sample2`],u1.parameters={...u1.parameters,docs:{...u1.parameters?.docs,source:{originalSource:`{
+</div>`,innerSettings:{project:{options:[{value:`records-phone-prod`,label:`records-phone-prod`},{value:`records-phone-test`,label:`records-phone-test`}]},rotation:{options:[{value:`30`,label:`30 days`},{value:`90`,label:`90 days`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},n0=[`Sample1`,`Sample2`],e0.parameters={...e0.parameters,docs:{...e0.parameters?.docs,source:{originalSource:`{
   "name": "A short form in a dialog that the button opens",
   "args": {
     "innerHTML": "<div class=\\"cf-stack\\">\\n  <header class=\\"cf-cluster cf-cluster--between\\">\\n    <div class=\\"cf-stack cf-stack--tight\\">\\n      <p class=\\"cf-eyebrow-label\\">records-storefront-prod</p>\\n      <h1 class=\\"cf-page-title\\">Budget alerts (3)</h1>\\n      <p class=\\"cf-body-text\\">\\n        Budget alerts email a group when spend reaches a share of the monthly\\n        budget.\\n      </p>\\n    </div>\\n    <cf-button id=\\"create-record-open\\" icon-start=\\"plus\\">Create budget alert</cf-button>\\n  </header>\\n  <cf-data-table data-inner=\\"alerts\\" caption=\\"Budget alerts\\" hide-caption></cf-data-table>\\n</div>\\n<cf-modal-dialog id=\\"create-record-dialog\\" heading=\\"Create budget alert\\">\\n  <cf-form>\\n    <form novalidate id=\\"create-record-alert\\" class=\\"cf-stack\\">\\n      <cf-text-input\\n        name=\\"name\\"\\n        label=\\"Alert name\\"\\n        required\\n        hint=\\"Use lowercase letters, numbers, and hyphens.\\"\\n      ></cf-text-input>\\n      <cf-text-input\\n        name=\\"threshold\\"\\n        label=\\"Threshold\\"\\n        required\\n        suffix-text=\\"percent\\"\\n        width=\\"xs\\"\\n        inputmode=\\"numeric\\"\\n        hint=\\"Enter a number from 1 to 100.\\"\\n      ></cf-text-input>\\n      <cf-select\\n        data-inner=\\"notify\\"\\n        name=\\"notify\\"\\n        label=\\"Who gets the email?\\"\\n        required\\n        placeholder=\\"Select a group\\"\\n      ></cf-select>\\n    </form>\\n  </cf-form>\\n  <cf-button id=\\"create-record-cancel\\" slot=\\"footer\\" variant=\\"tertiary\\">Cancel</cf-button>\\n  <cf-button slot=\\"footer\\" type=\\"submit\\" form=\\"create-record-alert\\">Create budget alert</cf-button>\\n</cf-modal-dialog>",
@@ -13992,7 +14317,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...u1.parameters?.docs?.source}}},d1.parameters={...d1.parameters,docs:{...d1.parameters?.docs,source:{originalSource:`{
+}`,...e0.parameters?.docs?.source}}},t0.parameters={...t0.parameters,docs:{...t0.parameters?.docs,source:{originalSource:`{
   "name": "A longer form as a page of its own, while the record is created",
   "args": {
     "innerHTML": "<div class=\\"cf-container cf-container--text\\">\\n  <div class=\\"cf-stack cf-stack--loose\\">\\n    <cf-breadcrumb>\\n      <cf-breadcrumb-item href=\\"#projects\\">Projects</cf-breadcrumb-item>\\n      <cf-breadcrumb-item href=\\"#accounts\\">Service accounts</cf-breadcrumb-item>\\n      <cf-breadcrumb-item>Create service account</cf-breadcrumb-item>\\n    </cf-breadcrumb>\\n    <header class=\\"cf-stack cf-stack--tight\\">\\n      <p class=\\"cf-eyebrow-label\\">Records team</p>\\n      <h1 class=\\"cf-page-title\\">Create service account</h1>\\n    </header>\\n    <cf-form>\\n      <form novalidate class=\\"cf-stack\\">\\n        <cf-text-input\\n          name=\\"name\\"\\n          label=\\"Service account name\\"\\n          required\\n          hint=\\"Use lowercase letters, numbers, and hyphens.\\"\\n        ></cf-text-input>\\n        <cf-select\\n          data-inner=\\"project\\"\\n          name=\\"project\\"\\n          label=\\"Project\\"\\n          required\\n          placeholder=\\"Select a project\\"\\n        ></cf-select>\\n        <cf-textarea\\n          name=\\"description\\"\\n          label=\\"What does it do?\\"\\n          required\\n          rows=\\"3\\"\\n          hint=\\"State the workload and the permissions it needs.\\"\\n        ></cf-textarea>\\n        <cf-radio-group\\n          data-inner=\\"rotation\\"\\n          name=\\"rotation\\"\\n          label=\\"How often do the keys rotate?\\"\\n          required\\n          inline\\n        ></cf-radio-group>\\n        <div class=\\"cf-cluster\\">\\n          <cf-button type=\\"submit\\" loading>Creating the service account</cf-button>\\n          <cf-button variant=\\"tertiary\\" disabled>Cancel</cf-button>\\n        </div>\\n      </form>\\n    </cf-form>\\n  </div>\\n</div>",
@@ -14031,7 +14356,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...d1.parameters?.docs?.source}}}})))()}var m1=e({Sample1:()=>g1,Sample2:()=>_1,__namedExportsOrder:()=>e0,default:()=>h1}),h1,g1,_1,e0;function t0(){return(t0=t((()=>{r(),h1={render:o,title:`Examples/Pages/Error page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A whole page that could not be shown: what went wrong in plain words, where to go next, and how to get help. It is a [`grid`](?path=/docs/components-layout-primitives-grid--docs) with a side column. The main column is an [`empty-state`](?path=/docs/components-feedback-empty-state--docs) of the kind `error` at page size: the heading, one to three sentences, a button and a link, and for a fault on the server the reference code and the time. The side column is a subtle [`card`](?path=/docs/components-cards-card--docs) with a [`key-value-list`](?path=/docs/components-content-key-value-list--docs) of the ways to reach support. The code of the error stands in the heading, after the words. Never blame the reader."}},confection:{guidance:``,components:{},events:[]}}},g1={name:`Page not found`,args:{innerHTML:`<div class="cf-container cf-container--flush">
+}`,...t0.parameters?.docs?.source}}}})))()}var i0=e({Sample1:()=>o0,Sample2:()=>s0,__namedExportsOrder:()=>c0,default:()=>a0}),a0,o0,s0,c0;function l0(){return(l0=t((()=>{r(),a0={render:o,title:`Examples/Pages/Error page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A whole page that could not be shown: what went wrong in plain words, where to go next, and how to get help. It is a [`grid`](?path=/docs/components-layout-primitives-grid--docs) with a side column. The main column is an [`empty-state`](?path=/docs/components-feedback-empty-state--docs) of the kind `error` at page size: the heading, one to three sentences, a button and a link, and for a fault on the server the reference code and the time. The side column is a subtle [`card`](?path=/docs/components-cards-card--docs) with a [`key-value-list`](?path=/docs/components-content-key-value-list--docs) of the ways to reach support. The code of the error stands in the heading, after the words. Never blame the reader."}},confection:{guidance:``,components:{},events:[]}}},o0={name:`Page not found`,args:{innerHTML:`<div class="cf-container cf-container--flush">
   <div class="cf-grid cf-grid--side-end">
     <cf-empty-state
       kind="empty"
@@ -14059,7 +14384,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </div>
     </cf-card>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},_1={name:`A fault on the server, with a reference`,args:{innerHTML:`<div class="cf-container cf-container--flush">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},s0={name:`A fault on the server, with a reference`,args:{innerHTML:`<div class="cf-container cf-container--flush">
   <div class="cf-grid cf-grid--side-end">
     <cf-empty-state
       kind="error"
@@ -14088,7 +14413,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </div>
     </cf-card>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},e0=[`Sample1`,`Sample2`],g1.parameters={...g1.parameters,docs:{...g1.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},c0=[`Sample1`,`Sample2`],o0.parameters={...o0.parameters,docs:{...o0.parameters?.docs,source:{originalSource:`{
   "name": "Page not found",
   "args": {
     "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-grid cf-grid--side-end\\">\\n    <cf-empty-state\\n      kind=\\"empty\\"\\n      page\\n      heading=\\"Page not found (error 404)\\"\\n      heading-level=\\"1\\"\\n    >\\n      The address may be wrong, or the page may have moved. Check the address,\\n      or go to the home page.<cf-button slot=\\"actions\\" href=\\"#home\\">Go to the\\n      home page</cf-button>\\n      <cf-button slot=\\"actions\\" variant=\\"tertiary\\" href=\\"#projects\\">Browse all projects</cf-button>\\n    </cf-empty-state>\\n    <cf-card variant=\\"subtle\\" heading=\\"Get help\\" heading-level=\\"2\\">\\n      <div class=\\"cf-stack cf-stack--tight\\">\\n        <p class=\\"cf-body-text\\">\\n          The platform support team answers questions about the service.\\n        </p>\\n        <cf-key-value-list>\\n          <cf-key-value-list-row label=\\"Email\\">\\n            <a class=\\"cf-link\\" href=\\"#email\\">support@example.test</a>\\n          </cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Phone\\">303-555-0142</cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Hours\\">Weekdays, 7:00 a.m. to 5:00 p.m. UTC</cf-key-value-list-row>\\n        </cf-key-value-list>\\n      </div>\\n    </cf-card>\\n  </div>\\n</div>"
@@ -14101,7 +14426,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...g1.parameters?.docs?.source}}},_1.parameters={..._1.parameters,docs:{..._1.parameters?.docs,source:{originalSource:`{
+}`,...o0.parameters?.docs?.source}}},s0.parameters={...s0.parameters,docs:{...s0.parameters?.docs,source:{originalSource:`{
   "name": "A fault on the server, with a reference",
   "args": {
     "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-grid cf-grid--side-end\\">\\n    <cf-empty-state\\n      kind=\\"error\\"\\n      page\\n      heading=\\"We could not show this page (error 500)\\"\\n      heading-level=\\"1\\"\\n      reference=\\"7F3K-92QD\\"\\n      time=\\"14:32 UTC\\"\\n      status-href=\\"#status\\"\\n    >\\n      This is a problem on our side. Your data is safe and nothing was changed.\\n      Try again in a few minutes.\\n    </cf-empty-state>\\n    <cf-card variant=\\"subtle\\" heading=\\"Get help\\" heading-level=\\"2\\">\\n      <div class=\\"cf-stack cf-stack--tight\\">\\n        <p class=\\"cf-body-text\\">\\n          The platform support team answers questions about the service.\\n        </p>\\n        <cf-key-value-list>\\n          <cf-key-value-list-row label=\\"Email\\">\\n            <a class=\\"cf-link\\" href=\\"#email\\">support@example.test</a>\\n          </cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Phone\\">303-555-0142</cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Hours\\">Weekdays, 7:00 a.m. to 5:00 p.m. UTC</cf-key-value-list-row>\\n        </cf-key-value-list>\\n      </div>\\n    </cf-card>\\n  </div>\\n</div>"
@@ -14114,7 +14439,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,..._1.parameters?.docs?.source}}}})))()}var n0=e({Sample1:()=>i0,Sample2:()=>a0,Sample3:()=>o0,__namedExportsOrder:()=>s0,default:()=>r0}),r0,i0,a0,o0,s0;function c0(){return(c0=t((()=>{r(),r0={render:o,title:`Examples/Pages/Form page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'A page that holds one form, or one step of a longer form. A text [`container`](?path=/docs/components-layout-primitives-container--docs) keeps it at the width of a line of text. From the top: a [`breadcrumb`](?path=/docs/components-navigation-breadcrumb--docs), or a Back [`button`](?path=/docs/components-actions-button--docs) on a step; the [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs), the [`page-title`](?path=/docs/components-text-styles-page-title--docs) and a [`lead-paragraph`](?path=/docs/components-text-styles-lead-paragraph--docs); then a [`form`](?path=/docs/components-inputs-form--docs) with its fields in a [`stack`](?path=/docs/components-layout-primitives-stack--docs), and a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs) with the button that sends the form first and Cancel after it. The [`form`](?path=/docs/components-inputs-form--docs) checks the fields and lists the problems above them. Help that the reader may need while filling in the form is a subtle [`card`](?path=/docs/components-cards-card--docs) in the side column of a [`grid`](?path=/docs/components-layout-primitives-grid--docs). A step shows a [`progress-bar`](?path=/docs/components-feedback-progress-bar--docs) under the eyebrow, and the result of the last save as a [`callout`](?path=/docs/components-callouts-callout--docs) with `role="status"`.'}},confection:{guidance:``,components:{},events:[]}}},i0={name:`Fields and actions`,args:{innerHTML:`<div class="cf-container cf-container--text">
+}`,...s0.parameters?.docs?.source}}}})))()}var u0=e({Sample1:()=>f0,Sample2:()=>p0,Sample3:()=>m0,__namedExportsOrder:()=>h0,default:()=>d0}),d0,f0,p0,m0,h0;function g0(){return(g0=t((()=>{r(),d0={render:o,title:`Examples/Pages/Form page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'A page that holds one form, or one step of a longer form. A text [`container`](?path=/docs/components-layout-primitives-container--docs) keeps it at the width of a line of text. From the top: a [`breadcrumb`](?path=/docs/components-navigation-breadcrumb--docs), or a Back [`button`](?path=/docs/components-actions-button--docs) on a step; the [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs), the [`page-title`](?path=/docs/components-text-styles-page-title--docs) and a [`lead-paragraph`](?path=/docs/components-text-styles-lead-paragraph--docs); then a [`form`](?path=/docs/components-inputs-form--docs) with its fields in a [`stack`](?path=/docs/components-layout-primitives-stack--docs), and a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs) with the button that sends the form first and Cancel after it. The [`form`](?path=/docs/components-inputs-form--docs) checks the fields and lists the problems above them. Help that the reader may need while filling in the form is a subtle [`card`](?path=/docs/components-cards-card--docs) in the side column of a [`grid`](?path=/docs/components-layout-primitives-grid--docs). A step shows a [`progress-bar`](?path=/docs/components-feedback-progress-bar--docs) under the eyebrow, and the result of the last save as a [`callout`](?path=/docs/components-callouts-callout--docs) with `role="status"`.'}},confection:{guidance:``,components:{},events:[]}}},f0={name:`Fields and actions`,args:{innerHTML:`<div class="cf-container cf-container--text">
   <div class="cf-stack cf-stack--loose">
     <cf-breadcrumb>
       <cf-breadcrumb-item href="#home">Home</cf-breadcrumb-item>
@@ -14156,7 +14481,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </form>
     </cf-form>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},a0={name:`With help beside the form`,args:{innerHTML:`<div class="cf-container cf-container--flush">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},p0={name:`With help beside the form`,args:{innerHTML:`<div class="cf-container cf-container--flush">
   <div class="cf-stack cf-stack--loose">
     <cf-breadcrumb>
       <cf-breadcrumb-item href="#home">Home</cf-breadcrumb-item>
@@ -14208,7 +14533,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </cf-card>
     </div>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},o0={name:`A step of a longer form, after a save`,args:{innerHTML:`<div class="cf-container cf-container--text">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},m0={name:`A step of a longer form, after a save`,args:{innerHTML:`<div class="cf-container cf-container--text">
   <div class="cf-stack cf-stack--loose">
     <div>
       <cf-button variant="tertiary" icon-start="arrow-left">Back</cf-button>
@@ -14259,7 +14584,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </form>
     </cf-form>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},s0=[`Sample1`,`Sample2`,`Sample3`],i0.parameters={...i0.parameters,docs:{...i0.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},h0=[`Sample1`,`Sample2`,`Sample3`],f0.parameters={...f0.parameters,docs:{...f0.parameters?.docs,source:{originalSource:`{
   "name": "Fields and actions",
   "args": {
     "innerHTML": "<div class=\\"cf-container cf-container--text\\">\\n  <div class=\\"cf-stack cf-stack--loose\\">\\n    <cf-breadcrumb>\\n      <cf-breadcrumb-item href=\\"#home\\">Home</cf-breadcrumb-item>\\n      <cf-breadcrumb-item href=\\"#projects\\">Projects</cf-breadcrumb-item>\\n      <cf-breadcrumb-item>Add a budget alert</cf-breadcrumb-item>\\n    </cf-breadcrumb>\\n    <header class=\\"cf-stack cf-stack--tight\\">\\n      <p class=\\"cf-eyebrow-label\\">records-storefront-prod</p>\\n      <h1 class=\\"cf-page-title\\">Add a budget alert</h1>\\n      <p class=\\"cf-lead-paragraph\\">\\n        The alert emails the recipients when spending reaches the threshold you\\n        choose.\\n      </p>\\n    </header>\\n    <cf-form>\\n      <form novalidate class=\\"cf-stack\\">\\n        <cf-text-input\\n          name=\\"alert\\"\\n          label=\\"Alert name\\"\\n          hint=\\"A name that tells the project owners what the alert is for.\\"\\n        ></cf-text-input>\\n        <cf-text-input\\n          name=\\"threshold\\"\\n          label=\\"Threshold\\"\\n          suffix-text=\\"percent\\"\\n          width=\\"5\\"\\n          hint=\\"The share of the monthly budget that triggers the alert, from 1 to 100.\\"\\n        ></cf-text-input>\\n        <cf-text-input\\n          name=\\"recipients\\"\\n          label=\\"Send the alert to\\"\\n          type=\\"email\\"\\n          hint=\\"A group address.\\"\\n        ></cf-text-input>\\n        <div class=\\"cf-cluster\\">\\n          <cf-button type=\\"submit\\">Save budget alert</cf-button>\\n          <cf-button variant=\\"tertiary\\">Cancel</cf-button>\\n        </div>\\n      </form>\\n    </cf-form>\\n  </div>\\n</div>"
@@ -14272,7 +14597,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...i0.parameters?.docs?.source}}},a0.parameters={...a0.parameters,docs:{...a0.parameters?.docs,source:{originalSource:`{
+}`,...f0.parameters?.docs?.source}}},p0.parameters={...p0.parameters,docs:{...p0.parameters?.docs,source:{originalSource:`{
   "name": "With help beside the form",
   "args": {
     "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-stack cf-stack--loose\\">\\n    <cf-breadcrumb>\\n      <cf-breadcrumb-item href=\\"#home\\">Home</cf-breadcrumb-item>\\n      <cf-breadcrumb-item href=\\"#projects\\">Projects</cf-breadcrumb-item>\\n      <cf-breadcrumb-item>Add a budget alert</cf-breadcrumb-item>\\n    </cf-breadcrumb>\\n    <div class=\\"cf-grid cf-grid--side-end\\">\\n      <div class=\\"cf-stack cf-stack--loose\\">\\n        <header class=\\"cf-stack cf-stack--tight\\">\\n          <p class=\\"cf-eyebrow-label\\">records-storefront-prod</p>\\n          <h1 class=\\"cf-page-title\\">Add a budget alert</h1>\\n          <p class=\\"cf-lead-paragraph\\">\\n            The alert emails the recipients when spending reaches the threshold\\n            you choose.\\n          </p>\\n        </header>\\n        <cf-form>\\n          <form novalidate class=\\"cf-stack\\">\\n            <cf-text-input\\n              name=\\"alert\\"\\n              label=\\"Alert name\\"\\n              hint=\\"A name that tells the project owners what the alert is for.\\"\\n            ></cf-text-input>\\n            <cf-text-input\\n              name=\\"threshold\\"\\n              label=\\"Threshold\\"\\n              suffix-text=\\"percent\\"\\n              width=\\"5\\"\\n              hint=\\"The share of the monthly budget that triggers the alert, from 1 to 100.\\"\\n            ></cf-text-input>\\n            <cf-text-input\\n              name=\\"recipients\\"\\n              label=\\"Send the alert to\\"\\n              type=\\"email\\"\\n              hint=\\"A group address.\\"\\n            ></cf-text-input>\\n            <div class=\\"cf-cluster\\">\\n              <cf-button type=\\"submit\\">Save budget alert</cf-button>\\n              <cf-button variant=\\"tertiary\\">Cancel</cf-button>\\n            </div>\\n          </form>\\n        </cf-form>\\n      </div>\\n      <cf-card variant=\\"subtle\\" heading=\\"Need help?\\" heading-level=\\"2\\">\\n        <cf-link-list compact>\\n          <cf-link-list-item href=\\"#alerts-guide\\">How budget alerts work</cf-link-list-item>\\n          <cf-link-list-item href=\\"#groups\\">Request a group address</cf-link-list-item>\\n        </cf-link-list>\\n      </cf-card>\\n    </div>\\n  </div>\\n</div>"
@@ -14285,7 +14610,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...a0.parameters?.docs?.source}}},o0.parameters={...o0.parameters,docs:{...o0.parameters?.docs,source:{originalSource:`{
+}`,...p0.parameters?.docs?.source}}},m0.parameters={...m0.parameters,docs:{...m0.parameters?.docs,source:{originalSource:`{
   "name": "A step of a longer form, after a save",
   "args": {
     "innerHTML": "<div class=\\"cf-container cf-container--text\\">\\n  <div class=\\"cf-stack cf-stack--loose\\">\\n    <div>\\n      <cf-button variant=\\"tertiary\\" icon-start=\\"arrow-left\\">Back</cf-button>\\n    </div>\\n    <header class=\\"cf-stack cf-stack--tight\\">\\n      <p class=\\"cf-eyebrow-label\\">Step 3 of 4</p>\\n      <cf-progress-bar\\n        size=\\"sm\\"\\n        label=\\"Request progress\\"\\n        value=\\"50\\"\\n        value-text=\\"2 of 4 steps complete\\"\\n      ></cf-progress-bar>\\n      <h1 class=\\"cf-page-title\\">Add a budget alert</h1>\\n      <p class=\\"cf-lead-paragraph\\">\\n        The alert emails the recipients when spending reaches the threshold you\\n        choose.\\n      </p>\\n    </header>\\n    <div role=\\"status\\">\\n      <cf-callout variant=\\"success\\" heading=\\"Budget alert saved\\">\\n        The project owners receive an email at 90 percent of the monthly budget.\\n      </cf-callout>\\n    </div>\\n    <cf-form>\\n      <form novalidate class=\\"cf-stack\\">\\n        <cf-text-input\\n          name=\\"alert\\"\\n          label=\\"Alert name\\"\\n          hint=\\"A name that tells the project owners what the alert is for.\\"\\n        ></cf-text-input>\\n        <cf-text-input\\n          name=\\"threshold\\"\\n          label=\\"Threshold\\"\\n          suffix-text=\\"percent\\"\\n          width=\\"5\\"\\n          hint=\\"The share of the monthly budget that triggers the alert, from 1 to 100.\\"\\n        ></cf-text-input>\\n        <cf-text-input\\n          name=\\"recipients\\"\\n          label=\\"Send the alert to\\"\\n          type=\\"email\\"\\n          hint=\\"A group address.\\"\\n        ></cf-text-input>\\n        <div class=\\"cf-cluster\\">\\n          <cf-button type=\\"submit\\">Save budget alert</cf-button>\\n          <cf-button variant=\\"tertiary\\">Cancel</cf-button>\\n        </div>\\n      </form>\\n    </cf-form>\\n  </div>\\n</div>"
@@ -14298,7 +14623,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...o0.parameters?.docs?.source}}}})))()}var l0=e({Sample1:()=>d0,Sample2:()=>f0,__namedExportsOrder:()=>p0,default:()=>u0}),u0,d0,f0,p0;function m0(){return(m0=t((()=>{r(),u0={render:o,title:`Examples/Pages/Home page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The front door of a service: it names the service, offers the main task, and links to the tasks, the news and the help that people come for. The top is a band in the subtle brand color with a [`container`](?path=/docs/components-layout-primitives-container--docs) inside: the [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs), the name of the service as the `h1`, a [`lead-paragraph`](?path=/docs/components-text-styles-lead-paragraph--docs), and a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs) with one large [`button`](?path=/docs/components-actions-button--docs) and a [`link`](?path=/docs/components-actions-link--docs). A [`card`](?path=/docs/components-cards-card--docs) beside it shows the state of the service with a [`status`](?path=/docs/components-status-status--docs) and [`stat-block`](?path=/docs/components-data-display-stat-block--docs)s. The tasks are a [`grid`](?path=/docs/components-layout-primitives-grid--docs) of cards that are each one link. The news is a plain list with the date as [`caption-text`](?path=/docs/components-text-styles-caption-text--docs), and the help is a subtle [`card`](?path=/docs/components-cards-card--docs) with a [`key-value-list`](?path=/docs/components-content-key-value-list--docs). An urgent notice is an [`alert-banner`](?path=/docs/components-feedback-alert-banner--docs) above the band. Offer one main task, and at most six cards."}},confection:{guidance:``,components:{},events:[]}}},d0={name:`Tasks, updates, figures and help`,args:{innerHTML:`<div class="cf-stack cf-stack--loose">
+}`,...m0.parameters?.docs?.source}}}})))()}var _0=e({Sample1:()=>tv,Sample2:()=>nv,__namedExportsOrder:()=>rv,default:()=>ev}),ev,tv,nv,rv;function iv(){return(iv=t((()=>{r(),ev={render:o,title:`Examples/Pages/Home page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The front door of a service: it names the service, offers the main task, and links to the tasks, the news and the help that people come for. The top is a band in the subtle brand color with a [`container`](?path=/docs/components-layout-primitives-container--docs) inside: the [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs), the name of the service as the `h1`, a [`lead-paragraph`](?path=/docs/components-text-styles-lead-paragraph--docs), and a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs) with one large [`button`](?path=/docs/components-actions-button--docs) and a [`link`](?path=/docs/components-actions-link--docs). A [`card`](?path=/docs/components-cards-card--docs) beside it shows the state of the service with a [`tag`](?path=/docs/components-data-display-tag--docs) and [`stat-block`](?path=/docs/components-data-display-stat-block--docs)s. The tasks are a [`grid`](?path=/docs/components-layout-primitives-grid--docs) of cards that are each one link. The news is a plain list with the date as [`caption-text`](?path=/docs/components-text-styles-caption-text--docs), and the help is a subtle [`card`](?path=/docs/components-cards-card--docs) with a [`key-value-list`](?path=/docs/components-content-key-value-list--docs). An urgent notice is an [`alert-banner`](?path=/docs/components-feedback-alert-banner--docs) above the band. Offer one main task, and at most six cards."}},confection:{guidance:``,components:{},events:[]}}},tv={name:`Tasks, updates, figures and help`,args:{innerHTML:`<div class="cf-stack cf-stack--loose">
   <section style="background: var(--cf-color-background-brand-subtle); padding-block: var(--cf-space-800)">
     <div class="cf-container">
       <div class="cf-grid cf-grid--side-end">
@@ -14316,11 +14641,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
         </div>
         <cf-card heading="Service status" heading-level="2">
           <div class="cf-stack">
-            <cf-status
-              form="pill"
-              tone="success"
-              label="All services operating"
-            ></cf-status>
+            <cf-tag mark="tone" tone="success" label="All services operating"></cf-tag>
             <div class="cf-grid cf-grid--cols-2 cf-grid--tight">
               <cf-stat-block label="Projects" value="1,284"></cf-stat-block>
               <cf-stat-block label="Teams" value="19"></cf-stat-block>
@@ -14439,7 +14760,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},f0={name:`A notice above the name, and the tasks`,args:{innerHTML:`<div class="cf-stack cf-stack--loose">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},nv={name:`A notice above the name, and the tasks`,args:{innerHTML:`<div class="cf-stack cf-stack--loose">
   <div>
     <cf-alert-banner
       variant="warning"
@@ -14504,10 +14825,10 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </div>
     </section>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},p0=[`Sample1`,`Sample2`],d0.parameters={...d0.parameters,docs:{...d0.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},rv=[`Sample1`,`Sample2`],tv.parameters={...tv.parameters,docs:{...tv.parameters?.docs,source:{originalSource:`{
   "name": "Tasks, updates, figures and help",
   "args": {
-    "innerHTML": "<div class=\\"cf-stack cf-stack--loose\\">\\n  <section style=\\"background: var(--cf-color-background-brand-subtle); padding-block: var(--cf-space-800)\\">\\n    <div class=\\"cf-container\\">\\n      <div class=\\"cf-grid cf-grid--side-end\\">\\n        <div class=\\"cf-stack\\">\\n          <p class=\\"cf-eyebrow-label\\">Platform team</p>\\n          <h1 class=\\"cf-heading cf-heading--display-sm\\">Cloud platform</h1>\\n          <p class=\\"cf-lead-paragraph\\">\\n            Request, secure, and manage cloud projects for your team. The\\n            platform support team sets up each project to standard.\\n          </p>\\n          <div class=\\"cf-cluster\\">\\n            <cf-button size=\\"lg\\" icon-start=\\"plus\\">Request a project</cf-button>\\n            <a class=\\"cf-link\\" href=\\"#signin\\">Sign in to see your projects</a>\\n          </div>\\n        </div>\\n        <cf-card heading=\\"Service status\\" heading-level=\\"2\\">\\n          <div class=\\"cf-stack\\">\\n            <cf-status\\n              form=\\"pill\\"\\n              tone=\\"success\\"\\n              label=\\"All services operating\\"\\n            ></cf-status>\\n            <div class=\\"cf-grid cf-grid--cols-2 cf-grid--tight\\">\\n              <cf-stat-block label=\\"Projects\\" value=\\"1,284\\"></cf-stat-block>\\n              <cf-stat-block label=\\"Teams\\" value=\\"19\\"></cf-stat-block>\\n              <cf-stat-block label=\\"Approved in October\\" value=\\"63\\"></cf-stat-block>\\n            </div>\\n          </div>\\n          <a slot=\\"footer\\" class=\\"cf-link\\" href=\\"#status\\">\\n            View the status history\\n          </a>\\n        </cf-card>\\n      </div>\\n    </div>\\n  </section>\\n  <div class=\\"cf-container\\">\\n    <div class=\\"cf-stack cf-stack--loose\\">\\n      <section class=\\"cf-stack\\">\\n        <h2 class=\\"cf-section-heading\\">What do you want to do?</h2>\\n        <div class=\\"cf-grid cf-grid--cols-3\\">\\n          <cf-card\\n            heading=\\"Request a project\\"\\n            heading-level=\\"3\\"\\n            href=\\"#request\\"\\n          >\\n            <p>\\n              Get a cloud project for a new workload. Most requests are approved\\n              within 2 business days.\\n            </p>\\n          </cf-card>\\n          <cf-card heading=\\"Check a budget\\" heading-level=\\"3\\" href=\\"#budgets\\">\\n            <p>\\n              See what each project has spent this month and change the alert\\n              threshold.\\n            </p>\\n          </cf-card>\\n          <cf-card\\n            heading=\\"Review security findings\\"\\n            heading-level=\\"3\\"\\n            href=\\"#findings\\"\\n          >\\n            <p>See open findings for your projects and who owns the fix.</p>\\n          </cf-card>\\n          <cf-card heading=\\"Request access\\" heading-level=\\"3\\" href=\\"#access\\">\\n            <p>Ask a project owner for a role on a project you work on.</p>\\n          </cf-card>\\n          <cf-card\\n            heading=\\"Read the landing zone guide\\"\\n            heading-level=\\"3\\"\\n            href=\\"#guide\\"\\n          >\\n            <p>Learn how projects are named, networked, and secured.</p>\\n          </cf-card>\\n          <cf-card heading=\\"Get support\\" heading-level=\\"3\\" href=\\"#support\\">\\n            <p>Ask the platform support team a question or report a problem.</p>\\n          </cf-card>\\n        </div>\\n      </section>\\n      <div class=\\"cf-grid cf-grid--side-end\\">\\n        <section class=\\"cf-stack\\">\\n          <div class=\\"cf-cluster cf-cluster--between\\">\\n            <h2 class=\\"cf-section-heading\\">Updates</h2>\\n            <a class=\\"cf-link\\" href=\\"#updates\\">All updates</a>\\n          </div>\\n          <ul class=\\"cf-unordered-list cf-unordered-list--plain cf-stack\\">\\n            <li class=\\"cf-stack cf-stack--tight\\">\\n              <p class=\\"cf-caption-text\\">October 28, 2026</p>\\n              <h3 class=\\"cf-heading cf-heading--title-sm\\">\\n                <a class=\\"cf-link\\" href=\\"#news\\">\\n                  Budget alerts now go to project owner groups\\n                </a>\\n              </h3>\\n              <p class=\\"cf-body-text\\">\\n                Alerts for every production project go to the owner group\\n                instead of one person.\\n              </p>\\n            </li>\\n            <li class=\\"cf-stack cf-stack--tight\\">\\n              <p class=\\"cf-caption-text\\">October 14, 2026</p>\\n              <h3 class=\\"cf-heading cf-heading--title-sm\\">\\n                <a class=\\"cf-link\\" href=\\"#news\\">\\n                  The storefront platform moved to production\\n                </a>\\n              </h3>\\n              <p class=\\"cf-body-text\\">\\n                The first workload built entirely on the new landing zone is\\n                live.\\n              </p>\\n            </li>\\n            <li class=\\"cf-stack cf-stack--tight\\">\\n              <p class=\\"cf-caption-text\\">September 30, 2026</p>\\n              <h3 class=\\"cf-heading cf-heading--title-sm\\">\\n                <a class=\\"cf-link\\" href=\\"#news\\">\\n                  New naming standard for projects takes effect\\n                </a>\\n              </h3>\\n              <p class=\\"cf-body-text\\">\\n                Project names use the team code, the workload, and the\\n                environment.\\n              </p>\\n            </li>\\n          </ul>\\n        </section>\\n        <cf-card variant=\\"subtle\\" heading=\\"Get help\\" heading-level=\\"2\\">\\n          <div class=\\"cf-stack\\">\\n            <cf-key-value-list>\\n              <cf-key-value-list-row label=\\"Email\\">support@example.test</cf-key-value-list-row>\\n              <cf-key-value-list-row label=\\"Office hours\\">\\n                Tuesdays and Thursdays, 1 p.m. to 3 p.m. UTC\\n              </cf-key-value-list-row>\\n              <cf-key-value-list-row label=\\"Response time\\">Within 1 business day</cf-key-value-list-row>\\n            </cf-key-value-list>\\n            <div class=\\"cf-cluster\\">\\n              <cf-button variant=\\"secondary\\" icon-start=\\"mail\\">Submit a ticket</cf-button>\\n            </div>\\n          </div>\\n        </cf-card>\\n      </div>\\n    </div>\\n  </div>\\n</div>"
+    "innerHTML": "<div class=\\"cf-stack cf-stack--loose\\">\\n  <section style=\\"background: var(--cf-color-background-brand-subtle); padding-block: var(--cf-space-800)\\">\\n    <div class=\\"cf-container\\">\\n      <div class=\\"cf-grid cf-grid--side-end\\">\\n        <div class=\\"cf-stack\\">\\n          <p class=\\"cf-eyebrow-label\\">Platform team</p>\\n          <h1 class=\\"cf-heading cf-heading--display-sm\\">Cloud platform</h1>\\n          <p class=\\"cf-lead-paragraph\\">\\n            Request, secure, and manage cloud projects for your team. The\\n            platform support team sets up each project to standard.\\n          </p>\\n          <div class=\\"cf-cluster\\">\\n            <cf-button size=\\"lg\\" icon-start=\\"plus\\">Request a project</cf-button>\\n            <a class=\\"cf-link\\" href=\\"#signin\\">Sign in to see your projects</a>\\n          </div>\\n        </div>\\n        <cf-card heading=\\"Service status\\" heading-level=\\"2\\">\\n          <div class=\\"cf-stack\\">\\n            <cf-tag mark=\\"tone\\" tone=\\"success\\" label=\\"All services operating\\"></cf-tag>\\n            <div class=\\"cf-grid cf-grid--cols-2 cf-grid--tight\\">\\n              <cf-stat-block label=\\"Projects\\" value=\\"1,284\\"></cf-stat-block>\\n              <cf-stat-block label=\\"Teams\\" value=\\"19\\"></cf-stat-block>\\n              <cf-stat-block label=\\"Approved in October\\" value=\\"63\\"></cf-stat-block>\\n            </div>\\n          </div>\\n          <a slot=\\"footer\\" class=\\"cf-link\\" href=\\"#status\\">\\n            View the status history\\n          </a>\\n        </cf-card>\\n      </div>\\n    </div>\\n  </section>\\n  <div class=\\"cf-container\\">\\n    <div class=\\"cf-stack cf-stack--loose\\">\\n      <section class=\\"cf-stack\\">\\n        <h2 class=\\"cf-section-heading\\">What do you want to do?</h2>\\n        <div class=\\"cf-grid cf-grid--cols-3\\">\\n          <cf-card\\n            heading=\\"Request a project\\"\\n            heading-level=\\"3\\"\\n            href=\\"#request\\"\\n          >\\n            <p>\\n              Get a cloud project for a new workload. Most requests are approved\\n              within 2 business days.\\n            </p>\\n          </cf-card>\\n          <cf-card heading=\\"Check a budget\\" heading-level=\\"3\\" href=\\"#budgets\\">\\n            <p>\\n              See what each project has spent this month and change the alert\\n              threshold.\\n            </p>\\n          </cf-card>\\n          <cf-card\\n            heading=\\"Review security findings\\"\\n            heading-level=\\"3\\"\\n            href=\\"#findings\\"\\n          >\\n            <p>See open findings for your projects and who owns the fix.</p>\\n          </cf-card>\\n          <cf-card heading=\\"Request access\\" heading-level=\\"3\\" href=\\"#access\\">\\n            <p>Ask a project owner for a role on a project you work on.</p>\\n          </cf-card>\\n          <cf-card\\n            heading=\\"Read the landing zone guide\\"\\n            heading-level=\\"3\\"\\n            href=\\"#guide\\"\\n          >\\n            <p>Learn how projects are named, networked, and secured.</p>\\n          </cf-card>\\n          <cf-card heading=\\"Get support\\" heading-level=\\"3\\" href=\\"#support\\">\\n            <p>Ask the platform support team a question or report a problem.</p>\\n          </cf-card>\\n        </div>\\n      </section>\\n      <div class=\\"cf-grid cf-grid--side-end\\">\\n        <section class=\\"cf-stack\\">\\n          <div class=\\"cf-cluster cf-cluster--between\\">\\n            <h2 class=\\"cf-section-heading\\">Updates</h2>\\n            <a class=\\"cf-link\\" href=\\"#updates\\">All updates</a>\\n          </div>\\n          <ul class=\\"cf-unordered-list cf-unordered-list--plain cf-stack\\">\\n            <li class=\\"cf-stack cf-stack--tight\\">\\n              <p class=\\"cf-caption-text\\">October 28, 2026</p>\\n              <h3 class=\\"cf-heading cf-heading--title-sm\\">\\n                <a class=\\"cf-link\\" href=\\"#news\\">\\n                  Budget alerts now go to project owner groups\\n                </a>\\n              </h3>\\n              <p class=\\"cf-body-text\\">\\n                Alerts for every production project go to the owner group\\n                instead of one person.\\n              </p>\\n            </li>\\n            <li class=\\"cf-stack cf-stack--tight\\">\\n              <p class=\\"cf-caption-text\\">October 14, 2026</p>\\n              <h3 class=\\"cf-heading cf-heading--title-sm\\">\\n                <a class=\\"cf-link\\" href=\\"#news\\">\\n                  The storefront platform moved to production\\n                </a>\\n              </h3>\\n              <p class=\\"cf-body-text\\">\\n                The first workload built entirely on the new landing zone is\\n                live.\\n              </p>\\n            </li>\\n            <li class=\\"cf-stack cf-stack--tight\\">\\n              <p class=\\"cf-caption-text\\">September 30, 2026</p>\\n              <h3 class=\\"cf-heading cf-heading--title-sm\\">\\n                <a class=\\"cf-link\\" href=\\"#news\\">\\n                  New naming standard for projects takes effect\\n                </a>\\n              </h3>\\n              <p class=\\"cf-body-text\\">\\n                Project names use the team code, the workload, and the\\n                environment.\\n              </p>\\n            </li>\\n          </ul>\\n        </section>\\n        <cf-card variant=\\"subtle\\" heading=\\"Get help\\" heading-level=\\"2\\">\\n          <div class=\\"cf-stack\\">\\n            <cf-key-value-list>\\n              <cf-key-value-list-row label=\\"Email\\">support@example.test</cf-key-value-list-row>\\n              <cf-key-value-list-row label=\\"Office hours\\">\\n                Tuesdays and Thursdays, 1 p.m. to 3 p.m. UTC\\n              </cf-key-value-list-row>\\n              <cf-key-value-list-row label=\\"Response time\\">Within 1 business day</cf-key-value-list-row>\\n            </cf-key-value-list>\\n            <div class=\\"cf-cluster\\">\\n              <cf-button variant=\\"secondary\\" icon-start=\\"mail\\">Submit a ticket</cf-button>\\n            </div>\\n          </div>\\n        </cf-card>\\n      </div>\\n    </div>\\n  </div>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -14517,7 +14838,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...d0.parameters?.docs?.source}}},f0.parameters={...f0.parameters,docs:{...f0.parameters?.docs,source:{originalSource:`{
+}`,...tv.parameters?.docs?.source}}},nv.parameters={...nv.parameters,docs:{...nv.parameters?.docs,source:{originalSource:`{
   "name": "A notice above the name, and the tasks",
   "args": {
     "innerHTML": "<div class=\\"cf-stack cf-stack--loose\\">\\n  <div>\\n    <cf-alert-banner\\n      variant=\\"warning\\"\\n      heading=\\"Planned maintenance on November 7\\"\\n      edge-to-edge\\n    >\\n      New projects cannot be requested from 6 a.m. to 8 a.m. UTC.\\n    </cf-alert-banner>\\n    <section style=\\"background: var(--cf-color-background-brand-subtle); padding-block: var(--cf-space-800)\\">\\n      <div class=\\"cf-container\\">\\n        <div class=\\"cf-stack\\">\\n          <p class=\\"cf-eyebrow-label\\">Platform team</p>\\n          <h1 class=\\"cf-heading cf-heading--display-sm\\">Cloud platform</h1>\\n          <p class=\\"cf-lead-paragraph\\">\\n            Request, secure, and manage cloud projects for your team. The\\n            platform support team sets up each project to standard.\\n          </p>\\n          <div class=\\"cf-cluster\\">\\n            <cf-button size=\\"lg\\" icon-start=\\"plus\\">Request a project</cf-button>\\n            <a class=\\"cf-link\\" href=\\"#signin\\">Sign in to see your projects</a>\\n          </div>\\n        </div>\\n      </div>\\n    </section>\\n  </div>\\n  <div class=\\"cf-container\\">\\n    <section class=\\"cf-stack\\">\\n      <h2 class=\\"cf-section-heading\\">What do you want to do?</h2>\\n      <div class=\\"cf-grid cf-grid--cols-3\\">\\n        <cf-card heading=\\"Request a project\\" heading-level=\\"3\\" href=\\"#request\\">\\n          <p>\\n            Get a cloud project for a new workload. Most requests are approved\\n            within 2 business days.\\n          </p>\\n        </cf-card>\\n        <cf-card heading=\\"Check a budget\\" heading-level=\\"3\\" href=\\"#budgets\\">\\n          <p>\\n            See what each project has spent this month and change the alert\\n            threshold.\\n          </p>\\n        </cf-card>\\n        <cf-card\\n          heading=\\"Review security findings\\"\\n          heading-level=\\"3\\"\\n          href=\\"#findings\\"\\n        >\\n          <p>See open findings for your projects and who owns the fix.</p>\\n        </cf-card>\\n        <cf-card heading=\\"Request access\\" heading-level=\\"3\\" href=\\"#access\\">\\n          <p>Ask a project owner for a role on a project you work on.</p>\\n        </cf-card>\\n        <cf-card\\n          heading=\\"Read the landing zone guide\\"\\n          heading-level=\\"3\\"\\n          href=\\"#guide\\"\\n        >\\n          <p>Learn how projects are named, networked, and secured.</p>\\n        </cf-card>\\n        <cf-card heading=\\"Get support\\" heading-level=\\"3\\" href=\\"#support\\">\\n          <p>Ask the platform support team a question or report a problem.</p>\\n        </cf-card>\\n      </div>\\n    </section>\\n  </div>\\n</div>"
@@ -14530,7 +14851,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...f0.parameters?.docs?.source}}}})))()}var h0=e({Sample1:()=>_0,Sample2:()=>ev,Sample3:()=>tv,__namedExportsOrder:()=>nv,default:()=>g0}),g0,_0,ev,tv,nv;function rv(){return(rv=t((()=>{r(),g0={render:o,title:`Examples/Pages/List page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A set of records that the reader filters, sorts and pages through. The top is a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs) with the [`page-title`](?path=/docs/components-text-styles-page-title--docs), which carries the count, and the actions of the page: one primary [`button`](?path=/docs/components-actions-button--docs), then secondary ones. A [`filter-bar`](?path=/docs/components-inputs-filter-bar--docs) holds a search field and the filters, shows what is filtered now with the count, and filters the [`data-table`](?path=/docs/components-data-display-data-table--docs) under it by itself. The [`footer`](?path=/docs/examples-navigation-footer--docs) slot of the table holds a [`pagination`](?path=/docs/components-navigation-pagination--docs). When the filters leave no record, or there are no records yet, an [`empty-state`](?path=/docs/components-feedback-empty-state--docs) takes the place of the table and offers the way on."}},confection:{guidance:``,components:{},events:[]}}},_0={name:`Actions, filters and a table`,args:{innerHTML:`<div class="cf-stack">
+}`,...nv.parameters?.docs?.source}}}})))()}var av=e({Sample1:()=>sv,Sample2:()=>cv,Sample3:()=>lv,__namedExportsOrder:()=>uv,default:()=>ov}),ov,sv,cv,lv,uv;function dv(){return(dv=t((()=>{r(),ov={render:o,title:`Examples/Pages/List page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A set of records that the reader filters, sorts and pages through. The top is a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs) with the [`page-title`](?path=/docs/components-text-styles-page-title--docs), which carries the count, and the actions of the page: one primary [`button`](?path=/docs/components-actions-button--docs), then secondary ones. A [`filter-bar`](?path=/docs/components-inputs-filter-bar--docs) holds a search field and the filters, shows what is filtered now with the count, and filters the [`data-table`](?path=/docs/components-data-display-data-table--docs) under it by itself. The [`footer`](?path=/docs/examples-navigation-footer--docs) slot of the table holds a [`pagination`](?path=/docs/components-navigation-pagination--docs). When the filters leave no record, or there are no records yet, an [`empty-state`](?path=/docs/components-feedback-empty-state--docs) takes the place of the table and offers the way on."}},confection:{guidance:``,components:{},events:[]}}},sv={name:`Actions, filters and a table`,args:{innerHTML:`<div class="cf-stack">
   <header class="cf-cluster cf-cluster--between">
     <div class="cf-stack cf-stack--tight">
       <p class="cf-eyebrow-label">Cloud platform</p>
@@ -14559,7 +14880,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   >
     <cf-pagination slot="footer" total-pages="3" noun="projects"></cf-pagination>
   </cf-data-table>
-</div>`,innerSettings:{projects:{columns:[{key:`project`,label:`Project`,sortable:!0},{key:`team`,label:`Team`,sortable:!0},{key:`environment`,label:`Environment`,sortable:!0},{key:`cost`,label:`Monthly cost`,sortable:!0,numeric:!0}],rows:[{id:`p1`,project:`records-storefront-prod`,team:`Records team`,environment:`Production`,cost:`$48,200`},{id:`p2`,project:`records-storefront-test`,team:`Records team`,environment:`Test`,cost:`$6,120`},{id:`p3`,project:`records-refund-status-dev`,team:`Records team`,environment:`Development`,cost:`$3,260`},{id:`p4`,project:`billing-orders-api-prod`,team:`Billing team`,environment:`Production`,cost:`$27,980`},{id:`p5`,project:`billing-orders-api-dev`,team:`Billing team`,environment:`Development`,cost:`$1,910`},{id:`p6`,project:`shared-log-pipeline-prod`,team:`Platform team`,environment:`Production`,cost:`$14,370`}]},"every-environment":{options:[{value:``,label:`All environments`},{value:`Production`,label:`Production`},{value:`Test`,label:`Test`},{value:`Development`,label:`Development`}],value:``}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ev={name:`The filters match nothing`,args:{innerHTML:`<div class="cf-stack">
+</div>`,innerSettings:{projects:{columns:[{key:`project`,label:`Project`,sortable:!0},{key:`team`,label:`Team`,sortable:!0},{key:`environment`,label:`Environment`,sortable:!0},{key:`cost`,label:`Monthly cost`,sortable:!0,numeric:!0}],rows:[{id:`p1`,project:`records-storefront-prod`,team:`Records team`,environment:`Production`,cost:`$48,200`},{id:`p2`,project:`records-storefront-test`,team:`Records team`,environment:`Test`,cost:`$6,120`},{id:`p3`,project:`records-refund-status-dev`,team:`Records team`,environment:`Development`,cost:`$3,260`},{id:`p4`,project:`billing-orders-api-prod`,team:`Billing team`,environment:`Production`,cost:`$27,980`},{id:`p5`,project:`billing-orders-api-dev`,team:`Billing team`,environment:`Development`,cost:`$1,910`},{id:`p6`,project:`shared-log-pipeline-prod`,team:`Platform team`,environment:`Production`,cost:`$14,370`}]},"every-environment":{options:[{value:``,label:`All environments`},{value:`Production`,label:`Production`},{value:`Test`,label:`Test`},{value:`Development`,label:`Development`}],value:``}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},cv={name:`The filters match nothing`,args:{innerHTML:`<div class="cf-stack">
   <header class="cf-cluster cf-cluster--between">
     <div class="cf-stack cf-stack--tight">
       <p class="cf-eyebrow-label">Cloud platform</p>
@@ -14584,7 +14905,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
   >
     Check the spelling of the project name, or choose All environments.
   </cf-empty-state>
-</div>`,innerSettings:{"test-environment":{options:[{value:``,label:`All environments`},{value:`Production`,label:`Production`},{value:`Test`,label:`Test`},{value:`Development`,label:`Development`}],value:`Test`}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},tv={name:`No records yet`,args:{innerHTML:`<div class="cf-stack">
+</div>`,innerSettings:{"test-environment":{options:[{value:``,label:`All environments`},{value:`Production`,label:`Production`},{value:`Test`,label:`Test`},{value:`Development`,label:`Development`}],value:`Test`}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},lv={name:`No records yet`,args:{innerHTML:`<div class="cf-stack">
   <header class="cf-cluster cf-cluster--between">
     <div class="cf-stack cf-stack--tight">
       <p class="cf-eyebrow-label">Cloud platform</p>
@@ -14600,7 +14921,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
     project.<cf-button slot="actions" icon-start="plus">Request a
     project</cf-button>
   </cf-empty-state>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},nv=[`Sample1`,`Sample2`,`Sample3`],_0.parameters={..._0.parameters,docs:{..._0.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},uv=[`Sample1`,`Sample2`,`Sample3`],sv.parameters={...sv.parameters,docs:{...sv.parameters?.docs,source:{originalSource:`{
   "name": "Actions, filters and a table",
   "args": {
     "innerHTML": "<div class=\\"cf-stack\\">\\n  <header class=\\"cf-cluster cf-cluster--between\\">\\n    <div class=\\"cf-stack cf-stack--tight\\">\\n      <p class=\\"cf-eyebrow-label\\">Cloud platform</p>\\n      <h1 class=\\"cf-page-title\\">All projects (18)</h1>\\n    </div>\\n    <div class=\\"cf-cluster\\">\\n      <cf-button icon-start=\\"plus\\">Request a project</cf-button>\\n      <cf-button variant=\\"secondary\\" icon-start=\\"download\\">Export CSV</cf-button>\\n    </div>\\n  </header>\\n  <cf-filter-bar noun=\\"projects\\" table=\\"#list-page-projects\\">\\n    <cf-text-input slot=\\"search\\" name=\\"q\\" type=\\"search\\" label=\\"Search projects\\"></cf-text-input>\\n    <cf-select\\n      data-inner=\\"every-environment\\"\\n      name=\\"environment\\"\\n      label=\\"Environment\\"\\n    ></cf-select>\\n  </cf-filter-bar>\\n  <cf-data-table\\n    id=\\"list-page-projects\\"\\n    data-inner=\\"projects\\"\\n    caption=\\"Projects\\"\\n    hide-caption\\n    sort-key=\\"project\\"\\n    sort-direction=\\"ascending\\"\\n  >\\n    <cf-pagination slot=\\"footer\\" total-pages=\\"3\\" noun=\\"projects\\"></cf-pagination>\\n  </cf-data-table>\\n</div>",
@@ -14705,7 +15026,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,..._0.parameters?.docs?.source}}},ev.parameters={...ev.parameters,docs:{...ev.parameters?.docs,source:{originalSource:`{
+}`,...sv.parameters?.docs?.source}}},cv.parameters={...cv.parameters,docs:{...cv.parameters?.docs,source:{originalSource:`{
   "name": "The filters match nothing",
   "args": {
     "innerHTML": "<div class=\\"cf-stack\\">\\n  <header class=\\"cf-cluster cf-cluster--between\\">\\n    <div class=\\"cf-stack cf-stack--tight\\">\\n      <p class=\\"cf-eyebrow-label\\">Cloud platform</p>\\n      <h1 class=\\"cf-page-title\\">All projects (18)</h1>\\n    </div>\\n    <div class=\\"cf-cluster\\">\\n      <cf-button icon-start=\\"plus\\">Request a project</cf-button>\\n    </div>\\n  </header>\\n  <cf-filter-bar noun=\\"projects\\" count=\\"0\\" total=\\"18\\">\\n    <cf-text-input slot=\\"search\\" name=\\"q\\" type=\\"search\\" label=\\"Search projects\\"></cf-text-input>\\n    <cf-select\\n      data-inner=\\"test-environment\\"\\n      name=\\"environment\\"\\n      label=\\"Environment\\"\\n    ></cf-select>\\n  </cf-filter-bar>\\n  <cf-empty-state\\n    kind=\\"no-results\\"\\n    bordered\\n    heading=\\"No projects match these filters\\"\\n  >\\n    Check the spelling of the project name, or choose All environments.\\n  </cf-empty-state>\\n</div>",
@@ -14741,7 +15062,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...ev.parameters?.docs?.source}}},tv.parameters={...tv.parameters,docs:{...tv.parameters?.docs,source:{originalSource:`{
+}`,...cv.parameters?.docs?.source}}},lv.parameters={...lv.parameters,docs:{...lv.parameters?.docs,source:{originalSource:`{
   "name": "No records yet",
   "args": {
     "innerHTML": "<div class=\\"cf-stack\\">\\n  <header class=\\"cf-cluster cf-cluster--between\\">\\n    <div class=\\"cf-stack cf-stack--tight\\">\\n      <p class=\\"cf-eyebrow-label\\">Cloud platform</p>\\n      <h1 class=\\"cf-page-title\\">All projects (0)</h1>\\n    </div>\\n    <div class=\\"cf-cluster\\">\\n      <cf-button icon-start=\\"plus\\">Request a project</cf-button>\\n    </div>\\n  </header>\\n  <cf-empty-state bordered icon-name=\\"cloud\\" heading=\\"You have no projects yet\\">\\n    A project holds the cloud resources for one workload in one environment.\\n    Request your first\\n    project.<cf-button slot=\\"actions\\" icon-start=\\"plus\\">Request a\\n    project</cf-button>\\n  </cf-empty-state>\\n</div>"
@@ -14754,7 +15075,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...tv.parameters?.docs?.source}}}})))()}var iv=e({Sample1:()=>ov,Sample2:()=>sv,Sample3:()=>cv,__namedExportsOrder:()=>lv,default:()=>av}),av,ov,sv,cv,lv;function uv(){return(uv=t((()=>{r(),av={render:o,title:`Examples/Pages/Record page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"One record in full. Under the [`breadcrumb`](?path=/docs/components-navigation-breadcrumb--docs), a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs) holds the name of the record as the [`page-title`](?path=/docs/components-text-styles-page-title--docs) with its [`status`](?path=/docs/components-status-status--docs), and the actions on the record: one primary [`button`](?path=/docs/components-actions-button--docs), and a [`dropdown-menu`](?path=/docs/components-navigation-dropdown-menu--docs) for the rest. A [`key-value-list`](?path=/docs/components-content-key-value-list--docs) of the kind inline gives the key facts. The sections of the record are [`tabs`](?path=/docs/components-navigation-tabs--docs), and each section is a [`card`](?path=/docs/components-cards-card--docs) with a [`key-value-list`](?path=/docs/components-content-key-value-list--docs), a [`progress-bar`](?path=/docs/components-feedback-progress-bar--docs), a table or text. The history of the record is a [`timeline`](?path=/docs/components-data-display-timeline--docs), newest first. The result of an action is an [`alert-banner`](?path=/docs/components-feedback-alert-banner--docs) above the name. A record with few sections shows its cards without tabs."}},confection:{guidance:``,components:{},events:[]}}},ov={name:`Tabs, an action and the key facts`,args:{innerHTML:`<div class="cf-stack">
+}`,...lv.parameters?.docs?.source}}}})))()}var fv=e({Sample1:()=>mv,Sample2:()=>hv,Sample3:()=>gv,__namedExportsOrder:()=>_v,default:()=>pv}),pv,mv,hv,gv,_v;function ey(){return(ey=t((()=>{r(),pv={render:o,title:`Examples/Pages/Record page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"One record in full. Under the [`breadcrumb`](?path=/docs/components-navigation-breadcrumb--docs), a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs) holds the name of the record as the [`page-title`](?path=/docs/components-text-styles-page-title--docs) with its state in a [`tag`](?path=/docs/components-data-display-tag--docs), and the actions on the record: one primary [`button`](?path=/docs/components-actions-button--docs), and a [`dropdown-menu`](?path=/docs/components-navigation-dropdown-menu--docs) for the rest. A [`key-value-list`](?path=/docs/components-content-key-value-list--docs) of the kind inline gives the key facts. The sections of the record are [`tabs`](?path=/docs/components-navigation-tabs--docs), and each section is a [`card`](?path=/docs/components-cards-card--docs) with a [`key-value-list`](?path=/docs/components-content-key-value-list--docs), a [`progress-bar`](?path=/docs/components-feedback-progress-bar--docs), a table or text. The history of the record is a [`timeline`](?path=/docs/components-data-display-timeline--docs), newest first. The result of an action is an [`alert-banner`](?path=/docs/components-feedback-alert-banner--docs) above the name. A record with few sections shows its cards without tabs."}},confection:{guidance:``,components:{},events:[]}}},mv={name:`Tabs, an action and the key facts`,args:{innerHTML:`<div class="cf-stack">
   <cf-breadcrumb>
     <cf-breadcrumb-item href="#home">Home</cf-breadcrumb-item>
     <cf-breadcrumb-item href="#projects">Projects</cf-breadcrumb-item>
@@ -14765,7 +15086,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       <p class="cf-eyebrow-label">Records team</p>
       <div class="cf-cluster">
         <h1 class="cf-page-title">records-storefront-prod</h1>
-        <cf-status form="pill" tone="success" label="Healthy"></cf-status>
+        <cf-tag mark="tone" tone="success" label="Healthy"></cf-tag>
       </div>
     </div>
     <cf-button icon-start="edit">Edit budget</cf-button>
@@ -14828,14 +15149,14 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </cf-card>
     </cf-tabs-panel>
   </cf-tabs>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},sv={name:`The history of the record, with the result of an action`,args:{innerHTML:`<div class="cf-stack">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},hv={name:`The history of the record, with the result of an action`,args:{innerHTML:`<div class="cf-stack">
   <cf-alert-banner variant="success" live>The export of project details is ready.</cf-alert-banner>
   <header class="cf-cluster cf-cluster--between">
     <div class="cf-stack cf-stack--tight">
       <p class="cf-eyebrow-label">Records team</p>
       <div class="cf-cluster">
         <h1 class="cf-page-title">records-storefront-test</h1>
-        <cf-status form="pill" tone="warning" label="Warning"></cf-status>
+        <cf-tag mark="tone" tone="warning" label="Warning"></cf-tag>
       </div>
     </div>
   </header>
@@ -14872,13 +15193,13 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </cf-card>
     </cf-tabs-panel>
   </cf-tabs>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},cv={name:`Without tabs`,args:{innerHTML:`<div class="cf-stack">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},gv={name:`Without tabs`,args:{innerHTML:`<div class="cf-stack">
   <header class="cf-cluster cf-cluster--between">
     <div class="cf-stack cf-stack--tight">
       <p class="cf-eyebrow-label">Records team</p>
       <div class="cf-cluster">
         <h1 class="cf-page-title">billing-orders-api-dev</h1>
-        <cf-status form="pill" tone="neutral" label="Archived"></cf-status>
+        <cf-tag mark="tone" tone="neutral" label="Archived"></cf-tag>
       </div>
     </div>
   </header>
@@ -14902,10 +15223,10 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       value-text="$48,200 of $60,000"
     ></cf-progress-bar>
   </cf-card>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},lv=[`Sample1`,`Sample2`,`Sample3`],ov.parameters={...ov.parameters,docs:{...ov.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},_v=[`Sample1`,`Sample2`,`Sample3`],mv.parameters={...mv.parameters,docs:{...mv.parameters?.docs,source:{originalSource:`{
   "name": "Tabs, an action and the key facts",
   "args": {
-    "innerHTML": "<div class=\\"cf-stack\\">\\n  <cf-breadcrumb>\\n    <cf-breadcrumb-item href=\\"#home\\">Home</cf-breadcrumb-item>\\n    <cf-breadcrumb-item href=\\"#projects\\">Projects</cf-breadcrumb-item>\\n    <cf-breadcrumb-item>records-storefront-prod</cf-breadcrumb-item>\\n  </cf-breadcrumb>\\n  <header class=\\"cf-cluster cf-cluster--between\\">\\n    <div class=\\"cf-stack cf-stack--tight\\">\\n      <p class=\\"cf-eyebrow-label\\">Records team</p>\\n      <div class=\\"cf-cluster\\">\\n        <h1 class=\\"cf-page-title\\">records-storefront-prod</h1>\\n        <cf-status form=\\"pill\\" tone=\\"success\\" label=\\"Healthy\\"></cf-status>\\n      </div>\\n    </div>\\n    <cf-button icon-start=\\"edit\\">Edit budget</cf-button>\\n  </header>\\n  <cf-key-value-list variant=\\"inline\\">\\n    <cf-key-value-list-row label=\\"Environment\\">Production</cf-key-value-list-row>\\n    <cf-key-value-list-row label=\\"Created\\">September 30, 2026</cf-key-value-list-row>\\n    <cf-key-value-list-row label=\\"Project number\\">483517844487</cf-key-value-list-row>\\n  </cf-key-value-list>\\n  <cf-tabs label=\\"Project sections\\">\\n    <cf-tabs-panel label=\\"Overview\\">\\n      <div class=\\"cf-stack\\">\\n        <cf-card heading=\\"Project details\\" heading-level=\\"2\\">\\n          <cf-key-value-list variant=\\"bordered\\">\\n            <cf-key-value-list-row label=\\"Project ID\\">records-storefront-prod</cf-key-value-list-row>\\n            <cf-key-value-list-row label=\\"Team\\">Records team</cf-key-value-list-row>\\n            <cf-key-value-list-row label=\\"Region\\">central-1</cf-key-value-list-row>\\n          </cf-key-value-list>\\n        </cf-card>\\n        <cf-card heading=\\"Budget for October 2026\\" heading-level=\\"2\\">\\n          <cf-progress-bar\\n            label=\\"Spend this month\\"\\n            value=\\"48200\\"\\n            max=\\"60000\\"\\n            value-text=\\"$48,200 of $60,000\\"\\n          ></cf-progress-bar>\\n        </cf-card>\\n      </div>\\n    </cf-tabs-panel>\\n    <cf-tabs-panel label=\\"Budget\\">\\n      <cf-card heading=\\"Budget for October 2026\\" heading-level=\\"2\\">\\n        <cf-progress-bar\\n          label=\\"Spend this month\\"\\n          value=\\"48200\\"\\n          max=\\"60000\\"\\n          value-text=\\"$48,200 of $60,000\\"\\n        ></cf-progress-bar>\\n      </cf-card>\\n    </cf-tabs-panel>\\n    <cf-tabs-panel label=\\"Activity\\">\\n      <cf-card heading=\\"Activity history\\" heading-level=\\"2\\">\\n        <cf-timeline>\\n          <cf-timeline-event\\n            heading=\\"Elena Ruiz changed the monthly budget\\"\\n            time=\\"October 28, 2026\\"\\n            datetime=\\"2026-10-28\\"\\n          ></cf-timeline-event>\\n          <cf-timeline-event\\n            heading=\\"Marcus Webb deployed a new revision\\"\\n            time=\\"October 22, 2026\\"\\n            datetime=\\"2026-10-22\\"\\n          ></cf-timeline-event>\\n          <cf-timeline-event\\n            heading=\\"The project was created\\"\\n            time=\\"September 30, 2026\\"\\n            datetime=\\"2026-09-30\\"\\n          ></cf-timeline-event>\\n        </cf-timeline>\\n        <a slot=\\"footer\\" class=\\"cf-link\\" href=\\"#activity\\">View all activity</a>\\n      </cf-card>\\n    </cf-tabs-panel>\\n  </cf-tabs>\\n</div>"
+    "innerHTML": "<div class=\\"cf-stack\\">\\n  <cf-breadcrumb>\\n    <cf-breadcrumb-item href=\\"#home\\">Home</cf-breadcrumb-item>\\n    <cf-breadcrumb-item href=\\"#projects\\">Projects</cf-breadcrumb-item>\\n    <cf-breadcrumb-item>records-storefront-prod</cf-breadcrumb-item>\\n  </cf-breadcrumb>\\n  <header class=\\"cf-cluster cf-cluster--between\\">\\n    <div class=\\"cf-stack cf-stack--tight\\">\\n      <p class=\\"cf-eyebrow-label\\">Records team</p>\\n      <div class=\\"cf-cluster\\">\\n        <h1 class=\\"cf-page-title\\">records-storefront-prod</h1>\\n        <cf-tag mark=\\"tone\\" tone=\\"success\\" label=\\"Healthy\\"></cf-tag>\\n      </div>\\n    </div>\\n    <cf-button icon-start=\\"edit\\">Edit budget</cf-button>\\n  </header>\\n  <cf-key-value-list variant=\\"inline\\">\\n    <cf-key-value-list-row label=\\"Environment\\">Production</cf-key-value-list-row>\\n    <cf-key-value-list-row label=\\"Created\\">September 30, 2026</cf-key-value-list-row>\\n    <cf-key-value-list-row label=\\"Project number\\">483517844487</cf-key-value-list-row>\\n  </cf-key-value-list>\\n  <cf-tabs label=\\"Project sections\\">\\n    <cf-tabs-panel label=\\"Overview\\">\\n      <div class=\\"cf-stack\\">\\n        <cf-card heading=\\"Project details\\" heading-level=\\"2\\">\\n          <cf-key-value-list variant=\\"bordered\\">\\n            <cf-key-value-list-row label=\\"Project ID\\">records-storefront-prod</cf-key-value-list-row>\\n            <cf-key-value-list-row label=\\"Team\\">Records team</cf-key-value-list-row>\\n            <cf-key-value-list-row label=\\"Region\\">central-1</cf-key-value-list-row>\\n          </cf-key-value-list>\\n        </cf-card>\\n        <cf-card heading=\\"Budget for October 2026\\" heading-level=\\"2\\">\\n          <cf-progress-bar\\n            label=\\"Spend this month\\"\\n            value=\\"48200\\"\\n            max=\\"60000\\"\\n            value-text=\\"$48,200 of $60,000\\"\\n          ></cf-progress-bar>\\n        </cf-card>\\n      </div>\\n    </cf-tabs-panel>\\n    <cf-tabs-panel label=\\"Budget\\">\\n      <cf-card heading=\\"Budget for October 2026\\" heading-level=\\"2\\">\\n        <cf-progress-bar\\n          label=\\"Spend this month\\"\\n          value=\\"48200\\"\\n          max=\\"60000\\"\\n          value-text=\\"$48,200 of $60,000\\"\\n        ></cf-progress-bar>\\n      </cf-card>\\n    </cf-tabs-panel>\\n    <cf-tabs-panel label=\\"Activity\\">\\n      <cf-card heading=\\"Activity history\\" heading-level=\\"2\\">\\n        <cf-timeline>\\n          <cf-timeline-event\\n            heading=\\"Elena Ruiz changed the monthly budget\\"\\n            time=\\"October 28, 2026\\"\\n            datetime=\\"2026-10-28\\"\\n          ></cf-timeline-event>\\n          <cf-timeline-event\\n            heading=\\"Marcus Webb deployed a new revision\\"\\n            time=\\"October 22, 2026\\"\\n            datetime=\\"2026-10-22\\"\\n          ></cf-timeline-event>\\n          <cf-timeline-event\\n            heading=\\"The project was created\\"\\n            time=\\"September 30, 2026\\"\\n            datetime=\\"2026-09-30\\"\\n          ></cf-timeline-event>\\n        </cf-timeline>\\n        <a slot=\\"footer\\" class=\\"cf-link\\" href=\\"#activity\\">View all activity</a>\\n      </cf-card>\\n    </cf-tabs-panel>\\n  </cf-tabs>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -14915,10 +15236,10 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...ov.parameters?.docs?.source}}},sv.parameters={...sv.parameters,docs:{...sv.parameters?.docs,source:{originalSource:`{
+}`,...mv.parameters?.docs?.source}}},hv.parameters={...hv.parameters,docs:{...hv.parameters?.docs,source:{originalSource:`{
   "name": "The history of the record, with the result of an action",
   "args": {
-    "innerHTML": "<div class=\\"cf-stack\\">\\n  <cf-alert-banner variant=\\"success\\" live>The export of project details is ready.</cf-alert-banner>\\n  <header class=\\"cf-cluster cf-cluster--between\\">\\n    <div class=\\"cf-stack cf-stack--tight\\">\\n      <p class=\\"cf-eyebrow-label\\">Records team</p>\\n      <div class=\\"cf-cluster\\">\\n        <h1 class=\\"cf-page-title\\">records-storefront-test</h1>\\n        <cf-status form=\\"pill\\" tone=\\"warning\\" label=\\"Warning\\"></cf-status>\\n      </div>\\n    </div>\\n  </header>\\n  <cf-tabs label=\\"Project sections\\" selected=\\"1\\">\\n    <cf-tabs-panel label=\\"Overview\\">\\n      <cf-card heading=\\"Project details\\" heading-level=\\"2\\">\\n        <cf-key-value-list variant=\\"bordered\\">\\n          <cf-key-value-list-row label=\\"Project ID\\">records-storefront-prod</cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Team\\">Records team</cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Region\\">central-1</cf-key-value-list-row>\\n        </cf-key-value-list>\\n      </cf-card>\\n    </cf-tabs-panel>\\n    <cf-tabs-panel label=\\"Activity\\">\\n      <cf-card heading=\\"Activity history\\" heading-level=\\"2\\">\\n        <cf-timeline>\\n          <cf-timeline-event\\n            heading=\\"Elena Ruiz changed the monthly budget\\"\\n            time=\\"October 28, 2026\\"\\n            datetime=\\"2026-10-28\\"\\n          ></cf-timeline-event>\\n          <cf-timeline-event\\n            heading=\\"Marcus Webb deployed a new revision\\"\\n            time=\\"October 22, 2026\\"\\n            datetime=\\"2026-10-22\\"\\n          ></cf-timeline-event>\\n          <cf-timeline-event\\n            heading=\\"The project was created\\"\\n            time=\\"September 30, 2026\\"\\n            datetime=\\"2026-09-30\\"\\n          ></cf-timeline-event>\\n        </cf-timeline>\\n        <a slot=\\"footer\\" class=\\"cf-link\\" href=\\"#activity\\">View all activity</a>\\n      </cf-card>\\n    </cf-tabs-panel>\\n  </cf-tabs>\\n</div>"
+    "innerHTML": "<div class=\\"cf-stack\\">\\n  <cf-alert-banner variant=\\"success\\" live>The export of project details is ready.</cf-alert-banner>\\n  <header class=\\"cf-cluster cf-cluster--between\\">\\n    <div class=\\"cf-stack cf-stack--tight\\">\\n      <p class=\\"cf-eyebrow-label\\">Records team</p>\\n      <div class=\\"cf-cluster\\">\\n        <h1 class=\\"cf-page-title\\">records-storefront-test</h1>\\n        <cf-tag mark=\\"tone\\" tone=\\"warning\\" label=\\"Warning\\"></cf-tag>\\n      </div>\\n    </div>\\n  </header>\\n  <cf-tabs label=\\"Project sections\\" selected=\\"1\\">\\n    <cf-tabs-panel label=\\"Overview\\">\\n      <cf-card heading=\\"Project details\\" heading-level=\\"2\\">\\n        <cf-key-value-list variant=\\"bordered\\">\\n          <cf-key-value-list-row label=\\"Project ID\\">records-storefront-prod</cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Team\\">Records team</cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Region\\">central-1</cf-key-value-list-row>\\n        </cf-key-value-list>\\n      </cf-card>\\n    </cf-tabs-panel>\\n    <cf-tabs-panel label=\\"Activity\\">\\n      <cf-card heading=\\"Activity history\\" heading-level=\\"2\\">\\n        <cf-timeline>\\n          <cf-timeline-event\\n            heading=\\"Elena Ruiz changed the monthly budget\\"\\n            time=\\"October 28, 2026\\"\\n            datetime=\\"2026-10-28\\"\\n          ></cf-timeline-event>\\n          <cf-timeline-event\\n            heading=\\"Marcus Webb deployed a new revision\\"\\n            time=\\"October 22, 2026\\"\\n            datetime=\\"2026-10-22\\"\\n          ></cf-timeline-event>\\n          <cf-timeline-event\\n            heading=\\"The project was created\\"\\n            time=\\"September 30, 2026\\"\\n            datetime=\\"2026-09-30\\"\\n          ></cf-timeline-event>\\n        </cf-timeline>\\n        <a slot=\\"footer\\" class=\\"cf-link\\" href=\\"#activity\\">View all activity</a>\\n      </cf-card>\\n    </cf-tabs-panel>\\n  </cf-tabs>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -14928,10 +15249,10 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...sv.parameters?.docs?.source}}},cv.parameters={...cv.parameters,docs:{...cv.parameters?.docs,source:{originalSource:`{
+}`,...hv.parameters?.docs?.source}}},gv.parameters={...gv.parameters,docs:{...gv.parameters?.docs,source:{originalSource:`{
   "name": "Without tabs",
   "args": {
-    "innerHTML": "<div class=\\"cf-stack\\">\\n  <header class=\\"cf-cluster cf-cluster--between\\">\\n    <div class=\\"cf-stack cf-stack--tight\\">\\n      <p class=\\"cf-eyebrow-label\\">Records team</p>\\n      <div class=\\"cf-cluster\\">\\n        <h1 class=\\"cf-page-title\\">billing-orders-api-dev</h1>\\n        <cf-status form=\\"pill\\" tone=\\"neutral\\" label=\\"Archived\\"></cf-status>\\n      </div>\\n    </div>\\n  </header>\\n  <cf-key-value-list variant=\\"inline\\">\\n    <cf-key-value-list-row label=\\"Environment\\">Production</cf-key-value-list-row>\\n    <cf-key-value-list-row label=\\"Created\\">September 30, 2026</cf-key-value-list-row>\\n    <cf-key-value-list-row label=\\"Project number\\">483517844487</cf-key-value-list-row>\\n  </cf-key-value-list>\\n  <cf-card heading=\\"Project details\\" heading-level=\\"2\\">\\n    <cf-key-value-list variant=\\"bordered\\">\\n      <cf-key-value-list-row label=\\"Project ID\\">records-storefront-prod</cf-key-value-list-row>\\n      <cf-key-value-list-row label=\\"Team\\">Records team</cf-key-value-list-row>\\n      <cf-key-value-list-row label=\\"Region\\">central-1</cf-key-value-list-row>\\n    </cf-key-value-list>\\n  </cf-card>\\n  <cf-card heading=\\"Budget for October 2026\\" heading-level=\\"2\\">\\n    <cf-progress-bar\\n      label=\\"Spend this month\\"\\n      value=\\"48200\\"\\n      max=\\"60000\\"\\n      value-text=\\"$48,200 of $60,000\\"\\n    ></cf-progress-bar>\\n  </cf-card>\\n</div>"
+    "innerHTML": "<div class=\\"cf-stack\\">\\n  <header class=\\"cf-cluster cf-cluster--between\\">\\n    <div class=\\"cf-stack cf-stack--tight\\">\\n      <p class=\\"cf-eyebrow-label\\">Records team</p>\\n      <div class=\\"cf-cluster\\">\\n        <h1 class=\\"cf-page-title\\">billing-orders-api-dev</h1>\\n        <cf-tag mark=\\"tone\\" tone=\\"neutral\\" label=\\"Archived\\"></cf-tag>\\n      </div>\\n    </div>\\n  </header>\\n  <cf-key-value-list variant=\\"inline\\">\\n    <cf-key-value-list-row label=\\"Environment\\">Production</cf-key-value-list-row>\\n    <cf-key-value-list-row label=\\"Created\\">September 30, 2026</cf-key-value-list-row>\\n    <cf-key-value-list-row label=\\"Project number\\">483517844487</cf-key-value-list-row>\\n  </cf-key-value-list>\\n  <cf-card heading=\\"Project details\\" heading-level=\\"2\\">\\n    <cf-key-value-list variant=\\"bordered\\">\\n      <cf-key-value-list-row label=\\"Project ID\\">records-storefront-prod</cf-key-value-list-row>\\n      <cf-key-value-list-row label=\\"Team\\">Records team</cf-key-value-list-row>\\n      <cf-key-value-list-row label=\\"Region\\">central-1</cf-key-value-list-row>\\n    </cf-key-value-list>\\n  </cf-card>\\n  <cf-card heading=\\"Budget for October 2026\\" heading-level=\\"2\\">\\n    <cf-progress-bar\\n      label=\\"Spend this month\\"\\n      value=\\"48200\\"\\n      max=\\"60000\\"\\n      value-text=\\"$48,200 of $60,000\\"\\n    ></cf-progress-bar>\\n  </cf-card>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -14941,7 +15262,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...cv.parameters?.docs?.source}}}})))()}var dv=e({Sample1:()=>pv,Sample2:()=>mv,Sample3:()=>hv,__namedExportsOrder:()=>gv,default:()=>fv}),fv,pv,mv,hv,gv;function _v(){return(_v=t((()=>{r(),fv={render:o,title:`Examples/Pages/Search results page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'The content that matches a search, as a list of titled links, with a filter by type. Under the [`page-title`](?path=/docs/components-text-styles-page-title--docs), a form with `role="search"` holds the search field with the text of the search in it and a [`button`](?path=/docs/components-actions-button--docs). A [`grid`](?path=/docs/components-layout-primitives-grid--docs) with a narrow side column holds the filter, a [`radio-group`](?path=/docs/components-inputs-radio-group--docs) with the count of each type, and the results. A line with `role="status"` says how many results there are. Each result is a [`tag`](?path=/docs/components-status-tag--docs) with its type, its title as a [`link`](?path=/docs/components-actions-link--docs), its path as [`caption-text`](?path=/docs/components-text-styles-caption-text--docs) and one sentence of the content, and the page puts the words of the search in `mark` tags. A [`pagination`](?path=/docs/components-navigation-pagination--docs) follows the list. A search that finds nothing shows an [`empty-state`](?path=/docs/components-feedback-empty-state--docs) that says what to try.'}},confection:{guidance:``,components:{},events:[]}}},pv={name:`Results with a filter by type, and pages`,args:{innerHTML:`<div class="cf-stack cf-stack--loose">
+}`,...gv.parameters?.docs?.source}}}})))()}var ty=e({Sample1:()=>ry,Sample2:()=>iy,Sample3:()=>ay,__namedExportsOrder:()=>oy,default:()=>ny}),ny,ry,iy,ay,oy;function sy(){return(sy=t((()=>{r(),ny={render:o,title:`Examples/Pages/Search results page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'The content that matches a search, as a list of titled links, with a filter by type. Under the [`page-title`](?path=/docs/components-text-styles-page-title--docs), a form with `role="search"` holds the search field with the text of the search in it and a [`button`](?path=/docs/components-actions-button--docs). A [`grid`](?path=/docs/components-layout-primitives-grid--docs) with a narrow side column holds the filter, a [`radio-group`](?path=/docs/components-inputs-radio-group--docs) with the count of each type, and the results. A line with `role="status"` says how many results there are. Each result is a [`tag`](?path=/docs/components-data-display-tag--docs) with its type, its title as a [`link`](?path=/docs/components-actions-link--docs), its path as [`caption-text`](?path=/docs/components-text-styles-caption-text--docs) and one sentence of the content, and the page puts the words of the search in `mark` tags. A [`pagination`](?path=/docs/components-navigation-pagination--docs) follows the list. A search that finds nothing shows an [`empty-state`](?path=/docs/components-feedback-empty-state--docs) that says what to try.'}},confection:{guidance:``,components:{},events:[]}}},ry={name:`Results with a filter by type, and pages`,args:{innerHTML:`<div class="cf-stack cf-stack--loose">
   <header class="cf-stack">
     <h1 class="cf-page-title">Search results</h1>
     <form role="search" class="cf-cluster cf-cluster--bottom">
@@ -15028,7 +15349,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ></cf-pagination>
     </div>
   </div>
-</div>`,innerSettings:{"all-types":{options:[{value:`all`,label:`All types (12)`},{value:`Guide`,label:`Guides (5)`},{value:`Standard`,label:`Standards (4)`},{value:`News`,label:`News (3)`}],value:`all`}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},mv={name:`Filtered to one type`,args:{innerHTML:`<div class="cf-stack cf-stack--loose">
+</div>`,innerSettings:{"all-types":{options:[{value:`all`,label:`All types (12)`},{value:`Guide`,label:`Guides (5)`},{value:`Standard`,label:`Standards (4)`},{value:`News`,label:`News (3)`}],value:`all`}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},iy={name:`Filtered to one type`,args:{innerHTML:`<div class="cf-stack cf-stack--loose">
   <header class="cf-stack">
     <h1 class="cf-page-title">Search results</h1>
     <form role="search" class="cf-cluster cf-cluster--bottom">
@@ -15081,7 +15402,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </ul>
     </div>
   </div>
-</div>`,innerSettings:{guides:{options:[{value:`all`,label:`All types (12)`},{value:`Guide`,label:`Guides (5)`},{value:`Standard`,label:`Standards (4)`},{value:`News`,label:`News (3)`}],value:`Guide`}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},hv={name:`A search that finds nothing`,args:{innerHTML:`<div class="cf-stack cf-stack--loose">
+</div>`,innerSettings:{guides:{options:[{value:`all`,label:`All types (12)`},{value:`Guide`,label:`Guides (5)`},{value:`Standard`,label:`Standards (4)`},{value:`News`,label:`News (3)`}],value:`Guide`}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ay={name:`A search that finds nothing`,args:{innerHTML:`<div class="cf-stack cf-stack--loose">
   <header class="cf-stack">
     <h1 class="cf-page-title">Search results</h1>
     <form role="search" class="cf-cluster cf-cluster--bottom">
@@ -15103,7 +15424,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
     Check the spelling of each word, or use fewer words. You can also
     <a class="cf-link" href="#guides">browse all guides</a>.
   </cf-empty-state>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},gv=[`Sample1`,`Sample2`,`Sample3`],pv.parameters={...pv.parameters,docs:{...pv.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},oy=[`Sample1`,`Sample2`,`Sample3`],ry.parameters={...ry.parameters,docs:{...ry.parameters?.docs,source:{originalSource:`{
   "name": "Results with a filter by type, and pages",
   "args": {
     "innerHTML": "<div class=\\"cf-stack cf-stack--loose\\">\\n  <header class=\\"cf-stack\\">\\n    <h1 class=\\"cf-page-title\\">Search results</h1>\\n    <form role=\\"search\\" class=\\"cf-cluster cf-cluster--bottom\\">\\n      <cf-text-input\\n        name=\\"q\\"\\n        type=\\"search\\"\\n        label=\\"Search guides, services, and news\\"\\n        value=\\"firewall\\"\\n      ></cf-text-input>\\n      <cf-button type=\\"submit\\" icon-start=\\"search\\">Search</cf-button>\\n    </form>\\n  </header>\\n  <div class=\\"cf-grid cf-grid--side-start cf-grid--side-narrow\\">\\n    <cf-radio-group data-inner=\\"all-types\\" name=\\"type\\" label=\\"Filter by type\\"></cf-radio-group>\\n    <div class=\\"cf-stack\\">\\n      <p class=\\"cf-label-text\\" role=\\"status\\">12 results for \\"firewall\\"</p>\\n      <ul class=\\"cf-unordered-list cf-unordered-list--plain cf-stack cf-stack--loose\\">\\n        <li class=\\"cf-stack cf-stack--tight\\">\\n          <div>\\n            <cf-tag label=\\"Standard\\"></cf-tag>\\n          </div>\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">\\n            <a class=\\"cf-link\\" href=\\"#result\\">\\n              <mark>Firewall</mark> rule standard\\n            </a>\\n          </h2>\\n          <p class=\\"cf-caption-text\\">Guides / Security / Network</p>\\n          <p class=\\"cf-body-text\\">\\n            Every <mark>firewall</mark> rule has a named owner, a ticket number,\\n            and a review date.\\n          </p>\\n        </li>\\n        <li class=\\"cf-stack cf-stack--tight\\">\\n          <div>\\n            <cf-tag label=\\"Guide\\"></cf-tag>\\n          </div>\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">\\n            <a class=\\"cf-link\\" href=\\"#result\\">\\n              Request a <mark>firewall</mark> rule change\\n            </a>\\n          </h2>\\n          <p class=\\"cf-caption-text\\">Guides / Network / Requests</p>\\n          <p class=\\"cf-body-text\\">\\n            Submit a request with the source, the destination, the port, and the\\n            reason.\\n          </p>\\n        </li>\\n        <li class=\\"cf-stack cf-stack--tight\\">\\n          <div>\\n            <cf-tag label=\\"Guide\\"></cf-tag>\\n          </div>\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">\\n            <a class=\\"cf-link\\" href=\\"#result\\">\\n              Troubleshoot a blocked connection\\n            </a>\\n          </h2>\\n          <p class=\\"cf-caption-text\\">Guides / Network / Troubleshooting</p>\\n          <p class=\\"cf-body-text\\">\\n            Use the connectivity test to find the <mark>firewall</mark> rule\\n            that blocks a connection.\\n          </p>\\n        </li>\\n        <li class=\\"cf-stack cf-stack--tight\\">\\n          <div>\\n            <cf-tag label=\\"News\\"></cf-tag>\\n          </div>\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">\\n            <a class=\\"cf-link\\" href=\\"#result\\">\\n              Default <mark>firewall</mark> logging turns on for all projects\\n            </a>\\n          </h2>\\n          <p class=\\"cf-caption-text\\">News / October 7, 2026</p>\\n          <p class=\\"cf-body-text\\">\\n            The platform logs every allowed connection. Logs are kept for 400\\n            days.\\n          </p>\\n        </li>\\n      </ul>\\n      <cf-pagination\\n        label=\\"Search results pages\\"\\n        noun=\\"results\\"\\n        total-items=\\"12\\"\\n        page-size=\\"5\\"\\n      ></cf-pagination>\\n    </div>\\n  </div>\\n</div>",
@@ -15139,7 +15460,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...pv.parameters?.docs?.source}}},mv.parameters={...mv.parameters,docs:{...mv.parameters?.docs,source:{originalSource:`{
+}`,...ry.parameters?.docs?.source}}},iy.parameters={...iy.parameters,docs:{...iy.parameters?.docs,source:{originalSource:`{
   "name": "Filtered to one type",
   "args": {
     "innerHTML": "<div class=\\"cf-stack cf-stack--loose\\">\\n  <header class=\\"cf-stack\\">\\n    <h1 class=\\"cf-page-title\\">Search results</h1>\\n    <form role=\\"search\\" class=\\"cf-cluster cf-cluster--bottom\\">\\n      <cf-text-input\\n        name=\\"q\\"\\n        type=\\"search\\"\\n        label=\\"Search guides, services, and news\\"\\n        value=\\"firewall\\"\\n      ></cf-text-input>\\n      <cf-button type=\\"submit\\" icon-start=\\"search\\">Search</cf-button>\\n    </form>\\n  </header>\\n  <div class=\\"cf-grid cf-grid--side-start cf-grid--side-narrow\\">\\n    <cf-radio-group data-inner=\\"guides\\" name=\\"type\\" label=\\"Filter by type\\"></cf-radio-group>\\n    <div class=\\"cf-stack\\">\\n      <p class=\\"cf-label-text\\" role=\\"status\\">\\n        2 results for \\"firewall\\" in Guides\\n      </p>\\n      <ul class=\\"cf-unordered-list cf-unordered-list--plain cf-stack cf-stack--loose\\">\\n        <li class=\\"cf-stack cf-stack--tight\\">\\n          <div>\\n            <cf-tag label=\\"Guide\\"></cf-tag>\\n          </div>\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">\\n            <a class=\\"cf-link\\" href=\\"#result\\">\\n              Request a <mark>firewall</mark> rule change\\n            </a>\\n          </h2>\\n          <p class=\\"cf-caption-text\\">Guides / Network / Requests</p>\\n          <p class=\\"cf-body-text\\">\\n            Submit a request with the source, the destination, the port, and the\\n            reason.\\n          </p>\\n        </li>\\n        <li class=\\"cf-stack cf-stack--tight\\">\\n          <div>\\n            <cf-tag label=\\"Guide\\"></cf-tag>\\n          </div>\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">\\n            <a class=\\"cf-link\\" href=\\"#result\\">\\n              Troubleshoot a blocked connection\\n            </a>\\n          </h2>\\n          <p class=\\"cf-caption-text\\">Guides / Network / Troubleshooting</p>\\n          <p class=\\"cf-body-text\\">\\n            Use the connectivity test to find the <mark>firewall</mark> rule\\n            that blocks a connection.\\n          </p>\\n        </li>\\n      </ul>\\n    </div>\\n  </div>\\n</div>",
@@ -15175,7 +15496,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...mv.parameters?.docs?.source}}},hv.parameters={...hv.parameters,docs:{...hv.parameters?.docs,source:{originalSource:`{
+}`,...iy.parameters?.docs?.source}}},ay.parameters={...ay.parameters,docs:{...ay.parameters?.docs,source:{originalSource:`{
   "name": "A search that finds nothing",
   "args": {
     "innerHTML": "<div class=\\"cf-stack cf-stack--loose\\">\\n  <header class=\\"cf-stack\\">\\n    <h1 class=\\"cf-page-title\\">Search results</h1>\\n    <form role=\\"search\\" class=\\"cf-cluster cf-cluster--bottom\\">\\n      <cf-text-input\\n        name=\\"q\\"\\n        type=\\"search\\"\\n        label=\\"Search guides, services, and news\\"\\n        value=\\"payroll\\"\\n      ></cf-text-input>\\n      <cf-button type=\\"submit\\" icon-start=\\"search\\">Search</cf-button>\\n    </form>\\n  </header>\\n  <cf-empty-state\\n    kind=\\"no-results\\"\\n    bordered\\n    heading=\\"We found nothing for &quot;payroll&quot;\\"\\n    query=\\"payroll\\"\\n  >\\n    Check the spelling of each word, or use fewer words. You can also\\n    <a class=\\"cf-link\\" href=\\"#guides\\">browse all guides</a>.\\n  </cf-empty-state>\\n</div>"
@@ -15188,7 +15509,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...hv.parameters?.docs?.source}}}})))()}var ey=e({Sample1:()=>ny,Sample2:()=>ry,__namedExportsOrder:()=>iy,default:()=>ty}),ty,ny,ry,iy;function ay(){return(ay=t((()=>{r(),ty={render:o,title:`Examples/Pages/Section landing page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The first page of one section of a service: it says what the section is for and links to each of its pages. Under the [`breadcrumb`](?path=/docs/components-navigation-breadcrumb--docs) stand the [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs), the name of the section as the `h1` and a [`lead-paragraph`](?path=/docs/components-text-styles-lead-paragraph--docs). The pages are a [`grid`](?path=/docs/components-layout-primitives-grid--docs) of [`card`](?path=/docs/components-cards-card--docs)s that are each one link, with the number of pages behind it as the `meta`. A section of seven pages or more puts the cards in groups, each under a [`section-heading`](?path=/docs/components-text-styles-section-heading--docs). One sentence under a [`divider`](?path=/docs/components-content-divider--docs) points to help. Name a card after its page, and say in one sentence what the reader finds there."}},confection:{guidance:``,components:{},events:[]}}},ny={name:`Four pages`,args:{innerHTML:`<div class="cf-container cf-container--flush">
+}`,...ay.parameters?.docs?.source}}}})))()}var cy=e({Sample1:()=>uy,Sample2:()=>dy,__namedExportsOrder:()=>fy,default:()=>ly}),ly,uy,dy,fy;function py(){return(py=t((()=>{r(),ly={render:o,title:`Examples/Pages/Section landing page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The first page of one section of a service: it says what the section is for and links to each of its pages. Under the [`breadcrumb`](?path=/docs/components-navigation-breadcrumb--docs) stand the [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs), the name of the section as the `h1` and a [`lead-paragraph`](?path=/docs/components-text-styles-lead-paragraph--docs). The pages are a [`grid`](?path=/docs/components-layout-primitives-grid--docs) of [`card`](?path=/docs/components-cards-card--docs)s that are each one link, with the number of pages behind it as the `meta`. A section of seven pages or more puts the cards in groups, each under a [`section-heading`](?path=/docs/components-text-styles-section-heading--docs). One sentence under a [`divider`](?path=/docs/components-content-divider--docs) points to help. Name a card after its page, and say in one sentence what the reader finds there."}},confection:{guidance:``,components:{},events:[]}}},uy={name:`Four pages`,args:{innerHTML:`<div class="cf-container cf-container--flush">
   <div class="cf-stack cf-stack--loose">
     <cf-breadcrumb>
       <cf-breadcrumb-item href="#home">Home</cf-breadcrumb-item>
@@ -15243,7 +15564,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       zone guide</a>.
     </p>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ry={name:`Pages in groups`,args:{innerHTML:`<div class="cf-container cf-container--flush">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},dy={name:`Pages in groups`,args:{innerHTML:`<div class="cf-container cf-container--flush">
   <div class="cf-stack cf-stack--loose">
     <cf-breadcrumb>
       <cf-breadcrumb-item href="#home">Home</cf-breadcrumb-item>
@@ -15308,7 +15629,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </div>
     </section>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},iy=[`Sample1`,`Sample2`],ny.parameters={...ny.parameters,docs:{...ny.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},fy=[`Sample1`,`Sample2`],uy.parameters={...uy.parameters,docs:{...uy.parameters?.docs,source:{originalSource:`{
   "name": "Four pages",
   "args": {
     "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-stack cf-stack--loose\\">\\n    <cf-breadcrumb>\\n      <cf-breadcrumb-item href=\\"#home\\">Home</cf-breadcrumb-item>\\n      <cf-breadcrumb-item href=\\"#guides\\">Guides</cf-breadcrumb-item>\\n      <cf-breadcrumb-item>Security and compliance</cf-breadcrumb-item>\\n    </cf-breadcrumb>\\n    <header class=\\"cf-stack cf-stack--tight\\">\\n      <p class=\\"cf-eyebrow-label\\">Guides</p>\\n      <h1 class=\\"cf-page-title\\">Security and compliance</h1>\\n      <p class=\\"cf-lead-paragraph\\">\\n        Every project follows the same security rules. These pages explain the\\n        rules and what to do when a check fails.\\n      </p>\\n    </header>\\n    <div class=\\"cf-grid cf-grid--cols-3\\">\\n      <cf-card\\n        heading=\\"Security findings\\"\\n        heading-level=\\"2\\"\\n        href=\\"#page\\"\\n        meta=\\"5 pages\\"\\n      >\\n        <p>See open findings, how severity is rated, and who owns each fix.</p>\\n      </cf-card>\\n      <cf-card\\n        heading=\\"Logging and monitoring\\"\\n        heading-level=\\"2\\"\\n        href=\\"#page\\"\\n        meta=\\"4 pages\\"\\n      >\\n        <p>See what is logged, where logs go, and how long they are kept.</p>\\n      </cf-card>\\n      <cf-card\\n        heading=\\"Compliance reporting\\"\\n        heading-level=\\"2\\"\\n        href=\\"#page\\"\\n        meta=\\"3 pages\\"\\n      >\\n        <p>Find the monthly compliance reports.</p>\\n      </cf-card>\\n      <cf-card\\n        heading=\\"Landing zone baseline\\"\\n        heading-level=\\"2\\"\\n        href=\\"#page\\"\\n        meta=\\"8 pages\\"\\n      >\\n        <p>Read the 24 controls every project must meet.</p>\\n      </cf-card>\\n    </div>\\n    <hr class=\\"cf-divider\\">\\n    <p class=\\"cf-body-text\\">\\n      Not sure where to start? Read the <a class=\\"cf-link\\" href=\\"#guide\\">landing\\n      zone guide</a>.\\n    </p>\\n  </div>\\n</div>"
@@ -15321,7 +15642,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...ny.parameters?.docs?.source}}},ry.parameters={...ry.parameters,docs:{...ry.parameters?.docs,source:{originalSource:`{
+}`,...uy.parameters?.docs?.source}}},dy.parameters={...dy.parameters,docs:{...dy.parameters?.docs,source:{originalSource:`{
   "name": "Pages in groups",
   "args": {
     "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-stack cf-stack--loose\\">\\n    <cf-breadcrumb>\\n      <cf-breadcrumb-item href=\\"#home\\">Home</cf-breadcrumb-item>\\n      <cf-breadcrumb-item href=\\"#guides\\">Guides</cf-breadcrumb-item>\\n      <cf-breadcrumb-item>Operate and build</cf-breadcrumb-item>\\n    </cf-breadcrumb>\\n    <header class=\\"cf-stack cf-stack--tight\\">\\n      <p class=\\"cf-eyebrow-label\\">Guides</p>\\n      <h1 class=\\"cf-page-title\\">Operate and build</h1>\\n      <p class=\\"cf-lead-paragraph\\">Pick a group to see its pages.</p>\\n    </header>\\n    <section class=\\"cf-stack\\">\\n      <h2 class=\\"cf-section-heading\\">Operate</h2>\\n      <div class=\\"cf-grid cf-grid--cols-3\\">\\n        <cf-card\\n          heading=\\"Security findings\\"\\n          heading-level=\\"3\\"\\n          href=\\"#page\\"\\n          meta=\\"5 pages\\"\\n        >\\n          <p>\\n            See open findings, how severity is rated, and who owns each fix.\\n          </p>\\n        </cf-card>\\n        <cf-card\\n          heading=\\"Logging and monitoring\\"\\n          heading-level=\\"3\\"\\n          href=\\"#page\\"\\n          meta=\\"4 pages\\"\\n        >\\n          <p>See what is logged, where logs go, and how long they are kept.</p>\\n        </cf-card>\\n        <cf-card\\n          heading=\\"Compliance reporting\\"\\n          heading-level=\\"3\\"\\n          href=\\"#page\\"\\n          meta=\\"3 pages\\"\\n        >\\n          <p>Find the monthly compliance reports.</p>\\n        </cf-card>\\n      </div>\\n    </section>\\n    <section class=\\"cf-stack\\">\\n      <h2 class=\\"cf-section-heading\\">Build</h2>\\n      <div class=\\"cf-grid cf-grid--cols-3\\">\\n        <cf-card\\n          heading=\\"Landing zone baseline\\"\\n          heading-level=\\"3\\"\\n          href=\\"#page\\"\\n          meta=\\"8 pages\\"\\n        >\\n          <p>Read the 24 controls every project must meet.</p>\\n        </cf-card>\\n        <cf-card\\n          heading=\\"Networks\\"\\n          heading-level=\\"3\\"\\n          href=\\"#page\\"\\n          meta=\\"6 pages\\"\\n        >\\n          <p>Connect a project to the shared networks.</p>\\n        </cf-card>\\n      </div>\\n    </section>\\n  </div>\\n</div>"
@@ -15334,7 +15655,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...ry.parameters?.docs?.source}}}})))()}var oy=e({Sample1:()=>cy,Sample2:()=>ly,Sample3:()=>uy,__namedExportsOrder:()=>dy,default:()=>sy}),sy,cy,ly,uy,dy;function fy(){return(fy=t((()=>{r(),sy={render:o,title:`Examples/Pages/Sign-in page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The page that sends a person to the sign-in service of the organization. It is a narrow [`container`](?path=/docs/components-layout-primitives-container--docs) with one elevated [`card`](?path=/docs/components-cards-card--docs): the heading, who can sign in, one [`button`](?path=/docs/components-actions-button--docs) across the card, and a [`link-list`](?path=/docs/components-content-link-list--docs) of help under a [`divider`](?path=/docs/components-content-divider--docs). A [`callout`](?path=/docs/components-callouts-callout--docs) above the heading says why the person is here, such as a session that ended. While the browser goes to the sign-in service the button is `loading`. A product with a password of its own puts a [`form`](?path=/docs/components-inputs-form--docs) with its fields in place of the button."}},confection:{guidance:``,components:{},events:[]}}},cy={name:`Sign in with help links`,args:{innerHTML:`<div class="cf-container cf-container--narrow">
+}`,...dy.parameters?.docs?.source}}}})))()}var my=e({Sample1:()=>gy,Sample2:()=>_y,Sample3:()=>e2,__namedExportsOrder:()=>t2,default:()=>hy}),hy,gy,_y,e2,t2;function n2(){return(n2=t((()=>{r(),hy={render:o,title:`Examples/Pages/Sign-in page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The page that sends a person to the sign-in service of the organization. It is a narrow [`container`](?path=/docs/components-layout-primitives-container--docs) with one elevated [`card`](?path=/docs/components-cards-card--docs): the heading, who can sign in, one [`button`](?path=/docs/components-actions-button--docs) across the card, and a [`link-list`](?path=/docs/components-content-link-list--docs) of help under a [`divider`](?path=/docs/components-content-divider--docs). A [`callout`](?path=/docs/components-callouts-callout--docs) above the heading says why the person is here, such as a session that ended. While the browser goes to the sign-in service the button is `loading`. A product with a password of its own puts a [`form`](?path=/docs/components-inputs-form--docs) with its fields in place of the button."}},confection:{guidance:``,components:{},events:[]}}},gy={name:`Sign in with help links`,args:{innerHTML:`<div class="cf-container cf-container--narrow">
   <cf-card variant="elevated">
     <div class="cf-stack">
       <h1 class="cf-heading cf-heading--title-lg">
@@ -15352,7 +15673,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </cf-link-list>
     </div>
   </cf-card>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ly={name:`After a session ended`,args:{innerHTML:`<div class="cf-container cf-container--narrow">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},_y={name:`After a session ended`,args:{innerHTML:`<div class="cf-container cf-container--narrow">
   <cf-card variant="elevated">
     <div class="cf-stack">
       <cf-callout heading="Your session ended">
@@ -15371,7 +15692,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </cf-link-list>
     </div>
   </cf-card>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},uy={name:`On the way to the sign-in service`,args:{innerHTML:`<div class="cf-container cf-container--narrow">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},e2={name:`On the way to the sign-in service`,args:{innerHTML:`<div class="cf-container cf-container--narrow">
   <cf-card variant="elevated">
     <div class="cf-stack">
       <h1 class="cf-heading cf-heading--title-lg">
@@ -15386,7 +15707,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </cf-link-list>
     </div>
   </cf-card>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},dy=[`Sample1`,`Sample2`,`Sample3`],cy.parameters={...cy.parameters,docs:{...cy.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},t2=[`Sample1`,`Sample2`,`Sample3`],gy.parameters={...gy.parameters,docs:{...gy.parameters?.docs,source:{originalSource:`{
   "name": "Sign in with help links",
   "args": {
     "innerHTML": "<div class=\\"cf-container cf-container--narrow\\">\\n  <cf-card variant=\\"elevated\\">\\n    <div class=\\"cf-stack\\">\\n      <h1 class=\\"cf-heading cf-heading--title-lg\\">\\n        Sign in to the cloud platform\\n      </h1>\\n      <p class=\\"cf-body-text\\">\\n        Use your work email address to request and manage cloud projects for\\n        your team.\\n      </p>\\n      <cf-button full-width icon-end=\\"arrow-right\\">Sign in with your work account</cf-button>\\n      <hr class=\\"cf-divider\\">\\n      <cf-link-list compact>\\n        <cf-link-list-item href=\\"#help\\">Trouble signing in</cf-link-list-item>\\n        <cf-link-list-item href=\\"#contact\\">Contact the support team</cf-link-list-item>\\n      </cf-link-list>\\n    </div>\\n  </cf-card>\\n</div>"
@@ -15399,7 +15720,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...cy.parameters?.docs?.source}}},ly.parameters={...ly.parameters,docs:{...ly.parameters?.docs,source:{originalSource:`{
+}`,...gy.parameters?.docs?.source}}},_y.parameters={..._y.parameters,docs:{..._y.parameters?.docs,source:{originalSource:`{
   "name": "After a session ended",
   "args": {
     "innerHTML": "<div class=\\"cf-container cf-container--narrow\\">\\n  <cf-card variant=\\"elevated\\">\\n    <div class=\\"cf-stack\\">\\n      <cf-callout heading=\\"Your session ended\\">\\n        <p>Your session ended because you were inactive for 20 minutes.</p>\\n      </cf-callout>\\n      <h1 class=\\"cf-heading cf-heading--title-lg\\">You are signed out</h1>\\n      <p class=\\"cf-body-text\\">\\n        Sign in again to continue where you stopped. On a shared computer, close\\n        the browser window to end your session.\\n      </p>\\n      <cf-button full-width>Sign in again</cf-button>\\n      <hr class=\\"cf-divider\\">\\n      <cf-link-list compact>\\n        <cf-link-list-item href=\\"#help\\">Trouble signing in</cf-link-list-item>\\n        <cf-link-list-item href=\\"#contact\\">Contact the support team</cf-link-list-item>\\n      </cf-link-list>\\n    </div>\\n  </cf-card>\\n</div>"
@@ -15412,7 +15733,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...ly.parameters?.docs?.source}}},uy.parameters={...uy.parameters,docs:{...uy.parameters?.docs,source:{originalSource:`{
+}`,..._y.parameters?.docs?.source}}},e2.parameters={...e2.parameters,docs:{...e2.parameters?.docs,source:{originalSource:`{
   "name": "On the way to the sign-in service",
   "args": {
     "innerHTML": "<div class=\\"cf-container cf-container--narrow\\">\\n  <cf-card variant=\\"elevated\\">\\n    <div class=\\"cf-stack\\">\\n      <h1 class=\\"cf-heading cf-heading--title-lg\\">\\n        Sign in to the cloud platform\\n      </h1>\\n      <p class=\\"cf-body-text\\">Use your work email address.</p>\\n      <cf-button full-width loading>Taking you to the work sign-in service</cf-button>\\n      <hr class=\\"cf-divider\\">\\n      <cf-link-list compact>\\n        <cf-link-list-item href=\\"#help\\">Trouble signing in</cf-link-list-item>\\n        <cf-link-list-item href=\\"#contact\\">Contact the support team</cf-link-list-item>\\n      </cf-link-list>\\n    </div>\\n  </cf-card>\\n</div>"
@@ -15425,7 +15746,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...uy.parameters?.docs?.source}}}})))()}var py=e({Sample1:()=>hy,Sample2:()=>gy,__namedExportsOrder:()=>_y,default:()=>my}),my,hy,gy,_y;function e2(){return(e2=t((()=>{r(),my={render:o,title:`Examples/Pages/Status page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A page that says whether each service works now, what is wrong, and how the last 90 days went. The answer comes first, as a strong [`callout`](?path=/docs/components-callouts-callout--docs) in the color of the state. Under it, a [`grid`](?path=/docs/components-layout-primitives-grid--docs) holds the open incidents and the planned work as [`card`](?path=/docs/components-cards-card--docs)s, each with a [`status`](?path=/docs/components-status-status--docs) pill. The services are a [`key-value-list`](?path=/docs/components-content-key-value-list--docs) with a [`status`](?path=/docs/components-status-status--docs) pill on each row. The history is a [`status-strip`](?path=/docs/components-data-visualization-status-strip--docs) of the days and a [`table`](?path=/docs/components-data-display-table--docs) of the numbers. Use the same words for a state everywhere on the page."}},confection:{guidance:``,components:{},events:[]}}},hy={name:`Everything works, and work is planned`,args:{innerHTML:`<div class="cf-container cf-container--flush">
+}`,...e2.parameters?.docs?.source}}}})))()}var r2=e({Sample1:()=>a2,Sample2:()=>o2,__namedExportsOrder:()=>s2,default:()=>i2}),i2,a2,o2,s2;function c2(){return(c2=t((()=>{r(),i2={render:o,title:`Examples/Pages/Status page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A page that says whether each service works now, what is wrong, and how the last 90 days went. The answer comes first, as a strong [`callout`](?path=/docs/components-callouts-callout--docs) in the color of the state. Under it, a [`grid`](?path=/docs/components-layout-primitives-grid--docs) holds the open incidents and the planned work as [`card`](?path=/docs/components-cards-card--docs)s, each with a [`tag`](?path=/docs/components-data-display-tag--docs) for its stage. The services are a [`key-value-list`](?path=/docs/components-content-key-value-list--docs) with a [`status`](?path=/docs/components-data-display-status--docs) on each row. The history is a [`status-strip`](?path=/docs/components-data-visualization-status-strip--docs) of the days and a [`table`](?path=/docs/components-data-display-table--docs) of the numbers. Use the same words for a state everywhere on the page."}},confection:{guidance:``,components:{},events:[]}}},a2={name:`Everything works, and work is planned`,args:{innerHTML:`<div class="cf-container cf-container--flush">
   <div class="cf-stack cf-stack--loose">
     <div class="cf-stack">
       <p class="cf-eyebrow-label">Cloud platform</p>
@@ -15454,7 +15775,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
             are not affected.
           </p>
           <div slot="footer" class="cf-cluster cf-cluster--between">
-            <cf-status form="pill" state="maintenance" label="Scheduled"></cf-status>
+            <cf-tag tone="info" mark="tone" label="Scheduled"></cf-tag>
             <a class="cf-link" href="#notice">Read the maintenance notice</a>
           </div>
         </cf-card>
@@ -15466,25 +15787,25 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
         <cf-key-value-list-row label="Project requests">
           <div class="cf-cluster cf-cluster--between cf-cluster--nowrap">
             <span>Create and manage projects.</span>
-            <cf-status form="pill" state="operational"></cf-status>
+            <cf-status state="operational"></cf-status>
           </div>
         </cf-key-value-list-row>
         <cf-key-value-list-row label="Approvals">
           <div class="cf-cluster cf-cluster--between cf-cluster--nowrap">
             <span>Review and approve requests.</span>
-            <cf-status form="pill" state="operational"></cf-status>
+            <cf-status state="operational"></cf-status>
           </div>
         </cf-key-value-list-row>
         <cf-key-value-list-row label="Containers hosting">
           <div class="cf-cluster cf-cluster--between cf-cluster--nowrap">
             <span>Run containers for applications.</span>
-            <cf-status form="pill" state="operational"></cf-status>
+            <cf-status state="operational"></cf-status>
           </div>
         </cf-key-value-list-row>
         <cf-key-value-list-row label="Cloud VPN">
           <div class="cf-cluster cf-cluster--between cf-cluster--nowrap">
             <span>Connect projects to on-premises networks.</span>
-            <cf-status form="pill" state="operational"></cf-status>
+            <cf-status state="operational"></cf-status>
           </div>
         </cf-key-value-list-row>
       </cf-key-value-list>
@@ -15506,7 +15827,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </a>
     </section>
   </div>
-</div>`,innerSettings:{days:{data:[{label:`2026-08-02`,status:`operational`,note:``},{label:`2026-08-03`,status:`operational`,note:``},{label:`2026-08-04`,status:`operational`,note:``},{label:`2026-08-05`,status:`operational`,note:``},{label:`2026-08-06`,status:`operational`,note:``},{label:`2026-08-07`,status:`operational`,note:``},{label:`2026-08-08`,status:`operational`,note:``},{label:`2026-08-09`,status:`operational`,note:``},{label:`2026-08-10`,status:`operational`,note:``},{label:`2026-08-11`,status:`operational`,note:``},{label:`2026-08-12`,status:`operational`,note:``},{label:`2026-08-13`,status:`operational`,note:``},{label:`2026-08-14`,status:`operational`,note:``},{label:`2026-08-15`,status:`operational`,note:``},{label:`2026-08-16`,status:`operational`,note:``},{label:`2026-08-17`,status:`operational`,note:``},{label:`2026-08-18`,status:`degraded`,note:`Slow starts for new projects, 09:40 to 11:05 UTC.`},{label:`2026-08-19`,status:`operational`,note:``},{label:`2026-08-20`,status:`operational`,note:``},{label:`2026-08-21`,status:`operational`,note:``},{label:`2026-08-22`,status:`operational`,note:``},{label:`2026-08-23`,status:`operational`,note:``},{label:`2026-08-24`,status:`operational`,note:``},{label:`2026-08-25`,status:`operational`,note:``},{label:`2026-08-26`,status:`operational`,note:``},{label:`2026-08-27`,status:`operational`,note:``},{label:`2026-08-28`,status:`operational`,note:``},{label:`2026-08-29`,status:`operational`,note:``},{label:`2026-08-30`,status:`operational`,note:``},{label:`2026-08-31`,status:`operational`,note:``},{label:`2026-09-01`,status:`operational`,note:``},{label:`2026-09-02`,status:`operational`,note:``},{label:`2026-09-03`,status:`operational`,note:``},{label:`2026-09-04`,status:`operational`,note:``},{label:`2026-09-05`,status:`operational`,note:``},{label:`2026-09-06`,status:`operational`,note:``},{label:`2026-09-07`,status:`operational`,note:``},{label:`2026-09-08`,status:`outage`,note:`Regional network fault, 02:10 to 04:25 UTC.`},{label:`2026-09-09`,status:`operational`,note:``},{label:`2026-09-10`,status:`operational`,note:``},{label:`2026-09-11`,status:`operational`,note:``},{label:`2026-09-12`,status:`operational`,note:``},{label:`2026-09-13`,status:`operational`,note:``},{label:`2026-09-14`,status:`operational`,note:``},{label:`2026-09-15`,status:`operational`,note:``},{label:`2026-09-16`,status:`operational`,note:``},{label:`2026-09-17`,status:`operational`,note:``},{label:`2026-09-18`,status:`operational`,note:``},{label:`2026-09-19`,status:`operational`,note:``},{label:`2026-09-20`,status:`operational`,note:``},{label:`2026-09-21`,status:`operational`,note:``},{label:`2026-09-22`,status:`operational`,note:``},{label:`2026-09-23`,status:`operational`,note:``},{label:`2026-09-24`,status:`operational`,note:``},{label:`2026-09-25`,status:`operational`,note:``},{label:`2026-09-26`,status:`operational`,note:``},{label:`2026-09-27`,status:`operational`,note:``},{label:`2026-09-28`,status:`operational`,note:``},{label:`2026-09-29`,status:`operational`,note:``},{label:`2026-09-30`,status:`operational`,note:``},{label:`2026-10-01`,status:`operational`,note:``},{label:`2026-10-02`,status:`operational`,note:``},{label:`2026-10-03`,status:`operational`,note:``},{label:`2026-10-04`,status:`operational`,note:``},{label:`2026-10-05`,status:`operational`,note:``},{label:`2026-10-06`,status:`operational`,note:``},{label:`2026-10-07`,status:`operational`,note:``},{label:`2026-10-08`,status:`operational`,note:``},{label:`2026-10-09`,status:`operational`,note:``},{label:`2026-10-10`,status:`operational`,note:``},{label:`2026-10-11`,status:`operational`,note:``},{label:`2026-10-12`,status:`operational`,note:``},{label:`2026-10-13`,status:`operational`,note:``},{label:`2026-10-14`,status:`degraded`,note:`Elevated error rate, 14:05 to 15:20 UTC.`},{label:`2026-10-15`,status:`operational`,note:``},{label:`2026-10-16`,status:`operational`,note:``},{label:`2026-10-17`,status:`operational`,note:``},{label:`2026-10-18`,status:`operational`,note:``},{label:`2026-10-19`,status:`operational`,note:``},{label:`2026-10-20`,status:`operational`,note:``},{label:`2026-10-21`,status:`operational`,note:``},{label:`2026-10-22`,status:`operational`,note:``},{label:`2026-10-23`,status:`operational`,note:``},{label:`2026-10-24`,status:`operational`,note:``},{label:`2026-10-25`,status:`operational`,note:``},{label:`2026-10-26`,status:`operational`,note:``},{label:`2026-10-27`,status:`operational`,note:``},{label:`2026-10-28`,status:`operational`,note:``},{label:`2026-10-29`,status:`operational`,note:``},{label:`2026-10-30`,status:`operational`,note:``}]},history:{columns:[{label:`Service`},{label:`Uptime`,numeric:!0},{label:`Incidents`,numeric:!0}],rows:[[`Project requests`,`99.71%`,`3`],[`Approvals`,`99.93%`,`1`],[`Containers hosting`,`99.88%`,`2`],[`Cloud VPN`,`99.97%`,`1`]]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},gy={name:`One service is down`,args:{innerHTML:`<div class="cf-container cf-container--flush">
+</div>`,innerSettings:{days:{start:`2026-08-02`,end:`2026-10-30`,finest:`hour`,data:[{start:`2026-08-18T09:40Z`,end:`2026-08-18T11:05Z`,status:`degraded`,note:`Slow starts for new projects.`},{start:`2026-09-08T02:10Z`,end:`2026-09-08T04:25Z`,status:`outage`,note:`Regional network fault.`},{start:`2026-10-14T14:05Z`,end:`2026-10-14T15:20Z`,status:`degraded`,note:`Elevated error rate.`}]},history:{columns:[{label:`Service`},{label:`Uptime`,numeric:!0},{label:`Incidents`,numeric:!0}],rows:[[`Project requests`,`99.71%`,`3`],[`Approvals`,`99.93%`,`1`],[`Containers hosting`,`99.88%`,`2`],[`Cloud VPN`,`99.97%`,`1`]]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},o2={name:`One service is down`,args:{innerHTML:`<div class="cf-container cf-container--flush">
   <div class="cf-stack cf-stack--loose">
     <div class="cf-stack">
       <p class="cf-eyebrow-label">Cloud platform</p>
@@ -15530,7 +15851,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
           database change. Next update by 15:15 UTC.
         </p>
         <div slot="footer" class="cf-cluster cf-cluster--between">
-          <cf-status form="pill" tone="warning" label="Identified"></cf-status>
+          <cf-tag mark="tone" tone="warning" label="Identified"></cf-tag>
           <a class="cf-link" href="#incident">Read the incident notice</a>
         </div>
       </cf-card>
@@ -15541,486 +15862,57 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
         <cf-key-value-list-row label="Project requests">
           <div class="cf-cluster cf-cluster--between cf-cluster--nowrap">
             <span>Create and manage projects.</span>
-            <cf-status form="pill" state="outage"></cf-status>
+            <cf-status state="outage"></cf-status>
           </div>
         </cf-key-value-list-row>
         <cf-key-value-list-row label="Approvals">
           <div class="cf-cluster cf-cluster--between cf-cluster--nowrap">
             <span>Review and approve requests.</span>
-            <cf-status form="pill" state="degraded"></cf-status>
+            <cf-status state="degraded"></cf-status>
           </div>
         </cf-key-value-list-row>
         <cf-key-value-list-row label="Containers hosting">
           <div class="cf-cluster cf-cluster--between cf-cluster--nowrap">
             <span>Run containers for applications.</span>
-            <cf-status form="pill" state="operational"></cf-status>
+            <cf-status state="operational"></cf-status>
           </div>
         </cf-key-value-list-row>
         <cf-key-value-list-row label="Cloud VPN">
           <div class="cf-cluster cf-cluster--between cf-cluster--nowrap">
             <span>Connect projects to on-premises networks.</span>
-            <cf-status form="pill" state="operational"></cf-status>
+            <cf-status state="operational"></cf-status>
           </div>
         </cf-key-value-list-row>
       </cf-key-value-list>
     </section>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},_y=[`Sample1`,`Sample2`],hy.parameters={...hy.parameters,docs:{...hy.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},s2=[`Sample1`,`Sample2`],a2.parameters={...a2.parameters,docs:{...a2.parameters?.docs,source:{originalSource:`{
   "name": "Everything works, and work is planned",
   "args": {
-    "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-stack cf-stack--loose\\">\\n    <div class=\\"cf-stack\\">\\n      <p class=\\"cf-eyebrow-label\\">Cloud platform</p>\\n      <h1 class=\\"cf-page-title\\">Service status</h1>\\n      <p class=\\"cf-body-text\\">\\n        Checked at <time datetime=\\"2026-10-30T14:30:00Z\\">14:30 UTC</time>.\\n        Checks run every 5 minutes.\\n      </p>\\n    </div>\\n    <cf-callout variant=\\"success\\" strong heading=\\"All systems are operational\\">\\n      <p>No incidents are open. Planned maintenance is listed below.</p>\\n    </cf-callout>\\n    <div class=\\"cf-grid cf-grid--cols-2 cf-grid--loose\\">\\n      <section class=\\"cf-stack\\">\\n        <h2 class=\\"cf-section-heading\\">Active incidents</h2>\\n        <p class=\\"cf-body-text\\">No active incidents.</p>\\n      </section>\\n      <section class=\\"cf-stack\\">\\n        <h2 class=\\"cf-section-heading\\">Planned maintenance</h2>\\n        <cf-card\\n          heading=\\"Portal database upgrade\\"\\n          meta=\\"Saturday, November 14, 2026, 6:00 to 9:00 a.m. UTC\\"\\n        >\\n          <p>\\n            The portal and the request form are unavailable. Running workloads\\n            are not affected.\\n          </p>\\n          <div slot=\\"footer\\" class=\\"cf-cluster cf-cluster--between\\">\\n            <cf-status form=\\"pill\\" state=\\"maintenance\\" label=\\"Scheduled\\"></cf-status>\\n            <a class=\\"cf-link\\" href=\\"#notice\\">Read the maintenance notice</a>\\n          </div>\\n        </cf-card>\\n      </section>\\n    </div>\\n    <section class=\\"cf-stack\\">\\n      <h2 class=\\"cf-section-heading\\">Services</h2>\\n      <cf-key-value-list variant=\\"bordered\\">\\n        <cf-key-value-list-row label=\\"Project requests\\">\\n          <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n            <span>Create and manage projects.</span>\\n            <cf-status form=\\"pill\\" state=\\"operational\\"></cf-status>\\n          </div>\\n        </cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Approvals\\">\\n          <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n            <span>Review and approve requests.</span>\\n            <cf-status form=\\"pill\\" state=\\"operational\\"></cf-status>\\n          </div>\\n        </cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Containers hosting\\">\\n          <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n            <span>Run containers for applications.</span>\\n            <cf-status form=\\"pill\\" state=\\"operational\\"></cf-status>\\n          </div>\\n        </cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Cloud VPN\\">\\n          <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n            <span>Connect projects to on-premises networks.</span>\\n            <cf-status form=\\"pill\\" state=\\"operational\\"></cf-status>\\n          </div>\\n        </cf-key-value-list-row>\\n      </cf-key-value-list>\\n    </section>\\n    <section class=\\"cf-stack\\">\\n      <h2 class=\\"cf-section-heading\\">Past 90 days</h2>\\n      <cf-status-strip\\n        data-inner=\\"days\\"\\n        label=\\"Project requests, status for the past 90 days\\"\\n      ></cf-status-strip>\\n      <cf-table\\n        data-inner=\\"history\\"\\n        stacked\\n        caption=\\"Uptime and incidents by service, past 90 days\\"\\n        label=\\"Past 90 days, scrollable\\"\\n      ></cf-table>\\n      <a class=\\"cf-link\\" href=\\"#incident-history\\">\\n        View every incident from the past 90 days\\n      </a>\\n    </section>\\n  </div>\\n</div>",
+    "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-stack cf-stack--loose\\">\\n    <div class=\\"cf-stack\\">\\n      <p class=\\"cf-eyebrow-label\\">Cloud platform</p>\\n      <h1 class=\\"cf-page-title\\">Service status</h1>\\n      <p class=\\"cf-body-text\\">\\n        Checked at <time datetime=\\"2026-10-30T14:30:00Z\\">14:30 UTC</time>.\\n        Checks run every 5 minutes.\\n      </p>\\n    </div>\\n    <cf-callout variant=\\"success\\" strong heading=\\"All systems are operational\\">\\n      <p>No incidents are open. Planned maintenance is listed below.</p>\\n    </cf-callout>\\n    <div class=\\"cf-grid cf-grid--cols-2 cf-grid--loose\\">\\n      <section class=\\"cf-stack\\">\\n        <h2 class=\\"cf-section-heading\\">Active incidents</h2>\\n        <p class=\\"cf-body-text\\">No active incidents.</p>\\n      </section>\\n      <section class=\\"cf-stack\\">\\n        <h2 class=\\"cf-section-heading\\">Planned maintenance</h2>\\n        <cf-card\\n          heading=\\"Portal database upgrade\\"\\n          meta=\\"Saturday, November 14, 2026, 6:00 to 9:00 a.m. UTC\\"\\n        >\\n          <p>\\n            The portal and the request form are unavailable. Running workloads\\n            are not affected.\\n          </p>\\n          <div slot=\\"footer\\" class=\\"cf-cluster cf-cluster--between\\">\\n            <cf-tag tone=\\"info\\" mark=\\"tone\\" label=\\"Scheduled\\"></cf-tag>\\n            <a class=\\"cf-link\\" href=\\"#notice\\">Read the maintenance notice</a>\\n          </div>\\n        </cf-card>\\n      </section>\\n    </div>\\n    <section class=\\"cf-stack\\">\\n      <h2 class=\\"cf-section-heading\\">Services</h2>\\n      <cf-key-value-list variant=\\"bordered\\">\\n        <cf-key-value-list-row label=\\"Project requests\\">\\n          <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n            <span>Create and manage projects.</span>\\n            <cf-status state=\\"operational\\"></cf-status>\\n          </div>\\n        </cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Approvals\\">\\n          <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n            <span>Review and approve requests.</span>\\n            <cf-status state=\\"operational\\"></cf-status>\\n          </div>\\n        </cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Containers hosting\\">\\n          <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n            <span>Run containers for applications.</span>\\n            <cf-status state=\\"operational\\"></cf-status>\\n          </div>\\n        </cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Cloud VPN\\">\\n          <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n            <span>Connect projects to on-premises networks.</span>\\n            <cf-status state=\\"operational\\"></cf-status>\\n          </div>\\n        </cf-key-value-list-row>\\n      </cf-key-value-list>\\n    </section>\\n    <section class=\\"cf-stack\\">\\n      <h2 class=\\"cf-section-heading\\">Past 90 days</h2>\\n      <cf-status-strip\\n        data-inner=\\"days\\"\\n        label=\\"Project requests, status for the past 90 days\\"\\n      ></cf-status-strip>\\n      <cf-table\\n        data-inner=\\"history\\"\\n        stacked\\n        caption=\\"Uptime and incidents by service, past 90 days\\"\\n        label=\\"Past 90 days, scrollable\\"\\n      ></cf-table>\\n      <a class=\\"cf-link\\" href=\\"#incident-history\\">\\n        View every incident from the past 90 days\\n      </a>\\n    </section>\\n  </div>\\n</div>",
     "innerSettings": {
       "days": {
+        "start": "2026-08-02",
+        "end": "2026-10-30",
+        "finest": "hour",
         "data": [
           {
-            "label": "2026-08-02",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-03",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-04",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-05",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-06",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-07",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-08",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-09",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-10",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-11",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-12",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-13",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-14",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-15",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-16",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-17",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-18",
+            "start": "2026-08-18T09:40Z",
+            "end": "2026-08-18T11:05Z",
             "status": "degraded",
-            "note": "Slow starts for new projects, 09:40 to 11:05 UTC."
+            "note": "Slow starts for new projects."
           },
           {
-            "label": "2026-08-19",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-20",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-21",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-22",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-23",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-24",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-25",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-26",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-27",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-28",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-29",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-30",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-08-31",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-01",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-02",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-03",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-04",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-05",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-06",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-07",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-08",
+            "start": "2026-09-08T02:10Z",
+            "end": "2026-09-08T04:25Z",
             "status": "outage",
-            "note": "Regional network fault, 02:10 to 04:25 UTC."
+            "note": "Regional network fault."
           },
           {
-            "label": "2026-09-09",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-10",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-11",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-12",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-13",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-14",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-15",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-16",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-17",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-18",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-19",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-20",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-21",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-22",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-23",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-24",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-25",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-26",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-27",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-28",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-29",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-09-30",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-01",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-02",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-03",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-04",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-05",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-06",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-07",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-08",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-09",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-10",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-11",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-12",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-13",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-14",
+            "start": "2026-10-14T14:05Z",
+            "end": "2026-10-14T15:20Z",
             "status": "degraded",
-            "note": "Elevated error rate, 14:05 to 15:20 UTC."
-          },
-          {
-            "label": "2026-10-15",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-16",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-17",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-18",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-19",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-20",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-21",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-22",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-23",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-24",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-25",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-26",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-27",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-28",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-29",
-            "status": "operational",
-            "note": ""
-          },
-          {
-            "label": "2026-10-30",
-            "status": "operational",
-            "note": ""
+            "note": "Elevated error rate."
           }
         ]
       },
@@ -16071,10 +15963,10 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...hy.parameters?.docs?.source}}},gy.parameters={...gy.parameters,docs:{...gy.parameters?.docs,source:{originalSource:`{
+}`,...a2.parameters?.docs?.source}}},o2.parameters={...o2.parameters,docs:{...o2.parameters?.docs,source:{originalSource:`{
   "name": "One service is down",
   "args": {
-    "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-stack cf-stack--loose\\">\\n    <div class=\\"cf-stack\\">\\n      <p class=\\"cf-eyebrow-label\\">Cloud platform</p>\\n      <h1 class=\\"cf-page-title\\">Service status</h1>\\n      <p class=\\"cf-body-text\\">\\n        Checked at <time datetime=\\"2026-10-30T14:35:00Z\\">14:35 UTC</time>.\\n        Checks run every 5 minutes.\\n      </p>\\n    </div>\\n    <cf-callout variant=\\"error\\" strong heading=\\"Project requests are down\\">\\n      <p>\\n        1 service is down and 1 service is degraded. Running workloads are not\\n        affected.\\n      </p>\\n    </cf-callout>\\n    <section class=\\"cf-stack\\">\\n      <h2 class=\\"cf-section-heading\\">Active incidents</h2>\\n      <cf-card heading=\\"Project requests are failing\\" meta=\\"Since 14:05 UTC\\">\\n        <p>\\n          You cannot create or change projects. Engineers are rolling back a\\n          database change. Next update by 15:15 UTC.\\n        </p>\\n        <div slot=\\"footer\\" class=\\"cf-cluster cf-cluster--between\\">\\n          <cf-status form=\\"pill\\" tone=\\"warning\\" label=\\"Identified\\"></cf-status>\\n          <a class=\\"cf-link\\" href=\\"#incident\\">Read the incident notice</a>\\n        </div>\\n      </cf-card>\\n    </section>\\n    <section class=\\"cf-stack\\">\\n      <h2 class=\\"cf-section-heading\\">Services</h2>\\n      <cf-key-value-list variant=\\"bordered\\">\\n        <cf-key-value-list-row label=\\"Project requests\\">\\n          <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n            <span>Create and manage projects.</span>\\n            <cf-status form=\\"pill\\" state=\\"outage\\"></cf-status>\\n          </div>\\n        </cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Approvals\\">\\n          <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n            <span>Review and approve requests.</span>\\n            <cf-status form=\\"pill\\" state=\\"degraded\\"></cf-status>\\n          </div>\\n        </cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Containers hosting\\">\\n          <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n            <span>Run containers for applications.</span>\\n            <cf-status form=\\"pill\\" state=\\"operational\\"></cf-status>\\n          </div>\\n        </cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Cloud VPN\\">\\n          <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n            <span>Connect projects to on-premises networks.</span>\\n            <cf-status form=\\"pill\\" state=\\"operational\\"></cf-status>\\n          </div>\\n        </cf-key-value-list-row>\\n      </cf-key-value-list>\\n    </section>\\n  </div>\\n</div>"
+    "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-stack cf-stack--loose\\">\\n    <div class=\\"cf-stack\\">\\n      <p class=\\"cf-eyebrow-label\\">Cloud platform</p>\\n      <h1 class=\\"cf-page-title\\">Service status</h1>\\n      <p class=\\"cf-body-text\\">\\n        Checked at <time datetime=\\"2026-10-30T14:35:00Z\\">14:35 UTC</time>.\\n        Checks run every 5 minutes.\\n      </p>\\n    </div>\\n    <cf-callout variant=\\"error\\" strong heading=\\"Project requests are down\\">\\n      <p>\\n        1 service is down and 1 service is degraded. Running workloads are not\\n        affected.\\n      </p>\\n    </cf-callout>\\n    <section class=\\"cf-stack\\">\\n      <h2 class=\\"cf-section-heading\\">Active incidents</h2>\\n      <cf-card heading=\\"Project requests are failing\\" meta=\\"Since 14:05 UTC\\">\\n        <p>\\n          You cannot create or change projects. Engineers are rolling back a\\n          database change. Next update by 15:15 UTC.\\n        </p>\\n        <div slot=\\"footer\\" class=\\"cf-cluster cf-cluster--between\\">\\n          <cf-tag mark=\\"tone\\" tone=\\"warning\\" label=\\"Identified\\"></cf-tag>\\n          <a class=\\"cf-link\\" href=\\"#incident\\">Read the incident notice</a>\\n        </div>\\n      </cf-card>\\n    </section>\\n    <section class=\\"cf-stack\\">\\n      <h2 class=\\"cf-section-heading\\">Services</h2>\\n      <cf-key-value-list variant=\\"bordered\\">\\n        <cf-key-value-list-row label=\\"Project requests\\">\\n          <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n            <span>Create and manage projects.</span>\\n            <cf-status state=\\"outage\\"></cf-status>\\n          </div>\\n        </cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Approvals\\">\\n          <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n            <span>Review and approve requests.</span>\\n            <cf-status state=\\"degraded\\"></cf-status>\\n          </div>\\n        </cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Containers hosting\\">\\n          <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n            <span>Run containers for applications.</span>\\n            <cf-status state=\\"operational\\"></cf-status>\\n          </div>\\n        </cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Cloud VPN\\">\\n          <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n            <span>Connect projects to on-premises networks.</span>\\n            <cf-status state=\\"operational\\"></cf-status>\\n          </div>\\n        </cf-key-value-list-row>\\n      </cf-key-value-list>\\n    </section>\\n  </div>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -16084,14 +15976,14 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...gy.parameters?.docs?.source}}}})))()}var t2=e({Sample1:()=>r2,Sample2:()=>i2,Sample3:()=>a2,__namedExportsOrder:()=>o2,default:()=>n2}),n2,r2,i2,a2,o2;function s2(){return(s2=t((()=>{r(),n2={render:o,title:`Examples/Screens/Approval request`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A request on its way from submission through review to a decision: where it stands, who acts next and by when, and what happened so far. A [`card`](?path=/docs/components-cards-card--docs) holds the number with a [`status`](?path=/docs/components-status-status--docs) pill, the stages as a horizontal [`timeline`](?path=/docs/components-data-display-timeline--docs), a [`callout`](?path=/docs/components-callouts-callout--docs) for the next step, and the actions of the requester. The history is a second [`timeline`](?path=/docs/components-data-display-timeline--docs), newest first. The details of the request stand in a [`card`](?path=/docs/components-cards-card--docs) in the side column of a [`grid`](?path=/docs/components-layout-primitives-grid--docs). The page sets the status of each stage and shows the buttons that fit the state; confirm a withdrawal with a `dialog`."}},confection:{guidance:``,components:{},events:[]}}},r2={name:`In review, with the history and the details`,args:{innerHTML:`<div class="cf-container cf-container--flush">
+}`,...o2.parameters?.docs?.source}}}})))()}var l2=e({Sample1:()=>d2,Sample2:()=>f2,Sample3:()=>p2,__namedExportsOrder:()=>m2,default:()=>u2}),u2,d2,f2,p2,m2;function h2(){return(h2=t((()=>{r(),u2={render:o,title:`Examples/Screens/Approval request`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A request on its way from submission through review to a decision: where it stands, who acts next and by when, and what happened so far. A [`card`](?path=/docs/components-cards-card--docs) holds the number with a [`tag`](?path=/docs/components-data-display-tag--docs), the stages as a horizontal [`timeline`](?path=/docs/components-data-display-timeline--docs), a [`callout`](?path=/docs/components-callouts-callout--docs) for the next step, and the actions of the requester. The history is a second [`timeline`](?path=/docs/components-data-display-timeline--docs), newest first. The details of the request stand in a [`card`](?path=/docs/components-cards-card--docs) in the side column of a [`grid`](?path=/docs/components-layout-primitives-grid--docs). The page sets the status of each stage and shows the buttons that fit the state; confirm a withdrawal with a `dialog`."}},confection:{guidance:``,components:{},events:[]}}},d2={name:`In review, with the history and the details`,args:{innerHTML:`<div class="cf-container cf-container--flush">
   <div class="cf-grid cf-grid--side-end cf-grid--loose">
     <div class="cf-stack cf-stack--loose">
       <cf-card>
         <div class="cf-stack">
           <div class="cf-cluster">
             <span class="cf-caption-text">REQ-2026-0412</span>
-            <cf-status form="pill" tone="info" label="In review"></cf-status>
+            <cf-tag mark="tone" tone="info" label="In review"></cf-tag>
           </div>
           <cf-timeline orientation="horizontal" label="Stages of the request">
             <cf-timeline-event heading="Request" status="success">Submitted October 30, 2026</cf-timeline-event>
@@ -16141,11 +16033,11 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </cf-key-value-list>
     </cf-card>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},i2={name:`Returned to the requester`,args:{innerHTML:`<cf-card>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},f2={name:`Returned to the requester`,args:{innerHTML:`<cf-card>
   <div class="cf-stack">
     <div class="cf-cluster">
       <span class="cf-caption-text">REQ-2026-0412</span>
-      <cf-status form="pill" tone="warning" label="Returned"></cf-status>
+      <cf-tag mark="tone" tone="warning" label="Returned"></cf-tag>
     </div>
     <cf-timeline orientation="horizontal" label="Stages of the request">
       <cf-timeline-event heading="Request" status="success">Submitted October 30, 2026</cf-timeline-event>
@@ -16163,11 +16055,11 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       <cf-button>Edit and resubmit</cf-button>
     </div>
   </div>
-</cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},a2={name:`A draft`,args:{innerHTML:`<cf-card>
+</cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},p2={name:`A draft`,args:{innerHTML:`<cf-card>
   <div class="cf-stack">
     <div class="cf-cluster">
       <span class="cf-caption-text">REQ-2026-0413</span>
-      <cf-status form="pill" tone="neutral" label="Draft"></cf-status>
+      <cf-tag mark="tone" tone="neutral" label="Draft"></cf-tag>
     </div>
     <cf-timeline orientation="horizontal" label="Stages of the request">
       <cf-timeline-event heading="Request" status="info">Draft saved October 29, 2026</cf-timeline-event>
@@ -16182,10 +16074,10 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       <cf-button variant="tertiary">Delete draft</cf-button>
     </div>
   </div>
-</cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},o2=[`Sample1`,`Sample2`,`Sample3`],r2.parameters={...r2.parameters,docs:{...r2.parameters?.docs,source:{originalSource:`{
+</cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},m2=[`Sample1`,`Sample2`,`Sample3`],d2.parameters={...d2.parameters,docs:{...d2.parameters?.docs,source:{originalSource:`{
   "name": "In review, with the history and the details",
   "args": {
-    "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-grid cf-grid--side-end cf-grid--loose\\">\\n    <div class=\\"cf-stack cf-stack--loose\\">\\n      <cf-card>\\n        <div class=\\"cf-stack\\">\\n          <div class=\\"cf-cluster\\">\\n            <span class=\\"cf-caption-text\\">REQ-2026-0412</span>\\n            <cf-status form=\\"pill\\" tone=\\"info\\" label=\\"In review\\"></cf-status>\\n          </div>\\n          <cf-timeline orientation=\\"horizontal\\" label=\\"Stages of the request\\">\\n            <cf-timeline-event heading=\\"Request\\" status=\\"success\\">Submitted October 30, 2026</cf-timeline-event>\\n            <cf-timeline-event heading=\\"Review\\" status=\\"info\\">Marcus Bell is reviewing</cf-timeline-event>\\n            <cf-timeline-event heading=\\"Decision\\" status=\\"upcoming\\">Due November 3, 2026</cf-timeline-event>\\n            <cf-timeline-event heading=\\"Notification\\" status=\\"upcoming\\">\\n              Email to dana.ortiz.records@example.test\\n            </cf-timeline-event>\\n          </cf-timeline>\\n          <cf-callout variant=\\"neutral\\" icon=\\"clock\\" heading=\\"Next step\\">\\n            <p>Marcus Bell, platform support team, reviews this request.</p>\\n            <p>\\n              <strong>By Tuesday, November 3, 2026</strong>\\n            </p>\\n          </cf-callout>\\n          <div class=\\"cf-cluster\\">\\n            <cf-button variant=\\"tertiary\\">Withdraw request</cf-button>\\n          </div>\\n        </div>\\n      </cf-card>\\n      <section class=\\"cf-stack\\">\\n        <h2 class=\\"cf-section-heading\\">Activity</h2>\\n        <cf-timeline label=\\"Activity\\">\\n          <cf-timeline-event\\n            heading=\\"The platform support team assigned Marcus Bell as reviewer.\\"\\n            time=\\"October 30, 2026\\"\\n            datetime=\\"2026-10-30\\"\\n          ></cf-timeline-event>\\n          <cf-timeline-event\\n            heading=\\"Dana Ortiz submitted the request.\\"\\n            time=\\"October 30, 2026\\"\\n            datetime=\\"2026-10-30\\"\\n          ></cf-timeline-event>\\n          <cf-timeline-event\\n            heading=\\"Dana Ortiz saved a draft.\\"\\n            time=\\"October 29, 2026\\"\\n            datetime=\\"2026-10-29\\"\\n          ></cf-timeline-event>\\n        </cf-timeline>\\n      </section>\\n    </div>\\n    <cf-card variant=\\"subtle\\" heading=\\"Request details\\" heading-level=\\"2\\">\\n      <cf-key-value-list layout=\\"stacked\\">\\n        <cf-key-value-list-row label=\\"Workload\\">Storefront platform</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Environment\\">Test</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Monthly budget\\">$12,000</cf-key-value-list-row>\\n      </cf-key-value-list>\\n    </cf-card>\\n  </div>\\n</div>"
+    "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-grid cf-grid--side-end cf-grid--loose\\">\\n    <div class=\\"cf-stack cf-stack--loose\\">\\n      <cf-card>\\n        <div class=\\"cf-stack\\">\\n          <div class=\\"cf-cluster\\">\\n            <span class=\\"cf-caption-text\\">REQ-2026-0412</span>\\n            <cf-tag mark=\\"tone\\" tone=\\"info\\" label=\\"In review\\"></cf-tag>\\n          </div>\\n          <cf-timeline orientation=\\"horizontal\\" label=\\"Stages of the request\\">\\n            <cf-timeline-event heading=\\"Request\\" status=\\"success\\">Submitted October 30, 2026</cf-timeline-event>\\n            <cf-timeline-event heading=\\"Review\\" status=\\"info\\">Marcus Bell is reviewing</cf-timeline-event>\\n            <cf-timeline-event heading=\\"Decision\\" status=\\"upcoming\\">Due November 3, 2026</cf-timeline-event>\\n            <cf-timeline-event heading=\\"Notification\\" status=\\"upcoming\\">\\n              Email to dana.ortiz.records@example.test\\n            </cf-timeline-event>\\n          </cf-timeline>\\n          <cf-callout variant=\\"neutral\\" icon=\\"clock\\" heading=\\"Next step\\">\\n            <p>Marcus Bell, platform support team, reviews this request.</p>\\n            <p>\\n              <strong>By Tuesday, November 3, 2026</strong>\\n            </p>\\n          </cf-callout>\\n          <div class=\\"cf-cluster\\">\\n            <cf-button variant=\\"tertiary\\">Withdraw request</cf-button>\\n          </div>\\n        </div>\\n      </cf-card>\\n      <section class=\\"cf-stack\\">\\n        <h2 class=\\"cf-section-heading\\">Activity</h2>\\n        <cf-timeline label=\\"Activity\\">\\n          <cf-timeline-event\\n            heading=\\"The platform support team assigned Marcus Bell as reviewer.\\"\\n            time=\\"October 30, 2026\\"\\n            datetime=\\"2026-10-30\\"\\n          ></cf-timeline-event>\\n          <cf-timeline-event\\n            heading=\\"Dana Ortiz submitted the request.\\"\\n            time=\\"October 30, 2026\\"\\n            datetime=\\"2026-10-30\\"\\n          ></cf-timeline-event>\\n          <cf-timeline-event\\n            heading=\\"Dana Ortiz saved a draft.\\"\\n            time=\\"October 29, 2026\\"\\n            datetime=\\"2026-10-29\\"\\n          ></cf-timeline-event>\\n        </cf-timeline>\\n      </section>\\n    </div>\\n    <cf-card variant=\\"subtle\\" heading=\\"Request details\\" heading-level=\\"2\\">\\n      <cf-key-value-list layout=\\"stacked\\">\\n        <cf-key-value-list-row label=\\"Workload\\">Storefront platform</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Environment\\">Test</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Monthly budget\\">$12,000</cf-key-value-list-row>\\n      </cf-key-value-list>\\n    </cf-card>\\n  </div>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -16195,10 +16087,10 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...r2.parameters?.docs?.source}}},i2.parameters={...i2.parameters,docs:{...i2.parameters?.docs,source:{originalSource:`{
+}`,...d2.parameters?.docs?.source}}},f2.parameters={...f2.parameters,docs:{...f2.parameters?.docs,source:{originalSource:`{
   "name": "Returned to the requester",
   "args": {
-    "innerHTML": "<cf-card>\\n  <div class=\\"cf-stack\\">\\n    <div class=\\"cf-cluster\\">\\n      <span class=\\"cf-caption-text\\">REQ-2026-0412</span>\\n      <cf-status form=\\"pill\\" tone=\\"warning\\" label=\\"Returned\\"></cf-status>\\n    </div>\\n    <cf-timeline orientation=\\"horizontal\\" label=\\"Stages of the request\\">\\n      <cf-timeline-event heading=\\"Request\\" status=\\"success\\">Submitted October 30, 2026</cf-timeline-event>\\n      <cf-timeline-event heading=\\"Review\\" status=\\"success\\">Reviewed by Marcus Bell</cf-timeline-event>\\n      <cf-timeline-event heading=\\"Decision\\" status=\\"warning\\">Returned November 2, 2026</cf-timeline-event>\\n      <cf-timeline-event heading=\\"Notification\\" status=\\"success\\">Emailed November 2, 2026</cf-timeline-event>\\n    </cf-timeline>\\n    <cf-callout variant=\\"neutral\\" icon=\\"clock\\" heading=\\"Next step\\">\\n      <p>Dana Ortiz edits the request and submits it again.</p>\\n      <p>\\n        <strong>By Monday, November 16, 2026</strong>\\n      </p>\\n    </cf-callout>\\n    <div class=\\"cf-cluster\\">\\n      <cf-button>Edit and resubmit</cf-button>\\n    </div>\\n  </div>\\n</cf-card>"
+    "innerHTML": "<cf-card>\\n  <div class=\\"cf-stack\\">\\n    <div class=\\"cf-cluster\\">\\n      <span class=\\"cf-caption-text\\">REQ-2026-0412</span>\\n      <cf-tag mark=\\"tone\\" tone=\\"warning\\" label=\\"Returned\\"></cf-tag>\\n    </div>\\n    <cf-timeline orientation=\\"horizontal\\" label=\\"Stages of the request\\">\\n      <cf-timeline-event heading=\\"Request\\" status=\\"success\\">Submitted October 30, 2026</cf-timeline-event>\\n      <cf-timeline-event heading=\\"Review\\" status=\\"success\\">Reviewed by Marcus Bell</cf-timeline-event>\\n      <cf-timeline-event heading=\\"Decision\\" status=\\"warning\\">Returned November 2, 2026</cf-timeline-event>\\n      <cf-timeline-event heading=\\"Notification\\" status=\\"success\\">Emailed November 2, 2026</cf-timeline-event>\\n    </cf-timeline>\\n    <cf-callout variant=\\"neutral\\" icon=\\"clock\\" heading=\\"Next step\\">\\n      <p>Dana Ortiz edits the request and submits it again.</p>\\n      <p>\\n        <strong>By Monday, November 16, 2026</strong>\\n      </p>\\n    </cf-callout>\\n    <div class=\\"cf-cluster\\">\\n      <cf-button>Edit and resubmit</cf-button>\\n    </div>\\n  </div>\\n</cf-card>"
   },
   "parameters": {
     "controls": {
@@ -16208,10 +16100,10 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...i2.parameters?.docs?.source}}},a2.parameters={...a2.parameters,docs:{...a2.parameters?.docs,source:{originalSource:`{
+}`,...f2.parameters?.docs?.source}}},p2.parameters={...p2.parameters,docs:{...p2.parameters?.docs,source:{originalSource:`{
   "name": "A draft",
   "args": {
-    "innerHTML": "<cf-card>\\n  <div class=\\"cf-stack\\">\\n    <div class=\\"cf-cluster\\">\\n      <span class=\\"cf-caption-text\\">REQ-2026-0413</span>\\n      <cf-status form=\\"pill\\" tone=\\"neutral\\" label=\\"Draft\\"></cf-status>\\n    </div>\\n    <cf-timeline orientation=\\"horizontal\\" label=\\"Stages of the request\\">\\n      <cf-timeline-event heading=\\"Request\\" status=\\"info\\">Draft saved October 29, 2026</cf-timeline-event>\\n      <cf-timeline-event heading=\\"Review\\" status=\\"upcoming\\">Starts when you submit</cf-timeline-event>\\n      <cf-timeline-event heading=\\"Decision\\" status=\\"upcoming\\">Within 2 business days of submission</cf-timeline-event>\\n      <cf-timeline-event heading=\\"Notification\\" status=\\"upcoming\\">\\n        Email to dana.ortiz.records@example.test\\n      </cf-timeline-event>\\n    </cf-timeline>\\n    <div class=\\"cf-cluster\\">\\n      <cf-button>Submit for approval</cf-button>\\n      <cf-button variant=\\"tertiary\\">Delete draft</cf-button>\\n    </div>\\n  </div>\\n</cf-card>"
+    "innerHTML": "<cf-card>\\n  <div class=\\"cf-stack\\">\\n    <div class=\\"cf-cluster\\">\\n      <span class=\\"cf-caption-text\\">REQ-2026-0413</span>\\n      <cf-tag mark=\\"tone\\" tone=\\"neutral\\" label=\\"Draft\\"></cf-tag>\\n    </div>\\n    <cf-timeline orientation=\\"horizontal\\" label=\\"Stages of the request\\">\\n      <cf-timeline-event heading=\\"Request\\" status=\\"info\\">Draft saved October 29, 2026</cf-timeline-event>\\n      <cf-timeline-event heading=\\"Review\\" status=\\"upcoming\\">Starts when you submit</cf-timeline-event>\\n      <cf-timeline-event heading=\\"Decision\\" status=\\"upcoming\\">Within 2 business days of submission</cf-timeline-event>\\n      <cf-timeline-event heading=\\"Notification\\" status=\\"upcoming\\">\\n        Email to dana.ortiz.records@example.test\\n      </cf-timeline-event>\\n    </cf-timeline>\\n    <div class=\\"cf-cluster\\">\\n      <cf-button>Submit for approval</cf-button>\\n      <cf-button variant=\\"tertiary\\">Delete draft</cf-button>\\n    </div>\\n  </div>\\n</cf-card>"
   },
   "parameters": {
     "controls": {
@@ -16221,7 +16113,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...a2.parameters?.docs?.source}}}})))()}var c2=e({Sample1:()=>u2,Sample2:()=>d2,__namedExportsOrder:()=>f2,default:()=>l2}),l2,u2,d2,f2;function p2(){return(p2=t((()=>{r(),l2={render:o,title:`Examples/Screens/Dashboard`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The state of one thing at a glance: a few key figures, then cards that each answer one question and link to the report behind it. The top is a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs) of the [`page-title`](?path=/docs/components-text-styles-page-title--docs) and the controls of the page. The key figures are a [`metric-strip`](?path=/docs/components-data-display-metric-strip--docs). The cards stand in [`grid`](?path=/docs/components-layout-primitives-grid--docs)s with a side column, so that a wide card and a narrow one share a row. Each [`card`](?path=/docs/components-cards-card--docs) says in its `meta` when its data was updated, opens with the one sentence the reader needs, and ends with a link in its footer."}},confection:{guidance:``,components:{},events:[]}}},u2={name:`Key figures and four cards`,args:{innerHTML:`<div class="cf-stack cf-stack--loose">
+}`,...p2.parameters?.docs?.source}}}})))()}var g2=e({Sample1:()=>e4,Sample2:()=>t4,__namedExportsOrder:()=>n4,default:()=>_2}),_2,e4,t4,n4;function r4(){return(r4=t((()=>{r(),_2={render:o,title:`Examples/Screens/Dashboard`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The state of one thing at a glance: a few key figures, then cards that each answer one question and link to the report behind it. The top is a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs) of the [`page-title`](?path=/docs/components-text-styles-page-title--docs) and the controls of the page. The key figures are a [`metric-strip`](?path=/docs/components-data-display-metric-strip--docs). The cards stand in [`grid`](?path=/docs/components-layout-primitives-grid--docs)s with a side column, so that a wide card and a narrow one share a row. Each [`card`](?path=/docs/components-cards-card--docs) says in its `meta` when its data was updated, opens with the one sentence the reader needs, and ends with a link in its footer."}},confection:{guidance:``,components:{},events:[]}}},e4={name:`Key figures and four cards`,args:{innerHTML:`<div class="cf-stack cf-stack--loose">
   <header class="cf-cluster cf-cluster--between">
     <div class="cf-stack cf-stack--tight">
       <p class="cf-eyebrow-label">Platform team</p>
@@ -16379,7 +16271,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </a>
     </cf-card>
   </div>
-</div>`,innerSettings:{spend:{columns:[{label:`Team`},{label:`Spend`,numeric:!0},{label:`Budget`,numeric:!0},{label:`Status`}],rows:[[`Data team`,`$98,430`,`$105,000`,{text:`Near the limit`,tone:`warning`}],[`Operations team`,`$82,750`,`$78,000`,{text:`Over budget`,tone:`error`}],[`Records team`,`$74,200`,`$90,000`,{text:`On track`,tone:`success`}],[`Storefront team`,`$61,980`,`$80,000`,{text:`On track`,tone:`success`}]]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},d2={name:`Two cards without key figures`,args:{innerHTML:`<div class="cf-stack cf-stack--loose">
+</div>`,innerSettings:{spend:{columns:[{label:`Team`},{label:`Spend`,numeric:!0},{label:`Budget`,numeric:!0},{label:`Status`}],rows:[[`Data team`,`$98,430`,`$105,000`,{text:`Near the limit`,tone:`warning`}],[`Operations team`,`$82,750`,`$78,000`,{text:`Over budget`,tone:`error`}],[`Records team`,`$74,200`,`$90,000`,{text:`On track`,tone:`success`}],[`Storefront team`,`$61,980`,`$80,000`,{text:`On track`,tone:`success`}]]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},t4={name:`Two cards without key figures`,args:{innerHTML:`<div class="cf-stack cf-stack--loose">
   <header class="cf-cluster cf-cluster--between">
     <div class="cf-stack cf-stack--tight">
       <p class="cf-eyebrow-label">Platform team</p>
@@ -16454,7 +16346,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       <a slot="footer" class="cf-link" href="#report">See the reviews</a>
     </cf-card>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},f2=[`Sample1`,`Sample2`],u2.parameters={...u2.parameters,docs:{...u2.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},n4=[`Sample1`,`Sample2`],e4.parameters={...e4.parameters,docs:{...e4.parameters?.docs,source:{originalSource:`{
   "name": "Key figures and four cards",
   "args": {
     "innerHTML": "<div class=\\"cf-stack cf-stack--loose\\">\\n  <header class=\\"cf-cluster cf-cluster--between\\">\\n    <div class=\\"cf-stack cf-stack--tight\\">\\n      <p class=\\"cf-eyebrow-label\\">Platform team</p>\\n      <h1 class=\\"cf-page-title\\">Platform overview, October 2026</h1>\\n    </div>\\n    <cf-button variant=\\"secondary\\" icon-start=\\"download\\">Export</cf-button>\\n  </header>\\n  <cf-metric-strip period=\\"October 2026, compared with the month before\\">\\n    <cf-stat-block\\n      label=\\"Active projects\\"\\n      value=\\"1,284\\"\\n      delta=\\"47\\"\\n      direction=\\"increase\\"\\n      sentiment=\\"positive\\"\\n      context=\\"vs. September\\"\\n    ></cf-stat-block>\\n    <cf-stat-block\\n      label=\\"Monthly cloud spend\\"\\n      value=\\"$412K\\"\\n      delta=\\"$9K\\"\\n      direction=\\"decrease\\"\\n      sentiment=\\"positive\\"\\n      context=\\"vs. September\\"\\n    ></cf-stat-block>\\n    <cf-stat-block\\n      label=\\"Open security findings\\"\\n      value=\\"47\\"\\n      delta=\\"3\\"\\n      direction=\\"increase\\"\\n      sentiment=\\"negative\\"\\n      context=\\"vs. September\\"\\n    ></cf-stat-block>\\n    <cf-stat-block label=\\"Projects over budget\\" value=\\"4\\"></cf-stat-block>\\n  </cf-metric-strip>\\n  <div class=\\"cf-grid cf-grid--side-end\\">\\n    <cf-card\\n      heading=\\"Spend by team\\"\\n      heading-level=\\"2\\"\\n      meta=\\"Updated October 30, 2026, 6:00 a.m. UTC\\"\\n    >\\n      <div class=\\"cf-stack\\">\\n        <p class=\\"cf-body-text\\">\\n          <strong>Operations team is $4,750 over its October budget.</strong>\\n        </p>\\n        <cf-table\\n          data-inner=\\"spend\\"\\n          label=\\"Spend by team, October 2026\\"\\n          compact\\n        ></cf-table>\\n      </div>\\n      <a slot=\\"footer\\" class=\\"cf-link\\" href=\\"#report\\">View the cost report</a>\\n    </cf-card>\\n    <cf-card\\n      heading=\\"Open security findings\\"\\n      heading-level=\\"2\\"\\n      meta=\\"Updated October 30, 2026, 6:12 a.m. UTC\\"\\n    >\\n      <div class=\\"cf-stack\\">\\n        <p class=\\"cf-body-text\\">\\n          <strong>13 of 47 open findings are critical or high.</strong>\\n        </p>\\n        <cf-progress-bar\\n          label=\\"Critical\\"\\n          value=\\"2\\"\\n          max=\\"47\\"\\n          value-text=\\"2 findings\\"\\n          variant=\\"error\\"\\n          size=\\"sm\\"\\n        ></cf-progress-bar>\\n        <cf-progress-bar\\n          label=\\"High\\"\\n          value=\\"11\\"\\n          max=\\"47\\"\\n          value-text=\\"11 findings\\"\\n          variant=\\"error\\"\\n          size=\\"sm\\"\\n        ></cf-progress-bar>\\n        <cf-progress-bar\\n          label=\\"Medium\\"\\n          value=\\"21\\"\\n          max=\\"47\\"\\n          value-text=\\"21 findings\\"\\n          variant=\\"default\\"\\n          size=\\"sm\\"\\n        ></cf-progress-bar>\\n        <cf-progress-bar\\n          label=\\"Low\\"\\n          value=\\"13\\"\\n          max=\\"47\\"\\n          value-text=\\"13 findings\\"\\n          variant=\\"default\\"\\n          size=\\"sm\\"\\n        ></cf-progress-bar>\\n      </div>\\n      <a slot=\\"footer\\" class=\\"cf-link\\" href=\\"#report\\">Review findings</a>\\n    </cf-card>\\n  </div>\\n  <div class=\\"cf-grid cf-grid--side-start\\">\\n    <cf-card\\n      heading=\\"Project requests\\"\\n      heading-level=\\"2\\"\\n      meta=\\"Updated October 30, 2026, 7:45 a.m. UTC\\"\\n    >\\n      <div class=\\"cf-stack\\">\\n        <p class=\\"cf-body-text\\">\\n          <strong>9 requests wait for approval.</strong>\\n        </p>\\n        <div class=\\"cf-grid cf-grid--cols-2\\">\\n          <cf-stat-block label=\\"Waiting for approval\\" value=\\"9\\"></cf-stat-block>\\n          <cf-stat-block label=\\"Approved in October\\" value=\\"63\\"></cf-stat-block>\\n          <cf-stat-block label=\\"Declined in October\\" value=\\"2\\"></cf-stat-block>\\n          <cf-stat-block label=\\"Days to approve\\" value=\\"1.8\\"></cf-stat-block>\\n        </div>\\n      </div>\\n      <a slot=\\"footer\\" class=\\"cf-link\\" href=\\"#report\\">Open the queue</a>\\n    </cf-card>\\n    <cf-card\\n      heading=\\"Landing zone compliance\\"\\n      heading-level=\\"2\\"\\n      meta=\\"Updated October 30, 2026, 5:30 a.m. UTC\\"\\n    >\\n      <div class=\\"cf-stack\\">\\n        <p class=\\"cf-body-text\\">\\n          <strong>\\n            103 of 1,284 projects miss at least 1 baseline control.\\n          </strong>\\n        </p>\\n        <cf-progress-bar\\n          label=\\"Audit logging enabled\\"\\n          value=\\"1262\\"\\n          max=\\"1284\\"\\n          value-text=\\"1,262 of 1,284\\"\\n          variant=\\"success\\"\\n          size=\\"sm\\"\\n        ></cf-progress-bar>\\n        <cf-progress-bar\\n          label=\\"Organization policies applied\\"\\n          value=\\"1219\\"\\n          max=\\"1284\\"\\n          value-text=\\"1,219 of 1,284\\"\\n          variant=\\"success\\"\\n          size=\\"sm\\"\\n        ></cf-progress-bar>\\n        <cf-progress-bar\\n          label=\\"Network baseline met\\"\\n          value=\\"1181\\"\\n          max=\\"1284\\"\\n          value-text=\\"1,181 of 1,284\\"\\n          variant=\\"success\\"\\n          size=\\"sm\\"\\n        ></cf-progress-bar>\\n      </div>\\n      <a slot=\\"footer\\" class=\\"cf-link\\" href=\\"#report\\">\\n        See which controls fail\\n      </a>\\n    </cf-card>\\n  </div>\\n</div>",
@@ -16525,7 +16417,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...u2.parameters?.docs?.source}}},d2.parameters={...d2.parameters,docs:{...d2.parameters?.docs,source:{originalSource:`{
+}`,...e4.parameters?.docs?.source}}},t4.parameters={...t4.parameters,docs:{...t4.parameters?.docs,source:{originalSource:`{
   "name": "Two cards without key figures",
   "args": {
     "innerHTML": "<div class=\\"cf-stack cf-stack--loose\\">\\n  <header class=\\"cf-cluster cf-cluster--between\\">\\n    <div class=\\"cf-stack cf-stack--tight\\">\\n      <p class=\\"cf-eyebrow-label\\">Platform team</p>\\n      <h1 class=\\"cf-page-title\\">Security overview, October 2026</h1>\\n    </div>\\n  </header>\\n  <div class=\\"cf-grid cf-grid--cols-2\\">\\n    <cf-card\\n      heading=\\"Open security findings\\"\\n      heading-level=\\"2\\"\\n      meta=\\"Updated October 30, 2026, 6:12 a.m. UTC\\"\\n    >\\n      <div class=\\"cf-stack\\">\\n        <p class=\\"cf-body-text\\">\\n          <strong>13 of 47 open findings are critical or high.</strong>\\n        </p>\\n        <cf-progress-bar\\n          label=\\"Critical\\"\\n          value=\\"2\\"\\n          max=\\"47\\"\\n          value-text=\\"2 findings\\"\\n          variant=\\"error\\"\\n          size=\\"sm\\"\\n        ></cf-progress-bar>\\n        <cf-progress-bar\\n          label=\\"High\\"\\n          value=\\"11\\"\\n          max=\\"47\\"\\n          value-text=\\"11 findings\\"\\n          variant=\\"error\\"\\n          size=\\"sm\\"\\n        ></cf-progress-bar>\\n        <cf-progress-bar\\n          label=\\"Medium\\"\\n          value=\\"21\\"\\n          max=\\"47\\"\\n          value-text=\\"21 findings\\"\\n          variant=\\"default\\"\\n          size=\\"sm\\"\\n        ></cf-progress-bar>\\n        <cf-progress-bar\\n          label=\\"Low\\"\\n          value=\\"13\\"\\n          max=\\"47\\"\\n          value-text=\\"13 findings\\"\\n          variant=\\"default\\"\\n          size=\\"sm\\"\\n        ></cf-progress-bar>\\n      </div>\\n      <a slot=\\"footer\\" class=\\"cf-link\\" href=\\"#report\\">Review findings</a>\\n    </cf-card>\\n    <cf-card\\n      heading=\\"Access reviews\\"\\n      heading-level=\\"2\\"\\n      meta=\\"Updated October 30, 2026, 6:30 a.m. UTC\\"\\n    >\\n      <div class=\\"cf-stack\\">\\n        <p class=\\"cf-body-text\\">\\n          <strong>\\n            2 of 19 business units have not finished the review of October.\\n          </strong>\\n        </p>\\n        <cf-progress-bar\\n          label=\\"Reviews finished\\"\\n          value=\\"17\\"\\n          max=\\"19\\"\\n          value-text=\\"17 of 19\\"\\n          variant=\\"default\\"\\n          size=\\"sm\\"\\n        ></cf-progress-bar>\\n      </div>\\n      <a slot=\\"footer\\" class=\\"cf-link\\" href=\\"#report\\">See the reviews</a>\\n    </cf-card>\\n  </div>\\n</div>"
@@ -16538,7 +16430,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...d2.parameters?.docs?.source}}}})))()}var m2=e({Sample1:()=>g2,Sample2:()=>_2,__namedExportsOrder:()=>e4,default:()=>h2}),h2,g2,_2,e4;function t4(){return(t4=t((()=>{r(),h2={render:o,title:`Examples/Screens/Review decision`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The screen where a reviewer reads a request and its evidence, records one decision with a reason, and submits it. A [`grid`](?path=/docs/components-layout-primitives-grid--docs) with a side column holds the request and the checks as two [`key-value-list`](?path=/docs/components-content-key-value-list--docs)s, each check with a [`status`](?path=/docs/components-status-status--docs) pill, beside a [`card`](?path=/docs/components-cards-card--docs) with the form: a [`radio-group`](?path=/docs/components-inputs-radio-group--docs), a [`textarea`](?path=/docs/components-inputs-textarea--docs) and a button. After the decision, a [`callout`](?path=/docs/components-callouts-callout--docs) takes the place of the card and says what happens next. The page keeps the choice and the reason, and swaps the card for the callout."}},confection:{guidance:``,components:{},events:[]}}},g2={name:`The request and its evidence beside the decision`,args:{innerHTML:`<div class="cf-container cf-container--flush">
+}`,...t4.parameters?.docs?.source}}}})))()}var i4=e({Sample1:()=>o4,Sample2:()=>s4,__namedExportsOrder:()=>c4,default:()=>a4}),a4,o4,s4,c4;function l4(){return(l4=t((()=>{r(),a4={render:o,title:`Examples/Screens/Review decision`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The screen where a reviewer reads a request and its evidence, records one decision with a reason, and submits it. A [`grid`](?path=/docs/components-layout-primitives-grid--docs) with a side column holds the request and the checks as two [`key-value-list`](?path=/docs/components-content-key-value-list--docs)s, each check with a [`tag`](?path=/docs/components-data-display-tag--docs), beside a [`card`](?path=/docs/components-cards-card--docs) with the form: a [`radio-group`](?path=/docs/components-inputs-radio-group--docs), a [`textarea`](?path=/docs/components-inputs-textarea--docs) and a button. After the decision, a [`callout`](?path=/docs/components-callouts-callout--docs) takes the place of the card and says what happens next. The page keeps the choice and the reason, and swaps the card for the callout."}},confection:{guidance:``,components:{},events:[]}}},o4={name:`The request and its evidence beside the decision`,args:{innerHTML:`<div class="cf-container cf-container--flush">
   <div class="cf-grid cf-grid--side-end cf-grid--loose">
     <div class="cf-stack cf-stack--loose">
       <section class="cf-stack">
@@ -16557,19 +16449,19 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
           <cf-key-value-list-row label="Budget code">
             <div class="cf-cluster cf-cluster--between cf-cluster--nowrap">
               <span>Code 2410-REC-8812 is active for fiscal year 2027.</span>
-              <cf-status form="pill" tone="success" label="Passed"></cf-status>
+              <cf-tag mark="tone" tone="success" label="Passed"></cf-tag>
             </div>
           </cf-key-value-list-row>
           <cf-key-value-list-row label="Project name">
             <div class="cf-cluster cf-cluster--between cf-cluster--nowrap">
               <span>storefront-test follows the naming standard.</span>
-              <cf-status form="pill" tone="success" label="Passed"></cf-status>
+              <cf-tag mark="tone" tone="success" label="Passed"></cf-tag>
             </div>
           </cf-key-value-list-row>
           <cf-key-value-list-row label="Finance approval">
             <div class="cf-cluster cf-cluster--between cf-cluster--nowrap">
               <span>Signed by Priya Nair, October 29, 2026.</span>
-              <cf-status form="pill" tone="success" label="Attached"></cf-status>
+              <cf-tag mark="tone" tone="success" label="Attached"></cf-tag>
             </div>
           </cf-key-value-list-row>
           <cf-key-value-list-row label="Network exposure">
@@ -16578,7 +16470,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
                 1 service requests a public address. The policy allows this only
                 with an exception.
               </span>
-              <cf-status form="pill" tone="warning" label="Needs attention"></cf-status>
+              <cf-tag mark="tone" tone="warning" label="Needs attention"></cf-tag>
             </div>
           </cf-key-value-list-row>
         </cf-key-value-list>
@@ -16606,7 +16498,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </cf-form>
     </cf-card>
   </div>
-</div>`,innerSettings:{decision:{options:[{value:`approve`,label:`Approve`,hint:`The platform team creates the project within 2 business days.`},{value:`return`,label:`Return for changes`,hint:`The requester edits the request and submits it again.`},{value:`reject`,label:`Reject`,hint:`The request is closed.`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},_2={name:`After the decision`,args:{innerHTML:`<div class="cf-container cf-container--flush">
+</div>`,innerSettings:{decision:{options:[{value:`approve`,label:`Approve`,hint:`The platform team creates the project within 2 business days.`},{value:`return`,label:`Return for changes`,hint:`The requester edits the request and submits it again.`},{value:`reject`,label:`Reject`,hint:`The request is closed.`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},s4={name:`After the decision`,args:{innerHTML:`<div class="cf-container cf-container--flush">
   <div class="cf-grid cf-grid--side-end cf-grid--loose">
     <div class="cf-stack cf-stack--loose">
       <section class="cf-stack">
@@ -16632,10 +16524,10 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       <cf-button slot="actions" variant="secondary" href="#approvals">Back to approvals</cf-button>
     </cf-callout>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},e4=[`Sample1`,`Sample2`],g2.parameters={...g2.parameters,docs:{...g2.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},c4=[`Sample1`,`Sample2`],o4.parameters={...o4.parameters,docs:{...o4.parameters?.docs,source:{originalSource:`{
   "name": "The request and its evidence beside the decision",
   "args": {
-    "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-grid cf-grid--side-end cf-grid--loose\\">\\n    <div class=\\"cf-stack cf-stack--loose\\">\\n      <section class=\\"cf-stack\\">\\n        <h2 class=\\"cf-section-heading\\">Request summary</h2>\\n        <cf-key-value-list variant=\\"bordered\\">\\n          <cf-key-value-list-row label=\\"Request\\">REQ-2026-0412</cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Asks for\\">A new Test project, storefront-test</cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Requested by\\">Dana Ortiz</cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Monthly budget\\">$12,000</cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Submitted\\">October 30, 2026</cf-key-value-list-row>\\n        </cf-key-value-list>\\n      </section>\\n      <section class=\\"cf-stack\\">\\n        <h2 class=\\"cf-section-heading\\">Evidence</h2>\\n        <cf-key-value-list variant=\\"bordered\\">\\n          <cf-key-value-list-row label=\\"Budget code\\">\\n            <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n              <span>Code 2410-REC-8812 is active for fiscal year 2027.</span>\\n              <cf-status form=\\"pill\\" tone=\\"success\\" label=\\"Passed\\"></cf-status>\\n            </div>\\n          </cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Project name\\">\\n            <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n              <span>storefront-test follows the naming standard.</span>\\n              <cf-status form=\\"pill\\" tone=\\"success\\" label=\\"Passed\\"></cf-status>\\n            </div>\\n          </cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Finance approval\\">\\n            <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n              <span>Signed by Priya Nair, October 29, 2026.</span>\\n              <cf-status form=\\"pill\\" tone=\\"success\\" label=\\"Attached\\"></cf-status>\\n            </div>\\n          </cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Network exposure\\">\\n            <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n              <span>\\n                1 service requests a public address. The policy allows this only\\n                with an exception.\\n              </span>\\n              <cf-status form=\\"pill\\" tone=\\"warning\\" label=\\"Needs attention\\"></cf-status>\\n            </div>\\n          </cf-key-value-list-row>\\n        </cf-key-value-list>\\n      </section>\\n    </div>\\n    <cf-card heading=\\"Your decision\\" heading-level=\\"2\\">\\n      <cf-form>\\n        <form novalidate class=\\"cf-stack\\">\\n          <cf-radio-group\\n            data-inner=\\"decision\\"\\n            name=\\"decision\\"\\n            label=\\"Decision\\"\\n            required\\n          ></cf-radio-group>\\n          <cf-textarea\\n            name=\\"reason\\"\\n            label=\\"Reason for the requester\\"\\n            hint=\\"Say what must change.\\"\\n            rows=\\"4\\"\\n          ></cf-textarea>\\n          <div class=\\"cf-cluster\\">\\n            <cf-button type=\\"submit\\">Submit decision</cf-button>\\n          </div>\\n        </form>\\n      </cf-form>\\n    </cf-card>\\n  </div>\\n</div>",
+    "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-grid cf-grid--side-end cf-grid--loose\\">\\n    <div class=\\"cf-stack cf-stack--loose\\">\\n      <section class=\\"cf-stack\\">\\n        <h2 class=\\"cf-section-heading\\">Request summary</h2>\\n        <cf-key-value-list variant=\\"bordered\\">\\n          <cf-key-value-list-row label=\\"Request\\">REQ-2026-0412</cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Asks for\\">A new Test project, storefront-test</cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Requested by\\">Dana Ortiz</cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Monthly budget\\">$12,000</cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Submitted\\">October 30, 2026</cf-key-value-list-row>\\n        </cf-key-value-list>\\n      </section>\\n      <section class=\\"cf-stack\\">\\n        <h2 class=\\"cf-section-heading\\">Evidence</h2>\\n        <cf-key-value-list variant=\\"bordered\\">\\n          <cf-key-value-list-row label=\\"Budget code\\">\\n            <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n              <span>Code 2410-REC-8812 is active for fiscal year 2027.</span>\\n              <cf-tag mark=\\"tone\\" tone=\\"success\\" label=\\"Passed\\"></cf-tag>\\n            </div>\\n          </cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Project name\\">\\n            <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n              <span>storefront-test follows the naming standard.</span>\\n              <cf-tag mark=\\"tone\\" tone=\\"success\\" label=\\"Passed\\"></cf-tag>\\n            </div>\\n          </cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Finance approval\\">\\n            <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n              <span>Signed by Priya Nair, October 29, 2026.</span>\\n              <cf-tag mark=\\"tone\\" tone=\\"success\\" label=\\"Attached\\"></cf-tag>\\n            </div>\\n          </cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Network exposure\\">\\n            <div class=\\"cf-cluster cf-cluster--between cf-cluster--nowrap\\">\\n              <span>\\n                1 service requests a public address. The policy allows this only\\n                with an exception.\\n              </span>\\n              <cf-tag mark=\\"tone\\" tone=\\"warning\\" label=\\"Needs attention\\"></cf-tag>\\n            </div>\\n          </cf-key-value-list-row>\\n        </cf-key-value-list>\\n      </section>\\n    </div>\\n    <cf-card heading=\\"Your decision\\" heading-level=\\"2\\">\\n      <cf-form>\\n        <form novalidate class=\\"cf-stack\\">\\n          <cf-radio-group\\n            data-inner=\\"decision\\"\\n            name=\\"decision\\"\\n            label=\\"Decision\\"\\n            required\\n          ></cf-radio-group>\\n          <cf-textarea\\n            name=\\"reason\\"\\n            label=\\"Reason for the requester\\"\\n            hint=\\"Say what must change.\\"\\n            rows=\\"4\\"\\n          ></cf-textarea>\\n          <div class=\\"cf-cluster\\">\\n            <cf-button type=\\"submit\\">Submit decision</cf-button>\\n          </div>\\n        </form>\\n      </cf-form>\\n    </cf-card>\\n  </div>\\n</div>",
     "innerSettings": {
       "decision": {
         "options": [
@@ -16666,7 +16558,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...g2.parameters?.docs?.source}}},_2.parameters={..._2.parameters,docs:{..._2.parameters?.docs,source:{originalSource:`{
+}`,...o4.parameters?.docs?.source}}},s4.parameters={...s4.parameters,docs:{...s4.parameters?.docs,source:{originalSource:`{
   "name": "After the decision",
   "args": {
     "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-grid cf-grid--side-end cf-grid--loose\\">\\n    <div class=\\"cf-stack cf-stack--loose\\">\\n      <section class=\\"cf-stack\\">\\n        <h2 class=\\"cf-section-heading\\">Request summary</h2>\\n        <cf-key-value-list variant=\\"bordered\\">\\n          <cf-key-value-list-row label=\\"Request\\">REQ-2026-0412</cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Asks for\\">A new Test project, storefront-test</cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Requested by\\">Dana Ortiz</cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Monthly budget\\">$12,000</cf-key-value-list-row>\\n          <cf-key-value-list-row label=\\"Submitted\\">October 30, 2026</cf-key-value-list-row>\\n        </cf-key-value-list>\\n      </section>\\n    </div>\\n    <cf-callout\\n      variant=\\"warning\\"\\n      heading=\\"Request REQ-2026-0412 is returned\\"\\n      live\\n    >\\n      <p>\\n        Dana Ortiz receives an email with your reason and can submit the request\\n        again by Monday, November 16, 2026.\\n      </p>\\n      <cf-button slot=\\"actions\\" variant=\\"secondary\\" href=\\"#approvals\\">Back to approvals</cf-button>\\n    </cf-callout>\\n  </div>\\n</div>"
@@ -16679,7 +16571,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,..._2.parameters?.docs?.source}}}})))()}var n4=e({Sample1:()=>i4,Sample2:()=>a4,Sample3:()=>o4,__namedExportsOrder:()=>s4,default:()=>r4}),r4,i4,a4,o4,s4;function c4(){return(c4=t((()=>{r(),r4={render:o,title:`Examples/Screens/Settings screen`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The settings of one thing in groups, with a menu at the side and one group showing at a time. It is [`tabs`](?path=/docs/components-navigation-tabs--docs) with the tabs down the side: each panel has a label and an icon, and choosing a tab shows its group. A group opens with a [`section-heading`](?path=/docs/components-text-styles-section-heading--docs) and a line of [`caption-text`](?path=/docs/components-text-styles-caption-text--docs). A setting that saves at once is a [`switch`](?path=/docs/components-inputs-switch--docs). Settings that save together stand in a [`form`](?path=/docs/components-inputs-form--docs) with its buttons under a [`divider`](?path=/docs/components-content-divider--docs) and an [`inline-message`](?path=/docs/components-feedback-inline-message--docs) that says whether there are unsaved changes. An action that cannot be undone is a row with its consequence in words and a secondary button, and the page asks again in a dialog."}},confection:{guidance:``,components:{},events:[]}}},i4={name:`Switches that save at once`,args:{innerHTML:`<cf-tabs orientation="vertical" label="Project settings" selected="0">
+}`,...s4.parameters?.docs?.source}}}})))()}var u4=e({Sample1:()=>f4,Sample2:()=>p4,Sample3:()=>m4,__namedExportsOrder:()=>h4,default:()=>d4}),d4,f4,p4,m4,h4;function g4(){return(g4=t((()=>{r(),d4={render:o,title:`Examples/Screens/Settings screen`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The settings of one thing in groups, with a menu at the side and one group showing at a time. It is [`tabs`](?path=/docs/components-navigation-tabs--docs) with the tabs down the side: each panel has a label and an icon, and choosing a tab shows its group. A group opens with a [`section-heading`](?path=/docs/components-text-styles-section-heading--docs) and a line of [`caption-text`](?path=/docs/components-text-styles-caption-text--docs). A setting that saves at once is a [`switch`](?path=/docs/components-inputs-switch--docs). Settings that save together stand in a [`form`](?path=/docs/components-inputs-form--docs) with its buttons under a [`divider`](?path=/docs/components-content-divider--docs) and an [`inline-message`](?path=/docs/components-feedback-inline-message--docs) that says whether there are unsaved changes. An action that cannot be undone is a row with its consequence in words and a secondary button, and the page asks again in a dialog."}},confection:{guidance:``,components:{},events:[]}}},f4={name:`Switches that save at once`,args:{innerHTML:`<cf-tabs orientation="vertical" label="Project settings" selected="0">
   <cf-tabs-panel label="Notifications" icon-start="bell">
     <div class="cf-stack">
       <header class="cf-stack cf-stack--tight">
@@ -16801,7 +16693,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </cf-tabs-panel>
-</cf-tabs>`,innerSettings:{threshold:{options:[{value:`50`,label:`50 percent of the budget`},{value:`80`,label:`80 percent of the budget`},{value:`90`,label:`90 percent of the budget`},{value:`100`,label:`100 percent of the budget`}]},region:{options:[{value:`region-one`,label:`Region one`},{value:`region-two`,label:`Region two`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},a4={name:`A form with unsaved changes`,args:{innerHTML:`<cf-tabs orientation="vertical" label="Project settings" selected="1">
+</cf-tabs>`,innerSettings:{threshold:{options:[{value:`50`,label:`50 percent of the budget`},{value:`80`,label:`80 percent of the budget`},{value:`90`,label:`90 percent of the budget`},{value:`100`,label:`100 percent of the budget`}]},region:{options:[{value:`region-one`,label:`Region one`},{value:`region-two`,label:`Region two`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},p4={name:`A form with unsaved changes`,args:{innerHTML:`<cf-tabs orientation="vertical" label="Project settings" selected="1">
   <cf-tabs-panel label="Notifications" icon-start="bell">
     <div class="cf-stack">
       <header class="cf-stack cf-stack--tight">
@@ -16923,7 +16815,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </cf-tabs-panel>
-</cf-tabs>`,innerSettings:{threshold:{options:[{value:`50`,label:`50 percent of the budget`},{value:`80`,label:`80 percent of the budget`},{value:`90`,label:`90 percent of the budget`},{value:`100`,label:`100 percent of the budget`}]},region:{options:[{value:`region-one`,label:`Region one`},{value:`region-two`,label:`Region two`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},o4={name:`Actions that cannot be undone`,args:{innerHTML:`<cf-tabs orientation="vertical" label="Project settings" selected="3">
+</cf-tabs>`,innerSettings:{threshold:{options:[{value:`50`,label:`50 percent of the budget`},{value:`80`,label:`80 percent of the budget`},{value:`90`,label:`90 percent of the budget`},{value:`100`,label:`100 percent of the budget`}]},region:{options:[{value:`region-one`,label:`Region one`},{value:`region-two`,label:`Region two`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},m4={name:`Actions that cannot be undone`,args:{innerHTML:`<cf-tabs orientation="vertical" label="Project settings" selected="3">
   <cf-tabs-panel label="Notifications" icon-start="bell">
     <div class="cf-stack">
       <header class="cf-stack cf-stack--tight">
@@ -17045,7 +16937,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </cf-tabs-panel>
-</cf-tabs>`,innerSettings:{threshold:{options:[{value:`50`,label:`50 percent of the budget`},{value:`80`,label:`80 percent of the budget`},{value:`90`,label:`90 percent of the budget`},{value:`100`,label:`100 percent of the budget`}]},region:{options:[{value:`region-one`,label:`Region one`},{value:`region-two`,label:`Region two`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},s4=[`Sample1`,`Sample2`,`Sample3`],i4.parameters={...i4.parameters,docs:{...i4.parameters?.docs,source:{originalSource:`{
+</cf-tabs>`,innerSettings:{threshold:{options:[{value:`50`,label:`50 percent of the budget`},{value:`80`,label:`80 percent of the budget`},{value:`90`,label:`90 percent of the budget`},{value:`100`,label:`100 percent of the budget`}]},region:{options:[{value:`region-one`,label:`Region one`},{value:`region-two`,label:`Region two`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},h4=[`Sample1`,`Sample2`,`Sample3`],f4.parameters={...f4.parameters,docs:{...f4.parameters?.docs,source:{originalSource:`{
   "name": "Switches that save at once",
   "args": {
     "innerHTML": "<cf-tabs orientation=\\"vertical\\" label=\\"Project settings\\" selected=\\"0\\">\\n  <cf-tabs-panel label=\\"Notifications\\" icon-start=\\"bell\\">\\n    <div class=\\"cf-stack\\">\\n      <header class=\\"cf-stack cf-stack--tight\\">\\n        <h2 class=\\"cf-section-heading\\">Notifications</h2>\\n        <p class=\\"cf-caption-text\\">Each switch saves when you change it.</p>\\n      </header>\\n      <cf-switch\\n        label=\\"Email me when a budget threshold is reached\\"\\n        hint=\\"Sent once for each threshold.\\"\\n        show-state\\n        checked\\n      ></cf-switch>\\n      <cf-switch\\n        label=\\"Email me about new critical security findings\\"\\n        hint=\\"Sent within 1 hour of the finding.\\"\\n        show-state\\n        checked\\n      ></cf-switch>\\n      <cf-switch\\n        label=\\"Send me a weekly cost summary\\"\\n        hint=\\"Sent on Mondays at 7 a.m. UTC.\\"\\n        show-state\\n      ></cf-switch>\\n    </div>\\n  </cf-tabs-panel>\\n  <cf-tabs-panel label=\\"Budget alerts\\" icon-start=\\"chart\\">\\n    <cf-form>\\n      <form novalidate class=\\"cf-stack\\">\\n        <header class=\\"cf-stack cf-stack--tight\\">\\n          <h2 class=\\"cf-section-heading\\">Budget alerts</h2>\\n          <p class=\\"cf-caption-text\\">\\n            The platform team sends an alert to these addresses when spend\\n            reaches the threshold in a month.\\n          </p>\\n        </header>\\n        <cf-text-input\\n          name=\\"budget\\"\\n          label=\\"Monthly budget\\"\\n          prefix-text=\\"$\\"\\n          inputmode=\\"numeric\\"\\n          width=\\"md\\"\\n          hint=\\"In whole dollars.\\"\\n          value=\\"60000\\"\\n        ></cf-text-input>\\n        <cf-select\\n          name=\\"threshold\\"\\n          label=\\"Send an alert when spend reaches\\"\\n          data-inner=\\"threshold\\"\\n          value=\\"90\\"\\n        ></cf-select>\\n        <cf-text-input\\n          name=\\"to\\"\\n          label=\\"Send alerts to\\"\\n          hint=\\"Use a group address.\\"\\n          value=\\"storefront-owners@example.test\\"\\n        ></cf-text-input>\\n        <hr class=\\"cf-divider\\">\\n        <div class=\\"cf-cluster\\">\\n          <cf-button type=\\"submit\\">Save budget alerts</cf-button>\\n          <cf-button variant=\\"tertiary\\">Cancel</cf-button>\\n          <cf-inline-message plain live=\\"status\\">You have unsaved changes.</cf-inline-message>\\n        </div>\\n      </form>\\n    </cf-form>\\n  </cf-tabs-panel>\\n  <cf-tabs-panel label=\\"Project defaults\\" icon-start=\\"settings\\">\\n    <cf-form>\\n      <form novalidate class=\\"cf-stack\\">\\n        <header class=\\"cf-stack cf-stack--tight\\">\\n          <h2 class=\\"cf-section-heading\\">Project defaults</h2>\\n          <p class=\\"cf-caption-text\\">\\n            New resources start with these settings.\\n          </p>\\n        </header>\\n        <cf-select\\n          name=\\"region\\"\\n          label=\\"Default region\\"\\n          data-inner=\\"region\\"\\n          value=\\"region-one\\"\\n        ></cf-select>\\n        <cf-checkbox\\n          name=\\"approval\\"\\n          label=\\"Require approval before changes to production\\"\\n          hint=\\"A project owner approves each change before it applies.\\"\\n          checked\\n        ></cf-checkbox>\\n        <hr class=\\"cf-divider\\">\\n        <div class=\\"cf-cluster\\">\\n          <cf-button type=\\"submit\\">Save project defaults</cf-button>\\n          <cf-button variant=\\"tertiary\\">Cancel</cf-button>\\n          <cf-inline-message variant=\\"success\\" plain live=\\"status\\">Project defaults saved.</cf-inline-message>\\n        </div>\\n      </form>\\n    </cf-form>\\n  </cf-tabs-panel>\\n  <cf-tabs-panel label=\\"Irreversible actions\\" icon-start=\\"warning\\">\\n    <div class=\\"cf-stack\\">\\n      <header class=\\"cf-stack cf-stack--tight\\">\\n        <h2 class=\\"cf-section-heading\\">Irreversible actions</h2>\\n        <p class=\\"cf-caption-text\\">\\n          These actions affect every user of the project. Only project owners\\n          can use them.\\n        </p>\\n      </header>\\n      <div class=\\"cf-cluster cf-cluster--between\\">\\n        <div class=\\"cf-stack cf-stack--tight\\">\\n          <strong>Archive this project</strong><span class=\\"cf-caption-text\\">The\\n          project becomes read only. You can restore it within 90 days.</span>\\n        </div>\\n        <cf-button variant=\\"secondary\\" icon-start=\\"document\\">Archive project</cf-button>\\n      </div>\\n      <hr class=\\"cf-divider\\">\\n      <div class=\\"cf-cluster cf-cluster--between\\">\\n        <div class=\\"cf-stack cf-stack--tight\\">\\n          <strong>Delete this project</strong><span class=\\"cf-caption-text\\">The\\n          project and all of its resources are removed after 30 days.</span>\\n        </div>\\n        <cf-button variant=\\"secondary\\" icon-start=\\"trash\\">Delete project</cf-button>\\n      </div>\\n    </div>\\n  </cf-tabs-panel>\\n</cf-tabs>",
@@ -17092,7 +16984,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...i4.parameters?.docs?.source}}},a4.parameters={...a4.parameters,docs:{...a4.parameters?.docs,source:{originalSource:`{
+}`,...f4.parameters?.docs?.source}}},p4.parameters={...p4.parameters,docs:{...p4.parameters?.docs,source:{originalSource:`{
   "name": "A form with unsaved changes",
   "args": {
     "innerHTML": "<cf-tabs orientation=\\"vertical\\" label=\\"Project settings\\" selected=\\"1\\">\\n  <cf-tabs-panel label=\\"Notifications\\" icon-start=\\"bell\\">\\n    <div class=\\"cf-stack\\">\\n      <header class=\\"cf-stack cf-stack--tight\\">\\n        <h2 class=\\"cf-section-heading\\">Notifications</h2>\\n        <p class=\\"cf-caption-text\\">Each switch saves when you change it.</p>\\n      </header>\\n      <cf-switch\\n        label=\\"Email me when a budget threshold is reached\\"\\n        hint=\\"Sent once for each threshold.\\"\\n        show-state\\n        checked\\n      ></cf-switch>\\n      <cf-switch\\n        label=\\"Email me about new critical security findings\\"\\n        hint=\\"Sent within 1 hour of the finding.\\"\\n        show-state\\n        checked\\n      ></cf-switch>\\n      <cf-switch\\n        label=\\"Send me a weekly cost summary\\"\\n        hint=\\"Sent on Mondays at 7 a.m. UTC.\\"\\n        show-state\\n      ></cf-switch>\\n    </div>\\n  </cf-tabs-panel>\\n  <cf-tabs-panel label=\\"Budget alerts\\" icon-start=\\"chart\\">\\n    <cf-form>\\n      <form novalidate class=\\"cf-stack\\">\\n        <header class=\\"cf-stack cf-stack--tight\\">\\n          <h2 class=\\"cf-section-heading\\">Budget alerts</h2>\\n          <p class=\\"cf-caption-text\\">\\n            The platform team sends an alert to these addresses when spend\\n            reaches the threshold in a month.\\n          </p>\\n        </header>\\n        <cf-text-input\\n          name=\\"budget\\"\\n          label=\\"Monthly budget\\"\\n          prefix-text=\\"$\\"\\n          inputmode=\\"numeric\\"\\n          width=\\"md\\"\\n          hint=\\"In whole dollars.\\"\\n          value=\\"60000\\"\\n        ></cf-text-input>\\n        <cf-select\\n          name=\\"threshold\\"\\n          label=\\"Send an alert when spend reaches\\"\\n          data-inner=\\"threshold\\"\\n          value=\\"90\\"\\n        ></cf-select>\\n        <cf-text-input\\n          name=\\"to\\"\\n          label=\\"Send alerts to\\"\\n          hint=\\"Use a group address.\\"\\n          value=\\"storefront-owners@example.test\\"\\n        ></cf-text-input>\\n        <hr class=\\"cf-divider\\">\\n        <div class=\\"cf-cluster\\">\\n          <cf-button type=\\"submit\\">Save budget alerts</cf-button>\\n          <cf-button variant=\\"tertiary\\">Cancel</cf-button>\\n          <cf-inline-message plain live=\\"status\\">You have unsaved changes.</cf-inline-message>\\n        </div>\\n      </form>\\n    </cf-form>\\n  </cf-tabs-panel>\\n  <cf-tabs-panel label=\\"Project defaults\\" icon-start=\\"settings\\">\\n    <cf-form>\\n      <form novalidate class=\\"cf-stack\\">\\n        <header class=\\"cf-stack cf-stack--tight\\">\\n          <h2 class=\\"cf-section-heading\\">Project defaults</h2>\\n          <p class=\\"cf-caption-text\\">\\n            New resources start with these settings.\\n          </p>\\n        </header>\\n        <cf-select\\n          name=\\"region\\"\\n          label=\\"Default region\\"\\n          data-inner=\\"region\\"\\n          value=\\"region-one\\"\\n        ></cf-select>\\n        <cf-checkbox\\n          name=\\"approval\\"\\n          label=\\"Require approval before changes to production\\"\\n          hint=\\"A project owner approves each change before it applies.\\"\\n          checked\\n        ></cf-checkbox>\\n        <hr class=\\"cf-divider\\">\\n        <div class=\\"cf-cluster\\">\\n          <cf-button type=\\"submit\\">Save project defaults</cf-button>\\n          <cf-button variant=\\"tertiary\\">Cancel</cf-button>\\n          <cf-inline-message variant=\\"success\\" plain live=\\"status\\">Project defaults saved.</cf-inline-message>\\n        </div>\\n      </form>\\n    </cf-form>\\n  </cf-tabs-panel>\\n  <cf-tabs-panel label=\\"Irreversible actions\\" icon-start=\\"warning\\">\\n    <div class=\\"cf-stack\\">\\n      <header class=\\"cf-stack cf-stack--tight\\">\\n        <h2 class=\\"cf-section-heading\\">Irreversible actions</h2>\\n        <p class=\\"cf-caption-text\\">\\n          These actions affect every user of the project. Only project owners\\n          can use them.\\n        </p>\\n      </header>\\n      <div class=\\"cf-cluster cf-cluster--between\\">\\n        <div class=\\"cf-stack cf-stack--tight\\">\\n          <strong>Archive this project</strong><span class=\\"cf-caption-text\\">The\\n          project becomes read only. You can restore it within 90 days.</span>\\n        </div>\\n        <cf-button variant=\\"secondary\\" icon-start=\\"document\\">Archive project</cf-button>\\n      </div>\\n      <hr class=\\"cf-divider\\">\\n      <div class=\\"cf-cluster cf-cluster--between\\">\\n        <div class=\\"cf-stack cf-stack--tight\\">\\n          <strong>Delete this project</strong><span class=\\"cf-caption-text\\">The\\n          project and all of its resources are removed after 30 days.</span>\\n        </div>\\n        <cf-button variant=\\"secondary\\" icon-start=\\"trash\\">Delete project</cf-button>\\n      </div>\\n    </div>\\n  </cf-tabs-panel>\\n</cf-tabs>",
@@ -17139,7 +17031,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...a4.parameters?.docs?.source}}},o4.parameters={...o4.parameters,docs:{...o4.parameters?.docs,source:{originalSource:`{
+}`,...p4.parameters?.docs?.source}}},m4.parameters={...m4.parameters,docs:{...m4.parameters?.docs,source:{originalSource:`{
   "name": "Actions that cannot be undone",
   "args": {
     "innerHTML": "<cf-tabs orientation=\\"vertical\\" label=\\"Project settings\\" selected=\\"3\\">\\n  <cf-tabs-panel label=\\"Notifications\\" icon-start=\\"bell\\">\\n    <div class=\\"cf-stack\\">\\n      <header class=\\"cf-stack cf-stack--tight\\">\\n        <h2 class=\\"cf-section-heading\\">Notifications</h2>\\n        <p class=\\"cf-caption-text\\">Each switch saves when you change it.</p>\\n      </header>\\n      <cf-switch\\n        label=\\"Email me when a budget threshold is reached\\"\\n        hint=\\"Sent once for each threshold.\\"\\n        show-state\\n        checked\\n      ></cf-switch>\\n      <cf-switch\\n        label=\\"Email me about new critical security findings\\"\\n        hint=\\"Sent within 1 hour of the finding.\\"\\n        show-state\\n        checked\\n      ></cf-switch>\\n      <cf-switch\\n        label=\\"Send me a weekly cost summary\\"\\n        hint=\\"Sent on Mondays at 7 a.m. UTC.\\"\\n        show-state\\n      ></cf-switch>\\n    </div>\\n  </cf-tabs-panel>\\n  <cf-tabs-panel label=\\"Budget alerts\\" icon-start=\\"chart\\">\\n    <cf-form>\\n      <form novalidate class=\\"cf-stack\\">\\n        <header class=\\"cf-stack cf-stack--tight\\">\\n          <h2 class=\\"cf-section-heading\\">Budget alerts</h2>\\n          <p class=\\"cf-caption-text\\">\\n            The platform team sends an alert to these addresses when spend\\n            reaches the threshold in a month.\\n          </p>\\n        </header>\\n        <cf-text-input\\n          name=\\"budget\\"\\n          label=\\"Monthly budget\\"\\n          prefix-text=\\"$\\"\\n          inputmode=\\"numeric\\"\\n          width=\\"md\\"\\n          hint=\\"In whole dollars.\\"\\n          value=\\"60000\\"\\n        ></cf-text-input>\\n        <cf-select\\n          name=\\"threshold\\"\\n          label=\\"Send an alert when spend reaches\\"\\n          data-inner=\\"threshold\\"\\n          value=\\"90\\"\\n        ></cf-select>\\n        <cf-text-input\\n          name=\\"to\\"\\n          label=\\"Send alerts to\\"\\n          hint=\\"Use a group address.\\"\\n          value=\\"storefront-owners@example.test\\"\\n        ></cf-text-input>\\n        <hr class=\\"cf-divider\\">\\n        <div class=\\"cf-cluster\\">\\n          <cf-button type=\\"submit\\">Save budget alerts</cf-button>\\n          <cf-button variant=\\"tertiary\\">Cancel</cf-button>\\n          <cf-inline-message plain live=\\"status\\">You have unsaved changes.</cf-inline-message>\\n        </div>\\n      </form>\\n    </cf-form>\\n  </cf-tabs-panel>\\n  <cf-tabs-panel label=\\"Project defaults\\" icon-start=\\"settings\\">\\n    <cf-form>\\n      <form novalidate class=\\"cf-stack\\">\\n        <header class=\\"cf-stack cf-stack--tight\\">\\n          <h2 class=\\"cf-section-heading\\">Project defaults</h2>\\n          <p class=\\"cf-caption-text\\">\\n            New resources start with these settings.\\n          </p>\\n        </header>\\n        <cf-select\\n          name=\\"region\\"\\n          label=\\"Default region\\"\\n          data-inner=\\"region\\"\\n          value=\\"region-one\\"\\n        ></cf-select>\\n        <cf-checkbox\\n          name=\\"approval\\"\\n          label=\\"Require approval before changes to production\\"\\n          hint=\\"A project owner approves each change before it applies.\\"\\n          checked\\n        ></cf-checkbox>\\n        <hr class=\\"cf-divider\\">\\n        <div class=\\"cf-cluster\\">\\n          <cf-button type=\\"submit\\">Save project defaults</cf-button>\\n          <cf-button variant=\\"tertiary\\">Cancel</cf-button>\\n          <cf-inline-message variant=\\"success\\" plain live=\\"status\\">Project defaults saved.</cf-inline-message>\\n        </div>\\n      </form>\\n    </cf-form>\\n  </cf-tabs-panel>\\n  <cf-tabs-panel label=\\"Irreversible actions\\" icon-start=\\"warning\\">\\n    <div class=\\"cf-stack\\">\\n      <header class=\\"cf-stack cf-stack--tight\\">\\n        <h2 class=\\"cf-section-heading\\">Irreversible actions</h2>\\n        <p class=\\"cf-caption-text\\">\\n          These actions affect every user of the project. Only project owners\\n          can use them.\\n        </p>\\n      </header>\\n      <div class=\\"cf-cluster cf-cluster--between\\">\\n        <div class=\\"cf-stack cf-stack--tight\\">\\n          <strong>Archive this project</strong><span class=\\"cf-caption-text\\">The\\n          project becomes read only. You can restore it within 90 days.</span>\\n        </div>\\n        <cf-button variant=\\"secondary\\" icon-start=\\"document\\">Archive project</cf-button>\\n      </div>\\n      <hr class=\\"cf-divider\\">\\n      <div class=\\"cf-cluster cf-cluster--between\\">\\n        <div class=\\"cf-stack cf-stack--tight\\">\\n          <strong>Delete this project</strong><span class=\\"cf-caption-text\\">The\\n          project and all of its resources are removed after 30 days.</span>\\n        </div>\\n        <cf-button variant=\\"secondary\\" icon-start=\\"trash\\">Delete project</cf-button>\\n      </div>\\n    </div>\\n  </cf-tabs-panel>\\n</cf-tabs>",
@@ -17186,11 +17078,16 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...o4.parameters?.docs?.source}}}})))()}var l4=e({Sample1:()=>d4,Sample2:()=>f4,__namedExportsOrder:()=>p4,default:()=>u4}),u4,d4,f4,p4;function m4(){return(m4=t((()=>{r(),u4={render:o,title:`Examples/Slides/Agenda slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The parts of a talk in order, each with its time, and what the talk is for. It is a [`slide-frame`](?path=/docs/components-slides-slide-frame--docs) with an [`ordered-list`](?path=/docs/components-content-ordered-list--docs), where each row is a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs) of the title and its time, and a plain [`callout`](?path=/docs/components-callouts-callout--docs) with the decision. The current part carries a [`status`](?path=/docs/components-status-status--docs) pill. Show it again between two parts with the current row marked."}},confection:{guidance:``,components:{},events:[]}}},d4={name:`Before the first part`,args:{innerHTML:`<section class="cf-slide-frame" aria-labelledby="agenda-start">
-  <header class="cf-slide-frame__header">
-    <h2 class="cf-slide-frame__title" id="agenda-start">Agenda</h2>
+}`,...m4.parameters?.docs?.source}}}})))()}var _4=e({Sample1:()=>t3,Sample2:()=>n3,__namedExportsOrder:()=>r3,default:()=>e3}),e3,t3,n3,r3;function i3(){return(i3=t((()=>{r(),e3={render:o,title:`Examples/Slides/Agenda slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The parts of a talk in order, each with its time, and what the talk is for. It is a slide with an [`ordered-list`](?path=/docs/components-content-ordered-list--docs), where each row is a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs) of the title and its time, and a plain [`callout`](?path=/docs/components-callouts-callout--docs) with the decision. The current part carries a [`tag`](?path=/docs/components-data-display-tag--docs). Show it again between two parts with the current row marked."}},confection:{guidance:``,components:{},events:[]}}},t3={name:`Before the first part`,args:{innerHTML:`<section
+  class="cf-band cf-stack"
+  aria-labelledby="agenda-start"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+>
+  <header class="cf-stack cf-stack--tight">
+    <h2 class="cf-heading cf-heading--display-sm" id="agenda-start">Agenda</h2>
   </header>
-  <div class="cf-slide-frame__body">
+  <div class="cf-stack" style="flex: 1">
     <cf-ordered-list variant="spaced">
       <li>
         <div class="cf-cluster cf-cluster--between">
@@ -17219,15 +17116,20 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
     </cf-ordered-list>
     <cf-callout variant="neutral" plain>Decision needed: approve the migration budget for 2027, $1,250,000.</cf-callout>
   </div>
-  <footer class="cf-slide-footer">
-    <p class="cf-slide-footer__name">Cloud platform briefing, October 2026</p>
-    <p class="cf-slide-footer__number">2</p>
+  <footer class="cf-cluster cf-cluster--between">
+    <span class="cf-caption-text">Cloud platform briefing, October 2026</span>
+    <span class="cf-caption-text">2</span>
   </footer>
-</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},f4={name:`Between two parts, with the current one marked`,args:{innerHTML:`<section class="cf-slide-frame" aria-labelledby="agenda-second">
-  <header class="cf-slide-frame__header">
-    <h2 class="cf-slide-frame__title" id="agenda-second">Agenda</h2>
+</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},n3={name:`Between two parts, with the current one marked`,args:{innerHTML:`<section
+  class="cf-band cf-stack"
+  aria-labelledby="agenda-second"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+>
+  <header class="cf-stack cf-stack--tight">
+    <h2 class="cf-heading cf-heading--display-sm" id="agenda-second">Agenda</h2>
   </header>
-  <div class="cf-slide-frame__body">
+  <div class="cf-stack" style="flex: 1">
     <cf-ordered-list variant="spaced">
       <li>
         <div class="cf-cluster cf-cluster--between">
@@ -17239,7 +17141,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
         <div class="cf-cluster cf-cluster--between">
           <span>
             <strong>The new landing zone</strong>
-            <cf-status form="pill" tone="info" label="Current section"></cf-status>
+            <cf-tag mark="tone" tone="info" label="Current section"></cf-tag>
           </span>
           <span class="cf-caption-text">10 min</span>
         </div>
@@ -17259,14 +17161,14 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
     </cf-ordered-list>
     <cf-callout variant="neutral" plain>Decision needed: approve the migration budget for 2027, $1,250,000.</cf-callout>
   </div>
-  <footer class="cf-slide-footer">
-    <p class="cf-slide-footer__name">Cloud platform briefing, October 2026</p>
-    <p class="cf-slide-footer__number">6</p>
+  <footer class="cf-cluster cf-cluster--between">
+    <span class="cf-caption-text">Cloud platform briefing, October 2026</span>
+    <span class="cf-caption-text">6</span>
   </footer>
-</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},p4=[`Sample1`,`Sample2`],d4.parameters={...d4.parameters,docs:{...d4.parameters?.docs,source:{originalSource:`{
+</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},r3=[`Sample1`,`Sample2`],t3.parameters={...t3.parameters,docs:{...t3.parameters?.docs,source:{originalSource:`{
   "name": "Before the first part",
   "args": {
-    "innerHTML": "<section class=\\"cf-slide-frame\\" aria-labelledby=\\"agenda-start\\">\\n  <header class=\\"cf-slide-frame__header\\">\\n    <h2 class=\\"cf-slide-frame__title\\" id=\\"agenda-start\\">Agenda</h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body\\">\\n    <cf-ordered-list variant=\\"spaced\\">\\n      <li>\\n        <div class=\\"cf-cluster cf-cluster--between\\">\\n          <span>Where cloud adoption\\n          stands</span><span class=\\"cf-caption-text\\">10 min</span>\\n        </div>\\n      </li>\\n      <li>\\n        <div class=\\"cf-cluster cf-cluster--between\\">\\n          <span>The new landing zone</span><span class=\\"cf-caption-text\\">10\\n          min</span>\\n        </div>\\n      </li>\\n      <li>\\n        <div class=\\"cf-cluster cf-cluster--between\\">\\n          <span>Migration plan for the\\n          storefront</span><span class=\\"cf-caption-text\\">15 min</span>\\n        </div>\\n      </li>\\n      <li>\\n        <div class=\\"cf-cluster cf-cluster--between\\">\\n          <span>Decisions needed</span><span class=\\"cf-caption-text\\">10\\n          min</span>\\n        </div>\\n      </li>\\n    </cf-ordered-list>\\n    <cf-callout variant=\\"neutral\\" plain>Decision needed: approve the migration budget for 2027, $1,250,000.</cf-callout>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <p class=\\"cf-slide-footer__number\\">2</p>\\n  </footer>\\n</section>"
+    "innerHTML": "<section\\n  class=\\"cf-band cf-stack\\"\\n  aria-labelledby=\\"agenda-start\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <header class=\\"cf-stack cf-stack--tight\\">\\n    <h2 class=\\"cf-heading cf-heading--display-sm\\" id=\\"agenda-start\\">Agenda</h2>\\n  </header>\\n  <div class=\\"cf-stack\\" style=\\"flex: 1\\">\\n    <cf-ordered-list variant=\\"spaced\\">\\n      <li>\\n        <div class=\\"cf-cluster cf-cluster--between\\">\\n          <span>Where cloud adoption\\n          stands</span><span class=\\"cf-caption-text\\">10 min</span>\\n        </div>\\n      </li>\\n      <li>\\n        <div class=\\"cf-cluster cf-cluster--between\\">\\n          <span>The new landing zone</span><span class=\\"cf-caption-text\\">10\\n          min</span>\\n        </div>\\n      </li>\\n      <li>\\n        <div class=\\"cf-cluster cf-cluster--between\\">\\n          <span>Migration plan for the\\n          storefront</span><span class=\\"cf-caption-text\\">15 min</span>\\n        </div>\\n      </li>\\n      <li>\\n        <div class=\\"cf-cluster cf-cluster--between\\">\\n          <span>Decisions needed</span><span class=\\"cf-caption-text\\">10\\n          min</span>\\n        </div>\\n      </li>\\n    </cf-ordered-list>\\n    <cf-callout variant=\\"neutral\\" plain>Decision needed: approve the migration budget for 2027, $1,250,000.</cf-callout>\\n  </div>\\n  <footer class=\\"cf-cluster cf-cluster--between\\">\\n    <span class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</span>\\n    <span class=\\"cf-caption-text\\">2</span>\\n  </footer>\\n</section>"
   },
   "parameters": {
     "controls": {
@@ -17276,10 +17178,10 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...d4.parameters?.docs?.source}}},f4.parameters={...f4.parameters,docs:{...f4.parameters?.docs,source:{originalSource:`{
+}`,...t3.parameters?.docs?.source}}},n3.parameters={...n3.parameters,docs:{...n3.parameters?.docs,source:{originalSource:`{
   "name": "Between two parts, with the current one marked",
   "args": {
-    "innerHTML": "<section class=\\"cf-slide-frame\\" aria-labelledby=\\"agenda-second\\">\\n  <header class=\\"cf-slide-frame__header\\">\\n    <h2 class=\\"cf-slide-frame__title\\" id=\\"agenda-second\\">Agenda</h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body\\">\\n    <cf-ordered-list variant=\\"spaced\\">\\n      <li>\\n        <div class=\\"cf-cluster cf-cluster--between\\">\\n          <span>Where cloud adoption\\n          stands</span><span class=\\"cf-caption-text\\">10 min</span>\\n        </div>\\n      </li>\\n      <li aria-current=\\"step\\">\\n        <div class=\\"cf-cluster cf-cluster--between\\">\\n          <span>\\n            <strong>The new landing zone</strong>\\n            <cf-status form=\\"pill\\" tone=\\"info\\" label=\\"Current section\\"></cf-status>\\n          </span>\\n          <span class=\\"cf-caption-text\\">10 min</span>\\n        </div>\\n      </li>\\n      <li>\\n        <div class=\\"cf-cluster cf-cluster--between\\">\\n          <span>Migration plan for the\\n          storefront</span><span class=\\"cf-caption-text\\">15 min</span>\\n        </div>\\n      </li>\\n      <li>\\n        <div class=\\"cf-cluster cf-cluster--between\\">\\n          <span>Decisions needed</span><span class=\\"cf-caption-text\\">10\\n          min</span>\\n        </div>\\n      </li>\\n    </cf-ordered-list>\\n    <cf-callout variant=\\"neutral\\" plain>Decision needed: approve the migration budget for 2027, $1,250,000.</cf-callout>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <p class=\\"cf-slide-footer__number\\">6</p>\\n  </footer>\\n</section>"
+    "innerHTML": "<section\\n  class=\\"cf-band cf-stack\\"\\n  aria-labelledby=\\"agenda-second\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <header class=\\"cf-stack cf-stack--tight\\">\\n    <h2 class=\\"cf-heading cf-heading--display-sm\\" id=\\"agenda-second\\">Agenda</h2>\\n  </header>\\n  <div class=\\"cf-stack\\" style=\\"flex: 1\\">\\n    <cf-ordered-list variant=\\"spaced\\">\\n      <li>\\n        <div class=\\"cf-cluster cf-cluster--between\\">\\n          <span>Where cloud adoption\\n          stands</span><span class=\\"cf-caption-text\\">10 min</span>\\n        </div>\\n      </li>\\n      <li aria-current=\\"step\\">\\n        <div class=\\"cf-cluster cf-cluster--between\\">\\n          <span>\\n            <strong>The new landing zone</strong>\\n            <cf-tag mark=\\"tone\\" tone=\\"info\\" label=\\"Current section\\"></cf-tag>\\n          </span>\\n          <span class=\\"cf-caption-text\\">10 min</span>\\n        </div>\\n      </li>\\n      <li>\\n        <div class=\\"cf-cluster cf-cluster--between\\">\\n          <span>Migration plan for the\\n          storefront</span><span class=\\"cf-caption-text\\">15 min</span>\\n        </div>\\n      </li>\\n      <li>\\n        <div class=\\"cf-cluster cf-cluster--between\\">\\n          <span>Decisions needed</span><span class=\\"cf-caption-text\\">10\\n          min</span>\\n        </div>\\n      </li>\\n    </cf-ordered-list>\\n    <cf-callout variant=\\"neutral\\" plain>Decision needed: approve the migration budget for 2027, $1,250,000.</cf-callout>\\n  </div>\\n  <footer class=\\"cf-cluster cf-cluster--between\\">\\n    <span class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</span>\\n    <span class=\\"cf-caption-text\\">6</span>\\n  </footer>\\n</section>"
   },
   "parameters": {
     "controls": {
@@ -17289,33 +17191,41 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...f4.parameters?.docs?.source}}}})))()}var h4=e({Sample1:()=>_4,Sample2:()=>e3,__namedExportsOrder:()=>t3,default:()=>g4}),g4,_4,e3,t3;function n3(){return(n3=t((()=>{r(),g4={render:o,title:`Examples/Slides/Appendix slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"Detail that somebody may ask for, after the last slide of the talk. It is a [`slide-frame`](?path=/docs/components-slides-slide-frame--docs) with an eyebrow that says it is an appendix, and a compact [`table`](?path=/docs/components-data-display-table--docs) or a [`key-value-list`](?path=/docs/components-content-key-value-list--docs) of terms."}},confection:{guidance:``,components:{},events:[]}}},_4={name:`The numbers behind a chart`,args:{innerHTML:`<section class="cf-slide-frame" aria-labelledby="appendix-months">
-  <header class="cf-slide-frame__header">
+}`,...n3.parameters?.docs?.source}}}})))()}var a3=e({Sample1:()=>s3,Sample2:()=>c3,__namedExportsOrder:()=>l3,default:()=>o3}),o3,s3,c3,l3;function u3(){return(u3=t((()=>{r(),o3={render:o,title:`Examples/Slides/Appendix slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"Detail that somebody may ask for, after the last slide of the talk. It is a slide with an eyebrow that says it is an appendix, and a compact [`table`](?path=/docs/components-data-display-table--docs) or a [`key-value-list`](?path=/docs/components-content-key-value-list--docs) of terms."}},confection:{guidance:``,components:{},events:[]}}},s3={name:`The numbers behind a chart`,args:{innerHTML:`<section
+  class="cf-band cf-stack"
+  aria-labelledby="appendix-months"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+>
+  <header class="cf-stack cf-stack--tight">
     <p class="cf-eyebrow-label">Appendix A</p>
-    <h2 class="cf-slide-frame__title" id="appendix-months">
+    <h2 class="cf-heading cf-heading--display-sm" id="appendix-months">
       Production workloads by month, June to October
     </h2>
   </header>
-  <div class="cf-slide-frame__body">
+  <div class="cf-stack" style="flex: 1">
     <cf-table compact data-inner="months" label="Production workloads by month"></cf-table>
   </div>
-  <div class="cf-slide-frame__source">
-    <p class="cf-caption-text">
-      <strong>Source:</strong> Platform records, October 31, 2026
-    </p>
-  </div>
-  <footer class="cf-slide-footer">
-    <p class="cf-slide-footer__name">Cloud platform briefing, October 2026</p>
-    <p class="cf-slide-footer__number">14</p>
+  <p class="cf-caption-text">
+    <strong>Source:</strong> Platform records, October 31, 2026
+  </p>
+  <footer class="cf-cluster cf-cluster--between">
+    <span class="cf-caption-text">Cloud platform briefing, October 2026</span>
+    <span class="cf-caption-text">14</span>
   </footer>
-</section>`,innerSettings:{months:{columns:[{label:`Month, 2026`},{label:`In production`,numeric:!0},{label:`Added in the month`,numeric:!0},{label:`Teams`,numeric:!0}],rows:[[`June`,`29`,`7`,`11`],[`July`,`34`,`5`,`13`],[`August`,`38`,`4`,`15`],[`September`,`43`,`5`,`17`],[`October`,`47`,`4`,`19`]]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},e3={name:`The terms of the talk`,args:{innerHTML:`<section class="cf-slide-frame" aria-labelledby="appendix-terms">
-  <header class="cf-slide-frame__header">
+</section>`,innerSettings:{months:{columns:[{label:`Month, 2026`},{label:`In production`,numeric:!0},{label:`Added in the month`,numeric:!0},{label:`Teams`,numeric:!0}],rows:[[`June`,`29`,`7`,`11`],[`July`,`34`,`5`,`13`],[`August`,`38`,`4`,`15`],[`September`,`43`,`5`,`17`],[`October`,`47`,`4`,`19`]]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},c3={name:`The terms of the talk`,args:{innerHTML:`<section
+  class="cf-band cf-stack"
+  aria-labelledby="appendix-terms"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+>
+  <header class="cf-stack cf-stack--tight">
     <p class="cf-eyebrow-label">Appendix B</p>
-    <h2 class="cf-slide-frame__title" id="appendix-terms">
+    <h2 class="cf-heading cf-heading--display-sm" id="appendix-terms">
       Terms used in this talk
     </h2>
   </header>
-  <div class="cf-slide-frame__body">
+  <div class="cf-stack" style="flex: 1">
     <cf-key-value-list>
       <cf-key-value-list-row label="Landing zone">
         The projects and rules that every workload starts with
@@ -17326,14 +17236,14 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </cf-key-value-list-row>
     </cf-key-value-list>
   </div>
-  <footer class="cf-slide-footer">
-    <p class="cf-slide-footer__name">Cloud platform briefing, October 2026</p>
-    <p class="cf-slide-footer__number">15</p>
+  <footer class="cf-cluster cf-cluster--between">
+    <span class="cf-caption-text">Cloud platform briefing, October 2026</span>
+    <span class="cf-caption-text">15</span>
   </footer>
-</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},t3=[`Sample1`,`Sample2`],_4.parameters={..._4.parameters,docs:{..._4.parameters?.docs,source:{originalSource:`{
+</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},l3=[`Sample1`,`Sample2`],s3.parameters={...s3.parameters,docs:{...s3.parameters?.docs,source:{originalSource:`{
   "name": "The numbers behind a chart",
   "args": {
-    "innerHTML": "<section class=\\"cf-slide-frame\\" aria-labelledby=\\"appendix-months\\">\\n  <header class=\\"cf-slide-frame__header\\">\\n    <p class=\\"cf-eyebrow-label\\">Appendix A</p>\\n    <h2 class=\\"cf-slide-frame__title\\" id=\\"appendix-months\\">\\n      Production workloads by month, June to October\\n    </h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body\\">\\n    <cf-table compact data-inner=\\"months\\" label=\\"Production workloads by month\\"></cf-table>\\n  </div>\\n  <div class=\\"cf-slide-frame__source\\">\\n    <p class=\\"cf-caption-text\\">\\n      <strong>Source:</strong> Platform records, October 31, 2026\\n    </p>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <p class=\\"cf-slide-footer__number\\">14</p>\\n  </footer>\\n</section>",
+    "innerHTML": "<section\\n  class=\\"cf-band cf-stack\\"\\n  aria-labelledby=\\"appendix-months\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <header class=\\"cf-stack cf-stack--tight\\">\\n    <p class=\\"cf-eyebrow-label\\">Appendix A</p>\\n    <h2 class=\\"cf-heading cf-heading--display-sm\\" id=\\"appendix-months\\">\\n      Production workloads by month, June to October\\n    </h2>\\n  </header>\\n  <div class=\\"cf-stack\\" style=\\"flex: 1\\">\\n    <cf-table compact data-inner=\\"months\\" label=\\"Production workloads by month\\"></cf-table>\\n  </div>\\n  <p class=\\"cf-caption-text\\">\\n    <strong>Source:</strong> Platform records, October 31, 2026\\n  </p>\\n  <footer class=\\"cf-cluster cf-cluster--between\\">\\n    <span class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</span>\\n    <span class=\\"cf-caption-text\\">14</span>\\n  </footer>\\n</section>",
     "innerSettings": {
       "months": {
         "columns": [
@@ -17396,10 +17306,10 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,..._4.parameters?.docs?.source}}},e3.parameters={...e3.parameters,docs:{...e3.parameters?.docs,source:{originalSource:`{
+}`,...s3.parameters?.docs?.source}}},c3.parameters={...c3.parameters,docs:{...c3.parameters?.docs,source:{originalSource:`{
   "name": "The terms of the talk",
   "args": {
-    "innerHTML": "<section class=\\"cf-slide-frame\\" aria-labelledby=\\"appendix-terms\\">\\n  <header class=\\"cf-slide-frame__header\\">\\n    <p class=\\"cf-eyebrow-label\\">Appendix B</p>\\n    <h2 class=\\"cf-slide-frame__title\\" id=\\"appendix-terms\\">\\n      Terms used in this talk\\n    </h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body\\">\\n    <cf-key-value-list>\\n      <cf-key-value-list-row label=\\"Landing zone\\">\\n        The projects and rules that every workload starts with\\n      </cf-key-value-list-row>\\n      <cf-key-value-list-row label=\\"Cutover\\">The moment when users move to the new system</cf-key-value-list-row>\\n      <cf-key-value-list-row label=\\"Guardrail\\">\\n        A rule of the organization that no project can turn off\\n      </cf-key-value-list-row>\\n    </cf-key-value-list>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <p class=\\"cf-slide-footer__number\\">15</p>\\n  </footer>\\n</section>"
+    "innerHTML": "<section\\n  class=\\"cf-band cf-stack\\"\\n  aria-labelledby=\\"appendix-terms\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <header class=\\"cf-stack cf-stack--tight\\">\\n    <p class=\\"cf-eyebrow-label\\">Appendix B</p>\\n    <h2 class=\\"cf-heading cf-heading--display-sm\\" id=\\"appendix-terms\\">\\n      Terms used in this talk\\n    </h2>\\n  </header>\\n  <div class=\\"cf-stack\\" style=\\"flex: 1\\">\\n    <cf-key-value-list>\\n      <cf-key-value-list-row label=\\"Landing zone\\">\\n        The projects and rules that every workload starts with\\n      </cf-key-value-list-row>\\n      <cf-key-value-list-row label=\\"Cutover\\">The moment when users move to the new system</cf-key-value-list-row>\\n      <cf-key-value-list-row label=\\"Guardrail\\">\\n        A rule of the organization that no project can turn off\\n      </cf-key-value-list-row>\\n    </cf-key-value-list>\\n  </div>\\n  <footer class=\\"cf-cluster cf-cluster--between\\">\\n    <span class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</span>\\n    <span class=\\"cf-caption-text\\">15</span>\\n  </footer>\\n</section>"
   },
   "parameters": {
     "controls": {
@@ -17409,43 +17319,89 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...e3.parameters?.docs?.source}}}})))()}var r3=e({Sample1:()=>a3,__namedExportsOrder:()=>o3,default:()=>i3}),i3,a3,o3;function s3(){return(s3=t((()=>{r(),i3={render:o,title:`Examples/Slides/Architecture slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A drawing of at most 9 parts that proves the title, with its steps in words. It is a [`slide-frame`](?path=/docs/components-slides-slide-frame--docs) with a [`diagram-canvas`](?path=/docs/components-canvases-diagram-canvas--docs) over an [`ordered-list`](?path=/docs/components-content-ordered-list--docs), and the numbers in the list are the steps on the connectors."}},confection:{guidance:``,components:{},events:[]}}},a3={name:`A drawing and its steps`,args:{innerHTML:`<section class="cf-slide-frame" aria-labelledby="architecture-path">
-  <header class="cf-slide-frame__header">
-    <h2 class="cf-slide-frame__title" id="architecture-path">
+}`,...c3.parameters?.docs?.source}}}})))()}var d3=e({Sample1:()=>p3,__namedExportsOrder:()=>m3,default:()=>f3}),f3,p3,m3;function h3(){return(h3=t((()=>{r(),f3={render:o,title:`Examples/Slides/Architecture slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A drawing of at most 9 parts that proves the title, with its steps in words. It is a slide with a [`diagram-canvas`](?path=/docs/components-canvases-diagram-canvas--docs) over an [`ordered-list`](?path=/docs/components-content-ordered-list--docs), and the numbers in the list are the steps on the links."}},confection:{guidance:``,components:{},events:[]}}},p3={name:`A drawing and its steps`,args:{innerHTML:`<section
+  class="cf-band cf-stack"
+  aria-labelledby="architecture-path"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+>
+  <header class="cf-stack cf-stack--tight">
+    <h2 class="cf-heading cf-heading--display-sm" id="architecture-path">
       Staff reach the service through one protected path
     </h2>
   </header>
-  <div class="cf-slide-frame__body">
-    <cf-diagram-canvas label="Staff go through a VPN gateway and the shared network to the booking service, which keeps its data in a database.">
-      <cf-diagram-node id="slide-staff" shape="stack" label="Staff"></cf-diagram-node>
-      <cf-diagram-group label="Cloud" color="1">
-        <cf-diagram-node id="slide-gateway" label="VPN gateway"></cf-diagram-node>
-        <cf-diagram-node id="slide-service" label="Booking service"></cf-diagram-node>
-        <cf-diagram-node id="slide-data" shape="cylinder" label="Bookings"></cf-diagram-node>
-      </cf-diagram-group>
-      <cf-connector from="slide-staff" to="slide-gateway" step="1"></cf-connector>
-      <cf-connector from="slide-gateway" to="slide-service" step="2"></cf-connector>
-      <cf-connector from="slide-service" to="slide-data" arrows="both" step="3"></cf-connector>
-    </cf-diagram-canvas>
+  <div class="cf-stack" style="flex: 1">
+    <cf-diagram-canvas
+      data-inner="drawing"
+      label="Staff go through a VPN gateway and the shared network to the booking service, which keeps its data in a database."
+    ></cf-diagram-canvas>
     <cf-ordered-list>
       <li>Staff sign in and connect over the VPN.</li>
       <li>The gateway lets them reach the booking service and nothing else.</li>
       <li>The service reads and writes bookings. No other project can.</li>
     </cf-ordered-list>
   </div>
-  <div class="cf-slide-frame__source">
-    <p class="cf-caption-text">
-      <strong>Source:</strong> Architecture sheet, October 31, 2026
-    </p>
-  </div>
-  <footer class="cf-slide-footer">
-    <p class="cf-slide-footer__name">Cloud platform briefing, October 2026</p>
-    <p class="cf-slide-footer__number">10</p>
+  <p class="cf-caption-text">
+    <strong>Source:</strong> Architecture sheet, October 31, 2026
+  </p>
+  <footer class="cf-cluster cf-cluster--between">
+    <span class="cf-caption-text">Cloud platform briefing, October 2026</span>
+    <span class="cf-caption-text">10</span>
   </footer>
-</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},o3=[`Sample1`],a3.parameters={...a3.parameters,docs:{...a3.parameters?.docs,source:{originalSource:`{
+</section>`,innerSettings:{drawing:{data:{nodes:[{id:`staff`,label:`Staff`,shape:`stack`},{label:`Cloud`,color:1,nodes:[{id:`gateway`,label:`VPN gateway`},{id:`service`,label:`Booking service`},{id:`data`,label:`Bookings`,shape:`cylinder`}]}],links:[{from:`staff`,to:`gateway`,step:1},{from:`gateway`,to:`service`,step:2},{from:`service`,to:`data`,arrows:`both`,step:3}]}}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},m3=[`Sample1`],p3.parameters={...p3.parameters,docs:{...p3.parameters?.docs,source:{originalSource:`{
   "name": "A drawing and its steps",
   "args": {
-    "innerHTML": "<section class=\\"cf-slide-frame\\" aria-labelledby=\\"architecture-path\\">\\n  <header class=\\"cf-slide-frame__header\\">\\n    <h2 class=\\"cf-slide-frame__title\\" id=\\"architecture-path\\">\\n      Staff reach the service through one protected path\\n    </h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body\\">\\n    <cf-diagram-canvas label=\\"Staff go through a VPN gateway and the shared network to the booking service, which keeps its data in a database.\\">\\n      <cf-diagram-node id=\\"slide-staff\\" shape=\\"stack\\" label=\\"Staff\\"></cf-diagram-node>\\n      <cf-diagram-group label=\\"Cloud\\" color=\\"1\\">\\n        <cf-diagram-node id=\\"slide-gateway\\" label=\\"VPN gateway\\"></cf-diagram-node>\\n        <cf-diagram-node id=\\"slide-service\\" label=\\"Booking service\\"></cf-diagram-node>\\n        <cf-diagram-node id=\\"slide-data\\" shape=\\"cylinder\\" label=\\"Bookings\\"></cf-diagram-node>\\n      </cf-diagram-group>\\n      <cf-connector from=\\"slide-staff\\" to=\\"slide-gateway\\" step=\\"1\\"></cf-connector>\\n      <cf-connector from=\\"slide-gateway\\" to=\\"slide-service\\" step=\\"2\\"></cf-connector>\\n      <cf-connector from=\\"slide-service\\" to=\\"slide-data\\" arrows=\\"both\\" step=\\"3\\"></cf-connector>\\n    </cf-diagram-canvas>\\n    <cf-ordered-list>\\n      <li>Staff sign in and connect over the VPN.</li>\\n      <li>The gateway lets them reach the booking service and nothing else.</li>\\n      <li>The service reads and writes bookings. No other project can.</li>\\n    </cf-ordered-list>\\n  </div>\\n  <div class=\\"cf-slide-frame__source\\">\\n    <p class=\\"cf-caption-text\\">\\n      <strong>Source:</strong> Architecture sheet, October 31, 2026\\n    </p>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <p class=\\"cf-slide-footer__number\\">10</p>\\n  </footer>\\n</section>"
+    "innerHTML": "<section\\n  class=\\"cf-band cf-stack\\"\\n  aria-labelledby=\\"architecture-path\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <header class=\\"cf-stack cf-stack--tight\\">\\n    <h2 class=\\"cf-heading cf-heading--display-sm\\" id=\\"architecture-path\\">\\n      Staff reach the service through one protected path\\n    </h2>\\n  </header>\\n  <div class=\\"cf-stack\\" style=\\"flex: 1\\">\\n    <cf-diagram-canvas\\n      data-inner=\\"drawing\\"\\n      label=\\"Staff go through a VPN gateway and the shared network to the booking service, which keeps its data in a database.\\"\\n    ></cf-diagram-canvas>\\n    <cf-ordered-list>\\n      <li>Staff sign in and connect over the VPN.</li>\\n      <li>The gateway lets them reach the booking service and nothing else.</li>\\n      <li>The service reads and writes bookings. No other project can.</li>\\n    </cf-ordered-list>\\n  </div>\\n  <p class=\\"cf-caption-text\\">\\n    <strong>Source:</strong> Architecture sheet, October 31, 2026\\n  </p>\\n  <footer class=\\"cf-cluster cf-cluster--between\\">\\n    <span class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</span>\\n    <span class=\\"cf-caption-text\\">10</span>\\n  </footer>\\n</section>",
+    "innerSettings": {
+      "drawing": {
+        "data": {
+          "nodes": [
+            {
+              "id": "staff",
+              "label": "Staff",
+              "shape": "stack"
+            },
+            {
+              "label": "Cloud",
+              "color": 1,
+              "nodes": [
+                {
+                  "id": "gateway",
+                  "label": "VPN gateway"
+                },
+                {
+                  "id": "service",
+                  "label": "Booking service"
+                },
+                {
+                  "id": "data",
+                  "label": "Bookings",
+                  "shape": "cylinder"
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "staff",
+              "to": "gateway",
+              "step": 1
+            },
+            {
+              "from": "gateway",
+              "to": "service",
+              "step": 2
+            },
+            {
+              "from": "service",
+              "to": "data",
+              "arrows": "both",
+              "step": 3
+            }
+          ]
+        }
+      }
+    }
   },
   "parameters": {
     "controls": {
@@ -17455,32 +17411,37 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...a3.parameters?.docs?.source}}}})))()}var c3=e({Sample1:()=>u3,Sample2:()=>d3,__namedExportsOrder:()=>f3,default:()=>l3}),l3,u3,d3,f3;function p3(){return(p3=t((()=>{r(),l3={render:o,title:`Examples/Slides/Capability map slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"What a platform or a team can do, in groups, with the state of each thing. It is a [`slide-frame`](?path=/docs/components-slides-slide-frame--docs) with a [`grid`](?path=/docs/components-layout-primitives-grid--docs) of [`card`](?path=/docs/components-cards-card--docs)s, one for each group. A card holds a plain [`unordered-list`](?path=/docs/components-content-unordered-list--docs), and each row is a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs) of the name and a [`status`](?path=/docs/components-status-status--docs) pill, so the state is in words. The title gives the count that the map proves."}},confection:{guidance:``,components:{},events:[]}}},u3={name:`Four groups`,args:{innerHTML:`<section class="cf-slide-frame" aria-labelledby="capability-four">
-  <header class="cf-slide-frame__header">
-    <h2 class="cf-slide-frame__title" id="capability-four">
+}`,...p3.parameters?.docs?.source}}}})))()}var g3=e({Sample1:()=>e6,Sample2:()=>t6,__namedExportsOrder:()=>n6,default:()=>_3}),_3,e6,t6,n6;function r6(){return(r6=t((()=>{r(),_3={render:o,title:`Examples/Slides/Capability map slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"What a platform or a team can do, in groups, with the state of each thing. It is a slide with a [`grid`](?path=/docs/components-layout-primitives-grid--docs) of [`card`](?path=/docs/components-cards-card--docs)s, one for each group. A card holds a plain [`unordered-list`](?path=/docs/components-content-unordered-list--docs), and each row is a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs) of the name and a [`tag`](?path=/docs/components-data-display-tag--docs), so the state is in words. The title gives the count that the map proves."}},confection:{guidance:``,components:{},events:[]}}},e6={name:`Four groups`,args:{innerHTML:`<section
+  class="cf-band cf-stack"
+  aria-labelledby="capability-four"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+>
+  <header class="cf-stack cf-stack--tight">
+    <h2 class="cf-heading cf-heading--display-sm" id="capability-four">
       7 of 12 platform capabilities are in production
     </h2>
   </header>
-  <div class="cf-slide-frame__body">
+  <div class="cf-stack" style="flex: 1">
     <div class="cf-grid cf-grid--cols-2">
       <cf-card heading="Identity and access">
         <cf-unordered-list variant="plain">
           <li>
             <div class="cf-cluster cf-cluster--between">
               <span>Workforce sign-on</span>
-              <cf-status form="pill" tone="success" label="In production"></cf-status>
+              <cf-tag mark="tone" tone="success" label="In production"></cf-tag>
             </div>
           </li>
           <li>
             <div class="cf-cluster cf-cluster--between">
               <span>Group-based access</span>
-              <cf-status form="pill" tone="success" label="In production"></cf-status>
+              <cf-tag mark="tone" tone="success" label="In production"></cf-tag>
             </div>
           </li>
           <li>
             <div class="cf-cluster cf-cluster--between">
               <span>Just-in-time access</span>
-              <cf-status form="pill" tone="neutral" label="Planned"></cf-status>
+              <cf-tag mark="tone" tone="neutral" label="Planned"></cf-tag>
             </div>
           </li>
         </cf-unordered-list>
@@ -17490,19 +17451,19 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
           <li>
             <div class="cf-cluster cf-cluster--between">
               <span>Shared network</span>
-              <cf-status form="pill" tone="success" label="In production"></cf-status>
+              <cf-tag mark="tone" tone="success" label="In production"></cf-tag>
             </div>
           </li>
           <li>
             <div class="cf-cluster cf-cluster--between">
               <span>VPN to on-premises</span>
-              <cf-status form="pill" tone="success" label="In production"></cf-status>
+              <cf-tag mark="tone" tone="success" label="In production"></cf-tag>
             </div>
           </li>
           <li>
             <div class="cf-cluster cf-cluster--between">
               <span>Private service links</span>
-              <cf-status form="pill" tone="info" label="Building"></cf-status>
+              <cf-tag mark="tone" tone="info" label="Building"></cf-tag>
             </div>
           </li>
         </cf-unordered-list>
@@ -17512,19 +17473,19 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
           <li>
             <div class="cf-cluster cf-cluster--between">
               <span>Organization policy</span>
-              <cf-status form="pill" tone="success" label="In production"></cf-status>
+              <cf-tag mark="tone" tone="success" label="In production"></cf-tag>
             </div>
           </li>
           <li>
             <div class="cf-cluster cf-cluster--between">
               <span>Threat detection</span>
-              <cf-status form="pill" tone="success" label="In production"></cf-status>
+              <cf-tag mark="tone" tone="success" label="In production"></cf-tag>
             </div>
           </li>
           <li>
             <div class="cf-cluster cf-cluster--between">
               <span>Image signing</span>
-              <cf-status form="pill" tone="neutral" label="Planned"></cf-status>
+              <cf-tag mark="tone" tone="neutral" label="Planned"></cf-tag>
             </div>
           </li>
         </cf-unordered-list>
@@ -17534,49 +17495,54 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
           <li>
             <div class="cf-cluster cf-cluster--between">
               <span>Budget enforcement</span>
-              <cf-status form="pill" tone="success" label="In production"></cf-status>
+              <cf-tag mark="tone" tone="success" label="In production"></cf-tag>
             </div>
           </li>
           <li>
             <div class="cf-cluster cf-cluster--between">
               <span>Cost anomaly alerts</span>
-              <cf-status form="pill" tone="info" label="Building"></cf-status>
+              <cf-tag mark="tone" tone="info" label="Building"></cf-tag>
             </div>
           </li>
           <li>
             <div class="cf-cluster cf-cluster--between">
               <span>Chargeback reports</span>
-              <cf-status form="pill" tone="neutral" label="Planned"></cf-status>
+              <cf-tag mark="tone" tone="neutral" label="Planned"></cf-tag>
             </div>
           </li>
         </cf-unordered-list>
       </cf-card>
     </div>
   </div>
-  <footer class="cf-slide-footer">
-    <p class="cf-slide-footer__name">Cloud platform briefing, October 2026</p>
-    <p class="cf-slide-footer__number">7</p>
+  <footer class="cf-cluster cf-cluster--between">
+    <span class="cf-caption-text">Cloud platform briefing, October 2026</span>
+    <span class="cf-caption-text">7</span>
   </footer>
-</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},d3={name:`Two groups`,args:{innerHTML:`<section class="cf-slide-frame" aria-labelledby="capability-two">
-  <header class="cf-slide-frame__header">
-    <h2 class="cf-slide-frame__title" id="capability-two">
+</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},t6={name:`Two groups`,args:{innerHTML:`<section
+  class="cf-band cf-stack"
+  aria-labelledby="capability-two"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+>
+  <header class="cf-stack cf-stack--tight">
+    <h2 class="cf-heading cf-heading--display-sm" id="capability-two">
       The network is ready; access reviews are not
     </h2>
   </header>
-  <div class="cf-slide-frame__body">
+  <div class="cf-stack" style="flex: 1">
     <div class="cf-grid cf-grid--cols-2">
       <cf-card heading="Identity and access">
         <cf-unordered-list variant="plain">
           <li>
             <div class="cf-cluster cf-cluster--between">
               <span>Workforce sign-on</span>
-              <cf-status form="pill" tone="success" label="In production"></cf-status>
+              <cf-tag mark="tone" tone="success" label="In production"></cf-tag>
             </div>
           </li>
           <li>
             <div class="cf-cluster cf-cluster--between">
               <span>Access reviews</span>
-              <cf-status form="pill" tone="info" label="Building"></cf-status>
+              <cf-tag mark="tone" tone="info" label="Building"></cf-tag>
             </div>
           </li>
         </cf-unordered-list>
@@ -17586,27 +17552,27 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
           <li>
             <div class="cf-cluster cf-cluster--between">
               <span>Shared network</span>
-              <cf-status form="pill" tone="success" label="In production"></cf-status>
+              <cf-tag mark="tone" tone="success" label="In production"></cf-tag>
             </div>
           </li>
           <li>
             <div class="cf-cluster cf-cluster--between">
               <span>VPN to on-premises</span>
-              <cf-status form="pill" tone="success" label="In production"></cf-status>
+              <cf-tag mark="tone" tone="success" label="In production"></cf-tag>
             </div>
           </li>
         </cf-unordered-list>
       </cf-card>
     </div>
   </div>
-  <footer class="cf-slide-footer">
-    <p class="cf-slide-footer__name">Cloud platform briefing, October 2026</p>
-    <p class="cf-slide-footer__number">8</p>
+  <footer class="cf-cluster cf-cluster--between">
+    <span class="cf-caption-text">Cloud platform briefing, October 2026</span>
+    <span class="cf-caption-text">8</span>
   </footer>
-</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},f3=[`Sample1`,`Sample2`],u3.parameters={...u3.parameters,docs:{...u3.parameters?.docs,source:{originalSource:`{
+</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},n6=[`Sample1`,`Sample2`],e6.parameters={...e6.parameters,docs:{...e6.parameters?.docs,source:{originalSource:`{
   "name": "Four groups",
   "args": {
-    "innerHTML": "<section class=\\"cf-slide-frame\\" aria-labelledby=\\"capability-four\\">\\n  <header class=\\"cf-slide-frame__header\\">\\n    <h2 class=\\"cf-slide-frame__title\\" id=\\"capability-four\\">\\n      7 of 12 platform capabilities are in production\\n    </h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body\\">\\n    <div class=\\"cf-grid cf-grid--cols-2\\">\\n      <cf-card heading=\\"Identity and access\\">\\n        <cf-unordered-list variant=\\"plain\\">\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Workforce sign-on</span>\\n              <cf-status form=\\"pill\\" tone=\\"success\\" label=\\"In production\\"></cf-status>\\n            </div>\\n          </li>\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Group-based access</span>\\n              <cf-status form=\\"pill\\" tone=\\"success\\" label=\\"In production\\"></cf-status>\\n            </div>\\n          </li>\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Just-in-time access</span>\\n              <cf-status form=\\"pill\\" tone=\\"neutral\\" label=\\"Planned\\"></cf-status>\\n            </div>\\n          </li>\\n        </cf-unordered-list>\\n      </cf-card>\\n      <cf-card heading=\\"Network\\">\\n        <cf-unordered-list variant=\\"plain\\">\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Shared network</span>\\n              <cf-status form=\\"pill\\" tone=\\"success\\" label=\\"In production\\"></cf-status>\\n            </div>\\n          </li>\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>VPN to on-premises</span>\\n              <cf-status form=\\"pill\\" tone=\\"success\\" label=\\"In production\\"></cf-status>\\n            </div>\\n          </li>\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Private service links</span>\\n              <cf-status form=\\"pill\\" tone=\\"info\\" label=\\"Building\\"></cf-status>\\n            </div>\\n          </li>\\n        </cf-unordered-list>\\n      </cf-card>\\n      <cf-card heading=\\"Security and compliance\\">\\n        <cf-unordered-list variant=\\"plain\\">\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Organization policy</span>\\n              <cf-status form=\\"pill\\" tone=\\"success\\" label=\\"In production\\"></cf-status>\\n            </div>\\n          </li>\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Threat detection</span>\\n              <cf-status form=\\"pill\\" tone=\\"success\\" label=\\"In production\\"></cf-status>\\n            </div>\\n          </li>\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Image signing</span>\\n              <cf-status form=\\"pill\\" tone=\\"neutral\\" label=\\"Planned\\"></cf-status>\\n            </div>\\n          </li>\\n        </cf-unordered-list>\\n      </cf-card>\\n      <cf-card heading=\\"Cost and operations\\">\\n        <cf-unordered-list variant=\\"plain\\">\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Budget enforcement</span>\\n              <cf-status form=\\"pill\\" tone=\\"success\\" label=\\"In production\\"></cf-status>\\n            </div>\\n          </li>\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Cost anomaly alerts</span>\\n              <cf-status form=\\"pill\\" tone=\\"info\\" label=\\"Building\\"></cf-status>\\n            </div>\\n          </li>\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Chargeback reports</span>\\n              <cf-status form=\\"pill\\" tone=\\"neutral\\" label=\\"Planned\\"></cf-status>\\n            </div>\\n          </li>\\n        </cf-unordered-list>\\n      </cf-card>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <p class=\\"cf-slide-footer__number\\">7</p>\\n  </footer>\\n</section>"
+    "innerHTML": "<section\\n  class=\\"cf-band cf-stack\\"\\n  aria-labelledby=\\"capability-four\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <header class=\\"cf-stack cf-stack--tight\\">\\n    <h2 class=\\"cf-heading cf-heading--display-sm\\" id=\\"capability-four\\">\\n      7 of 12 platform capabilities are in production\\n    </h2>\\n  </header>\\n  <div class=\\"cf-stack\\" style=\\"flex: 1\\">\\n    <div class=\\"cf-grid cf-grid--cols-2\\">\\n      <cf-card heading=\\"Identity and access\\">\\n        <cf-unordered-list variant=\\"plain\\">\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Workforce sign-on</span>\\n              <cf-tag mark=\\"tone\\" tone=\\"success\\" label=\\"In production\\"></cf-tag>\\n            </div>\\n          </li>\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Group-based access</span>\\n              <cf-tag mark=\\"tone\\" tone=\\"success\\" label=\\"In production\\"></cf-tag>\\n            </div>\\n          </li>\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Just-in-time access</span>\\n              <cf-tag mark=\\"tone\\" tone=\\"neutral\\" label=\\"Planned\\"></cf-tag>\\n            </div>\\n          </li>\\n        </cf-unordered-list>\\n      </cf-card>\\n      <cf-card heading=\\"Network\\">\\n        <cf-unordered-list variant=\\"plain\\">\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Shared network</span>\\n              <cf-tag mark=\\"tone\\" tone=\\"success\\" label=\\"In production\\"></cf-tag>\\n            </div>\\n          </li>\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>VPN to on-premises</span>\\n              <cf-tag mark=\\"tone\\" tone=\\"success\\" label=\\"In production\\"></cf-tag>\\n            </div>\\n          </li>\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Private service links</span>\\n              <cf-tag mark=\\"tone\\" tone=\\"info\\" label=\\"Building\\"></cf-tag>\\n            </div>\\n          </li>\\n        </cf-unordered-list>\\n      </cf-card>\\n      <cf-card heading=\\"Security and compliance\\">\\n        <cf-unordered-list variant=\\"plain\\">\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Organization policy</span>\\n              <cf-tag mark=\\"tone\\" tone=\\"success\\" label=\\"In production\\"></cf-tag>\\n            </div>\\n          </li>\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Threat detection</span>\\n              <cf-tag mark=\\"tone\\" tone=\\"success\\" label=\\"In production\\"></cf-tag>\\n            </div>\\n          </li>\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Image signing</span>\\n              <cf-tag mark=\\"tone\\" tone=\\"neutral\\" label=\\"Planned\\"></cf-tag>\\n            </div>\\n          </li>\\n        </cf-unordered-list>\\n      </cf-card>\\n      <cf-card heading=\\"Cost and operations\\">\\n        <cf-unordered-list variant=\\"plain\\">\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Budget enforcement</span>\\n              <cf-tag mark=\\"tone\\" tone=\\"success\\" label=\\"In production\\"></cf-tag>\\n            </div>\\n          </li>\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Cost anomaly alerts</span>\\n              <cf-tag mark=\\"tone\\" tone=\\"info\\" label=\\"Building\\"></cf-tag>\\n            </div>\\n          </li>\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Chargeback reports</span>\\n              <cf-tag mark=\\"tone\\" tone=\\"neutral\\" label=\\"Planned\\"></cf-tag>\\n            </div>\\n          </li>\\n        </cf-unordered-list>\\n      </cf-card>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-cluster cf-cluster--between\\">\\n    <span class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</span>\\n    <span class=\\"cf-caption-text\\">7</span>\\n  </footer>\\n</section>"
   },
   "parameters": {
     "controls": {
@@ -17616,10 +17582,10 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...u3.parameters?.docs?.source}}},d3.parameters={...d3.parameters,docs:{...d3.parameters?.docs,source:{originalSource:`{
+}`,...e6.parameters?.docs?.source}}},t6.parameters={...t6.parameters,docs:{...t6.parameters?.docs,source:{originalSource:`{
   "name": "Two groups",
   "args": {
-    "innerHTML": "<section class=\\"cf-slide-frame\\" aria-labelledby=\\"capability-two\\">\\n  <header class=\\"cf-slide-frame__header\\">\\n    <h2 class=\\"cf-slide-frame__title\\" id=\\"capability-two\\">\\n      The network is ready; access reviews are not\\n    </h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body\\">\\n    <div class=\\"cf-grid cf-grid--cols-2\\">\\n      <cf-card heading=\\"Identity and access\\">\\n        <cf-unordered-list variant=\\"plain\\">\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Workforce sign-on</span>\\n              <cf-status form=\\"pill\\" tone=\\"success\\" label=\\"In production\\"></cf-status>\\n            </div>\\n          </li>\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Access reviews</span>\\n              <cf-status form=\\"pill\\" tone=\\"info\\" label=\\"Building\\"></cf-status>\\n            </div>\\n          </li>\\n        </cf-unordered-list>\\n      </cf-card>\\n      <cf-card heading=\\"Network\\">\\n        <cf-unordered-list variant=\\"plain\\">\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Shared network</span>\\n              <cf-status form=\\"pill\\" tone=\\"success\\" label=\\"In production\\"></cf-status>\\n            </div>\\n          </li>\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>VPN to on-premises</span>\\n              <cf-status form=\\"pill\\" tone=\\"success\\" label=\\"In production\\"></cf-status>\\n            </div>\\n          </li>\\n        </cf-unordered-list>\\n      </cf-card>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <p class=\\"cf-slide-footer__number\\">8</p>\\n  </footer>\\n</section>"
+    "innerHTML": "<section\\n  class=\\"cf-band cf-stack\\"\\n  aria-labelledby=\\"capability-two\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <header class=\\"cf-stack cf-stack--tight\\">\\n    <h2 class=\\"cf-heading cf-heading--display-sm\\" id=\\"capability-two\\">\\n      The network is ready; access reviews are not\\n    </h2>\\n  </header>\\n  <div class=\\"cf-stack\\" style=\\"flex: 1\\">\\n    <div class=\\"cf-grid cf-grid--cols-2\\">\\n      <cf-card heading=\\"Identity and access\\">\\n        <cf-unordered-list variant=\\"plain\\">\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Workforce sign-on</span>\\n              <cf-tag mark=\\"tone\\" tone=\\"success\\" label=\\"In production\\"></cf-tag>\\n            </div>\\n          </li>\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Access reviews</span>\\n              <cf-tag mark=\\"tone\\" tone=\\"info\\" label=\\"Building\\"></cf-tag>\\n            </div>\\n          </li>\\n        </cf-unordered-list>\\n      </cf-card>\\n      <cf-card heading=\\"Network\\">\\n        <cf-unordered-list variant=\\"plain\\">\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>Shared network</span>\\n              <cf-tag mark=\\"tone\\" tone=\\"success\\" label=\\"In production\\"></cf-tag>\\n            </div>\\n          </li>\\n          <li>\\n            <div class=\\"cf-cluster cf-cluster--between\\">\\n              <span>VPN to on-premises</span>\\n              <cf-tag mark=\\"tone\\" tone=\\"success\\" label=\\"In production\\"></cf-tag>\\n            </div>\\n          </li>\\n        </cf-unordered-list>\\n      </cf-card>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-cluster cf-cluster--between\\">\\n    <span class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</span>\\n    <span class=\\"cf-caption-text\\">8</span>\\n  </footer>\\n</section>"
   },
   "parameters": {
     "controls": {
@@ -17629,13 +17595,18 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...d3.parameters?.docs?.source}}}})))()}var m3=e({Sample1:()=>g3,__namedExportsOrder:()=>_3,default:()=>h3}),h3,g3,_3;function e6(){return(e6=t((()=>{r(),h3={render:o,title:`Examples/Slides/Chart slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"One chart under a title that states what it shows. It is a [`slide-frame`](?path=/docs/components-slides-slide-frame--docs) with a chart, here a `bar-chart`, a plain [`callout`](?path=/docs/components-callouts-callout--docs) that names the cause, and the source in [`caption-text`](?path=/docs/components-text-styles-caption-text--docs)."}},confection:{guidance:``,components:{},events:[]}}},g3={name:`A chart, its cause and its source`,args:{innerHTML:`<section class="cf-slide-frame" aria-labelledby="chart-workloads">
-  <header class="cf-slide-frame__header">
-    <h2 class="cf-slide-frame__title" id="chart-workloads">
+}`,...t6.parameters?.docs?.source}}}})))()}var i6=e({Sample1:()=>o6,__namedExportsOrder:()=>s6,default:()=>a6}),a6,o6,s6;function c6(){return(c6=t((()=>{r(),a6={render:o,title:`Examples/Slides/Chart slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"One chart under a title that states what it shows. It is a slide with a chart, here a `bar-chart`, a plain [`callout`](?path=/docs/components-callouts-callout--docs) that names the cause, and the source in [`caption-text`](?path=/docs/components-text-styles-caption-text--docs)."}},confection:{guidance:``,components:{},events:[]}}},o6={name:`A chart, its cause and its source`,args:{innerHTML:`<section
+  class="cf-band cf-stack"
+  aria-labelledby="chart-workloads"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+>
+  <header class="cf-stack cf-stack--tight">
+    <h2 class="cf-heading cf-heading--display-sm" id="chart-workloads">
       Production workloads grew from 6 to 47 in ten months
     </h2>
   </header>
-  <div class="cf-slide-frame__body">
+  <div class="cf-stack" style="flex: 1">
     <cf-chart
       data-inner="workloads"
       label="Workloads in production by month, 2026"
@@ -17646,19 +17617,17 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
     ></cf-chart>
     <cf-callout variant="neutral" plain>The permits team moved 12 workloads in June and July.</cf-callout>
   </div>
-  <div class="cf-slide-frame__source">
-    <p class="cf-caption-text">
-      <strong>Source:</strong> Platform records, October 31, 2026
-    </p>
-  </div>
-  <footer class="cf-slide-footer">
-    <p class="cf-slide-footer__name">Cloud platform briefing, October 2026</p>
-    <p class="cf-slide-footer__number">5</p>
+  <p class="cf-caption-text">
+    <strong>Source:</strong> Platform records, October 31, 2026
+  </p>
+  <footer class="cf-cluster cf-cluster--between">
+    <span class="cf-caption-text">Cloud platform briefing, October 2026</span>
+    <span class="cf-caption-text">5</span>
   </footer>
-</section>`,innerSettings:{workloads:{data:[{label:`Jan`,value:6},{label:`Feb`,value:9},{label:`Mar`,value:13},{label:`Apr`,value:18},{label:`May`,value:22},{label:`Jun`,value:29},{label:`Jul`,value:34},{label:`Aug`,value:38},{label:`Sep`,value:43},{label:`Oct`,value:47}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},_3=[`Sample1`],g3.parameters={...g3.parameters,docs:{...g3.parameters?.docs,source:{originalSource:`{
+</section>`,innerSettings:{workloads:{data:[{label:`Jan`,value:6},{label:`Feb`,value:9},{label:`Mar`,value:13},{label:`Apr`,value:18},{label:`May`,value:22},{label:`Jun`,value:29},{label:`Jul`,value:34},{label:`Aug`,value:38},{label:`Sep`,value:43},{label:`Oct`,value:47}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},s6=[`Sample1`],o6.parameters={...o6.parameters,docs:{...o6.parameters?.docs,source:{originalSource:`{
   "name": "A chart, its cause and its source",
   "args": {
-    "innerHTML": "<section class=\\"cf-slide-frame\\" aria-labelledby=\\"chart-workloads\\">\\n  <header class=\\"cf-slide-frame__header\\">\\n    <h2 class=\\"cf-slide-frame__title\\" id=\\"chart-workloads\\">\\n      Production workloads grew from 6 to 47 in ten months\\n    </h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body\\">\\n    <cf-chart\\n      data-inner=\\"workloads\\"\\n      label=\\"Workloads in production by month, 2026\\"\\n      hide-table\\n      category-label=\\"Month, 2026\\"\\n      value-label=\\"Workloads in production\\"\\n      summary=\\"Production workloads grew every month, from 6 in January to 47 in October.\\"\\n    ></cf-chart>\\n    <cf-callout variant=\\"neutral\\" plain>The permits team moved 12 workloads in June and July.</cf-callout>\\n  </div>\\n  <div class=\\"cf-slide-frame__source\\">\\n    <p class=\\"cf-caption-text\\">\\n      <strong>Source:</strong> Platform records, October 31, 2026\\n    </p>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <p class=\\"cf-slide-footer__number\\">5</p>\\n  </footer>\\n</section>",
+    "innerHTML": "<section\\n  class=\\"cf-band cf-stack\\"\\n  aria-labelledby=\\"chart-workloads\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <header class=\\"cf-stack cf-stack--tight\\">\\n    <h2 class=\\"cf-heading cf-heading--display-sm\\" id=\\"chart-workloads\\">\\n      Production workloads grew from 6 to 47 in ten months\\n    </h2>\\n  </header>\\n  <div class=\\"cf-stack\\" style=\\"flex: 1\\">\\n    <cf-chart\\n      data-inner=\\"workloads\\"\\n      label=\\"Workloads in production by month, 2026\\"\\n      hide-table\\n      category-label=\\"Month, 2026\\"\\n      value-label=\\"Workloads in production\\"\\n      summary=\\"Production workloads grew every month, from 6 in January to 47 in October.\\"\\n    ></cf-chart>\\n    <cf-callout variant=\\"neutral\\" plain>The permits team moved 12 workloads in June and July.</cf-callout>\\n  </div>\\n  <p class=\\"cf-caption-text\\">\\n    <strong>Source:</strong> Platform records, October 31, 2026\\n  </p>\\n  <footer class=\\"cf-cluster cf-cluster--between\\">\\n    <span class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</span>\\n    <span class=\\"cf-caption-text\\">5</span>\\n  </footer>\\n</section>",
     "innerSettings": {
       "workloads": {
         "data": [
@@ -17714,13 +17683,18 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...g3.parameters?.docs?.source}}}})))()}var t6=e({Sample1:()=>r6,Sample2:()=>i6,__namedExportsOrder:()=>a6,default:()=>n6}),n6,r6,i6,a6;function o6(){return(o6=t((()=>{r(),n6={render:o,title:`Examples/Slides/Closing slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The last slide of a talk: what to remember and who does what next. It is a [`slide-frame`](?path=/docs/components-slides-slide-frame--docs) with a [`grid`](?path=/docs/components-layout-primitives-grid--docs) of two columns. The first holds the takeaways as an [`unordered-list`](?path=/docs/components-content-unordered-list--docs) under an [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs). The second holds the next steps, each a [`card`](?path=/docs/components-cards-card--docs) with a [`key-value-list`](?path=/docs/components-content-key-value-list--docs) of its owner and its date. The title is the decision the talk asks for."}},confection:{guidance:``,components:{},events:[]}}},r6={name:`Takeaways and next steps`,args:{innerHTML:`<section class="cf-slide-frame" aria-labelledby="closing-plan">
-  <header class="cf-slide-frame__header">
-    <h2 class="cf-slide-frame__title" id="closing-plan">
+}`,...o6.parameters?.docs?.source}}}})))()}var l6=e({Sample1:()=>d6,Sample2:()=>f6,__namedExportsOrder:()=>p6,default:()=>u6}),u6,d6,f6,p6;function m6(){return(m6=t((()=>{r(),u6={render:o,title:`Examples/Slides/Closing slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The last slide of a talk: what to remember and who does what next. It is a slide with a [`grid`](?path=/docs/components-layout-primitives-grid--docs) of two columns. The first holds the takeaways as an [`unordered-list`](?path=/docs/components-content-unordered-list--docs) under an [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs). The second holds the next steps, each a [`card`](?path=/docs/components-cards-card--docs) with a [`key-value-list`](?path=/docs/components-content-key-value-list--docs) of its owner and its date. The title is the decision the talk asks for."}},confection:{guidance:``,components:{},events:[]}}},d6={name:`Takeaways and next steps`,args:{innerHTML:`<section
+  class="cf-band cf-stack"
+  aria-labelledby="closing-plan"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+>
+  <header class="cf-stack cf-stack--tight">
+    <h2 class="cf-heading cf-heading--display-sm" id="closing-plan">
       Approve the 2027 migration plan for 3 more business units
     </h2>
   </header>
-  <div class="cf-slide-frame__body">
+  <div class="cf-stack" style="flex: 1">
     <div class="cf-grid cf-grid--cols-2">
       <section class="cf-stack">
         <p class="cf-eyebrow-label">Takeaways</p>
@@ -17747,26 +17721,31 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </section>
     </div>
   </div>
-  <footer class="cf-slide-footer">
-    <p class="cf-slide-footer__name">Cloud platform briefing, October 2026</p>
-    <p class="cf-slide-footer__number">18</p>
+  <footer class="cf-cluster cf-cluster--between">
+    <span class="cf-caption-text">Cloud platform briefing, October 2026</span>
+    <span class="cf-caption-text">18</span>
   </footer>
-</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},i6={name:`Questions and a contact`,args:{innerHTML:`<section class="cf-slide-frame" aria-labelledby="closing-questions">
-  <header class="cf-slide-frame__header cf-slide-frame__header--centered">
-    <h2
-      class="cf-slide-frame__title cf-slide-frame__title--display-sm"
-      id="closing-questions"
-    >
+</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},f6={name:`Questions and a contact`,args:{innerHTML:`<section
+  class="cf-band cf-stack"
+  aria-labelledby="closing-questions"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+>
+  <header class="cf-stack" style="flex: 1; justify-content: center">
+    <h2 class="cf-heading cf-heading--display-md" id="closing-questions">
       Questions
     </h2>
-    <p class="cf-slide-frame__lead">
+    <p
+      class="cf-lead-paragraph"
+      style="font-size: var(--cf-type-title-lg-font-size); line-height: var(--cf-type-title-lg-line-height)"
+    >
       Alex Morgan, Platform team. platform@example.test
     </p>
   </header>
-</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},a6=[`Sample1`,`Sample2`],r6.parameters={...r6.parameters,docs:{...r6.parameters?.docs,source:{originalSource:`{
+</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},p6=[`Sample1`,`Sample2`],d6.parameters={...d6.parameters,docs:{...d6.parameters?.docs,source:{originalSource:`{
   "name": "Takeaways and next steps",
   "args": {
-    "innerHTML": "<section class=\\"cf-slide-frame\\" aria-labelledby=\\"closing-plan\\">\\n  <header class=\\"cf-slide-frame__header\\">\\n    <h2 class=\\"cf-slide-frame__title\\" id=\\"closing-plan\\">\\n      Approve the 2027 migration plan for 3 more business units\\n    </h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body\\">\\n    <div class=\\"cf-grid cf-grid--cols-2\\">\\n      <section class=\\"cf-stack\\">\\n        <p class=\\"cf-eyebrow-label\\">Takeaways</p>\\n        <cf-unordered-list>\\n          <li>47 workloads run in production in the landing zone.</li>\\n          <li>7 of 19 business units have moved a system.</li>\\n          <li>Spend is at 88 percent of the annual budget.</li>\\n        </cf-unordered-list>\\n      </section>\\n      <section class=\\"cf-stack\\">\\n        <p class=\\"cf-eyebrow-label\\">Next steps</p>\\n        <cf-card heading=\\"Sign the records team cutover plan\\">\\n          <cf-key-value-list>\\n            <cf-key-value-list-row label=\\"Owner\\">Records team director</cf-key-value-list-row>\\n            <cf-key-value-list-row label=\\"Date\\">November 20, 2026</cf-key-value-list-row>\\n          </cf-key-value-list>\\n        </cf-card>\\n        <cf-card heading=\\"Close the 4 critical findings\\">\\n          <cf-key-value-list>\\n            <cf-key-value-list-row label=\\"Owner\\">Platform team</cf-key-value-list-row>\\n            <cf-key-value-list-row label=\\"Date\\">December 4, 2026</cf-key-value-list-row>\\n          </cf-key-value-list>\\n        </cf-card>\\n      </section>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <p class=\\"cf-slide-footer__number\\">18</p>\\n  </footer>\\n</section>"
+    "innerHTML": "<section\\n  class=\\"cf-band cf-stack\\"\\n  aria-labelledby=\\"closing-plan\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <header class=\\"cf-stack cf-stack--tight\\">\\n    <h2 class=\\"cf-heading cf-heading--display-sm\\" id=\\"closing-plan\\">\\n      Approve the 2027 migration plan for 3 more business units\\n    </h2>\\n  </header>\\n  <div class=\\"cf-stack\\" style=\\"flex: 1\\">\\n    <div class=\\"cf-grid cf-grid--cols-2\\">\\n      <section class=\\"cf-stack\\">\\n        <p class=\\"cf-eyebrow-label\\">Takeaways</p>\\n        <cf-unordered-list>\\n          <li>47 workloads run in production in the landing zone.</li>\\n          <li>7 of 19 business units have moved a system.</li>\\n          <li>Spend is at 88 percent of the annual budget.</li>\\n        </cf-unordered-list>\\n      </section>\\n      <section class=\\"cf-stack\\">\\n        <p class=\\"cf-eyebrow-label\\">Next steps</p>\\n        <cf-card heading=\\"Sign the records team cutover plan\\">\\n          <cf-key-value-list>\\n            <cf-key-value-list-row label=\\"Owner\\">Records team director</cf-key-value-list-row>\\n            <cf-key-value-list-row label=\\"Date\\">November 20, 2026</cf-key-value-list-row>\\n          </cf-key-value-list>\\n        </cf-card>\\n        <cf-card heading=\\"Close the 4 critical findings\\">\\n          <cf-key-value-list>\\n            <cf-key-value-list-row label=\\"Owner\\">Platform team</cf-key-value-list-row>\\n            <cf-key-value-list-row label=\\"Date\\">December 4, 2026</cf-key-value-list-row>\\n          </cf-key-value-list>\\n        </cf-card>\\n      </section>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-cluster cf-cluster--between\\">\\n    <span class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</span>\\n    <span class=\\"cf-caption-text\\">18</span>\\n  </footer>\\n</section>"
   },
   "parameters": {
     "controls": {
@@ -17776,10 +17755,10 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...r6.parameters?.docs?.source}}},i6.parameters={...i6.parameters,docs:{...i6.parameters?.docs,source:{originalSource:`{
+}`,...d6.parameters?.docs?.source}}},f6.parameters={...f6.parameters,docs:{...f6.parameters?.docs,source:{originalSource:`{
   "name": "Questions and a contact",
   "args": {
-    "innerHTML": "<section class=\\"cf-slide-frame\\" aria-labelledby=\\"closing-questions\\">\\n  <header class=\\"cf-slide-frame__header cf-slide-frame__header--centered\\">\\n    <h2\\n      class=\\"cf-slide-frame__title cf-slide-frame__title--display-sm\\"\\n      id=\\"closing-questions\\"\\n    >\\n      Questions\\n    </h2>\\n    <p class=\\"cf-slide-frame__lead\\">\\n      Alex Morgan, Platform team. platform@example.test\\n    </p>\\n  </header>\\n</section>"
+    "innerHTML": "<section\\n  class=\\"cf-band cf-stack\\"\\n  aria-labelledby=\\"closing-questions\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <header class=\\"cf-stack\\" style=\\"flex: 1; justify-content: center\\">\\n    <h2 class=\\"cf-heading cf-heading--display-md\\" id=\\"closing-questions\\">\\n      Questions\\n    </h2>\\n    <p\\n      class=\\"cf-lead-paragraph\\"\\n      style=\\"font-size: var(--cf-type-title-lg-font-size); line-height: var(--cf-type-title-lg-line-height)\\"\\n    >\\n      Alex Morgan, Platform team. platform@example.test\\n    </p>\\n  </header>\\n</section>"
   },
   "parameters": {
     "controls": {
@@ -17789,13 +17768,18 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...i6.parameters?.docs?.source}}}})))()}var s6=e({Sample1:()=>l6,Sample2:()=>u6,__namedExportsOrder:()=>d6,default:()=>c6}),c6,l6,u6,d6;function f6(){return(f6=t((()=>{r(),c6={render:o,title:`Examples/Slides/Columns slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"Two or three things side by side that a reader compares or reads in order. It is a [`slide-frame`](?path=/docs/components-slides-slide-frame--docs) with a [`grid`](?path=/docs/components-layout-primitives-grid--docs) of two or three columns in its body. A column is a heading over a list, or a [`card`](?path=/docs/components-cards-card--docs). The columns stack on a narrow window. Keep to three columns: a fourth does not read from the back of a room."}},confection:{guidance:``,components:{},events:[]}}},l6={name:`Two columns of text`,args:{innerHTML:`<section class="cf-slide-frame" aria-labelledby="columns-two">
-  <header class="cf-slide-frame__header">
-    <h2 class="cf-slide-frame__title" id="columns-two">
+}`,...f6.parameters?.docs?.source}}}})))()}var h6=e({Sample1:()=>_6,Sample2:()=>eb,__namedExportsOrder:()=>tb,default:()=>g6}),g6,_6,eb,tb;function nb(){return(nb=t((()=>{r(),g6={render:o,title:`Examples/Slides/Columns slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"Two or three things side by side that a reader compares or reads in order. It is a slide with a [`grid`](?path=/docs/components-layout-primitives-grid--docs) of two or three columns in its body. A column is a heading over a list, or a [`card`](?path=/docs/components-cards-card--docs). The columns stack on a narrow window. Keep to three columns: a fourth does not read from the back of a room."}},confection:{guidance:``,components:{},events:[]}}},_6={name:`Two columns of text`,args:{innerHTML:`<section
+  class="cf-band cf-stack"
+  aria-labelledby="columns-two"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+>
+  <header class="cf-stack cf-stack--tight">
+    <h2 class="cf-heading cf-heading--display-sm" id="columns-two">
       Business units and the platform team each have defined responsibilities
     </h2>
   </header>
-  <div class="cf-slide-frame__body">
+  <div class="cf-stack" style="flex: 1">
     <div class="cf-grid cf-grid--cols-2">
       <section class="cf-stack">
         <h3 class="cf-heading cf-heading--title-sm">What business units get</h3>
@@ -17817,17 +17801,22 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </section>
     </div>
   </div>
-  <footer class="cf-slide-footer">
-    <p class="cf-slide-footer__name">Cloud platform briefing, October 2026</p>
-    <p class="cf-slide-footer__number">8</p>
+  <footer class="cf-cluster cf-cluster--between">
+    <span class="cf-caption-text">Cloud platform briefing, October 2026</span>
+    <span class="cf-caption-text">8</span>
   </footer>
-</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},u6={name:`Three cards in order`,args:{innerHTML:`<section class="cf-slide-frame" aria-labelledby="columns-three">
-  <header class="cf-slide-frame__header">
-    <h2 class="cf-slide-frame__title" id="columns-three">
+</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},eb={name:`Three cards in order`,args:{innerHTML:`<section
+  class="cf-band cf-stack"
+  aria-labelledby="columns-three"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+>
+  <header class="cf-stack cf-stack--tight">
+    <h2 class="cf-heading cf-heading--display-sm" id="columns-three">
       The landing zone has 3 layers that business units reuse
     </h2>
   </header>
-  <div class="cf-slide-frame__body">
+  <div class="cf-stack" style="flex: 1">
     <div class="cf-grid cf-grid--cols-3">
       <cf-card heading="1. Organization policy">
         <p class="cf-body-text">
@@ -17848,14 +17837,14 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </cf-card>
     </div>
   </div>
-  <footer class="cf-slide-footer">
-    <p class="cf-slide-footer__name">Cloud platform briefing, October 2026</p>
-    <p class="cf-slide-footer__number">10</p>
+  <footer class="cf-cluster cf-cluster--between">
+    <span class="cf-caption-text">Cloud platform briefing, October 2026</span>
+    <span class="cf-caption-text">10</span>
   </footer>
-</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},d6=[`Sample1`,`Sample2`],l6.parameters={...l6.parameters,docs:{...l6.parameters?.docs,source:{originalSource:`{
+</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},tb=[`Sample1`,`Sample2`],_6.parameters={..._6.parameters,docs:{..._6.parameters?.docs,source:{originalSource:`{
   "name": "Two columns of text",
   "args": {
-    "innerHTML": "<section class=\\"cf-slide-frame\\" aria-labelledby=\\"columns-two\\">\\n  <header class=\\"cf-slide-frame__header\\">\\n    <h2 class=\\"cf-slide-frame__title\\" id=\\"columns-two\\">\\n      Business units and the platform team each have defined responsibilities\\n    </h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body\\">\\n    <div class=\\"cf-grid cf-grid--cols-2\\">\\n      <section class=\\"cf-stack\\">\\n        <h3 class=\\"cf-heading cf-heading--title-sm\\">What business units get</h3>\\n        <cf-unordered-list>\\n          <li>A project for each environment in the business unit folder</li>\\n          <li>Security controls applied at the organization</li>\\n          <li>A shared network connected to on-premises by VPN</li>\\n        </cf-unordered-list>\\n      </section>\\n      <section class=\\"cf-stack\\">\\n        <h3 class=\\"cf-heading cf-heading--title-sm\\">\\n          What business units provide\\n        </h3>\\n        <cf-ordered-list>\\n          <li>A named technical owner</li>\\n          <li>A cost center for billing</li>\\n          <li>An architecture review before production</li>\\n        </cf-ordered-list>\\n      </section>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <p class=\\"cf-slide-footer__number\\">8</p>\\n  </footer>\\n</section>"
+    "innerHTML": "<section\\n  class=\\"cf-band cf-stack\\"\\n  aria-labelledby=\\"columns-two\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <header class=\\"cf-stack cf-stack--tight\\">\\n    <h2 class=\\"cf-heading cf-heading--display-sm\\" id=\\"columns-two\\">\\n      Business units and the platform team each have defined responsibilities\\n    </h2>\\n  </header>\\n  <div class=\\"cf-stack\\" style=\\"flex: 1\\">\\n    <div class=\\"cf-grid cf-grid--cols-2\\">\\n      <section class=\\"cf-stack\\">\\n        <h3 class=\\"cf-heading cf-heading--title-sm\\">What business units get</h3>\\n        <cf-unordered-list>\\n          <li>A project for each environment in the business unit folder</li>\\n          <li>Security controls applied at the organization</li>\\n          <li>A shared network connected to on-premises by VPN</li>\\n        </cf-unordered-list>\\n      </section>\\n      <section class=\\"cf-stack\\">\\n        <h3 class=\\"cf-heading cf-heading--title-sm\\">\\n          What business units provide\\n        </h3>\\n        <cf-ordered-list>\\n          <li>A named technical owner</li>\\n          <li>A cost center for billing</li>\\n          <li>An architecture review before production</li>\\n        </cf-ordered-list>\\n      </section>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-cluster cf-cluster--between\\">\\n    <span class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</span>\\n    <span class=\\"cf-caption-text\\">8</span>\\n  </footer>\\n</section>"
   },
   "parameters": {
     "controls": {
@@ -17865,10 +17854,10 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...l6.parameters?.docs?.source}}},u6.parameters={...u6.parameters,docs:{...u6.parameters?.docs,source:{originalSource:`{
+}`,..._6.parameters?.docs?.source}}},eb.parameters={...eb.parameters,docs:{...eb.parameters?.docs,source:{originalSource:`{
   "name": "Three cards in order",
   "args": {
-    "innerHTML": "<section class=\\"cf-slide-frame\\" aria-labelledby=\\"columns-three\\">\\n  <header class=\\"cf-slide-frame__header\\">\\n    <h2 class=\\"cf-slide-frame__title\\" id=\\"columns-three\\">\\n      The landing zone has 3 layers that business units reuse\\n    </h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body\\">\\n    <div class=\\"cf-grid cf-grid--cols-3\\">\\n      <cf-card heading=\\"1. Organization policy\\">\\n        <p class=\\"cf-body-text\\">\\n          Security rules apply to every project before a business unit adds a\\n          workload.\\n        </p>\\n      </cf-card>\\n      <cf-card heading=\\"2. Folders per business unit\\">\\n        <p class=\\"cf-body-text\\">\\n          Each business unit has a folder, and each workload has a project in\\n          it.\\n        </p>\\n      </cf-card>\\n      <cf-card heading=\\"3. Shared network and VPN\\">\\n        <p class=\\"cf-body-text\\">\\n          Business unit networks connect to on-premises through one hub.\\n        </p>\\n      </cf-card>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <p class=\\"cf-slide-footer__number\\">10</p>\\n  </footer>\\n</section>"
+    "innerHTML": "<section\\n  class=\\"cf-band cf-stack\\"\\n  aria-labelledby=\\"columns-three\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <header class=\\"cf-stack cf-stack--tight\\">\\n    <h2 class=\\"cf-heading cf-heading--display-sm\\" id=\\"columns-three\\">\\n      The landing zone has 3 layers that business units reuse\\n    </h2>\\n  </header>\\n  <div class=\\"cf-stack\\" style=\\"flex: 1\\">\\n    <div class=\\"cf-grid cf-grid--cols-3\\">\\n      <cf-card heading=\\"1. Organization policy\\">\\n        <p class=\\"cf-body-text\\">\\n          Security rules apply to every project before a business unit adds a\\n          workload.\\n        </p>\\n      </cf-card>\\n      <cf-card heading=\\"2. Folders per business unit\\">\\n        <p class=\\"cf-body-text\\">\\n          Each business unit has a folder, and each workload has a project in\\n          it.\\n        </p>\\n      </cf-card>\\n      <cf-card heading=\\"3. Shared network and VPN\\">\\n        <p class=\\"cf-body-text\\">\\n          Business unit networks connect to on-premises through one hub.\\n        </p>\\n      </cf-card>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-cluster cf-cluster--between\\">\\n    <span class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</span>\\n    <span class=\\"cf-caption-text\\">10</span>\\n  </footer>\\n</section>"
   },
   "parameters": {
     "controls": {
@@ -17878,46 +17867,59 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...u6.parameters?.docs?.source}}}})))()}var p6=e({Sample1:()=>h6,Sample2:()=>g6,__namedExportsOrder:()=>_6,default:()=>m6}),m6,h6,g6,_6;function eb(){return(eb=t((()=>{r(),m6={render:o,title:`Examples/Slides/Comparison slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"Two or three options against the same criteria, with the one that is recommended. It is a [`slide-frame`](?path=/docs/components-slides-slide-frame--docs) with a [`table`](?path=/docs/components-data-display-table--docs): a row for each criterion, a column for each option, and a status pill in each cell that says in words how well the option meets it. The lead names the recommended option, and its column says so in its heading. Keep to five criteria."}},confection:{guidance:``,components:{},events:[]}}},h6={name:`Three options, one recommended`,args:{innerHTML:`<section class="cf-slide-frame" aria-labelledby="comparison-vpn">
-  <header class="cf-slide-frame__header">
-    <h2 class="cf-slide-frame__title" id="comparison-vpn">
+}`,...eb.parameters?.docs?.source}}}})))()}var rb=e({Sample1:()=>ab,Sample2:()=>ob,__namedExportsOrder:()=>sb,default:()=>ib}),ib,ab,ob,sb;function cb(){return(cb=t((()=>{r(),ib={render:o,title:`Examples/Slides/Comparison slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"Two or three options against the same criteria, with the one that is recommended. It is a slide with a [`table`](?path=/docs/components-data-display-table--docs): a row for each criterion, a column for each option, and a [`tag`](?path=/docs/components-data-display-tag--docs) in each cell that says in words how well the option meets it. The lead names the recommended option, and its column says so in its heading. Keep to five criteria."}},confection:{guidance:``,components:{},events:[]}}},ab={name:`Three options, one recommended`,args:{innerHTML:`<section
+  class="cf-band cf-stack"
+  aria-labelledby="comparison-vpn"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+>
+  <header class="cf-stack cf-stack--tight">
+    <h2 class="cf-heading cf-heading--display-sm" id="comparison-vpn">
       Managed VPN meets the first-phase needs of the records team
     </h2>
-    <p class="cf-slide-frame__lead">Recommended: managed VPN.</p>
+    <p
+      class="cf-lead-paragraph"
+      style="font-size: var(--cf-type-title-lg-font-size); line-height: var(--cf-type-title-lg-line-height)"
+    >
+      Recommended: managed VPN.
+    </p>
   </header>
-  <div class="cf-slide-frame__body">
+  <div class="cf-stack" style="flex: 1">
     <cf-table data-inner="options" label="Three ways to connect, by criterion"></cf-table>
   </div>
-  <footer class="cf-slide-footer">
-    <p class="cf-slide-footer__name">Cloud platform briefing, October 2026</p>
-    <p class="cf-slide-footer__number">9</p>
+  <footer class="cf-cluster cf-cluster--between">
+    <span class="cf-caption-text">Cloud platform briefing, October 2026</span>
+    <span class="cf-caption-text">9</span>
   </footer>
-</section>`,innerSettings:{options:{columns:[{label:`Criterion`},{label:`Managed VPN (recommended)`},{label:`Dedicated link`},{label:`Partner link`}],rows:[[`Bandwidth`,{text:`Up to 3 Gbps per tunnel`,tone:`success`},{text:`10 or 100 Gbps`,tone:`success`},{text:`50 Mbps to 50 Gbps`,tone:`success`}],[`Monthly cost`,{text:`Lowest of the 3`,tone:`success`},{text:`Highest of the 3`,tone:`neutral`},{text:`Middle of the 3`,tone:`warning`}],[`Time to deliver`,{text:`Days`,tone:`success`},{text:`Months`,tone:`neutral`},{text:`Weeks`,tone:`warning`}]]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},g6={name:`Two options`,args:{innerHTML:`<section class="cf-slide-frame" aria-labelledby="comparison-move">
-  <header class="cf-slide-frame__header">
-    <h2 class="cf-slide-frame__title" id="comparison-move">
+</section>`,innerSettings:{options:{columns:[{label:`Criterion`},{label:`Managed VPN (recommended)`},{label:`Dedicated link`},{label:`Partner link`}],rows:[[`Bandwidth`,{text:`Up to 3 Gbps per tunnel`,tone:`success`},{text:`10 or 100 Gbps`,tone:`success`},{text:`50 Mbps to 50 Gbps`,tone:`success`}],[`Monthly cost`,{text:`Lowest of the 3`,tone:`success`},{text:`Highest of the 3`,tone:`neutral`},{text:`Middle of the 3`,tone:`warning`}],[`Time to deliver`,{text:`Days`,tone:`success`},{text:`Months`,tone:`neutral`},{text:`Weeks`,tone:`warning`}]]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ob={name:`Two options`,args:{innerHTML:`<section
+  class="cf-band cf-stack"
+  aria-labelledby="comparison-move"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+>
+  <header class="cf-stack cf-stack--tight">
+    <h2 class="cf-heading cf-heading--display-sm" id="comparison-move">
       Moving the storefront as it is costs less in the first year
     </h2>
   </header>
-  <div class="cf-slide-frame__body">
+  <div class="cf-stack" style="flex: 1">
     <cf-table
       data-inner="moves"
       label="Two ways to move the storefront, by criterion"
       striped
     ></cf-table>
   </div>
-  <div class="cf-slide-frame__source">
-    <p class="cf-caption-text">
-      <strong>Source:</strong> Platform team estimate, October 2026.
-    </p>
-  </div>
-  <footer class="cf-slide-footer">
-    <p class="cf-slide-footer__name">Cloud platform briefing, October 2026</p>
-    <p class="cf-slide-footer__number">11</p>
+  <p class="cf-caption-text">
+    <strong>Source:</strong> Platform team estimate, October 2026.
+  </p>
+  <footer class="cf-cluster cf-cluster--between">
+    <span class="cf-caption-text">Cloud platform briefing, October 2026</span>
+    <span class="cf-caption-text">11</span>
   </footer>
-</section>`,innerSettings:{moves:{columns:[{label:`Criterion`},{label:`Move as it is`},{label:`Rebuild on containers`}],rows:[[`Cost in the first year`,{text:`$310,000`,tone:`success`},{text:`$540,000`,tone:`neutral`}],[`Cost per year after`,{text:`$220,000`,tone:`warning`},{text:`$150,000`,tone:`success`}],[`Ready by`,{text:`March 2027`,tone:`success`},{text:`September 2027`,tone:`warning`}]]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},_6=[`Sample1`,`Sample2`],h6.parameters={...h6.parameters,docs:{...h6.parameters?.docs,source:{originalSource:`{
+</section>`,innerSettings:{moves:{columns:[{label:`Criterion`},{label:`Move as it is`},{label:`Rebuild on containers`}],rows:[[`Cost in the first year`,{text:`$310,000`,tone:`success`},{text:`$540,000`,tone:`neutral`}],[`Cost per year after`,{text:`$220,000`,tone:`warning`},{text:`$150,000`,tone:`success`}],[`Ready by`,{text:`March 2027`,tone:`success`},{text:`September 2027`,tone:`warning`}]]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},sb=[`Sample1`,`Sample2`],ab.parameters={...ab.parameters,docs:{...ab.parameters?.docs,source:{originalSource:`{
   "name": "Three options, one recommended",
   "args": {
-    "innerHTML": "<section class=\\"cf-slide-frame\\" aria-labelledby=\\"comparison-vpn\\">\\n  <header class=\\"cf-slide-frame__header\\">\\n    <h2 class=\\"cf-slide-frame__title\\" id=\\"comparison-vpn\\">\\n      Managed VPN meets the first-phase needs of the records team\\n    </h2>\\n    <p class=\\"cf-slide-frame__lead\\">Recommended: managed VPN.</p>\\n  </header>\\n  <div class=\\"cf-slide-frame__body\\">\\n    <cf-table data-inner=\\"options\\" label=\\"Three ways to connect, by criterion\\"></cf-table>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <p class=\\"cf-slide-footer__number\\">9</p>\\n  </footer>\\n</section>",
+    "innerHTML": "<section\\n  class=\\"cf-band cf-stack\\"\\n  aria-labelledby=\\"comparison-vpn\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <header class=\\"cf-stack cf-stack--tight\\">\\n    <h2 class=\\"cf-heading cf-heading--display-sm\\" id=\\"comparison-vpn\\">\\n      Managed VPN meets the first-phase needs of the records team\\n    </h2>\\n    <p\\n      class=\\"cf-lead-paragraph\\"\\n      style=\\"font-size: var(--cf-type-title-lg-font-size); line-height: var(--cf-type-title-lg-line-height)\\"\\n    >\\n      Recommended: managed VPN.\\n    </p>\\n  </header>\\n  <div class=\\"cf-stack\\" style=\\"flex: 1\\">\\n    <cf-table data-inner=\\"options\\" label=\\"Three ways to connect, by criterion\\"></cf-table>\\n  </div>\\n  <footer class=\\"cf-cluster cf-cluster--between\\">\\n    <span class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</span>\\n    <span class=\\"cf-caption-text\\">9</span>\\n  </footer>\\n</section>",
     "innerSettings": {
       "options": {
         "columns": [
@@ -17992,10 +17994,10 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...h6.parameters?.docs?.source}}},g6.parameters={...g6.parameters,docs:{...g6.parameters?.docs,source:{originalSource:`{
+}`,...ab.parameters?.docs?.source}}},ob.parameters={...ob.parameters,docs:{...ob.parameters?.docs,source:{originalSource:`{
   "name": "Two options",
   "args": {
-    "innerHTML": "<section class=\\"cf-slide-frame\\" aria-labelledby=\\"comparison-move\\">\\n  <header class=\\"cf-slide-frame__header\\">\\n    <h2 class=\\"cf-slide-frame__title\\" id=\\"comparison-move\\">\\n      Moving the storefront as it is costs less in the first year\\n    </h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body\\">\\n    <cf-table\\n      data-inner=\\"moves\\"\\n      label=\\"Two ways to move the storefront, by criterion\\"\\n      striped\\n    ></cf-table>\\n  </div>\\n  <div class=\\"cf-slide-frame__source\\">\\n    <p class=\\"cf-caption-text\\">\\n      <strong>Source:</strong> Platform team estimate, October 2026.\\n    </p>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <p class=\\"cf-slide-footer__number\\">11</p>\\n  </footer>\\n</section>",
+    "innerHTML": "<section\\n  class=\\"cf-band cf-stack\\"\\n  aria-labelledby=\\"comparison-move\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <header class=\\"cf-stack cf-stack--tight\\">\\n    <h2 class=\\"cf-heading cf-heading--display-sm\\" id=\\"comparison-move\\">\\n      Moving the storefront as it is costs less in the first year\\n    </h2>\\n  </header>\\n  <div class=\\"cf-stack\\" style=\\"flex: 1\\">\\n    <cf-table\\n      data-inner=\\"moves\\"\\n      label=\\"Two ways to move the storefront, by criterion\\"\\n      striped\\n    ></cf-table>\\n  </div>\\n  <p class=\\"cf-caption-text\\">\\n    <strong>Source:</strong> Platform team estimate, October 2026.\\n  </p>\\n  <footer class=\\"cf-cluster cf-cluster--between\\">\\n    <span class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</span>\\n    <span class=\\"cf-caption-text\\">11</span>\\n  </footer>\\n</section>",
     "innerSettings": {
       "moves": {
         "columns": [
@@ -18055,17 +18057,25 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...g6.parameters?.docs?.source}}}})))()}var tb=e({Sample1:()=>rb,__namedExportsOrder:()=>ib,default:()=>nb}),nb,rb,ib;function ab(){return(ab=t((()=>{r(),nb={render:o,title:`Examples/Slides/Content slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"One message, and the few facts that support it. It is a [`slide-frame`](?path=/docs/components-slides-slide-frame--docs) whose title states the message, with a lead line, an [`unordered-list`](?path=/docs/components-content-unordered-list--docs), and a plain [`callout`](?path=/docs/components-callouts-callout--docs) for what the audience should do."}},confection:{guidance:``,components:{},events:[]}}},rb={name:`A list, and what to do`,args:{innerHTML:`<section class="cf-slide-frame" aria-labelledby="content-findings">
-  <header class="cf-slide-frame__header">
+}`,...ob.parameters?.docs?.source}}}})))()}var lb=e({Sample1:()=>db,__namedExportsOrder:()=>fb,default:()=>ub}),ub,db,fb;function pb(){return(pb=t((()=>{r(),ub={render:o,title:`Examples/Slides/Content slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"One message, and the few facts that support it. It is a slide whose title states the message, with a lead line, an [`unordered-list`](?path=/docs/components-content-unordered-list--docs), and a plain [`callout`](?path=/docs/components-callouts-callout--docs) for what the audience should do."}},confection:{guidance:``,components:{},events:[]}}},db={name:`A list, and what to do`,args:{innerHTML:`<section
+  class="cf-band cf-stack"
+  aria-labelledby="content-findings"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+>
+  <header class="cf-stack cf-stack--tight">
     <p class="cf-eyebrow-label">Security</p>
-    <h2 class="cf-slide-frame__title" id="content-findings">
+    <h2 class="cf-heading cf-heading--display-sm" id="content-findings">
       Open critical findings fell from 13 to 4 in two months
     </h2>
-    <p class="cf-slide-frame__lead">
+    <p
+      class="cf-lead-paragraph"
+      style="font-size: var(--cf-type-title-lg-font-size); line-height: var(--cf-type-title-lg-line-height)"
+    >
       Fixes at the level of the organization closed most of them at once.
     </p>
   </header>
-  <div class="cf-slide-frame__body">
+  <div class="cf-stack" style="flex: 1">
     <cf-unordered-list spaced>
       <li>Automatic scans run on every project each night.</li>
       <li>
@@ -18075,19 +18085,17 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
     </cf-unordered-list>
     <cf-callout variant="neutral" plain>Close the last 4 findings before the cutover on December 8.</cf-callout>
   </div>
-  <div class="cf-slide-frame__source">
-    <p class="cf-caption-text">
-      <strong>Source:</strong> Security scan of October 30, 2026
-    </p>
-  </div>
-  <footer class="cf-slide-footer">
-    <p class="cf-slide-footer__name">Cloud platform briefing, October 2026</p>
-    <p class="cf-slide-footer__number">7</p>
+  <p class="cf-caption-text">
+    <strong>Source:</strong> Security scan of October 30, 2026
+  </p>
+  <footer class="cf-cluster cf-cluster--between">
+    <span class="cf-caption-text">Cloud platform briefing, October 2026</span>
+    <span class="cf-caption-text">7</span>
   </footer>
-</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ib=[`Sample1`],rb.parameters={...rb.parameters,docs:{...rb.parameters?.docs,source:{originalSource:`{
+</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},fb=[`Sample1`],db.parameters={...db.parameters,docs:{...db.parameters?.docs,source:{originalSource:`{
   "name": "A list, and what to do",
   "args": {
-    "innerHTML": "<section class=\\"cf-slide-frame\\" aria-labelledby=\\"content-findings\\">\\n  <header class=\\"cf-slide-frame__header\\">\\n    <p class=\\"cf-eyebrow-label\\">Security</p>\\n    <h2 class=\\"cf-slide-frame__title\\" id=\\"content-findings\\">\\n      Open critical findings fell from 13 to 4 in two months\\n    </h2>\\n    <p class=\\"cf-slide-frame__lead\\">\\n      Fixes at the level of the organization closed most of them at once.\\n    </p>\\n  </header>\\n  <div class=\\"cf-slide-frame__body\\">\\n    <cf-unordered-list spaced>\\n      <li>Automatic scans run on every project each night.</li>\\n      <li>\\n        7 findings closed when public storage was turned off for all teams.\\n      </li>\\n      <li>The 4 that are open belong to 2 projects, and each has an owner.</li>\\n    </cf-unordered-list>\\n    <cf-callout variant=\\"neutral\\" plain>Close the last 4 findings before the cutover on December 8.</cf-callout>\\n  </div>\\n  <div class=\\"cf-slide-frame__source\\">\\n    <p class=\\"cf-caption-text\\">\\n      <strong>Source:</strong> Security scan of October 30, 2026\\n    </p>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <p class=\\"cf-slide-footer__number\\">7</p>\\n  </footer>\\n</section>"
+    "innerHTML": "<section\\n  class=\\"cf-band cf-stack\\"\\n  aria-labelledby=\\"content-findings\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <header class=\\"cf-stack cf-stack--tight\\">\\n    <p class=\\"cf-eyebrow-label\\">Security</p>\\n    <h2 class=\\"cf-heading cf-heading--display-sm\\" id=\\"content-findings\\">\\n      Open critical findings fell from 13 to 4 in two months\\n    </h2>\\n    <p\\n      class=\\"cf-lead-paragraph\\"\\n      style=\\"font-size: var(--cf-type-title-lg-font-size); line-height: var(--cf-type-title-lg-line-height)\\"\\n    >\\n      Fixes at the level of the organization closed most of them at once.\\n    </p>\\n  </header>\\n  <div class=\\"cf-stack\\" style=\\"flex: 1\\">\\n    <cf-unordered-list spaced>\\n      <li>Automatic scans run on every project each night.</li>\\n      <li>\\n        7 findings closed when public storage was turned off for all teams.\\n      </li>\\n      <li>The 4 that are open belong to 2 projects, and each has an owner.</li>\\n    </cf-unordered-list>\\n    <cf-callout variant=\\"neutral\\" plain>Close the last 4 findings before the cutover on December 8.</cf-callout>\\n  </div>\\n  <p class=\\"cf-caption-text\\">\\n    <strong>Source:</strong> Security scan of October 30, 2026\\n  </p>\\n  <footer class=\\"cf-cluster cf-cluster--between\\">\\n    <span class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</span>\\n    <span class=\\"cf-caption-text\\">7</span>\\n  </footer>\\n</section>"
   },
   "parameters": {
     "controls": {
@@ -18097,13 +18105,18 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...rb.parameters?.docs?.source}}}})))()}var ob=e({Sample1:()=>cb,Sample2:()=>lb,__namedExportsOrder:()=>ub,default:()=>sb}),sb,cb,lb,ub;function db(){return(db=t((()=>{r(),sb={render:o,title:`Examples/Slides/Image slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"One picture that proves the title, with a caption that says what it shows and where it comes from. It is a [`slide-frame`](?path=/docs/components-slides-slide-frame--docs) with a [`figure-and-caption`](?path=/docs/components-content-figure-and-caption--docs) in its body. For a picture beside the text, the body is a [`grid`](?path=/docs/components-layout-primitives-grid--docs) of two columns with the caption in the first and the picture in the second. The picture has a text for people who cannot see it."}},confection:{guidance:``,components:{},events:[]}}},cb={name:`A picture with its caption`,args:{innerHTML:`<section class="cf-slide-frame" aria-labelledby="image-portal">
-  <header class="cf-slide-frame__header">
-    <h2 class="cf-slide-frame__title" id="image-portal">
+}`,...db.parameters?.docs?.source}}}})))()}var mb=e({Sample1:()=>gb,Sample2:()=>_b,__namedExportsOrder:()=>e8,default:()=>hb}),hb,gb,_b,e8;function t8(){return(t8=t((()=>{r(),hb={render:o,title:`Examples/Slides/Image slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"One picture that proves the title, with a caption that says what it shows and where it comes from. It is a slide with a [`figure-and-caption`](?path=/docs/components-content-figure-and-caption--docs) in its body. For a picture beside the text, the body is a [`grid`](?path=/docs/components-layout-primitives-grid--docs) of two columns with the caption in the first and the picture in the second. The picture has a text for people who cannot see it."}},confection:{guidance:``,components:{},events:[]}}},gb={name:`A picture with its caption`,args:{innerHTML:`<section
+  class="cf-band cf-stack"
+  aria-labelledby="image-portal"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+>
+  <header class="cf-stack cf-stack--tight">
+    <h2 class="cf-heading cf-heading--display-sm" id="image-portal">
       The records team storefront portal runs in the landing zone
     </h2>
   </header>
-  <div class="cf-slide-frame__body">
+  <div class="cf-stack" style="flex: 1">
     <cf-figure-and-caption>
       <svg
         viewBox="0 0 960 300"
@@ -18168,89 +18181,92 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </span>
     </cf-figure-and-caption>
   </div>
-  <footer class="cf-slide-footer">
-    <p class="cf-slide-footer__name">Cloud platform briefing, October 2026</p>
-    <p class="cf-slide-footer__number">12</p>
+  <footer class="cf-cluster cf-cluster--between">
+    <span class="cf-caption-text">Cloud platform briefing, October 2026</span>
+    <span class="cf-caption-text">12</span>
   </footer>
-</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},lb={name:`The picture beside the text`,args:{innerHTML:`<section class="cf-slide-frame" aria-labelledby="image-split">
-  <div class="cf-slide-frame__body">
-    <div class="cf-grid cf-grid--cols-2">
-      <div class="cf-stack">
-        <h2 class="cf-slide-frame__title" id="image-split">
-          The portal served 3.1 million filers in October
-        </h2>
-        <p class="cf-body-text">
-          Layout of the storefront portal home page in October 2026: a banner
-          and 3 task cards. Source: records team.
-        </p>
-      </div>
-      <svg
-        viewBox="0 0 960 300"
-        role="img"
-        aria-label="Home page of the storefront portal with a banner and 3 task cards."
-        style="inline-size: 100%; block-size: auto; display: block"
-      >
-        <rect
-          width="960"
-          height="300"
-          style="fill: var(--cf-color-background-surface-subtle)"
-        ></rect>
-        <rect
-          width="960"
-          height="90"
-          style="fill: var(--cf-color-background-brand)"
-        ></rect>
-        <rect
-          x="60"
-          y="28"
-          width="360"
-          height="16"
-          rx="4"
-          style="fill: var(--cf-color-text-on-brand)"
-        ></rect>
-        <rect
-          x="60"
-          y="56"
-          width="240"
-          height="10"
-          rx="4"
-          style="fill: var(--cf-color-text-on-brand); opacity: 0.6"
-        ></rect>
-        <rect
-          x="60"
-          y="130"
-          width="250"
-          height="130"
-          rx="8"
-          style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-subtle)"
-        ></rect>
-        <rect
-          x="355"
-          y="130"
-          width="250"
-          height="130"
-          rx="8"
-          style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-subtle)"
-        ></rect>
-        <rect
-          x="650"
-          y="130"
-          width="250"
-          height="130"
-          rx="8"
-          style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-subtle)"
-        ></rect>
-      </svg>
+</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},_b={name:`The picture beside the text`,args:{innerHTML:`<section
+  class="cf-band cf-stack"
+  aria-labelledby="image-split"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+>
+  <div class="cf-grid cf-grid--cols-2" style="flex: 1; align-content: center">
+    <div class="cf-stack">
+      <h2 class="cf-heading cf-heading--display-sm" id="image-split">
+        The portal served 3.1 million filers in October
+      </h2>
+      <p class="cf-body-text">
+        Layout of the storefront portal home page in October 2026: a banner and
+        3 task cards. Source: records team.
+      </p>
     </div>
+    <svg
+      viewBox="0 0 960 300"
+      role="img"
+      aria-label="Home page of the storefront portal with a banner and 3 task cards."
+      style="inline-size: 100%; block-size: auto; display: block"
+    >
+      <rect
+        width="960"
+        height="300"
+        style="fill: var(--cf-color-background-surface-subtle)"
+      ></rect>
+      <rect
+        width="960"
+        height="90"
+        style="fill: var(--cf-color-background-brand)"
+      ></rect>
+      <rect
+        x="60"
+        y="28"
+        width="360"
+        height="16"
+        rx="4"
+        style="fill: var(--cf-color-text-on-brand)"
+      ></rect>
+      <rect
+        x="60"
+        y="56"
+        width="240"
+        height="10"
+        rx="4"
+        style="fill: var(--cf-color-text-on-brand); opacity: 0.6"
+      ></rect>
+      <rect
+        x="60"
+        y="130"
+        width="250"
+        height="130"
+        rx="8"
+        style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-subtle)"
+      ></rect>
+      <rect
+        x="355"
+        y="130"
+        width="250"
+        height="130"
+        rx="8"
+        style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-subtle)"
+      ></rect>
+      <rect
+        x="650"
+        y="130"
+        width="250"
+        height="130"
+        rx="8"
+        style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-subtle)"
+      ></rect>
+    </svg>
   </div>
-  <footer class="cf-slide-footer">
-    <p class="cf-slide-footer__name">Cloud platform briefing, October 2026</p>
-    <p class="cf-slide-footer__number">16</p>
+  <footer class="cf-cluster cf-cluster--between">
+    <span class="cf-caption-text">Cloud platform briefing, October 2026</span>
+    <span class="cf-caption-text">16</span>
   </footer>
-</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ub=[`Sample1`,`Sample2`],cb.parameters={...cb.parameters,docs:{...cb.parameters?.docs,source:{originalSource:`{
+</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},e8=[`Sample1`,`Sample2`],gb.parameters={...gb.parameters,docs:{...gb.parameters?.docs,source:{originalSource:`{
   "name": "A picture with its caption",
   "args": {
-    "innerHTML": "<section class=\\"cf-slide-frame\\" aria-labelledby=\\"image-portal\\">\\n  <header class=\\"cf-slide-frame__header\\">\\n    <h2 class=\\"cf-slide-frame__title\\" id=\\"image-portal\\">\\n      The records team storefront portal runs in the landing zone\\n    </h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body\\">\\n    <cf-figure-and-caption>\\n      <svg\\n        viewBox=\\"0 0 960 300\\"\\n        role=\\"img\\"\\n        aria-label=\\"Home page of the storefront portal with a banner and 3 task cards.\\"\\n        style=\\"inline-size: 100%; block-size: auto; display: block\\"\\n      >\\n        <rect\\n          width=\\"960\\"\\n          height=\\"300\\"\\n          style=\\"fill: var(--cf-color-background-surface-subtle)\\"\\n        ></rect>\\n        <rect\\n          width=\\"960\\"\\n          height=\\"90\\"\\n          style=\\"fill: var(--cf-color-background-brand)\\"\\n        ></rect>\\n        <rect\\n          x=\\"60\\"\\n          y=\\"28\\"\\n          width=\\"360\\"\\n          height=\\"16\\"\\n          rx=\\"4\\"\\n          style=\\"fill: var(--cf-color-text-on-brand)\\"\\n        ></rect>\\n        <rect\\n          x=\\"60\\"\\n          y=\\"56\\"\\n          width=\\"240\\"\\n          height=\\"10\\"\\n          rx=\\"4\\"\\n          style=\\"fill: var(--cf-color-text-on-brand); opacity: 0.6\\"\\n        ></rect>\\n        <rect\\n          x=\\"60\\"\\n          y=\\"130\\"\\n          width=\\"250\\"\\n          height=\\"130\\"\\n          rx=\\"8\\"\\n          style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-subtle)\\"\\n        ></rect>\\n        <rect\\n          x=\\"355\\"\\n          y=\\"130\\"\\n          width=\\"250\\"\\n          height=\\"130\\"\\n          rx=\\"8\\"\\n          style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-subtle)\\"\\n        ></rect>\\n        <rect\\n          x=\\"650\\"\\n          y=\\"130\\"\\n          width=\\"250\\"\\n          height=\\"130\\"\\n          rx=\\"8\\"\\n          style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-subtle)\\"\\n        ></rect>\\n      </svg>\\n      <span slot=\\"caption\\">\\n        Layout of the storefront portal home page in October 2026: a banner and\\n        3 task cards. Source: records team.\\n      </span>\\n    </cf-figure-and-caption>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <p class=\\"cf-slide-footer__number\\">12</p>\\n  </footer>\\n</section>"
+    "innerHTML": "<section\\n  class=\\"cf-band cf-stack\\"\\n  aria-labelledby=\\"image-portal\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <header class=\\"cf-stack cf-stack--tight\\">\\n    <h2 class=\\"cf-heading cf-heading--display-sm\\" id=\\"image-portal\\">\\n      The records team storefront portal runs in the landing zone\\n    </h2>\\n  </header>\\n  <div class=\\"cf-stack\\" style=\\"flex: 1\\">\\n    <cf-figure-and-caption>\\n      <svg\\n        viewBox=\\"0 0 960 300\\"\\n        role=\\"img\\"\\n        aria-label=\\"Home page of the storefront portal with a banner and 3 task cards.\\"\\n        style=\\"inline-size: 100%; block-size: auto; display: block\\"\\n      >\\n        <rect\\n          width=\\"960\\"\\n          height=\\"300\\"\\n          style=\\"fill: var(--cf-color-background-surface-subtle)\\"\\n        ></rect>\\n        <rect\\n          width=\\"960\\"\\n          height=\\"90\\"\\n          style=\\"fill: var(--cf-color-background-brand)\\"\\n        ></rect>\\n        <rect\\n          x=\\"60\\"\\n          y=\\"28\\"\\n          width=\\"360\\"\\n          height=\\"16\\"\\n          rx=\\"4\\"\\n          style=\\"fill: var(--cf-color-text-on-brand)\\"\\n        ></rect>\\n        <rect\\n          x=\\"60\\"\\n          y=\\"56\\"\\n          width=\\"240\\"\\n          height=\\"10\\"\\n          rx=\\"4\\"\\n          style=\\"fill: var(--cf-color-text-on-brand); opacity: 0.6\\"\\n        ></rect>\\n        <rect\\n          x=\\"60\\"\\n          y=\\"130\\"\\n          width=\\"250\\"\\n          height=\\"130\\"\\n          rx=\\"8\\"\\n          style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-subtle)\\"\\n        ></rect>\\n        <rect\\n          x=\\"355\\"\\n          y=\\"130\\"\\n          width=\\"250\\"\\n          height=\\"130\\"\\n          rx=\\"8\\"\\n          style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-subtle)\\"\\n        ></rect>\\n        <rect\\n          x=\\"650\\"\\n          y=\\"130\\"\\n          width=\\"250\\"\\n          height=\\"130\\"\\n          rx=\\"8\\"\\n          style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-subtle)\\"\\n        ></rect>\\n      </svg>\\n      <span slot=\\"caption\\">\\n        Layout of the storefront portal home page in October 2026: a banner and\\n        3 task cards. Source: records team.\\n      </span>\\n    </cf-figure-and-caption>\\n  </div>\\n  <footer class=\\"cf-cluster cf-cluster--between\\">\\n    <span class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</span>\\n    <span class=\\"cf-caption-text\\">12</span>\\n  </footer>\\n</section>"
   },
   "parameters": {
     "controls": {
@@ -18260,10 +18276,10 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...cb.parameters?.docs?.source}}},lb.parameters={...lb.parameters,docs:{...lb.parameters?.docs,source:{originalSource:`{
+}`,...gb.parameters?.docs?.source}}},_b.parameters={..._b.parameters,docs:{..._b.parameters?.docs,source:{originalSource:`{
   "name": "The picture beside the text",
   "args": {
-    "innerHTML": "<section class=\\"cf-slide-frame\\" aria-labelledby=\\"image-split\\">\\n  <div class=\\"cf-slide-frame__body\\">\\n    <div class=\\"cf-grid cf-grid--cols-2\\">\\n      <div class=\\"cf-stack\\">\\n        <h2 class=\\"cf-slide-frame__title\\" id=\\"image-split\\">\\n          The portal served 3.1 million filers in October\\n        </h2>\\n        <p class=\\"cf-body-text\\">\\n          Layout of the storefront portal home page in October 2026: a banner\\n          and 3 task cards. Source: records team.\\n        </p>\\n      </div>\\n      <svg\\n        viewBox=\\"0 0 960 300\\"\\n        role=\\"img\\"\\n        aria-label=\\"Home page of the storefront portal with a banner and 3 task cards.\\"\\n        style=\\"inline-size: 100%; block-size: auto; display: block\\"\\n      >\\n        <rect\\n          width=\\"960\\"\\n          height=\\"300\\"\\n          style=\\"fill: var(--cf-color-background-surface-subtle)\\"\\n        ></rect>\\n        <rect\\n          width=\\"960\\"\\n          height=\\"90\\"\\n          style=\\"fill: var(--cf-color-background-brand)\\"\\n        ></rect>\\n        <rect\\n          x=\\"60\\"\\n          y=\\"28\\"\\n          width=\\"360\\"\\n          height=\\"16\\"\\n          rx=\\"4\\"\\n          style=\\"fill: var(--cf-color-text-on-brand)\\"\\n        ></rect>\\n        <rect\\n          x=\\"60\\"\\n          y=\\"56\\"\\n          width=\\"240\\"\\n          height=\\"10\\"\\n          rx=\\"4\\"\\n          style=\\"fill: var(--cf-color-text-on-brand); opacity: 0.6\\"\\n        ></rect>\\n        <rect\\n          x=\\"60\\"\\n          y=\\"130\\"\\n          width=\\"250\\"\\n          height=\\"130\\"\\n          rx=\\"8\\"\\n          style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-subtle)\\"\\n        ></rect>\\n        <rect\\n          x=\\"355\\"\\n          y=\\"130\\"\\n          width=\\"250\\"\\n          height=\\"130\\"\\n          rx=\\"8\\"\\n          style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-subtle)\\"\\n        ></rect>\\n        <rect\\n          x=\\"650\\"\\n          y=\\"130\\"\\n          width=\\"250\\"\\n          height=\\"130\\"\\n          rx=\\"8\\"\\n          style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-subtle)\\"\\n        ></rect>\\n      </svg>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <p class=\\"cf-slide-footer__number\\">16</p>\\n  </footer>\\n</section>"
+    "innerHTML": "<section\\n  class=\\"cf-band cf-stack\\"\\n  aria-labelledby=\\"image-split\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <div class=\\"cf-grid cf-grid--cols-2\\" style=\\"flex: 1; align-content: center\\">\\n    <div class=\\"cf-stack\\">\\n      <h2 class=\\"cf-heading cf-heading--display-sm\\" id=\\"image-split\\">\\n        The portal served 3.1 million filers in October\\n      </h2>\\n      <p class=\\"cf-body-text\\">\\n        Layout of the storefront portal home page in October 2026: a banner and\\n        3 task cards. Source: records team.\\n      </p>\\n    </div>\\n    <svg\\n      viewBox=\\"0 0 960 300\\"\\n      role=\\"img\\"\\n      aria-label=\\"Home page of the storefront portal with a banner and 3 task cards.\\"\\n      style=\\"inline-size: 100%; block-size: auto; display: block\\"\\n    >\\n      <rect\\n        width=\\"960\\"\\n        height=\\"300\\"\\n        style=\\"fill: var(--cf-color-background-surface-subtle)\\"\\n      ></rect>\\n      <rect\\n        width=\\"960\\"\\n        height=\\"90\\"\\n        style=\\"fill: var(--cf-color-background-brand)\\"\\n      ></rect>\\n      <rect\\n        x=\\"60\\"\\n        y=\\"28\\"\\n        width=\\"360\\"\\n        height=\\"16\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-text-on-brand)\\"\\n      ></rect>\\n      <rect\\n        x=\\"60\\"\\n        y=\\"56\\"\\n        width=\\"240\\"\\n        height=\\"10\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-text-on-brand); opacity: 0.6\\"\\n      ></rect>\\n      <rect\\n        x=\\"60\\"\\n        y=\\"130\\"\\n        width=\\"250\\"\\n        height=\\"130\\"\\n        rx=\\"8\\"\\n        style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-subtle)\\"\\n      ></rect>\\n      <rect\\n        x=\\"355\\"\\n        y=\\"130\\"\\n        width=\\"250\\"\\n        height=\\"130\\"\\n        rx=\\"8\\"\\n        style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-subtle)\\"\\n      ></rect>\\n      <rect\\n        x=\\"650\\"\\n        y=\\"130\\"\\n        width=\\"250\\"\\n        height=\\"130\\"\\n        rx=\\"8\\"\\n        style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-subtle)\\"\\n      ></rect>\\n    </svg>\\n  </div>\\n  <footer class=\\"cf-cluster cf-cluster--between\\">\\n    <span class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</span>\\n    <span class=\\"cf-caption-text\\">16</span>\\n  </footer>\\n</section>"
   },
   "parameters": {
     "controls": {
@@ -18273,13 +18289,18 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...lb.parameters?.docs?.source}}}})))()}var fb=e({Sample1:()=>mb,Sample2:()=>hb,__namedExportsOrder:()=>gb,default:()=>pb}),pb,mb,hb,gb;function _b(){return(_b=t((()=>{r(),pb={render:o,title:`Examples/Slides/Layer stack slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The layers of a system from the top down, with what each holds and who owns it. It is a [`slide-frame`](?path=/docs/components-slides-slide-frame--docs) with a tight [`stack`](?path=/docs/components-layout-primitives-stack--docs) of subtle [`card`](?path=/docs/components-cards-card--docs)s, and each card is a [`grid`](?path=/docs/components-layout-primitives-grid--docs) of three columns: the name, what the layer holds, and its owner. The top layer is the one closest to the reader of the slide."}},confection:{guidance:``,components:{},events:[]}}},mb={name:`Five layers with their owners`,args:{innerHTML:`<section class="cf-slide-frame" aria-labelledby="layers-five">
-  <header class="cf-slide-frame__header">
-    <h2 class="cf-slide-frame__title" id="layers-five">
+}`,..._b.parameters?.docs?.source}}}})))()}var n8=e({Sample1:()=>i8,Sample2:()=>a8,__namedExportsOrder:()=>o8,default:()=>r8}),r8,i8,a8,o8;function s8(){return(s8=t((()=>{r(),r8={render:o,title:`Examples/Slides/Layer stack slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The layers of a system from the top down, with what each holds and who owns it. It is a slide with a tight [`stack`](?path=/docs/components-layout-primitives-stack--docs) of subtle [`card`](?path=/docs/components-cards-card--docs)s, and each card is a [`grid`](?path=/docs/components-layout-primitives-grid--docs) of three columns: the name, what the layer holds, and its owner. The top layer is the one closest to the reader of the slide."}},confection:{guidance:``,components:{},events:[]}}},i8={name:`Five layers with their owners`,args:{innerHTML:`<section
+  class="cf-band cf-stack"
+  aria-labelledby="layers-five"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+>
+  <header class="cf-stack cf-stack--tight">
+    <h2 class="cf-heading cf-heading--display-sm" id="layers-five">
       5 layers separate business unit work from platform controls
     </h2>
   </header>
-  <div class="cf-slide-frame__body">
+  <div class="cf-stack" style="flex: 1">
     <div class="cf-stack cf-stack--tight">
       <cf-card variant="subtle">
         <div class="cf-grid cf-grid--cols-3">
@@ -18315,17 +18336,22 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </cf-card>
     </div>
   </div>
-  <footer class="cf-slide-footer">
-    <p class="cf-slide-footer__name">Cloud platform briefing, October 2026</p>
-    <p class="cf-slide-footer__number">13</p>
+  <footer class="cf-cluster cf-cluster--between">
+    <span class="cf-caption-text">Cloud platform briefing, October 2026</span>
+    <span class="cf-caption-text">13</span>
   </footer>
-</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},hb={name:`Three layers`,args:{innerHTML:`<section class="cf-slide-frame" aria-labelledby="layers-three">
-  <header class="cf-slide-frame__header">
-    <h2 class="cf-slide-frame__title" id="layers-three">
+</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},a8={name:`Three layers`,args:{innerHTML:`<section
+  class="cf-band cf-stack"
+  aria-labelledby="layers-three"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+>
+  <header class="cf-stack cf-stack--tight">
+    <h2 class="cf-heading cf-heading--display-sm" id="layers-three">
       Business units own only the top layer
     </h2>
   </header>
-  <div class="cf-slide-frame__body">
+  <div class="cf-stack" style="flex: 1">
     <div class="cf-stack cf-stack--tight">
       <cf-card variant="subtle">
         <div class="cf-grid cf-grid--cols-3">
@@ -18349,14 +18375,14 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </cf-card>
     </div>
   </div>
-  <footer class="cf-slide-footer">
-    <p class="cf-slide-footer__name">Cloud platform briefing, October 2026</p>
-    <p class="cf-slide-footer__number">14</p>
+  <footer class="cf-cluster cf-cluster--between">
+    <span class="cf-caption-text">Cloud platform briefing, October 2026</span>
+    <span class="cf-caption-text">14</span>
   </footer>
-</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},gb=[`Sample1`,`Sample2`],mb.parameters={...mb.parameters,docs:{...mb.parameters?.docs,source:{originalSource:`{
+</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},o8=[`Sample1`,`Sample2`],i8.parameters={...i8.parameters,docs:{...i8.parameters?.docs,source:{originalSource:`{
   "name": "Five layers with their owners",
   "args": {
-    "innerHTML": "<section class=\\"cf-slide-frame\\" aria-labelledby=\\"layers-five\\">\\n  <header class=\\"cf-slide-frame__header\\">\\n    <h2 class=\\"cf-slide-frame__title\\" id=\\"layers-five\\">\\n      5 layers separate business unit work from platform controls\\n    </h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body\\">\\n    <div class=\\"cf-stack cf-stack--tight\\">\\n      <cf-card variant=\\"subtle\\">\\n        <div class=\\"cf-grid cf-grid--cols-3\\">\\n          <strong>Business unit workloads</strong><span>Applications and\\n          data</span><span class=\\"cf-caption-text\\">Business unit or\\n          vendor</span>\\n        </div>\\n      </cf-card>\\n      <cf-card variant=\\"subtle\\">\\n        <div class=\\"cf-grid cf-grid--cols-3\\">\\n          <strong>Business unit bootstrap</strong><span>Project, service account\\n          and sign-on mapping</span><span class=\\"cf-caption-text\\">Platform\\n          team</span>\\n        </div>\\n      </cf-card>\\n      <cf-card variant=\\"subtle\\">\\n        <div class=\\"cf-grid cf-grid--cols-3\\">\\n          <strong>Shared networking</strong><span>VPN to on-premises and shared\\n          network hub</span><span class=\\"cf-caption-text\\">Platform team</span>\\n        </div>\\n      </cf-card>\\n      <cf-card variant=\\"subtle\\">\\n        <div class=\\"cf-grid cf-grid--cols-3\\">\\n          <strong>Organization policy</strong><span>Folders and security\\n          rules</span><span class=\\"cf-caption-text\\">Platform team</span>\\n        </div>\\n      </cf-card>\\n      <cf-card variant=\\"subtle\\">\\n        <div class=\\"cf-grid cf-grid--cols-3\\">\\n          <strong>Cloud provider</strong><span>Data centers, hardware and\\n          managed services</span><span class=\\"cf-caption-text\\">Provider</span>\\n        </div>\\n      </cf-card>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <p class=\\"cf-slide-footer__number\\">13</p>\\n  </footer>\\n</section>"
+    "innerHTML": "<section\\n  class=\\"cf-band cf-stack\\"\\n  aria-labelledby=\\"layers-five\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <header class=\\"cf-stack cf-stack--tight\\">\\n    <h2 class=\\"cf-heading cf-heading--display-sm\\" id=\\"layers-five\\">\\n      5 layers separate business unit work from platform controls\\n    </h2>\\n  </header>\\n  <div class=\\"cf-stack\\" style=\\"flex: 1\\">\\n    <div class=\\"cf-stack cf-stack--tight\\">\\n      <cf-card variant=\\"subtle\\">\\n        <div class=\\"cf-grid cf-grid--cols-3\\">\\n          <strong>Business unit workloads</strong><span>Applications and\\n          data</span><span class=\\"cf-caption-text\\">Business unit or\\n          vendor</span>\\n        </div>\\n      </cf-card>\\n      <cf-card variant=\\"subtle\\">\\n        <div class=\\"cf-grid cf-grid--cols-3\\">\\n          <strong>Business unit bootstrap</strong><span>Project, service account\\n          and sign-on mapping</span><span class=\\"cf-caption-text\\">Platform\\n          team</span>\\n        </div>\\n      </cf-card>\\n      <cf-card variant=\\"subtle\\">\\n        <div class=\\"cf-grid cf-grid--cols-3\\">\\n          <strong>Shared networking</strong><span>VPN to on-premises and shared\\n          network hub</span><span class=\\"cf-caption-text\\">Platform team</span>\\n        </div>\\n      </cf-card>\\n      <cf-card variant=\\"subtle\\">\\n        <div class=\\"cf-grid cf-grid--cols-3\\">\\n          <strong>Organization policy</strong><span>Folders and security\\n          rules</span><span class=\\"cf-caption-text\\">Platform team</span>\\n        </div>\\n      </cf-card>\\n      <cf-card variant=\\"subtle\\">\\n        <div class=\\"cf-grid cf-grid--cols-3\\">\\n          <strong>Cloud provider</strong><span>Data centers, hardware and\\n          managed services</span><span class=\\"cf-caption-text\\">Provider</span>\\n        </div>\\n      </cf-card>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-cluster cf-cluster--between\\">\\n    <span class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</span>\\n    <span class=\\"cf-caption-text\\">13</span>\\n  </footer>\\n</section>"
   },
   "parameters": {
     "controls": {
@@ -18366,10 +18392,10 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...mb.parameters?.docs?.source}}},hb.parameters={...hb.parameters,docs:{...hb.parameters?.docs,source:{originalSource:`{
+}`,...i8.parameters?.docs?.source}}},a8.parameters={...a8.parameters,docs:{...a8.parameters?.docs,source:{originalSource:`{
   "name": "Three layers",
   "args": {
-    "innerHTML": "<section class=\\"cf-slide-frame\\" aria-labelledby=\\"layers-three\\">\\n  <header class=\\"cf-slide-frame__header\\">\\n    <h2 class=\\"cf-slide-frame__title\\" id=\\"layers-three\\">\\n      Business units own only the top layer\\n    </h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body\\">\\n    <div class=\\"cf-stack cf-stack--tight\\">\\n      <cf-card variant=\\"subtle\\">\\n        <div class=\\"cf-grid cf-grid--cols-3\\">\\n          <strong>Business unit workloads</strong><span>Applications and\\n          data</span><span class=\\"cf-caption-text\\">Business unit or\\n          vendor</span>\\n        </div>\\n      </cf-card>\\n      <cf-card variant=\\"subtle\\">\\n        <div class=\\"cf-grid cf-grid--cols-3\\">\\n          <strong>Business unit bootstrap</strong><span>Project, service account\\n          and sign-on mapping</span><span class=\\"cf-caption-text\\">Platform\\n          team</span>\\n        </div>\\n      </cf-card>\\n      <cf-card variant=\\"subtle\\">\\n        <div class=\\"cf-grid cf-grid--cols-3\\">\\n          <strong>Shared networking</strong><span>VPN to on-premises and shared\\n          network hub</span><span class=\\"cf-caption-text\\">Platform team</span>\\n        </div>\\n      </cf-card>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <p class=\\"cf-slide-footer__number\\">14</p>\\n  </footer>\\n</section>"
+    "innerHTML": "<section\\n  class=\\"cf-band cf-stack\\"\\n  aria-labelledby=\\"layers-three\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <header class=\\"cf-stack cf-stack--tight\\">\\n    <h2 class=\\"cf-heading cf-heading--display-sm\\" id=\\"layers-three\\">\\n      Business units own only the top layer\\n    </h2>\\n  </header>\\n  <div class=\\"cf-stack\\" style=\\"flex: 1\\">\\n    <div class=\\"cf-stack cf-stack--tight\\">\\n      <cf-card variant=\\"subtle\\">\\n        <div class=\\"cf-grid cf-grid--cols-3\\">\\n          <strong>Business unit workloads</strong><span>Applications and\\n          data</span><span class=\\"cf-caption-text\\">Business unit or\\n          vendor</span>\\n        </div>\\n      </cf-card>\\n      <cf-card variant=\\"subtle\\">\\n        <div class=\\"cf-grid cf-grid--cols-3\\">\\n          <strong>Business unit bootstrap</strong><span>Project, service account\\n          and sign-on mapping</span><span class=\\"cf-caption-text\\">Platform\\n          team</span>\\n        </div>\\n      </cf-card>\\n      <cf-card variant=\\"subtle\\">\\n        <div class=\\"cf-grid cf-grid--cols-3\\">\\n          <strong>Shared networking</strong><span>VPN to on-premises and shared\\n          network hub</span><span class=\\"cf-caption-text\\">Platform team</span>\\n        </div>\\n      </cf-card>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-cluster cf-cluster--between\\">\\n    <span class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</span>\\n    <span class=\\"cf-caption-text\\">14</span>\\n  </footer>\\n</section>"
   },
   "parameters": {
     "controls": {
@@ -18379,13 +18405,18 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...hb.parameters?.docs?.source}}}})))()}var e8=e({Sample1:()=>n8,__namedExportsOrder:()=>r8,default:()=>t8}),t8,n8,r8;function i8(){return(i8=t((()=>{r(),t8={render:o,title:`Examples/Slides/Metrics slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'The 3 to 6 figures of one period, under a title that says what they add up to. It is a [`slide-frame`](?path=/docs/components-slides-slide-frame--docs) with a [`grid`](?path=/docs/components-layout-primitives-grid--docs) of cards, and each [`card`](?path=/docs/components-cards-card--docs) holds a [`stat-block`](?path=/docs/components-data-display-stat-block--docs), which names the change and says whether it is good. A slide with one figure shows it alone, with `size="display"`.'}},confection:{guidance:``,components:{},events:[]}}},n8={name:`Six figures of a month`,args:{innerHTML:`<section class="cf-slide-frame" aria-labelledby="metrics-six">
-  <header class="cf-slide-frame__header">
-    <h2 class="cf-slide-frame__title" id="metrics-six">
+}`,...a8.parameters?.docs?.source}}}})))()}var c8=e({Sample1:()=>u8,__namedExportsOrder:()=>d8,default:()=>l8}),l8,u8,d8;function f8(){return(f8=t((()=>{r(),l8={render:o,title:`Examples/Slides/Metrics slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'The 3 to 6 figures of one period, under a title that says what they add up to. It is a slide with a [`grid`](?path=/docs/components-layout-primitives-grid--docs) of cards, and each [`card`](?path=/docs/components-cards-card--docs) holds a [`stat-block`](?path=/docs/components-data-display-stat-block--docs), which names the change and says whether it is good. A slide with one figure shows it alone, with `size="display"`.'}},confection:{guidance:``,components:{},events:[]}}},u8={name:`Six figures of a month`,args:{innerHTML:`<section
+  class="cf-band cf-stack"
+  aria-labelledby="metrics-six"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+>
+  <header class="cf-stack cf-stack--tight">
+    <h2 class="cf-heading cf-heading--display-sm" id="metrics-six">
       Cloud use grew in October, and cost less
     </h2>
   </header>
-  <div class="cf-slide-frame__body">
+  <div class="cf-stack" style="flex: 1">
     <div class="cf-grid cf-grid--tight cf-grid--cols-3">
       <cf-card variant="subtle">
         <cf-stat-block
@@ -18455,19 +18486,17 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </cf-card>
     </div>
   </div>
-  <div class="cf-slide-frame__source">
-    <p class="cf-caption-text">
-      <strong>Source:</strong> Platform records, October 31, 2026
-    </p>
-  </div>
-  <footer class="cf-slide-footer">
-    <p class="cf-slide-footer__name">Cloud platform briefing, October 2026</p>
-    <p class="cf-slide-footer__number">4</p>
+  <p class="cf-caption-text">
+    <strong>Source:</strong> Platform records, October 31, 2026
+  </p>
+  <footer class="cf-cluster cf-cluster--between">
+    <span class="cf-caption-text">Cloud platform briefing, October 2026</span>
+    <span class="cf-caption-text">4</span>
   </footer>
-</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},r8=[`Sample1`],n8.parameters={...n8.parameters,docs:{...n8.parameters?.docs,source:{originalSource:`{
+</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},d8=[`Sample1`],u8.parameters={...u8.parameters,docs:{...u8.parameters?.docs,source:{originalSource:`{
   "name": "Six figures of a month",
   "args": {
-    "innerHTML": "<section class=\\"cf-slide-frame\\" aria-labelledby=\\"metrics-six\\">\\n  <header class=\\"cf-slide-frame__header\\">\\n    <h2 class=\\"cf-slide-frame__title\\" id=\\"metrics-six\\">\\n      Cloud use grew in October, and cost less\\n    </h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body\\">\\n    <div class=\\"cf-grid cf-grid--tight cf-grid--cols-3\\">\\n      <cf-card variant=\\"subtle\\">\\n        <cf-stat-block\\n          size=\\"large\\"\\n          label=\\"Workloads in production\\"\\n          value=\\"47\\"\\n          direction=\\"increase\\"\\n          sentiment=\\"positive\\"\\n          delta=\\"4\\"\\n          context=\\"from September\\"\\n        ></cf-stat-block>\\n      </cf-card>\\n      <cf-card variant=\\"subtle\\">\\n        <cf-stat-block\\n          size=\\"large\\"\\n          label=\\"Teams on the platform\\"\\n          value=\\"19\\"\\n          direction=\\"increase\\"\\n          sentiment=\\"positive\\"\\n          delta=\\"2\\"\\n          context=\\"from September\\"\\n        ></cf-stat-block>\\n      </cf-card>\\n      <cf-card variant=\\"subtle\\">\\n        <cf-stat-block\\n          size=\\"large\\"\\n          label=\\"Monthly spend\\"\\n          value=\\"$412K\\"\\n          direction=\\"decrease\\"\\n          sentiment=\\"positive\\"\\n          delta=\\"$38K\\"\\n          context=\\"from September\\"\\n        ></cf-stat-block>\\n      </cf-card>\\n      <cf-card variant=\\"subtle\\">\\n        <cf-stat-block\\n          size=\\"large\\"\\n          label=\\"Open critical findings\\"\\n          value=\\"4\\"\\n          direction=\\"decrease\\"\\n          sentiment=\\"positive\\"\\n          delta=\\"9\\"\\n          context=\\"from September\\"\\n        ></cf-stat-block>\\n      </cf-card>\\n      <cf-card variant=\\"subtle\\">\\n        <cf-stat-block\\n          size=\\"large\\"\\n          label=\\"Days to close a finding\\"\\n          value=\\"12\\"\\n          direction=\\"increase\\"\\n          sentiment=\\"negative\\"\\n          delta=\\"3 days\\"\\n          context=\\"from September\\"\\n        ></cf-stat-block>\\n      </cf-card>\\n      <cf-card variant=\\"subtle\\">\\n        <cf-stat-block\\n          size=\\"large\\"\\n          label=\\"Time without service\\"\\n          value=\\"0 min\\"\\n          direction=\\"none\\"\\n          sentiment=\\"neutral\\"\\n          delta=\\"\\"\\n          context=\\"No change from September\\"\\n        ></cf-stat-block>\\n      </cf-card>\\n    </div>\\n  </div>\\n  <div class=\\"cf-slide-frame__source\\">\\n    <p class=\\"cf-caption-text\\">\\n      <strong>Source:</strong> Platform records, October 31, 2026\\n    </p>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <p class=\\"cf-slide-footer__number\\">4</p>\\n  </footer>\\n</section>"
+    "innerHTML": "<section\\n  class=\\"cf-band cf-stack\\"\\n  aria-labelledby=\\"metrics-six\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <header class=\\"cf-stack cf-stack--tight\\">\\n    <h2 class=\\"cf-heading cf-heading--display-sm\\" id=\\"metrics-six\\">\\n      Cloud use grew in October, and cost less\\n    </h2>\\n  </header>\\n  <div class=\\"cf-stack\\" style=\\"flex: 1\\">\\n    <div class=\\"cf-grid cf-grid--tight cf-grid--cols-3\\">\\n      <cf-card variant=\\"subtle\\">\\n        <cf-stat-block\\n          size=\\"large\\"\\n          label=\\"Workloads in production\\"\\n          value=\\"47\\"\\n          direction=\\"increase\\"\\n          sentiment=\\"positive\\"\\n          delta=\\"4\\"\\n          context=\\"from September\\"\\n        ></cf-stat-block>\\n      </cf-card>\\n      <cf-card variant=\\"subtle\\">\\n        <cf-stat-block\\n          size=\\"large\\"\\n          label=\\"Teams on the platform\\"\\n          value=\\"19\\"\\n          direction=\\"increase\\"\\n          sentiment=\\"positive\\"\\n          delta=\\"2\\"\\n          context=\\"from September\\"\\n        ></cf-stat-block>\\n      </cf-card>\\n      <cf-card variant=\\"subtle\\">\\n        <cf-stat-block\\n          size=\\"large\\"\\n          label=\\"Monthly spend\\"\\n          value=\\"$412K\\"\\n          direction=\\"decrease\\"\\n          sentiment=\\"positive\\"\\n          delta=\\"$38K\\"\\n          context=\\"from September\\"\\n        ></cf-stat-block>\\n      </cf-card>\\n      <cf-card variant=\\"subtle\\">\\n        <cf-stat-block\\n          size=\\"large\\"\\n          label=\\"Open critical findings\\"\\n          value=\\"4\\"\\n          direction=\\"decrease\\"\\n          sentiment=\\"positive\\"\\n          delta=\\"9\\"\\n          context=\\"from September\\"\\n        ></cf-stat-block>\\n      </cf-card>\\n      <cf-card variant=\\"subtle\\">\\n        <cf-stat-block\\n          size=\\"large\\"\\n          label=\\"Days to close a finding\\"\\n          value=\\"12\\"\\n          direction=\\"increase\\"\\n          sentiment=\\"negative\\"\\n          delta=\\"3 days\\"\\n          context=\\"from September\\"\\n        ></cf-stat-block>\\n      </cf-card>\\n      <cf-card variant=\\"subtle\\">\\n        <cf-stat-block\\n          size=\\"large\\"\\n          label=\\"Time without service\\"\\n          value=\\"0 min\\"\\n          direction=\\"none\\"\\n          sentiment=\\"neutral\\"\\n          delta=\\"\\"\\n          context=\\"No change from September\\"\\n        ></cf-stat-block>\\n      </cf-card>\\n    </div>\\n  </div>\\n  <p class=\\"cf-caption-text\\">\\n    <strong>Source:</strong> Platform records, October 31, 2026\\n  </p>\\n  <footer class=\\"cf-cluster cf-cluster--between\\">\\n    <span class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</span>\\n    <span class=\\"cf-caption-text\\">4</span>\\n  </footer>\\n</section>"
   },
   "parameters": {
     "controls": {
@@ -18477,33 +18506,40 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...n8.parameters?.docs?.source}}}})))()}var a8=e({Sample1:()=>s8,Sample2:()=>c8,__namedExportsOrder:()=>l8,default:()=>o8}),o8,s8,c8,l8;function u8(){return(u8=t((()=>{r(),o8={render:o,title:`Examples/Slides/Quote slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"One statement in large type: the message of the talk, or the words of a person. It is a [`slide-frame`](?path=/docs/components-slides-slide-frame--docs) with a centered header that holds a title in the display size, or a [`pull-quote`](?path=/docs/components-content-pull-quote--docs)."}},confection:{guidance:``,components:{},events:[]}}},s8={name:`The message of the talk`,args:{innerHTML:`<section class="cf-slide-frame" aria-labelledby="quote-message">
-  <header class="cf-slide-frame__header cf-slide-frame__header--centered">
-    <h2
-      class="cf-slide-frame__title cf-slide-frame__title--display-md"
-      id="quote-message"
-    >
+}`,...u8.parameters?.docs?.source}}}})))()}var p8=e({Sample1:()=>h8,Sample2:()=>g8,__namedExportsOrder:()=>_8,default:()=>m8}),m8,h8,g8,_8;function ex(){return(ex=t((()=>{r(),m8={render:o,title:`Examples/Slides/Quote slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"One statement in large type: the message of the talk, or the words of a person. It is a slide with its text in the middle, which is a title in the display size, or a [`pull-quote`](?path=/docs/components-content-pull-quote--docs)."}},confection:{guidance:``,components:{},events:[]}}},h8={name:`The message of the talk`,args:{innerHTML:`<section
+  class="cf-band cf-stack"
+  aria-labelledby="quote-message"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+>
+  <header class="cf-stack" style="flex: 1; justify-content: center">
+    <h2 class="cf-heading cf-heading--display-lg" id="quote-message">
       Every workload runs inside the same guardrails
     </h2>
   </header>
-  <footer class="cf-slide-footer">
-    <p class="cf-slide-footer__name">Cloud platform briefing, October 2026</p>
-    <p class="cf-slide-footer__number">8</p>
+  <footer class="cf-cluster cf-cluster--between">
+    <span class="cf-caption-text">Cloud platform briefing, October 2026</span>
+    <span class="cf-caption-text">8</span>
   </footer>
-</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},c8={name:`The words of a person`,args:{innerHTML:`<section class="cf-slide-frame" aria-label="What the records team says">
-  <header class="cf-slide-frame__header cf-slide-frame__header--centered">
+</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},g8={name:`The words of a person`,args:{innerHTML:`<section
+  class="cf-band cf-stack"
+  aria-label="What the records team says"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+>
+  <header class="cf-stack" style="flex: 1; justify-content: center">
     <cf-pull-quote name="Dana Whitfield" detail="Operations lead">
       The first cutover took one weekend, and no customer noticed.
     </cf-pull-quote>
   </header>
-  <footer class="cf-slide-footer">
-    <p class="cf-slide-footer__name">Cloud platform briefing, October 2026</p>
-    <p class="cf-slide-footer__number">9</p>
+  <footer class="cf-cluster cf-cluster--between">
+    <span class="cf-caption-text">Cloud platform briefing, October 2026</span>
+    <span class="cf-caption-text">9</span>
   </footer>
-</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},l8=[`Sample1`,`Sample2`],s8.parameters={...s8.parameters,docs:{...s8.parameters?.docs,source:{originalSource:`{
+</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},_8=[`Sample1`,`Sample2`],h8.parameters={...h8.parameters,docs:{...h8.parameters?.docs,source:{originalSource:`{
   "name": "The message of the talk",
   "args": {
-    "innerHTML": "<section class=\\"cf-slide-frame\\" aria-labelledby=\\"quote-message\\">\\n  <header class=\\"cf-slide-frame__header cf-slide-frame__header--centered\\">\\n    <h2\\n      class=\\"cf-slide-frame__title cf-slide-frame__title--display-md\\"\\n      id=\\"quote-message\\"\\n    >\\n      Every workload runs inside the same guardrails\\n    </h2>\\n  </header>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <p class=\\"cf-slide-footer__number\\">8</p>\\n  </footer>\\n</section>"
+    "innerHTML": "<section\\n  class=\\"cf-band cf-stack\\"\\n  aria-labelledby=\\"quote-message\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <header class=\\"cf-stack\\" style=\\"flex: 1; justify-content: center\\">\\n    <h2 class=\\"cf-heading cf-heading--display-lg\\" id=\\"quote-message\\">\\n      Every workload runs inside the same guardrails\\n    </h2>\\n  </header>\\n  <footer class=\\"cf-cluster cf-cluster--between\\">\\n    <span class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</span>\\n    <span class=\\"cf-caption-text\\">8</span>\\n  </footer>\\n</section>"
   },
   "parameters": {
     "controls": {
@@ -18513,10 +18549,10 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...s8.parameters?.docs?.source}}},c8.parameters={...c8.parameters,docs:{...c8.parameters?.docs,source:{originalSource:`{
+}`,...h8.parameters?.docs?.source}}},g8.parameters={...g8.parameters,docs:{...g8.parameters?.docs,source:{originalSource:`{
   "name": "The words of a person",
   "args": {
-    "innerHTML": "<section class=\\"cf-slide-frame\\" aria-label=\\"What the records team says\\">\\n  <header class=\\"cf-slide-frame__header cf-slide-frame__header--centered\\">\\n    <cf-pull-quote name=\\"Dana Whitfield\\" detail=\\"Operations lead\\">\\n      The first cutover took one weekend, and no customer noticed.\\n    </cf-pull-quote>\\n  </header>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <p class=\\"cf-slide-footer__number\\">9</p>\\n  </footer>\\n</section>"
+    "innerHTML": "<section\\n  class=\\"cf-band cf-stack\\"\\n  aria-label=\\"What the records team says\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <header class=\\"cf-stack\\" style=\\"flex: 1; justify-content: center\\">\\n    <cf-pull-quote name=\\"Dana Whitfield\\" detail=\\"Operations lead\\">\\n      The first cutover took one weekend, and no customer noticed.\\n    </cf-pull-quote>\\n  </header>\\n  <footer class=\\"cf-cluster cf-cluster--between\\">\\n    <span class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</span>\\n    <span class=\\"cf-caption-text\\">9</span>\\n  </footer>\\n</section>"
   },
   "parameters": {
     "controls": {
@@ -18526,7 +18562,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...c8.parameters?.docs?.source}}}})))()}var d8=e({Sample1:()=>p8,Sample2:()=>m8,__namedExportsOrder:()=>h8,default:()=>f8}),f8,p8,m8,h8;function g8(){return(g8=t((()=>{r(),f8={render:o,title:`Examples/Slides/Speaker notes`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'What the speaker says with a slide, for the printed handout and the rehearsal. The notes are a [`stack`](?path=/docs/components-layout-primitives-stack--docs) of [`body-text`](?path=/docs/components-text-styles-body-text--docs) paragraphs under an [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs), and a cue such as "Pause" or "Next slide" is bold at the start of its paragraph. Beside a slide they stand in a [`grid`](?path=/docs/components-layout-primitives-grid--docs) with a side column. The audience does not see the notes.'}},confection:{guidance:``,components:{},events:[]}}},p8={name:`The notes alone`,args:{innerHTML:`<section class="cf-stack" aria-label="Speaker notes">
+}`,...g8.parameters?.docs?.source}}}})))()}var tx=e({Sample1:()=>rx,Sample2:()=>ix,__namedExportsOrder:()=>ax,default:()=>nx}),nx,rx,ix,ax;function ox(){return(ox=t((()=>{r(),nx={render:o,title:`Examples/Slides/Speaker notes`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'What the speaker says with a slide, for the printed handout and the rehearsal. The notes are a [`stack`](?path=/docs/components-layout-primitives-stack--docs) of [`body-text`](?path=/docs/components-text-styles-body-text--docs) paragraphs under an [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs), and a cue such as "Pause" or "Next slide" is bold at the start of its paragraph. Beside a slide they stand in a [`grid`](?path=/docs/components-layout-primitives-grid--docs) with a side column. The audience does not see the notes.'}},confection:{guidance:``,components:{},events:[]}}},rx={name:`The notes alone`,args:{innerHTML:`<section class="cf-stack" aria-label="Speaker notes">
   <p class="cf-eyebrow-label">Speaker notes</p>
   <p class="cf-body-text">
     State the title first: cloud spend fell 8 percent in October. Spend was
@@ -18541,15 +18577,20 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
     <strong>Next slide.</strong> Open critical findings, which fell from 13 to
     4.
   </p>
-</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},m8={name:`The notes beside their slide`,args:{innerHTML:`<div class="cf-grid cf-grid--side-end">
-  <section class="cf-slide-frame" aria-labelledby="notes-spend">
-    <header class="cf-slide-frame__header">
+</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ix={name:`The notes beside their slide`,args:{innerHTML:`<div class="cf-grid cf-grid--side-end">
+  <section
+    class="cf-band cf-stack"
+    aria-labelledby="notes-spend"
+    style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+  >
+    <header class="cf-stack cf-stack--tight">
       <p class="cf-eyebrow-label">Cost</p>
-      <h2 class="cf-slide-frame__title" id="notes-spend">
+      <h2 class="cf-heading cf-heading--display-sm" id="notes-spend">
         Cloud spend fell 8 percent in October
       </h2>
     </header>
-    <div class="cf-slide-frame__body">
+    <div class="cf-stack" style="flex: 1">
       <cf-stat-block
         value="$412K"
         label="Spend in October"
@@ -18559,9 +18600,9 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
         context="from September"
       ></cf-stat-block>
     </div>
-    <footer class="cf-slide-footer">
-      <p class="cf-slide-footer__name">Cloud platform briefing, October 2026</p>
-      <p class="cf-slide-footer__number">4</p>
+    <footer class="cf-cluster cf-cluster--between">
+      <span class="cf-caption-text">Cloud platform briefing, October 2026</span>
+      <span class="cf-caption-text">4</span>
     </footer>
   </section>
   <section class="cf-stack" aria-label="Speaker notes">
@@ -18580,7 +18621,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       4.
     </p>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},h8=[`Sample1`,`Sample2`],p8.parameters={...p8.parameters,docs:{...p8.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ax=[`Sample1`,`Sample2`],rx.parameters={...rx.parameters,docs:{...rx.parameters?.docs,source:{originalSource:`{
   "name": "The notes alone",
   "args": {
     "innerHTML": "<section class=\\"cf-stack\\" aria-label=\\"Speaker notes\\">\\n  <p class=\\"cf-eyebrow-label\\">Speaker notes</p>\\n  <p class=\\"cf-body-text\\">\\n    State the title first: cloud spend fell 8 percent in October. Spend was\\n    $412K, down from $450K in September.\\n  </p>\\n  <p class=\\"cf-body-text\\">\\n    <strong>Pause.</strong> The drop comes from the records team moving its\\n    batch jobs to a managed pipeline, which finished 40 percent faster at lower\\n    cost.\\n  </p>\\n  <p class=\\"cf-body-text\\">\\n    <strong>Next slide.</strong> Open critical findings, which fell from 13 to\\n    4.\\n  </p>\\n</section>"
@@ -18593,10 +18634,10 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...p8.parameters?.docs?.source}}},m8.parameters={...m8.parameters,docs:{...m8.parameters?.docs,source:{originalSource:`{
+}`,...rx.parameters?.docs?.source}}},ix.parameters={...ix.parameters,docs:{...ix.parameters?.docs,source:{originalSource:`{
   "name": "The notes beside their slide",
   "args": {
-    "innerHTML": "<div class=\\"cf-grid cf-grid--side-end\\">\\n  <section class=\\"cf-slide-frame\\" aria-labelledby=\\"notes-spend\\">\\n    <header class=\\"cf-slide-frame__header\\">\\n      <p class=\\"cf-eyebrow-label\\">Cost</p>\\n      <h2 class=\\"cf-slide-frame__title\\" id=\\"notes-spend\\">\\n        Cloud spend fell 8 percent in October\\n      </h2>\\n    </header>\\n    <div class=\\"cf-slide-frame__body\\">\\n      <cf-stat-block\\n        value=\\"$412K\\"\\n        label=\\"Spend in October\\"\\n        delta=\\"8 percent\\"\\n        direction=\\"down\\"\\n        sentiment=\\"positive\\"\\n        context=\\"from September\\"\\n      ></cf-stat-block>\\n    </div>\\n    <footer class=\\"cf-slide-footer\\">\\n      <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n      <p class=\\"cf-slide-footer__number\\">4</p>\\n    </footer>\\n  </section>\\n  <section class=\\"cf-stack\\" aria-label=\\"Speaker notes\\">\\n    <p class=\\"cf-eyebrow-label\\">Speaker notes</p>\\n    <p class=\\"cf-body-text\\">\\n      State the title first: cloud spend fell 8 percent in October. Spend was\\n      $412K, down from $450K in September.\\n    </p>\\n    <p class=\\"cf-body-text\\">\\n      <strong>Pause.</strong> The drop comes from the records team moving its\\n      batch jobs to a managed pipeline, which finished 40 percent faster at\\n      lower cost.\\n    </p>\\n    <p class=\\"cf-body-text\\">\\n      <strong>Next slide.</strong> Open critical findings, which fell from 13 to\\n      4.\\n    </p>\\n  </section>\\n</div>"
+    "innerHTML": "<div class=\\"cf-grid cf-grid--side-end\\">\\n  <section\\n    class=\\"cf-band cf-stack\\"\\n    aria-labelledby=\\"notes-spend\\"\\n    style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n  >\\n    <header class=\\"cf-stack cf-stack--tight\\">\\n      <p class=\\"cf-eyebrow-label\\">Cost</p>\\n      <h2 class=\\"cf-heading cf-heading--display-sm\\" id=\\"notes-spend\\">\\n        Cloud spend fell 8 percent in October\\n      </h2>\\n    </header>\\n    <div class=\\"cf-stack\\" style=\\"flex: 1\\">\\n      <cf-stat-block\\n        value=\\"$412K\\"\\n        label=\\"Spend in October\\"\\n        delta=\\"8 percent\\"\\n        direction=\\"down\\"\\n        sentiment=\\"positive\\"\\n        context=\\"from September\\"\\n      ></cf-stat-block>\\n    </div>\\n    <footer class=\\"cf-cluster cf-cluster--between\\">\\n      <span class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</span>\\n      <span class=\\"cf-caption-text\\">4</span>\\n    </footer>\\n  </section>\\n  <section class=\\"cf-stack\\" aria-label=\\"Speaker notes\\">\\n    <p class=\\"cf-eyebrow-label\\">Speaker notes</p>\\n    <p class=\\"cf-body-text\\">\\n      State the title first: cloud spend fell 8 percent in October. Spend was\\n      $412K, down from $450K in September.\\n    </p>\\n    <p class=\\"cf-body-text\\">\\n      <strong>Pause.</strong> The drop comes from the records team moving its\\n      batch jobs to a managed pipeline, which finished 40 percent faster at\\n      lower cost.\\n    </p>\\n    <p class=\\"cf-body-text\\">\\n      <strong>Next slide.</strong> Open critical findings, which fell from 13 to\\n      4.\\n    </p>\\n  </section>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -18606,13 +18647,18 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...m8.parameters?.docs?.source}}}})))()}var _8=e({Sample1:()=>tx,__namedExportsOrder:()=>nx,default:()=>ex}),ex,tx,nx;function rx(){return(rx=t((()=>{r(),ex={render:o,title:`Examples/Slides/Table slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"Up to 6 rows that the audience has to read exactly, under a title that states what they show. It is a [`slide-frame`](?path=/docs/components-slides-slide-frame--docs) with a [`table`](?path=/docs/components-data-display-table--docs), whose cells can hold a state with its color, and a plain [`callout`](?path=/docs/components-callouts-callout--docs) with what to do. The full table goes on an appendix slide."}},confection:{guidance:``,components:{},events:[]}}},tx={name:`Workloads and their state`,args:{innerHTML:`<section class="cf-slide-frame" aria-labelledby="table-ready">
-  <header class="cf-slide-frame__header">
-    <h2 class="cf-slide-frame__title" id="table-ready">
+}`,...ix.parameters?.docs?.source}}}})))()}var sx=e({Sample1:()=>lx,__namedExportsOrder:()=>ux,default:()=>cx}),cx,lx,ux;function dx(){return(dx=t((()=>{r(),cx={render:o,title:`Examples/Slides/Table slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"Up to 6 rows that the audience has to read exactly, under a title that states what they show. It is a slide with a [`table`](?path=/docs/components-data-display-table--docs), whose cells can hold a state with its color, and a plain [`callout`](?path=/docs/components-callouts-callout--docs) with what to do. The full table goes on an appendix slide."}},confection:{guidance:``,components:{},events:[]}}},lx={name:`Workloads and their state`,args:{innerHTML:`<section
+  class="cf-band cf-stack"
+  aria-labelledby="table-ready"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+>
+  <header class="cf-stack cf-stack--tight">
+    <h2 class="cf-heading cf-heading--display-sm" id="table-ready">
       2 of 4 workloads are ready for the cutover
     </h2>
   </header>
-  <div class="cf-slide-frame__body">
+  <div class="cf-stack" style="flex: 1">
     <cf-table
       data-inner="ready"
       label="Workloads and their state before the cutover"
@@ -18621,19 +18667,17 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       Close the 2 critical findings of the booking intake before December 8.
     </cf-callout>
   </div>
-  <div class="cf-slide-frame__source">
-    <p class="cf-caption-text">
-      <strong>Source:</strong> Readiness review, October 30, 2026
-    </p>
-  </div>
-  <footer class="cf-slide-footer">
-    <p class="cf-slide-footer__name">Cloud platform briefing, October 2026</p>
-    <p class="cf-slide-footer__number">9</p>
+  <p class="cf-caption-text">
+    <strong>Source:</strong> Readiness review, October 30, 2026
+  </p>
+  <footer class="cf-cluster cf-cluster--between">
+    <span class="cf-caption-text">Cloud platform briefing, October 2026</span>
+    <span class="cf-caption-text">9</span>
   </footer>
-</section>`,innerSettings:{ready:{columns:[{label:`Team`},{label:`Workload`},{label:`Critical findings`,numeric:!0},{label:`State`}],rows:[[`Records`,`Storefront portal`,`0`,{text:`Ready`,tone:`success`}],[`Permits`,`Booking intake`,`2`,{text:`Blocked`,tone:`error`}],[`Finance`,`Billing export`,`0`,{text:`Ready`,tone:`success`}],[`Parks`,`Trail map`,`0`,{text:`At risk`,tone:`warning`}]]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},nx=[`Sample1`],tx.parameters={...tx.parameters,docs:{...tx.parameters?.docs,source:{originalSource:`{
+</section>`,innerSettings:{ready:{columns:[{label:`Team`},{label:`Workload`},{label:`Critical findings`,numeric:!0},{label:`State`}],rows:[[`Records`,`Storefront portal`,`0`,{text:`Ready`,tone:`success`}],[`Permits`,`Booking intake`,`2`,{text:`Blocked`,tone:`error`}],[`Finance`,`Billing export`,`0`,{text:`Ready`,tone:`success`}],[`Parks`,`Trail map`,`0`,{text:`At risk`,tone:`warning`}]]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ux=[`Sample1`],lx.parameters={...lx.parameters,docs:{...lx.parameters?.docs,source:{originalSource:`{
   "name": "Workloads and their state",
   "args": {
-    "innerHTML": "<section class=\\"cf-slide-frame\\" aria-labelledby=\\"table-ready\\">\\n  <header class=\\"cf-slide-frame__header\\">\\n    <h2 class=\\"cf-slide-frame__title\\" id=\\"table-ready\\">\\n      2 of 4 workloads are ready for the cutover\\n    </h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body\\">\\n    <cf-table\\n      data-inner=\\"ready\\"\\n      label=\\"Workloads and their state before the cutover\\"\\n    ></cf-table>\\n    <cf-callout variant=\\"neutral\\" plain>\\n      Close the 2 critical findings of the booking intake before December 8.\\n    </cf-callout>\\n  </div>\\n  <div class=\\"cf-slide-frame__source\\">\\n    <p class=\\"cf-caption-text\\">\\n      <strong>Source:</strong> Readiness review, October 30, 2026\\n    </p>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <p class=\\"cf-slide-footer__number\\">9</p>\\n  </footer>\\n</section>",
+    "innerHTML": "<section\\n  class=\\"cf-band cf-stack\\"\\n  aria-labelledby=\\"table-ready\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <header class=\\"cf-stack cf-stack--tight\\">\\n    <h2 class=\\"cf-heading cf-heading--display-sm\\" id=\\"table-ready\\">\\n      2 of 4 workloads are ready for the cutover\\n    </h2>\\n  </header>\\n  <div class=\\"cf-stack\\" style=\\"flex: 1\\">\\n    <cf-table\\n      data-inner=\\"ready\\"\\n      label=\\"Workloads and their state before the cutover\\"\\n    ></cf-table>\\n    <cf-callout variant=\\"neutral\\" plain>\\n      Close the 2 critical findings of the booking intake before December 8.\\n    </cf-callout>\\n  </div>\\n  <p class=\\"cf-caption-text\\">\\n    <strong>Source:</strong> Readiness review, October 30, 2026\\n  </p>\\n  <footer class=\\"cf-cluster cf-cluster--between\\">\\n    <span class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</span>\\n    <span class=\\"cf-caption-text\\">9</span>\\n  </footer>\\n</section>",
     "innerSettings": {
       "ready": {
         "columns": [
@@ -18700,13 +18744,18 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...tx.parameters?.docs?.source}}}})))()}var ix=e({Sample1:()=>ox,Sample2:()=>sx,Sample3:()=>cx,__namedExportsOrder:()=>lx,default:()=>ax}),ax,ox,sx,cx,lx;function ux(){return(ux=t((()=>{r(),ax={render:o,title:`Examples/Slides/Timeline slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The milestones of a plan in order, with the date and the state of each. It is a [`slide-frame`](?path=/docs/components-slides-slide-frame--docs) with a horizontal [`timeline`](?path=/docs/components-data-display-timeline--docs): each event has its date, its name, and its state in words. Keep to five milestones. For a plan in phases, show the timeline of the phases first, then one slide for each phase with the number of the phase in its eyebrow."}},confection:{guidance:``,components:{},events:[]}}},ox={name:`Five milestones with their states`,args:{innerHTML:`<section class="cf-slide-frame" aria-labelledby="timeline-five">
-  <header class="cf-slide-frame__header">
-    <h2 class="cf-slide-frame__title" id="timeline-five">
+}`,...lx.parameters?.docs?.source}}}})))()}var fx=e({Sample1:()=>mx,Sample2:()=>hx,Sample3:()=>gx,__namedExportsOrder:()=>_x,default:()=>px}),px,mx,hx,gx,_x;function e5(){return(e5=t((()=>{r(),px={render:o,title:`Examples/Slides/Timeline slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The milestones of a plan in order, with the date and the state of each. It is a slide with a horizontal [`timeline`](?path=/docs/components-data-display-timeline--docs): each event has its date, its name, and its state in words. Keep to five milestones. For a plan in phases, show the timeline of the phases first, then one slide for each phase with the number of the phase in its eyebrow."}},confection:{guidance:``,components:{},events:[]}}},mx={name:`Five milestones with their states`,args:{innerHTML:`<section
+  class="cf-band cf-stack"
+  aria-labelledby="timeline-five"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+>
+  <header class="cf-stack cf-stack--tight">
+    <h2 class="cf-heading cf-heading--display-sm" id="timeline-five">
       The first 3 business units reach production by February 2027
     </h2>
   </header>
-  <div class="cf-slide-frame__body">
+  <div class="cf-stack" style="flex: 1">
     <cf-timeline orientation="horizontal">
       <cf-timeline-event
         heading="Shared network and VPN live"
@@ -18750,22 +18799,25 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </cf-timeline-event>
     </cf-timeline>
   </div>
-  <div class="cf-slide-frame__source">
-    <p class="cf-caption-text">
-      <strong>Source:</strong> Report date October 31, 2026.
-    </p>
-  </div>
-  <footer class="cf-slide-footer">
-    <p class="cf-slide-footer__name">Cloud platform briefing, October 2026</p>
-    <p class="cf-slide-footer__number">5</p>
+  <p class="cf-caption-text">
+    <strong>Source:</strong> Report date October 31, 2026.
+  </p>
+  <footer class="cf-cluster cf-cluster--between">
+    <span class="cf-caption-text">Cloud platform briefing, October 2026</span>
+    <span class="cf-caption-text">5</span>
   </footer>
-</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},sx={name:`A plan in phases`,args:{innerHTML:`<section class="cf-slide-frame" aria-labelledby="timeline-phases">
-  <header class="cf-slide-frame__header">
-    <h2 class="cf-slide-frame__title" id="timeline-phases">
+</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},hx={name:`A plan in phases`,args:{innerHTML:`<section
+  class="cf-band cf-stack"
+  aria-labelledby="timeline-phases"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+>
+  <header class="cf-stack cf-stack--tight">
+    <h2 class="cf-heading cf-heading--display-sm" id="timeline-phases">
       The cutover takes 3 phases in 2027
     </h2>
   </header>
-  <div class="cf-slide-frame__body">
+  <div class="cf-stack" style="flex: 1">
     <cf-timeline orientation="horizontal">
       <cf-timeline-event
         heading="Foundation: network and VPN"
@@ -18793,18 +18845,23 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </cf-timeline-event>
     </cf-timeline>
   </div>
-  <footer class="cf-slide-footer">
-    <p class="cf-slide-footer__name">Cloud platform briefing, October 2026</p>
-    <p class="cf-slide-footer__number">14</p>
+  <footer class="cf-cluster cf-cluster--between">
+    <span class="cf-caption-text">Cloud platform briefing, October 2026</span>
+    <span class="cf-caption-text">14</span>
   </footer>
-</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},cx={name:`The slide of one phase`,args:{innerHTML:`<section class="cf-slide-frame" aria-labelledby="timeline-phase-1">
-  <header class="cf-slide-frame__header">
+</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},gx={name:`The slide of one phase`,args:{innerHTML:`<section
+  class="cf-band cf-stack"
+  aria-labelledby="timeline-phase-1"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+>
+  <header class="cf-stack cf-stack--tight">
     <p class="cf-eyebrow-label">Phase 1 of 3, March 2027</p>
-    <h2 class="cf-slide-frame__title" id="timeline-phase-1">
+    <h2 class="cf-heading cf-heading--display-sm" id="timeline-phase-1">
       The foundation connects the data center to the landing zone
     </h2>
   </header>
-  <div class="cf-slide-frame__body">
+  <div class="cf-stack" style="flex: 1">
     <cf-unordered-list>
       <li>Two VPN tunnels from the data center to the shared network hub</li>
       <li>Folders, projects and service accounts for the storefront</li>
@@ -18813,14 +18870,14 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </li>
     </cf-unordered-list>
   </div>
-  <footer class="cf-slide-footer">
-    <p class="cf-slide-footer__name">Cloud platform briefing, October 2026</p>
-    <p class="cf-slide-footer__number">15</p>
+  <footer class="cf-cluster cf-cluster--between">
+    <span class="cf-caption-text">Cloud platform briefing, October 2026</span>
+    <span class="cf-caption-text">15</span>
   </footer>
-</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},lx=[`Sample1`,`Sample2`,`Sample3`],ox.parameters={...ox.parameters,docs:{...ox.parameters?.docs,source:{originalSource:`{
+</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},_x=[`Sample1`,`Sample2`,`Sample3`],mx.parameters={...mx.parameters,docs:{...mx.parameters?.docs,source:{originalSource:`{
   "name": "Five milestones with their states",
   "args": {
-    "innerHTML": "<section class=\\"cf-slide-frame\\" aria-labelledby=\\"timeline-five\\">\\n  <header class=\\"cf-slide-frame__header\\">\\n    <h2 class=\\"cf-slide-frame__title\\" id=\\"timeline-five\\">\\n      The first 3 business units reach production by February 2027\\n    </h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body\\">\\n    <cf-timeline orientation=\\"horizontal\\">\\n      <cf-timeline-event\\n        heading=\\"Shared network and VPN live\\"\\n        time=\\"May 2026\\"\\n        datetime=\\"2026-05\\"\\n        status=\\"success\\"\\n      >\\n        Complete\\n      </cf-timeline-event>\\n      <cf-timeline-event\\n        heading=\\"Permits team in production\\"\\n        time=\\"July 2026\\"\\n        datetime=\\"2026-07\\"\\n        status=\\"success\\"\\n      >\\n        Complete\\n      </cf-timeline-event>\\n      <cf-timeline-event\\n        heading=\\"Records team storefront cutover\\"\\n        time=\\"October 2026\\"\\n        datetime=\\"2026-10\\"\\n        status=\\"info\\"\\n      >\\n        In progress\\n      </cf-timeline-event>\\n      <cf-timeline-event\\n        heading=\\"Analytics team in production\\"\\n        time=\\"February 2027\\"\\n        datetime=\\"2027-02\\"\\n        status=\\"upcoming\\"\\n      >\\n        Planned\\n      </cf-timeline-event>\\n      <cf-timeline-event\\n        heading=\\"Finance team in production\\"\\n        time=\\"June 2027\\"\\n        datetime=\\"2027-06\\"\\n        status=\\"warning\\"\\n      >\\n        At risk\\n      </cf-timeline-event>\\n    </cf-timeline>\\n  </div>\\n  <div class=\\"cf-slide-frame__source\\">\\n    <p class=\\"cf-caption-text\\">\\n      <strong>Source:</strong> Report date October 31, 2026.\\n    </p>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <p class=\\"cf-slide-footer__number\\">5</p>\\n  </footer>\\n</section>"
+    "innerHTML": "<section\\n  class=\\"cf-band cf-stack\\"\\n  aria-labelledby=\\"timeline-five\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <header class=\\"cf-stack cf-stack--tight\\">\\n    <h2 class=\\"cf-heading cf-heading--display-sm\\" id=\\"timeline-five\\">\\n      The first 3 business units reach production by February 2027\\n    </h2>\\n  </header>\\n  <div class=\\"cf-stack\\" style=\\"flex: 1\\">\\n    <cf-timeline orientation=\\"horizontal\\">\\n      <cf-timeline-event\\n        heading=\\"Shared network and VPN live\\"\\n        time=\\"May 2026\\"\\n        datetime=\\"2026-05\\"\\n        status=\\"success\\"\\n      >\\n        Complete\\n      </cf-timeline-event>\\n      <cf-timeline-event\\n        heading=\\"Permits team in production\\"\\n        time=\\"July 2026\\"\\n        datetime=\\"2026-07\\"\\n        status=\\"success\\"\\n      >\\n        Complete\\n      </cf-timeline-event>\\n      <cf-timeline-event\\n        heading=\\"Records team storefront cutover\\"\\n        time=\\"October 2026\\"\\n        datetime=\\"2026-10\\"\\n        status=\\"info\\"\\n      >\\n        In progress\\n      </cf-timeline-event>\\n      <cf-timeline-event\\n        heading=\\"Analytics team in production\\"\\n        time=\\"February 2027\\"\\n        datetime=\\"2027-02\\"\\n        status=\\"upcoming\\"\\n      >\\n        Planned\\n      </cf-timeline-event>\\n      <cf-timeline-event\\n        heading=\\"Finance team in production\\"\\n        time=\\"June 2027\\"\\n        datetime=\\"2027-06\\"\\n        status=\\"warning\\"\\n      >\\n        At risk\\n      </cf-timeline-event>\\n    </cf-timeline>\\n  </div>\\n  <p class=\\"cf-caption-text\\">\\n    <strong>Source:</strong> Report date October 31, 2026.\\n  </p>\\n  <footer class=\\"cf-cluster cf-cluster--between\\">\\n    <span class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</span>\\n    <span class=\\"cf-caption-text\\">5</span>\\n  </footer>\\n</section>"
   },
   "parameters": {
     "controls": {
@@ -18830,10 +18887,10 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...ox.parameters?.docs?.source}}},sx.parameters={...sx.parameters,docs:{...sx.parameters?.docs,source:{originalSource:`{
+}`,...mx.parameters?.docs?.source}}},hx.parameters={...hx.parameters,docs:{...hx.parameters?.docs,source:{originalSource:`{
   "name": "A plan in phases",
   "args": {
-    "innerHTML": "<section class=\\"cf-slide-frame\\" aria-labelledby=\\"timeline-phases\\">\\n  <header class=\\"cf-slide-frame__header\\">\\n    <h2 class=\\"cf-slide-frame__title\\" id=\\"timeline-phases\\">\\n      The cutover takes 3 phases in 2027\\n    </h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body\\">\\n    <cf-timeline orientation=\\"horizontal\\">\\n      <cf-timeline-event\\n        heading=\\"Foundation: network and VPN\\"\\n        time=\\"March 2027\\"\\n        datetime=\\"2027-03\\"\\n        status=\\"upcoming\\"\\n      >\\n        Phase 1\\n      </cf-timeline-event>\\n      <cf-timeline-event\\n        heading=\\"Data: replication\\"\\n        time=\\"June 2027\\"\\n        datetime=\\"2027-06\\"\\n        status=\\"upcoming\\"\\n      >\\n        Phase 2\\n      </cf-timeline-event>\\n      <cf-timeline-event\\n        heading=\\"Cutover: container service live\\"\\n        time=\\"September 2027\\"\\n        datetime=\\"2027-09\\"\\n        status=\\"upcoming\\"\\n      >\\n        Phase 3\\n      </cf-timeline-event>\\n    </cf-timeline>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <p class=\\"cf-slide-footer__number\\">14</p>\\n  </footer>\\n</section>"
+    "innerHTML": "<section\\n  class=\\"cf-band cf-stack\\"\\n  aria-labelledby=\\"timeline-phases\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <header class=\\"cf-stack cf-stack--tight\\">\\n    <h2 class=\\"cf-heading cf-heading--display-sm\\" id=\\"timeline-phases\\">\\n      The cutover takes 3 phases in 2027\\n    </h2>\\n  </header>\\n  <div class=\\"cf-stack\\" style=\\"flex: 1\\">\\n    <cf-timeline orientation=\\"horizontal\\">\\n      <cf-timeline-event\\n        heading=\\"Foundation: network and VPN\\"\\n        time=\\"March 2027\\"\\n        datetime=\\"2027-03\\"\\n        status=\\"upcoming\\"\\n      >\\n        Phase 1\\n      </cf-timeline-event>\\n      <cf-timeline-event\\n        heading=\\"Data: replication\\"\\n        time=\\"June 2027\\"\\n        datetime=\\"2027-06\\"\\n        status=\\"upcoming\\"\\n      >\\n        Phase 2\\n      </cf-timeline-event>\\n      <cf-timeline-event\\n        heading=\\"Cutover: container service live\\"\\n        time=\\"September 2027\\"\\n        datetime=\\"2027-09\\"\\n        status=\\"upcoming\\"\\n      >\\n        Phase 3\\n      </cf-timeline-event>\\n    </cf-timeline>\\n  </div>\\n  <footer class=\\"cf-cluster cf-cluster--between\\">\\n    <span class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</span>\\n    <span class=\\"cf-caption-text\\">14</span>\\n  </footer>\\n</section>"
   },
   "parameters": {
     "controls": {
@@ -18843,10 +18900,10 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...sx.parameters?.docs?.source}}},cx.parameters={...cx.parameters,docs:{...cx.parameters?.docs,source:{originalSource:`{
+}`,...hx.parameters?.docs?.source}}},gx.parameters={...gx.parameters,docs:{...gx.parameters?.docs,source:{originalSource:`{
   "name": "The slide of one phase",
   "args": {
-    "innerHTML": "<section class=\\"cf-slide-frame\\" aria-labelledby=\\"timeline-phase-1\\">\\n  <header class=\\"cf-slide-frame__header\\">\\n    <p class=\\"cf-eyebrow-label\\">Phase 1 of 3, March 2027</p>\\n    <h2 class=\\"cf-slide-frame__title\\" id=\\"timeline-phase-1\\">\\n      The foundation connects the data center to the landing zone\\n    </h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body\\">\\n    <cf-unordered-list>\\n      <li>Two VPN tunnels from the data center to the shared network hub</li>\\n      <li>Folders, projects and service accounts for the storefront</li>\\n      <li>\\n        Done when a test request reaches the new project from the data center\\n      </li>\\n    </cf-unordered-list>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <p class=\\"cf-slide-footer__number\\">15</p>\\n  </footer>\\n</section>"
+    "innerHTML": "<section\\n  class=\\"cf-band cf-stack\\"\\n  aria-labelledby=\\"timeline-phase-1\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <header class=\\"cf-stack cf-stack--tight\\">\\n    <p class=\\"cf-eyebrow-label\\">Phase 1 of 3, March 2027</p>\\n    <h2 class=\\"cf-heading cf-heading--display-sm\\" id=\\"timeline-phase-1\\">\\n      The foundation connects the data center to the landing zone\\n    </h2>\\n  </header>\\n  <div class=\\"cf-stack\\" style=\\"flex: 1\\">\\n    <cf-unordered-list>\\n      <li>Two VPN tunnels from the data center to the shared network hub</li>\\n      <li>Folders, projects and service accounts for the storefront</li>\\n      <li>\\n        Done when a test request reaches the new project from the data center\\n      </li>\\n    </cf-unordered-list>\\n  </div>\\n  <footer class=\\"cf-cluster cf-cluster--between\\">\\n    <span class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</span>\\n    <span class=\\"cf-caption-text\\">15</span>\\n  </footer>\\n</section>"
   },
   "parameters": {
     "controls": {
@@ -18856,51 +18913,52 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...cx.parameters?.docs?.source}}}})))()}var dx=e({Sample1:()=>px,Sample2:()=>mx,__namedExportsOrder:()=>hx,default:()=>fx}),fx,px,mx,hx;function gx(){return(gx=t((()=>{r(),fx={render:o,title:`Examples/Slides/Title slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The first slide of a talk, and the slide that opens each section. It is a [`slide-frame`](?path=/docs/components-slides-slide-frame--docs) with a centered header: an [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs), the title in a display size, and a lead. The line under it names the speaker and the date in [`caption-text`](?path=/docs/components-text-styles-caption-text--docs), and a [`status`](?path=/docs/components-status-status--docs) pill says whether the talk is a draft. The frame with the brand fill opens a section."}},confection:{guidance:``,components:{},events:[]}}},px={name:`The first slide, marked as final`,args:{innerHTML:`<section class="cf-slide-frame" aria-labelledby="title-first">
-  <header class="cf-slide-frame__header cf-slide-frame__header--centered">
+}`,...gx.parameters?.docs?.source}}}})))()}var t5=e({Sample1:()=>r5,Sample2:()=>i5,__namedExportsOrder:()=>a5,default:()=>n5}),n5,r5,i5,a5;function o5(){return(o5=t((()=>{r(),n5={render:o,title:`Examples/Slides/Title slide`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The first slide of a talk, and the slide that opens each section. It is a [`band`](?path=/docs/components-layout-primitives-band--docs) in the shape of a slide, 16:9, with its text in the middle: an [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs), the title in a display size, and a lead. The line under it names the speaker and the date in [`caption-text`](?path=/docs/components-text-styles-caption-text--docs), and a [`tag`](?path=/docs/components-data-display-tag--docs) says whether the talk is a draft. The [`band`](?path=/docs/components-layout-primitives-band--docs) with the brand fill opens a section."}},confection:{guidance:``,components:{},events:[]}}},r5={name:`The first slide, marked as final`,args:{innerHTML:`<section
+  class="cf-band cf-stack"
+  aria-labelledby="title-first"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
+>
+  <header class="cf-stack" style="flex: 1; justify-content: center">
     <p class="cf-eyebrow-label">Executive briefing</p>
-    <h1
-      class="cf-slide-frame__title cf-slide-frame__title--display-md"
-      id="title-first"
-    >
+    <h1 class="cf-heading cf-heading--display-lg" id="title-first">
       Cloud adoption at the agency
     </h1>
-    <p class="cf-slide-frame__lead">
+    <p
+      class="cf-lead-paragraph"
+      style="font-size: var(--cf-type-title-lg-font-size); line-height: var(--cf-type-title-lg-line-height)"
+    >
       The new landing zone, the business units that moved in 2026, and the
       decisions needed for 2027.
     </p>
   </header>
-  <div class="cf-slide-frame__source">
-    <div class="cf-cluster cf-cluster--between">
-      <p class="cf-caption-text">
-        Alex Morgan, Platform team. November 12, 2026
-      </p>
-      <cf-status form="pill" tone="neutral" label="Final"></cf-status>
-    </div>
+  <div class="cf-cluster cf-cluster--between">
+    <p class="cf-caption-text">Alex Morgan, Platform team. November 12, 2026</p>
+    <cf-tag mark="tone" tone="neutral" label="Final"></cf-tag>
   </div>
-</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},mx={name:`The opening of a section, on the brand color`,args:{innerHTML:`<section
-  class="cf-slide-frame cf-slide-frame--brand"
+</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},i5={name:`The opening of a section, on the brand color`,args:{innerHTML:`<section
+  class="cf-band cf-band--brand cf-stack"
   aria-labelledby="title-section"
+  style="aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page;
+    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)"
 >
-  <header class="cf-slide-frame__header cf-slide-frame__header--centered">
+  <header class="cf-stack" style="flex: 1; justify-content: center">
     <p class="cf-eyebrow-label">Section 2 of 4</p>
-    <h1
-      class="cf-slide-frame__title cf-slide-frame__title--display-md"
-      id="title-section"
-    >
+    <h1 class="cf-heading cf-heading--display-lg" id="title-section">
       The new landing zone
     </h1>
-    <p class="cf-slide-frame__lead">
+    <p
+      class="cf-lead-paragraph"
+      style="font-size: var(--cf-type-title-lg-font-size); line-height: var(--cf-type-title-lg-line-height)"
+    >
       How the organization, folders, shared network and VPN fit together.
     </p>
   </header>
-  <div class="cf-slide-frame__source">
-    <p class="cf-caption-text">Cloud platform briefing, October 2026</p>
-  </div>
-</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},hx=[`Sample1`,`Sample2`],px.parameters={...px.parameters,docs:{...px.parameters?.docs,source:{originalSource:`{
+  <p class="cf-caption-text">Cloud platform briefing, October 2026</p>
+</section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},a5=[`Sample1`,`Sample2`],r5.parameters={...r5.parameters,docs:{...r5.parameters?.docs,source:{originalSource:`{
   "name": "The first slide, marked as final",
   "args": {
-    "innerHTML": "<section class=\\"cf-slide-frame\\" aria-labelledby=\\"title-first\\">\\n  <header class=\\"cf-slide-frame__header cf-slide-frame__header--centered\\">\\n    <p class=\\"cf-eyebrow-label\\">Executive briefing</p>\\n    <h1\\n      class=\\"cf-slide-frame__title cf-slide-frame__title--display-md\\"\\n      id=\\"title-first\\"\\n    >\\n      Cloud adoption at the agency\\n    </h1>\\n    <p class=\\"cf-slide-frame__lead\\">\\n      The new landing zone, the business units that moved in 2026, and the\\n      decisions needed for 2027.\\n    </p>\\n  </header>\\n  <div class=\\"cf-slide-frame__source\\">\\n    <div class=\\"cf-cluster cf-cluster--between\\">\\n      <p class=\\"cf-caption-text\\">\\n        Alex Morgan, Platform team. November 12, 2026\\n      </p>\\n      <cf-status form=\\"pill\\" tone=\\"neutral\\" label=\\"Final\\"></cf-status>\\n    </div>\\n  </div>\\n</section>"
+    "innerHTML": "<section\\n  class=\\"cf-band cf-stack\\"\\n  aria-labelledby=\\"title-first\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <header class=\\"cf-stack\\" style=\\"flex: 1; justify-content: center\\">\\n    <p class=\\"cf-eyebrow-label\\">Executive briefing</p>\\n    <h1 class=\\"cf-heading cf-heading--display-lg\\" id=\\"title-first\\">\\n      Cloud adoption at the agency\\n    </h1>\\n    <p\\n      class=\\"cf-lead-paragraph\\"\\n      style=\\"font-size: var(--cf-type-title-lg-font-size); line-height: var(--cf-type-title-lg-line-height)\\"\\n    >\\n      The new landing zone, the business units that moved in 2026, and the\\n      decisions needed for 2027.\\n    </p>\\n  </header>\\n  <div class=\\"cf-cluster cf-cluster--between\\">\\n    <p class=\\"cf-caption-text\\">Alex Morgan, Platform team. November 12, 2026</p>\\n    <cf-tag mark=\\"tone\\" tone=\\"neutral\\" label=\\"Final\\"></cf-tag>\\n  </div>\\n</section>"
   },
   "parameters": {
     "controls": {
@@ -18910,10 +18968,10 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...px.parameters?.docs?.source}}},mx.parameters={...mx.parameters,docs:{...mx.parameters?.docs,source:{originalSource:`{
+}`,...r5.parameters?.docs?.source}}},i5.parameters={...i5.parameters,docs:{...i5.parameters?.docs,source:{originalSource:`{
   "name": "The opening of a section, on the brand color",
   "args": {
-    "innerHTML": "<section\\n  class=\\"cf-slide-frame cf-slide-frame--brand\\"\\n  aria-labelledby=\\"title-section\\"\\n>\\n  <header class=\\"cf-slide-frame__header cf-slide-frame__header--centered\\">\\n    <p class=\\"cf-eyebrow-label\\">Section 2 of 4</p>\\n    <h1\\n      class=\\"cf-slide-frame__title cf-slide-frame__title--display-md\\"\\n      id=\\"title-section\\"\\n    >\\n      The new landing zone\\n    </h1>\\n    <p class=\\"cf-slide-frame__lead\\">\\n      How the organization, folders, shared network and VPN fit together.\\n    </p>\\n  </header>\\n  <div class=\\"cf-slide-frame__source\\">\\n    <p class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</p>\\n  </div>\\n</section>"
+    "innerHTML": "<section\\n  class=\\"cf-band cf-band--brand cf-stack\\"\\n  aria-labelledby=\\"title-section\\"\\n  style=\\"aspect-ratio: 16 / 9; padding: 4% 5%; break-after: page;\\n    --cf-type-body-md-font-size: var(--cf-type-title-md-font-size); --cf-type-body-md-line-height: var(--cf-type-title-md-line-height); --cf-type-body-sm-font-size: var(--cf-type-body-lg-font-size); --cf-type-body-sm-line-height: var(--cf-type-body-lg-line-height)\\"\\n>\\n  <header class=\\"cf-stack\\" style=\\"flex: 1; justify-content: center\\">\\n    <p class=\\"cf-eyebrow-label\\">Section 2 of 4</p>\\n    <h1 class=\\"cf-heading cf-heading--display-lg\\" id=\\"title-section\\">\\n      The new landing zone\\n    </h1>\\n    <p\\n      class=\\"cf-lead-paragraph\\"\\n      style=\\"font-size: var(--cf-type-title-lg-font-size); line-height: var(--cf-type-title-lg-line-height)\\"\\n    >\\n      How the organization, folders, shared network and VPN fit together.\\n    </p>\\n  </header>\\n  <p class=\\"cf-caption-text\\">Cloud platform briefing, October 2026</p>\\n</section>"
   },
   "parameters": {
     "controls": {
@@ -18923,4 +18981,4 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...mx.parameters?.docs?.source}}}})))()}export{c_ as access_page_stories_exports,af as address_form_stories_exports,l4 as agenda_slide_stories_exports,h4 as appendix_slide_stories_exports,t2 as approval_request_stories_exports,so as architecture_sheet_stories_exports,r3 as architecture_slide_stories_exports,gt as area_charts_stories_exports,nn as bar_charts_stories_exports,sn as bars_around_a_circle_stories_exports,dn as bars_with_a_line_stories_exports,hn as burn_down_and_burn_up_stories_exports,c3 as capability_map_slide_stories_exports,tr as changes_up_and_down_stories_exports,m_ as chart_page_stories_exports,m3 as chart_slide_stories_exports,ff as check_your_answers_stories_exports,t6 as closing_slide_stories_exports,s6 as columns_slide_stories_exports,hm as command_palette_stories_exports,p6 as comparison_slide_stories_exports,n1 as confirmation_page_stories_exports,me as contact_card_stories_exports,tb as content_slide_stories_exports,po as cover_page_stories_exports,c1 as create_a_record_stories_exports,c2 as dashboard_stories_exports,ep as date_and_time_stories_exports,ts as decision_request_stories_exports,ss as document_title_block_stories_exports,ps as draft_marker_stories_exports,cd as emails_stories_exports,m1 as error_page_stories_exports,tc as executive_summary_stories_exports,sc as findings_summary_stories_exports,rh as footer_stories_exports,sp as form_in_steps_stories_exports,n0 as form_page_stories_exports,ar as goals_and_limits_stories_exports,pc as handling_level_stories_exports,uh as header_stories_exports,lr as histogram_stories_exports,l0 as home_page_stories_exports,ob as image_slide_stories_exports,et as incident_notice_stories_exports,p_ as init_access_page_stories,df as init_address_form_stories,m4 as init_agenda_slide_stories,n3 as init_appendix_slide_stories,s2 as init_approval_request_stories,fo as init_architecture_sheet_stories,s3 as init_architecture_slide_stories,tn as init_area_charts_stories,on as init_bar_charts_stories,un as init_bars_around_a_circle_stories,mn as init_bars_with_a_line_stories,er as init_burn_down_and_burn_up_stories,p3 as init_capability_map_slide_stories,ir as init_changes_up_and_down_stories,t1 as init_chart_page_stories,e6 as init_chart_slide_stories,_f as init_check_your_answers_stories,o6 as init_closing_slide_stories,f6 as init_columns_slide_stories,nh as init_command_palette_stories,eb as init_comparison_slide_stories,s1 as init_confirmation_page_stories,_e as init_contact_card_stories,ab as init_content_slide_stories,es as init_cover_page_stories,p1 as init_create_a_record_stories,p2 as init_dashboard_stories,op as init_date_and_time_stories,os as init_decision_request_stories,fs as init_document_title_block_stories,ec as init_draft_marker_stories,hd as init_emails_stories,t0 as init_error_page_stories,oc as init_executive_summary_stories,fc as init_findings_summary_stories,lh as init_footer_stories,pp as init_form_in_steps_stories,c0 as init_form_page_stories,cr as init_goals_and_limits_stories,tl as init_handling_level_stories,gh as init_header_stories,fr as init_histogram_stories,m0 as init_home_page_stories,db as init_image_slide_stories,rt as init_incident_notice_stories,_b as init_layer_stack_slide_stories,sl as init_letter_document_stories,pl as init_letterhead_stories,gr as init_line_charts_stories,ni as init_lines_around_a_circle_stories,rv as init_list_page_stories,tu as init_memo_document_stories,st as init_metric_card_stories,i8 as init_metrics_slide_stories,rf as init_newsletter_stories,su as init_one_pager_stories,oi as init_order_of_the_items_in_each_stage_stories,ma as init_ownership_chart_stories,tm as init_page_feedback_stories,pu as init_policy_document_stories,se as init_print_control_stories,u8 as init_quote_slide_stories,td as init_recommendation_stories,uv as init_record_page_stories,t4 as init_review_decision_stories,sd as init_revision_history_table_stories,ag as init_screen_title_stories,_v as init_search_results_page_stories,ay as init_section_landing_page_stories,dg as init_settings_menu_stories,c4 as init_settings_screen_stories,fy as init_sign_in_page_stories,e_ as init_site_search_stories,pi as init_small_bars_in_text_stories,na as init_small_charts_in_text_stories,g8 as init_speaker_notes_stories,cm as init_start_and_end_time_stories,dt as init_status_card_stories,e2 as init_status_page_stories,ht as init_summary_card_stories,to as init_supply_chain_stories,oo as init_system_with_partners_stories,rx as init_table_slide_stories,mm as init_task_list_stories,ue as init_theme_choice_stories,la as init_throughput_stories,ux as init_timeline_slide_stories,gx as init_title_slide_stories,s_ as init_user_menu_stories,pe as init_value_to_copy_stories,fb as layer_stack_slide_stories_exports,nl as letter_document_stories_exports,cl as letterhead_stories_exports,pr as line_charts_stories_exports,_r as lines_around_a_circle_stories_exports,h0 as list_page_stories_exports,ml as memo_document_stories_exports,it as metric_card_stories_exports,e8 as metrics_slide_stories_exports,gd as newsletter_stories_exports,nu as one_pager_stories_exports,ri as order_of_the_items_in_each_stage_stories_exports,ua as ownership_chart_stories_exports,mp as page_feedback_stories_exports,cu as policy_document_stories_exports,ee as print_control_stories_exports,a8 as quote_slide_stories_exports,mu as recommendation_stories_exports,iv as record_page_stories_exports,m2 as review_decision_stories_exports,nd as revision_history_table_stories_exports,_h as screen_title_stories_exports,dv as search_results_page_stories_exports,ey as section_landing_page_stories_exports,og as settings_menu_stories_exports,n4 as settings_screen_stories_exports,oy as sign_in_page_stories_exports,fg as site_search_stories_exports,si as small_bars_in_text_stories_exports,mi as small_charts_in_text_stories_exports,d8 as speaker_notes_stories_exports,nm as start_and_end_time_stories_exports,ct as status_card_stories_exports,py as status_page_stories_exports,ft as summary_card_stories_exports,ha as supply_chain_stories_exports,no as system_with_partners_stories_exports,_8 as table_slide_stories_exports,lm as task_list_stories_exports,te as theme_choice_stories_exports,ra as throughput_stories_exports,ix as timeline_slide_stories_exports,dx as title_slide_stories_exports,t_ as user_menu_stories_exports,ne as value_to_copy_stories_exports};
+}`,...i5.parameters?.docs?.source}}}})))()}export{l_ as access_page_stories_exports,of as address_form_stories_exports,_4 as agenda_slide_stories_exports,h_ as app_shell_stories_exports,a3 as appendix_slide_stories_exports,l2 as approval_request_stories_exports,co as architecture_sheet_stories_exports,d3 as architecture_slide_stories_exports,gt as area_charts_stories_exports,nn as bar_charts_stories_exports,sn as bars_around_a_circle_stories_exports,dn as bars_with_a_line_stories_exports,hn as burn_down_and_burn_up_stories_exports,g3 as capability_map_slide_stories_exports,tr as changes_up_and_down_stories_exports,i1 as chart_page_stories_exports,i6 as chart_slide_stories_exports,pf as check_your_answers_stories_exports,l6 as closing_slide_stories_exports,h6 as columns_slide_stories_exports,gm as command_palette_stories_exports,rb as comparison_slide_stories_exports,u1 as confirmation_page_stories_exports,me as contact_card_stories_exports,lb as content_slide_stories_exports,mo as cover_page_stories_exports,g1 as create_a_record_stories_exports,g2 as dashboard_stories_exports,tp as date_and_time_stories_exports,ns as decision_request_stories_exports,cs as document_title_block_stories_exports,ms as draft_marker_stories_exports,ld as emails_stories_exports,i0 as error_page_stories_exports,nc as executive_summary_stories_exports,cc as findings_summary_stories_exports,ih as footer_stories_exports,cp as form_in_steps_stories_exports,u0 as form_page_stories_exports,ar as goals_and_limits_stories_exports,mc as handling_level_stories_exports,dh as header_stories_exports,lr as histogram_stories_exports,_0 as home_page_stories_exports,mb as image_slide_stories_exports,et as incident_notice_stories_exports,m_ as init_access_page_stories,ff as init_address_form_stories,i3 as init_agenda_slide_stories,r1 as init_app_shell_stories,u3 as init_appendix_slide_stories,h2 as init_approval_request_stories,po as init_architecture_sheet_stories,h3 as init_architecture_slide_stories,tn as init_area_charts_stories,on as init_bar_charts_stories,un as init_bars_around_a_circle_stories,mn as init_bars_with_a_line_stories,er as init_burn_down_and_burn_up_stories,r6 as init_capability_map_slide_stories,ir as init_changes_up_and_down_stories,l1 as init_chart_page_stories,c6 as init_chart_slide_stories,ep as init_check_your_answers_stories,m6 as init_closing_slide_stories,nb as init_columns_slide_stories,rh as init_command_palette_stories,cb as init_comparison_slide_stories,h1 as init_confirmation_page_stories,_e as init_contact_card_stories,pb as init_content_slide_stories,ts as init_cover_page_stories,r0 as init_create_a_record_stories,r4 as init_dashboard_stories,sp as init_date_and_time_stories,ss as init_decision_request_stories,ps as init_document_title_block_stories,tc as init_draft_marker_stories,gd as init_emails_stories,l0 as init_error_page_stories,sc as init_executive_summary_stories,pc as init_findings_summary_stories,uh as init_footer_stories,mp as init_form_in_steps_stories,g0 as init_form_page_stories,cr as init_goals_and_limits_stories,nl as init_handling_level_stories,_h as init_header_stories,fr as init_histogram_stories,iv as init_home_page_stories,t8 as init_image_slide_stories,rt as init_incident_notice_stories,s8 as init_layer_stack_slide_stories,cl as init_letter_document_stories,ml as init_letterhead_stories,gr as init_line_charts_stories,ni as init_lines_around_a_circle_stories,dv as init_list_page_stories,nu as init_memo_document_stories,st as init_metric_card_stories,f8 as init_metrics_slide_stories,af as init_newsletter_stories,cu as init_one_pager_stories,oi as init_order_of_the_items_in_each_stage_stories,ma as init_ownership_chart_stories,rm as init_page_feedback_stories,mu as init_policy_document_stories,se as init_print_control_stories,ex as init_quote_slide_stories,nd as init_recommendation_stories,ey as init_record_page_stories,l4 as init_review_decision_stories,cd as init_revision_history_table_stories,og as init_screen_title_stories,sy as init_search_results_page_stories,py as init_section_landing_page_stories,fg as init_settings_menu_stories,g4 as init_settings_screen_stories,n2 as init_sign_in_page_stories,t_ as init_site_search_stories,pi as init_small_bars_in_text_stories,na as init_small_charts_in_text_stories,ox as init_speaker_notes_stories,lm as init_start_and_end_time_stories,dt as init_status_card_stories,c2 as init_status_page_stories,ht as init_summary_card_stories,to as init_supply_chain_stories,so as init_system_with_partners_stories,dx as init_table_slide_stories,hm as init_task_list_stories,ue as init_theme_choice_stories,la as init_throughput_stories,e5 as init_timeline_slide_stories,o5 as init_title_slide_stories,c_ as init_user_menu_stories,pe as init_value_to_copy_stories,n8 as layer_stack_slide_stories_exports,rl as letter_document_stories_exports,ll as letterhead_stories_exports,pr as line_charts_stories_exports,_r as lines_around_a_circle_stories_exports,av as list_page_stories_exports,hl as memo_document_stories_exports,it as metric_card_stories_exports,c8 as metrics_slide_stories_exports,_d as newsletter_stories_exports,ru as one_pager_stories_exports,ri as order_of_the_items_in_each_stage_stories_exports,ua as ownership_chart_stories_exports,hp as page_feedback_stories_exports,lu as policy_document_stories_exports,ee as print_control_stories_exports,p8 as quote_slide_stories_exports,hu as recommendation_stories_exports,fv as record_page_stories_exports,i4 as review_decision_stories_exports,rd as revision_history_table_stories_exports,eg as screen_title_stories_exports,ty as search_results_page_stories_exports,cy as section_landing_page_stories_exports,sg as settings_menu_stories_exports,u4 as settings_screen_stories_exports,my as sign_in_page_stories_exports,pg as site_search_stories_exports,si as small_bars_in_text_stories_exports,mi as small_charts_in_text_stories_exports,tx as speaker_notes_stories_exports,im as start_and_end_time_stories_exports,ct as status_card_stories_exports,r2 as status_page_stories_exports,ft as summary_card_stories_exports,ha as supply_chain_stories_exports,no as system_with_partners_stories_exports,sx as table_slide_stories_exports,um as task_list_stories_exports,te as theme_choice_stories_exports,ra as throughput_stories_exports,fx as timeline_slide_stories_exports,t5 as title_slide_stories_exports,n_ as user_menu_stories_exports,ne as value_to_copy_stories_exports};

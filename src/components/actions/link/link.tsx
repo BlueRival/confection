@@ -18,8 +18,7 @@ const VARIANTS = ['default', 'standalone', 'subtle', 'on-brand', 'skip'];
  * sections move.
  *
  * With `variant="skip"` it is the link that takes a keyboard user past the header and the menu. It is hidden until the Tab key reaches it. Place it first
- * in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page. `cf-app-shell` and
- * the page layouts with a header bring this link themselves.
+ * in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page.
  *
  * @slot - The link text. It names the destination.
  * @part base - The native `a` element.

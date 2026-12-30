@@ -1,8 +1,8 @@
 import type { IconName } from '../../../shared/icon/icon-paths';
-import type { BadgeTone } from '../../../shared/setting-types';
+import type { TagTone } from '../../../shared/setting-types';
 
 /** The color of a callout: a meaning, the main color of the brand, or a color of the chart palette by its number. */
-export type CalloutColor = BadgeTone | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+export type CalloutColor = TagTone | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
 /** The types of callout that the library has. */
 export type CalloutTypeName = 'info' | 'success' | 'warning' | 'error' | 'neutral' | 'brand' | 'restricted' | 'insight';

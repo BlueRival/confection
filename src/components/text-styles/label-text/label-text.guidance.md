@@ -2,7 +2,7 @@
 
 - Name a form field, a switch, or a group of options.
 - Name a value in a pair, such as "Billing account" above its value.
-- Style the text inside a tag or a badge.
+- Style the text inside a tag.
 
 ## When not to use
 
@@ -29,5 +29,5 @@
 
 - `helper-text`: explains the field that the label names.
 - `eyebrow-label`: uppercase line above a title.
-- `tag`, `badge`: items whose text uses this style.
+- `tag`: a word or a count whose text uses this style.
 - `key-value-list`: pairs a label with its value.

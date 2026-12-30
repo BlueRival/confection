@@ -37,7 +37,7 @@ const identity = (brand) =>
 const bar = (name, ...actions) =>
   el(
     'header',
-    { slot: 'header', class: 'cf-band cf-band--brand cf-band--tight' },
+    { class: 'cf-band cf-band--brand cf-band--tight cf-band--sticky' },
     el('div', { class: 'cf-container cf-cluster cf-cluster--between' }, name, el('div', { class: 'cf-cluster' }, ...actions)),
   );
 
@@ -112,16 +112,16 @@ const palette = (commands) => {
 /** Puts the frame on the page and returns the function that shows a screen in it. */
 export function frame(brand, commands) {
   const search = palette(commands);
-  const menu = el('cf-side-navigation', { slot: 'nav', label: 'Screens' });
-  const main = el('div', { class: 'app-screen' });
-  const shell = el(
-    'cf-app-shell',
-    {},
+  const menu = el('cf-side-navigation', { label: 'Screens', sticky: true });
+  const main = el('main', { class: 'app-screen' });
+  const columns = el('div', { class: 'cf-grid cf-grid--side-start cf-grid--side-fit cf-grid--loose' }, menu, main);
+  document.body.replaceChildren(
+    el('cf-link', { variant: 'skip' }),
     header(brand, () => (search.open = true)),
-    menu,
-    main,
+    el('div', { class: 'cf-band cf-band--canvas' }, el('div', { class: 'cf-container' }, columns)),
+    search,
+    el('cf-toast-region'),
   );
-  document.body.replaceChildren(shell, search, el('cf-toast-region'));
   let asked;
   return async (id, content) => {
     asked = content;

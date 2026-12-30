@@ -15,7 +15,7 @@ export const example: Example = {
   title: 'Layer stack slide',
   group: 'Slides',
   description:
-    'The layers of a system from the top down, with what each holds and who owns it. It is a `slide-frame` with a tight `stack` of subtle `card`s, and each card is a `grid` of three columns: the name, what the layer holds, and its owner. The top layer is the one closest to the reader of the slide.',
+    'The layers of a system from the top down, with what each holds and who owns it. It is a slide with a tight `stack` of subtle `card`s, and each card is a `grid` of three columns: the name, what the layer holds, and its owner. The top layer is the one closest to the reader of the slide.',
   samples: [
     {
       name: 'Five layers with their owners',

@@ -51,21 +51,27 @@ const FILES: SampleValue = [
   {
     id: 'shared',
     label: 'Shared drive',
-    detail: '4.2 GB',
+    detail: ['4.2 GB', 'December 12'],
     icon: 'folder-open',
     children: [
       {
         id: 'contracts',
         label: 'Contracts',
-        detail: '12 files',
+        detail: ['24 MB', 'December 12'],
         icon: 'folder-open',
-        children: [{ id: 'lease', label: 'Office lease.pdf', detail: '1.8 MB', icon: 'document' }],
+        children: [
+          { id: 'lease', label: 'Office lease.pdf', detail: ['1.8 MB', 'October 3'], icon: 'document' },
+          { id: 'supply', label: 'Supply agreement.pdf', detail: ['620 KB', 'December 12'], icon: 'document' },
+        ],
       },
-      { id: 'photos', label: 'Photos', detail: '640 files, archived', icon: 'folder-open' },
-      { id: 'notes', label: 'Notes.txt', icon: 'document' },
+      { id: 'photos', label: 'Photos' },
+      { id: 'notes', label: 'Notes.txt', detail: ['4 KB', 'March 28'], icon: 'document' },
     ],
   },
 ];
+
+const shareButton = (id: string, name: string): string =>
+  `<cf-button slot="${id}-end" show="icon" size="sm" variant="tertiary" icon-start="link" label="Copy the link to ${name}"></cf-button>`;
 
 export const samples: readonly Sample[] = [
   {
@@ -75,10 +81,13 @@ export const samples: readonly Sample[] = [
     html: '',
   },
   {
-    name: 'Files with a size or a count',
+    name: 'Files with sizes, dates and buttons, one of them on its way',
     tag: 'cf-tree-view',
     settings: { nodes: FILES, expanded: ['shared', 'contracts'], label: 'Shared drive' },
-    html: '',
+    html: `<cf-progress-bar slot="photos" size="sm" label="Uploading Photos" value="64" value-text="64%"></cf-progress-bar>
+  ${shareButton('lease', 'Office lease.pdf')}
+  ${shareButton('supply', 'Supply agreement.pdf')}
+  ${shareButton('notes', 'Notes.txt')}`,
   },
   {
     name: 'Labels alone',

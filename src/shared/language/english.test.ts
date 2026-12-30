@@ -52,13 +52,15 @@ const NOT_TEXT = new Set([
 ]);
 // The tables of texts, English and the languages the library comes with, are the words themselves, not code that writes words.
 const TABLE = /language[\\/](english|spanish|chinese|hindi|arabic)\.ts$/;
+// The mistakes in the data of a diagram go to the console, for the developer who wrote the data, in English like the errors that are thrown.
+const FOR_DEVELOPERS = /diagram[\\/]diagram-check\.ts$/;
 // Comments are not written on a page.
 const COMMENT = /\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm;
 
 const files = (): string[] =>
   fs
     .readdirSync(SOURCE, { recursive: true, encoding: 'utf8' })
-    .filter((file) => /\.tsx?$/.test(file) && !/\.(spec|test|samples|example)\.ts$/.test(file) && !TABLE.test(file));
+    .filter((file) => /\.tsx?$/.test(file) && !/\.(spec|test|samples|example)\.ts$/.test(file) && !TABLE.test(file) && !FOR_DEVELOPERS.test(file));
 const sources = (): string[] => files().map((file) => fs.readFileSync(path.join(SOURCE, file), 'utf8'));
 
 describe('the English texts', () => {

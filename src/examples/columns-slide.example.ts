@@ -7,7 +7,7 @@ export const example: Example = {
   title: 'Columns slide',
   group: 'Slides',
   description:
-    'Two or three things side by side that a reader compares or reads in order. It is a `slide-frame` with a `grid` of two or three columns in its body. A column is a heading over a list, or a `card`. The columns stack on a narrow window. Keep to three columns: a fourth does not read from the back of a room.',
+    'Two or three things side by side that a reader compares or reads in order. It is a slide with a `grid` of two or three columns in its body. A column is a heading over a list, or a `card`. The columns stack on a narrow window. Keep to three columns: a fourth does not read from the back of a room.',
   samples: [
     {
       name: 'Two columns of text',

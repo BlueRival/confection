@@ -73,7 +73,7 @@ export class CfMetricStrip {
         <ul part="items" class="cf-metric-strip__items" role="list">
           {this.items.map((item) => (
             <li part="item" class={{ 'cf-metric-strip__item': true, 'cf-drill-down__item': Boolean(item.href) }}>
-              {statBlockTemplate(item, { cover: false })}
+              {statBlockTemplate(item, { host: this.host, cover: false })}
             </li>
           ))}
           <slot onSlotchange={this.markItems}></slot>

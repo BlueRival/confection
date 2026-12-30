@@ -16,6 +16,10 @@
     margin-inline: auto;
   }
 
+  .cf-sequence-diagram__drawing > :not(.cf-sequence-diagram__lifeline) {
+    grid-area: var(--cf-place, auto);
+  }
+
   .cf-sequence-diagram__lifeline {
     --_line: var(--cf-color-border-strong);
     --_fill: var(--cf-color-background-surface-sunken);

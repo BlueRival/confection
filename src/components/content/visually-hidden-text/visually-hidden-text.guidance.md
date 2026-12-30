@@ -24,5 +24,5 @@
 
 ## Related items
 
-- `stat-block`, `delta-indicator`.
+- `stat-block`, `tag`.
 - The example "Emails": whole emails, each with its line for the inbox.

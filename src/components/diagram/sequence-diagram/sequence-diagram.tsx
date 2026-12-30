@@ -1,37 +1,48 @@
-// A sequence diagram: who sends what to whom, in the order of time. The page writes the participants and the messages, and the diagram works out every place.
-import { Component, Element, Prop, State, forceUpdate, h } from '@stencil/core';
+// A sequence diagram: who sends what to whom, in the order of time. It draws the participants and the messages from data and works out every place.
+import { Component, Element, Prop, State, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { mutationObserver } from '../../../shared/observers';
+import { groupMistakes, reportMistakes } from '../../../shared/diagram/diagram-check';
+import { wholeOf } from '../../../shared/diagram/diagram-data';
+import type { DiagramData, DiagramLink, DiagramNode } from '../../../shared/diagram/diagram-data';
+import { drawLink, drawNode } from '../../../shared/diagram/diagram-parts';
 import { ScrollWatch, scrollBox } from '../../../shared/scroll-watch';
-import { itemText } from '../../../shared/slots';
+import { SlotWatcher } from '../../../shared/slots';
 import { spacesOf, timelineOf } from './sequence';
 import type { Bar, Message, Row } from './sequence';
 
-const [PLACE, LEVEL] = ['--cf-place', '--cf-connector-level'];
 /** How many letters a step number takes in front of a label. */
 const STEP = 4;
 /** About how wide a letter of a label is, in rem. */
 const LETTER = 0.45;
 const COLORS = 8;
 
-const isMessage = (element: Element): boolean => element.localName.endsWith('-connector');
-const elementsIn = (host: Element): HTMLElement[] => [...host.children].filter((one) => one instanceof HTMLElement);
 const isColor = (color: number): boolean => Number.isInteger(color) && color >= 1 && color <= COLORS;
 
+const messageOf = ({ from, to, line, label = '', step }: DiagramLink, participants: readonly DiagramNode[]): Message => ({
+  from: participants.findIndex(({ id }) => id === from),
+  to: participants.findIndex(({ id }) => id === to),
+  isReply: line === 'dashed',
+  letters: label.length + (step === undefined ? 0 : STEP),
+});
+
 /**
- * A sequence diagram shows who sends what to whom, in the order of time. Put a `diagram-node` in it for each participant, and then a `connector` for each
- * message, in the order in which they happen. The diagram draws the line of each participant and places every message on it.
+ * A sequence diagram shows who sends what to whom, in the order of time. It draws from data: the `nodes` are the participants, and the `links` are the messages
+ * in the order in which they happen. The format is the one of `diagram-canvas`.
  *
- * A dashed connector is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A connector from a participant to
- * itself is a step that it does alone.
+ * A dashed link is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A link from a participant to itself is a step
+ * that it does alone.
+ *
+ * To show something else in the place of a participant, put it in the diagram with `slot` set to the id of the participant.
  *
  * It scrolls sideways where it is wider than the page.
  *
- * @slot - The participants, and then the messages.
+ * @slot <id> - What shows in the place of the participant with that id.
  * @part base - The area that scrolls.
  * @part drawing - The grid with the participants and their lines.
  * @part lifeline - The line under a participant.
  * @part busy - The bar on the line while the participant works on a message.
+ * @part node - Each participant, a `diagram-node`.
+ * @part connector - Each message, a `connector`.
  */
 @Component({
   tag: 'cf-sequence-diagram',
@@ -44,10 +55,13 @@ export class CfSequenceDiagram {
   /** What the diagram shows, in one sentence. A screen reader says it before the content. */
   @Prop() label = '';
 
+  /** The diagram: the participants as `nodes`, and the messages between them as `links`, by the ids of the participants. */
+  @Prop() data: DiagramData = { nodes: [] };
+
   @State() scrolls = false;
 
   private base: HTMLElement | undefined;
-  private readonly content = mutationObserver(() => forceUpdate(this.host));
+  private readonly slots = new SlotWatcher(() => this.host);
   private readonly scroll = new ScrollWatch(
     () => this.base,
     (scrolls) => {
@@ -56,12 +70,11 @@ export class CfSequenceDiagram {
   );
 
   connectedCallback(): void {
-    this.content.observe(this.host, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-      attributeFilter: ['id', 'from', 'to', 'label', 'step', 'line', 'color'],
-    });
+    this.slots.connect();
+  }
+
+  componentWillRender(): void {
+    reportMistakes(this.host, this.data, groupMistakes(wholeOf(this.data).nodes));
   }
 
   componentDidLoad(): void {
@@ -73,28 +86,8 @@ export class CfSequenceDiagram {
   }
 
   disconnectedCallback(): void {
-    this.content.disconnect();
+    this.slots.disconnect();
     this.scroll.disconnect();
-  }
-
-  // Each connector between two participants, as a message. Another one draws nothing.
-  private messages(participants: readonly HTMLElement[]): { readonly connector: HTMLElement; readonly message: Message }[] {
-    const numberOf = (connector: Element, end: string): number => participants.findIndex(({ id }) => id !== '' && id === itemText(connector, end));
-    return elementsIn(this.host)
-      .filter(isMessage)
-      .map((connector) => ({
-        connector,
-        message: {
-          from: numberOf(connector, 'from'),
-          to: numberOf(connector, 'to'),
-          isReply: itemText(connector, 'line') === 'dashed',
-          letters: itemText(connector, 'label').length + (connector.hasAttribute('step') ? STEP : 0),
-        },
-      }))
-      .filter(({ connector, message: { from, to } }) => {
-        connector.style.removeProperty(LEVEL);
-        return from >= 0 && to >= 0;
-      });
   }
 
   // The space after each participant. The participants themselves are at least 7rem wide, which is part of the room for a label.
@@ -107,8 +100,7 @@ export class CfSequenceDiagram {
       .join(' ');
   }
 
-  private renderLine(participant: HTMLElement, column: number, bars: readonly Bar[]): VNode {
-    const color = Number(participant.getAttribute('color'));
+  private renderLine({ color = 0 }: DiagramNode, column: number, bars: readonly Bar[]): VNode {
     return (
       <div
         class="cf-sequence-diagram__lifeline"
@@ -124,12 +116,11 @@ export class CfSequenceDiagram {
   }
 
   render() {
-    const participants = elementsIn(this.host).filter((one) => !isMessage(one));
-    const found = this.messages(participants);
-    const messages = found.map(({ message }) => message);
+    const { nodes: participants, links: all } = wholeOf(this.data);
+    const isParticipant = (end: string): boolean => participants.some(({ id }) => id === end);
+    const links = all.filter(({ from, to }) => isParticipant(from) && isParticipant(to));
+    const messages = links.map((link) => messageOf(link, participants));
     const { height, rows, bars } = timelineOf(messages);
-    participants.forEach((one, index) => one.style.setProperty(PLACE, `1 / ${2 * index + 1}`));
-    found.forEach(({ connector }, index) => connector.style.setProperty(LEVEL, levelText(rows[index], height)));
     return (
       <div
         class="cf-sequence-diagram"
@@ -151,7 +142,8 @@ export class CfSequenceDiagram {
               bars.filter(({ who }) => who === index),
             ),
           )}
-          <slot />
+          {participants.map((one, index) => drawNode(one, { '--cf-place': `1 / ${2 * index + 1}` }, Boolean(one.id) && this.slots.has(one.id)))}
+          {links.map((link, index) => drawLink(link, { '--cf-connector-level': levelText(rows[index], height) }))}
         </div>
       </div>
     );

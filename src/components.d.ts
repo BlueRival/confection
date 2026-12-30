@@ -6,7 +6,7 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { HeldKeys, KeyDetail } from "./shared/interactive.types";
-import { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ChartPalette, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
+import { ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ChartPalette, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, StripStatus, StripStep, TagMark, TagTone, ToastVariant } from "./shared/setting-types";
 import { ChartNote } from "./shared/chart-notes";
 import { ChartReference } from "./shared/reference-line.types";
 import { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
@@ -34,6 +34,7 @@ import { NamedSide } from "./components/diagram/connector/connector.helpers";
 import { DataColumn, DataRow, RowFilter, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
 import { DateRangePreset } from "./components/inputs/date-range-picker/date-range-picker.presets";
 import { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
+import { DiagramData } from "./shared/diagram/diagram-data";
 import { PaperMargins, PaperOrientation, PaperSize } from "./components/canvases/document-canvas/document-canvas.types";
 import { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
 import { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
@@ -46,7 +47,7 @@ import { InPageItem } from "./components/navigation/in-page-navigation/in-page-n
 import { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
 import { LegendItem, LegendSymbol, SeriesToggleDetail } from "./components/data-display/legend/legend.types";
 import { LinkListLink } from "./components/content/link-list/link-list.types";
-import { ListAndDetailView } from "./components/screen/list-and-detail/list-and-detail.types";
+import { ListAndDetailView } from "./components/layout-primitives/list-and-detail/list-and-detail.types";
 import { Politeness } from "./shared/live-region-announcer/live-region-announcer.types";
 import { MatrixLine, MatrixStatus } from "./components/data-visualization/matrix-grid/matrix-grid.types";
 import { MediaChapter, MediaItem, MediaKind, MediaPlace, MediaQuality, MediaTrack } from "./components/media/media-player/media-player.types";
@@ -64,6 +65,7 @@ import { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-
 import { MapFile, OpenedRegion } from "./components/data-visualization/region-map/region-map.types";
 import { SelectItem } from "./components/inputs/select/select.types";
 import { SideNavigationItem } from "./components/navigation/side-navigation/side-navigation.types";
+import { StripPeriod } from "./components/data-visualization/status-strip/status-strip.types";
 import { StepperStep } from "./components/navigation/stepper/stepper.types";
 import { TableCell, TableColumn } from "./components/data-display/table/table.types";
 import { TimelineEvent, TimelineStatus } from "./components/data-display/timeline/timeline.types";
@@ -71,7 +73,7 @@ import { TransferItem } from "./components/inputs/transfer-list/transfer-list.ty
 import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 import { TreemapPath } from "./components/data-visualization/treemap/treemap.types";
 export { HeldKeys, KeyDetail } from "./shared/interactive.types";
-export { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ChartPalette, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
+export { ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ChartPalette, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, StripStatus, StripStep, TagMark, TagTone, ToastVariant } from "./shared/setting-types";
 export { ChartNote } from "./shared/chart-notes";
 export { ChartReference } from "./shared/reference-line.types";
 export { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
@@ -99,6 +101,7 @@ export { NamedSide } from "./components/diagram/connector/connector.helpers";
 export { DataColumn, DataRow, RowFilter, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
 export { DateRangePreset } from "./components/inputs/date-range-picker/date-range-picker.presets";
 export { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
+export { DiagramData } from "./shared/diagram/diagram-data";
 export { PaperMargins, PaperOrientation, PaperSize } from "./components/canvases/document-canvas/document-canvas.types";
 export { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
 export { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
@@ -111,7 +114,7 @@ export { InPageItem } from "./components/navigation/in-page-navigation/in-page-n
 export { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
 export { LegendItem, LegendSymbol, SeriesToggleDetail } from "./components/data-display/legend/legend.types";
 export { LinkListLink } from "./components/content/link-list/link-list.types";
-export { ListAndDetailView } from "./components/screen/list-and-detail/list-and-detail.types";
+export { ListAndDetailView } from "./components/layout-primitives/list-and-detail/list-and-detail.types";
 export { Politeness } from "./shared/live-region-announcer/live-region-announcer.types";
 export { MatrixLine, MatrixStatus } from "./components/data-visualization/matrix-grid/matrix-grid.types";
 export { MediaChapter, MediaItem, MediaKind, MediaPlace, MediaQuality, MediaTrack } from "./components/media/media-player/media-player.types";
@@ -129,6 +132,7 @@ export { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-
 export { MapFile, OpenedRegion } from "./components/data-visualization/region-map/region-map.types";
 export { SelectItem } from "./components/inputs/select/select.types";
 export { SideNavigationItem } from "./components/navigation/side-navigation/side-navigation.types";
+export { StripPeriod } from "./components/data-visualization/status-strip/status-strip.types";
 export { StepperStep } from "./components/navigation/stepper/stepper.types";
 export { TableCell, TableColumn } from "./components/data-display/table/table.types";
 export { TimelineEvent, TimelineStatus } from "./components/data-display/timeline/timeline.types";
@@ -300,34 +304,6 @@ export namespace Components {
         "valueLabel"?: string;
     }
     /**
-     * The app shell is the frame of an application screen: the skip link, a banner, the header region, the side
-     * navigation, the main region, a supporting pane, and the footer region. Each region is a named slot. The header and the
-     * footer hold what the application puts there, normally a `header` and a `footer` element with a band and a container. The content
-     * between the tags is the main region, normally the title of the screen and then its content. A region with nothing in it is not drawn.
-     * The header stays at the top of the window while the page moves, unless `header` is `static`.
-     * The shell draws the skip link and sends focus to the main region when it is used.
-     */
-    interface CfAppShell {
-        /**
-          * How much space a row takes.
-          * @default 'default'
-         */
-        "density": 'default' | 'compact';
-        /**
-          * Whether the header stays at the top of the window while the page moves (`fixed`), or moves with the page (`static`).
-          * @default 'fixed'
-         */
-        "header": 'fixed' | 'static';
-        /**
-          * The accessible name of the supporting pane. Without it, the text `supportingInformation` of the language of the page: "Supporting information" in English.
-         */
-        "paneLabel"?: string;
-        /**
-          * The text of the link that skips to the main content. Without it, the text `skipToContent` of the language of the page: "Skip to main content" in English.
-         */
-        "skipLabel"?: string;
-    }
-    /**
      * A box that keeps its shape at every width, whatever is in it: a map, a frame from another site, a video, or a picture. The page does not move when the
      * content arrives, because the box has its height from the start. The content fills the box, also when it has a width and a height of its own.
      */
@@ -406,42 +382,6 @@ export namespace Components {
           * @default 'md'
          */
         "size": Size;
-    }
-    /**
-     * Shows a count or a short word beside another element, such as 47 beside "Findings" or "Beta" beside the name of a feature.
-     * A `count` is written with the number marks of the page, and one above `max` is cut to "99+". A screen reader hears the whole count, and what it
-     * counts when `counts` says it.
-     */
-    interface CfBadge {
-        /**
-          * The number to show. It takes the place of the word.
-         */
-        "count"?: number;
-        /**
-          * What the number counts, such as "open findings". A screen reader says it, and it is not shown.
-          * @default ''
-         */
-        "counts": string;
-        /**
-          * The word, when it shows no count.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The highest number it shows. A higher count is shown as this number and a plus sign.
-          * @default 99
-         */
-        "max": number;
-        /**
-          * Fills the badge with the strong color of its tone, for the one that matters most.
-          * @default false
-         */
-        "solid": boolean;
-        /**
-          * The color: neutral, brand, success, warning, error, or info.
-          * @default 'neutral'
-         */
-        "tone": BadgeTone;
     }
     /**
      * A block quote sets a passage from another source apart from the text around it. The quote is the content between
@@ -2103,9 +2043,10 @@ export namespace Components {
         "valueLabel": string;
     }
     /**
-     * A confidence indicator shows how much to trust an estimate, as 3 segments and a word. The `level` attribute is
-     * `high` (3 segments filled), `medium` (2), or `low` (1). The element writes the word, such as "High confidence". The
-     * basis of the estimate is the `detail` attribute.
+     * A confidence indicator shows how much to trust an estimate, on the scale that your company uses.
+     * For a percentage, set `percent`: it draws a bar and writes "72% confidence". For levels, set `level`: it draws a segment for each level and fills them
+     * up to the one that is named. Without more, the levels are low, medium and high, and it writes them in the language of the page. For a scale of your
+     * own, list the names in `levels` from the lowest to the highest, as many as you need. The basis of the estimate goes in `detail`.
      */
     interface CfConfidenceIndicator {
         /**
@@ -2114,10 +2055,19 @@ export namespace Components {
          */
         "detail": string;
         /**
-          * How much to trust the estimate: high, medium, or low.
-          * @default 'medium'
+          * The level: low, medium, or high, or one of your own `levels`, written as it is there.
+          * @default ''
          */
-        "level": 'high' | 'medium' | 'low';
+        "level": string;
+        /**
+          * The names of the levels of your own scale, from the lowest to the highest. The attribute is a comma-separated list.
+          * @default []
+         */
+        "levels": string[];
+        /**
+          * The confidence as a number from 0 to 100. It takes the place of a level.
+         */
+        "percent"?: number;
     }
     /**
      * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true
@@ -2250,7 +2200,7 @@ export namespace Components {
     /**
      * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
      * `columns` is an array of `{ key, label, sortable, align: 'start' | 'end', numeric, width, render }`. `render` is an
-     * optional function `(value, row) => markup` for status pills, links, and badges. `rows` is an array of
+     * optional function `(value, row) => markup` for tags and links. `rows` is an array of
      * objects, each with a unique `id`.
      */
     interface CfDataTable {
@@ -2651,32 +2601,6 @@ export namespace Components {
         "value": string;
     }
     /**
-     * A delta indicator shows how a figure changed: a direction mark, the amount, and hidden text that says the direction
-     * in words. The direction says where the figure went. The sentiment says whether that is good or bad.
-     */
-    interface CfDeltaIndicator {
-        /**
-          * The amount of the change, as text.
-          * @default ''
-         */
-        "amount": string;
-        /**
-          * Where the figure went: increase, decrease, or none.
-          * @default 'none'
-         */
-        "direction": ChangeDirection;
-        /**
-          * Whether the change is good or bad: positive, negative, or neutral.
-          * @default 'neutral'
-         */
-        "sentiment": ChangeSentiment;
-        /**
-          * The size of the indicator: medium or small.
-          * @default 'medium'
-         */
-        "size": 'medium' | 'small';
-    }
-    /**
      * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
      * animation.
      */
@@ -2703,9 +2627,11 @@ export namespace Components {
         "summary": string;
     }
     /**
-     * A diagram canvas is the area of a diagram: a network, a system, a process, an organization. Put the nodes, the groups and the connectors in it, in the order in
-     * which they are read. The canvas places them by itself: a node that a connector leads to comes after the node that the connector comes from.
-     * It scrolls sideways where the diagram is wider than the page. To place one thing yourself, give it the CSS property `grid-area`.
+     * A diagram canvas draws a diagram from data: a network, a system, a process, an organization. `data` holds the `nodes` and the `links` between them, in the order
+     * in which they are read. A node that holds `nodes` is a group with a frame. The canvas places everything by itself: a node that a link leads to comes after the
+     * node that the link comes from.
+     * To show something else in the place of a node, such as a card, put it in the canvas with `slot` set to the id of the node.
+     * It scrolls sideways where the diagram is wider than the page.
      */
     interface CfDiagramCanvas {
         /**
@@ -2713,6 +2639,11 @@ export namespace Components {
           * @default 'center'
          */
         "align": 'center' | 'start';
+        /**
+          * The diagram: its `nodes`, and the `links` between them by the ids of the nodes.
+          * @default { nodes: [] }
+         */
+        "data": DiagramData;
         /**
           * Which way the diagram runs: across the page, or down it, such as for an organization.
           * @default 'across'
@@ -2732,7 +2663,7 @@ export namespace Components {
     /**
      * A diagram group is a frame with a name around the nodes that belong together: a place, a network, a project, a team. A group can lie in a group. In a
      * `diagram-canvas` with `lanes` each group is one lane.
-     * Put the connectors beside the groups, in the canvas, also those between two nodes of one group.
+     * A `diagram-canvas` draws its groups from data: a node that holds `nodes` is a group.
      */
     interface CfDiagramGroup {
         /**
@@ -2759,7 +2690,7 @@ export namespace Components {
     /**
      * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
      * kind it is, and the label names it. It grows with its text.
-     * Give it an `id` and join it to others with `connector`.
+     * A `diagram-canvas` draws its nodes from data. In a drawing that you lay out yourself, give a node an `id` and join it to others with `connector`.
      */
     interface CfDiagramNode {
         /**
@@ -2801,6 +2732,11 @@ export namespace Components {
           * @default 'box'
          */
         "shape": 'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note';
+        /**
+          * The address of a logo or a picture, in place of the icon.
+          * @default ''
+         */
+        "src": string;
         /**
           * The meaning of the status. It shows with `status-text`.
           * @default 'neutral'
@@ -4318,8 +4254,7 @@ export namespace Components {
      * A link to a `cf-section` of the page can say its number: `section-text="number"` writes "4.2" after the text of the link, and the number follows when
      * sections move.
      * With `variant="skip"` it is the link that takes a keyboard user past the header and the menu. It is hidden until the Tab key reaches it. Place it first
-     * in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page. `cf-app-shell` and
-     * the page layouts with a header bring this link themselves.
+     * in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page.
      */
     interface CfLink {
         /**
@@ -4454,7 +4389,7 @@ export namespace Components {
     /**
      * One record of a `cf-list-and-detail`. It draws nothing itself: the layout draws it as an option of the list. The
      * `value` names the record, the `heading` is its title, and the `meta` is one line of facts. The content between the
-     * tags goes at the end of the option, normally a status pill.
+     * tags goes at the end of the option, normally a tag with its state.
      */
     interface CfListAndDetailItem {
         /**
@@ -6949,13 +6884,19 @@ export namespace Components {
         "value": string;
     }
     /**
-     * A sequence diagram shows who sends what to whom, in the order of time. Put a `diagram-node` in it for each participant, and then a `connector` for each
-     * message, in the order in which they happen. The diagram draws the line of each participant and places every message on it.
-     * A dashed connector is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A connector from a participant to
-     * itself is a step that it does alone.
+     * A sequence diagram shows who sends what to whom, in the order of time. It draws from data: the `nodes` are the participants, and the `links` are the messages
+     * in the order in which they happen. The format is the one of `diagram-canvas`.
+     * A dashed link is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A link from a participant to itself is a step
+     * that it does alone.
+     * To show something else in the place of a participant, put it in the diagram with `slot` set to the id of the participant.
      * It scrolls sideways where it is wider than the page.
      */
     interface CfSequenceDiagram {
+        /**
+          * The diagram: the participants as `nodes`, and the messages between them as `links`, by the ids of the participants.
+          * @default { nodes: [] }
+         */
+        "data": DiagramData;
         /**
           * What the diagram shows, in one sentence. A screen reader says it before the content.
           * @default ''
@@ -6987,6 +6928,11 @@ export namespace Components {
           * @default false
          */
         "open": boolean;
+        /**
+          * Keeps the menu in view while the page scrolls, below a header that stays at the top.
+          * @default false
+         */
+        "sticky": boolean;
         /**
           * The text of the button that opens the list in the narrow range. Without it, the text `inThisSection` of the language of the page: "In this section" in English.
          */
@@ -7219,7 +7165,7 @@ export namespace Components {
         "size": Size;
     }
     /**
-     * A split panel screen shows a panel beside the main content, so a reader works in the main content while the panel
+     * A split panel shows a panel beside the main content, so a reader works in the main content while the panel
      * stays in view. The main content is the content between the tags, normally a table. The panel body is the content of
      * the `panel` slot, and the panel title is the `panel-heading` attribute. The reader resizes the panel with the divider,
      * by dragging it or with the keyboard, between 20 and 50 percent of the width. Below the wide range the panel replaces
@@ -7227,7 +7173,7 @@ export namespace Components {
      * when the reader chooses a record, and puts `aria-expanded` on the control that opened it. When the panel closes,
      * focus returns to the control the reader last used in the main content.
      */
-    interface CfSplitPanelScreen {
+    interface CfSplitPanel {
         /**
           * The text of the link that goes back. Without it, the text `back` of the language of the page: "Back" in English.
          */
@@ -7282,7 +7228,7 @@ export namespace Components {
         "variant": 'side' | 'bottom';
     }
     /**
-     * The control in the main content of a split panel screen that opens the panel, such as a project name in a table. It
+     * The control in the main content of a split panel that opens the panel, such as a project name in a table. It
      * draws a button that looks like a link. Set `expanded` while the panel shows this record: the button then has
      * `aria-expanded="true"`, a bar at its start edge, and a heavier weight. The `action` is spoken after the name, such as
      * "Show details", and is not drawn.
@@ -7400,7 +7346,7 @@ export namespace Components {
     }
     /**
      * Names the state of one thing, such as a service or a request, in a word with a mark in the color of the state. `form` draws it as text with an icon,
-     * as a dot for a dense list, or as a pill that stands out in a table.
+     * or with a dot for a dense list. For a state in a filled shape, use a tag with `mark="tone"`.
      * `state` takes a health state and brings its word in the language of the page, its color and its icon. For any other state, write the word in `label`
      * and choose the `tone`. When the word changes while the page is open, a screen reader says the new one.
      */
@@ -7411,7 +7357,7 @@ export namespace Components {
          */
         "detail": string;
         /**
-          * How it looks: text (with an icon), dot (with a small dot), or pill (a filled shape around the word).
+          * How it looks: text (with an icon) or dot (with a small dot).
           * @default 'text'
          */
         "form": StatusForm;
@@ -7436,9 +7382,10 @@ export namespace Components {
         "tone"?: StatusTone;
     }
     /**
-     * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
-     * `data` is [{ label: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
-     * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
+     * A row of small blocks that shows the status of a service over time: 90 days of uptime, a year by day, or one day by minute. The page gives the period and only the
+     * ranges that were not operational, exact to the minute: `data` is [{ start: '2026-09-08T02:10Z', end: '2026-09-08T04:25Z', status: 'outage', note }]. `step` says
+     * how much time a block stands for, and `finest` how far a person can open a block. A block shows the worst status inside it, by a height and a color. A narrow
+     * container wraps the blocks into rows.
      */
     interface CfStatusStrip {
         /**
@@ -7460,6 +7407,15 @@ export namespace Components {
           * @default ''
          */
         "emptyText": string;
+        /**
+          * The end of the strip: a day, which is part of it, or a time. Without it, the strip ends with its last range.
+          * @default ''
+         */
+        "end": string;
+        /**
+          * The shortest step that a person can open: with `minute`, a day opens into its hours, and an hour into its minutes. Without it, blocks do not open.
+         */
+        "finest"?: StripStep;
         /**
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
@@ -7495,6 +7451,11 @@ export namespace Components {
          */
         "palette"?: ChartPalette;
         /**
+          * The period that is open, as the starts of the blocks that lead to it: `['2026-09-08', '2026-09-08T02:00Z']`. An empty list shows the whole strip.
+          * @default []
+         */
+        "path": string[];
+        /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
@@ -7513,6 +7474,20 @@ export namespace Components {
           * @default false
          */
         "skeletonActive": boolean;
+        /**
+          * The first moment of the strip: a day, `2026-08-03`, or a time, `2026-08-03T14:00Z`. Without it, the strip starts with its first range.
+          * @default ''
+         */
+        "start": string;
+        /**
+          * The statuses that the page uses, in the order of the legend. A range with another status is left out. Without a list, all five are used.
+         */
+        "statuses"?: StripStatus[];
+        /**
+          * How much time one block stands for. A step that would give more than 1,500 blocks becomes the next longer one.
+          * @default 'day'
+         */
+        "step": StripStep;
         /**
           * One sentence that says what the content shows.
           * @default ''
@@ -7673,8 +7648,8 @@ export namespace Components {
      * A table shows rows and columns of read-only data under a header row. The caption, its note, and the label of the
      * totals row are attributes. The column names, the rows, and the values of the totals row are properties.
      * `columns` is [{ label, numeric }]. `rows` is an array of rows, and a row is an array of cells, one for each column.
-     * The first cell of a row names the row. A cell is a text, a number, or an object: `{ text, tone }` is a status pill
-     * (`neutral`, `info`, `success`, `warning`, or `error`), `{ amount, direction, sentiment }` is a delta indicator,
+     * The first cell of a row names the row. A cell is a text, a number, or an object: `{ text, tone }` is a tag
+     * (`neutral`, `info`, `success`, `warning`, or `error`), `{ amount, direction, sentiment }` is a tag with the direction of the change,
      * `{ text, href }` is a link, and `{ slot }` holds a tag or other content of your own. `totals` is the values of the totals
      * row for the columns after the first.
      * A cell that holds a tag, a control, or a chart names a slot, and the children of the table that have that slot name
@@ -7841,24 +7816,34 @@ export namespace Components {
         "variant": 'default' | 'contained';
     }
     /**
-     * A tag names the category of an item, such as a service or an owner, or its stage, such as a beta. The label, the variant, the palette color, and
-     * the icon are attributes. A tag has no content between the tags. `clickable` makes the label a button, and `href`
-     * makes it a link. `removable` adds a button that asks the page to remove the tag: the page takes the tag away and
-     * moves the focus to the next tag.
+     * A tag is a word or a count in a small filled shape. It names a category such as "Records team", a stage such as "Beta", or a state such as "Approved";
+     * it counts, such as 47 beside "Findings"; and it says how a figure changed, such as "12.4%" with a triangle that points up.
+     * `tone` sets the color by its meaning, and `color` takes a color of the palette. `mark` puts a shape before the word: the shape of the tone for a
+     * state, or the direction of a change. `clickable` makes the tag a button, and `href` makes it a link. `removable` adds a button that asks the page to
+     * remove the tag: the page takes it away and moves the focus to the next one.
      */
     interface CfTag {
         /**
-          * Makes the label a button.
+          * Makes the tag a button.
           * @default false
          */
         "clickable": boolean;
         /**
-          * The name of a palette color, such as blue-20.
+          * The name of a palette color, such as blue-20, in place of the color of the tone.
           * @default ''
          */
         "color": string;
         /**
-          * Makes the label a link to this address.
+          * The number to show. It takes the place of the word.
+         */
+        "count"?: number;
+        /**
+          * What the number counts, such as "open findings". A screen reader says it, and it is not shown.
+          * @default ''
+         */
+        "counts": string;
+        /**
+          * Makes the tag a link to this address.
          */
         "href"?: string;
         /**
@@ -7867,25 +7852,40 @@ export namespace Components {
          */
         "iconName": IconName | '';
         /**
-          * The category name.
+          * The word, when it shows no count.
           * @default ''
          */
         "label": string;
+        /**
+          * The shape before the word: none, tone (a shape of its own for each tone, for a state), increase, decrease, or unchanged (for a change).
+          * @default 'none'
+         */
+        "mark": TagMark;
+        /**
+          * The highest number it shows. A higher count is shown as this number and a plus sign.
+          * @default 99
+         */
+        "max": number;
         /**
           * Shows a button at the end that asks the page to remove the tag.
           * @default false
          */
         "removable": boolean;
         /**
-          * Fills the tag with its color, so it stands out: for a stage such as Alpha or Beta. A tag with a palette color is filled already.
+          * The size: medium or small.
+          * @default 'medium'
+         */
+        "size": 'medium' | 'small';
+        /**
+          * Fills the tag with the strong color of its tone, for the one that matters most.
           * @default false
          */
         "solid": boolean;
         /**
-          * The look of the tag: neutral or brand.
+          * The meaning, which sets the color: neutral, brand, success, warning, error, or info.
           * @default 'neutral'
          */
-        "variant": 'neutral' | 'brand';
+        "tone": TagTone;
     }
     /**
      * A single-line field for typed text, with its label, hint, and error message.
@@ -8475,9 +8475,9 @@ export namespace Components {
         "value": string[];
     }
     /**
-     * A nested list that expands and collapses to browse a hierarchy, such as the folders and projects of the service
-     * organization. It follows the Tree View pattern of the WAI-ARIA Authoring Practices, with single selection.
-     * `nodes` is an array of `{ id, label, detail, icon, children }`. `detail` is optional text beside the label, such as "12 files" or "4.2 GB". `expanded` is the array of expanded node ids.
+     * A nested list that expands and collapses to browse a hierarchy of any depth, such as folders and files. It follows the Tree View pattern of the
+     * WAI-ARIA Authoring Practices, with single selection. A row can hold any content of the page.
+     * `nodes` is an array of `{ id, label, detail, icon, children }`. `detail` is optional text beside the label, such as "12 files", or a list of texts that line up in columns, such as `["4.2 GB", "October 3"]`. `expanded` is the array of expanded node ids.
      */
     interface CfTreeView {
         /**
@@ -8717,10 +8717,6 @@ export interface CfAlertBannerCustomEvent<T> extends CustomEvent<T> {
 export interface CfAlluvialChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfAlluvialChartElement;
-}
-export interface CfAppShellCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfAppShellElement;
 }
 export interface CfBottomNavigationCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -9058,9 +9054,9 @@ export interface CfSliderCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfSliderElement;
 }
-export interface CfSplitPanelScreenCustomEvent<T> extends CustomEvent<T> {
+export interface CfSplitPanelCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLCfSplitPanelScreenElement;
+    target: HTMLCfSplitPanelElement;
 }
 export interface CfSplitPanelTriggerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -9234,35 +9230,6 @@ declare global {
         prototype: HTMLCfAlluvialChartElement;
         new (): HTMLCfAlluvialChartElement;
     };
-    interface HTMLCfAppShellElementEventMap {
-        "cf-click": HeldKeys;
-        "cf-key-down": KeyDetail;
-        "cf-key-up": KeyDetail;
-        "cf-focus": void;
-        "cf-blur": void;
-    }
-    /**
-     * The app shell is the frame of an application screen: the skip link, a banner, the header region, the side
-     * navigation, the main region, a supporting pane, and the footer region. Each region is a named slot. The header and the
-     * footer hold what the application puts there, normally a `header` and a `footer` element with a band and a container. The content
-     * between the tags is the main region, normally the title of the screen and then its content. A region with nothing in it is not drawn.
-     * The header stays at the top of the window while the page moves, unless `header` is `static`.
-     * The shell draws the skip link and sends focus to the main region when it is used.
-     */
-    interface HTMLCfAppShellElement extends Components.CfAppShell, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfAppShellElementEventMap>(type: K, listener: (this: HTMLCfAppShellElement, ev: CfAppShellCustomEvent<HTMLCfAppShellElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfAppShellElementEventMap>(type: K, listener: (this: HTMLCfAppShellElement, ev: CfAppShellCustomEvent<HTMLCfAppShellElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfAppShellElement: {
-        prototype: HTMLCfAppShellElement;
-        new (): HTMLCfAppShellElement;
-    };
     /**
      * A box that keeps its shape at every width, whatever is in it: a map, a frame from another site, a video, or a picture. The page does not move when the
      * content arrives, because the box has its height from the start. The content fills the box, also when it has a width and a height of its own.
@@ -9294,17 +9261,6 @@ declare global {
     var HTMLCfAvatarGroupElement: {
         prototype: HTMLCfAvatarGroupElement;
         new (): HTMLCfAvatarGroupElement;
-    };
-    /**
-     * Shows a count or a short word beside another element, such as 47 beside "Findings" or "Beta" beside the name of a feature.
-     * A `count` is written with the number marks of the page, and one above `max` is cut to "99+". A screen reader hears the whole count, and what it
-     * counts when `counts` says it.
-     */
-    interface HTMLCfBadgeElement extends Components.CfBadge, HTMLStencilElement {
-    }
-    var HTMLCfBadgeElement: {
-        prototype: HTMLCfBadgeElement;
-        new (): HTMLCfBadgeElement;
     };
     /**
      * A block quote sets a passage from another source apart from the text around it. The quote is the content between
@@ -9979,9 +9935,10 @@ declare global {
         new (): HTMLCfComboboxElement;
     };
     /**
-     * A confidence indicator shows how much to trust an estimate, as 3 segments and a word. The `level` attribute is
-     * `high` (3 segments filled), `medium` (2), or `low` (1). The element writes the word, such as "High confidence". The
-     * basis of the estimate is the `detail` attribute.
+     * A confidence indicator shows how much to trust an estimate, on the scale that your company uses.
+     * For a percentage, set `percent`: it draws a bar and writes "72% confidence". For levels, set `level`: it draws a segment for each level and fills them
+     * up to the one that is named. Without more, the levels are low, medium and high, and it writes them in the language of the page. For a scale of your
+     * own, list the names in `levels` from the lowest to the highest, as many as you need. The basis of the estimate goes in `detail`.
      */
     interface HTMLCfConfidenceIndicatorElement extends Components.CfConfidenceIndicator, HTMLStencilElement {
     }
@@ -10065,7 +10022,7 @@ declare global {
     /**
      * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
      * `columns` is an array of `{ key, label, sortable, align: 'start' | 'end', numeric, width, render }`. `render` is an
-     * optional function `(value, row) => markup` for status pills, links, and badges. `rows` is an array of
+     * optional function `(value, row) => markup` for tags and links. `rows` is an array of
      * objects, each with a unique `id`.
      */
     interface HTMLCfDataTableElement extends Components.CfDataTable, HTMLStencilElement {
@@ -10147,16 +10104,6 @@ declare global {
         prototype: HTMLCfDateRangePickerElement;
         new (): HTMLCfDateRangePickerElement;
     };
-    /**
-     * A delta indicator shows how a figure changed: a direction mark, the amount, and hidden text that says the direction
-     * in words. The direction says where the figure went. The sentiment says whether that is good or bad.
-     */
-    interface HTMLCfDeltaIndicatorElement extends Components.CfDeltaIndicator, HTMLStencilElement {
-    }
-    var HTMLCfDeltaIndicatorElement: {
-        prototype: HTMLCfDeltaIndicatorElement;
-        new (): HTMLCfDeltaIndicatorElement;
-    };
     interface HTMLCfDetailsElementEventMap {
         "cf-click": HeldKeys;
         "cf-key-down": KeyDetail;
@@ -10185,9 +10132,11 @@ declare global {
         new (): HTMLCfDetailsElement;
     };
     /**
-     * A diagram canvas is the area of a diagram: a network, a system, a process, an organization. Put the nodes, the groups and the connectors in it, in the order in
-     * which they are read. The canvas places them by itself: a node that a connector leads to comes after the node that the connector comes from.
-     * It scrolls sideways where the diagram is wider than the page. To place one thing yourself, give it the CSS property `grid-area`.
+     * A diagram canvas draws a diagram from data: a network, a system, a process, an organization. `data` holds the `nodes` and the `links` between them, in the order
+     * in which they are read. A node that holds `nodes` is a group with a frame. The canvas places everything by itself: a node that a link leads to comes after the
+     * node that the link comes from.
+     * To show something else in the place of a node, such as a card, put it in the canvas with `slot` set to the id of the node.
+     * It scrolls sideways where the diagram is wider than the page.
      */
     interface HTMLCfDiagramCanvasElement extends Components.CfDiagramCanvas, HTMLStencilElement {
     }
@@ -10198,7 +10147,7 @@ declare global {
     /**
      * A diagram group is a frame with a name around the nodes that belong together: a place, a network, a project, a team. A group can lie in a group. In a
      * `diagram-canvas` with `lanes` each group is one lane.
-     * Put the connectors beside the groups, in the canvas, also those between two nodes of one group.
+     * A `diagram-canvas` draws its groups from data: a node that holds `nodes` is a group.
      */
     interface HTMLCfDiagramGroupElement extends Components.CfDiagramGroup, HTMLStencilElement {
     }
@@ -10209,7 +10158,7 @@ declare global {
     /**
      * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
      * kind it is, and the label names it. It grows with its text.
-     * Give it an `id` and join it to others with `connector`.
+     * A `diagram-canvas` draws its nodes from data. In a drawing that you lay out yourself, give a node an `id` and join it to others with `connector`.
      */
     interface HTMLCfDiagramNodeElement extends Components.CfDiagramNode, HTMLStencilElement {
     }
@@ -10967,8 +10916,7 @@ declare global {
      * A link to a `cf-section` of the page can say its number: `section-text="number"` writes "4.2" after the text of the link, and the number follows when
      * sections move.
      * With `variant="skip"` it is the link that takes a keyboard user past the header and the menu. It is hidden until the Tab key reaches it. Place it first
-     * in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page. `cf-app-shell` and
-     * the page layouts with a header bring this link themselves.
+     * in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page.
      */
     interface HTMLCfLinkElement extends Components.CfLink, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfLinkElementEventMap>(type: K, listener: (this: HTMLCfLinkElement, ev: CfLinkCustomEvent<HTMLCfLinkElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -11053,7 +11001,7 @@ declare global {
     /**
      * One record of a `cf-list-and-detail`. It draws nothing itself: the layout draws it as an option of the list. The
      * `value` names the record, the `heading` is its title, and the `meta` is one line of facts. The content between the
-     * tags goes at the end of the option, normally a status pill.
+     * tags goes at the end of the option, normally a tag with its state.
      */
     interface HTMLCfListAndDetailItemElement extends Components.CfListAndDetailItem, HTMLStencilElement {
     }
@@ -12025,10 +11973,11 @@ declare global {
         new (): HTMLCfSelectElement;
     };
     /**
-     * A sequence diagram shows who sends what to whom, in the order of time. Put a `diagram-node` in it for each participant, and then a `connector` for each
-     * message, in the order in which they happen. The diagram draws the line of each participant and places every message on it.
-     * A dashed connector is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A connector from a participant to
-     * itself is a step that it does alone.
+     * A sequence diagram shows who sends what to whom, in the order of time. It draws from data: the `nodes` are the participants, and the `links` are the messages
+     * in the order in which they happen. The format is the one of `diagram-canvas`.
+     * A dashed link is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A link from a participant to itself is a step
+     * that it does alone.
+     * To show something else in the place of a participant, put it in the diagram with `slot` set to the id of the participant.
      * It scrolls sideways where it is wider than the page.
      */
     interface HTMLCfSequenceDiagramElement extends Components.CfSequenceDiagram, HTMLStencilElement {
@@ -12138,7 +12087,7 @@ declare global {
         prototype: HTMLCfSpinnerElement;
         new (): HTMLCfSpinnerElement;
     };
-    interface HTMLCfSplitPanelScreenElementEventMap {
+    interface HTMLCfSplitPanelElementEventMap {
         "cf-click": HeldKeys;
         "cf-key-down": KeyDetail;
         "cf-key-up": KeyDetail;
@@ -12148,7 +12097,7 @@ declare global {
         "cf-resize": { size: number };
     }
     /**
-     * A split panel screen shows a panel beside the main content, so a reader works in the main content while the panel
+     * A split panel shows a panel beside the main content, so a reader works in the main content while the panel
      * stays in view. The main content is the content between the tags, normally a table. The panel body is the content of
      * the `panel` slot, and the panel title is the `panel-heading` attribute. The reader resizes the panel with the divider,
      * by dragging it or with the keyboard, between 20 and 50 percent of the width. Below the wide range the panel replaces
@@ -12156,19 +12105,19 @@ declare global {
      * when the reader chooses a record, and puts `aria-expanded` on the control that opened it. When the panel closes,
      * focus returns to the control the reader last used in the main content.
      */
-    interface HTMLCfSplitPanelScreenElement extends Components.CfSplitPanelScreen, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfSplitPanelScreenElementEventMap>(type: K, listener: (this: HTMLCfSplitPanelScreenElement, ev: CfSplitPanelScreenCustomEvent<HTMLCfSplitPanelScreenElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLCfSplitPanelElement extends Components.CfSplitPanel, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfSplitPanelElementEventMap>(type: K, listener: (this: HTMLCfSplitPanelElement, ev: CfSplitPanelCustomEvent<HTMLCfSplitPanelElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfSplitPanelScreenElementEventMap>(type: K, listener: (this: HTMLCfSplitPanelScreenElement, ev: CfSplitPanelScreenCustomEvent<HTMLCfSplitPanelScreenElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfSplitPanelElementEventMap>(type: K, listener: (this: HTMLCfSplitPanelElement, ev: CfSplitPanelCustomEvent<HTMLCfSplitPanelElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLCfSplitPanelScreenElement: {
-        prototype: HTMLCfSplitPanelScreenElement;
-        new (): HTMLCfSplitPanelScreenElement;
+    var HTMLCfSplitPanelElement: {
+        prototype: HTMLCfSplitPanelElement;
+        new (): HTMLCfSplitPanelElement;
     };
     interface HTMLCfSplitPanelTriggerElementEventMap {
         "cf-click": HeldKeys;
@@ -12178,7 +12127,7 @@ declare global {
         "cf-blur": void;
     }
     /**
-     * The control in the main content of a split panel screen that opens the panel, such as a project name in a table. It
+     * The control in the main content of a split panel that opens the panel, such as a project name in a table. It
      * draws a button that looks like a link. Set `expanded` while the panel shows this record: the button then has
      * `aria-expanded="true"`, a bar at its start edge, and a heavier weight. The `action` is spoken after the name, such as
      * "Show details", and is not drawn.
@@ -12234,7 +12183,7 @@ declare global {
     };
     /**
      * Names the state of one thing, such as a service or a request, in a word with a mark in the color of the state. `form` draws it as text with an icon,
-     * as a dot for a dense list, or as a pill that stands out in a table.
+     * or with a dot for a dense list. For a state in a filled shape, use a tag with `mark="tone"`.
      * `state` takes a health state and brings its word in the language of the page, its color and its icon. For any other state, write the word in `label`
      * and choose the `tone`. When the word changes while the page is open, a screen reader says the new one.
      */
@@ -12251,11 +12200,13 @@ declare global {
         "cf-focus": void;
         "cf-blur": void;
         "cf-point-focus": ChartFocus;
+        "cf-open": StripPeriod;
     }
     /**
-     * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
-     * `data` is [{ label: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
-     * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
+     * A row of small blocks that shows the status of a service over time: 90 days of uptime, a year by day, or one day by minute. The page gives the period and only the
+     * ranges that were not operational, exact to the minute: `data` is [{ start: '2026-09-08T02:10Z', end: '2026-09-08T04:25Z', status: 'outage', note }]. `step` says
+     * how much time a block stands for, and `finest` how far a person can open a block. A block shows the worst status inside it, by a height and a color. A narrow
+     * container wraps the blocks into rows.
      */
     interface HTMLCfStatusStripElement extends Components.CfStatusStrip, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfStatusStripElementEventMap>(type: K, listener: (this: HTMLCfStatusStripElement, ev: CfStatusStripCustomEvent<HTMLCfStatusStripElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -12360,8 +12311,8 @@ declare global {
      * A table shows rows and columns of read-only data under a header row. The caption, its note, and the label of the
      * totals row are attributes. The column names, the rows, and the values of the totals row are properties.
      * `columns` is [{ label, numeric }]. `rows` is an array of rows, and a row is an array of cells, one for each column.
-     * The first cell of a row names the row. A cell is a text, a number, or an object: `{ text, tone }` is a status pill
-     * (`neutral`, `info`, `success`, `warning`, or `error`), `{ amount, direction, sentiment }` is a delta indicator,
+     * The first cell of a row names the row. A cell is a text, a number, or an object: `{ text, tone }` is a tag
+     * (`neutral`, `info`, `success`, `warning`, or `error`), `{ amount, direction, sentiment }` is a tag with the direction of the change,
      * `{ text, href }` is a link, and `{ slot }` holds a tag or other content of your own. `totals` is the values of the totals
      * row for the columns after the first.
      * A cell that holds a tag, a control, or a chart names a slot, and the children of the table that have that slot name
@@ -12453,10 +12404,11 @@ declare global {
         "cf-remove": { label: string };
     }
     /**
-     * A tag names the category of an item, such as a service or an owner, or its stage, such as a beta. The label, the variant, the palette color, and
-     * the icon are attributes. A tag has no content between the tags. `clickable` makes the label a button, and `href`
-     * makes it a link. `removable` adds a button that asks the page to remove the tag: the page takes the tag away and
-     * moves the focus to the next tag.
+     * A tag is a word or a count in a small filled shape. It names a category such as "Records team", a stage such as "Beta", or a state such as "Approved";
+     * it counts, such as 47 beside "Findings"; and it says how a figure changed, such as "12.4%" with a triangle that points up.
+     * `tone` sets the color by its meaning, and `color` takes a color of the palette. `mark` puts a shape before the word: the shape of the tone for a
+     * state, or the direction of a change. `clickable` makes the tag a button, and `href` makes it a link. `removable` adds a button that asks the page to
+     * remove the tag: the page takes it away and moves the focus to the next one.
      */
     interface HTMLCfTagElement extends Components.CfTag, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfTagElementEventMap>(type: K, listener: (this: HTMLCfTagElement, ev: CfTagCustomEvent<HTMLCfTagElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -12690,9 +12642,9 @@ declare global {
         "cf-close": { id: string };
     }
     /**
-     * A nested list that expands and collapses to browse a hierarchy, such as the folders and projects of the service
-     * organization. It follows the Tree View pattern of the WAI-ARIA Authoring Practices, with single selection.
-     * `nodes` is an array of `{ id, label, detail, icon, children }`. `detail` is optional text beside the label, such as "12 files" or "4.2 GB". `expanded` is the array of expanded node ids.
+     * A nested list that expands and collapses to browse a hierarchy of any depth, such as folders and files. It follows the Tree View pattern of the
+     * WAI-ARIA Authoring Practices, with single selection. A row can hold any content of the page.
+     * `nodes` is an array of `{ id, label, detail, icon, children }`. `detail` is optional text beside the label, such as "12 files", or a list of texts that line up in columns, such as `["4.2 GB", "October 3"]`. `expanded` is the array of expanded node ids.
      */
     interface HTMLCfTreeViewElement extends Components.CfTreeView, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfTreeViewElementEventMap>(type: K, listener: (this: HTMLCfTreeViewElement, ev: CfTreeViewCustomEvent<HTMLCfTreeViewElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -12781,11 +12733,9 @@ declare global {
         "cf-accordion-item": HTMLCfAccordionItemElement;
         "cf-alert-banner": HTMLCfAlertBannerElement;
         "cf-alluvial-chart": HTMLCfAlluvialChartElement;
-        "cf-app-shell": HTMLCfAppShellElement;
         "cf-aspect-ratio": HTMLCfAspectRatioElement;
         "cf-avatar": HTMLCfAvatarElement;
         "cf-avatar-group": HTMLCfAvatarGroupElement;
-        "cf-badge": HTMLCfBadgeElement;
         "cf-block-quote": HTMLCfBlockQuoteElement;
         "cf-bottom-navigation": HTMLCfBottomNavigationElement;
         "cf-breadcrumb": HTMLCfBreadcrumbElement;
@@ -12820,7 +12770,6 @@ declare global {
         "cf-data-table": HTMLCfDataTableElement;
         "cf-date-picker": HTMLCfDatePickerElement;
         "cf-date-range-picker": HTMLCfDateRangePickerElement;
-        "cf-delta-indicator": HTMLCfDeltaIndicatorElement;
         "cf-details": HTMLCfDetailsElement;
         "cf-diagram-canvas": HTMLCfDiagramCanvasElement;
         "cf-diagram-group": HTMLCfDiagramGroupElement;
@@ -12909,7 +12858,7 @@ declare global {
         "cf-skeleton": HTMLCfSkeletonElement;
         "cf-slider": HTMLCfSliderElement;
         "cf-spinner": HTMLCfSpinnerElement;
-        "cf-split-panel-screen": HTMLCfSplitPanelScreenElement;
+        "cf-split-panel": HTMLCfSplitPanelElement;
         "cf-split-panel-trigger": HTMLCfSplitPanelTriggerElement;
         "cf-splitter": HTMLCfSplitterElement;
         "cf-stat-block": HTMLCfStatBlockElement;
@@ -13196,54 +13145,6 @@ declare namespace LocalJSX {
         "valueLabel"?: string;
     }
     /**
-     * The app shell is the frame of an application screen: the skip link, a banner, the header region, the side
-     * navigation, the main region, a supporting pane, and the footer region. Each region is a named slot. The header and the
-     * footer hold what the application puts there, normally a `header` and a `footer` element with a band and a container. The content
-     * between the tags is the main region, normally the title of the screen and then its content. A region with nothing in it is not drawn.
-     * The header stays at the top of the window while the page moves, unless `header` is `static`.
-     * The shell draws the skip link and sends focus to the main region when it is used.
-     */
-    interface CfAppShell {
-        /**
-          * How much space a row takes.
-          * @default 'default'
-         */
-        "density"?: 'default' | 'compact';
-        /**
-          * Whether the header stays at the top of the window while the page moves (`fixed`), or moves with the page (`static`).
-          * @default 'fixed'
-         */
-        "header"?: 'fixed' | 'static';
-        /**
-          * After it loses the focus.
-         */
-        "onCf-blur"?: (event: CfAppShellCustomEvent<void>) => void;
-        /**
-          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
-         */
-        "onCf-click"?: (event: CfAppShellCustomEvent<HeldKeys>) => void;
-        /**
-          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
-         */
-        "onCf-focus"?: (event: CfAppShellCustomEvent<void>) => void;
-        /**
-          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
-         */
-        "onCf-key-down"?: (event: CfAppShellCustomEvent<KeyDetail>) => void;
-        /**
-          * When a key comes up while it has the focus. `detail.key` is the key.
-         */
-        "onCf-key-up"?: (event: CfAppShellCustomEvent<KeyDetail>) => void;
-        /**
-          * The accessible name of the supporting pane. Without it, the text `supportingInformation` of the language of the page: "Supporting information" in English.
-         */
-        "paneLabel"?: string;
-        /**
-          * The text of the link that skips to the main content. Without it, the text `skipToContent` of the language of the page: "Skip to main content" in English.
-         */
-        "skipLabel"?: string;
-    }
-    /**
      * A box that keeps its shape at every width, whatever is in it: a map, a frame from another site, a video, or a picture. The page does not move when the
      * content arrives, because the box has its height from the start. The content fills the box, also when it has a width and a height of its own.
      */
@@ -13322,42 +13223,6 @@ declare namespace LocalJSX {
           * @default 'md'
          */
         "size"?: Size;
-    }
-    /**
-     * Shows a count or a short word beside another element, such as 47 beside "Findings" or "Beta" beside the name of a feature.
-     * A `count` is written with the number marks of the page, and one above `max` is cut to "99+". A screen reader hears the whole count, and what it
-     * counts when `counts` says it.
-     */
-    interface CfBadge {
-        /**
-          * The number to show. It takes the place of the word.
-         */
-        "count"?: number;
-        /**
-          * What the number counts, such as "open findings". A screen reader says it, and it is not shown.
-          * @default ''
-         */
-        "counts"?: string;
-        /**
-          * The word, when it shows no count.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The highest number it shows. A higher count is shown as this number and a plus sign.
-          * @default 99
-         */
-        "max"?: number;
-        /**
-          * Fills the badge with the strong color of its tone, for the one that matters most.
-          * @default false
-         */
-        "solid"?: boolean;
-        /**
-          * The color: neutral, brand, success, warning, error, or info.
-          * @default 'neutral'
-         */
-        "tone"?: BadgeTone;
     }
     /**
      * A block quote sets a passage from another source apart from the text around it. The quote is the content between
@@ -15504,9 +15369,10 @@ declare namespace LocalJSX {
         "valueLabel"?: string;
     }
     /**
-     * A confidence indicator shows how much to trust an estimate, as 3 segments and a word. The `level` attribute is
-     * `high` (3 segments filled), `medium` (2), or `low` (1). The element writes the word, such as "High confidence". The
-     * basis of the estimate is the `detail` attribute.
+     * A confidence indicator shows how much to trust an estimate, on the scale that your company uses.
+     * For a percentage, set `percent`: it draws a bar and writes "72% confidence". For levels, set `level`: it draws a segment for each level and fills them
+     * up to the one that is named. Without more, the levels are low, medium and high, and it writes them in the language of the page. For a scale of your
+     * own, list the names in `levels` from the lowest to the highest, as many as you need. The basis of the estimate goes in `detail`.
      */
     interface CfConfidenceIndicator {
         /**
@@ -15515,10 +15381,19 @@ declare namespace LocalJSX {
          */
         "detail"?: string;
         /**
-          * How much to trust the estimate: high, medium, or low.
-          * @default 'medium'
+          * The level: low, medium, or high, or one of your own `levels`, written as it is there.
+          * @default ''
          */
-        "level"?: 'high' | 'medium' | 'low';
+        "level"?: string;
+        /**
+          * The names of the levels of your own scale, from the lowest to the highest. The attribute is a comma-separated list.
+          * @default []
+         */
+        "levels"?: string[];
+        /**
+          * The confidence as a number from 0 to 100. It takes the place of a level.
+         */
+        "percent"?: number;
     }
     /**
      * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true
@@ -15659,7 +15534,7 @@ declare namespace LocalJSX {
     /**
      * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
      * `columns` is an array of `{ key, label, sortable, align: 'start' | 'end', numeric, width, render }`. `render` is an
-     * optional function `(value, row) => markup` for status pills, links, and badges. `rows` is an array of
+     * optional function `(value, row) => markup` for tags and links. `rows` is an array of
      * objects, each with a unique `id`.
      */
     interface CfDataTable {
@@ -16126,32 +16001,6 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
-     * A delta indicator shows how a figure changed: a direction mark, the amount, and hidden text that says the direction
-     * in words. The direction says where the figure went. The sentiment says whether that is good or bad.
-     */
-    interface CfDeltaIndicator {
-        /**
-          * The amount of the change, as text.
-          * @default ''
-         */
-        "amount"?: string;
-        /**
-          * Where the figure went: increase, decrease, or none.
-          * @default 'none'
-         */
-        "direction"?: ChangeDirection;
-        /**
-          * Whether the change is good or bad: positive, negative, or neutral.
-          * @default 'neutral'
-         */
-        "sentiment"?: ChangeSentiment;
-        /**
-          * The size of the indicator: medium or small.
-          * @default 'medium'
-         */
-        "size"?: 'medium' | 'small';
-    }
-    /**
      * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
      * animation.
      */
@@ -16206,9 +16055,11 @@ declare namespace LocalJSX {
         "summary"?: string;
     }
     /**
-     * A diagram canvas is the area of a diagram: a network, a system, a process, an organization. Put the nodes, the groups and the connectors in it, in the order in
-     * which they are read. The canvas places them by itself: a node that a connector leads to comes after the node that the connector comes from.
-     * It scrolls sideways where the diagram is wider than the page. To place one thing yourself, give it the CSS property `grid-area`.
+     * A diagram canvas draws a diagram from data: a network, a system, a process, an organization. `data` holds the `nodes` and the `links` between them, in the order
+     * in which they are read. A node that holds `nodes` is a group with a frame. The canvas places everything by itself: a node that a link leads to comes after the
+     * node that the link comes from.
+     * To show something else in the place of a node, such as a card, put it in the canvas with `slot` set to the id of the node.
+     * It scrolls sideways where the diagram is wider than the page.
      */
     interface CfDiagramCanvas {
         /**
@@ -16216,6 +16067,11 @@ declare namespace LocalJSX {
           * @default 'center'
          */
         "align"?: 'center' | 'start';
+        /**
+          * The diagram: its `nodes`, and the `links` between them by the ids of the nodes.
+          * @default { nodes: [] }
+         */
+        "data"?: DiagramData;
         /**
           * Which way the diagram runs: across the page, or down it, such as for an organization.
           * @default 'across'
@@ -16235,7 +16091,7 @@ declare namespace LocalJSX {
     /**
      * A diagram group is a frame with a name around the nodes that belong together: a place, a network, a project, a team. A group can lie in a group. In a
      * `diagram-canvas` with `lanes` each group is one lane.
-     * Put the connectors beside the groups, in the canvas, also those between two nodes of one group.
+     * A `diagram-canvas` draws its groups from data: a node that holds `nodes` is a group.
      */
     interface CfDiagramGroup {
         /**
@@ -16262,7 +16118,7 @@ declare namespace LocalJSX {
     /**
      * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
      * kind it is, and the label names it. It grows with its text.
-     * Give it an `id` and join it to others with `connector`.
+     * A `diagram-canvas` draws its nodes from data. In a drawing that you lay out yourself, give a node an `id` and join it to others with `connector`.
      */
     interface CfDiagramNode {
         /**
@@ -16304,6 +16160,11 @@ declare namespace LocalJSX {
           * @default 'box'
          */
         "shape"?: 'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note';
+        /**
+          * The address of a logo or a picture, in place of the icon.
+          * @default ''
+         */
+        "src"?: string;
         /**
           * The meaning of the status. It shows with `status-text`.
           * @default 'neutral'
@@ -18229,8 +18090,7 @@ declare namespace LocalJSX {
      * A link to a `cf-section` of the page can say its number: `section-text="number"` writes "4.2" after the text of the link, and the number follows when
      * sections move.
      * With `variant="skip"` it is the link that takes a keyboard user past the header and the menu. It is hidden until the Tab key reaches it. Place it first
-     * in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page. `cf-app-shell` and
-     * the page layouts with a header bring this link themselves.
+     * in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page.
      */
     interface CfLink {
         /**
@@ -18433,7 +18293,7 @@ declare namespace LocalJSX {
     /**
      * One record of a `cf-list-and-detail`. It draws nothing itself: the layout draws it as an option of the list. The
      * `value` names the record, the `heading` is its title, and the `meta` is one line of facts. The content between the
-     * tags goes at the end of the option, normally a status pill.
+     * tags goes at the end of the option, normally a tag with its state.
      */
     interface CfListAndDetailItem {
         /**
@@ -21627,13 +21487,19 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
-     * A sequence diagram shows who sends what to whom, in the order of time. Put a `diagram-node` in it for each participant, and then a `connector` for each
-     * message, in the order in which they happen. The diagram draws the line of each participant and places every message on it.
-     * A dashed connector is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A connector from a participant to
-     * itself is a step that it does alone.
+     * A sequence diagram shows who sends what to whom, in the order of time. It draws from data: the `nodes` are the participants, and the `links` are the messages
+     * in the order in which they happen. The format is the one of `diagram-canvas`.
+     * A dashed link is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A link from a participant to itself is a step
+     * that it does alone.
+     * To show something else in the place of a participant, put it in the diagram with `slot` set to the id of the participant.
      * It scrolls sideways where it is wider than the page.
      */
     interface CfSequenceDiagram {
+        /**
+          * The diagram: the participants as `nodes`, and the messages between them as `links`, by the ids of the participants.
+          * @default { nodes: [] }
+         */
+        "data"?: DiagramData;
         /**
           * What the diagram shows, in one sentence. A screen reader says it before the content.
           * @default ''
@@ -21693,6 +21559,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "open"?: boolean;
+        /**
+          * Keeps the menu in view while the page scrolls, below a header that stays at the top.
+          * @default false
+         */
+        "sticky"?: boolean;
         /**
           * The text of the button that opens the list in the narrow range. Without it, the text `inThisSection` of the language of the page: "In this section" in English.
          */
@@ -21957,7 +21828,7 @@ declare namespace LocalJSX {
         "size"?: Size;
     }
     /**
-     * A split panel screen shows a panel beside the main content, so a reader works in the main content while the panel
+     * A split panel shows a panel beside the main content, so a reader works in the main content while the panel
      * stays in view. The main content is the content between the tags, normally a table. The panel body is the content of
      * the `panel` slot, and the panel title is the `panel-heading` attribute. The reader resizes the panel with the divider,
      * by dragging it or with the keyboard, between 20 and 50 percent of the width. Below the wide range the panel replaces
@@ -21965,7 +21836,7 @@ declare namespace LocalJSX {
      * when the reader chooses a record, and puts `aria-expanded` on the control that opened it. When the panel closes,
      * focus returns to the control the reader last used in the main content.
      */
-    interface CfSplitPanelScreen {
+    interface CfSplitPanel {
         /**
           * The text of the link that goes back. Without it, the text `back` of the language of the page: "Back" in English.
          */
@@ -21996,31 +21867,31 @@ declare namespace LocalJSX {
         /**
           * After it loses the focus.
          */
-        "onCf-blur"?: (event: CfSplitPanelScreenCustomEvent<void>) => void;
+        "onCf-blur"?: (event: CfSplitPanelCustomEvent<void>) => void;
         /**
           * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
          */
-        "onCf-click"?: (event: CfSplitPanelScreenCustomEvent<HeldKeys>) => void;
+        "onCf-click"?: (event: CfSplitPanelCustomEvent<HeldKeys>) => void;
         /**
           * The reader closed the panel, with the close button, the back button, or Escape.
          */
-        "onCf-close"?: (event: CfSplitPanelScreenCustomEvent<void>) => void;
+        "onCf-close"?: (event: CfSplitPanelCustomEvent<void>) => void;
         /**
           * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
          */
-        "onCf-focus"?: (event: CfSplitPanelScreenCustomEvent<void>) => void;
+        "onCf-focus"?: (event: CfSplitPanelCustomEvent<void>) => void;
         /**
           * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
          */
-        "onCf-key-down"?: (event: CfSplitPanelScreenCustomEvent<KeyDetail>) => void;
+        "onCf-key-down"?: (event: CfSplitPanelCustomEvent<KeyDetail>) => void;
         /**
           * When a key comes up while it has the focus. `detail.key` is the key.
          */
-        "onCf-key-up"?: (event: CfSplitPanelScreenCustomEvent<KeyDetail>) => void;
+        "onCf-key-up"?: (event: CfSplitPanelCustomEvent<KeyDetail>) => void;
         /**
           * The panel size changed. The detail holds `size`, in percent.
          */
-        "onCf-resize"?: (event: CfSplitPanelScreenCustomEvent<{ size: number }>) => void;
+        "onCf-resize"?: (event: CfSplitPanelCustomEvent<{ size: number }>) => void;
         /**
           * Whether the panel is shown.
           * @default false
@@ -22048,7 +21919,7 @@ declare namespace LocalJSX {
         "variant"?: 'side' | 'bottom';
     }
     /**
-     * The control in the main content of a split panel screen that opens the panel, such as a project name in a table. It
+     * The control in the main content of a split panel that opens the panel, such as a project name in a table. It
      * draws a button that looks like a link. Set `expanded` while the panel shows this record: the button then has
      * `aria-expanded="true"`, a bar at its start edge, and a heavier weight. The `action` is spoken after the name, such as
      * "Show details", and is not drawn.
@@ -22190,7 +22061,7 @@ declare namespace LocalJSX {
     }
     /**
      * Names the state of one thing, such as a service or a request, in a word with a mark in the color of the state. `form` draws it as text with an icon,
-     * as a dot for a dense list, or as a pill that stands out in a table.
+     * or with a dot for a dense list. For a state in a filled shape, use a tag with `mark="tone"`.
      * `state` takes a health state and brings its word in the language of the page, its color and its icon. For any other state, write the word in `label`
      * and choose the `tone`. When the word changes while the page is open, a screen reader says the new one.
      */
@@ -22201,7 +22072,7 @@ declare namespace LocalJSX {
          */
         "detail"?: string;
         /**
-          * How it looks: text (with an icon), dot (with a small dot), or pill (a filled shape around the word).
+          * How it looks: text (with an icon) or dot (with a small dot).
           * @default 'text'
          */
         "form"?: StatusForm;
@@ -22226,9 +22097,10 @@ declare namespace LocalJSX {
         "tone"?: StatusTone;
     }
     /**
-     * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
-     * `data` is [{ label: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
-     * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
+     * A row of small blocks that shows the status of a service over time: 90 days of uptime, a year by day, or one day by minute. The page gives the period and only the
+     * ranges that were not operational, exact to the minute: `data` is [{ start: '2026-09-08T02:10Z', end: '2026-09-08T04:25Z', status: 'outage', note }]. `step` says
+     * how much time a block stands for, and `finest` how far a person can open a block. A block shows the worst status inside it, by a height and a color. A narrow
+     * container wraps the blocks into rows.
      */
     interface CfStatusStrip {
         /**
@@ -22250,6 +22122,15 @@ declare namespace LocalJSX {
           * @default ''
          */
         "emptyText"?: string;
+        /**
+          * The end of the strip: a day, which is part of it, or a time. Without it, the strip ends with its last range.
+          * @default ''
+         */
+        "end"?: string;
+        /**
+          * The shortest step that a person can open: with `minute`, a day opens into its hours, and an hour into its minutes. Without it, blocks do not open.
+         */
+        "finest"?: StripStep;
         /**
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
@@ -22301,6 +22182,10 @@ declare namespace LocalJSX {
          */
         "onCf-key-up"?: (event: CfStatusStripCustomEvent<KeyDetail>) => void;
         /**
+          * When a person opens a block, or goes back to a longer period. detail: { path, start, end, step }.
+         */
+        "onCf-open"?: (event: CfStatusStripCustomEvent<StripPeriod>) => void;
+        /**
           * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
         "onCf-point-focus"?: (event: CfStatusStripCustomEvent<ChartFocus>) => void;
@@ -22308,6 +22193,11 @@ declare namespace LocalJSX {
           * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
          */
         "palette"?: ChartPalette;
+        /**
+          * The period that is open, as the starts of the blocks that lead to it: `['2026-09-08', '2026-09-08T02:00Z']`. An empty list shows the whole strip.
+          * @default []
+         */
+        "path"?: string[];
         /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
@@ -22323,6 +22213,20 @@ declare namespace LocalJSX {
           * @default false
          */
         "skeletonActive"?: boolean;
+        /**
+          * The first moment of the strip: a day, `2026-08-03`, or a time, `2026-08-03T14:00Z`. Without it, the strip starts with its first range.
+          * @default ''
+         */
+        "start"?: string;
+        /**
+          * The statuses that the page uses, in the order of the legend. A range with another status is left out. Without a list, all five are used.
+         */
+        "statuses"?: StripStatus[];
+        /**
+          * How much time one block stands for. A step that would give more than 1,500 blocks becomes the next longer one.
+          * @default 'day'
+         */
+        "step"?: StripStep;
         /**
           * One sentence that says what the content shows.
           * @default ''
@@ -22547,8 +22451,8 @@ declare namespace LocalJSX {
      * A table shows rows and columns of read-only data under a header row. The caption, its note, and the label of the
      * totals row are attributes. The column names, the rows, and the values of the totals row are properties.
      * `columns` is [{ label, numeric }]. `rows` is an array of rows, and a row is an array of cells, one for each column.
-     * The first cell of a row names the row. A cell is a text, a number, or an object: `{ text, tone }` is a status pill
-     * (`neutral`, `info`, `success`, `warning`, or `error`), `{ amount, direction, sentiment }` is a delta indicator,
+     * The first cell of a row names the row. A cell is a text, a number, or an object: `{ text, tone }` is a tag
+     * (`neutral`, `info`, `success`, `warning`, or `error`), `{ amount, direction, sentiment }` is a tag with the direction of the change,
      * `{ text, href }` is a link, and `{ slot }` holds a tag or other content of your own. `totals` is the values of the totals
      * row for the columns after the first.
      * A cell that holds a tag, a control, or a chart names a slot, and the children of the table that have that slot name
@@ -22775,24 +22679,34 @@ declare namespace LocalJSX {
         "variant"?: 'default' | 'contained';
     }
     /**
-     * A tag names the category of an item, such as a service or an owner, or its stage, such as a beta. The label, the variant, the palette color, and
-     * the icon are attributes. A tag has no content between the tags. `clickable` makes the label a button, and `href`
-     * makes it a link. `removable` adds a button that asks the page to remove the tag: the page takes the tag away and
-     * moves the focus to the next tag.
+     * A tag is a word or a count in a small filled shape. It names a category such as "Records team", a stage such as "Beta", or a state such as "Approved";
+     * it counts, such as 47 beside "Findings"; and it says how a figure changed, such as "12.4%" with a triangle that points up.
+     * `tone` sets the color by its meaning, and `color` takes a color of the palette. `mark` puts a shape before the word: the shape of the tone for a
+     * state, or the direction of a change. `clickable` makes the tag a button, and `href` makes it a link. `removable` adds a button that asks the page to
+     * remove the tag: the page takes it away and moves the focus to the next one.
      */
     interface CfTag {
         /**
-          * Makes the label a button.
+          * Makes the tag a button.
           * @default false
          */
         "clickable"?: boolean;
         /**
-          * The name of a palette color, such as blue-20.
+          * The name of a palette color, such as blue-20, in place of the color of the tone.
           * @default ''
          */
         "color"?: string;
         /**
-          * Makes the label a link to this address.
+          * The number to show. It takes the place of the word.
+         */
+        "count"?: number;
+        /**
+          * What the number counts, such as "open findings". A screen reader says it, and it is not shown.
+          * @default ''
+         */
+        "counts"?: string;
+        /**
+          * Makes the tag a link to this address.
          */
         "href"?: string;
         /**
@@ -22801,10 +22715,20 @@ declare namespace LocalJSX {
          */
         "iconName"?: IconName | '';
         /**
-          * The category name.
+          * The word, when it shows no count.
           * @default ''
          */
         "label"?: string;
+        /**
+          * The shape before the word: none, tone (a shape of its own for each tone, for a state), increase, decrease, or unchanged (for a change).
+          * @default 'none'
+         */
+        "mark"?: TagMark;
+        /**
+          * The highest number it shows. A higher count is shown as this number and a plus sign.
+          * @default 99
+         */
+        "max"?: number;
         /**
           * After it loses the focus.
          */
@@ -22835,15 +22759,20 @@ declare namespace LocalJSX {
          */
         "removable"?: boolean;
         /**
-          * Fills the tag with its color, so it stands out: for a stage such as Alpha or Beta. A tag with a palette color is filled already.
+          * The size: medium or small.
+          * @default 'medium'
+         */
+        "size"?: 'medium' | 'small';
+        /**
+          * Fills the tag with the strong color of its tone, for the one that matters most.
           * @default false
          */
         "solid"?: boolean;
         /**
-          * The look of the tag: neutral or brand.
+          * The meaning, which sets the color: neutral, brand, success, warning, error, or info.
           * @default 'neutral'
          */
-        "variant"?: 'neutral' | 'brand';
+        "tone"?: TagTone;
     }
     /**
      * A single-line field for typed text, with its label, hint, and error message.
@@ -23584,9 +23513,9 @@ declare namespace LocalJSX {
         "value"?: string[];
     }
     /**
-     * A nested list that expands and collapses to browse a hierarchy, such as the folders and projects of the service
-     * organization. It follows the Tree View pattern of the WAI-ARIA Authoring Practices, with single selection.
-     * `nodes` is an array of `{ id, label, detail, icon, children }`. `detail` is optional text beside the label, such as "12 files" or "4.2 GB". `expanded` is the array of expanded node ids.
+     * A nested list that expands and collapses to browse a hierarchy of any depth, such as folders and files. It follows the Tree View pattern of the
+     * WAI-ARIA Authoring Practices, with single selection. A row can hold any content of the page.
+     * `nodes` is an array of `{ id, label, detail, icon, children }`. `detail` is optional text beside the label, such as "12 files", or a list of texts that line up in columns, such as `["4.2 GB", "October 3"]`. `expanded` is the array of expanded node ids.
      */
     interface CfTreeView {
         /**
@@ -23917,12 +23846,6 @@ declare namespace LocalJSX {
         "hideAxes": boolean;
         "valueLabel": string;
     }
-    interface CfAppShellAttributes {
-        "density": 'default' | 'compact';
-        "header": 'fixed' | 'static';
-        "skipLabel": string;
-        "paneLabel": string;
-    }
     interface CfAspectRatioAttributes {
         "ratio": Ratio;
         "fit": 'cover' | 'contain';
@@ -23939,14 +23862,6 @@ declare namespace LocalJSX {
         "max": number;
         "size": Size;
         "label": string;
-    }
-    interface CfBadgeAttributes {
-        "label": string;
-        "count": number;
-        "max": number;
-        "counts": string;
-        "tone": BadgeTone;
-        "solid": boolean;
     }
     interface CfBlockQuoteAttributes {
         "name": string;
@@ -24265,7 +24180,9 @@ declare namespace LocalJSX {
         "autoHighlight": boolean;
     }
     interface CfConfidenceIndicatorAttributes {
-        "level": 'high' | 'medium' | 'low';
+        "percent": number;
+        "level": string;
+        "levels": string;
         "detail": string;
     }
     interface CfConfirmationDialogAttributes {
@@ -24358,12 +24275,6 @@ declare namespace LocalJSX {
         "example": string;
         "open": boolean;
     }
-    interface CfDeltaIndicatorAttributes {
-        "direction": ChangeDirection;
-        "sentiment": ChangeSentiment;
-        "size": 'medium' | 'small';
-        "amount": string;
-    }
     interface CfDetailsAttributes {
         "summary": string;
         "open": boolean;
@@ -24387,6 +24298,7 @@ declare namespace LocalJSX {
         "detail": string;
         "shape": 'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note';
         "icon": IconName;
+        "src": string;
         "color": number;
         "emphasis": 'none' | 'strong' | 'quiet';
         "status": StatusTone;
@@ -25158,6 +25070,7 @@ declare namespace LocalJSX {
         "toggleLabel": string;
         "collapsed": boolean;
         "open": boolean;
+        "sticky": boolean;
     }
     interface CfSignatureBlockAttributes {
         "signing": 'hand' | 'typed' | 'online';
@@ -25208,7 +25121,7 @@ declare namespace LocalJSX {
         "size": Size;
         "showLabel": boolean;
     }
-    interface CfSplitPanelScreenAttributes {
+    interface CfSplitPanelAttributes {
         "variant": 'side' | 'bottom';
         "open": boolean;
         "size": number;
@@ -25266,6 +25179,10 @@ declare namespace LocalJSX {
         "hideTooltip": boolean;
         "hideLegend": boolean;
         "hideAxes": boolean;
+        "start": string;
+        "end": string;
+        "step": StripStep;
+        "finest": StripStep;
         "emptyHeading": string;
         "emptyText": string;
     }
@@ -25332,8 +25249,13 @@ declare namespace LocalJSX {
     }
     interface CfTagAttributes {
         "label": string;
-        "variant": 'neutral' | 'brand';
+        "count": number;
+        "max": number;
+        "counts": string;
+        "tone": TagTone;
+        "mark": TagMark;
         "solid": boolean;
+        "size": 'medium' | 'small';
         "color": string;
         "iconName": IconName | '';
         "clickable": boolean;
@@ -25499,11 +25421,9 @@ declare namespace LocalJSX {
         "cf-accordion-item": Omit<CfAccordionItem, keyof CfAccordionItemAttributes> & { [K in keyof CfAccordionItem & keyof CfAccordionItemAttributes]?: CfAccordionItem[K] } & { [K in keyof CfAccordionItem & keyof CfAccordionItemAttributes as `attr:${K}`]?: CfAccordionItemAttributes[K] } & { [K in keyof CfAccordionItem & keyof CfAccordionItemAttributes as `prop:${K}`]?: CfAccordionItem[K] };
         "cf-alert-banner": Omit<CfAlertBanner, keyof CfAlertBannerAttributes> & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes]?: CfAlertBanner[K] } & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes as `attr:${K}`]?: CfAlertBannerAttributes[K] } & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes as `prop:${K}`]?: CfAlertBanner[K] };
         "cf-alluvial-chart": Omit<CfAlluvialChart, keyof CfAlluvialChartAttributes> & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes]?: CfAlluvialChart[K] } & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes as `attr:${K}`]?: CfAlluvialChartAttributes[K] } & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes as `prop:${K}`]?: CfAlluvialChart[K] };
-        "cf-app-shell": Omit<CfAppShell, keyof CfAppShellAttributes> & { [K in keyof CfAppShell & keyof CfAppShellAttributes]?: CfAppShell[K] } & { [K in keyof CfAppShell & keyof CfAppShellAttributes as `attr:${K}`]?: CfAppShellAttributes[K] } & { [K in keyof CfAppShell & keyof CfAppShellAttributes as `prop:${K}`]?: CfAppShell[K] };
         "cf-aspect-ratio": Omit<CfAspectRatio, keyof CfAspectRatioAttributes> & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes]?: CfAspectRatio[K] } & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes as `attr:${K}`]?: CfAspectRatioAttributes[K] } & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes as `prop:${K}`]?: CfAspectRatio[K] };
         "cf-avatar": Omit<CfAvatar, keyof CfAvatarAttributes> & { [K in keyof CfAvatar & keyof CfAvatarAttributes]?: CfAvatar[K] } & { [K in keyof CfAvatar & keyof CfAvatarAttributes as `attr:${K}`]?: CfAvatarAttributes[K] } & { [K in keyof CfAvatar & keyof CfAvatarAttributes as `prop:${K}`]?: CfAvatar[K] };
         "cf-avatar-group": Omit<CfAvatarGroup, keyof CfAvatarGroupAttributes> & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes]?: CfAvatarGroup[K] } & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes as `attr:${K}`]?: CfAvatarGroupAttributes[K] } & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes as `prop:${K}`]?: CfAvatarGroup[K] };
-        "cf-badge": Omit<CfBadge, keyof CfBadgeAttributes> & { [K in keyof CfBadge & keyof CfBadgeAttributes]?: CfBadge[K] } & { [K in keyof CfBadge & keyof CfBadgeAttributes as `attr:${K}`]?: CfBadgeAttributes[K] } & { [K in keyof CfBadge & keyof CfBadgeAttributes as `prop:${K}`]?: CfBadge[K] };
         "cf-block-quote": Omit<CfBlockQuote, keyof CfBlockQuoteAttributes> & { [K in keyof CfBlockQuote & keyof CfBlockQuoteAttributes]?: CfBlockQuote[K] } & { [K in keyof CfBlockQuote & keyof CfBlockQuoteAttributes as `attr:${K}`]?: CfBlockQuoteAttributes[K] } & { [K in keyof CfBlockQuote & keyof CfBlockQuoteAttributes as `prop:${K}`]?: CfBlockQuote[K] };
         "cf-bottom-navigation": Omit<CfBottomNavigation, keyof CfBottomNavigationAttributes> & { [K in keyof CfBottomNavigation & keyof CfBottomNavigationAttributes]?: CfBottomNavigation[K] } & { [K in keyof CfBottomNavigation & keyof CfBottomNavigationAttributes as `attr:${K}`]?: CfBottomNavigationAttributes[K] } & { [K in keyof CfBottomNavigation & keyof CfBottomNavigationAttributes as `prop:${K}`]?: CfBottomNavigation[K] };
         "cf-breadcrumb": Omit<CfBreadcrumb, keyof CfBreadcrumbAttributes> & { [K in keyof CfBreadcrumb & keyof CfBreadcrumbAttributes]?: CfBreadcrumb[K] } & { [K in keyof CfBreadcrumb & keyof CfBreadcrumbAttributes as `attr:${K}`]?: CfBreadcrumbAttributes[K] } & { [K in keyof CfBreadcrumb & keyof CfBreadcrumbAttributes as `prop:${K}`]?: CfBreadcrumb[K] };
@@ -25538,7 +25458,6 @@ declare namespace LocalJSX {
         "cf-data-table": Omit<CfDataTable, keyof CfDataTableAttributes> & { [K in keyof CfDataTable & keyof CfDataTableAttributes]?: CfDataTable[K] } & { [K in keyof CfDataTable & keyof CfDataTableAttributes as `attr:${K}`]?: CfDataTableAttributes[K] } & { [K in keyof CfDataTable & keyof CfDataTableAttributes as `prop:${K}`]?: CfDataTable[K] };
         "cf-date-picker": Omit<CfDatePicker, keyof CfDatePickerAttributes> & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes]?: CfDatePicker[K] } & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes as `attr:${K}`]?: CfDatePickerAttributes[K] } & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes as `prop:${K}`]?: CfDatePicker[K] };
         "cf-date-range-picker": Omit<CfDateRangePicker, keyof CfDateRangePickerAttributes> & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes]?: CfDateRangePicker[K] } & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes as `attr:${K}`]?: CfDateRangePickerAttributes[K] } & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes as `prop:${K}`]?: CfDateRangePicker[K] };
-        "cf-delta-indicator": Omit<CfDeltaIndicator, keyof CfDeltaIndicatorAttributes> & { [K in keyof CfDeltaIndicator & keyof CfDeltaIndicatorAttributes]?: CfDeltaIndicator[K] } & { [K in keyof CfDeltaIndicator & keyof CfDeltaIndicatorAttributes as `attr:${K}`]?: CfDeltaIndicatorAttributes[K] } & { [K in keyof CfDeltaIndicator & keyof CfDeltaIndicatorAttributes as `prop:${K}`]?: CfDeltaIndicator[K] };
         "cf-details": Omit<CfDetails, keyof CfDetailsAttributes> & { [K in keyof CfDetails & keyof CfDetailsAttributes]?: CfDetails[K] } & { [K in keyof CfDetails & keyof CfDetailsAttributes as `attr:${K}`]?: CfDetailsAttributes[K] } & { [K in keyof CfDetails & keyof CfDetailsAttributes as `prop:${K}`]?: CfDetails[K] };
         "cf-diagram-canvas": Omit<CfDiagramCanvas, keyof CfDiagramCanvasAttributes> & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes]?: CfDiagramCanvas[K] } & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes as `attr:${K}`]?: CfDiagramCanvasAttributes[K] } & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes as `prop:${K}`]?: CfDiagramCanvas[K] };
         "cf-diagram-group": Omit<CfDiagramGroup, keyof CfDiagramGroupAttributes> & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes]?: CfDiagramGroup[K] } & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes as `attr:${K}`]?: CfDiagramGroupAttributes[K] } & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes as `prop:${K}`]?: CfDiagramGroup[K] };
@@ -25627,7 +25546,7 @@ declare namespace LocalJSX {
         "cf-skeleton": Omit<CfSkeleton, keyof CfSkeletonAttributes> & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes]?: CfSkeleton[K] } & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes as `attr:${K}`]?: CfSkeletonAttributes[K] } & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes as `prop:${K}`]?: CfSkeleton[K] };
         "cf-slider": Omit<CfSlider, keyof CfSliderAttributes> & { [K in keyof CfSlider & keyof CfSliderAttributes]?: CfSlider[K] } & { [K in keyof CfSlider & keyof CfSliderAttributes as `attr:${K}`]?: CfSliderAttributes[K] } & { [K in keyof CfSlider & keyof CfSliderAttributes as `prop:${K}`]?: CfSlider[K] };
         "cf-spinner": Omit<CfSpinner, keyof CfSpinnerAttributes> & { [K in keyof CfSpinner & keyof CfSpinnerAttributes]?: CfSpinner[K] } & { [K in keyof CfSpinner & keyof CfSpinnerAttributes as `attr:${K}`]?: CfSpinnerAttributes[K] } & { [K in keyof CfSpinner & keyof CfSpinnerAttributes as `prop:${K}`]?: CfSpinner[K] };
-        "cf-split-panel-screen": Omit<CfSplitPanelScreen, keyof CfSplitPanelScreenAttributes> & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes]?: CfSplitPanelScreen[K] } & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes as `attr:${K}`]?: CfSplitPanelScreenAttributes[K] } & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes as `prop:${K}`]?: CfSplitPanelScreen[K] };
+        "cf-split-panel": Omit<CfSplitPanel, keyof CfSplitPanelAttributes> & { [K in keyof CfSplitPanel & keyof CfSplitPanelAttributes]?: CfSplitPanel[K] } & { [K in keyof CfSplitPanel & keyof CfSplitPanelAttributes as `attr:${K}`]?: CfSplitPanelAttributes[K] } & { [K in keyof CfSplitPanel & keyof CfSplitPanelAttributes as `prop:${K}`]?: CfSplitPanel[K] };
         "cf-split-panel-trigger": Omit<CfSplitPanelTrigger, keyof CfSplitPanelTriggerAttributes> & { [K in keyof CfSplitPanelTrigger & keyof CfSplitPanelTriggerAttributes]?: CfSplitPanelTrigger[K] } & { [K in keyof CfSplitPanelTrigger & keyof CfSplitPanelTriggerAttributes as `attr:${K}`]?: CfSplitPanelTriggerAttributes[K] } & { [K in keyof CfSplitPanelTrigger & keyof CfSplitPanelTriggerAttributes as `prop:${K}`]?: CfSplitPanelTrigger[K] };
         "cf-splitter": Omit<CfSplitter, keyof CfSplitterAttributes> & { [K in keyof CfSplitter & keyof CfSplitterAttributes]?: CfSplitter[K] } & { [K in keyof CfSplitter & keyof CfSplitterAttributes as `attr:${K}`]?: CfSplitterAttributes[K] } & { [K in keyof CfSplitter & keyof CfSplitterAttributes as `prop:${K}`]?: CfSplitter[K] };
         "cf-stat-block": Omit<CfStatBlock, keyof CfStatBlockAttributes> & { [K in keyof CfStatBlock & keyof CfStatBlockAttributes]?: CfStatBlock[K] } & { [K in keyof CfStatBlock & keyof CfStatBlockAttributes as `attr:${K}`]?: CfStatBlockAttributes[K] } & { [K in keyof CfStatBlock & keyof CfStatBlockAttributes as `prop:${K}`]?: CfStatBlock[K] };
@@ -25680,15 +25599,6 @@ declare module "@stencil/core" {
              */
             "cf-alluvial-chart": LocalJSX.IntrinsicElements["cf-alluvial-chart"] & JSXBase.HTMLAttributes<HTMLCfAlluvialChartElement>;
             /**
-             * The app shell is the frame of an application screen: the skip link, a banner, the header region, the side
-             * navigation, the main region, a supporting pane, and the footer region. Each region is a named slot. The header and the
-             * footer hold what the application puts there, normally a `header` and a `footer` element with a band and a container. The content
-             * between the tags is the main region, normally the title of the screen and then its content. A region with nothing in it is not drawn.
-             * The header stays at the top of the window while the page moves, unless `header` is `static`.
-             * The shell draws the skip link and sends focus to the main region when it is used.
-             */
-            "cf-app-shell": LocalJSX.IntrinsicElements["cf-app-shell"] & JSXBase.HTMLAttributes<HTMLCfAppShellElement>;
-            /**
              * A box that keeps its shape at every width, whatever is in it: a map, a frame from another site, a video, or a picture. The page does not move when the
              * content arrives, because the box has its height from the start. The content fills the box, also when it has a width and a height of its own.
              */
@@ -25705,12 +25615,6 @@ declare module "@stencil/core" {
              * there are more people than `max`, the last circle holds the number of people who are not shown.
              */
             "cf-avatar-group": LocalJSX.IntrinsicElements["cf-avatar-group"] & JSXBase.HTMLAttributes<HTMLCfAvatarGroupElement>;
-            /**
-             * Shows a count or a short word beside another element, such as 47 beside "Findings" or "Beta" beside the name of a feature.
-             * A `count` is written with the number marks of the page, and one above `max` is cut to "99+". A screen reader hears the whole count, and what it
-             * counts when `counts` says it.
-             */
-            "cf-badge": LocalJSX.IntrinsicElements["cf-badge"] & JSXBase.HTMLAttributes<HTMLCfBadgeElement>;
             /**
              * A block quote sets a passage from another source apart from the text around it. The quote is the content between
              * the tags. The name, the detail, and the source label are attributes. A quote with no `name` has no attribution.
@@ -25900,9 +25804,10 @@ declare module "@stencil/core" {
              */
             "cf-combobox": LocalJSX.IntrinsicElements["cf-combobox"] & JSXBase.HTMLAttributes<HTMLCfComboboxElement>;
             /**
-             * A confidence indicator shows how much to trust an estimate, as 3 segments and a word. The `level` attribute is
-             * `high` (3 segments filled), `medium` (2), or `low` (1). The element writes the word, such as "High confidence". The
-             * basis of the estimate is the `detail` attribute.
+             * A confidence indicator shows how much to trust an estimate, on the scale that your company uses.
+             * For a percentage, set `percent`: it draws a bar and writes "72% confidence". For levels, set `level`: it draws a segment for each level and fills them
+             * up to the one that is named. Without more, the levels are low, medium and high, and it writes them in the language of the page. For a scale of your
+             * own, list the names in `levels` from the lowest to the highest, as many as you need. The basis of the estimate goes in `detail`.
              */
             "cf-confidence-indicator": LocalJSX.IntrinsicElements["cf-confidence-indicator"] & JSXBase.HTMLAttributes<HTMLCfConfidenceIndicatorElement>;
             /**
@@ -25929,7 +25834,7 @@ declare module "@stencil/core" {
             /**
              * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
              * `columns` is an array of `{ key, label, sortable, align: 'start' | 'end', numeric, width, render }`. `render` is an
-             * optional function `(value, row) => markup` for status pills, links, and badges. `rows` is an array of
+             * optional function `(value, row) => markup` for tags and links. `rows` is an array of
              * objects, each with a unique `id`.
              */
             "cf-data-table": LocalJSX.IntrinsicElements["cf-data-table"] & JSXBase.HTMLAttributes<HTMLCfDataTableElement>;
@@ -25953,31 +25858,28 @@ declare module "@stencil/core" {
              */
             "cf-date-range-picker": LocalJSX.IntrinsicElements["cf-date-range-picker"] & JSXBase.HTMLAttributes<HTMLCfDateRangePickerElement>;
             /**
-             * A delta indicator shows how a figure changed: a direction mark, the amount, and hidden text that says the direction
-             * in words. The direction says where the figure went. The sentiment says whether that is good or bad.
-             */
-            "cf-delta-indicator": LocalJSX.IntrinsicElements["cf-delta-indicator"] & JSXBase.HTMLAttributes<HTMLCfDeltaIndicatorElement>;
-            /**
              * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
              * animation.
              */
             "cf-details": LocalJSX.IntrinsicElements["cf-details"] & JSXBase.HTMLAttributes<HTMLCfDetailsElement>;
             /**
-             * A diagram canvas is the area of a diagram: a network, a system, a process, an organization. Put the nodes, the groups and the connectors in it, in the order in
-             * which they are read. The canvas places them by itself: a node that a connector leads to comes after the node that the connector comes from.
-             * It scrolls sideways where the diagram is wider than the page. To place one thing yourself, give it the CSS property `grid-area`.
+             * A diagram canvas draws a diagram from data: a network, a system, a process, an organization. `data` holds the `nodes` and the `links` between them, in the order
+             * in which they are read. A node that holds `nodes` is a group with a frame. The canvas places everything by itself: a node that a link leads to comes after the
+             * node that the link comes from.
+             * To show something else in the place of a node, such as a card, put it in the canvas with `slot` set to the id of the node.
+             * It scrolls sideways where the diagram is wider than the page.
              */
             "cf-diagram-canvas": LocalJSX.IntrinsicElements["cf-diagram-canvas"] & JSXBase.HTMLAttributes<HTMLCfDiagramCanvasElement>;
             /**
              * A diagram group is a frame with a name around the nodes that belong together: a place, a network, a project, a team. A group can lie in a group. In a
              * `diagram-canvas` with `lanes` each group is one lane.
-             * Put the connectors beside the groups, in the canvas, also those between two nodes of one group.
+             * A `diagram-canvas` draws its groups from data: a node that holds `nodes` is a group.
              */
             "cf-diagram-group": LocalJSX.IntrinsicElements["cf-diagram-group"] & JSXBase.HTMLAttributes<HTMLCfDiagramGroupElement>;
             /**
              * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
              * kind it is, and the label names it. It grows with its text.
-             * Give it an `id` and join it to others with `connector`.
+             * A `diagram-canvas` draws its nodes from data. In a drawing that you lay out yourself, give a node an `id` and join it to others with `connector`.
              */
             "cf-diagram-node": LocalJSX.IntrinsicElements["cf-diagram-node"] & JSXBase.HTMLAttributes<HTMLCfDiagramNodeElement>;
             /**
@@ -26216,8 +26118,7 @@ declare module "@stencil/core" {
              * A link to a `cf-section` of the page can say its number: `section-text="number"` writes "4.2" after the text of the link, and the number follows when
              * sections move.
              * With `variant="skip"` it is the link that takes a keyboard user past the header and the menu. It is hidden until the Tab key reaches it. Place it first
-             * in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page. `cf-app-shell` and
-             * the page layouts with a header bring this link themselves.
+             * in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page.
              */
             "cf-link": LocalJSX.IntrinsicElements["cf-link"] & JSXBase.HTMLAttributes<HTMLCfLinkElement>;
             /**
@@ -26242,7 +26143,7 @@ declare module "@stencil/core" {
             /**
              * One record of a `cf-list-and-detail`. It draws nothing itself: the layout draws it as an option of the list. The
              * `value` names the record, the `heading` is its title, and the `meta` is one line of facts. The content between the
-             * tags goes at the end of the option, normally a status pill.
+             * tags goes at the end of the option, normally a tag with its state.
              */
             "cf-list-and-detail-item": LocalJSX.IntrinsicElements["cf-list-and-detail-item"] & JSXBase.HTMLAttributes<HTMLCfListAndDetailItemElement>;
             /**
@@ -26506,10 +26407,11 @@ declare module "@stencil/core" {
              */
             "cf-select": LocalJSX.IntrinsicElements["cf-select"] & JSXBase.HTMLAttributes<HTMLCfSelectElement>;
             /**
-             * A sequence diagram shows who sends what to whom, in the order of time. Put a `diagram-node` in it for each participant, and then a `connector` for each
-             * message, in the order in which they happen. The diagram draws the line of each participant and places every message on it.
-             * A dashed connector is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A connector from a participant to
-             * itself is a step that it does alone.
+             * A sequence diagram shows who sends what to whom, in the order of time. It draws from data: the `nodes` are the participants, and the `links` are the messages
+             * in the order in which they happen. The format is the one of `diagram-canvas`.
+             * A dashed link is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A link from a participant to itself is a step
+             * that it does alone.
+             * To show something else in the place of a participant, put it in the diagram with `slot` set to the id of the participant.
              * It scrolls sideways where it is wider than the page.
              */
             "cf-sequence-diagram": LocalJSX.IntrinsicElements["cf-sequence-diagram"] & JSXBase.HTMLAttributes<HTMLCfSequenceDiagramElement>;
@@ -26550,7 +26452,7 @@ declare module "@stencil/core" {
              */
             "cf-spinner": LocalJSX.IntrinsicElements["cf-spinner"] & JSXBase.HTMLAttributes<HTMLCfSpinnerElement>;
             /**
-             * A split panel screen shows a panel beside the main content, so a reader works in the main content while the panel
+             * A split panel shows a panel beside the main content, so a reader works in the main content while the panel
              * stays in view. The main content is the content between the tags, normally a table. The panel body is the content of
              * the `panel` slot, and the panel title is the `panel-heading` attribute. The reader resizes the panel with the divider,
              * by dragging it or with the keyboard, between 20 and 50 percent of the width. Below the wide range the panel replaces
@@ -26558,9 +26460,9 @@ declare module "@stencil/core" {
              * when the reader chooses a record, and puts `aria-expanded` on the control that opened it. When the panel closes,
              * focus returns to the control the reader last used in the main content.
              */
-            "cf-split-panel-screen": LocalJSX.IntrinsicElements["cf-split-panel-screen"] & JSXBase.HTMLAttributes<HTMLCfSplitPanelScreenElement>;
+            "cf-split-panel": LocalJSX.IntrinsicElements["cf-split-panel"] & JSXBase.HTMLAttributes<HTMLCfSplitPanelElement>;
             /**
-             * The control in the main content of a split panel screen that opens the panel, such as a project name in a table. It
+             * The control in the main content of a split panel that opens the panel, such as a project name in a table. It
              * draws a button that looks like a link. Set `expanded` while the panel shows this record: the button then has
              * `aria-expanded="true"`, a bar at its start edge, and a heavier weight. The `action` is spoken after the name, such as
              * "Show details", and is not drawn.
@@ -26582,15 +26484,16 @@ declare module "@stencil/core" {
             "cf-stat-block": LocalJSX.IntrinsicElements["cf-stat-block"] & JSXBase.HTMLAttributes<HTMLCfStatBlockElement>;
             /**
              * Names the state of one thing, such as a service or a request, in a word with a mark in the color of the state. `form` draws it as text with an icon,
-             * as a dot for a dense list, or as a pill that stands out in a table.
+             * or with a dot for a dense list. For a state in a filled shape, use a tag with `mark="tone"`.
              * `state` takes a health state and brings its word in the language of the page, its color and its icon. For any other state, write the word in `label`
              * and choose the `tone`. When the word changes while the page is open, a screen reader says the new one.
              */
             "cf-status": LocalJSX.IntrinsicElements["cf-status"] & JSXBase.HTMLAttributes<HTMLCfStatusElement>;
             /**
-             * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
-             * `data` is [{ label: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
-             * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
+             * A row of small blocks that shows the status of a service over time: 90 days of uptime, a year by day, or one day by minute. The page gives the period and only the
+             * ranges that were not operational, exact to the minute: `data` is [{ start: '2026-09-08T02:10Z', end: '2026-09-08T04:25Z', status: 'outage', note }]. `step` says
+             * how much time a block stands for, and `finest` how far a person can open a block. A block shows the worst status inside it, by a height and a color. A narrow
+             * container wraps the blocks into rows.
              */
             "cf-status-strip": LocalJSX.IntrinsicElements["cf-status-strip"] & JSXBase.HTMLAttributes<HTMLCfStatusStripElement>;
             /**
@@ -26624,8 +26527,8 @@ declare module "@stencil/core" {
              * A table shows rows and columns of read-only data under a header row. The caption, its note, and the label of the
              * totals row are attributes. The column names, the rows, and the values of the totals row are properties.
              * `columns` is [{ label, numeric }]. `rows` is an array of rows, and a row is an array of cells, one for each column.
-             * The first cell of a row names the row. A cell is a text, a number, or an object: `{ text, tone }` is a status pill
-             * (`neutral`, `info`, `success`, `warning`, or `error`), `{ amount, direction, sentiment }` is a delta indicator,
+             * The first cell of a row names the row. A cell is a text, a number, or an object: `{ text, tone }` is a tag
+             * (`neutral`, `info`, `success`, `warning`, or `error`), `{ amount, direction, sentiment }` is a tag with the direction of the change,
              * `{ text, href }` is a link, and `{ slot }` holds a tag or other content of your own. `totals` is the values of the totals
              * row for the columns after the first.
              * A cell that holds a tag, a control, or a chart names a slot, and the children of the table that have that slot name
@@ -26650,10 +26553,11 @@ declare module "@stencil/core" {
              */
             "cf-tabs-panel": LocalJSX.IntrinsicElements["cf-tabs-panel"] & JSXBase.HTMLAttributes<HTMLCfTabsPanelElement>;
             /**
-             * A tag names the category of an item, such as a service or an owner, or its stage, such as a beta. The label, the variant, the palette color, and
-             * the icon are attributes. A tag has no content between the tags. `clickable` makes the label a button, and `href`
-             * makes it a link. `removable` adds a button that asks the page to remove the tag: the page takes the tag away and
-             * moves the focus to the next tag.
+             * A tag is a word or a count in a small filled shape. It names a category such as "Records team", a stage such as "Beta", or a state such as "Approved";
+             * it counts, such as 47 beside "Findings"; and it says how a figure changed, such as "12.4%" with a triangle that points up.
+             * `tone` sets the color by its meaning, and `color` takes a color of the palette. `mark` puts a shape before the word: the shape of the tone for a
+             * state, or the direction of a change. `clickable` makes the tag a button, and `href` makes it a link. `removable` adds a button that asks the page to
+             * remove the tag: the page takes it away and moves the focus to the next one.
              */
             "cf-tag": LocalJSX.IntrinsicElements["cf-tag"] & JSXBase.HTMLAttributes<HTMLCfTagElement>;
             /**
@@ -26721,9 +26625,9 @@ declare module "@stencil/core" {
              */
             "cf-transfer-list": LocalJSX.IntrinsicElements["cf-transfer-list"] & JSXBase.HTMLAttributes<HTMLCfTransferListElement>;
             /**
-             * A nested list that expands and collapses to browse a hierarchy, such as the folders and projects of the service
-             * organization. It follows the Tree View pattern of the WAI-ARIA Authoring Practices, with single selection.
-             * `nodes` is an array of `{ id, label, detail, icon, children }`. `detail` is optional text beside the label, such as "12 files" or "4.2 GB". `expanded` is the array of expanded node ids.
+             * A nested list that expands and collapses to browse a hierarchy of any depth, such as folders and files. It follows the Tree View pattern of the
+             * WAI-ARIA Authoring Practices, with single selection. A row can hold any content of the page.
+             * `nodes` is an array of `{ id, label, detail, icon, children }`. `detail` is optional text beside the label, such as "12 files", or a list of texts that line up in columns, such as `["4.2 GB", "October 3"]`. `expanded` is the array of expanded node ids.
              */
             "cf-tree-view": LocalJSX.IntrinsicElements["cf-tree-view"] & JSXBase.HTMLAttributes<HTMLCfTreeViewElement>;
             /**

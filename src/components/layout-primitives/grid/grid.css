@@ -13,6 +13,11 @@
     min-width: 0;
   }
 
+  .cf-grid--side-start.cf-grid--side-fit > :first-child,
+  .cf-grid--side-end.cf-grid--side-fit > :last-child {
+    container-type: normal;
+  }
+
   .cf-grid--tight {
     gap: var(--cf-space-200);
   }
@@ -51,6 +56,15 @@
 
     .cf-grid--side-start {
       grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+
+    /* A side column as wide as what is in it, such as a menu. What is in it follows the width around the grid, not its own. */
+    .cf-grid--side-start.cf-grid--side-fit {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .cf-grid--side-end.cf-grid--side-fit {
+      grid-template-columns: minmax(0, 1fr) auto;
     }
 
     .cf-grid--side-end.cf-grid--side-narrow {

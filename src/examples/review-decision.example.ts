@@ -1,7 +1,7 @@
 import type { Example } from '../../spec-support/sample.ts';
 
 const check = (name: string, detail: string, tone: string, word: string): string =>
-  `<cf-key-value-list-row label="${name}"><div class="cf-cluster cf-cluster--between cf-cluster--nowrap"><span>${detail}</span><cf-status form="pill" tone="${tone}" label="${word}"></cf-status></div></cf-key-value-list-row>`;
+  `<cf-key-value-list-row label="${name}"><div class="cf-cluster cf-cluster--between cf-cluster--nowrap"><span>${detail}</span><cf-tag mark="tone" tone="${tone}" label="${word}"></cf-tag></div></cf-key-value-list-row>`;
 const SUMMARY = `<section class="cf-stack">
       <h2 class="cf-section-heading">Request summary</h2>
       <cf-key-value-list variant="bordered">
@@ -31,7 +31,7 @@ export const example: Example = {
   title: 'Review decision',
   group: 'Screens',
   description:
-    'The screen where a reviewer reads a request and its evidence, records one decision with a reason, and submits it. A `grid` with a side column holds the request and the checks as two `key-value-list`s, each check with a `status` pill, beside a `card` with the form: a `radio-group`, a `textarea` and a button. After the decision, a `callout` takes the place of the card and says what happens next. The page keeps the choice and the reason, and swaps the card for the callout.',
+    'The screen where a reviewer reads a request and its evidence, records one decision with a reason, and submits it. A `grid` with a side column holds the request and the checks as two `key-value-list`s, each check with a `tag`, beside a `card` with the form: a `radio-group`, a `textarea` and a button. After the decision, a `callout` takes the place of the card and says what happens next. The page keeps the choice and the reason, and swaps the card for the callout.',
   samples: [
     {
       name: 'The request and its evidence beside the decision',

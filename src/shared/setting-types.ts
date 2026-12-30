@@ -21,6 +21,12 @@ export type NumberFormat = 'number' | 'percent' | 'currency';
 /** A set of colors for charts and status displays. */
 export type ChartPalette = 'standard' | 'brand' | 'vivid' | 'muted' | 'contrast' | 'monochrome' | 'grayscale';
 
+/** How much time one block of a status strip stands for. */
+export type StripStep = 'year' | 'month' | 'week' | 'day' | 'hour' | 'minute';
+
+/** A status that a service can have in a status strip. */
+export type StripStatus = 'operational' | 'degraded' | 'partial' | 'outage' | 'maintenance';
+
 /** The edge of the trigger that a menu lines up with. */
 export type MenuAlign = 'start' | 'end';
 
@@ -60,14 +66,17 @@ export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'warning' | '
 /** What a skeleton draws: one shape (text, title, circle, box), or a ready layout (card, list, row, chart). */
 export type SkeletonShape = 'text' | 'title' | 'circle' | 'box' | 'card' | 'list' | 'row' | 'chart';
 
-/** How a status looks: text with an icon, a small dot, or a pill. */
-export type StatusForm = 'text' | 'dot' | 'pill';
+/** How a status looks: text with an icon, or with a small dot. */
+export type StatusForm = 'text' | 'dot';
 
 /** The health of a system. */
 export type HealthState = 'operational' | 'degraded' | 'outage' | 'maintenance' | 'unknown';
 
-/** The color of a badge. */
-export type BadgeTone = StatusTone | 'brand';
+/** The meaning of a tag, which sets its color. */
+export type TagTone = StatusTone | 'brand';
+
+/** The shape before the word of a tag: none, the shape of its tone, or the direction of a change. */
+export type TagMark = 'none' | 'tone' | 'increase' | 'decrease' | 'unchanged';
 
 /** Why a region has nothing to show: nothing yet, a search that found nothing, or content that failed to load. */
 export type EmptyKind = 'empty' | 'no-results' | 'error';

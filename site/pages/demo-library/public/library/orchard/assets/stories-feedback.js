@@ -32,7 +32,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
 - 2.1.1 Keyboard: every action and the close button work with Tab, Enter, and Space.
 - 2.4.7 Focus visible: the focus ring meets 3:1 against the surface. Emergency uses the text color for the ring.
 - 2.5.8 Target size (minimum): the close button is 32 px by 32 px.
-- 4.1.3 Status messages: role [\`status\`](?path=/docs/components-status-status--docs) for a banner present at load, role \`alert\` for a banner that appears later.
+- 4.1.3 Status messages: role [\`status\`](?path=/docs/components-data-display-status--docs) for a banner present at load, role \`alert\` for a banner that appears later.
 - ARIA pattern: Alert (WAI-ARIA Authoring Practices), used only for the \`live\` setting.
 
 ## Events
@@ -241,7 +241,7 @@ problem continues, contact the records team.`},parameters:{confection:{tag:`cf-e
 - The message needs a title, several sentences, or a list: use [\`callout\`](?path=/docs/components-callouts-callout--docs).
 - The message applies to the whole page or site: use [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs).
 - The message reports an action that just finished and then goes away: use [\`toast\`](?path=/docs/components-feedback-toast--docs).
-- The message shows the live state of a service: use [\`status\`](?path=/docs/components-status-status--docs).
+- The message shows the live state of a service: use [\`status\`](?path=/docs/components-data-display-status--docs).
 
 ## Content rules
 
@@ -256,7 +256,7 @@ problem continues, contact the records team.`},parameters:{confection:{tag:`cf-e
 - 1.4.1 Use of color: the icon shape and the hidden prefix give the variant. The color adds to them.
 - 1.4.3 Contrast (minimum): the text meets 4.5:1 on each surface in both modes.
 - 1.4.11 Non-text contrast: the icon and the border meet 3:1.
-- 4.1.3 Status messages: \`role="alert"\` for an error message that appears after load, \`role="status"\` for the others. A message that is on the page at load has no role. The page sets the role with the \`live\` attribute (\`alert\` or [\`status\`](?path=/docs/components-status-status--docs)), because the tag puts the role on its own surface.
+- 4.1.3 Status messages: \`role="alert"\` for an error message that appears after load, \`role="status"\` for the others. A message that is on the page at load has no role. The page sets the role with the \`live\` attribute (\`alert\` or [\`status\`](?path=/docs/components-data-display-status--docs)), because the tag puts the role on its own surface.
 - 2.5.8 Target size (minimum): the action is at least 24 px tall.
 - 1.3.1 Info and relationships: the icon is decoration (\`aria-hidden="true"\`).
 
@@ -278,7 +278,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
 - [\`form-field\`](?path=/docs/components-inputs-form-field--docs): draws the error of its field as a plain inline message.
 - [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs): a message for a whole page.
 - [\`toast\`](?path=/docs/components-feedback-toast--docs): a message that goes away.
-- [\`status\`](?path=/docs/components-status-status--docs): a live status.`,components:{"cf-inline-message":{attributes:{action:`action`,actionHref:`action-href`,live:`live`,plain:`plain`,variant:`variant`},defaults:{action:``,actionHref:`#`,live:``,plain:!1,variant:`info`}}},events:[`cf-blur`,`cf-click`,`cf-focus`,`cf-key-down`,`cf-key-up`]}}},g={name:`Information`,args:{action:``,actionHref:`#`,live:``,plain:!1,variant:`info`,innerHTML:`Costs update once a day at 02:00 UTC.`},parameters:{confection:{tag:`cf-inline-message`}}},_={name:`Success with an action, a warning, and the plain error of a field`,args:{innerHTML:`<div class="cf-stack">
+- [\`status\`](?path=/docs/components-data-display-status--docs): a live status.`,components:{"cf-inline-message":{attributes:{action:`action`,actionHref:`action-href`,live:`live`,plain:`plain`,variant:`variant`},defaults:{action:``,actionHref:`#`,live:``,plain:!1,variant:`info`}}},events:[`cf-blur`,`cf-click`,`cf-focus`,`cf-key-down`,`cf-key-up`]}}},g={name:`Information`,args:{action:``,actionHref:`#`,live:``,plain:!1,variant:`info`,innerHTML:`Costs update once a day at 02:00 UTC.`},parameters:{confection:{tag:`cf-inline-message`}}},_={name:`Success with an action, a warning, and the plain error of a field`,args:{innerHTML:`<div class="cf-stack">
   <cf-inline-message
     variant="success"
     action="View the report"
@@ -361,7 +361,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
 - 1.3.1 Info and relationships: a change that sighted users see is also available as text to assistive technology.
 - 2.2.1 Timing adjustable: a message is not the only way to learn of a time limit.
 - Both regions exist before any text is set, so announcements are not lost.
-- ARIA pattern: ARIA live regions (WAI-ARIA 1.2 [\`status\`](?path=/docs/components-status-status--docs) and \`alert\` roles).
+- ARIA pattern: ARIA live regions (WAI-ARIA 1.2 [\`status\`](?path=/docs/components-data-display-status--docs) and \`alert\` roles).
 
 ## Events
 
@@ -508,7 +508,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
 ## Accessibility
 
 - 1.4.11 Non-text contrast: the fill meets 3:1 against the track in both modes.
-- 1.4.1 Use of color: for a task, success and error add a check or cross icon with an accessible name ("Complete", "Failed"), and the value text states the result. For a measure, a warning and an error have a shape and words in [\`status\`](?path=/docs/components-status-status--docs).
+- 1.4.1 Use of color: for a task, success and error add a check or cross icon with an accessible name ("Complete", "Failed"), and the value text states the result. For a measure, a warning and an error have a shape and words in [\`status\`](?path=/docs/components-data-display-status--docs).
 - 1.4.3 Contrast (minimum): the label and value text meet 4.5:1.
 - 2.2.2 Pause, stop, hide: the indeterminate motion is part of an activity in progress. Under reduced motion it stops.
 - 4.1.2 Name, role, value: role \`progressbar\`, an accessible name from the label, and the current value or no value. With \`measure\` the role is \`meter\`, because the amount does not advance toward an end.
@@ -519,7 +519,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
 
 - [\`spinner\`](?path=/docs/components-feedback-spinner--docs): progress with no label, in a small space.
 - [\`stepper\`](?path=/docs/components-navigation-stepper--docs): progress through the steps of a form.
-- [\`status\`](?path=/docs/components-status-status--docs): the state of one item in a list.
+- [\`status\`](?path=/docs/components-data-display-status--docs): the state of one item in a list.
 - [\`toast\`](?path=/docs/components-feedback-toast--docs): announces that a task finished.
 - [\`progress-chart\`](?path=/docs/components-data-visualization-progress-chart--docs): several measures in rows, each with a target.
 - [\`ranked-bar-list\`](?path=/docs/components-data-display-ranked-bar-list--docs): bars that compare items.`,components:{"cf-progress-bar":{attributes:{label:`label`,max:`max`,measure:`measure`,min:`min`,size:`size`,status:`status`,value:`value`,valueText:`value-text`,variant:`variant`},defaults:{label:``,max:100,measure:!1,min:0,size:`md`,status:``,valueText:``,variant:`default`}}},events:[]}}},M={name:`A task that is complete, small`,args:{label:`Migration`,max:100,measure:!1,min:0,size:`sm`,status:``,valueText:`14 of 14 workloads`,variant:`success`,value:100,innerHTML:``},parameters:{confection:{tag:`cf-progress-bar`}}},N={name:`Unknown length, error look`,args:{label:`Waiting for the export`,max:100,measure:!1,min:0,size:`md`,status:``,valueText:``,variant:`error`,innerHTML:``},parameters:{confection:{tag:`cf-progress-bar`}}},P={name:`A measure of a limit, close to it`,args:{label:`Monthly budget`,max:100,measure:!0,min:0,size:`md`,status:`Close to the limit`,valueText:`$8,400 of $10,000`,variant:`warning`,value:84,innerHTML:``},parameters:{confection:{tag:`cf-progress-bar`}}},F=[`Sample1`,`Sample2`,`Sample3`],M.parameters={...M.parameters,docs:{...M.parameters?.docs,source:{originalSource:`{
@@ -644,7 +644,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
 - The job has a known length: use [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs) with the percentage.
 - An action started by a button is running: use the \`loading\` state of [\`button\`](?path=/docs/components-actions-button--docs). The button draws its own spinner (\`cf-button__spinner\`) and keeps its label. Do not place \`spinner\` inside a button.
 - The wait is longer than about 10 seconds: use [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs) or [\`skeleton\`](?path=/docs/components-feedback-skeleton--docs) with text that says what is happening.
-- Nothing is loading, and the item only needs a status: use [\`status\`](?path=/docs/components-status-status--docs).
+- Nothing is loading, and the item only needs a status: use [\`status\`](?path=/docs/components-data-display-status--docs).
 
 ## Content rules
 
@@ -662,14 +662,14 @@ The table of settings above lists every event it sends. The page [Events](?path=
 - 2.3.3 Animation from interactions: the turning motion is removed under reduced motion. The label becomes visible.
 - 1.3.1 Info and relationships: the ring is decoration and is hidden from assistive technology.
 - Forced colors: the arc uses \`Highlight\` and the rest uses \`GrayText\`.
-- ARIA pattern: the [\`status\`](?path=/docs/components-status-status--docs) role (WAI-ARIA Authoring Practices).
+- ARIA pattern: the [\`status\`](?path=/docs/components-data-display-status--docs) role (WAI-ARIA Authoring Practices).
 
 ## Related items
 
 - [\`skeleton\`](?path=/docs/components-feedback-skeleton--docs): placeholder shapes for a region or page.
 - [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs): a job of known length.
 - [\`button\`](?path=/docs/components-actions-button--docs): draws its own spinner in the loading state.
-- [\`status\`](?path=/docs/components-status-status--docs): a status with a shape, not a wait.
+- [\`status\`](?path=/docs/components-data-display-status--docs): a status with a shape, not a wait.
 - [\`skeleton\`](?path=/docs/components-feedback-skeleton--docs): the component that decides between the loading indicators.`,components:{"cf-spinner":{attributes:{label:`label`,showLabel:`show-label`,size:`size`},defaults:{showLabel:!1,size:`md`}}},events:[]}}},W={name:`Default`,args:{showLabel:!1,size:`md`,innerHTML:``},parameters:{confection:{tag:`cf-spinner`}}},G={name:`Large with a label`,args:{showLabel:!0,size:`lg`,label:`Loading projects`,innerHTML:``},parameters:{confection:{tag:`cf-spinner`}}},K={name:`Small inline`,args:{showLabel:!1,size:`sm`,label:`Saving`,innerHTML:``},parameters:{confection:{tag:`cf-spinner`}}},q=[`Sample1`,`Sample2`,`Sample3`],W.parameters={...W.parameters,docs:{...W.parameters?.docs,source:{originalSource:`{
   "name": "Default",
   "args": {
@@ -732,7 +732,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
 
 ## Accessibility
 
-- 4.1.3 Status messages: each toast is a live region. Role [\`status\`](?path=/docs/components-status-status--docs) with \`aria-live="polite"\` for info, success, and warning. Role \`alert\` for error. The region exists before the first toast arrives.
+- 4.1.3 Status messages: each toast is a live region. Role [\`status\`](?path=/docs/components-data-display-status--docs) with \`aria-live="polite"\` for info, success, and warning. Role \`alert\` for error. The region exists before the first toast arrives.
 - 2.2.1 Timing adjustable: the timer pauses on hover and focus, and an error toast does not close by itself.
 - 1.4.1 Use of color: each variant has its own icon shape and a hidden text label.
 - 1.4.3 Contrast (minimum): the message and the buttons meet 4.5:1 on the inverse surface in both modes.

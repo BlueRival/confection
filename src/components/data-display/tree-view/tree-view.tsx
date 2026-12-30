@@ -5,21 +5,51 @@ import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon/icon';
-import { buildRows, indexNodes, visibleNodes } from './tree-view.helpers';
+import { buildRows, columnsOf, indexNodes, visibleNodes } from './tree-view.helpers';
 import type { TreeEntry, TreeNode } from './tree-view.types';
 import { textOf } from '../../../shared/language/language';
 import { CfInteractive } from '../../../shared/interactive';
+import { SlotWatcher } from '../../../shared/slots';
+import { hitControl } from '../../../shared/control-press';
 
 let nextId = 0;
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { nodes: [] as TreeNode[], expanded: [] as string[] };
 
+const drawName = ({ icon, label, detail }: TreeNode): VNode[] => [
+  icon ? <Icon name={icon} class="cf-tree-view__icon" /> : null,
+  <span class="cf-tree-view__text">
+    <span part="label" class="cf-tree-view__label" title={label}>
+      {label}
+    </span>
+    {typeof detail === 'string' && detail ? (
+      <span part="detail" class="cf-tree-view__detail">
+        {detail}
+      </span>
+    ) : null}
+  </span>,
+];
+
+const drawColumns = (node: TreeNode): VNode | null =>
+  columnsOf(node).length > 0 ? (
+    <span class={{ 'cf-tree-view__columns': true, 'cf-tree-view__columns--icon': Boolean(node.icon) }}>
+      {columnsOf(node).map((text) => (
+        <span part="detail" class="cf-tree-view__detail">
+          {text}
+        </span>
+      ))}
+    </span>
+  ) : null;
+
 /**
- * A nested list that expands and collapses to browse a hierarchy, such as the folders and projects of the service
- * organization. It follows the Tree View pattern of the WAI-ARIA Authoring Practices, with single selection.
+ * A nested list that expands and collapses to browse a hierarchy of any depth, such as folders and files. It follows the Tree View pattern of the
+ * WAI-ARIA Authoring Practices, with single selection. A row can hold any content of the page.
  *
- * `nodes` is an array of `{ id, label, detail, icon, children }`. `detail` is optional text beside the label, such as "12 files" or "4.2 GB". `expanded` is the array of expanded node ids.
+ * `nodes` is an array of `{ id, label, detail, icon, children }`. `detail` is optional text beside the label, such as "12 files", or a list of texts that line up in columns, such as `["4.2 GB", "October 3"]`. `expanded` is the array of expanded node ids.
+ *
+ * @slot <id> - What shows in the row of the node with this id, in place of its icon, its label and the text beside it.
+ * @slot <id>-end - What stands at the end of the row of the node with this id, such as a button.
  *
  * @part tree - The root list.
  * @part item - One node row.
@@ -56,11 +86,16 @@ export class CfTreeView extends CfInteractive {
 
   @State() focusId = '';
 
+  private readonly slots = new SlotWatcher(() => this.host);
   private readonly uid = `cf-tree-view-${++nextId}`;
   private typed = '';
   private typedTimer = 0;
   // The id of the row that takes focus once the next drawing is done.
   private pendingFocus = '';
+
+  connectedCallback(): void {
+    this.slots.connect();
+  }
 
   componentWillRender(): void {
     applyDefaults<CfTreeView>(this, DEFAULTS);
@@ -77,6 +112,7 @@ export class CfTreeView extends CfInteractive {
 
   disconnectedCallback(): void {
     clearTimeout(this.typedTimer);
+    this.slots.disconnect();
   }
 
   private tabStop(): string {
@@ -169,6 +205,10 @@ export class CfTreeView extends CfInteractive {
   }
 
   private handleKeydown(event: KeyboardEvent, node: TreeNode): void {
+    // A key in a control that the row holds belongs to that control.
+    if (event.target !== event.currentTarget) {
+      return;
+    }
     const visible = visibleNodes(this.nodes, this.expanded);
     const { key } = event;
     if (
@@ -224,6 +264,7 @@ export class CfTreeView extends CfInteractive {
           id={id}
           data-id={node.id}
           class="cf-tree-view__row"
+          style={{ '--_indent': String(level - 1) }}
           aria-level={String(level)}
           aria-setsize={String(size)}
           aria-posinset={String(i + 1)}
@@ -231,27 +272,32 @@ export class CfTreeView extends CfInteractive {
           aria-selected={node.id === this.selected ? 'true' : 'false'}
           aria-owns={open ? `${id}-group` : undefined}
           tabindex={node.id === tabStop ? '0' : '-1'}
-          onClick={() => {
-            this.focusId = node.id;
-            this.select(node);
+          onClick={(e: MouseEvent) => {
+            if (!hitControl(e)) {
+              this.select(node);
+            }
           }}
-          onFocus={() => {
+          onFocusin={() => {
             this.focusId = node.id;
           }}
           onKeyDown={(e: KeyboardEvent) => this.handleKeydown(e, node)}
         >
-          {this.renderToggle(node, open)}
-          {node.icon ? <Icon name={node.icon} class="cf-tree-view__icon" /> : null}
-          <span class="cf-tree-view__text">
-            <span part="label" class="cf-tree-view__label" title={node.label}>
-              {node.label}
-            </span>
-            {node.detail ? (
-              <span part="detail" class="cf-tree-view__detail">
-                {node.detail}
-              </span>
-            ) : null}
+          <span class="cf-tree-view__main">
+            {this.renderToggle(node, open)}
+            {this.slots.has(node.id) ? (
+              <div class="cf-tree-view__content">
+                <slot name={node.id}></slot>
+              </div>
+            ) : (
+              drawName(node)
+            )}
           </span>
+          {drawColumns(node)}
+          {this.slots.has(`${node.id}-end`) ? (
+            <div class="cf-tree-view__end">
+              <slot name={`${node.id}-end`}></slot>
+            </div>
+          ) : null}
         </div>
         {open ? (
           <ul part="group" id={`${id}-group`} class="cf-tree-view__group" role="group">
@@ -265,8 +311,15 @@ export class CfTreeView extends CfInteractive {
   render() {
     const tabStop = this.tabStop();
     const rows = buildRows<VNode>(this.nodes, this.expanded, (entry) => this.renderRow(entry, tabStop));
+    const columns = Math.max(1, ...visibleNodes(this.nodes, this.expanded).map((node) => columnsOf(node).length));
     return (
-      <ul part="tree" class="cf-tree-view" role="tree" aria-label={this.label ?? textOf(this.host, 'hierarchy')}>
+      <ul
+        part="tree"
+        class="cf-tree-view"
+        style={{ '--_columns': String(columns) }}
+        role="tree"
+        aria-label={this.label ?? textOf(this.host, 'hierarchy')}
+      >
         {rows}
       </ul>
     );

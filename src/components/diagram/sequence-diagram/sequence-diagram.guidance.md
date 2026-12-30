@@ -14,9 +14,13 @@
 1. Write the participants from the one that starts to the one that is asked last. Most messages then go from left to right.
 2. Write the messages in the order in which they happen.
 3. A message says what is asked or sent, in 1 to 4 words: "Charge the card". A reply says what comes back: "Paid".
-4. Make each reply a dashed connector from the participant that was asked to the one that asked. The bar that shows a busy participant ends there.
+4. Make each reply a link with the line `dashed`, from the participant that was asked to the one that asked. The bar that shows a busy participant ends there.
 5. Show 2 to 6 participants and at most about 15 messages. Split a longer sequence.
 6. Number the messages with `step` when a text beside the diagram speaks of them.
+
+### The data
+
+`data` has the format of `diagram-canvas`: `nodes` are the participants and `links` are the messages. A sequence diagram has no groups.
 
 ## Accessibility
 
@@ -31,4 +35,4 @@
 
 - `diagram-node`: a participant.
 - `connector`: a message.
-- `diagram-canvas`: how the same systems are joined.
+- `diagram-canvas`: how the same systems are joined, from data of the same format.

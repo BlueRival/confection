@@ -1,5 +1,5 @@
 // Implements components/card-collection/spec.md, spec version 0.1.0. Renders the css-elements card collection, card,
-// select, and status pill inside its shadow root.
+// select, and the tag with the state inside its shadow root.
 import { Component, Element, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
@@ -62,7 +62,6 @@ function compareCards(a: { card: CollectionCard; index: number }, b: { card: Col
     '../../../shared/visually-hidden-text.css',
     '../../cards/card/card.css',
     '../../inputs/select/select.css',
-    '../../../shared/status-pill.css',
     'card-collection.css',
     'card-collection.host.css',
   ],
@@ -126,10 +125,9 @@ export class CfCardCollection extends CfInteractive {
     if (!(card.status || card.meta)) {
       return null;
     }
-    const tone = card.status?.tone;
     return (
       <div class="cf-card__footer">
-        {card.status ? <span class={{ 'cf-status-pill': true, [`cf-status-pill--${tone}`]: Boolean(tone) }}>{card.status.label}</span> : null}
+        {card.status ? <cf-tag tone={card.status.tone ?? 'neutral'} mark="tone" label={card.status.label}></cf-tag> : null}
         {card.meta ? <span>{card.meta}</span> : null}
       </div>
     );

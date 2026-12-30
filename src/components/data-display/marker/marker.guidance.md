@@ -7,7 +7,7 @@
 ## When not to use
 
 - A series in a chart legend: use `legend`.
-- A count or a status on an item: use `badge` or `status`.
+- A count or a state on an item: use `tag`.
 - A person's picture or initials: use `avatar`.
 - A short label that names a category: use `tag`.
 
@@ -29,4 +29,4 @@
 
 - `cell-grid`: the grid of cells that a marker is placed in.
 - `legend`: a chart legend, with swatches for chart series.
-- `badge`: a count or a status on an item.
+- `tag`: a count, a state or a category on an item.

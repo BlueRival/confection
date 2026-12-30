@@ -2,7 +2,6 @@
 @layer cf.elements {
   .cf-tree-view {
     display: block;
-    container-type: inline-size;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -21,12 +20,11 @@
   }
 
   .cf-tree-view__row {
-    --_indent: 0;
     --_line: calc(var(--cf-type-body-md-font-size) * var(--cf-type-body-md-line-height));
 
-    display: flex;
-    align-items: flex-start;
-    gap: var(--cf-space-100);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
     min-block-size: var(--cf-size-control-md);
     padding-block: max(var(--cf-space-050), calc((var(--cf-size-control-md) - var(--_line)) / 2));
     padding-inline: calc(var(--cf-space-150) + var(--_indent) * var(--cf-space-300)) var(--cf-space-150);
@@ -36,26 +34,24 @@
     transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .cf-tree-view__row[aria-level="2"] {
-    --_indent: 1;
+  .cf-tree-view__main {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--cf-space-100);
+    min-inline-size: 0;
   }
-  .cf-tree-view__row[aria-level="3"] {
-    --_indent: 2;
+
+  /* What the page puts in a row is centered beside the toggle. */
+  .cf-tree-view__content {
+    flex: 1;
+    align-self: center;
+    min-inline-size: 0;
   }
-  .cf-tree-view__row[aria-level="4"] {
-    --_indent: 3;
-  }
-  .cf-tree-view__row[aria-level="5"] {
-    --_indent: 4;
-  }
-  .cf-tree-view__row[aria-level="6"] {
-    --_indent: 5;
-  }
-  .cf-tree-view__row[aria-level="7"] {
-    --_indent: 6;
-  }
-  .cf-tree-view__row[aria-level="8"] {
-    --_indent: 7;
+
+  .cf-tree-view__end {
+    grid-area: 1 / -2 / span 2;
+    margin-block: calc(var(--cf-space-050) * -1);
+    padding-inline-start: var(--cf-space-150);
   }
 
   .cf-tree-view__row:hover {
@@ -116,6 +112,18 @@
     min-inline-size: 0;
   }
 
+  /* In a narrow tree the texts of the columns are one line below the name. */
+  .cf-tree-view__columns {
+    display: flex;
+    flex-wrap: wrap;
+    grid-area: 2 / 1;
+    column-gap: var(--cf-space-150);
+    padding-inline-start: calc(1.25em + var(--cf-space-100));
+  }
+  .cf-tree-view__columns--icon {
+    padding-inline-start: calc(2.5em + 2 * var(--cf-space-100));
+  }
+
   .cf-tree-view__detail {
     color: var(--cf-color-text-secondary);
     font-family: var(--cf-type-body-sm-font-family);
@@ -130,6 +138,33 @@
       flex-wrap: wrap;
       align-items: baseline;
       column-gap: var(--cf-space-150);
+    }
+
+    /* Every row takes over the columns of the tree, so the texts of a column line up at every level. */
+    .cf-tree-view {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) repeat(var(--_columns), auto) auto;
+    }
+    .cf-tree-view__node,
+    .cf-tree-view__group,
+    .cf-tree-view__row {
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-column: 1 / -1;
+    }
+
+    .cf-tree-view__columns {
+      display: contents;
+    }
+    .cf-tree-view__columns > * {
+      padding-inline-start: var(--cf-space-300);
+      font-variant-numeric: tabular-nums;
+      text-align: end;
+      white-space: nowrap;
+    }
+
+    .cf-tree-view__end {
+      grid-area: 1 / -2;
     }
   }
 

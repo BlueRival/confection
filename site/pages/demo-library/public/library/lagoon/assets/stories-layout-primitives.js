@@ -1,4 +1,4 @@
-import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_chunk_Q7BCIS4I as a,showSample as d}from"./library.js";var ee=e({Sample1:()=>n,Sample2:()=>r,Sample3:()=>i,__namedExportsOrder:()=>ie,default:()=>re}),re,n,r,i,ie;function ae(){return(ae=t((()=>{a(),re={render:d,id:`components-layout-primitives-aspect-ratio`,title:`Components/Layout primitives/Aspect ratio: cf-aspect-ratio`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},fit:{control:`select`,options:[`cover`,`contain`],name:`fit`,description:`What a picture or a video of another shape does: cover fills the box and cuts the edges, contain shows all of it and leaves room beside it.`,table:{category:`Settings`,type:{summary:`'cover' | 'contain'`},defaultValue:{summary:`"cover"`}}},ratio:{control:`text`,name:`ratio`,description:`The shape of the box, as width x height: 16x9, 21x9, 4x3, 3x2, 1x1, 2x3, 3x4, 9x16, or any other two numbers, such as 5x2.`,table:{category:`Settings`,type:{summary:`Ratio`,detail:"`${number}x${number}`"},defaultValue:{summary:`"16x9"`}}},"cf-aspect-ratio slot ":{name:`default`,description:`The content: one element. It fills the box.`,control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:`A box that keeps its shape at every width, whatever is in it: a map, a frame from another site, a video, or a picture. The page does not move when the content arrives, because the box has its height from the start. The content fills the box, also when it has a width and a height of its own.
+import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_chunk_Q7BCIS4I as a,showSample as u}from"./library.js";var ee=e({Sample1:()=>n,Sample2:()=>r,Sample3:()=>i,__namedExportsOrder:()=>ie,default:()=>re}),re,n,r,i,ie;function ae(){return(ae=t((()=>{a(),re={render:u,id:`components-layout-primitives-aspect-ratio`,title:`Components/Layout primitives/Aspect ratio: cf-aspect-ratio`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},fit:{control:`select`,options:[`cover`,`contain`],name:`fit`,description:`What a picture or a video of another shape does: cover fills the box and cuts the edges, contain shows all of it and leaves room beside it.`,table:{category:`Settings`,type:{summary:`'cover' | 'contain'`},defaultValue:{summary:`"cover"`}}},ratio:{control:`text`,name:`ratio`,description:`The shape of the box, as width x height: 16x9, 21x9, 4x3, 3x2, 1x1, 2x3, 3x4, 9x16, or any other two numbers, such as 5x2.`,table:{category:`Settings`,type:{summary:`Ratio`,detail:"`${number}x${number}`"},defaultValue:{summary:`"16x9"`}}},"cf-aspect-ratio slot ":{name:`default`,description:`The content: one element. It fills the box.`,control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:`A box that keeps its shape at every width, whatever is in it: a map, a frame from another site, a video, or a picture. The page does not move when the content arrives, because the box has its height from the start. The content fills the box, also when it has a width and a height of its own.
 
 \`<cf-aspect-ratio>\``}},confection:{title:`Aspect ratio`,guidance:`## When to use
 
@@ -107,35 +107,9 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-aspect-ratio"
     }
   }
-}`,...i.parameters?.docs?.source}}}})))()}var te=e({Sample1:()=>o,Sample2:()=>s,Sample3:()=>c,__namedExportsOrder:()=>l,default:()=>oe}),oe,o,s,c,l;function u(){return(u=t((()=>{a(),oe={render:d,id:`components-layout-primitives-band`,title:`Components/Layout primitives/Band`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A band is a strip across the whole width around it, with a background: the bar of a header, a footer, a hero, a strip between two parts of a page. In the brand kind, the text, the links, the focus ring and the secondary buttons inside it take the colors for a brand surface. A band has no margin at its sides: a container inside it gives the content the margin of the page.
+}`,...i.parameters?.docs?.source}}}})))()}var te=e({Sample1:()=>o,Sample2:()=>s,Sample3:()=>c,__namedExportsOrder:()=>l,default:()=>oe}),oe,o,s,c,l;function se(){return(se=t((()=>{a(),oe={render:u,id:`components-layout-primitives-band`,title:`Components/Layout primitives/Band`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A band is a strip across the whole width around it, with a background: the bar of a header, a footer, a hero, a strip between two parts of a page. In the brand kind, the text, the links, the focus ring and the secondary buttons inside it take the colors for a brand surface. A band has no margin at its sides: a container inside it gives the content the margin of the page. A sticky band stays at the top of the window while the page moves.
 
-\`.cf-band\``}},confection:{title:`Band`,guidance:`## When to use
-
-- The bar of a header or a footer, a hero, or a strip between two parts of a page: a background across the whole width.
-- A bar in the brand color: the brand kind. Text, links, the focus ring and secondary buttons inside it take the colors for a brand surface.
-- Put a [\`container\`](?path=/docs/components-layout-primitives-container--docs) inside the band, so its content lines up with the content of the page.
-
-## When not to use
-
-- A box inside the content, with a border and corners: use [\`card\`](?path=/docs/components-cards-card--docs).
-- A message to the person: use [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs).
-- Only the thin line in the brand colors: use [\`divider\`](?path=/docs/components-content-divider--docs) with the brand kind.
-
-## Content rules
-
-- A band holds the room above and below its content: tight for a bar, loose for a hero.
-- In a brand band use the secondary or the tertiary button, and the \`on-brand\` kind of [\`primary-navigation\`](?path=/docs/components-navigation-primary-navigation--docs).
-- Text in a brand band takes the color of the band, whichever text style it has.
-
-## Accessibility
-
-- 1.4.3 Contrast: the brand kind takes its text color from the token for text on the brand color.
-- The band has no role. Use it on the element with the meaning: [\`header\`](?path=/docs/examples-navigation-header--docs), [\`footer\`](?path=/docs/examples-navigation-footer--docs), [\`section\`](?path=/docs/components-content-section--docs).
-- ARIA pattern: none.
-
-## Related items
-
-- [\`container\`](?path=/docs/components-layout-primitives-container--docs), [\`divider\`](?path=/docs/components-content-divider--docs), [\`cluster\`](?path=/docs/components-layout-primitives-cluster--docs), [\`app-shell\`](?path=/docs/components-screen-app-shell--docs).`,components:{},events:[]}}},o={name:`Brand band as the bar of a header`,args:{innerHTML:`<header class="cf-band cf-band--brand cf-band--tight">
+\`.cf-band\``}},confection:{title:`Band`,guidance:"## When to use\n\n- The bar of a header or a footer, a hero, or a strip between two parts of a page: a background across the whole width.\n- A bar in the brand color: the brand kind. Text, links, the focus ring and secondary buttons inside it take the colors for a brand surface.\n- Put a [`container`](?path=/docs/components-layout-primitives-container--docs) inside the band, so its content lines up with the content of the page.\n\n## When not to use\n\n- A box inside the content, with a border and corners: use [`card`](?path=/docs/components-cards-card--docs).\n- A message to the person: use [`alert-banner`](?path=/docs/components-feedback-alert-banner--docs).\n- Only the thin line in the brand colors: use [`divider`](?path=/docs/components-content-divider--docs) with the brand kind.\n\n## Content rules\n\n- A band holds the room above and below its content: tight for a bar, loose for a hero.\n- `cf-band--sticky` keeps the bar of a header at the top of the window while the page moves. On a screen narrower than 480 pixels it moves with the page. Put the band directly in the page: it stays only within the element that holds it.\n- `cf-band--canvas` has the background of the page. Use it for the main content between a header and a footer.\n- In a brand band use the secondary or the tertiary button, and the `on-brand` kind of [`primary-navigation`](?path=/docs/components-navigation-primary-navigation--docs).\n- Text in a brand band takes the color of the band, whichever text style it has.\n\n## Accessibility\n\n- 1.4.3 Contrast: the brand kind takes its text color from the token for text on the brand color.\n- 2.4.11 Focus not obscured: a page with a sticky band stops below it when a link goes to a place in the page.\n- The band has no role. Use it on the element with the meaning: [`header`](?path=/docs/examples-navigation-header--docs), [`footer`](?path=/docs/examples-navigation-footer--docs), [`section`](?path=/docs/components-content-section--docs).\n- ARIA pattern: none.\n\n## Related items\n\n- [`container`](?path=/docs/components-layout-primitives-container--docs), [`divider`](?path=/docs/components-content-divider--docs), [`cluster`](?path=/docs/components-layout-primitives-cluster--docs).\n- [`side-navigation`](?path=/docs/components-navigation-side-navigation--docs), [`in-page-navigation`](?path=/docs/components-navigation-in-page-navigation--docs): menus that stay in view below a sticky band.",components:{},events:[]}}},o={name:`Brand band as the bar of a header`,args:{innerHTML:`<header class="cf-band cf-band--brand cf-band--tight cf-band--sticky">
   <div class="cf-container cf-cluster cf-cluster--between">
     <strong class="cf-heading cf-heading--title-md">Parcel desk</strong>
     <div class="cf-cluster">
@@ -150,7 +124,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       <a class="cf-link" href="#privacy">Privacy</a><a class="cf-link" href="#terms">Terms</a>
     </div>
   </div>
-</footer>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},c={name:`Loose band as a hero, and a light bar with a brand line below`,args:{innerHTML:`<div>
+</footer>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},c={name:`Loose band as a hero, a light bar with a brand line below, and the background of the page`,args:{innerHTML:`<div>
   <div class="cf-band cf-band--tight cf-band--line-below">
     <div class="cf-container">
       <strong class="cf-heading cf-heading--title-md">Parcel desk</strong>
@@ -166,10 +140,17 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       </p>
     </div>
   </section>
+  <div class="cf-band cf-band--canvas">
+    <div class="cf-container">
+      <p class="cf-body-text">
+        The main content stands on the background of the page.
+      </p>
+    </div>
+  </div>
 </div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},l=[`Sample1`,`Sample2`,`Sample3`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
   "name": "Brand band as the bar of a header",
   "args": {
-    "innerHTML": "<header class=\\"cf-band cf-band--brand cf-band--tight\\">\\n  <div class=\\"cf-container cf-cluster cf-cluster--between\\">\\n    <strong class=\\"cf-heading cf-heading--title-md\\">Parcel desk</strong>\\n    <div class=\\"cf-cluster\\">\\n      <a class=\\"cf-link\\" href=\\"#help\\">Help</a>\\n      <cf-button variant=\\"secondary\\" size=\\"sm\\">Sign out</cf-button>\\n    </div>\\n  </div>\\n</header>"
+    "innerHTML": "<header class=\\"cf-band cf-band--brand cf-band--tight cf-band--sticky\\">\\n  <div class=\\"cf-container cf-cluster cf-cluster--between\\">\\n    <strong class=\\"cf-heading cf-heading--title-md\\">Parcel desk</strong>\\n    <div class=\\"cf-cluster\\">\\n      <a class=\\"cf-link\\" href=\\"#help\\">Help</a>\\n      <cf-button variant=\\"secondary\\" size=\\"sm\\">Sign out</cf-button>\\n    </div>\\n  </div>\\n</header>"
   },
   "parameters": {
     "controls": {
@@ -193,9 +174,9 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
     }
   }
 }`,...s.parameters?.docs?.source}}},c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{
-  "name": "Loose band as a hero, and a light bar with a brand line below",
+  "name": "Loose band as a hero, a light bar with a brand line below, and the background of the page",
   "args": {
-    "innerHTML": "<div>\\n  <div class=\\"cf-band cf-band--tight cf-band--line-below\\">\\n    <div class=\\"cf-container\\">\\n      <strong class=\\"cf-heading cf-heading--title-md\\">Parcel desk</strong>\\n    </div>\\n  </div>\\n  <section class=\\"cf-band cf-band--brand cf-band--loose\\">\\n    <div class=\\"cf-container cf-stack\\">\\n      <h2 class=\\"cf-heading cf-heading--display-sm\\">\\n        Every parcel, one screen\\n      </h2>\\n      <p class=\\"cf-lead-paragraph\\">\\n        Follow each delivery from the depot to the door.\\n      </p>\\n    </div>\\n  </section>\\n</div>"
+    "innerHTML": "<div>\\n  <div class=\\"cf-band cf-band--tight cf-band--line-below\\">\\n    <div class=\\"cf-container\\">\\n      <strong class=\\"cf-heading cf-heading--title-md\\">Parcel desk</strong>\\n    </div>\\n  </div>\\n  <section class=\\"cf-band cf-band--brand cf-band--loose\\">\\n    <div class=\\"cf-container cf-stack\\">\\n      <h2 class=\\"cf-heading cf-heading--display-sm\\">\\n        Every parcel, one screen\\n      </h2>\\n      <p class=\\"cf-lead-paragraph\\">\\n        Follow each delivery from the depot to the door.\\n      </p>\\n    </div>\\n  </section>\\n  <div class=\\"cf-band cf-band--canvas\\">\\n    <div class=\\"cf-container\\">\\n      <p class=\\"cf-body-text\\">\\n        The main content stands on the background of the page.\\n      </p>\\n    </div>\\n  </div>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -205,7 +186,7 @@ import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...c.parameters?.docs?.source}}}})))()}var ne=e({Sample1:()=>f,Sample2:()=>p,Sample3:()=>m,__namedExportsOrder:()=>ce,default:()=>se}),se,f,p,m,ce;function h(){return(h=t((()=>{a(),se={render:d,id:`components-layout-primitives-carousel`,title:`Components/Layout primitives/Carousel: cf-carousel`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},heading:{control:`text`,name:`heading`,description:`The heading above the row. It also names the carousel for screen readers.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},headingLevel:{control:`number`,name:`headingLevel`,description:`The level of the heading, from 1 to 6, that fits the outline of the page.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`2`}}},itemWidth:{control:`select`,options:[`sm`,`md`,`lg`,`full`],name:`itemWidth`,description:`The width of an item: sm (200 px), md (280 px), lg (384 px), or full, which shows one item at a time.`,table:{category:`Settings`,type:{summary:`'sm' | 'md' | 'lg' | 'full'`},defaultValue:{summary:`"md"`}}},label:{control:`text`,name:`label`,description:`The name for screen readers when there is no heading.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-carousel slot ":{name:`default`,description:`The items, one element for each.`,control:!1,table:{category:`Slots`}},"cf-carousel event cf-blur":{name:`cf-blur`,description:`After it loses the focus.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-carousel event cf-change":{name:`cf-change`,description:"When other items show. `detail.first` and `detail.last` are positions counted from 1.",control:!1,table:{category:`Events`,type:{summary:`{ first: number; last: number; }`}}},"cf-carousel event cf-click":{name:`cf-click`,description:"When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.",control:!1,table:{category:`Events`,type:{summary:`HeldKeys`}}},"cf-carousel event cf-focus":{name:`cf-focus`,description:"After it gets the focus. The `cf-blur` of the component that had the focus comes first.",control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-carousel event cf-key-down":{name:`cf-key-down`,description:"When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-carousel event cf-key-up":{name:`cf-key-up`,description:"When a key comes up while it has the focus. `detail.key` is the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}}},parameters:{docs:{description:{component:`One row of items of equal width that scrolls sideways. The reader swipes or scrolls the row, or uses the two buttons, which go to the items before and after the ones that show. It never moves on its own. The buttons are left out when every item fits.
+}`,...c.parameters?.docs?.source}}}})))()}var ne=e({Sample1:()=>d,Sample2:()=>f,Sample3:()=>p,__namedExportsOrder:()=>le,default:()=>ce}),ce,d,f,p,le;function ue(){return(ue=t((()=>{a(),ce={render:u,id:`components-layout-primitives-carousel`,title:`Components/Layout primitives/Carousel: cf-carousel`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},heading:{control:`text`,name:`heading`,description:`The heading above the row. It also names the carousel for screen readers.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},headingLevel:{control:`number`,name:`headingLevel`,description:`The level of the heading, from 1 to 6, that fits the outline of the page.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`2`}}},itemWidth:{control:`select`,options:[`sm`,`md`,`lg`,`full`],name:`itemWidth`,description:`The width of an item: sm (200 px), md (280 px), lg (384 px), or full, which shows one item at a time.`,table:{category:`Settings`,type:{summary:`'sm' | 'md' | 'lg' | 'full'`},defaultValue:{summary:`"md"`}}},label:{control:`text`,name:`label`,description:`The name for screen readers when there is no heading.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-carousel slot ":{name:`default`,description:`The items, one element for each.`,control:!1,table:{category:`Slots`}},"cf-carousel event cf-blur":{name:`cf-blur`,description:`After it loses the focus.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-carousel event cf-change":{name:`cf-change`,description:"When other items show. `detail.first` and `detail.last` are positions counted from 1.",control:!1,table:{category:`Events`,type:{summary:`{ first: number; last: number; }`}}},"cf-carousel event cf-click":{name:`cf-click`,description:"When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.",control:!1,table:{category:`Events`,type:{summary:`HeldKeys`}}},"cf-carousel event cf-focus":{name:`cf-focus`,description:"After it gets the focus. The `cf-blur` of the component that had the focus comes first.",control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-carousel event cf-key-down":{name:`cf-key-down`,description:"When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-carousel event cf-key-up":{name:`cf-key-up`,description:"When a key comes up while it has the focus. `detail.key` is the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}}},parameters:{docs:{description:{component:`One row of items of equal width that scrolls sideways. The reader swipes or scrolls the row, or uses the two buttons, which go to the items before and after the ones that show. It never moves on its own. The buttons are left out when every item fits.
 
 \`<cf-carousel>\``}},confection:{title:`Carousel`,guidance:`## When to use
 
@@ -254,13 +235,13 @@ The table of settings above lists every event it sends. The page [Events](?path=
 - [\`grid\`](?path=/docs/components-layout-primitives-grid--docs): every item in view, in rows and columns.
 - [\`image-gallery\`](?path=/docs/components-media-image-gallery--docs): small pictures that open large.
 - [\`masonry\`](?path=/docs/components-layout-primitives-masonry--docs): items of different heights in columns.
-- [\`card\`](?path=/docs/components-cards-card--docs) with \`href\`: an item that leads to another page.`,components:{"cf-carousel":{attributes:{heading:`heading`,headingLevel:`heading-level`,itemWidth:`item-width`,label:`label`},defaults:{heading:``,headingLevel:2,itemWidth:`md`,label:``}}},events:[`cf-blur`,`cf-change`,`cf-click`,`cf-focus`,`cf-key-down`,`cf-key-up`]}}},f={name:`Guides`,args:{heading:`Related guides`,headingLevel:2,itemWidth:`md`,label:``,innerHTML:`<cf-card heading="Request a new project" href="#request">What to prepare, who approves, and how long it takes.</cf-card>
+- [\`card\`](?path=/docs/components-cards-card--docs) with \`href\`: an item that leads to another page.`,components:{"cf-carousel":{attributes:{heading:`heading`,headingLevel:`heading-level`,itemWidth:`item-width`,label:`label`},defaults:{heading:``,headingLevel:2,itemWidth:`md`,label:``}}},events:[`cf-blur`,`cf-change`,`cf-click`,`cf-focus`,`cf-key-down`,`cf-key-up`]}}},d={name:`Guides`,args:{heading:`Related guides`,headingLevel:2,itemWidth:`md`,label:``,innerHTML:`<cf-card heading="Request a new project" href="#request">What to prepare, who approves, and how long it takes.</cf-card>
 <cf-card heading="Give a person access" href="#access">Add a person to a project and choose what they can do.</cf-card>
 <cf-card heading="Read the cost report" href="#costs">What each line means, and when the figures are final.</cf-card>
 <cf-card heading="Restore a backup" href="#backup">Bring back a file, a folder, or a whole project.</cf-card>
 <cf-card heading="Set up alerts" href="#alerts">Get a message before a limit is reached.</cf-card>
 <cf-card heading="Close a project" href="#close">What is kept, what is deleted, and after how many days.</cf-card>
-<cf-card heading="Prepare for an audit" href="#audit">The records to have ready, and where each one is.</cf-card>`},parameters:{confection:{tag:`cf-carousel`}}},p={name:`One picture at a time, without a heading`,args:{heading:``,headingLevel:2,itemWidth:`full`,label:`Pictures of the trail`,innerHTML:`<cf-image ratio="21x9" caption="The trail head below the ridge.">
+<cf-card heading="Prepare for an audit" href="#audit">The records to have ready, and where each one is.</cf-card>`},parameters:{confection:{tag:`cf-carousel`}}},f={name:`One picture at a time, without a heading`,args:{heading:``,headingLevel:2,itemWidth:`full`,label:`Pictures of the trail`,innerHTML:`<cf-image ratio="21x9" caption="The trail head below the ridge.">
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 840 360"
@@ -305,7 +286,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
     />
     <path d="M0 290 Q320 240 840 300 V360 H0Z" fill="#4f7fa8" />
   </svg>
-</cf-image>`},parameters:{confection:{tag:`cf-carousel`}}},m={name:`Narrow items that all fit`,args:{heading:`Offices`,headingLevel:3,itemWidth:`sm`,label:``,innerHTML:`<article class="cf-card cf-card--subtle">
+</cf-image>`},parameters:{confection:{tag:`cf-carousel`}}},p={name:`Narrow items that all fit`,args:{heading:`Offices`,headingLevel:3,itemWidth:`sm`,label:``,innerHTML:`<article class="cf-card cf-card--subtle">
   <div class="cf-card__content">
     <h3 class="cf-card__title">Denver</h3>
     <p>Open from 8 to 5.</p>
@@ -322,7 +303,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
     <h3 class="cf-card__title">Durango</h3>
     <p>Open on Tuesdays.</p>
   </div>
-</article>`},parameters:{confection:{tag:`cf-carousel`}}},ce=[`Sample1`,`Sample2`,`Sample3`],f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+</article>`},parameters:{confection:{tag:`cf-carousel`}}},le=[`Sample1`,`Sample2`,`Sample3`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
   "name": "Guides",
   "args": {
     "heading": "Related guides",
@@ -336,7 +317,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
       "tag": "cf-carousel"
     }
   }
-}`,...f.parameters?.docs?.source}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+}`,...d.parameters?.docs?.source}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
   "name": "One picture at a time, without a heading",
   "args": {
     "heading": "",
@@ -350,7 +331,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
       "tag": "cf-carousel"
     }
   }
-}`,...p.parameters?.docs?.source}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
+}`,...f.parameters?.docs?.source}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
   "name": "Narrow items that all fit",
   "args": {
     "heading": "Offices",
@@ -364,9 +345,9 @@ The table of settings above lists every event it sends. The page [Events](?path=
       "tag": "cf-carousel"
     }
   }
-}`,...m.parameters?.docs?.source}}}})))()}var le=e({Sample1:()=>_,Sample2:()=>v,Sample3:()=>y,__namedExportsOrder:()=>ue,default:()=>g}),g,_,v,y,ue;function de(){return(de=t((()=>{a(),g={render:d,id:`components-layout-primitives-cell-grid`,title:`Components/Layout primitives/Cell grid: cf-cell-grid cf-cell-grid-cell`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},available:{control:`select`,options:[`none`,`cells`,`columns`],name:`available`,description:`Which parts can be chosen: none, cells, or columns.`,table:{category:`Settings`,type:{summary:`'none' | 'cells' | 'columns'`},defaultValue:{summary:`"none"`}}},brand:{control:`boolean`,name:`brand`,description:`Draws the grid on the brand surface.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},byColumn:{control:`boolean`,name:`byColumn`,description:`Draws columns in place of rows, and numbers the cells down the columns.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},cellName:{control:`text`,name:`cellName`,description:'The word before the number in the accessible name of a cell. Without it, the text `cell` of the language of the page: "Cell" in English.',table:{category:`Settings`,type:{summary:`string`}}},columnName:{control:`text`,name:`columnName`,description:'The word before the number in the accessible name of a column. Without it, the text `column` of the language of the page: "Column" in English.',table:{category:`Settings`,type:{summary:`string`}}},columns:{control:`number`,name:`columns`,description:`How many columns of cells the grid has.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`1`}}},label:{control:`text`,name:`label`,description:`The accessible name of the grid as an image. Used with the small form only.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},labels:{control:`boolean`,name:`labels`,description:`Shows the numbers of the columns under the grid.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},locked:{control:`boolean`,name:`locked`,description:`Fades the grid and turns its cells and columns off.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},mini:{control:`boolean`,name:`mini`,description:`Draws a small grid that sits in a line of text.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},round:{control:`boolean`,name:`round`,description:`Draws the cells as circles.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},rows:{control:`number`,name:`rows`,description:`How many rows of cells the grid has.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`1`}}},scrim:{control:`text`,name:`scrim`,description:`A message over the dimmed grid, shown while the grid cannot be used.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},spaced:{control:`boolean`,name:`spaced`,description:`Puts more space between the cells.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},"cf-cell-grid slot ":{name:`default`,description:"The cells that differ from an empty cell: `cf-cell-grid-cell` elements.",control:!1,table:{category:`Slots`}},"cf-cell-grid slot overlay":{name:`overlay`,description:"A layer over the cells for lines and marks, drawn on the same rows and columns as the cells. Place a child with the `grid-row` and `grid-column` styles.",control:!1,table:{category:`Slots`}},"cf-cell-grid event cf-blur":{name:`cf-blur`,description:`After it loses the focus.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-cell-grid event cf-click":{name:`cf-click`,description:"When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.",control:!1,table:{category:`Events`,type:{summary:`HeldKeys`}}},"cf-cell-grid event cf-focus":{name:`cf-focus`,description:"After it gets the focus. The `cf-blur` of the component that had the focus comes first.",control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-cell-grid event cf-key-down":{name:`cf-key-down`,description:"When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-cell-grid event cf-key-up":{name:`cf-key-up`,description:"When a key comes up while it has the focus. `detail.key` is the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-cell-grid-cell column":{control:!1,name:`column`,description:`The column of the cell, counted from 1.`,table:{category:`Settings of cf-cell-grid-cell`,type:{summary:`number`}}},"cf-cell-grid-cell current":{control:!1,name:`current`,description:`Marks the cell as the current one.`,table:{category:`Settings of cf-cell-grid-cell`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},"cf-cell-grid-cell emphasis":{control:!1,name:`emphasis`,description:`Marks the cell with a brand border and background.`,table:{category:`Settings of cf-cell-grid-cell`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},"cf-cell-grid-cell label":{control:!1,name:`label`,description:`An accessible name that makes the cell an image.`,table:{category:`Settings of cf-cell-grid-cell`,type:{summary:`string`}}},"cf-cell-grid-cell number":{control:!1,name:`number`,description:`The place of the cell, counted from 1 along the rows, in place of a row and a column.`,table:{category:`Settings of cf-cell-grid-cell`,type:{summary:`number`}}},"cf-cell-grid-cell participant":{control:!1,name:`participant`,description:`Which of 2 participants owns the cell: 1 or 2.`,table:{category:`Settings of cf-cell-grid-cell`,type:{summary:`number`}}},"cf-cell-grid-cell row":{control:!1,name:`row`,description:`The row of the cell, counted from 1.`,table:{category:`Settings of cf-cell-grid-cell`,type:{summary:`number`}}},"cf-cell-grid-cell slot ":{name:`default`,description:"What the cell holds: a letter, or a marker. A cell with a `label` is an image to assistive technology, so what it holds is hidden from it.",control:!1,table:{category:`Slots of cf-cell-grid-cell`}}},parameters:{docs:{description:{component:"A cell grid is a plot of square cells in rows or columns, such as a map of the slots of a resource. The `rows` and `columns` attributes set its size, and the element draws every cell. A cell that needs a name, a state, or content is a `cf-cell-grid-cell` between the tags, placed by `row` and `column` (each counted from 1, and 1 when left out) or by `number`. The `available` attribute makes the empty cells, or the columns, buttons. Never set a width on the grid: limit it with a layout primitive.\n\n`<cf-cell-grid>` `<cf-cell-grid-cell>`"}},confection:{title:`Cell grid`,guidance:"## When to use\n\n- Build a component of your own that shows places in rows and columns, such as a slot map, a floor plan, or a tile picker. The grid gives equal cells, their states and their colors. The application adds the content, the meaning of a cell, and its own motion.\n- Show a small position inside text or a table, with the `mini` variant.\n\n## When not to use\n\n- Tabular data with headers that a reader sorts or compares: use [`data-table`](?path=/docs/components-data-display-data-table--docs).\n- Cards or figures that vary in size: use [`grid`](?path=/docs/components-layout-primitives-grid--docs).\n- A calendar or a date choice: use [`date-picker`](?path=/docs/components-inputs-date-picker--docs).\n- A chart of values in cells: use [`matrix-grid`](?path=/docs/components-data-visualization-matrix-grid--docs).\n\n## Content rules\n\n1. A cell holds one short piece of content: a number, a letter, or a mark.\n2. Every `button` cell and every `button` column has an accessible name that states its place and action, such as \"Assign slot 7\". The `cell-name` attribute is the text before the number of an empty `button` cell, and the `column-name` attribute is the text before the number of a `button` column.\n3. Labels under columns are short numbers or letters.\n4. A message in the scrim overlay is one sentence that states why the grid cannot be used and when it will be.\n\n## Accessibility\n\n- 1.4.1 Use of color: color never carries the meaning alone. The current and emphasis states add a thick border, and the content of a cell states its fact in text. A cell that holds only a mark has a name that states the fact.\n- 1.4.11 Non-text contrast: the current and emphasis borders and the focus ring meet 3:1 on their backgrounds.\n- 1.4.3 Contrast (minimum): cell text meets 4.5:1 on the cell background in both modes.\n- 2.1.1 Keyboard: every `button` cell and column is reachable and works by keyboard.\n- 2.4.7 Focus visible: an enabled `button` cell shows the system focus ring.\n- 2.5.8 Target size (minimum): a `button` cell is at least [`size.target.min`](?path=/story/tokens-sizes--all) wide.\n- 4.1.2 Name, role, value: a `button` has a name, `aria-current` marks the current cell, and `aria-disabled` marks a locked grid.\n- ARIA pattern: none for the grid. The application adds `role=\"grid\"` and arrow-key movement only when it builds that behavior.\n\n## Events\n\nListen on the `<cf-cell-grid>` itself:\n\n```js\ndocument.querySelector('cf-cell-grid').addEventListener('cf-blur', (event) => console.log(event.detail));\n```\n\nA listener on it also hears the events of the components that you put inside it. `event.target` is the one that sent the event.\n\nThe table of settings above lists every event it sends. The page [Events](?path=/story/events--events) says what each event carries and where it goes.\n\n## Related items\n\n- [`grid`](?path=/docs/components-layout-primitives-grid--docs): equal columns of content that collapse on narrow widths.\n- [`marker`](?path=/docs/components-data-display-marker--docs): a disc, square, or letter that an application places in a cell.\n- [`matrix-grid`](?path=/docs/components-data-visualization-matrix-grid--docs): values shown in cells as a chart.",components:{"cf-cell-grid":{attributes:{available:`available`,brand:`brand`,byColumn:`by-column`,cellName:`cell-name`,columnName:`column-name`,columns:`columns`,label:`label`,labels:`labels`,locked:`locked`,mini:`mini`,round:`round`,rows:`rows`,scrim:`scrim`,spaced:`spaced`},defaults:{available:`none`,brand:!1,byColumn:!1,columns:1,label:``,labels:!1,locked:!1,mini:!1,round:!1,rows:1,scrim:``,spaced:!1}},"cf-cell-grid-cell":{attributes:{column:`column`,current:`current`,emphasis:`emphasis`,label:`label`,number:`number`,participant:`participant`,row:`row`},defaults:{current:!1,emphasis:!1}}},events:[`cf-blur`,`cf-click`,`cf-focus`,`cf-key-down`,`cf-key-up`]}}},_={name:`Five rows by six columns`,args:{available:`none`,brand:!1,byColumn:!1,columns:6,label:``,labels:!1,locked:!1,mini:!1,round:!1,rows:5,scrim:``,spaced:!1,cellName:`Assign slot`,innerHTML:`<cf-cell-grid-cell row="2" column="2" emphasis></cf-cell-grid-cell>
+}`,...p.parameters?.docs?.source}}}})))()}var de=e({Sample1:()=>m,Sample2:()=>h,Sample3:()=>g,__namedExportsOrder:()=>tt,default:()=>et}),et,m,h,g,tt;function nt(){return(nt=t((()=>{a(),et={render:u,id:`components-layout-primitives-cell-grid`,title:`Components/Layout primitives/Cell grid: cf-cell-grid cf-cell-grid-cell`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},available:{control:`select`,options:[`none`,`cells`,`columns`],name:`available`,description:`Which parts can be chosen: none, cells, or columns.`,table:{category:`Settings`,type:{summary:`'none' | 'cells' | 'columns'`},defaultValue:{summary:`"none"`}}},brand:{control:`boolean`,name:`brand`,description:`Draws the grid on the brand surface.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},byColumn:{control:`boolean`,name:`byColumn`,description:`Draws columns in place of rows, and numbers the cells down the columns.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},cellName:{control:`text`,name:`cellName`,description:'The word before the number in the accessible name of a cell. Without it, the text `cell` of the language of the page: "Cell" in English.',table:{category:`Settings`,type:{summary:`string`}}},columnName:{control:`text`,name:`columnName`,description:'The word before the number in the accessible name of a column. Without it, the text `column` of the language of the page: "Column" in English.',table:{category:`Settings`,type:{summary:`string`}}},columns:{control:`number`,name:`columns`,description:`How many columns of cells the grid has.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`1`}}},label:{control:`text`,name:`label`,description:`The accessible name of the grid as an image. Used with the small form only.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},labels:{control:`boolean`,name:`labels`,description:`Shows the numbers of the columns under the grid.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},locked:{control:`boolean`,name:`locked`,description:`Fades the grid and turns its cells and columns off.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},mini:{control:`boolean`,name:`mini`,description:`Draws a small grid that sits in a line of text.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},round:{control:`boolean`,name:`round`,description:`Draws the cells as circles.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},rows:{control:`number`,name:`rows`,description:`How many rows of cells the grid has.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`1`}}},scrim:{control:`text`,name:`scrim`,description:`A message over the dimmed grid, shown while the grid cannot be used.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},spaced:{control:`boolean`,name:`spaced`,description:`Puts more space between the cells.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},"cf-cell-grid slot ":{name:`default`,description:"The cells that differ from an empty cell: `cf-cell-grid-cell` elements.",control:!1,table:{category:`Slots`}},"cf-cell-grid slot overlay":{name:`overlay`,description:"A layer over the cells for lines and marks, drawn on the same rows and columns as the cells. Place a child with the `grid-row` and `grid-column` styles.",control:!1,table:{category:`Slots`}},"cf-cell-grid event cf-blur":{name:`cf-blur`,description:`After it loses the focus.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-cell-grid event cf-click":{name:`cf-click`,description:"When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.",control:!1,table:{category:`Events`,type:{summary:`HeldKeys`}}},"cf-cell-grid event cf-focus":{name:`cf-focus`,description:"After it gets the focus. The `cf-blur` of the component that had the focus comes first.",control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-cell-grid event cf-key-down":{name:`cf-key-down`,description:"When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-cell-grid event cf-key-up":{name:`cf-key-up`,description:"When a key comes up while it has the focus. `detail.key` is the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-cell-grid-cell column":{control:!1,name:`column`,description:`The column of the cell, counted from 1.`,table:{category:`Settings of cf-cell-grid-cell`,type:{summary:`number`}}},"cf-cell-grid-cell current":{control:!1,name:`current`,description:`Marks the cell as the current one.`,table:{category:`Settings of cf-cell-grid-cell`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},"cf-cell-grid-cell emphasis":{control:!1,name:`emphasis`,description:`Marks the cell with a brand border and background.`,table:{category:`Settings of cf-cell-grid-cell`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},"cf-cell-grid-cell label":{control:!1,name:`label`,description:`An accessible name that makes the cell an image.`,table:{category:`Settings of cf-cell-grid-cell`,type:{summary:`string`}}},"cf-cell-grid-cell number":{control:!1,name:`number`,description:`The place of the cell, counted from 1 along the rows, in place of a row and a column.`,table:{category:`Settings of cf-cell-grid-cell`,type:{summary:`number`}}},"cf-cell-grid-cell participant":{control:!1,name:`participant`,description:`Which of 2 participants owns the cell: 1 or 2.`,table:{category:`Settings of cf-cell-grid-cell`,type:{summary:`number`}}},"cf-cell-grid-cell row":{control:!1,name:`row`,description:`The row of the cell, counted from 1.`,table:{category:`Settings of cf-cell-grid-cell`,type:{summary:`number`}}},"cf-cell-grid-cell slot ":{name:`default`,description:"What the cell holds: a letter, or a marker. A cell with a `label` is an image to assistive technology, so what it holds is hidden from it.",control:!1,table:{category:`Slots of cf-cell-grid-cell`}}},parameters:{docs:{description:{component:"A cell grid is a plot of square cells in rows or columns, such as a map of the slots of a resource. The `rows` and `columns` attributes set its size, and the element draws every cell. A cell that needs a name, a state, or content is a `cf-cell-grid-cell` between the tags, placed by `row` and `column` (each counted from 1, and 1 when left out) or by `number`. The `available` attribute makes the empty cells, or the columns, buttons. Never set a width on the grid: limit it with a layout primitive.\n\n`<cf-cell-grid>` `<cf-cell-grid-cell>`"}},confection:{title:`Cell grid`,guidance:"## When to use\n\n- Build a component of your own that shows places in rows and columns, such as a slot map, a floor plan, or a tile picker. The grid gives equal cells, their states and their colors. The application adds the content, the meaning of a cell, and its own motion.\n- Show a small position inside text or a table, with the `mini` variant.\n\n## When not to use\n\n- Tabular data with headers that a reader sorts or compares: use [`data-table`](?path=/docs/components-data-display-data-table--docs).\n- Cards or figures that vary in size: use [`grid`](?path=/docs/components-layout-primitives-grid--docs).\n- A calendar or a date choice: use [`date-picker`](?path=/docs/components-inputs-date-picker--docs).\n- A chart of values in cells: use [`matrix-grid`](?path=/docs/components-data-visualization-matrix-grid--docs).\n\n## Content rules\n\n1. A cell holds one short piece of content: a number, a letter, or a mark.\n2. Every `button` cell and every `button` column has an accessible name that states its place and action, such as \"Assign slot 7\". The `cell-name` attribute is the text before the number of an empty `button` cell, and the `column-name` attribute is the text before the number of a `button` column.\n3. Labels under columns are short numbers or letters.\n4. A message in the scrim overlay is one sentence that states why the grid cannot be used and when it will be.\n\n## Accessibility\n\n- 1.4.1 Use of color: color never carries the meaning alone. The current and emphasis states add a thick border, and the content of a cell states its fact in text. A cell that holds only a mark has a name that states the fact.\n- 1.4.11 Non-text contrast: the current and emphasis borders and the focus ring meet 3:1 on their backgrounds.\n- 1.4.3 Contrast (minimum): cell text meets 4.5:1 on the cell background in both modes.\n- 2.1.1 Keyboard: every `button` cell and column is reachable and works by keyboard.\n- 2.4.7 Focus visible: an enabled `button` cell shows the system focus ring.\n- 2.5.8 Target size (minimum): a `button` cell is at least [`size.target.min`](?path=/story/tokens-sizes--all) wide.\n- 4.1.2 Name, role, value: a `button` has a name, `aria-current` marks the current cell, and `aria-disabled` marks a locked grid.\n- ARIA pattern: none for the grid. The application adds `role=\"grid\"` and arrow-key movement only when it builds that behavior.\n\n## Events\n\nListen on the `<cf-cell-grid>` itself:\n\n```js\ndocument.querySelector('cf-cell-grid').addEventListener('cf-blur', (event) => console.log(event.detail));\n```\n\nA listener on it also hears the events of the components that you put inside it. `event.target` is the one that sent the event.\n\nThe table of settings above lists every event it sends. The page [Events](?path=/story/events--events) says what each event carries and where it goes.\n\n## Related items\n\n- [`grid`](?path=/docs/components-layout-primitives-grid--docs): equal columns of content that collapse on narrow widths.\n- [`marker`](?path=/docs/components-data-display-marker--docs): a disc, square, or letter that an application places in a cell.\n- [`matrix-grid`](?path=/docs/components-data-visualization-matrix-grid--docs): values shown in cells as a chart.",components:{"cf-cell-grid":{attributes:{available:`available`,brand:`brand`,byColumn:`by-column`,cellName:`cell-name`,columnName:`column-name`,columns:`columns`,label:`label`,labels:`labels`,locked:`locked`,mini:`mini`,round:`round`,rows:`rows`,scrim:`scrim`,spaced:`spaced`},defaults:{available:`none`,brand:!1,byColumn:!1,columns:1,label:``,labels:!1,locked:!1,mini:!1,round:!1,rows:1,scrim:``,spaced:!1}},"cf-cell-grid-cell":{attributes:{column:`column`,current:`current`,emphasis:`emphasis`,label:`label`,number:`number`,participant:`participant`,row:`row`},defaults:{current:!1,emphasis:!1}}},events:[`cf-blur`,`cf-click`,`cf-focus`,`cf-key-down`,`cf-key-up`]}}},m={name:`Five rows by six columns`,args:{available:`none`,brand:!1,byColumn:!1,columns:6,label:``,labels:!1,locked:!1,mini:!1,round:!1,rows:5,scrim:``,spaced:!1,cellName:`Assign slot`,innerHTML:`<cf-cell-grid-cell row="2" column="2" emphasis></cf-cell-grid-cell>
 <cf-cell-grid-cell row="2" column="3" emphasis></cf-cell-grid-cell>
-<cf-cell-grid-cell row="3" column="3" current></cf-cell-grid-cell>`},parameters:{confection:{tag:`cf-cell-grid`}}},v={name:`Round brand cells by column, with labels`,args:{available:`columns`,brand:!0,byColumn:!0,columns:7,label:``,labels:!0,locked:!1,mini:!1,round:!0,rows:6,scrim:``,spaced:!1,cellName:`Assign slot`,innerHTML:``},parameters:{confection:{tag:`cf-cell-grid`}}},y={name:`Spaced, locked, with a notice over it`,args:{available:`cells`,brand:!1,byColumn:!1,columns:3,label:``,labels:!1,locked:!0,mini:!1,round:!1,rows:3,scrim:`Paused for maintenance until 6:00 p.m. UTC`,spaced:!0,innerHTML:``},parameters:{confection:{tag:`cf-cell-grid`}}},ue=[`Sample1`,`Sample2`,`Sample3`],_.parameters={..._.parameters,docs:{..._.parameters?.docs,source:{originalSource:`{
+<cf-cell-grid-cell row="3" column="3" current></cf-cell-grid-cell>`},parameters:{confection:{tag:`cf-cell-grid`}}},h={name:`Round brand cells by column, with labels`,args:{available:`columns`,brand:!0,byColumn:!0,columns:7,label:``,labels:!0,locked:!1,mini:!1,round:!0,rows:6,scrim:``,spaced:!1,cellName:`Assign slot`,innerHTML:``},parameters:{confection:{tag:`cf-cell-grid`}}},g={name:`Spaced, locked, with a notice over it`,args:{available:`cells`,brand:!1,byColumn:!1,columns:3,label:``,labels:!1,locked:!0,mini:!1,round:!1,rows:3,scrim:`Paused for maintenance until 6:00 p.m. UTC`,spaced:!0,innerHTML:``},parameters:{confection:{tag:`cf-cell-grid`}}},tt=[`Sample1`,`Sample2`,`Sample3`],m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
   "name": "Five rows by six columns",
   "args": {
     "available": "none",
@@ -389,7 +370,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
       "tag": "cf-cell-grid"
     }
   }
-}`,..._.parameters?.docs?.source}}},v.parameters={...v.parameters,docs:{...v.parameters?.docs,source:{originalSource:`{
+}`,...m.parameters?.docs?.source}}},h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{
   "name": "Round brand cells by column, with labels",
   "args": {
     "available": "columns",
@@ -412,7 +393,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
       "tag": "cf-cell-grid"
     }
   }
-}`,...v.parameters?.docs?.source}}},y.parameters={...y.parameters,docs:{...y.parameters?.docs,source:{originalSource:`{
+}`,...h.parameters?.docs?.source}}},g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
   "name": "Spaced, locked, with a notice over it",
   "args": {
     "available": "cells",
@@ -434,9 +415,9 @@ The table of settings above lists every event it sends. The page [Events](?path=
       "tag": "cf-cell-grid"
     }
   }
-}`,...y.parameters?.docs?.source}}}})))()}var et=e({Sample1:()=>b,Sample2:()=>x,Sample3:()=>S,__namedExportsOrder:()=>nt,default:()=>tt}),tt,b,x,S,nt;function rt(){return(rt=t((()=>{a(),tt={render:d,id:`components-layout-primitives-cluster`,title:`Components/Layout primitives/Cluster`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A cluster places its children in a row that wraps onto more lines when it runs out of width.\n\n`.cf-cluster` `.cf-stack`"}},confection:{title:`Cluster`,guidance:`## When to use
+}`,...g.parameters?.docs?.source}}}})))()}var rt=e({Sample1:()=>_,Sample2:()=>v,Sample3:()=>y,__namedExportsOrder:()=>at,default:()=>it}),it,_,v,y,at;function ot(){return(ot=t((()=>{a(),it={render:u,id:`components-layout-primitives-cluster`,title:`Components/Layout primitives/Cluster`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A cluster places its children in a row that wraps onto more lines when it runs out of width.\n\n`.cf-cluster` `.cf-stack`"}},confection:{title:`Cluster`,guidance:`## When to use
 
-- Lay out a group of badges, tags, or buttons.
+- Lay out a group of tags or buttons.
 - Place a title and an action at opposite ends of a row.
 - Place a row of filters, fields with their labels above, beside a button: the bottom cluster puts their lower edges on one line.
 - Place a title with a line of text under it beside an action: the title and the text are a [\`stack\`](?path=/docs/components-layout-primitives-stack--docs), which takes the width the action leaves.
@@ -458,7 +439,7 @@ None.
 
 ## Related items
 
-- [\`stack\`](?path=/docs/components-layout-primitives-stack--docs), [\`grid\`](?path=/docs/components-layout-primitives-grid--docs).`,components:{},events:[]}}},b={name:`Eight items that wrap`,args:{innerHTML:`<div class="cf-cluster">
+- [\`stack\`](?path=/docs/components-layout-primitives-stack--docs), [\`grid\`](?path=/docs/components-layout-primitives-grid--docs).`,components:{},events:[]}}},_={name:`Eight items that wrap`,args:{innerHTML:`<div class="cf-cluster">
   <cf-card variant="subtle">Virtual machines</cf-card>
   <cf-card variant="subtle">Data warehouse</cf-card>
   <cf-card variant="subtle">Object storage</cf-card>
@@ -467,13 +448,13 @@ None.
   <cf-card variant="subtle">Pipelines</cf-card>
   <cf-card variant="subtle">Secrets</cf-card>
   <cf-card variant="subtle">Name service</cf-card>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},x={name:`A title with its text, and an action at the other end`,args:{innerHTML:`<div class="cf-cluster cf-cluster--between">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},v={name:`A title with its text, and an action at the other end`,args:{innerHTML:`<div class="cf-cluster cf-cluster--between">
   <div class="cf-stack cf-stack--tight">
     <strong>Archive this project</strong><span class="cf-caption-text">The
     project becomes read only. You can restore it within 90 days.</span>
   </div>
   <cf-button variant="secondary">Archive project</cf-button>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},S={name:`Three items at the end, tight, and a row of filters with a button on their lower edge`,args:{innerHTML:`<div class="cf-stack">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},y={name:`Three items at the end, tight, and a row of filters with a button on their lower edge`,args:{innerHTML:`<div class="cf-stack">
   <div class="cf-cluster cf-cluster--tight cf-cluster--end">
     <cf-card variant="subtle">Virtual machines</cf-card>
     <cf-card variant="subtle">Data warehouse</cf-card>
@@ -483,7 +464,7 @@ None.
     <cf-text-input label="Project name" type="search"></cf-text-input>
     <cf-button variant="tertiary">Clear filters</cf-button>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},nt=[`Sample1`,`Sample2`,`Sample3`],b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},at=[`Sample1`,`Sample2`,`Sample3`],_.parameters={..._.parameters,docs:{..._.parameters?.docs,source:{originalSource:`{
   "name": "Eight items that wrap",
   "args": {
     "innerHTML": "<div class=\\"cf-cluster\\">\\n  <cf-card variant=\\"subtle\\">Virtual machines</cf-card>\\n  <cf-card variant=\\"subtle\\">Data warehouse</cf-card>\\n  <cf-card variant=\\"subtle\\">Object storage</cf-card>\\n  <cf-card variant=\\"subtle\\">Relational database</cf-card>\\n  <cf-card variant=\\"subtle\\">Message queue</cf-card>\\n  <cf-card variant=\\"subtle\\">Pipelines</cf-card>\\n  <cf-card variant=\\"subtle\\">Secrets</cf-card>\\n  <cf-card variant=\\"subtle\\">Name service</cf-card>\\n</div>"
@@ -496,7 +477,7 @@ None.
       ]
     }
   }
-}`,...b.parameters?.docs?.source}}},x.parameters={...x.parameters,docs:{...x.parameters?.docs,source:{originalSource:`{
+}`,..._.parameters?.docs?.source}}},v.parameters={...v.parameters,docs:{...v.parameters?.docs,source:{originalSource:`{
   "name": "A title with its text, and an action at the other end",
   "args": {
     "innerHTML": "<div class=\\"cf-cluster cf-cluster--between\\">\\n  <div class=\\"cf-stack cf-stack--tight\\">\\n    <strong>Archive this project</strong><span class=\\"cf-caption-text\\">The\\n    project becomes read only. You can restore it within 90 days.</span>\\n  </div>\\n  <cf-button variant=\\"secondary\\">Archive project</cf-button>\\n</div>"
@@ -509,7 +490,7 @@ None.
       ]
     }
   }
-}`,...x.parameters?.docs?.source}}},S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
+}`,...v.parameters?.docs?.source}}},y.parameters={...y.parameters,docs:{...y.parameters?.docs,source:{originalSource:`{
   "name": "Three items at the end, tight, and a row of filters with a button on their lower edge",
   "args": {
     "innerHTML": "<div class=\\"cf-stack\\">\\n  <div class=\\"cf-cluster cf-cluster--tight cf-cluster--end\\">\\n    <cf-card variant=\\"subtle\\">Virtual machines</cf-card>\\n    <cf-card variant=\\"subtle\\">Data warehouse</cf-card>\\n    <cf-card variant=\\"subtle\\">Object storage</cf-card>\\n  </div>\\n  <div class=\\"cf-cluster cf-cluster--bottom\\">\\n    <cf-text-input label=\\"Project name\\" type=\\"search\\"></cf-text-input>\\n    <cf-button variant=\\"tertiary\\">Clear filters</cf-button>\\n  </div>\\n</div>"
@@ -522,7 +503,7 @@ None.
       ]
     }
   }
-}`,...S.parameters?.docs?.source}}}})))()}var it=e({Sample1:()=>C,Sample2:()=>w,Sample3:()=>T,__namedExportsOrder:()=>ot,default:()=>at}),at,C,w,T,ot;function E(){return(E=t((()=>{a(),at={render:d,id:`components-layout-primitives-container`,title:`Components/Layout primitives/Container`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A container limits content to the maximum content width, centers it, and keeps the page margin at its sides. The margin steps at 480 and 800 pixels, as that of the header, the shell and the footer does, so their edges line up. An element cannot ask for its own size in a container query, so each step is a length that goes from far below the margin to far above it within one pixel of the width around the container.
+}`,...y.parameters?.docs?.source}}}})))()}var st=e({Sample1:()=>b,Sample2:()=>x,Sample3:()=>S,__namedExportsOrder:()=>lt,default:()=>ct}),ct,b,x,S,lt;function ut(){return(ut=t((()=>{a(),ct={render:u,id:`components-layout-primitives-container`,title:`Components/Layout primitives/Container`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A container limits content to the maximum content width, centers it, and keeps the page margin at its sides. The margin steps at 480 and 800 pixels, as that of the header, the shell and the footer does, so their edges line up. An element cannot ask for its own size in a container query, so each step is a length that goes from far below the margin to far above it within one pixel of the width around the container.
 
 \`.cf-container\``}},confection:{title:`Container`,guidance:`## When to use
 
@@ -546,15 +527,15 @@ None.
 
 ## Related items
 
-- [\`stack\`](?path=/docs/components-layout-primitives-stack--docs), [\`grid\`](?path=/docs/components-layout-primitives-grid--docs).`,components:{},events:[]}}},C={name:`Container with side padding`,args:{innerHTML:`<div class="cf-container">
+- [\`stack\`](?path=/docs/components-layout-primitives-stack--docs), [\`grid\`](?path=/docs/components-layout-primitives-grid--docs).`,components:{},events:[]}}},b={name:`Container with side padding`,args:{innerHTML:`<div class="cf-container">
   <cf-card variant="subtle">
     <p>Content inside the container stops at the maximum content width.</p>
   </cf-card>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},w={name:`Narrow container for one card`,args:{innerHTML:`<div class="cf-container cf-container--narrow">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},x={name:`Narrow container for one card`,args:{innerHTML:`<div class="cf-container cf-container--narrow">
   <cf-card heading="Sign in">
     <p>A narrow container holds one card in the middle of the page.</p>
   </cf-card>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},T={name:`Text container, and a flush one`,args:{innerHTML:`<div class="cf-stack">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},S={name:`Text container, and a flush one`,args:{innerHTML:`<div class="cf-stack">
   <div class="cf-container cf-container--text">
     <p class="cf-body-text">
       A text container holds a column to read or a form, at the width of a line
@@ -566,7 +547,7 @@ None.
       <p>A flush container has no side padding.</p>
     </cf-card>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ot=[`Sample1`,`Sample2`,`Sample3`],C.parameters={...C.parameters,docs:{...C.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},lt=[`Sample1`,`Sample2`,`Sample3`],b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{
   "name": "Container with side padding",
   "args": {
     "innerHTML": "<div class=\\"cf-container\\">\\n  <cf-card variant=\\"subtle\\">\\n    <p>Content inside the container stops at the maximum content width.</p>\\n  </cf-card>\\n</div>"
@@ -579,7 +560,7 @@ None.
       ]
     }
   }
-}`,...C.parameters?.docs?.source}}},w.parameters={...w.parameters,docs:{...w.parameters?.docs,source:{originalSource:`{
+}`,...b.parameters?.docs?.source}}},x.parameters={...x.parameters,docs:{...x.parameters?.docs,source:{originalSource:`{
   "name": "Narrow container for one card",
   "args": {
     "innerHTML": "<div class=\\"cf-container cf-container--narrow\\">\\n  <cf-card heading=\\"Sign in\\">\\n    <p>A narrow container holds one card in the middle of the page.</p>\\n  </cf-card>\\n</div>"
@@ -592,7 +573,7 @@ None.
       ]
     }
   }
-}`,...w.parameters?.docs?.source}}},T.parameters={...T.parameters,docs:{...T.parameters?.docs,source:{originalSource:`{
+}`,...x.parameters?.docs?.source}}},S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
   "name": "Text container, and a flush one",
   "args": {
     "innerHTML": "<div class=\\"cf-stack\\">\\n  <div class=\\"cf-container cf-container--text\\">\\n    <p class=\\"cf-body-text\\">\\n      A text container holds a column to read or a form, at the width of a line\\n      of text.\\n    </p>\\n  </div>\\n  <div class=\\"cf-container cf-container--flush\\">\\n    <cf-card variant=\\"subtle\\">\\n      <p>A flush container has no side padding.</p>\\n    </cf-card>\\n  </div>\\n</div>"
@@ -605,7 +586,7 @@ None.
       ]
     }
   }
-}`,...T.parameters?.docs?.source}}}})))()}var st=e({Sample1:()=>O,Sample2:()=>k,Sample3:()=>A,__namedExportsOrder:()=>j,default:()=>D}),D,O,k,A,j;function M(){return(M=t((()=>{a(),D={render:d,id:`components-layout-primitives-form-layout`,title:`Components/Layout primitives/Form layout: cf-form-layout`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},columns:{control:`number`,name:`columns`,description:`The number of columns, from 1 to 12.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`2`}}},wrapBelow:{control:`text`,name:`wrapBelow`,description:`The width of the form, as a CSS length, under which fields start to move down.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`"35rem"`}}},"cf-form-layout slot ":{name:`default`,description:"The fields. Each is one element between the tags, with `data-columns` from 2 to 12 when it takes more than one column.",control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"A form layout places the fields of a form in columns. `columns` says how many the form has, and `data-columns` on a field says how many of them the field takes: 1 when it says nothing. With less room, a field that no longer fits starts the next line, and the fields of a line share its width. The order never changes. A field that does not fit in the rest of a line leaves the rest empty, and no later field moves up into it, so the eye and the Tab key go the same way.\n\n`<cf-form-layout>`"}},confection:{title:`Form layout`,guidance:`## When to use
+}`,...S.parameters?.docs?.source}}}})))()}var dt=e({Sample1:()=>C,Sample2:()=>w,Sample3:()=>T,__namedExportsOrder:()=>E,default:()=>en}),en,C,w,T,E;function D(){return(D=t((()=>{a(),en={render:u,id:`components-layout-primitives-form-layout`,title:`Components/Layout primitives/Form layout: cf-form-layout`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},columns:{control:`number`,name:`columns`,description:`The number of columns, from 1 to 12.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`2`}}},wrapBelow:{control:`text`,name:`wrapBelow`,description:`The width of the form, as a CSS length, under which fields start to move down.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`"35rem"`}}},"cf-form-layout slot ":{name:`default`,description:"The fields. Each is one element between the tags, with `data-columns` from 2 to 12 when it takes more than one column.",control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"A form layout places the fields of a form in columns. `columns` says how many the form has, and `data-columns` on a field says how many of them the field takes: 1 when it says nothing. With less room, a field that no longer fits starts the next line, and the fields of a line share its width. The order never changes. A field that does not fit in the rest of a line leaves the rest empty, and no later field moves up into it, so the eye and the Tab key go the same way.\n\n`<cf-form-layout>`"}},confection:{title:`Form layout`,guidance:`## When to use
 
 - A form on a wide page has short fields that belong together, such as a city and a postal code, or a first and a last name.
 - Fields of different widths line up in one set of columns, such as a card number beside its expiry date.
@@ -634,10 +615,10 @@ None.
 
 - [\`form\`](?path=/docs/components-inputs-form--docs): checks the answers and lists the problems.
 - [\`fieldset\`](?path=/docs/components-inputs-fieldset--docs): a legend for fields that answer one question.
-- [\`grid\`](?path=/docs/components-layout-primitives-grid--docs): equal columns for content that is no form.`,components:{"cf-form-layout":{attributes:{columns:`columns`,wrapBelow:`wrap-below`},defaults:{columns:2,wrapBelow:`35rem`}}},events:[]}}},O={name:`Two columns, with fields that take both`,args:{columns:2,wrapBelow:`35rem`,innerHTML:`<cf-text-input label="First name" autocomplete="given-name"></cf-text-input>
+- [\`grid\`](?path=/docs/components-layout-primitives-grid--docs): equal columns for content that is no form.`,components:{"cf-form-layout":{attributes:{columns:`columns`,wrapBelow:`wrap-below`},defaults:{columns:2,wrapBelow:`35rem`}}},events:[]}}},C={name:`Two columns, with fields that take both`,args:{columns:2,wrapBelow:`35rem`,innerHTML:`<cf-text-input label="First name" autocomplete="given-name"></cf-text-input>
 <cf-text-input label="Last name" autocomplete="family-name"></cf-text-input>
 <cf-text-input data-columns="2" label="Email" type="email" autocomplete="email"></cf-text-input>
-<cf-textarea data-columns="2" label="Message"></cf-textarea>`},parameters:{confection:{tag:`cf-form-layout`}}},k={name:`Six columns, with fields of different widths`,args:{columns:6,wrapBelow:`35rem`,innerHTML:`<cf-text-input data-columns="4" label="Name on the card" autocomplete="cc-name"></cf-text-input>
+<cf-textarea data-columns="2" label="Message"></cf-textarea>`},parameters:{confection:{tag:`cf-form-layout`}}},w={name:`Six columns, with fields of different widths`,args:{columns:6,wrapBelow:`35rem`,innerHTML:`<cf-text-input data-columns="4" label="Name on the card" autocomplete="cc-name"></cf-text-input>
 <cf-text-input data-columns="2" label="Postal code" autocomplete="postal-code"></cf-text-input>
 <cf-text-input
   data-columns="3"
@@ -651,10 +632,10 @@ None.
   hint="Month and year"
   autocomplete="cc-exp"
 ></cf-text-input>
-<cf-text-input label="CVC" inputmode="numeric" autocomplete="cc-csc"></cf-text-input>`},parameters:{confection:{tag:`cf-form-layout`}}},A={name:`A field that does not fit starts the next line, and the order stays`,args:{columns:3,wrapBelow:`28rem`,innerHTML:`<cf-text-input label="1. City"></cf-text-input>
+<cf-text-input label="CVC" inputmode="numeric" autocomplete="cc-csc"></cf-text-input>`},parameters:{confection:{tag:`cf-form-layout`}}},T={name:`A field that does not fit starts the next line, and the order stays`,args:{columns:3,wrapBelow:`28rem`,innerHTML:`<cf-text-input label="1. City"></cf-text-input>
 <cf-text-input label="2. Region"></cf-text-input>
 <cf-text-input data-columns="2" label="3. Contact, two columns wide"></cf-text-input>
-<cf-text-input label="4. Extension"></cf-text-input>`},parameters:{confection:{tag:`cf-form-layout`}}},j=[`Sample1`,`Sample2`,`Sample3`],O.parameters={...O.parameters,docs:{...O.parameters?.docs,source:{originalSource:`{
+<cf-text-input label="4. Extension"></cf-text-input>`},parameters:{confection:{tag:`cf-form-layout`}}},E=[`Sample1`,`Sample2`,`Sample3`],C.parameters={...C.parameters,docs:{...C.parameters?.docs,source:{originalSource:`{
   "name": "Two columns, with fields that take both",
   "args": {
     "columns": 2,
@@ -666,7 +647,7 @@ None.
       "tag": "cf-form-layout"
     }
   }
-}`,...O.parameters?.docs?.source}}},k.parameters={...k.parameters,docs:{...k.parameters?.docs,source:{originalSource:`{
+}`,...C.parameters?.docs?.source}}},w.parameters={...w.parameters,docs:{...w.parameters?.docs,source:{originalSource:`{
   "name": "Six columns, with fields of different widths",
   "args": {
     "columns": 6,
@@ -678,7 +659,7 @@ None.
       "tag": "cf-form-layout"
     }
   }
-}`,...k.parameters?.docs?.source}}},A.parameters={...A.parameters,docs:{...A.parameters?.docs,source:{originalSource:`{
+}`,...w.parameters?.docs?.source}}},T.parameters={...T.parameters,docs:{...T.parameters?.docs,source:{originalSource:`{
   "name": "A field that does not fit starts the next line, and the order stays",
   "args": {
     "columns": 3,
@@ -690,32 +671,9 @@ None.
       "tag": "cf-form-layout"
     }
   }
-}`,...A.parameters?.docs?.source}}}})))()}var ct=e({Sample1:()=>P,Sample2:()=>F,Sample3:()=>I,__namedExportsOrder:()=>L,default:()=>N}),N,P,F,I,L;function lt(){return(lt=t((()=>{a(),N={render:d,id:`components-layout-primitives-grid`,title:`Components/Layout primitives/Grid`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A grid places its children in equal columns, or in a main column with a side column, and reduces the number of columns as its container narrows.
+}`,...T.parameters?.docs?.source}}}})))()}var tn=e({Sample1:()=>k,Sample2:()=>A,Sample3:()=>j,__namedExportsOrder:()=>nn,default:()=>O}),O,k,A,j,nn;function rn(){return(rn=t((()=>{a(),O={render:u,id:`components-layout-primitives-grid`,title:`Components/Layout primitives/Grid`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A grid places its children in equal columns, or in a main column with a side column, and reduces the number of columns as its container narrows.
 
-\`.cf-grid\``}},confection:{title:`Grid`,guidance:`## When to use
-
-- Lay out cards, stat blocks, or figures of equal importance in columns.
-- Place 2 related panels side by side on wider screens.
-- Put a side column beside the main content of a page, such as a list of the sections or a panel of facts: \`cf-grid--side-start\` or \`cf-grid--side-end\`. The side column takes a third, or a quarter with \`cf-grid--side-narrow\`, and lies under or above the main column in a narrow container.
-
-## When not to use
-
-- The 12-column page grid of a page layout: use the layout items.
-- Children of different widths in one row: use [\`cluster\`](?path=/docs/components-layout-primitives-cluster--docs).
-
-## Content rules
-
-None.
-
-## Accessibility
-
-- 1.3.2 Meaningful sequence: cells fill rows in source order. The grid never reorders cells.
-- 1.4.10 Reflow: the grid is 1 column at the narrow range. A side column follows the order of the page: put it first in the page when a reader needs it first.
-- ARIA pattern: none. The grid is a layout. Use [\`table\`](?path=/docs/components-data-display-table--docs) for data in rows and columns.
-
-## Related items
-
-- [\`stack\`](?path=/docs/components-layout-primitives-stack--docs), [\`cluster\`](?path=/docs/components-layout-primitives-cluster--docs), [\`container\`](?path=/docs/components-layout-primitives-container--docs), [\`card\`](?path=/docs/components-cards-card--docs).`,components:{},events:[]}}},P={name:`Three columns`,args:{innerHTML:`<div class="cf-container cf-container--flush">
+\`.cf-grid\``}},confection:{title:`Grid`,guidance:"## When to use\n\n- Lay out cards, stat blocks, or figures of equal importance in columns.\n- Place 2 related panels side by side on wider screens.\n- Put a side column beside the main content of a page, such as a list of the sections or a panel of facts: `cf-grid--side-start` or `cf-grid--side-end`. The side column takes a third, a quarter with `cf-grid--side-narrow`, or the width of what is in it with `cf-grid--side-fit`, such as a [`side-navigation`](?path=/docs/components-navigation-side-navigation--docs). It lies under or above the main column in a narrow container.\n\n## When not to use\n\n- The 12-column page grid of a page layout: use the layout items.\n- Children of different widths in one row: use [`cluster`](?path=/docs/components-layout-primitives-cluster--docs).\n\n## Content rules\n\nNone.\n\n## Accessibility\n\n- 1.3.2 Meaningful sequence: cells fill rows in source order. The grid never reorders cells.\n- 1.4.10 Reflow: the grid is 1 column at the narrow range. A side column follows the order of the page: put it first in the page when a reader needs it first.\n- ARIA pattern: none. The grid is a layout. Use [`table`](?path=/docs/components-data-display-table--docs) for data in rows and columns.\n\n## Related items\n\n- [`stack`](?path=/docs/components-layout-primitives-stack--docs), [`cluster`](?path=/docs/components-layout-primitives-cluster--docs), [`container`](?path=/docs/components-layout-primitives-container--docs), [`card`](?path=/docs/components-cards-card--docs), [`side-navigation`](?path=/docs/components-navigation-side-navigation--docs).",components:{},events:[]}}},k={name:`Three columns`,args:{innerHTML:`<div class="cf-container cf-container--flush">
   <div class="cf-grid cf-grid--cols-3">
     <div class="cf-card cf-card--subtle">
       <p>Cell 1</p>
@@ -736,7 +694,7 @@ None.
       <p>Cell 6</p>
     </div>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},F={name:`A main column with a side column at the end, loose gap; the main column holds two columns`,args:{innerHTML:`<div class="cf-container cf-container--flush">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},A={name:`A main column with a side column at the end, loose gap; the main column holds two columns`,args:{innerHTML:`<div class="cf-container cf-container--flush">
   <div class="cf-grid cf-grid--side-end cf-grid--loose">
     <div class="cf-grid cf-grid--cols-2">
       <div class="cf-card cf-card--subtle">
@@ -756,9 +714,17 @@ None.
       <p>Side column</p>
     </div>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},I={name:`A narrow side column at the start, and four columns with a tight gap`,args:{innerHTML:`<div class="cf-container cf-container--flush">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},j={name:`A narrow side column at the start, one as wide as its content, and four columns with a tight gap`,args:{innerHTML:`<div class="cf-container cf-container--flush">
   <div class="cf-stack">
     <div class="cf-grid cf-grid--side-start cf-grid--side-narrow">
+      <div class="cf-card cf-card--subtle">
+        <p>Side column</p>
+      </div>
+      <div class="cf-card cf-card--subtle">
+        <p>Main column</p>
+      </div>
+    </div>
+    <div class="cf-grid cf-grid--side-start cf-grid--side-fit">
       <div class="cf-card cf-card--subtle">
         <p>Side column</p>
       </div>
@@ -781,7 +747,7 @@ None.
       </div>
     </div>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},L=[`Sample1`,`Sample2`,`Sample3`],P.parameters={...P.parameters,docs:{...P.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},nn=[`Sample1`,`Sample2`,`Sample3`],k.parameters={...k.parameters,docs:{...k.parameters?.docs,source:{originalSource:`{
   "name": "Three columns",
   "args": {
     "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-grid cf-grid--cols-3\\">\\n    <div class=\\"cf-card cf-card--subtle\\">\\n      <p>Cell 1</p>\\n    </div>\\n    <div class=\\"cf-card cf-card--subtle\\">\\n      <p>Cell 2</p>\\n    </div>\\n    <div class=\\"cf-card cf-card--subtle\\">\\n      <p>Cell 3</p>\\n    </div>\\n    <div class=\\"cf-card cf-card--subtle\\">\\n      <p>Cell 4</p>\\n    </div>\\n    <div class=\\"cf-card cf-card--subtle\\">\\n      <p>Cell 5</p>\\n    </div>\\n    <div class=\\"cf-card cf-card--subtle\\">\\n      <p>Cell 6</p>\\n    </div>\\n  </div>\\n</div>"
@@ -794,7 +760,7 @@ None.
       ]
     }
   }
-}`,...P.parameters?.docs?.source}}},F.parameters={...F.parameters,docs:{...F.parameters?.docs,source:{originalSource:`{
+}`,...k.parameters?.docs?.source}}},A.parameters={...A.parameters,docs:{...A.parameters?.docs,source:{originalSource:`{
   "name": "A main column with a side column at the end, loose gap; the main column holds two columns",
   "args": {
     "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-grid cf-grid--side-end cf-grid--loose\\">\\n    <div class=\\"cf-grid cf-grid--cols-2\\">\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Cell 1</p>\\n      </div>\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Cell 2</p>\\n      </div>\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Cell 3</p>\\n      </div>\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Cell 4</p>\\n      </div>\\n    </div>\\n    <div class=\\"cf-card cf-card--subtle\\">\\n      <p>Side column</p>\\n    </div>\\n  </div>\\n</div>"
@@ -807,10 +773,10 @@ None.
       ]
     }
   }
-}`,...F.parameters?.docs?.source}}},I.parameters={...I.parameters,docs:{...I.parameters?.docs,source:{originalSource:`{
-  "name": "A narrow side column at the start, and four columns with a tight gap",
+}`,...A.parameters?.docs?.source}}},j.parameters={...j.parameters,docs:{...j.parameters?.docs,source:{originalSource:`{
+  "name": "A narrow side column at the start, one as wide as its content, and four columns with a tight gap",
   "args": {
-    "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-stack\\">\\n    <div class=\\"cf-grid cf-grid--side-start cf-grid--side-narrow\\">\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Side column</p>\\n      </div>\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Main column</p>\\n      </div>\\n    </div>\\n    <div class=\\"cf-grid cf-grid--cols-4 cf-grid--tight\\">\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Cell 1</p>\\n      </div>\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Cell 2</p>\\n      </div>\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Cell 3</p>\\n      </div>\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Cell 4</p>\\n      </div>\\n    </div>\\n  </div>\\n</div>"
+    "innerHTML": "<div class=\\"cf-container cf-container--flush\\">\\n  <div class=\\"cf-stack\\">\\n    <div class=\\"cf-grid cf-grid--side-start cf-grid--side-narrow\\">\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Side column</p>\\n      </div>\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Main column</p>\\n      </div>\\n    </div>\\n    <div class=\\"cf-grid cf-grid--side-start cf-grid--side-fit\\">\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Side column</p>\\n      </div>\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Main column</p>\\n      </div>\\n    </div>\\n    <div class=\\"cf-grid cf-grid--cols-4 cf-grid--tight\\">\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Cell 1</p>\\n      </div>\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Cell 2</p>\\n      </div>\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Cell 3</p>\\n      </div>\\n      <div class=\\"cf-card cf-card--subtle\\">\\n        <p>Cell 4</p>\\n      </div>\\n    </div>\\n  </div>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -820,7 +786,263 @@ None.
       ]
     }
   }
-}`,...I.parameters?.docs?.source}}}})))()}var ut=e({Sample1:()=>R,Sample2:()=>z,Sample3:()=>B,__namedExportsOrder:()=>en,default:()=>dt}),dt,R,z,B,en;function tn(){return(tn=t((()=>{a(),dt={render:d,id:`components-layout-primitives-masonry`,title:`Components/Layout primitives/Masonry: cf-masonry`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},columnWidth:{control:`select`,options:[`sm`,`md`,`lg`],name:`columnWidth`,description:`The least width of a column: sm (200 px), md (280 px), or lg (384 px). As many columns as fit are used.`,table:{category:`Settings`,type:{summary:`'sm' | 'md' | 'lg'`},defaultValue:{summary:`"md"`}}},direction:{control:`select`,options:[`columns`,`rows`],name:`direction`,description:"The direction: `columns` of one width where each item keeps its height, or `rows` of one height where each item keeps its width.",table:{category:`Settings`,type:{summary:`'columns' | 'rows'`},defaultValue:{summary:`"columns"`}}},gap:{control:`select`,options:[`tight`,`default`,`loose`],name:`gap`,description:`The space between the items: tight, default, or loose.`,table:{category:`Settings`,type:{summary:`'tight' | 'default' | 'loose'`},defaultValue:{summary:`"default"`}}},rowHeight:{control:`select`,options:[`sm`,`md`,`lg`],name:`rowHeight`,description:`The height of a row, when the direction is rows: sm (128 px), md (200 px), or lg (280 px).`,table:{category:`Settings`,type:{summary:`'sm' | 'md' | 'lg'`},defaultValue:{summary:`"md"`}}},"cf-masonry slot ":{name:`default`,description:`The items, one element for each.`,control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:'Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column that is the shortest so far, so items are read, and reached with Tab, in the order of the page. The number of columns follows the width of the element. With `direction="rows"` the items go in rows of one height, each as wide as it is at that height, as a wall of pictures; the rows are filled from the start to the end, in the order of the page.\n\n`<cf-masonry>`'}},confection:{title:`Masonry`,guidance:`## When to use
+}`,...j.parameters?.docs?.source}}}})))()}var an=e({Sample1:()=>M,Sample2:()=>N,Sample3:()=>P,__namedExportsOrder:()=>sn,default:()=>on}),on,M,N,P,sn;function cn(){return(cn=t((()=>{a(),on={render:u,id:`components-layout-primitives-list-and-detail`,title:`Components/Layout primitives/List and detail: cf-list-and-detail cf-list-and-detail-item`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},backLabel:{control:`text`,name:`backLabel`,description:'The text of the link that goes back. Without it, the text `backToList` of the language of the page: "Back to the list" in English.',table:{category:`Settings`,type:{summary:`string`}}},detailEyebrow:{control:`text`,name:`detailEyebrow`,description:`A short line above the heading of the detail pane.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},emptyText:{control:`text`,name:`emptyText`,description:'The text shown when there is nothing to show. Without it, the text `selectItem` of the language of the page: "Select an item to see its details." in English.',table:{category:`Settings`,type:{summary:`string`}}},heading:{control:`text`,name:`heading`,description:`The text of the heading.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},headingLevel:{control:`number`,name:`headingLevel`,description:`The level of the heading, from 1 to 6, that fits the outline of the page.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`2`}}},label:{control:`text`,name:`label`,description:`The accessible name of the layout. The default is the heading.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},selected:{control:`text`,name:`selected`,description:`The value of the selected item.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},status:{control:`text`,name:`status`,description:`A message announced to screen readers politely, such as the result of an action on a record.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},summary:{control:`text`,name:`summary`,description:`The line above the list that states how many items there are.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},view:{control:`select`,options:[`list`,`detail`],name:`view`,description:`The pane shown below the wide range: list or detail.`,table:{category:`Settings`,type:{summary:`ListAndDetailView`,detail:`export type ListAndDetailView = 'list' | 'detail';`},defaultValue:{summary:`"list"`}}},"cf-list-and-detail slot ":{name:`default`,description:`The body of the detail: the facts and the sections about the selected record.`,control:!1,table:{category:`Slots`}},"cf-list-and-detail slot actions":{name:`actions`,description:`The actions on the selected record. The first one is the primary action.`,control:!1,table:{category:`Slots`}},"cf-list-and-detail slot status":{name:`status`,description:`The state of the selected record, shown next to its title, as a tag.`,control:!1,table:{category:`Slots`}},"cf-list-and-detail event cf-blur":{name:`cf-blur`,description:`After it loses the focus.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-list-and-detail event cf-change":{name:`cf-change`,description:"The view changed below the wide range. The detail holds `view`, `list` or `detail`.",control:!1,table:{category:`Events`,type:{summary:`{ view: ListAndDetailView; }`}}},"cf-list-and-detail event cf-click":{name:`cf-click`,description:"When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.",control:!1,table:{category:`Events`,type:{summary:`HeldKeys`}}},"cf-list-and-detail event cf-focus":{name:`cf-focus`,description:"After it gets the focus. The `cf-blur` of the component that had the focus comes first.",control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-list-and-detail event cf-key-down":{name:`cf-key-down`,description:"When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-list-and-detail event cf-key-up":{name:`cf-key-up`,description:"When a key comes up while it has the focus. `detail.key` is the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-list-and-detail event cf-select":{name:`cf-select`,description:"The reader chose a record, with the pointer or the keyboard. The detail holds `value`.",control:!1,table:{category:`Events`,type:{summary:`{ value: string; }`}}},"cf-list-and-detail-item heading":{control:!1,name:`heading`,description:`The text of the heading.`,table:{category:`Settings of cf-list-and-detail-item`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-list-and-detail-item meta":{control:!1,name:`meta`,description:`A line of facts under the title of the item.`,table:{category:`Settings of cf-list-and-detail-item`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-list-and-detail-item value":{control:!1,name:`value`,description:`The value of the item, which the layout matches with the selected one.`,table:{category:`Settings of cf-list-and-detail-item`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-list-and-detail-item slot ":{name:`default`,description:`The state of the record, as a tag.`,control:!1,table:{category:`Slots of cf-list-and-detail-item`}}},parameters:{docs:{description:{component:"A list and a detail side by side: a list of records on one side and the selected record on the other. Below the wide range only one of them shows, and a back button returns from the detail to the list. The records are `cf-list-and-detail-item` tags between the tags. The detail of the selected record is the content of the default slot, the status next to its title is the `status` slot, and its actions are the `actions` slot. The consumer puts in the detail of the record that `selected` names, and changes it when [`cf-select`](?path=/docs/components-inputs-select--docs) fires.\n\n`<cf-list-and-detail>` `<cf-list-and-detail-item>`"}},confection:{title:`List and detail`,guidance:`## When to use
+
+- A queue the reader works through one record at a time, such as access requests waiting for approval.
+- A set of 5 to 50 records where each record is short enough to identify in 2 lines.
+- A task where the reader compares the record they are reading with its neighbors in the list.
+
+## When not to use
+
+- A list of many records with sortable columns and filters: use a [\`data-table\`](?path=/docs/components-data-display-data-table--docs) with a [\`filter-bar\`](?path=/docs/components-inputs-filter-bar--docs), and link each row to a page of its own.
+- A record that needs the whole screen, such as a long form: give it a page of its own.
+- A detail that the reader opens briefly, such as a preview: use a panel that opens beside the list ([\`split-panel\`](?path=/docs/components-layout-primitives-split-panel--docs)).
+
+## Content rules
+
+1. The item title is the name of the record: a project name, a case number, a person. It is never "Request 1".
+2. The item metadata is 1 line with the 2 facts that tell items apart: "Editor for Marcus Webb, October 29, 2026".
+3. The state is a [\`tag\`](?path=/docs/components-data-display-tag--docs) with \`mark="tone"\` and words: "Waiting for approval", "Approved".
+4. The primary action names the result: "Approve request". Secondary actions follow in descending order of use.
+5. The back link names the list: "Back to access requests".
+
+## Accessibility
+
+- 4.1.2 Name, role, value: the list is a \`listbox\` named by the list header, each item is an \`option\` with \`aria-selected\`, and only the selected item has \`tabindex="0"\`.
+- 1.4.1 Use of color: the selected item has a bar and a bold title in addition to the background.
+- 2.1.1 Keyboard: Down Arrow and Up Arrow select the next and the previous item, Home and End the first and the last, and Enter or Space opens the detail view below the wide range.
+- 2.4.3 Focus order: focus moves to the detail heading when the detail view opens, and to the selected item when the list view returns.
+- 4.1.3 Status messages: record changes are announced in the polite status region.
+- 1.3.1 Info and relationships: the list header and the detail title are headings at the level of \`heading-level\` (1 to 6, default 2).
+- 1.4.10 Reflow: 1 pane at 320 CSS pixels.
+- ARIA pattern: Listbox, with selection that follows focus.
+
+## Events
+
+Listen on the \`<cf-list-and-detail>\` itself:
+
+\`\`\`js
+document.querySelector('cf-list-and-detail').addEventListener('cf-change', (event) => console.log(event.detail));
+\`\`\`
+
+A listener on it also hears the events of the components that you put inside it. \`event.target\` is the one that sent the event.
+
+The table of settings above lists every event it sends. The page [Events](?path=/story/events--events) says what each event carries and where it goes.
+
+## Related items
+
+- [\`tag\`](?path=/docs/components-data-display-tag--docs), [\`key-value-list\`](?path=/docs/components-content-key-value-list--docs), [\`button\`](?path=/docs/components-actions-button--docs): the parts of an item and of the detail.
+- [\`empty-state\`](?path=/docs/components-feedback-empty-state--docs): the empty list.
+- [\`data-table\`](?path=/docs/components-data-display-data-table--docs), [\`filter-bar\`](?path=/docs/components-inputs-filter-bar--docs): the list as a page of its own.
+- [\`split-panel\`](?path=/docs/components-layout-primitives-split-panel--docs): a panel that opens beside the content.`,components:{"cf-list-and-detail":{attributes:{backLabel:`back-label`,detailEyebrow:`detail-eyebrow`,emptyText:`empty-text`,heading:`heading`,headingLevel:`heading-level`,label:`label`,selected:`selected`,status:`status`,summary:`summary`,view:`view`},defaults:{detailEyebrow:``,heading:``,headingLevel:2,label:``,selected:``,status:``,summary:``,view:`list`}},"cf-list-and-detail-item":{attributes:{heading:`heading`,meta:`meta`,value:`value`},defaults:{heading:``,meta:``,value:``}}},events:[`cf-blur`,`cf-change`,`cf-click`,`cf-focus`,`cf-key-down`,`cf-key-up`,`cf-select`]}}},M={name:`List with a request selected`,args:{detailEyebrow:`Access request`,heading:`Access requests`,headingLevel:2,label:``,selected:`r1`,status:``,summary:`6 requests, 3 waiting`,view:`list`,backLabel:`Back to access requests`,innerHTML:`<span slot="status">
+  <cf-tag mark="tone" tone="warning" label="Waiting for approval"></cf-tag>
+</span>
+<cf-list-and-detail-item
+  value="r1"
+  heading="storefront-refund-status-dev"
+  meta="Editor for Marcus Webb, October 29, 2026"
+>
+  <cf-tag mark="tone" tone="warning" label="Waiting for approval"></cf-tag>
+</cf-list-and-detail-item>
+<cf-list-and-detail-item
+  value="r2"
+  heading="booking-portal-test"
+  meta="Viewer for Priya Raman, October 29, 2026"
+>
+  <cf-tag mark="tone" tone="warning" label="Waiting for approval"></cf-tag>
+</cf-list-and-detail-item>
+<cf-list-and-detail-item
+  value="r3"
+  heading="records-lake-prod"
+  meta="Data viewer for Jordan Ellis, October 28, 2026"
+>
+  <cf-tag mark="tone" tone="warning" label="Waiting for approval"></cf-tag>
+</cf-list-and-detail-item>
+<cf-list-and-detail-item
+  value="r4"
+  heading="orders-api-dev"
+  meta="Developer for Lena Park, October 27, 2026"
+>
+  <cf-tag mark="tone" tone="success" label="Approved"></cf-tag>
+</cf-list-and-detail-item>
+<cf-list-and-detail-item
+  value="r5"
+  heading="log-pipeline-prod"
+  meta="Logs viewer for Sam Okafor, October 26, 2026"
+>
+  <cf-tag mark="tone" tone="info" label="Returned for changes"></cf-tag>
+</cf-list-and-detail-item>
+<cf-list-and-detail-item
+  value="r6"
+  heading="phone-line-dev"
+  meta="Editor for Tomas Reyes, October 23, 2026"
+>
+  <cf-tag mark="tone" tone="error" label="Declined"></cf-tag>
+</cf-list-and-detail-item>
+<cf-key-value-list variant="bordered">
+  <cf-key-value-list-row label="Requester">Marcus Webb</cf-key-value-list-row>
+  <cf-key-value-list-row label="Team">Records team</cf-key-value-list-row>
+  <cf-key-value-list-row label="Role requested">Editor</cf-key-value-list-row>
+  <cf-key-value-list-row label="Submitted">October 29, 2026</cf-key-value-list-row>
+</cf-key-value-list>
+<section class="cf-stack cf-stack--tight">
+  <h3 class="cf-subheading">Reason for the request</h3>
+  <p class="cf-body-text">
+    I am adding the refund status lookup to the dev environment and need to
+    deploy and edit the service configuration.
+  </p>
+</section>
+<cf-button slot="actions" icon-start="check">Approve request</cf-button>
+<cf-button slot="actions" variant="secondary">Return for changes</cf-button>
+<cf-button slot="actions" variant="tertiary">Decline</cf-button>`},parameters:{confection:{tag:`cf-list-and-detail`}}},N={name:`No request selected`,args:{detailEyebrow:``,heading:`Access requests`,headingLevel:2,label:``,selected:``,status:``,summary:`6 requests, 3 waiting`,view:`list`,emptyText:`Select a request to see its details.`,innerHTML:`<cf-list-and-detail-item
+  value="r1"
+  heading="storefront-refund-status-dev"
+  meta="Editor for Marcus Webb, October 29, 2026"
+>
+  <cf-tag mark="tone" tone="warning" label="Waiting for approval"></cf-tag>
+</cf-list-and-detail-item>
+<cf-list-and-detail-item
+  value="r2"
+  heading="booking-portal-test"
+  meta="Viewer for Priya Raman, October 29, 2026"
+>
+  <cf-tag mark="tone" tone="warning" label="Waiting for approval"></cf-tag>
+</cf-list-and-detail-item>
+<cf-list-and-detail-item
+  value="r3"
+  heading="records-lake-prod"
+  meta="Data viewer for Jordan Ellis, October 28, 2026"
+>
+  <cf-tag mark="tone" tone="warning" label="Waiting for approval"></cf-tag>
+</cf-list-and-detail-item>
+<cf-list-and-detail-item
+  value="r4"
+  heading="orders-api-dev"
+  meta="Developer for Lena Park, October 27, 2026"
+>
+  <cf-tag mark="tone" tone="success" label="Approved"></cf-tag>
+</cf-list-and-detail-item>
+<cf-list-and-detail-item
+  value="r5"
+  heading="log-pipeline-prod"
+  meta="Logs viewer for Sam Okafor, October 26, 2026"
+>
+  <cf-tag mark="tone" tone="info" label="Returned for changes"></cf-tag>
+</cf-list-and-detail-item>
+<cf-list-and-detail-item
+  value="r6"
+  heading="phone-line-dev"
+  meta="Editor for Tomas Reyes, October 23, 2026"
+>
+  <cf-tag mark="tone" tone="error" label="Declined"></cf-tag>
+</cf-list-and-detail-item>`},parameters:{confection:{tag:`cf-list-and-detail`}}},P={name:`Detail view, a declined request`,args:{detailEyebrow:`Access request`,heading:`Access requests`,headingLevel:3,label:``,selected:`r6`,status:``,summary:`6 requests, 3 waiting`,view:`detail`,backLabel:`Back to access requests`,innerHTML:`<span slot="status">
+  <cf-tag mark="tone" tone="error" label="Declined"></cf-tag>
+</span>
+<cf-list-and-detail-item
+  value="r1"
+  heading="storefront-refund-status-dev"
+  meta="Editor for Marcus Webb, October 29, 2026"
+>
+  <cf-tag mark="tone" tone="warning" label="Waiting for approval"></cf-tag>
+</cf-list-and-detail-item>
+<cf-list-and-detail-item
+  value="r2"
+  heading="booking-portal-test"
+  meta="Viewer for Priya Raman, October 29, 2026"
+>
+  <cf-tag mark="tone" tone="warning" label="Waiting for approval"></cf-tag>
+</cf-list-and-detail-item>
+<cf-list-and-detail-item
+  value="r3"
+  heading="records-lake-prod"
+  meta="Data viewer for Jordan Ellis, October 28, 2026"
+>
+  <cf-tag mark="tone" tone="warning" label="Waiting for approval"></cf-tag>
+</cf-list-and-detail-item>
+<cf-list-and-detail-item
+  value="r4"
+  heading="orders-api-dev"
+  meta="Developer for Lena Park, October 27, 2026"
+>
+  <cf-tag mark="tone" tone="success" label="Approved"></cf-tag>
+</cf-list-and-detail-item>
+<cf-list-and-detail-item
+  value="r5"
+  heading="log-pipeline-prod"
+  meta="Logs viewer for Sam Okafor, October 26, 2026"
+>
+  <cf-tag mark="tone" tone="info" label="Returned for changes"></cf-tag>
+</cf-list-and-detail-item>
+<cf-list-and-detail-item
+  value="r6"
+  heading="phone-line-dev"
+  meta="Editor for Tomas Reyes, October 23, 2026"
+>
+  <cf-tag mark="tone" tone="error" label="Declined"></cf-tag>
+</cf-list-and-detail-item>
+<cf-key-value-list variant="bordered">
+  <cf-key-value-list-row label="Requester">Tomas Reyes</cf-key-value-list-row>
+  <cf-key-value-list-row label="Role requested">Editor</cf-key-value-list-row>
+  <cf-key-value-list-row label="Submitted">October 23, 2026</cf-key-value-list-row>
+</cf-key-value-list>
+<p class="cf-body-text">Declined: use the sandbox project instead.</p>`},parameters:{confection:{tag:`cf-list-and-detail`}}},sn=[`Sample1`,`Sample2`,`Sample3`],M.parameters={...M.parameters,docs:{...M.parameters?.docs,source:{originalSource:`{
+  "name": "List with a request selected",
+  "args": {
+    "detailEyebrow": "Access request",
+    "heading": "Access requests",
+    "headingLevel": 2,
+    "label": "",
+    "selected": "r1",
+    "status": "",
+    "summary": "6 requests, 3 waiting",
+    "view": "list",
+    "backLabel": "Back to access requests",
+    "innerHTML": "<span slot=\\"status\\">\\n  <cf-tag mark=\\"tone\\" tone=\\"warning\\" label=\\"Waiting for approval\\"></cf-tag>\\n</span>\\n<cf-list-and-detail-item\\n  value=\\"r1\\"\\n  heading=\\"storefront-refund-status-dev\\"\\n  meta=\\"Editor for Marcus Webb, October 29, 2026\\"\\n>\\n  <cf-tag mark=\\"tone\\" tone=\\"warning\\" label=\\"Waiting for approval\\"></cf-tag>\\n</cf-list-and-detail-item>\\n<cf-list-and-detail-item\\n  value=\\"r2\\"\\n  heading=\\"booking-portal-test\\"\\n  meta=\\"Viewer for Priya Raman, October 29, 2026\\"\\n>\\n  <cf-tag mark=\\"tone\\" tone=\\"warning\\" label=\\"Waiting for approval\\"></cf-tag>\\n</cf-list-and-detail-item>\\n<cf-list-and-detail-item\\n  value=\\"r3\\"\\n  heading=\\"records-lake-prod\\"\\n  meta=\\"Data viewer for Jordan Ellis, October 28, 2026\\"\\n>\\n  <cf-tag mark=\\"tone\\" tone=\\"warning\\" label=\\"Waiting for approval\\"></cf-tag>\\n</cf-list-and-detail-item>\\n<cf-list-and-detail-item\\n  value=\\"r4\\"\\n  heading=\\"orders-api-dev\\"\\n  meta=\\"Developer for Lena Park, October 27, 2026\\"\\n>\\n  <cf-tag mark=\\"tone\\" tone=\\"success\\" label=\\"Approved\\"></cf-tag>\\n</cf-list-and-detail-item>\\n<cf-list-and-detail-item\\n  value=\\"r5\\"\\n  heading=\\"log-pipeline-prod\\"\\n  meta=\\"Logs viewer for Sam Okafor, October 26, 2026\\"\\n>\\n  <cf-tag mark=\\"tone\\" tone=\\"info\\" label=\\"Returned for changes\\"></cf-tag>\\n</cf-list-and-detail-item>\\n<cf-list-and-detail-item\\n  value=\\"r6\\"\\n  heading=\\"phone-line-dev\\"\\n  meta=\\"Editor for Tomas Reyes, October 23, 2026\\"\\n>\\n  <cf-tag mark=\\"tone\\" tone=\\"error\\" label=\\"Declined\\"></cf-tag>\\n</cf-list-and-detail-item>\\n<cf-key-value-list variant=\\"bordered\\">\\n  <cf-key-value-list-row label=\\"Requester\\">Marcus Webb</cf-key-value-list-row>\\n  <cf-key-value-list-row label=\\"Team\\">Records team</cf-key-value-list-row>\\n  <cf-key-value-list-row label=\\"Role requested\\">Editor</cf-key-value-list-row>\\n  <cf-key-value-list-row label=\\"Submitted\\">October 29, 2026</cf-key-value-list-row>\\n</cf-key-value-list>\\n<section class=\\"cf-stack cf-stack--tight\\">\\n  <h3 class=\\"cf-subheading\\">Reason for the request</h3>\\n  <p class=\\"cf-body-text\\">\\n    I am adding the refund status lookup to the dev environment and need to\\n    deploy and edit the service configuration.\\n  </p>\\n</section>\\n<cf-button slot=\\"actions\\" icon-start=\\"check\\">Approve request</cf-button>\\n<cf-button slot=\\"actions\\" variant=\\"secondary\\">Return for changes</cf-button>\\n<cf-button slot=\\"actions\\" variant=\\"tertiary\\">Decline</cf-button>"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-list-and-detail"
+    }
+  }
+}`,...M.parameters?.docs?.source}}},N.parameters={...N.parameters,docs:{...N.parameters?.docs,source:{originalSource:`{
+  "name": "No request selected",
+  "args": {
+    "detailEyebrow": "",
+    "heading": "Access requests",
+    "headingLevel": 2,
+    "label": "",
+    "selected": "",
+    "status": "",
+    "summary": "6 requests, 3 waiting",
+    "view": "list",
+    "emptyText": "Select a request to see its details.",
+    "innerHTML": "<cf-list-and-detail-item\\n  value=\\"r1\\"\\n  heading=\\"storefront-refund-status-dev\\"\\n  meta=\\"Editor for Marcus Webb, October 29, 2026\\"\\n>\\n  <cf-tag mark=\\"tone\\" tone=\\"warning\\" label=\\"Waiting for approval\\"></cf-tag>\\n</cf-list-and-detail-item>\\n<cf-list-and-detail-item\\n  value=\\"r2\\"\\n  heading=\\"booking-portal-test\\"\\n  meta=\\"Viewer for Priya Raman, October 29, 2026\\"\\n>\\n  <cf-tag mark=\\"tone\\" tone=\\"warning\\" label=\\"Waiting for approval\\"></cf-tag>\\n</cf-list-and-detail-item>\\n<cf-list-and-detail-item\\n  value=\\"r3\\"\\n  heading=\\"records-lake-prod\\"\\n  meta=\\"Data viewer for Jordan Ellis, October 28, 2026\\"\\n>\\n  <cf-tag mark=\\"tone\\" tone=\\"warning\\" label=\\"Waiting for approval\\"></cf-tag>\\n</cf-list-and-detail-item>\\n<cf-list-and-detail-item\\n  value=\\"r4\\"\\n  heading=\\"orders-api-dev\\"\\n  meta=\\"Developer for Lena Park, October 27, 2026\\"\\n>\\n  <cf-tag mark=\\"tone\\" tone=\\"success\\" label=\\"Approved\\"></cf-tag>\\n</cf-list-and-detail-item>\\n<cf-list-and-detail-item\\n  value=\\"r5\\"\\n  heading=\\"log-pipeline-prod\\"\\n  meta=\\"Logs viewer for Sam Okafor, October 26, 2026\\"\\n>\\n  <cf-tag mark=\\"tone\\" tone=\\"info\\" label=\\"Returned for changes\\"></cf-tag>\\n</cf-list-and-detail-item>\\n<cf-list-and-detail-item\\n  value=\\"r6\\"\\n  heading=\\"phone-line-dev\\"\\n  meta=\\"Editor for Tomas Reyes, October 23, 2026\\"\\n>\\n  <cf-tag mark=\\"tone\\" tone=\\"error\\" label=\\"Declined\\"></cf-tag>\\n</cf-list-and-detail-item>"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-list-and-detail"
+    }
+  }
+}`,...N.parameters?.docs?.source}}},P.parameters={...P.parameters,docs:{...P.parameters?.docs,source:{originalSource:`{
+  "name": "Detail view, a declined request",
+  "args": {
+    "detailEyebrow": "Access request",
+    "heading": "Access requests",
+    "headingLevel": 3,
+    "label": "",
+    "selected": "r6",
+    "status": "",
+    "summary": "6 requests, 3 waiting",
+    "view": "detail",
+    "backLabel": "Back to access requests",
+    "innerHTML": "<span slot=\\"status\\">\\n  <cf-tag mark=\\"tone\\" tone=\\"error\\" label=\\"Declined\\"></cf-tag>\\n</span>\\n<cf-list-and-detail-item\\n  value=\\"r1\\"\\n  heading=\\"storefront-refund-status-dev\\"\\n  meta=\\"Editor for Marcus Webb, October 29, 2026\\"\\n>\\n  <cf-tag mark=\\"tone\\" tone=\\"warning\\" label=\\"Waiting for approval\\"></cf-tag>\\n</cf-list-and-detail-item>\\n<cf-list-and-detail-item\\n  value=\\"r2\\"\\n  heading=\\"booking-portal-test\\"\\n  meta=\\"Viewer for Priya Raman, October 29, 2026\\"\\n>\\n  <cf-tag mark=\\"tone\\" tone=\\"warning\\" label=\\"Waiting for approval\\"></cf-tag>\\n</cf-list-and-detail-item>\\n<cf-list-and-detail-item\\n  value=\\"r3\\"\\n  heading=\\"records-lake-prod\\"\\n  meta=\\"Data viewer for Jordan Ellis, October 28, 2026\\"\\n>\\n  <cf-tag mark=\\"tone\\" tone=\\"warning\\" label=\\"Waiting for approval\\"></cf-tag>\\n</cf-list-and-detail-item>\\n<cf-list-and-detail-item\\n  value=\\"r4\\"\\n  heading=\\"orders-api-dev\\"\\n  meta=\\"Developer for Lena Park, October 27, 2026\\"\\n>\\n  <cf-tag mark=\\"tone\\" tone=\\"success\\" label=\\"Approved\\"></cf-tag>\\n</cf-list-and-detail-item>\\n<cf-list-and-detail-item\\n  value=\\"r5\\"\\n  heading=\\"log-pipeline-prod\\"\\n  meta=\\"Logs viewer for Sam Okafor, October 26, 2026\\"\\n>\\n  <cf-tag mark=\\"tone\\" tone=\\"info\\" label=\\"Returned for changes\\"></cf-tag>\\n</cf-list-and-detail-item>\\n<cf-list-and-detail-item\\n  value=\\"r6\\"\\n  heading=\\"phone-line-dev\\"\\n  meta=\\"Editor for Tomas Reyes, October 23, 2026\\"\\n>\\n  <cf-tag mark=\\"tone\\" tone=\\"error\\" label=\\"Declined\\"></cf-tag>\\n</cf-list-and-detail-item>\\n<cf-key-value-list variant=\\"bordered\\">\\n  <cf-key-value-list-row label=\\"Requester\\">Tomas Reyes</cf-key-value-list-row>\\n  <cf-key-value-list-row label=\\"Role requested\\">Editor</cf-key-value-list-row>\\n  <cf-key-value-list-row label=\\"Submitted\\">October 23, 2026</cf-key-value-list-row>\\n</cf-key-value-list>\\n<p class=\\"cf-body-text\\">Declined: use the sandbox project instead.</p>"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-list-and-detail"
+    }
+  }
+}`,...P.parameters?.docs?.source}}}})))()}var ln=e({Sample1:()=>F,Sample2:()=>I,Sample3:()=>L,__namedExportsOrder:()=>dn,default:()=>un}),un,F,I,L,dn;function er(){return(er=t((()=>{a(),un={render:u,id:`components-layout-primitives-masonry`,title:`Components/Layout primitives/Masonry: cf-masonry`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},columnWidth:{control:`select`,options:[`sm`,`md`,`lg`],name:`columnWidth`,description:`The least width of a column: sm (200 px), md (280 px), or lg (384 px). As many columns as fit are used.`,table:{category:`Settings`,type:{summary:`'sm' | 'md' | 'lg'`},defaultValue:{summary:`"md"`}}},direction:{control:`select`,options:[`columns`,`rows`],name:`direction`,description:"The direction: `columns` of one width where each item keeps its height, or `rows` of one height where each item keeps its width.",table:{category:`Settings`,type:{summary:`'columns' | 'rows'`},defaultValue:{summary:`"columns"`}}},gap:{control:`select`,options:[`tight`,`default`,`loose`],name:`gap`,description:`The space between the items: tight, default, or loose.`,table:{category:`Settings`,type:{summary:`'tight' | 'default' | 'loose'`},defaultValue:{summary:`"default"`}}},rowHeight:{control:`select`,options:[`sm`,`md`,`lg`],name:`rowHeight`,description:`The height of a row, when the direction is rows: sm (128 px), md (200 px), or lg (280 px).`,table:{category:`Settings`,type:{summary:`'sm' | 'md' | 'lg'`},defaultValue:{summary:`"md"`}}},"cf-masonry slot ":{name:`default`,description:`The items, one element for each.`,control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:'Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column that is the shortest so far, so items are read, and reached with Tab, in the order of the page. The number of columns follows the width of the element. With `direction="rows"` the items go in rows of one height, each as wide as it is at that height, as a wall of pictures; the rows are filled from the start to the end, in the order of the page.\n\n`<cf-masonry>`'}},confection:{title:`Masonry`,guidance:`## When to use
 
 - Show items of clearly different heights, such as notes, quotes, or pictures, where cutting them to one height would lose something.
 - The items are browsed, not compared.
@@ -852,7 +1074,7 @@ None.
 
 - [\`grid\`](?path=/docs/components-layout-primitives-grid--docs): items of equal height.
 - [\`image-gallery\`](?path=/docs/components-media-image-gallery--docs): pictures that open larger.
-- [\`stack\`](?path=/docs/components-layout-primitives-stack--docs), [\`cluster\`](?path=/docs/components-layout-primitives-cluster--docs).`,components:{"cf-masonry":{attributes:{columnWidth:`column-width`,direction:`direction`,gap:`gap`,rowHeight:`row-height`},defaults:{columnWidth:`md`,direction:`columns`,gap:`default`,rowHeight:`md`}}},events:[]}}},R={name:`News cards`,args:{columnWidth:`md`,direction:`columns`,gap:`default`,rowHeight:`md`,innerHTML:`<article class="cf-card cf-card--subtle">
+- [\`stack\`](?path=/docs/components-layout-primitives-stack--docs), [\`cluster\`](?path=/docs/components-layout-primitives-cluster--docs).`,components:{"cf-masonry":{attributes:{columnWidth:`column-width`,direction:`direction`,gap:`gap`,rowHeight:`row-height`},defaults:{columnWidth:`md`,direction:`columns`,gap:`default`,rowHeight:`md`}}},events:[]}}},F={name:`News cards`,args:{columnWidth:`md`,direction:`columns`,gap:`default`,rowHeight:`md`,innerHTML:`<article class="cf-card cf-card--subtle">
   <div class="cf-card__content">
     <h3 class="cf-card__title">
       <a class="cf-link" href="#intake">Intake moved to one form</a>
@@ -909,7 +1131,7 @@ None.
     </h3>
     <p>Calls to the help line work again.</p>
   </div>
-</article>`},parameters:{confection:{tag:`cf-masonry`}}},z={name:`Quotes in narrow columns, tight gap`,args:{columnWidth:`sm`,direction:`columns`,gap:`tight`,rowHeight:`md`,innerHTML:`<blockquote class="cf-card">
+</article>`},parameters:{confection:{tag:`cf-masonry`}}},I={name:`Quotes in narrow columns, tight gap`,args:{columnWidth:`sm`,direction:`columns`,gap:`tight`,rowHeight:`md`,innerHTML:`<blockquote class="cf-card">
   <div class="cf-card__content">It took me 5 minutes.</div>
 </blockquote>
 <blockquote class="cf-card">
@@ -932,7 +1154,7 @@ None.
   <div class="cf-card__content">
     I called first, and the person on the phone saw the same page as I did.
   </div>
-</blockquote>`},parameters:{confection:{tag:`cf-masonry`}}},B={name:`Pictures in rows of one height`,args:{columnWidth:`md`,direction:`rows`,gap:`tight`,rowHeight:`sm`,innerHTML:`<img
+</blockquote>`},parameters:{confection:{tag:`cf-masonry`}}},L={name:`Pictures in rows of one height`,args:{columnWidth:`md`,direction:`rows`,gap:`tight`,rowHeight:`sm`,innerHTML:`<img
   src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22900%22%20height%3D%22900%22%20fill%3D%22%23dbe8f4%22%2F%3E%3Ccircle%20cx%3D%22700%22%20cy%3D%22130%22%20r%3D%2248%22%20fill%3D%22%23f2b84b%22%2F%3E%3Cpath%20d%3D%22M0%20420%20L220%20180%20L360%20330%20L520%20120%20L900%20440%20V600%20H0Z%22%20fill%3D%22%234a82b8%22%2F%3E%3Cpath%20d%3D%22M520%20120%20L468%20190%20L510%20178%20L532%20204%20L556%20172%20L590%20182Z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M0%20480%20Q300%20420%20900%20500%20V600%20H0Z%22%20fill%3D%22%232f6b4f%22%2F%3E%3C%2Fsvg%3E"
   alt="Snow-capped peaks above a forest"
 >
@@ -963,7 +1185,7 @@ None.
 <img
   src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22900%22%20height%3D%22900%22%20fill%3D%22%23dbe8f4%22%2F%3E%3Ccircle%20cx%3D%22700%22%20cy%3D%22130%22%20r%3D%2248%22%20fill%3D%22%23f2b84b%22%2F%3E%3Cpath%20d%3D%22M0%20420%20L220%20180%20L360%20330%20L520%20120%20L900%20440%20V600%20H0Z%22%20fill%3D%22%234a82b8%22%2F%3E%3Cpath%20d%3D%22M520%20120%20L468%20190%20L510%20178%20L532%20204%20L556%20172%20L590%20182Z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M0%20480%20Q300%20420%20900%20500%20V600%20H0Z%22%20fill%3D%22%232f6b4f%22%2F%3E%3C%2Fsvg%3E"
   alt="The north ridge in early May"
->`},parameters:{confection:{tag:`cf-masonry`}}},en=[`Sample1`,`Sample2`,`Sample3`],R.parameters={...R.parameters,docs:{...R.parameters?.docs,source:{originalSource:`{
+>`},parameters:{confection:{tag:`cf-masonry`}}},dn=[`Sample1`,`Sample2`,`Sample3`],F.parameters={...F.parameters,docs:{...F.parameters?.docs,source:{originalSource:`{
   "name": "News cards",
   "args": {
     "columnWidth": "md",
@@ -977,7 +1199,7 @@ None.
       "tag": "cf-masonry"
     }
   }
-}`,...R.parameters?.docs?.source}}},z.parameters={...z.parameters,docs:{...z.parameters?.docs,source:{originalSource:`{
+}`,...F.parameters?.docs?.source}}},I.parameters={...I.parameters,docs:{...I.parameters?.docs,source:{originalSource:`{
   "name": "Quotes in narrow columns, tight gap",
   "args": {
     "columnWidth": "sm",
@@ -991,7 +1213,7 @@ None.
       "tag": "cf-masonry"
     }
   }
-}`,...z.parameters?.docs?.source}}},B.parameters={...B.parameters,docs:{...B.parameters?.docs,source:{originalSource:`{
+}`,...I.parameters?.docs?.source}}},L.parameters={...L.parameters,docs:{...L.parameters?.docs,source:{originalSource:`{
   "name": "Pictures in rows of one height",
   "args": {
     "columnWidth": "md",
@@ -1005,7 +1227,7 @@ None.
       "tag": "cf-masonry"
     }
   }
-}`,...B.parameters?.docs?.source}}}})))()}var nn=e({Sample1:()=>V,Sample2:()=>H,Sample3:()=>U,__namedExportsOrder:()=>an,default:()=>rn}),rn,V,H,U,an;function on(){return(on=t((()=>{a(),rn={render:d,id:`components-layout-primitives-scroll-wrapper`,title:`Components/Layout primitives/Scroll wrapper: cf-scroll-wrapper`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},framed:{control:`boolean`,name:`framed`,description:`Draws a border and a surface around the scrolling region.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},hiddenLabel:{control:`text`,name:`hiddenLabel`,description:`The accessible name of the scrolling region when it has no visible label.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},label:{control:`text`,name:`label`,description:`The accessible name of the item, read by a screen reader.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-scroll-wrapper slot ":{name:`default`,description:`The content that scrolls: a table, a chart, or a code sample.`,control:!1,table:{category:`Slots`}},"cf-scroll-wrapper event cf-blur":{name:`cf-blur`,description:`After it loses the focus.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-scroll-wrapper event cf-click":{name:`cf-click`,description:"When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.",control:!1,table:{category:`Events`,type:{summary:`HeldKeys`}}},"cf-scroll-wrapper event cf-focus":{name:`cf-focus`,description:"After it gets the focus. The `cf-blur` of the component that had the focus comes first.",control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-scroll-wrapper event cf-key-down":{name:`cf-key-down`,description:"When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-scroll-wrapper event cf-key-up":{name:`cf-key-up`,description:"When a key comes up while it has the focus. `detail.key` is the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}}},parameters:{docs:{description:{component:"A scroll wrapper lets content that is wider than the page, such as a table or a code sample, scroll sideways inside its own region, so the page does not scroll sideways. The content is what is between the tags. The region has a name: the visible `label`, or the `hidden-label` when there is no visible one. Edge shadows show where more content lies past an edge.\n\n`<cf-scroll-wrapper>`"}},confection:{title:`Scroll wrapper`,guidance:`## When to use
+}`,...L.parameters?.docs?.source}}}})))()}var tr=e({Sample1:()=>R,Sample2:()=>z,Sample3:()=>B,__namedExportsOrder:()=>rr,default:()=>nr}),nr,R,z,B,rr;function ir(){return(ir=t((()=>{a(),nr={render:u,id:`components-layout-primitives-scroll-wrapper`,title:`Components/Layout primitives/Scroll wrapper: cf-scroll-wrapper`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},framed:{control:`boolean`,name:`framed`,description:`Draws a border and a surface around the scrolling region.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},hiddenLabel:{control:`text`,name:`hiddenLabel`,description:`The accessible name of the scrolling region when it has no visible label.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},label:{control:`text`,name:`label`,description:`The accessible name of the item, read by a screen reader.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-scroll-wrapper slot ":{name:`default`,description:`The content that scrolls: a table, a chart, or a code sample.`,control:!1,table:{category:`Slots`}},"cf-scroll-wrapper event cf-blur":{name:`cf-blur`,description:`After it loses the focus.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-scroll-wrapper event cf-click":{name:`cf-click`,description:"When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.",control:!1,table:{category:`Events`,type:{summary:`HeldKeys`}}},"cf-scroll-wrapper event cf-focus":{name:`cf-focus`,description:"After it gets the focus. The `cf-blur` of the component that had the focus comes first.",control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-scroll-wrapper event cf-key-down":{name:`cf-key-down`,description:"When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-scroll-wrapper event cf-key-up":{name:`cf-key-up`,description:"When a key comes up while it has the focus. `detail.key` is the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}}},parameters:{docs:{description:{component:"A scroll wrapper lets content that is wider than the page, such as a table or a code sample, scroll sideways inside its own region, so the page does not scroll sideways. The content is what is between the tags. The region has a name: the visible `label`, or the `hidden-label` when there is no visible one. Edge shadows show where more content lies past an edge.\n\n`<cf-scroll-wrapper>`"}},confection:{title:`Scroll wrapper`,guidance:`## When to use
 
 - A wide chart, diagram, or code sample that cannot reflow at 320 CSS pixels.
 - A table that has no scrolling frame of its own.
@@ -1050,7 +1272,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
 - [\`table\`](?path=/docs/components-data-display-table--docs), [\`data-table\`](?path=/docs/components-data-display-data-table--docs): contain their own scrolling frame and need no wrapper.
 - [\`figure-and-caption\`](?path=/docs/components-content-figure-and-caption--docs): a figure whose media frame scrolls sideways for a table.
 - [\`caption-text\`](?path=/docs/components-text-styles-caption-text--docs): the style of the \`label\` part.
-- [\`stack\`](?path=/docs/components-layout-primitives-stack--docs): spaces the wrapper from other blocks.`,components:{"cf-scroll-wrapper":{attributes:{framed:`framed`,hiddenLabel:`hidden-label`,label:`label`},defaults:{framed:!1,hiddenLabel:``,label:``}}},events:[`cf-blur`,`cf-click`,`cf-focus`,`cf-key-down`,`cf-key-up`]}}},V={name:`Framed chart that scrolls`,args:{innerHTML:`<div style="max-inline-size: 40rem">
+- [\`stack\`](?path=/docs/components-layout-primitives-stack--docs): spaces the wrapper from other blocks.`,components:{"cf-scroll-wrapper":{attributes:{framed:`framed`,hiddenLabel:`hidden-label`,label:`label`},defaults:{framed:!1,hiddenLabel:``,label:``}}},events:[`cf-blur`,`cf-click`,`cf-focus`,`cf-key-down`,`cf-key-up`]}}},R={name:`Framed chart that scrolls`,args:{innerHTML:`<div style="max-inline-size: 40rem">
   <cf-scroll-wrapper
     framed
     label="Monthly cloud spend, November 2025 to October 2026"
@@ -1354,7 +1576,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
       </text>
     </svg>
   </cf-scroll-wrapper>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},H={name:`Plain chart that scrolls`,args:{innerHTML:`<div style="max-inline-size: 40rem">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},z={name:`Plain chart that scrolls`,args:{innerHTML:`<div style="max-inline-size: 40rem">
   <cf-scroll-wrapper hidden-label="Monthly cloud spend across all teams">
     <svg
       width="1152"
@@ -1654,7 +1876,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
       </text>
     </svg>
   </cf-scroll-wrapper>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},U={name:`Nothing to scroll`,args:{innerHTML:`<div style="max-inline-size: 40rem">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},B={name:`Nothing to scroll`,args:{innerHTML:`<div style="max-inline-size: 40rem">
   <cf-scroll-wrapper
     framed
     label="Monthly cloud spend, August to October 2026"
@@ -1742,7 +1964,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
       </text>
     </svg>
   </cf-scroll-wrapper>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},an=[`Sample1`,`Sample2`,`Sample3`],V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},rr=[`Sample1`,`Sample2`,`Sample3`],R.parameters={...R.parameters,docs:{...R.parameters?.docs,source:{originalSource:`{
   "name": "Framed chart that scrolls",
   "args": {
     "innerHTML": "<div style=\\"max-inline-size: 40rem\\">\\n  <cf-scroll-wrapper\\n    framed\\n    label=\\"Monthly cloud spend, November 2025 to October 2026\\"\\n    hidden-label=\\"Monthly cloud spend across all teams\\"\\n  >\\n    <svg\\n      width=\\"1152\\"\\n      height=\\"200\\"\\n      viewBox=\\"0 0 1152 200\\"\\n      role=\\"img\\"\\n      style=\\"max-inline-size: none\\"\\n      aria-label=\\"Monthly cloud spend, Nov 2025 to Oct 2026, from $312K to $412K\\"\\n    >\\n      <rect\\n        x=\\"24\\"\\n        y=\\"69\\"\\n        width=\\"48\\"\\n        height=\\"91\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"48\\"\\n        y=\\"61\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        $312K\\n      </text>\\n      <text\\n        x=\\"48\\"\\n        y=\\"184\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        Nov 2025\\n      </text>\\n      <rect\\n        x=\\"120\\"\\n        y=\\"67\\"\\n        width=\\"48\\"\\n        height=\\"93\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"144\\"\\n        y=\\"59\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        $318K\\n      </text>\\n      <text\\n        x=\\"144\\"\\n        y=\\"184\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        Dec 2025\\n      </text>\\n      <rect\\n        x=\\"216\\"\\n        y=\\"65\\"\\n        width=\\"48\\"\\n        height=\\"95\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"240\\"\\n        y=\\"57\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        $325K\\n      </text>\\n      <text\\n        x=\\"240\\"\\n        y=\\"184\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        Jan 2026\\n      </text>\\n      <rect\\n        x=\\"312\\"\\n        y=\\"64\\"\\n        width=\\"48\\"\\n        height=\\"96\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"336\\"\\n        y=\\"56\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        $331K\\n      </text>\\n      <text\\n        x=\\"336\\"\\n        y=\\"184\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        Feb 2026\\n      </text>\\n      <rect\\n        x=\\"408\\"\\n        y=\\"61\\"\\n        width=\\"48\\"\\n        height=\\"99\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"432\\"\\n        y=\\"53\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        $340K\\n      </text>\\n      <text\\n        x=\\"432\\"\\n        y=\\"184\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        Mar 2026\\n      </text>\\n      <rect\\n        x=\\"504\\"\\n        y=\\"58\\"\\n        width=\\"48\\"\\n        height=\\"102\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"528\\"\\n        y=\\"50\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        $349K\\n      </text>\\n      <text\\n        x=\\"528\\"\\n        y=\\"184\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        Apr 2026\\n      </text>\\n      <rect\\n        x=\\"600\\"\\n        y=\\"57\\"\\n        width=\\"48\\"\\n        height=\\"103\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"624\\"\\n        y=\\"49\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        $355K\\n      </text>\\n      <text\\n        x=\\"624\\"\\n        y=\\"184\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        May 2026\\n      </text>\\n      <rect\\n        x=\\"696\\"\\n        y=\\"53\\"\\n        width=\\"48\\"\\n        height=\\"107\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"720\\"\\n        y=\\"45\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        $368K\\n      </text>\\n      <text\\n        x=\\"720\\"\\n        y=\\"184\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        Jun 2026\\n      </text>\\n      <rect\\n        x=\\"792\\"\\n        y=\\"50\\"\\n        width=\\"48\\"\\n        height=\\"110\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"816\\"\\n        y=\\"42\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        $377K\\n      </text>\\n      <text\\n        x=\\"816\\"\\n        y=\\"184\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        Jul 2026\\n      </text>\\n      <rect\\n        x=\\"888\\"\\n        y=\\"48\\"\\n        width=\\"48\\"\\n        height=\\"112\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"912\\"\\n        y=\\"40\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        $386K\\n      </text>\\n      <text\\n        x=\\"912\\"\\n        y=\\"184\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        Aug 2026\\n      </text>\\n      <rect\\n        x=\\"984\\"\\n        y=\\"44\\"\\n        width=\\"48\\"\\n        height=\\"116\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"1008\\"\\n        y=\\"36\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        $399K\\n      </text>\\n      <text\\n        x=\\"1008\\"\\n        y=\\"184\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        Sep 2026\\n      </text>\\n      <rect\\n        x=\\"1080\\"\\n        y=\\"40\\"\\n        width=\\"48\\"\\n        height=\\"120\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"1104\\"\\n        y=\\"32\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        $412K\\n      </text>\\n      <text\\n        x=\\"1104\\"\\n        y=\\"184\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        Oct 2026\\n      </text>\\n    </svg>\\n  </cf-scroll-wrapper>\\n</div>"
@@ -1755,7 +1977,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
       ]
     }
   }
-}`,...V.parameters?.docs?.source}}},H.parameters={...H.parameters,docs:{...H.parameters?.docs,source:{originalSource:`{
+}`,...R.parameters?.docs?.source}}},z.parameters={...z.parameters,docs:{...z.parameters?.docs,source:{originalSource:`{
   "name": "Plain chart that scrolls",
   "args": {
     "innerHTML": "<div style=\\"max-inline-size: 40rem\\">\\n  <cf-scroll-wrapper hidden-label=\\"Monthly cloud spend across all teams\\">\\n    <svg\\n      width=\\"1152\\"\\n      height=\\"200\\"\\n      viewBox=\\"0 0 1152 200\\"\\n      role=\\"img\\"\\n      style=\\"max-inline-size: none\\"\\n      aria-label=\\"Monthly cloud spend, Nov 2025 to Oct 2026, from $312K to $412K\\"\\n    >\\n      <rect\\n        x=\\"24\\"\\n        y=\\"69\\"\\n        width=\\"48\\"\\n        height=\\"91\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"48\\"\\n        y=\\"61\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        $312K\\n      </text>\\n      <text\\n        x=\\"48\\"\\n        y=\\"184\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        Nov 2025\\n      </text>\\n      <rect\\n        x=\\"120\\"\\n        y=\\"67\\"\\n        width=\\"48\\"\\n        height=\\"93\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"144\\"\\n        y=\\"59\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        $318K\\n      </text>\\n      <text\\n        x=\\"144\\"\\n        y=\\"184\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        Dec 2025\\n      </text>\\n      <rect\\n        x=\\"216\\"\\n        y=\\"65\\"\\n        width=\\"48\\"\\n        height=\\"95\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"240\\"\\n        y=\\"57\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        $325K\\n      </text>\\n      <text\\n        x=\\"240\\"\\n        y=\\"184\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        Jan 2026\\n      </text>\\n      <rect\\n        x=\\"312\\"\\n        y=\\"64\\"\\n        width=\\"48\\"\\n        height=\\"96\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"336\\"\\n        y=\\"56\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        $331K\\n      </text>\\n      <text\\n        x=\\"336\\"\\n        y=\\"184\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        Feb 2026\\n      </text>\\n      <rect\\n        x=\\"408\\"\\n        y=\\"61\\"\\n        width=\\"48\\"\\n        height=\\"99\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"432\\"\\n        y=\\"53\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        $340K\\n      </text>\\n      <text\\n        x=\\"432\\"\\n        y=\\"184\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        Mar 2026\\n      </text>\\n      <rect\\n        x=\\"504\\"\\n        y=\\"58\\"\\n        width=\\"48\\"\\n        height=\\"102\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"528\\"\\n        y=\\"50\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        $349K\\n      </text>\\n      <text\\n        x=\\"528\\"\\n        y=\\"184\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        Apr 2026\\n      </text>\\n      <rect\\n        x=\\"600\\"\\n        y=\\"57\\"\\n        width=\\"48\\"\\n        height=\\"103\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"624\\"\\n        y=\\"49\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        $355K\\n      </text>\\n      <text\\n        x=\\"624\\"\\n        y=\\"184\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        May 2026\\n      </text>\\n      <rect\\n        x=\\"696\\"\\n        y=\\"53\\"\\n        width=\\"48\\"\\n        height=\\"107\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"720\\"\\n        y=\\"45\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        $368K\\n      </text>\\n      <text\\n        x=\\"720\\"\\n        y=\\"184\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        Jun 2026\\n      </text>\\n      <rect\\n        x=\\"792\\"\\n        y=\\"50\\"\\n        width=\\"48\\"\\n        height=\\"110\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"816\\"\\n        y=\\"42\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        $377K\\n      </text>\\n      <text\\n        x=\\"816\\"\\n        y=\\"184\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        Jul 2026\\n      </text>\\n      <rect\\n        x=\\"888\\"\\n        y=\\"48\\"\\n        width=\\"48\\"\\n        height=\\"112\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"912\\"\\n        y=\\"40\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        $386K\\n      </text>\\n      <text\\n        x=\\"912\\"\\n        y=\\"184\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        Aug 2026\\n      </text>\\n      <rect\\n        x=\\"984\\"\\n        y=\\"44\\"\\n        width=\\"48\\"\\n        height=\\"116\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"1008\\"\\n        y=\\"36\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        $399K\\n      </text>\\n      <text\\n        x=\\"1008\\"\\n        y=\\"184\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        Sep 2026\\n      </text>\\n      <rect\\n        x=\\"1080\\"\\n        y=\\"40\\"\\n        width=\\"48\\"\\n        height=\\"120\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"1104\\"\\n        y=\\"32\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        $412K\\n      </text>\\n      <text\\n        x=\\"1104\\"\\n        y=\\"184\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        Oct 2026\\n      </text>\\n    </svg>\\n  </cf-scroll-wrapper>\\n</div>"
@@ -1768,7 +1990,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
       ]
     }
   }
-}`,...H.parameters?.docs?.source}}},U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
+}`,...z.parameters?.docs?.source}}},B.parameters={...B.parameters,docs:{...B.parameters?.docs,source:{originalSource:`{
   "name": "Nothing to scroll",
   "args": {
     "innerHTML": "<div style=\\"max-inline-size: 40rem\\">\\n  <cf-scroll-wrapper\\n    framed\\n    label=\\"Monthly cloud spend, August to October 2026\\"\\n    hidden-label=\\"Monthly cloud spend across all teams\\"\\n  >\\n    <svg\\n      width=\\"288\\"\\n      height=\\"200\\"\\n      viewBox=\\"0 0 288 200\\"\\n      role=\\"img\\"\\n      style=\\"max-inline-size: none\\"\\n      aria-label=\\"Monthly cloud spend, Aug 2026 to Oct 2026, from $386K to $412K\\"\\n    >\\n      <rect\\n        x=\\"24\\"\\n        y=\\"48\\"\\n        width=\\"48\\"\\n        height=\\"112\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"48\\"\\n        y=\\"40\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        $386K\\n      </text>\\n      <text\\n        x=\\"48\\"\\n        y=\\"184\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        Aug 2026\\n      </text>\\n      <rect\\n        x=\\"120\\"\\n        y=\\"44\\"\\n        width=\\"48\\"\\n        height=\\"116\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"144\\"\\n        y=\\"36\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        $399K\\n      </text>\\n      <text\\n        x=\\"144\\"\\n        y=\\"184\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        Sep 2026\\n      </text>\\n      <rect\\n        x=\\"216\\"\\n        y=\\"40\\"\\n        width=\\"48\\"\\n        height=\\"120\\"\\n        rx=\\"4\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"240\\"\\n        y=\\"32\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        $412K\\n      </text>\\n      <text\\n        x=\\"240\\"\\n        y=\\"184\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"font-family: var(--cf-type-label-md-font-family); font-size: var(--cf-type-label-md-font-size); fill: var(--cf-color-text-secondary)\\"\\n      >\\n        Oct 2026\\n      </text>\\n    </svg>\\n  </cf-scroll-wrapper>\\n</div>"
@@ -1781,7 +2003,401 @@ The table of settings above lists every event it sends. The page [Events](?path=
       ]
     }
   }
-}`,...U.parameters?.docs?.source}}}})))()}var sn=e({Sample1:()=>W,Sample2:()=>G,Sample3:()=>K,__namedExportsOrder:()=>ln,default:()=>cn}),cn,W,G,K,ln;function un(){return(un=t((()=>{a(),cn={render:d,id:`components-layout-primitives-splitter`,title:`Components/Layout primitives/Splitter: cf-splitter`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},label:{control:`text`,name:`label`,description:'What the handle resizes, for screen readers, such as "Resize the list". Without it, the text `resizePanel` of the language of the page: "Resize panel" in English.',table:{category:`Settings`,type:{summary:`string`}}},max:{control:`number`,name:`max`,description:`The most that the user can give the first pane, in percent.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`80`}}},min:{control:`number`,name:`min`,description:`The least that the user can give the first pane, in percent.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`20`}}},orientation:{control:`select`,options:[`horizontal`,`vertical`],name:`orientation`,description:`Where the panes are: side by side (horizontal), or one above the other (vertical).`,table:{category:`Settings`,type:{summary:`'horizontal' | 'vertical'`},defaultValue:{summary:`"horizontal"`}}},size:{control:`number`,name:`size`,description:`The part of the space that the first pane takes, in percent.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`50`}}},"cf-splitter slot end":{name:`end`,description:`The second pane.`,control:!1,table:{category:`Slots`}},"cf-splitter slot start":{name:`start`,description:`The first pane: at the left in a left to right language, or at the top.`,control:!1,table:{category:`Slots`}},"cf-splitter event cf-resize":{name:`cf-resize`,description:"The user moved the handle. The detail holds `size`, in percent.",control:!1,table:{category:`Events`,type:{summary:`{ size: number; }`}}}},parameters:{docs:{description:{component:`Two panes that share a space, and a handle that the user moves to give one of them more of it: with a mouse, a finger, or the keyboard. Each pane scrolls by itself. Panes side by side come one under the other, without the handle, where the element is narrower than 480 pixels. Three or more panes are a splitter inside a pane of another one.
+}`,...B.parameters?.docs?.source}}}})))()}var ar=e({Sample1:()=>V,Sample2:()=>H,Sample3:()=>U,__namedExportsOrder:()=>sr,default:()=>or}),or,V,H,U,sr;function cr(){return(cr=t((()=>{a(),or={render:u,id:`components-layout-primitives-split-panel`,title:`Components/Layout primitives/Split panel: cf-split-panel cf-split-panel-trigger`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},backLabel:{control:`text`,name:`backLabel`,description:'The text of the link that goes back. Without it, the text `back` of the language of the page: "Back" in English.',table:{category:`Settings`,type:{summary:`string`}}},closeLabel:{control:`text`,name:`closeLabel`,description:'The text of the button that closes the panel. Without it, the text `closePanel` of the language of the page: "Close panel" in English.',table:{category:`Settings`,type:{summary:`string`}}},headingLevel:{control:`number`,name:`headingLevel`,description:`The level of the heading, from 1 to 6, that fits the outline of the page.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`2`}}},label:{control:`text`,name:`label`,description:`The accessible name of the layout.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},loading:{control:`boolean`,name:`loading`,description:`Shows that content is loading.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},loadingLabel:{control:`text`,name:`loadingLabel`,description:'What is loading in the panel, as a message for screen readers. Without it, the text `loadingPanel` of the language of the page: "Loading the panel" in English.',table:{category:`Settings`,type:{summary:`string`}}},open:{control:`boolean`,name:`open`,description:`Whether the panel is shown.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},panelHeading:{control:`text`,name:`panelHeading`,description:`The title of the panel.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},size:{control:`number`,name:`size`,description:`The size of the panel, as a percent of the layout.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`33`}}},status:{control:`text`,name:`status`,description:`A message announced to screen readers politely, such as "Showing the details of the project".`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},variant:{control:`select`,options:[`side`,`bottom`],name:`variant`,description:`Where the panel sits at the wide range: side or bottom.`,table:{category:`Settings`,type:{summary:`'side' | 'bottom'`},defaultValue:{summary:`"side"`}}},"cf-split-panel slot ":{name:`default`,description:`The main content, normally a table of records.`,control:!1,table:{category:`Slots`}},"cf-split-panel slot panel":{name:`panel`,description:"The body of the panel. Not drawn while `loading` is set.",control:!1,table:{category:`Slots`}},"cf-split-panel event cf-blur":{name:`cf-blur`,description:`After it loses the focus.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-split-panel event cf-click":{name:`cf-click`,description:"When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.",control:!1,table:{category:`Events`,type:{summary:`HeldKeys`}}},"cf-split-panel event cf-close":{name:`cf-close`,description:`The reader closed the panel, with the close button, the back button, or Escape.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-split-panel event cf-focus":{name:`cf-focus`,description:"After it gets the focus. The `cf-blur` of the component that had the focus comes first.",control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-split-panel event cf-key-down":{name:`cf-key-down`,description:"When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-split-panel event cf-key-up":{name:`cf-key-up`,description:"When a key comes up while it has the focus. `detail.key` is the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-split-panel event cf-resize":{name:`cf-resize`,description:"The panel size changed. The detail holds `size`, in percent.",control:!1,table:{category:`Events`,type:{summary:`{ size: number; }`}}},"cf-split-panel-trigger action":{control:!1,name:`action`,description:'The words read after the name of the trigger. Without it, the text `showDetails` of the language of the page: "Show details" in English.',table:{category:`Settings of cf-split-panel-trigger`,type:{summary:`string`}}},"cf-split-panel-trigger expanded":{control:!1,name:`expanded`,description:`Marks the trigger whose record the panel shows.`,table:{category:`Settings of cf-split-panel-trigger`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},"cf-split-panel-trigger slot ":{name:`default`,description:`The name of the record.`,control:!1,table:{category:`Slots of cf-split-panel-trigger`}},"cf-split-panel-trigger event cf-blur":{name:`cf-blur`,description:`After it loses the focus.`,control:!1,table:{category:`Events of cf-split-panel-trigger`,type:{summary:`void`}}},"cf-split-panel-trigger event cf-click":{name:`cf-click`,description:"When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.",control:!1,table:{category:`Events of cf-split-panel-trigger`,type:{summary:`HeldKeys`}}},"cf-split-panel-trigger event cf-focus":{name:`cf-focus`,description:"After it gets the focus. The `cf-blur` of the component that had the focus comes first.",control:!1,table:{category:`Events of cf-split-panel-trigger`,type:{summary:`void`}}},"cf-split-panel-trigger event cf-key-down":{name:`cf-key-down`,description:"When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.",control:!1,table:{category:`Events of cf-split-panel-trigger`,type:{summary:`KeyDetail`}}},"cf-split-panel-trigger event cf-key-up":{name:`cf-key-up`,description:"When a key comes up while it has the focus. `detail.key` is the key.",control:!1,table:{category:`Events of cf-split-panel-trigger`,type:{summary:`KeyDetail`}}}},parameters:{docs:{description:{component:"A split panel shows a panel beside the main content, so a reader works in the main content while the panel stays in view. The main content is the content between the tags, normally a table. The panel body is the content of the `panel` slot, and the panel title is the `panel-heading` attribute. The reader resizes the panel with the divider, by dragging it or with the keyboard, between 20 and 50 percent of the width. Below the wide range the panel replaces the main content, and a back button returns to it. The consumer opens the panel by setting `open` and `panel-heading` when the reader chooses a record, and puts `aria-expanded` on the control that opened it. When the panel closes, focus returns to the control the reader last used in the main content.\n\n`<cf-split-panel>` `<cf-split-panel-trigger>`"}},confection:{title:`Split panel`,guidance:`## When to use
+
+- A table of records with a panel that shows the selected record, where the reader compares several records in turn.
+- An editing screen with a live preview or a help panel beside it.
+- A review screen with the document in the main content and the review checklist in the panel.
+
+## When not to use
+
+- A list and a detail that are 2 views of the same task on a narrow screen: use [\`list-and-detail\`](?path=/docs/components-layout-primitives-list-and-detail--docs).
+- A record that needs a whole page: give it a page of its own, with [\`tabs\`](?path=/docs/components-navigation-tabs--docs) for its sections.
+- A short message or confirmation: use a [\`modal-dialog\`](?path=/docs/components-overlays-modal-dialog--docs) or an [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs).
+- Content that the reader needs once: link to it.
+
+## Content rules
+
+1. The panel title names the record or the topic: "storefront-prod", "Help for this form". It never says "Details".
+2. The control that opens the panel names what opens: "Show details", "Open the checklist".
+3. The panel holds 1 task. Content that needs more than the panel scroll height moves to a page of its own.
+4. The close button says "Close panel". It has a visible text label or a \`title\` and accessible name that say so.
+
+## Accessibility
+
+- 1.3.1 Info and relationships: the panel is a \`complementary\` landmark labelled by its title.
+- 2.1.1 Keyboard: on the divider, the arrow keys move it by 1 step of [\`space.200\`](?path=/story/tokens-spacing--all), Home and End set the panel to its minimum or maximum width, and Enter toggles between the last width and the minimum width. A drag is not the only way to resize.
+- 2.5.7 Dragging movements: a double click on the divider switches between the smallest size and the one before, so both are reached without a drag.
+- 2.4.3 Focus order: the panel follows \`main\` in the DOM and on the screen, and focus returns to the opener on close.
+- 4.1.3 Status messages: a change in the panel content is announced in the polite status region.
+- 1.3.1 Info and relationships: the panel title is a heading at the level of \`heading-level\` (1 to 6, default 2).
+- 1.4.10 Reflow: the panel replaces \`main\` at 320 CSS pixels.
+- ARIA pattern: Window Splitter.
+
+## Events
+
+Listen on the \`<cf-split-panel>\` itself:
+
+\`\`\`js
+document.querySelector('cf-split-panel').addEventListener('cf-close', (event) => console.log(event.detail));
+\`\`\`
+
+A listener on it also hears the events of the components that you put inside it. \`event.target\` is the one that sent the event.
+
+Listen on the \`<cf-split-panel-trigger>\` itself:
+
+\`\`\`js
+document.querySelector('cf-split-panel-trigger').addEventListener('cf-blur', (event) => console.log(event.detail));
+\`\`\`
+
+A listener on it also hears the events of the components that you put inside it. \`event.target\` is the one that sent the event.
+
+The table of settings above lists every event it sends. The page [Events](?path=/story/events--events) says what each event carries and where it goes.
+
+## Related items
+
+- [\`grid\`](?path=/docs/components-layout-primitives-grid--docs): a side column that does not resize or close.
+- [\`list-and-detail\`](?path=/docs/components-layout-primitives-list-and-detail--docs): the list and detail layout that becomes 2 views on narrow screens.
+- [\`data-table\`](?path=/docs/components-data-display-data-table--docs): the usual \`main\` content.
+- [\`splitter\`](?path=/docs/components-layout-primitives-splitter--docs): two panes that the user resizes, without a title or a close button.
+- [\`modal-dialog\`](?path=/docs/components-overlays-modal-dialog--docs): for a task that must finish before the user continues.`,components:{"cf-split-panel":{attributes:{backLabel:`back-label`,closeLabel:`close-label`,headingLevel:`heading-level`,label:`label`,loading:`loading`,loadingLabel:`loading-label`,open:`open`,panelHeading:`panel-heading`,size:`size`,status:`status`,variant:`variant`},defaults:{headingLevel:2,label:``,loading:!1,open:!1,panelHeading:``,size:33,status:``,variant:`side`}},"cf-split-panel-trigger":{attributes:{action:`action`,expanded:`expanded`},defaults:{expanded:!1}}},events:[`cf-blur`,`cf-click`,`cf-close`,`cf-focus`,`cf-key-down`,`cf-key-up`,`cf-resize`,`cf-blur`,`cf-click`,`cf-focus`,`cf-key-down`,`cf-key-up`]}}},V={name:`Panel open beside the table`,args:{headingLevel:2,label:`Projects and details`,loading:!1,open:!0,panelHeading:`storefront-prod`,size:33,status:``,variant:`side`,backLabel:`Back to projects`,innerHTML:`<cf-table
+  stacked
+  label="Projects, with the spend this month. Select a project name to show its details."
+  data-inner="projects"
+>
+  <cf-split-panel-trigger slot="project-storefront-prod" expanded>storefront-prod</cf-split-panel-trigger>
+  <cf-split-panel-trigger slot="project-records-dev">records-dev</cf-split-panel-trigger>
+  <cf-split-panel-trigger slot="project-booking-portal-prod">booking-portal-prod</cf-split-panel-trigger>
+  <cf-split-panel-trigger slot="project-phone-line-prod">phone-line-prod</cf-split-panel-trigger>
+  <cf-split-panel-trigger slot="project-records-lake-prod">records-lake-prod</cf-split-panel-trigger>
+</cf-table>
+<cf-progress-bar
+  slot="panel"
+  measure
+  label="Spent this month"
+  value-text="$48,200 of $60,000"
+  value="80"
+></cf-progress-bar>
+<cf-key-value-list slot="panel" variant="bordered">
+  <cf-key-value-list-row label="Team">Storefront team</cf-key-value-list-row>
+  <cf-key-value-list-row label="Environment">Production</cf-key-value-list-row>
+  <cf-key-value-list-row label="Region">Region one</cf-key-value-list-row>
+  <cf-key-value-list-row label="Open findings">2</cf-key-value-list-row>
+</cf-key-value-list>`,innerSettings:{projects:{columns:[{label:`Project`},{label:`Environment`},{label:`Spent this month`},{label:`Budget`}],rows:[[{slot:`project-storefront-prod`},`Production`,`$48,200`,{text:`On budget`,tone:`success`}],[{slot:`project-records-dev`},`Development`,`$2,480`,{text:`On budget`,tone:`success`}],[{slot:`project-booking-portal-prod`},`Production`,`$71,900`,{text:`Near budget limit`,tone:`warning`}],[{slot:`project-phone-line-prod`},`Production`,`$31,750`,{text:`Over budget`,tone:`error`}],[{slot:`project-records-lake-prod`},`Production`,`$22,400`,{text:`On budget`,tone:`success`}]]}}},parameters:{confection:{tag:`cf-split-panel`}}},H={name:`Panel closed`,args:{headingLevel:2,label:`Projects and details`,loading:!1,open:!1,panelHeading:``,size:33,status:``,variant:`side`,innerHTML:`<cf-table
+  stacked
+  label="Projects, with the spend this month. Select a project name to show its details."
+  data-inner="projects"
+>
+  <cf-split-panel-trigger slot="project-storefront-prod">storefront-prod</cf-split-panel-trigger>
+  <cf-split-panel-trigger slot="project-records-dev">records-dev</cf-split-panel-trigger>
+  <cf-split-panel-trigger slot="project-booking-portal-prod">booking-portal-prod</cf-split-panel-trigger>
+  <cf-split-panel-trigger slot="project-phone-line-prod">phone-line-prod</cf-split-panel-trigger>
+  <cf-split-panel-trigger slot="project-records-lake-prod">records-lake-prod</cf-split-panel-trigger>
+</cf-table>`,innerSettings:{projects:{columns:[{label:`Project`},{label:`Environment`},{label:`Spent this month`},{label:`Budget`}],rows:[[{slot:`project-storefront-prod`},`Production`,`$48,200`,{text:`On budget`,tone:`success`}],[{slot:`project-records-dev`},`Development`,`$2,480`,{text:`On budget`,tone:`success`}],[{slot:`project-booking-portal-prod`},`Production`,`$71,900`,{text:`Near budget limit`,tone:`warning`}],[{slot:`project-phone-line-prod`},`Production`,`$31,750`,{text:`Over budget`,tone:`error`}],[{slot:`project-records-lake-prod`},`Production`,`$22,400`,{text:`On budget`,tone:`success`}]]}}},parameters:{confection:{tag:`cf-split-panel`}}},U={name:`Panel at the bottom, wide`,args:{headingLevel:2,label:`Projects and details`,loading:!1,open:!0,panelHeading:`booking-portal-prod`,size:50,status:``,variant:`bottom`,innerHTML:`<cf-table
+  stacked
+  label="Projects, with the spend this month. Select a project name to show its details."
+  data-inner="projects"
+>
+  <cf-split-panel-trigger slot="project-storefront-prod">storefront-prod</cf-split-panel-trigger>
+  <cf-split-panel-trigger slot="project-records-dev">records-dev</cf-split-panel-trigger>
+  <cf-split-panel-trigger slot="project-booking-portal-prod">booking-portal-prod</cf-split-panel-trigger>
+  <cf-split-panel-trigger slot="project-phone-line-prod">phone-line-prod</cf-split-panel-trigger>
+  <cf-split-panel-trigger slot="project-records-lake-prod">records-lake-prod</cf-split-panel-trigger>
+</cf-table>
+<cf-progress-bar
+  slot="panel"
+  measure
+  label="Spent this month"
+  value-text="$71,900 of $75,000"
+  value="96"
+  variant="warning"
+></cf-progress-bar>
+<cf-key-value-list slot="panel" variant="bordered">
+  <cf-key-value-list-row label="Team">Operations team</cf-key-value-list-row>
+  <cf-key-value-list-row label="Environment">Production</cf-key-value-list-row>
+  <cf-key-value-list-row label="Region">Region one</cf-key-value-list-row>
+  <cf-key-value-list-row label="Open findings">5</cf-key-value-list-row>
+</cf-key-value-list>`,innerSettings:{projects:{columns:[{label:`Project`},{label:`Environment`},{label:`Spent this month`},{label:`Budget`}],rows:[[{slot:`project-storefront-prod`},`Production`,`$48,200`,{text:`On budget`,tone:`success`}],[{slot:`project-records-dev`},`Development`,`$2,480`,{text:`On budget`,tone:`success`}],[{slot:`project-booking-portal-prod`},`Production`,`$71,900`,{text:`Near budget limit`,tone:`warning`}],[{slot:`project-phone-line-prod`},`Production`,`$31,750`,{text:`Over budget`,tone:`error`}],[{slot:`project-records-lake-prod`},`Production`,`$22,400`,{text:`On budget`,tone:`success`}]]}}},parameters:{confection:{tag:`cf-split-panel`}}},sr=[`Sample1`,`Sample2`,`Sample3`],V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
+  "name": "Panel open beside the table",
+  "args": {
+    "headingLevel": 2,
+    "label": "Projects and details",
+    "loading": false,
+    "open": true,
+    "panelHeading": "storefront-prod",
+    "size": 33,
+    "status": "",
+    "variant": "side",
+    "backLabel": "Back to projects",
+    "innerHTML": "<cf-table\\n  stacked\\n  label=\\"Projects, with the spend this month. Select a project name to show its details.\\"\\n  data-inner=\\"projects\\"\\n>\\n  <cf-split-panel-trigger slot=\\"project-storefront-prod\\" expanded>storefront-prod</cf-split-panel-trigger>\\n  <cf-split-panel-trigger slot=\\"project-records-dev\\">records-dev</cf-split-panel-trigger>\\n  <cf-split-panel-trigger slot=\\"project-booking-portal-prod\\">booking-portal-prod</cf-split-panel-trigger>\\n  <cf-split-panel-trigger slot=\\"project-phone-line-prod\\">phone-line-prod</cf-split-panel-trigger>\\n  <cf-split-panel-trigger slot=\\"project-records-lake-prod\\">records-lake-prod</cf-split-panel-trigger>\\n</cf-table>\\n<cf-progress-bar\\n  slot=\\"panel\\"\\n  measure\\n  label=\\"Spent this month\\"\\n  value-text=\\"$48,200 of $60,000\\"\\n  value=\\"80\\"\\n></cf-progress-bar>\\n<cf-key-value-list slot=\\"panel\\" variant=\\"bordered\\">\\n  <cf-key-value-list-row label=\\"Team\\">Storefront team</cf-key-value-list-row>\\n  <cf-key-value-list-row label=\\"Environment\\">Production</cf-key-value-list-row>\\n  <cf-key-value-list-row label=\\"Region\\">Region one</cf-key-value-list-row>\\n  <cf-key-value-list-row label=\\"Open findings\\">2</cf-key-value-list-row>\\n</cf-key-value-list>",
+    "innerSettings": {
+      "projects": {
+        "columns": [
+          {
+            "label": "Project"
+          },
+          {
+            "label": "Environment"
+          },
+          {
+            "label": "Spent this month"
+          },
+          {
+            "label": "Budget"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "slot": "project-storefront-prod"
+            },
+            "Production",
+            "$48,200",
+            {
+              "text": "On budget",
+              "tone": "success"
+            }
+          ],
+          [
+            {
+              "slot": "project-records-dev"
+            },
+            "Development",
+            "$2,480",
+            {
+              "text": "On budget",
+              "tone": "success"
+            }
+          ],
+          [
+            {
+              "slot": "project-booking-portal-prod"
+            },
+            "Production",
+            "$71,900",
+            {
+              "text": "Near budget limit",
+              "tone": "warning"
+            }
+          ],
+          [
+            {
+              "slot": "project-phone-line-prod"
+            },
+            "Production",
+            "$31,750",
+            {
+              "text": "Over budget",
+              "tone": "error"
+            }
+          ],
+          [
+            {
+              "slot": "project-records-lake-prod"
+            },
+            "Production",
+            "$22,400",
+            {
+              "text": "On budget",
+              "tone": "success"
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-split-panel"
+    }
+  }
+}`,...V.parameters?.docs?.source}}},H.parameters={...H.parameters,docs:{...H.parameters?.docs,source:{originalSource:`{
+  "name": "Panel closed",
+  "args": {
+    "headingLevel": 2,
+    "label": "Projects and details",
+    "loading": false,
+    "open": false,
+    "panelHeading": "",
+    "size": 33,
+    "status": "",
+    "variant": "side",
+    "innerHTML": "<cf-table\\n  stacked\\n  label=\\"Projects, with the spend this month. Select a project name to show its details.\\"\\n  data-inner=\\"projects\\"\\n>\\n  <cf-split-panel-trigger slot=\\"project-storefront-prod\\">storefront-prod</cf-split-panel-trigger>\\n  <cf-split-panel-trigger slot=\\"project-records-dev\\">records-dev</cf-split-panel-trigger>\\n  <cf-split-panel-trigger slot=\\"project-booking-portal-prod\\">booking-portal-prod</cf-split-panel-trigger>\\n  <cf-split-panel-trigger slot=\\"project-phone-line-prod\\">phone-line-prod</cf-split-panel-trigger>\\n  <cf-split-panel-trigger slot=\\"project-records-lake-prod\\">records-lake-prod</cf-split-panel-trigger>\\n</cf-table>",
+    "innerSettings": {
+      "projects": {
+        "columns": [
+          {
+            "label": "Project"
+          },
+          {
+            "label": "Environment"
+          },
+          {
+            "label": "Spent this month"
+          },
+          {
+            "label": "Budget"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "slot": "project-storefront-prod"
+            },
+            "Production",
+            "$48,200",
+            {
+              "text": "On budget",
+              "tone": "success"
+            }
+          ],
+          [
+            {
+              "slot": "project-records-dev"
+            },
+            "Development",
+            "$2,480",
+            {
+              "text": "On budget",
+              "tone": "success"
+            }
+          ],
+          [
+            {
+              "slot": "project-booking-portal-prod"
+            },
+            "Production",
+            "$71,900",
+            {
+              "text": "Near budget limit",
+              "tone": "warning"
+            }
+          ],
+          [
+            {
+              "slot": "project-phone-line-prod"
+            },
+            "Production",
+            "$31,750",
+            {
+              "text": "Over budget",
+              "tone": "error"
+            }
+          ],
+          [
+            {
+              "slot": "project-records-lake-prod"
+            },
+            "Production",
+            "$22,400",
+            {
+              "text": "On budget",
+              "tone": "success"
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-split-panel"
+    }
+  }
+}`,...H.parameters?.docs?.source}}},U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
+  "name": "Panel at the bottom, wide",
+  "args": {
+    "headingLevel": 2,
+    "label": "Projects and details",
+    "loading": false,
+    "open": true,
+    "panelHeading": "booking-portal-prod",
+    "size": 50,
+    "status": "",
+    "variant": "bottom",
+    "innerHTML": "<cf-table\\n  stacked\\n  label=\\"Projects, with the spend this month. Select a project name to show its details.\\"\\n  data-inner=\\"projects\\"\\n>\\n  <cf-split-panel-trigger slot=\\"project-storefront-prod\\">storefront-prod</cf-split-panel-trigger>\\n  <cf-split-panel-trigger slot=\\"project-records-dev\\">records-dev</cf-split-panel-trigger>\\n  <cf-split-panel-trigger slot=\\"project-booking-portal-prod\\">booking-portal-prod</cf-split-panel-trigger>\\n  <cf-split-panel-trigger slot=\\"project-phone-line-prod\\">phone-line-prod</cf-split-panel-trigger>\\n  <cf-split-panel-trigger slot=\\"project-records-lake-prod\\">records-lake-prod</cf-split-panel-trigger>\\n</cf-table>\\n<cf-progress-bar\\n  slot=\\"panel\\"\\n  measure\\n  label=\\"Spent this month\\"\\n  value-text=\\"$71,900 of $75,000\\"\\n  value=\\"96\\"\\n  variant=\\"warning\\"\\n></cf-progress-bar>\\n<cf-key-value-list slot=\\"panel\\" variant=\\"bordered\\">\\n  <cf-key-value-list-row label=\\"Team\\">Operations team</cf-key-value-list-row>\\n  <cf-key-value-list-row label=\\"Environment\\">Production</cf-key-value-list-row>\\n  <cf-key-value-list-row label=\\"Region\\">Region one</cf-key-value-list-row>\\n  <cf-key-value-list-row label=\\"Open findings\\">5</cf-key-value-list-row>\\n</cf-key-value-list>",
+    "innerSettings": {
+      "projects": {
+        "columns": [
+          {
+            "label": "Project"
+          },
+          {
+            "label": "Environment"
+          },
+          {
+            "label": "Spent this month"
+          },
+          {
+            "label": "Budget"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "slot": "project-storefront-prod"
+            },
+            "Production",
+            "$48,200",
+            {
+              "text": "On budget",
+              "tone": "success"
+            }
+          ],
+          [
+            {
+              "slot": "project-records-dev"
+            },
+            "Development",
+            "$2,480",
+            {
+              "text": "On budget",
+              "tone": "success"
+            }
+          ],
+          [
+            {
+              "slot": "project-booking-portal-prod"
+            },
+            "Production",
+            "$71,900",
+            {
+              "text": "Near budget limit",
+              "tone": "warning"
+            }
+          ],
+          [
+            {
+              "slot": "project-phone-line-prod"
+            },
+            "Production",
+            "$31,750",
+            {
+              "text": "Over budget",
+              "tone": "error"
+            }
+          ],
+          [
+            {
+              "slot": "project-records-lake-prod"
+            },
+            "Production",
+            "$22,400",
+            {
+              "text": "On budget",
+              "tone": "success"
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-split-panel"
+    }
+  }
+}`,...U.parameters?.docs?.source}}}})))()}var lr=e({Sample1:()=>W,Sample2:()=>G,Sample3:()=>K,__namedExportsOrder:()=>dr,default:()=>ur}),ur,W,G,K,dr;function ei(){return(ei=t((()=>{a(),ur={render:u,id:`components-layout-primitives-splitter`,title:`Components/Layout primitives/Splitter: cf-splitter`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},label:{control:`text`,name:`label`,description:'What the handle resizes, for screen readers, such as "Resize the list". Without it, the text `resizePanel` of the language of the page: "Resize panel" in English.',table:{category:`Settings`,type:{summary:`string`}}},max:{control:`number`,name:`max`,description:`The most that the user can give the first pane, in percent.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`80`}}},min:{control:`number`,name:`min`,description:`The least that the user can give the first pane, in percent.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`20`}}},orientation:{control:`select`,options:[`horizontal`,`vertical`],name:`orientation`,description:`Where the panes are: side by side (horizontal), or one above the other (vertical).`,table:{category:`Settings`,type:{summary:`'horizontal' | 'vertical'`},defaultValue:{summary:`"horizontal"`}}},size:{control:`number`,name:`size`,description:`The part of the space that the first pane takes, in percent.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`50`}}},"cf-splitter slot end":{name:`end`,description:`The second pane.`,control:!1,table:{category:`Slots`}},"cf-splitter slot start":{name:`start`,description:`The first pane: at the left in a left to right language, or at the top.`,control:!1,table:{category:`Slots`}},"cf-splitter event cf-resize":{name:`cf-resize`,description:"The user moved the handle. The detail holds `size`, in percent.",control:!1,table:{category:`Events`,type:{summary:`{ size: number; }`}}}},parameters:{docs:{description:{component:`Two panes that share a space, and a handle that the user moves to give one of them more of it: with a mouse, a finger, or the keyboard. Each pane scrolls by itself. Panes side by side come one under the other, without the handle, where the element is narrower than 480 pixels. Three or more panes are a splitter inside a pane of another one.
 
 \`<cf-splitter>\``}},confection:{title:`Splitter`,guidance:`## When to use
 
@@ -1791,7 +2407,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
 ## When not to use
 
 - One size is right for everyone: use [\`grid\`](?path=/docs/components-layout-primitives-grid--docs).
-- A table with a panel that opens and closes for the chosen row: use [\`split-panel-screen\`](?path=/docs/components-screen-split-panel-screen--docs). It has a title, a close button and the same handle.
+- A table with a panel that opens and closes for the chosen row: use [\`split-panel\`](?path=/docs/components-layout-primitives-split-panel--docs). It has a title, a close button and the same handle.
 - The user compares two pictures of the same thing.
 - On a phone. The panes come under each other there, and the user cannot resize them.
 
@@ -1827,8 +2443,8 @@ The table of settings above lists every event it sends. The page [Events](?path=
 
 ## Related items
 
-- [\`split-panel-screen\`](?path=/docs/components-screen-split-panel-screen--docs): a table with a detail panel that opens and closes.
-- [\`list-and-detail\`](?path=/docs/components-screen-list-and-detail--docs): a list and its detail, which become two views on a phone.
+- [\`split-panel\`](?path=/docs/components-layout-primitives-split-panel--docs): a table with a detail panel that opens and closes.
+- [\`list-and-detail\`](?path=/docs/components-layout-primitives-list-and-detail--docs): a list and its detail, which become two views on a phone.
 - [\`grid\`](?path=/docs/components-layout-primitives-grid--docs): columns that the user does not resize.`,components:{"cf-splitter":{attributes:{label:`label`,max:`max`,min:`min`,orientation:`orientation`,size:`size`},defaults:{max:80,min:20,orientation:`horizontal`,size:50}}},events:[`cf-resize`]}}},W={name:`Side by side`,args:{max:80,min:20,orientation:`horizontal`,size:35,label:`Resize the list of topics`,innerHTML:`<div slot="start" class="cf-stack">
   <h3 class="cf-heading cf-heading--title-md">Topics</h3>
   <ul>
@@ -1889,7 +2505,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
       <li>Call from the customer, 13 May</li>
     </ul>
   </div>
-</cf-splitter>`},parameters:{confection:{tag:`cf-splitter`}}},ln=[`Sample1`,`Sample2`,`Sample3`],W.parameters={...W.parameters,docs:{...W.parameters?.docs,source:{originalSource:`{
+</cf-splitter>`},parameters:{confection:{tag:`cf-splitter`}}},dr=[`Sample1`,`Sample2`,`Sample3`],W.parameters={...W.parameters,docs:{...W.parameters?.docs,source:{originalSource:`{
   "name": "Side by side",
   "args": {
     "max": 80,
@@ -1934,7 +2550,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
       "tag": "cf-splitter"
     }
   }
-}`,...K.parameters?.docs?.source}}}})))()}var dn=e({Sample1:()=>q,Sample2:()=>J,Sample3:()=>Y,__namedExportsOrder:()=>X,default:()=>er}),er,q,J,Y,X;function tr(){return(tr=t((()=>{a(),er={render:d,id:`components-layout-primitives-stack`,title:`Components/Layout primitives/Stack`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A stack places its children in one column with an equal gap between each child.
+}`,...K.parameters?.docs?.source}}}})))()}var ti=e({Sample1:()=>q,Sample2:()=>J,Sample3:()=>Y,__namedExportsOrder:()=>X,default:()=>ni}),ni,q,J,Y,X;function ri(){return(ri=t((()=>{a(),ni={render:u,id:`components-layout-primitives-stack`,title:`Components/Layout primitives/Stack`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A stack places its children in one column with an equal gap between each child.
 
 \`.cf-stack\``}},confection:{title:`Stack`,guidance:`## When to use
 
@@ -2030,7 +2646,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
       ]
     }
   }
-}`,...Y.parameters?.docs?.source}}}})))()}var nr=e({Sample1:()=>Z,Sample2:()=>Q,Sample3:()=>$,__namedExportsOrder:()=>ir,default:()=>rr}),rr,Z,Q,$,ir;function ar(){return(ar=t((()=>{a(),rr={render:d,id:`components-layout-primitives-text-columns`,title:`Components/Layout primitives/Text columns`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`Text columns run a text from one column to the next, as a newspaper does, with fewer columns when there is less room.
+}`,...Y.parameters?.docs?.source}}}})))()}var ii=e({Sample1:()=>Z,Sample2:()=>Q,Sample3:()=>$,__namedExportsOrder:()=>oi,default:()=>ai}),ai,Z,Q,$,oi;function si(){return(si=t((()=>{a(),ai={render:u,id:`components-layout-primitives-text-columns`,title:`Components/Layout primitives/Text columns`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`Text columns run a text from one column to the next, as a newspaper does, with fewer columns when there is less room.
 
 \`.cf-text-columns\``}},confection:{title:`Text columns`,guidance:`## When to use
 
@@ -2170,7 +2786,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
       past its target of 7 days.
     </p>
   </article>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ir=[`Sample1`,`Sample2`,`Sample3`],Z.parameters={...Z.parameters,docs:{...Z.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},oi=[`Sample1`,`Sample2`,`Sample3`],Z.parameters={...Z.parameters,docs:{...Z.parameters?.docs,source:{originalSource:`{
   "name": "Articles in two columns",
   "args": {
     "innerHTML": "<div class=\\"cf-text-columns\\">\\n  <article>\\n    <h3 class=\\"cf-heading cf-heading--title-md\\">\\n      Project portal opens November 16\\n    </h3>\\n    <p>\\n      Staff request projects, track approvals, and see monthly cost in one\\n      place.\\n    </p>\\n    <p>Each department names 2 portal administrators by November 13, 2026.</p>\\n  </article>\\n  <article>\\n    <h3 class=\\"cf-heading cf-heading--title-md\\">\\n      Project IDs follow a new standard\\n    </h3>\\n    <p>\\n      Every new project ID has the form department-workload-environment, such as\\n      parks-portal-prod.\\n    </p>\\n    <p>Existing projects keep their IDs.</p>\\n  </article>\\n  <article>\\n    <h3 class=\\"cf-heading cf-heading--title-md\\">\\n      Virtual machine discount ends November 30\\n    </h3>\\n    <p>\\n      A commitment of 12 months at $18,500 per month saves about $61,000 over\\n      the year.\\n    </p>\\n  </article>\\n  <article>\\n    <h3 class=\\"cf-heading cf-heading--title-md\\">Critical findings fell to 3</h3>\\n    <p>\\n      Open Critical findings fell from 5 to 3 in October 2026. One of them is\\n      past its target of 7 days.\\n    </p>\\n  </article>\\n</div>"
@@ -2209,4 +2825,4 @@ The table of settings above lists every event it sends. The page [Events](?path=
       ]
     }
   }
-}`,...$.parameters?.docs?.source}}}})))()}export{ee as aspect_ratio_stories_exports,te as band_stories_exports,ne as carousel_stories_exports,le as cell_grid_stories_exports,et as cluster_stories_exports,it as container_stories_exports,st as form_layout_stories_exports,ct as grid_stories_exports,ae as init_aspect_ratio_stories,u as init_band_stories,h as init_carousel_stories,de as init_cell_grid_stories,rt as init_cluster_stories,E as init_container_stories,M as init_form_layout_stories,lt as init_grid_stories,tn as init_masonry_stories,on as init_scroll_wrapper_stories,un as init_splitter_stories,tr as init_stack_stories,ar as init_text_columns_stories,ut as masonry_stories_exports,nn as scroll_wrapper_stories_exports,sn as splitter_stories_exports,dn as stack_stories_exports,nr as text_columns_stories_exports};
+}`,...$.parameters?.docs?.source}}}})))()}export{ee as aspect_ratio_stories_exports,te as band_stories_exports,ne as carousel_stories_exports,de as cell_grid_stories_exports,rt as cluster_stories_exports,st as container_stories_exports,dt as form_layout_stories_exports,tn as grid_stories_exports,ae as init_aspect_ratio_stories,se as init_band_stories,ue as init_carousel_stories,nt as init_cell_grid_stories,ot as init_cluster_stories,ut as init_container_stories,D as init_form_layout_stories,rn as init_grid_stories,cn as init_list_and_detail_stories,er as init_masonry_stories,ir as init_scroll_wrapper_stories,cr as init_split_panel_stories,ei as init_splitter_stories,ri as init_stack_stories,si as init_text_columns_stories,an as list_and_detail_stories_exports,ln as masonry_stories_exports,tr as scroll_wrapper_stories_exports,ar as split_panel_stories_exports,lr as splitter_stories_exports,ti as stack_stories_exports,ii as text_columns_stories_exports};

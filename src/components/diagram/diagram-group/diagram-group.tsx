@@ -8,7 +8,7 @@ const COLORS = 8;
  * A diagram group is a frame with a name around the nodes that belong together: a place, a network, a project, a team. A group can lie in a group. In a
  * `diagram-canvas` with `lanes` each group is one lane.
  *
- * Put the connectors beside the groups, in the canvas, also those between two nodes of one group.
+ * A `diagram-canvas` draws its groups from data: a node that holds `nodes` is a group.
  *
  * @slot - The nodes and the groups in it.
  * @part base - The frame.

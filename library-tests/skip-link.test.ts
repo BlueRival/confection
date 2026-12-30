@@ -7,10 +7,12 @@ import { openLibraryPage, readPrefix, registerLibrary } from './open-library.ts'
 
 const X = readPrefix();
 const MENU = '<a href="#one">One</a> <a href="#two">Two</a>';
-const slotted = `<nav slot="header">${MENU}</nav><p>Content <button id="next">Next</button></p>`;
 const LAYOUTS = {
-  'the app shell': [`${X}-app-shell`, `<${X}-app-shell>${slotted}</${X}-app-shell>`],
-  'a page of your own': [`${X}-link`, `<${X}-link variant="skip"></${X}-link><nav>${MENU}</nav><main>Content <button id="next">Next</button></main>`],
+  'a page': [`${X}-link`, `<${X}-link variant="skip"></${X}-link><nav>${MENU}</nav><main>Content <button id="next">Next</button></main>`],
+  'a page with a header that stays in view': [
+    `${X}-link`,
+    `<${X}-link variant="skip"></${X}-link><header class="${X}-band ${X}-band--sticky">${MENU}</header><main>Content <button id="next">Next</button></main>`,
+  ],
 } as const;
 
 /** The element with the focus, inside the shadow roots too. */

@@ -20,7 +20,7 @@ export const example: Example = {
   title: 'Header',
   group: 'Navigation',
   description:
-    'The top of an application or a site. It is no component, because every product arranges its header in its own way: a band holds the background, a container lines it up with the page, a cluster puts the name at one end and the actions at the other, and the primary navigation folds behind a menu button where there is little room. In an application shell it goes in the header region, which keeps it at the top of the window.',
+    'The top of an application or a site. It is no component, because every product arranges its header in its own way: a band holds the background, a container lines it up with the page, a cluster puts the name at one end and the actions at the other, and the primary navigation folds behind a menu button where there is little room. With `cf-band--sticky` the band stays at the top of the window.',
   samples: [
     {
       name: 'On the brand color, with a search, actions and navigation',

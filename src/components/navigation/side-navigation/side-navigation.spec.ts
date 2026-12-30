@@ -1,7 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './side-navigation.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import { mockResizes } from '../../../../spec-support/observers.ts';
 import { samples } from './side-navigation.samples.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heardToggles, inside, press, textsOf } from '../../../../spec-support/user.ts';
@@ -80,4 +81,42 @@ describe('how a person uses a side navigation', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples);
+const size = (): string => document.documentElement.style.getPropertyValue('--_header-size');
+
+describe('a side navigation that stays in view', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    document.querySelector('.cf-band--sticky')?.remove();
+    document.documentElement.removeAttribute('style');
+  });
+
+  it('gives the page the height of a header that stays at the top, also of one that comes later, and stops when it leaves', async () => {
+    const resize = mockResizes();
+    const host = await mountElement('cf-side-navigation', { items: ITEMS, sticky: true });
+    await resize();
+    expect(size()).toBe('0px');
+    const header = document.body.appendChild(document.createElement('header'));
+    header.className = 'cf-band--sticky';
+    header.style.position = 'sticky';
+    Object.defineProperty(header, 'offsetHeight', { value: 70, configurable: true });
+    await resize();
+    expect(size()).toBe('70px');
+    host.remove();
+    Object.defineProperty(header, 'offsetHeight', { value: 90, configurable: true });
+    await resize();
+    expect(size()).toBe('70px');
+  });
+
+  it('measures nothing until it is sticky', async () => {
+    const resize = mockResizes();
+    const host = await mountElement('cf-side-navigation', { items: ITEMS });
+    await resize();
+    const before = size();
+    host.setAttribute('sticky', '');
+    await rendered();
+    await resize();
+    expect([before, size()]).toEqual(['', '0px']);
+  });
+});
+
+checkContract(import.meta.dirname, samples, { settings: ['sticky'] });

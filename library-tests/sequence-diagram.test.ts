@@ -1,32 +1,37 @@
 // The sequence diagram in each engine: messages lie below each other between the lines of their two participants, and a label keeps clear of the lines.
 import type { Browser, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import type { DiagramData, DiagramLink, DiagramNode } from '../src/shared/diagram/diagram-data.ts';
 import { ENGINE_NAMES, launch } from './engines.ts';
 import { openLibraryPage, readPrefix, registerLibrary } from './open-library.ts';
 
 const PREFIX = readPrefix();
 const tag = (name: string, settings: string, content = ''): string => `<${PREFIX}-${name} ${settings}>${content}</${PREFIX}-${name}>`;
-const person = (id: string): string => tag('diagram-node', `id="${id}" label="${id}"`);
-const message = (id: string, from: string, to: string, more = ''): string =>
-  tag('connector', `id="${id}" from="${from}" to="${to}" label="A label of some length" ${more}`);
 const BODY =
-  tag(
-    'sequence-diagram',
-    'id="calls"',
-    person('first') +
-      person('second') +
-      person('third') +
-      message('ask', 'first', 'second') +
-      message('far', 'first', 'third') +
-      message('self', 'third', 'third') +
-      message('answer', 'second', 'first', 'line="dashed"'),
-  ) +
-  `<div dir="rtl">${tag('sequence-diagram', '', person('start') + person('end') + message('turn', 'start', 'end') + message('again', 'start', 'start'))}</div>` +
-  `<div style="width: 300px">${tag('sequence-diagram', 'id="narrow"', person('one') + person('two') + message('hello', 'one', 'two'))}</div>`;
+  tag('sequence-diagram', 'id="calls"') +
+  `<div dir="rtl">${tag('sequence-diagram', 'id="turned"')}</div><div style="width: 300px">${tag('sequence-diagram', 'id="narrow"')}</div>`;
+const nodes = (...ids: string[]): DiagramNode[] => ids.map((id) => ({ id, label: id }));
+const message = (from: string, to: string, more: Partial<DiagramLink> = {}): DiagramLink => ({ from, to, label: 'A label of some length', ...more });
+const [ASK, FAR, SELF, ANSWER] = [
+  message('first', 'second'),
+  message('first', 'third'),
+  message('third', 'third'),
+  message('second', 'first', { line: 'dashed' }),
+];
+const DATA: Readonly<Record<string, DiagramData>> = {
+  calls: { nodes: nodes('first', 'second', 'third'), links: [ASK, FAR, SELF, ANSWER] },
+  turned: { nodes: nodes('start', 'end'), links: [message('start', 'end'), message('start', 'start')] },
+  narrow: { nodes: nodes('one', 'two'), links: [message('one', 'two')] },
+};
+/** Each message by its place in its diagram. */
+const linkIn = (diagram: string, index: number): string => `#${diagram} [part="connector"]:nth-child(${index + 1} of [part="connector"])`;
 
 /** How exact the edges of a line are, in px: an engine counts a part of the width of the line in. */
 const NEAR = 5;
 const stopOf = (page: Page, id: string): Promise<string | null> => page.locator(`#${id} [part="base"]`).first().getAttribute('tabindex');
+
+const setData = (page: Page, data: Readonly<Record<string, DiagramData>>): Promise<void> =>
+  page.evaluate((all) => Object.entries(all).forEach(([id, one]) => Object.assign(document.getElementById(id) ?? {}, { data: one })), data);
 
 interface Box {
   readonly left: number;
@@ -42,11 +47,9 @@ describe.each(ENGINE_NAMES)('a sequence diagram in %s', (engine) => {
   beforeAll(async () => {
     browser = await launch(engine);
     page = await openLibraryPage(browser, BODY);
-    await registerLibrary(
-      page,
-      ['sequence-diagram', 'diagram-node', 'connector'].map((name) => `${PREFIX}-${name}`),
-    );
-    await page.locator('#hello [part="line"]').waitFor({ state: 'attached' });
+    await registerLibrary(page, [`${PREFIX}-sequence-diagram`]);
+    await setData(page, DATA);
+    await page.locator('#narrow [part="line"]').waitFor({ state: 'attached' });
   });
   afterAll(() => browser.close());
 
@@ -55,10 +58,16 @@ describe.each(ENGINE_NAMES)('a sequence diagram in %s', (engine) => {
       const { left, right, top, bottom } = one.getBoundingClientRect();
       return { left, right, top, bottom, middle: (left + right) / 2 };
     });
-  const lineOf = (id: string): Promise<Box> => boxOf(`#${id} [part="line"]`);
+  const lineOf = (diagram: string, index: number): Promise<Box> => boxOf(`${linkIn(diagram, index)} [part="line"]`);
 
   it('draws each message between the lines of its two ends, one below the other', async () => {
-    const [first, second, third, ask, far] = await Promise.all([boxOf('#first'), boxOf('#second'), boxOf('#third'), lineOf('ask'), lineOf('far')]);
+    const [first, second, third, ask, far] = await Promise.all([
+      boxOf('#first'),
+      boxOf('#second'),
+      boxOf('#third'),
+      lineOf('calls', 0),
+      lineOf('calls', 1),
+    ]);
     // The line of a busy participant is a bar, and a message stops at its edge.
     expect(Math.abs(ask.left - first.middle)).toBeLessThan(NEAR);
     expect(Math.abs(ask.right - second.middle)).toBeLessThan(5 + NEAR);
@@ -68,7 +77,12 @@ describe.each(ENGINE_NAMES)('a sequence diagram in %s', (engine) => {
   });
 
   it('keeps a label clear of the lines of the participants', async () => {
-    const [first, second, third, label] = await Promise.all([boxOf('#first'), boxOf('#second'), boxOf('#third'), boxOf('#far [part="label"]')]);
+    const [first, second, third, label] = await Promise.all([
+      boxOf('#first'),
+      boxOf('#second'),
+      boxOf('#third'),
+      boxOf(`${linkIn('calls', 1)} [part="label"]`),
+    ]);
     for (const { middle } of [first, second, third]) {
       expect(label.right < middle || label.left > middle).toBe(true);
     }
@@ -77,8 +91,8 @@ describe.each(ENGINE_NAMES)('a sequence diagram in %s', (engine) => {
   it('draws a message to the sender beside its line, inside the diagram', async () => {
     const [third, self, label, drawing] = await Promise.all([
       boxOf('#third'),
-      lineOf('self'),
-      boxOf('#self [part="label"]'),
+      lineOf('calls', 2),
+      boxOf(`${linkIn('calls', 2)} [part="label"]`),
       boxOf('#calls [part="drawing"]'),
     ]);
     expect(self.left).toBeGreaterThanOrEqual(third.middle - NEAR);
@@ -87,7 +101,7 @@ describe.each(ENGINE_NAMES)('a sequence diagram in %s', (engine) => {
   });
 
   it('runs from right to left in a page that is written so', async () => {
-    const [start, end, turn, again] = await Promise.all([boxOf('#start'), boxOf('#end'), lineOf('turn'), lineOf('again')]);
+    const [start, end, turn, again] = await Promise.all([boxOf('#start'), boxOf('#end'), lineOf('turned', 0), lineOf('turned', 1)]);
     expect(turn.right).toBeLessThanOrEqual(start.middle + NEAR);
     expect(turn.left).toBeGreaterThanOrEqual(end.middle - NEAR);
     expect(again.right).toBeLessThanOrEqual(start.middle + NEAR);
@@ -99,8 +113,8 @@ describe.each(ENGINE_NAMES)('a sequence diagram in %s', (engine) => {
   });
 
   it('draws a message again when its place in time changes', async () => {
-    const before = await lineOf('ask');
-    await page.locator('#calls').evaluate((diagram) => diagram.append(...diagram.querySelectorAll('#ask')));
-    await expect.poll(async () => (await lineOf('ask')).top).toBeGreaterThan(before.top);
+    const before = await lineOf('calls', 0);
+    await setData(page, { calls: { nodes: nodes('first', 'second', 'third'), links: [FAR, SELF, ANSWER, ASK] } });
+    await expect.poll(async () => (await lineOf('calls', 3)).top).toBeGreaterThan(before.top);
   });
 });

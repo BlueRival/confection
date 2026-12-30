@@ -9,30 +9,25 @@ const SERVICES: readonly (readonly [string, string])[] = [
 const services = (states: Readonly<Record<string, string>>): string =>
   `<cf-key-value-list variant="bordered">${SERVICES.map(
     ([name, text]) =>
-      `<cf-key-value-list-row label="${name}"><div class="cf-cluster cf-cluster--between cf-cluster--nowrap"><span>${text}</span><cf-status form="pill" state="${states[name] ?? 'operational'}"></cf-status></div></cf-key-value-list-row>`,
+      `<cf-key-value-list-row label="${name}"><div class="cf-cluster cf-cluster--between cf-cluster--nowrap"><span>${text}</span><cf-status state="${states[name] ?? 'operational'}"></cf-status></div></cf-key-value-list-row>`,
   ).join('')}</cf-key-value-list>`;
 const top = (lead: string): string => `<div class="cf-stack">
     <p class="cf-eyebrow-label">Cloud platform</p>
     <h1 class="cf-page-title">Service status</h1>
     <p class="cf-body-text">${lead}</p>
   </div>`;
-// 90 days that end on October 30, 2026, with the status of each day.
-const START = Date.UTC(2026, 7, 2);
-const INCIDENTS: Readonly<Record<number, readonly [string, string]>> = {
-  16: ['degraded', 'Slow starts for new projects, 09:40 to 11:05 UTC.'],
-  37: ['outage', 'Regional network fault, 02:10 to 04:25 UTC.'],
-  73: ['degraded', 'Elevated error rate, 14:05 to 15:20 UTC.'],
-};
-const DAYS = Array.from({ length: 90 }, (_, index) => {
-  const [status, note] = INCIDENTS[index] ?? ['operational', ''];
-  return { label: new Date(START + index * 86400000).toISOString().slice(0, 10), status, note };
-});
+// What went wrong in the 90 days that end on October 30, 2026. Every other minute was operational.
+const INCIDENTS = [
+  { start: '2026-08-18T09:40Z', end: '2026-08-18T11:05Z', status: 'degraded', note: 'Slow starts for new projects.' },
+  { start: '2026-09-08T02:10Z', end: '2026-09-08T04:25Z', status: 'outage', note: 'Regional network fault.' },
+  { start: '2026-10-14T14:05Z', end: '2026-10-14T15:20Z', status: 'degraded', note: 'Elevated error rate.' },
+];
 
 export const example: Example = {
   title: 'Status page',
   group: 'Pages',
   description:
-    'A page that says whether each service works now, what is wrong, and how the last 90 days went. The answer comes first, as a strong `callout` in the color of the state. Under it, a `grid` holds the open incidents and the planned work as `card`s, each with a `status` pill. The services are a `key-value-list` with a `status` pill on each row. The history is a `status-strip` of the days and a `table` of the numbers. Use the same words for a state everywhere on the page.',
+    'A page that says whether each service works now, what is wrong, and how the last 90 days went. The answer comes first, as a strong `callout` in the color of the state. Under it, a `grid` holds the open incidents and the planned work as `card`s, each with a `tag` for its stage. The services are a `key-value-list` with a `status` on each row. The history is a `status-strip` of the days and a `table` of the numbers. Use the same words for a state everywhere on the page.',
   samples: [
     {
       name: 'Everything works, and work is planned',
@@ -45,7 +40,7 @@ export const example: Example = {
       <h2 class="cf-section-heading">Planned maintenance</h2>
       <cf-card heading="Portal database upgrade" meta="Saturday, November 14, 2026, 6:00 to 9:00 a.m. UTC">
         <p>The portal and the request form are unavailable. Running workloads are not affected.</p>
-        <div slot="footer" class="cf-cluster cf-cluster--between"><cf-status form="pill" state="maintenance" label="Scheduled"></cf-status><a class="cf-link" href="#notice">Read the maintenance notice</a></div>
+        <div slot="footer" class="cf-cluster cf-cluster--between"><cf-tag tone="info" mark="tone" label="Scheduled"></cf-tag><a class="cf-link" href="#notice">Read the maintenance notice</a></div>
       </cf-card>
     </section>
   </div>
@@ -58,7 +53,7 @@ export const example: Example = {
   </section>
 </div></div>`,
       inner: {
-        days: { data: DAYS },
+        days: { start: '2026-08-02', end: '2026-10-30', finest: 'hour', data: INCIDENTS },
         history: {
           columns: [{ label: 'Service' }, { label: 'Uptime', numeric: true }, { label: 'Incidents', numeric: true }],
           rows: [
@@ -79,7 +74,7 @@ export const example: Example = {
     <h2 class="cf-section-heading">Active incidents</h2>
     <cf-card heading="Project requests are failing" meta="Since 14:05 UTC">
       <p>You cannot create or change projects. Engineers are rolling back a database change. Next update by 15:15 UTC.</p>
-      <div slot="footer" class="cf-cluster cf-cluster--between"><cf-status form="pill" tone="warning" label="Identified"></cf-status><a class="cf-link" href="#incident">Read the incident notice</a></div>
+      <div slot="footer" class="cf-cluster cf-cluster--between"><cf-tag mark="tone" tone="warning" label="Identified"></cf-tag><a class="cf-link" href="#incident">Read the incident notice</a></div>
     </cf-card>
   </section>
   <section class="cf-stack"><h2 class="cf-section-heading">Services</h2>${services({ 'Project requests': 'outage', Approvals: 'degraded' })}</section>

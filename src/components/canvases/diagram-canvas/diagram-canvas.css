@@ -17,6 +17,10 @@
     padding: 2rem;
   }
 
+  .cf-diagram-canvas__drawing > * {
+    grid-area: var(--cf-place, auto);
+  }
+
   .cf-diagram-canvas__drawing--down {
     gap: calc(3.5rem + min(var(--cf-label-length, 0), 1) * 1.5rem) 2rem;
   }
@@ -26,5 +30,14 @@
     justify-content: stretch;
     row-gap: var(--cf-space-100);
     padding: 0;
+  }
+  /* A lane is as wide as the diagram and takes over the columns of the canvas: first its name, then one column for each step. */
+  .cf-diagram-canvas__drawing--lanes > :not([from]) {
+    --_lane: subgrid;
+    --_lane-area: 2 / -1;
+    --_lane-gap: normal;
+
+    grid-column: 1 / -1;
+    justify-self: stretch;
   }
 }

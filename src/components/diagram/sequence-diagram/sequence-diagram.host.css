@@ -2,7 +2,3 @@
   display: block;
   min-inline-size: 0;
 }
-
-::slotted(*) {
-  grid-area: var(--cf-place, auto);
-}

@@ -1865,7 +1865,7 @@ cannot turn in the yard. - 4 pallets - 1 crate, fragile Thank you`},parameters:{
 
 ## Related items
 
-- [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs), [\`delta-indicator\`](?path=/docs/components-data-display-delta-indicator--docs).
+- [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs), [\`tag\`](?path=/docs/components-data-display-tag--docs).
 - The example "Emails": whole emails, each with its line for the inbox.`,components:{},events:[]}}},rs={name:`Link that names its project`,args:{innerHTML:`<div class="cf-stack cf-stack--tight">
   <p class="cf-paragraph cf-body-text">
     storefront-prod: <a href="#storefront">View

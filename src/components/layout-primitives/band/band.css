@@ -1,7 +1,7 @@
 /**
  * A band is a strip across the whole width around it, with a background: the bar of a header, a footer, a hero, a strip between two parts of a page. In the
  * brand kind, the text, the links, the focus ring and the secondary buttons inside it take the colors for a brand surface. A band has no margin at its
- * sides: a container inside it gives the content the margin of the page.
+ * sides: a container inside it gives the content the margin of the page. A sticky band stays at the top of the window while the page moves.
  */
 @layer cf.elements {
   .cf-band {
@@ -23,6 +23,25 @@
 
   .cf-band--subtle {
     background: var(--cf-color-background-surface-subtle);
+  }
+
+  /* The background of the page itself, for the main content between a header and a footer. */
+  .cf-band--canvas {
+    background: var(--cf-color-background-canvas);
+  }
+
+  /* The bar at the top of a page stays in view. On a narrow screen it moves with the page, so the content has the whole height. */
+  @media screen and (min-width: 480px) {
+    .cf-band--sticky {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: var(--cf-z-sticky);
+    }
+
+    /* What a link goes to stops below the bar. A menu that stays in view measures the bar; until then there is room for one with a row of navigation. */
+    :root:has(.cf-band--sticky) {
+      scroll-padding-block-start: calc(var(--_header-size, calc(var(--cf-space-1000) * 2 - var(--cf-space-500))) + var(--cf-space-300));
+    }
   }
 
   /* A line in the brand color under a band, or above it: the edge of a light header or of a footer. */

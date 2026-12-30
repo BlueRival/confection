@@ -1,3 +1,28 @@
+## 0.44.0 - 2026-12-30
+
+- Added: The status strip has blocks of a year, a month, a week, a day, an hour or a minute (`step`), and a person can open a block down to the step `finest`. The event `cf-open` tells which period is open.
+- Added: The status strip has the statuses `partial` and `maintenance`, and the setting `statuses` names the ones that a page uses.
+- Added: `cf-diagram-canvas` and `cf-sequence-diagram` draw from `data`, one JSON object with `nodes` and `links`. A node with `nodes` of its own is a group, `row` and `column` place a node by hand, and an element with `slot` set to the id of a node shows in its place.
+- Added: `cf-tree-view` shows an element with `slot` set to the id of a node in the row of that node, and one with the id and `-end` at the end of the row, such as a button.
+- Added: `detail` of a node takes a list of texts, such as a size and a date, that line up in columns at every level.
+- Added: `cf-band--sticky` keeps the bar of a header at the top of the window, and `cf-band--canvas` has the background of the page.
+- Added: `cf-grid--side-fit`, a side column as wide as its content.
+- Added: `sticky` on `cf-side-navigation`: the menu stays in view below the header.
+- Added: `cf-confidence-indicator` takes a percentage in `percent`, or the names of your own scale in `levels`, as many as you need.
+- Changed: The status strip takes a period and the ranges that were not operational. Upgrade: set `start` and `end`, and give `data` as `[{ start, end, status, note }]` with only the days or times that were not operational. A day without a time is the whole day.
+- Changed: the two diagrams do not read tags between their own any more. Upgrade: write each `cf-diagram-node` and `cf-diagram-group` as an entry of `nodes`, each `cf-connector` as an entry of `links`, and a `grid-area` as `row` and `column`.
+- Changed: `cf-diagram-node` takes the address of a logo in `src`. Upgrade: replace an element with `slot="icon"` by `src` with the address of the picture.
+- Changed: `cf-split-panel-screen` is `cf-split-panel`, in the group of the layout primitives. Upgrade: rename the tag and its classes; its settings, slots and events are the same.
+- Changed: `cf-list-and-detail` is in the group of the layout primitives. Nothing changes in its use.
+- Changed: `cf-tag` is the one short label. It shows a category, a state with `tone` and `mark="tone"`, a count with `count`, or a change with `mark="increase"`, `decrease` or `unchanged`. Upgrade: replace `variant="brand"` with `tone="brand"`.
+- Removed: `cf-app-shell`. Upgrade: use the example App shell: a `cf-link variant="skip"`, a header with `cf-band cf-band--sticky`, and a `cf-grid cf-grid--side-start cf-grid--side-fit` with a `cf-side-navigation sticky` and your `main`.
+- Removed: `cf-slide-frame` and `cf-slide-footer`. Upgrade: copy the frame of an example of the group Slides: a `section` with `cf-band cf-stack` and the shape 16:9 in its style, a `cf-heading` as its title, and a `cf-cluster cf-cluster--between` as its footer.
+- Removed: `cf-badge`. Upgrade: write `cf-tag` with the same `label`, `count`, `max`, `counts`, `tone` and `solid`, and add `size="small"`.
+- Removed: `cf-delta-indicator`. Upgrade: write `cf-tag` with `mark="increase"`, `decrease` or `unchanged`, the amount as its `label`, and `tone="success"` or `error` for what the change means.
+- Removed: `form="pill"` of `cf-status`. Upgrade: write `cf-tag mark="tone"` with the same `tone` and `label`.
+- Fixed: `cf-tree-view` moves every level further in. It stopped after the eighth.
+- Fixed: `cf-stat-block` and `cf-metric-strip` tell a screen reader the direction of a change in the language of the page.
+
 ## 0.43.0 - 2026-12-30
 
 - Added: `cf-click`, `cf-key-down`, `cf-key-up`, `cf-focus` and `cf-blur` on every component that a person can use, and `cf-input`, `cf-change` and `cf-invalid` on every field.
