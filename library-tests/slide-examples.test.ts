@@ -64,9 +64,7 @@ describe.each(ENGINE_NAMES)('slides made of other parts in %s', (engine) => {
   });
 
   it('keeps everything inside the slide', async () => {
-    const wide = await page
-      .locator(`.${prefix}-slide-frame`)
-      .evaluateAll((slides) => slides.filter((one) => one.scrollWidth > one.clientWidth).length);
-    expect(wide).toBe(0);
+    const wide = await page.locator('section[style*="aspect-ratio"]').evaluateAll((slides) => slides.map((one) => one.scrollWidth > one.clientWidth));
+    expect(wide).toEqual(SAMPLES.map(() => false));
   });
 });

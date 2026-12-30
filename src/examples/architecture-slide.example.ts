@@ -5,7 +5,7 @@ export const example: Example = {
   title: 'Architecture slide',
   group: 'Slides',
   description:
-    'A drawing of at most 9 parts that proves the title, with its steps in words. It is a `slide-frame` with a `diagram-canvas` over an `ordered-list`, and the numbers in the list are the steps on the links.',
+    'A drawing of at most 9 parts that proves the title, with its steps in words. It is a slide with a `diagram-canvas` over an `ordered-list`, and the numbers in the list are the steps on the links.',
   samples: [
     {
       name: 'A drawing and its steps',

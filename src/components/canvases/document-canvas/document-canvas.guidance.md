@@ -7,7 +7,7 @@
 
 - Text to read on a screen: use `section` and `paragraph`, which fit the width of any screen. A sheet on a phone is small.
 - One sheet whose content you place yourself, such as a form: use `document-page`.
-- Slides: use `slide-frame`.
+- Slides: use the examples of slides.
 
 ## Content rules
 

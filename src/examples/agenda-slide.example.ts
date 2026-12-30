@@ -25,7 +25,7 @@ export const example: Example = {
   title: 'Agenda slide',
   group: 'Slides',
   description:
-    'The parts of a talk in order, each with its time, and what the talk is for. It is a `slide-frame` with an `ordered-list`, where each row is a `cluster` of the title and its time, and a plain `callout` with the decision. The current part carries a `status` pill. Show it again between two parts with the current row marked.',
+    'The parts of a talk in order, each with its time, and what the talk is for. It is a slide with an `ordered-list`, where each row is a `cluster` of the title and its time, and a plain `callout` with the decision. The current part carries a `status` pill. Show it again between two parts with the current row marked.',
   samples: [
     { name: 'Before the first part', html: agenda('agenda-start', 2) },
     { name: 'Between two parts, with the current one marked', html: agenda('agenda-second', 6, 2) },

@@ -176,7 +176,7 @@ const partsOf = (components: readonly Component[]) => ({
 });
 
 /** The categories whose samples fill a window or lie over the page. On a page of its own each of them gets a frame, so that none covers the text. */
-const FRAMED: Readonly<Record<string, string>> = { overlays: '480px', page: '640px', screen: '640px', slides: '560px', feedback: '320px' };
+const FRAMED: Readonly<Record<string, string>> = { overlays: '480px', feedback: '320px' };
 
 function metaOf(item: Item, { icons, link }: Surroundings) {
   const describe: Describe = (text) => link(asMarkdown(text), item, 'code');

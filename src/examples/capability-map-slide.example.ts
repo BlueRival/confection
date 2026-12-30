@@ -18,7 +18,7 @@ export const example: Example = {
   title: 'Capability map slide',
   group: 'Slides',
   description:
-    'What a platform or a team can do, in groups, with the state of each thing. It is a `slide-frame` with a `grid` of `card`s, one for each group. A card holds a plain `unordered-list`, and each row is a `cluster` of the name and a `status` pill, so the state is in words. The title gives the count that the map proves.',
+    'What a platform or a team can do, in groups, with the state of each thing. It is a slide with a `grid` of `card`s, one for each group. A card holds a plain `unordered-list`, and each row is a `cluster` of the name and a `status` pill, so the state is in words. The title gives the count that the map proves.',
   samples: [
     {
       name: 'Four groups',

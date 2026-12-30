@@ -20,7 +20,7 @@ export const example: Example = {
   title: 'Timeline slide',
   group: 'Slides',
   description:
-    'The milestones of a plan in order, with the date and the state of each. It is a `slide-frame` with a horizontal `timeline`: each event has its date, its name, and its state in words. Keep to five milestones. For a plan in phases, show the timeline of the phases first, then one slide for each phase with the number of the phase in its eyebrow.',
+    'The milestones of a plan in order, with the date and the state of each. It is a slide with a horizontal `timeline`: each event has its date, its name, and its state in words. Keep to five milestones. For a plan in phases, show the timeline of the phases first, then one slide for each phase with the number of the phase in its eyebrow.',
   samples: [
     {
       name: 'Five milestones with their states',

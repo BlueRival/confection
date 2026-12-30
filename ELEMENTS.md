@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (216)
+## Components and layouts (214)
 
 | Element                              | Entry                                                                                                                      |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
@@ -244,8 +244,6 @@ each spec file.
 | overlays/onboarding-tour             | [elements/components/overlays/onboarding-tour.md](elements/components/overlays/onboarding-tour.md)                         |
 | overlays/popover                     | [elements/components/overlays/popover.md](elements/components/overlays/popover.md)                                         |
 | overlays/tooltip                     | [elements/components/overlays/tooltip.md](elements/components/overlays/tooltip.md)                                         |
-| slides/slide-footer                  | [elements/components/slides/slide-footer.md](elements/components/slides/slide-footer.md)                                   |
-| slides/slide-frame                   | [elements/components/slides/slide-frame.md](elements/components/slides/slide-frame.md)                                     |
 | status/badge                         | [elements/components/status/badge.md](elements/components/status/badge.md)                                                 |
 | status/confidence-indicator          | [elements/components/status/confidence-indicator.md](elements/components/status/confidence-indicator.md)                   |
 | status/status                        | [elements/components/status/status.md](elements/components/status/status.md)                                               |
