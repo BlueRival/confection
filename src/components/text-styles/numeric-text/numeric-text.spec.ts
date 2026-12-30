@@ -10,6 +10,10 @@ describe('numeric-text', () => {
   it('styles the class cf-numeric-text', () => {
     expect(sheet).toMatch(/\.cf-numeric-text(?![a-z0-9-])/);
   });
+
+  it('starts where every other text style starts', () => {
+    expect(sheet).not.toMatch(/text-align/);
+  });
 });
 
 checkContract(import.meta.dirname, samples);
