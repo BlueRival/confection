@@ -5,6 +5,7 @@ import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon/icon';
+import { pageRoomOf, putBeside, showOnPage } from '../../../shared/page-popup';
 import { placePopup } from '../../../shared/popup';
 import type { ChooserColumn } from './column-chooser.types';
 import type { ButtonShow, MenuAlign } from '../../../shared/setting-types';
@@ -78,6 +79,7 @@ export class CfColumnChooser {
   private placedFor = '';
 
   private stopPresses?: () => void;
+  private hidePanel?: () => void;
 
   private readonly outside = (path: PressPath): void => {
     if (this.open && !path.includes(this.host)) {
@@ -91,6 +93,9 @@ export class CfColumnChooser {
 
   disconnectedCallback(): void {
     this.stopPresses?.();
+    this.hidePanel?.();
+    // An element that joins the page again with its panel open shows it again.
+    this.placedFor = '';
   }
 
   componentWillRender(): void {
@@ -106,9 +111,20 @@ export class CfColumnChooser {
     this.placedFor = wanted;
     const panel = this.host.shadowRoot?.querySelector<HTMLElement>('.cf-column-chooser__panel');
     const trigger = this.host.shadowRoot?.querySelector('.cf-button');
+    this.hidePanel?.();
+    this.hidePanel = undefined;
     if (this.open && panel && trigger) {
-      this._end = placePopup(panel, trigger, this.align).end;
+      // The panel is a popover: the browser draws it in the top layer, where no dialog and no part that scrolls cuts it off.
+      this.hidePanel = showOnPage(panel, trigger, () => this.place(panel, trigger));
     }
+  }
+
+  // The panel stands under the button, at the edge it asks for, or at the other edge when it would run past a side of the window.
+  private place(panel: HTMLElement, trigger: Element): void {
+    const room = pageRoomOf(panel);
+    const placed = placePopup(panel, trigger, this.align, room.gap);
+    putBeside(panel, trigger, { above: false, end: placed.end, ...room });
+    this._end = placed.end;
   }
 
   private visibleKeys(): string[] {
@@ -197,7 +213,7 @@ export class CfColumnChooser {
     return (
       <div class={wrapper} onKeyDown={this.handleKeydown} onFocusout={this.handleFocusout}>
         {this.renderTrigger()}
-        <fieldset part="panel" id={`${this.uid}-panel`} class="cf-column-chooser__panel">
+        <fieldset part="panel" id={`${this.uid}-panel`} class="cf-column-chooser__panel" popover="manual">
           <legend class="cf-column-chooser__legend">{textOf(this.host, 'showColumns')}</legend>
           <div class="cf-column-chooser__list">{this.columns.map((c) => this.renderOption(c, visible.length))}</div>
           <div class="cf-column-chooser__footer">

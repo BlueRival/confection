@@ -31,16 +31,3 @@ export const placePopup = (popup: HTMLElement, anchor: Element, align: MenuAlign
   const end = fitsEnd && (align === 'end' || box.left + width > window.innerWidth);
   return { above, end };
 };
-
-/**
- * The side that a menu opens at, or null for a menu that is not laid out, such as on a page that is still hidden. The gap between the anchor and the menu comes
- * from the CSS, so it is measured from where the menu is drawn now: above the box it is positioned in, or below it.
- */
-export const placeMenu = (menu: HTMLElement, anchor: Element, align: MenuAlign): PopupPlacement | null => {
-  const parent = menu.offsetParent;
-  if (!(parent instanceof HTMLElement)) {
-    return null;
-  }
-  const gap = menu.offsetTop < 0 ? -(menu.offsetTop + menu.offsetHeight) : menu.offsetTop - parent.offsetHeight;
-  return placePopup(menu, anchor, align, gap);
-};

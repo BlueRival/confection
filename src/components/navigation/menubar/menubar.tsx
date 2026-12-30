@@ -10,6 +10,7 @@ import type { MoveTarget } from '../../../shared/dropdown-menu/menu-keys';
 import { REST_MS, opensSubmenu, placeSubmenu, submenuItem } from '../../../shared/dropdown-menu/submenu';
 import type { SubmenuPlace } from '../../../shared/dropdown-menu/submenu';
 import { placementWatch } from '../../../shared/placement-watch';
+import { pageRoomOf, putBeside, showOnPage } from '../../../shared/page-popup';
 import { placePopup } from '../../../shared/popup';
 import type { MenubarMenu } from './menubar.types';
 import { textOf } from '../../../shared/language/language';
@@ -72,8 +73,6 @@ export class CfMenubar {
   @State() _item = CLOSED;
   /** The menu name that Tab leads to. */
   @State() _tab = 0;
-  @State() _above = false;
-  @State() _end = false;
   @State() _side: SubmenuPlace['side'] = 'after';
   @State() _up = false;
   /** When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. */
@@ -86,6 +85,8 @@ export class CfMenubar {
   private resting: number | undefined;
 
   private stopPresses?: () => void;
+  private shown = CLOSED;
+  private hideMenu?: () => void;
 
   private readonly outsidePointer = (path: PressPath): void => {
     if (!path.includes(this.host)) {
@@ -101,6 +102,9 @@ export class CfMenubar {
     this.stopPresses?.();
     this.show(CLOSED);
     this.placement.stop();
+    this.hideMenu?.();
+    this.hideMenu = undefined;
+    this.shown = CLOSED;
   }
 
   componentWillRender(): void {
@@ -117,6 +121,7 @@ export class CfMenubar {
       } else {
         this.placement.start(parts.filter((part) => part !== null));
       }
+      this.showMenu();
       this.place();
     }
     this.giveFocus();
@@ -151,14 +156,38 @@ export class CfMenubar {
     this.focusNext = null;
   }
 
+  // The open menu is a popover: the browser draws it in the top layer, where no dialog and no part that scrolls cuts it off.
+  private showMenu(): void {
+    if (this._menu === this.shown) {
+      return;
+    }
+    this.hideMenu?.();
+    this.shown = this._menu;
+    const [name, menu] = [this.byId(`name-${this._menu}`), this.byId(`menu-${this._menu}`)];
+    this.hideMenu = name && menu ? showOnPage(menu, name, () => this.placeMenu(name, menu)) : undefined;
+  }
+
+  // A menu starts below the bar, not below its name: the bar has padding and a border under the name. In a narrow bar, where the styles take the entry out
+  // of the way, the menu is as wide as the bar.
+  private placeMenu(name: HTMLElement, menu: HTMLElement): void {
+    const bar = this.byId('bar');
+    const entry = name.parentElement;
+    if (!bar || !entry) {
+      return;
+    }
+    const [{ gap, edge }, { paddingBottom, borderBottomWidth }] = [pageRoomOf(menu), getComputedStyle(bar)];
+    const narrow = getComputedStyle(entry).position === 'static';
+    const room = { edge, gap: narrow ? gap : gap + (Number.parseFloat(paddingBottom) || 0) + (Number.parseFloat(borderBottomWidth) || 0) };
+    const anchor = narrow ? bar : name;
+    putBeside(menu, anchor, { ...placePopup(menu, anchor, 'start', room.gap), ...room });
+  }
+
   private place(): void {
     const [name, menu] = [this.byId(`name-${this._menu}`), this.byId(`menu-${this._menu}`)];
     if (!name || !menu) {
       return;
     }
-    const { above, end } = placePopup(menu, name);
-    this._above = above;
-    this._end = end;
+    this.placeMenu(name, menu);
     const [entry, submenu] = [this.byId(`item-${this._menu}-${this._item}`), this.byId(`submenu-${this._menu}-${this._item}`)];
     // A submenu inside its menu takes the width of the menu, so its size no longer says whether it fits at the side. It stays inside until it closes.
     if (!entry || !submenu || this._side === 'inside') {
@@ -375,12 +404,7 @@ export class CfMenubar {
 
   private renderMenu({ label, items }: MenubarMenu, index: number) {
     const open = index === this._menu;
-    const classes = {
-      'cf-menubar__menu': true,
-      'cf-menubar__menu--open': open,
-      'cf-menubar__menu--above': open && this._above,
-      'cf-menubar__menu--end': open && this._end,
-    };
+    const classes = { 'cf-menubar__menu': true, 'cf-menubar__menu--open': open };
     return (
       <div role="none" class="cf-menubar__entry">
         <button
@@ -397,7 +421,7 @@ export class CfMenubar {
         >
           {label}
         </button>
-        <div part="menu" id={`menu-${index}`} class={classes} role="menu" aria-labelledby={`name-${index}`}>
+        <div part="menu" id={`menu-${index}`} class={classes} popover="manual" role="menu" aria-labelledby={`name-${index}`}>
           {menuItems(items, (item, place) => this.renderItem(item, index, place))}
         </div>
       </div>

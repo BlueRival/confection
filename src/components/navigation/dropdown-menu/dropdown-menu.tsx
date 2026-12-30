@@ -122,7 +122,7 @@ export class CfDropdownMenu extends CfMenuBase {
       return this.renderMenu();
     }
     return (
-      <div class="cf-dropdown-menu__menu cf-dropdown-menu__panel">
+      <div class="cf-dropdown-menu__menu cf-dropdown-menu__panel" popover="manual">
         <div part="header" class="cf-dropdown-menu__header">
           <slot name="header" />
         </div>

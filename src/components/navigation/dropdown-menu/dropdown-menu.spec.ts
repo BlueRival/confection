@@ -378,6 +378,11 @@ const openMenu = async (): Promise<HTMLElement> => {
   return host;
 };
 
+// The gap between the button and the menu, which the styles state and a page without styles does not have.
+const withGap = (host: HTMLElement): void => {
+  inside(host, '.cf-dropdown-menu__menu').style.setProperty('--_gap', '4px');
+};
+
 describe('where a dropdown menu opens', () => {
   it.each([
     { where: 'near the top of the window, with room below', top: 100, above: false },
@@ -398,6 +403,7 @@ describe('where a dropdown menu opens', () => {
     const { places, restore } = placeBoxes({ '.cf-button': [16, 0, 100, 40], '.cf-dropdown-menu__menu': [16, 44, 249, 120] });
     try {
       const host = await openMenu();
+      withGap(host);
       Object.assign(places, AT_THE_BOTTOM);
       window.dispatchEvent(new Event('resize'));
       window.dispatchEvent(new Event('resize'));
@@ -415,6 +421,7 @@ describe('where a dropdown menu opens', () => {
     const { restore } = placeBoxes({ ...AT_THE_BOTTOM });
     try {
       const host = await mountElement('cf-dropdown-menu', { items: ITEMS });
+      withGap(host);
       const sides: number[] = [];
       host.shadowRoot?.addEventListener('focusin', (event) => {
         if (event.target !== inside(host, '[part="trigger"]')) {

@@ -5,6 +5,7 @@ import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon/icon';
 import { placementWatch } from '../../../shared/placement-watch';
+import { followAnchor, pageRoomOf, putBeside } from '../../../shared/page-popup';
 import { placePopup } from '../../../shared/popup';
 import { entriesThatFit, holdsCurrent, isGroup } from './primary-navigation.helpers';
 import type { PrimaryNavigationItem, PrimaryNavigationLink } from './primary-navigation.types';
@@ -17,6 +18,20 @@ const DEFAULTS = { items: [] as PrimaryNavigationItem[] };
 
 // In the row the panel floats over the page. In the vertical list it is part of the list. The CSS decides which.
 const floats = (panel: HTMLElement): boolean => getComputedStyle(panel).position === 'absolute';
+
+// A panel that floats is a popover: the browser draws it in the top layer, where no bar and no part that scrolls cuts it off. A panel in the list is not one.
+function layPanel(panel: HTMLElement, button: HTMLElement): void {
+  if (!floats(panel)) {
+    panel.removeAttribute('popover');
+    return;
+  }
+  if (!panel.hasAttribute('popover')) {
+    panel.setAttribute('popover', 'manual');
+    panel.showPopover?.();
+  }
+  const room = pageRoomOf(panel);
+  putBeside(panel, button, { above: false, end: placePopup(panel, button, 'start', room.gap).end, ...room });
+}
 
 /**
  * The main sections of an application. It is a horizontal row at the wide range and a vertical list below it. It
@@ -65,14 +80,13 @@ export class CfPrimaryNavigation {
   @Event({ eventName: 'cf-toggle', bubbles: true, composed: true, cancelable: false }) cfToggle!: EventEmitter<{ open: boolean }>;
   /** The place of the open group in the list, or null. One group is open at a time. The group of the entries that do not fit comes after the last entry. */
   @State() openGroup: number | null = null;
-  /** Whether the panel lines up with the end edge of its button. */
-  @State() _end = false;
   /** How many entries the row shows, or null before the first measure, when it shows all of them. */
   @State() _fitting: number | null = null;
   /** Whether the script of the page runs. A page that a server drew shows the whole list until it does, because its menu button would open nothing. */
   @State() _live = false;
 
   private placed: number | null = null;
+  private stopPanel?: () => void;
   private focusMoved = false;
   private watched: readonly PrimaryNavigationItem[] | null = null;
   private readonly sizes = placementWatch(() => this.fit());
@@ -86,6 +100,9 @@ export class CfPrimaryNavigation {
     this.stopPresses?.();
     this.sizes.stop();
     this.watched = null;
+    this.stopPanel?.();
+    this.stopPanel = undefined;
+    this.placed = null;
   }
 
   componentDidLoad(): void {
@@ -162,10 +179,18 @@ export class CfPrimaryNavigation {
       return;
     }
     this.placed = this.openGroup;
+    this.stopPanel?.();
+    this.stopPanel = undefined;
     const panel = this.openPanel();
     const button = this.openButton();
-    if (panel && button && floats(panel)) {
-      this._end = placePopup(panel, button).end;
+    if (panel && button) {
+      const place = (): void => layPanel(panel, button);
+      const stop = followAnchor(button, place);
+      this.stopPanel = () => {
+        stop();
+        panel.removeAttribute('popover');
+      };
+      place();
     }
   }
 
@@ -283,7 +308,6 @@ export class CfPrimaryNavigation {
     const panel = {
       'cf-primary-navigation__panel': true,
       'cf-primary-navigation__panel--open': open,
-      'cf-primary-navigation__panel--end': this._end,
     };
     return (
       <li class={this.entryClass(index)} onFocusout={this.handleFocusout}>

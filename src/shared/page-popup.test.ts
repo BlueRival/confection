@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 // Tests for the placement of a surface in the top layer of the page.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { followAnchor, placeBeside, placeOnPage, showOnPage } from './page-popup.ts';
+import { followAnchor, placeBeside, placeOnPage, putBeside, showOnPage } from './page-popup.ts';
 
 const ROOM = { gap: 4, edge: 16 };
 
@@ -85,6 +85,16 @@ describe('placeBeside', () => {
     const { anchor, surface } = wide(700, 300);
     expect(placeBeside(surface, anchor, ROOM)).toBe(true);
     expect(surface.style).toMatchObject({ left: '16px', top: '396px' });
+  });
+});
+
+describe('putBeside', () => {
+  it('puts the surface at the end edge of the anchor and above it, as it is told, and tells the surface how wide the anchor is', () => {
+    vi.stubGlobal('innerWidth', 1000);
+    const { anchor, surface } = wide(500, 200);
+    putBeside(surface, anchor, { above: true, end: true, ...ROOM });
+    expect(surface.style).toMatchObject({ left: '120px', top: '196px' });
+    expect(surface.style.getPropertyValue('--_anchor-size')).toBe('300px');
   });
 });
 

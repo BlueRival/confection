@@ -312,7 +312,8 @@ describe('menubar', () => {
       const { host, keys } = await bar();
       await keys('ArrowDown');
       await rendered();
-      expect([...inside(host, '#menu-0').classList]).toEqual(expect.arrayContaining(['cf-menubar__menu--above', 'cf-menubar__menu--end']));
+      // The name is 60 wide at 1200, so its end edge is at 1260, and its top is at 740.
+      expect(inside(host, '#menu-0').style).toMatchObject({ left: '1060px', top: '620px' });
     } finally {
       restore();
     }
@@ -328,5 +329,5 @@ describe('menubar', () => {
 
 // Every menu of a sample is closed. The tests above open them.
 checkContract(import.meta.dirname, samples, {
-  classes: ['cf-menubar__menu--open', 'cf-menubar__menu--above', 'cf-menubar__menu--end'],
+  classes: ['cf-menubar__menu--open'],
 });

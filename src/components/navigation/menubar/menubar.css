@@ -48,13 +48,14 @@
 
   /* A closed menu is display none, so it is out of the layout and the accessibility tree. A menu does not scroll, because that would cut off its submenus. */
   .cf-menubar__menu {
-    /* A menu starts below the bar, not below its name: the bar has padding and a border under the name. */
-    --_gap: calc(var(--cf-space-050) * 2 + var(--cf-border-width-thin));
+    --_gap: var(--cf-space-050);
+    --_edge: var(--cf-space-200);
 
     position: absolute;
-    z-index: var(--cf-z-dropdown);
-    inset-block-start: calc(100% + var(--_gap));
-    inset-inline-start: 0;
+    inset: auto;
+    margin: 0;
+    overflow: visible;
+    color: var(--cf-color-text-primary);
     display: none;
     box-sizing: border-box;
     inline-size: max-content;
@@ -71,14 +72,6 @@
     display: block;
   }
 
-  .cf-menubar__menu--end {
-    inset-inline: auto 0;
-  }
-
-  .cf-menubar__menu--above {
-    inset-block: auto calc(100% + var(--_gap));
-  }
-
   /* A narrow bar: a menu is as wide as the bar, so no menu runs past the side of the window. */
   @container (max-width: 32rem) {
     .cf-menubar > .cf-menubar__entry {
@@ -86,10 +79,7 @@
     }
 
     .cf-menubar > .cf-menubar__entry > .cf-menubar__menu {
-      --_gap: var(--cf-space-050);
-
-      inset-inline: 0;
-      inline-size: auto;
+      inline-size: var(--_anchor-size);
       max-inline-size: none;
     }
   }

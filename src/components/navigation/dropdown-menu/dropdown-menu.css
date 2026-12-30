@@ -35,7 +35,7 @@
 
   /* The menu with content of the page above its items. */
   .cf-dropdown-menu__panel {
-    max-inline-size: 100%;
+    max-inline-size: var(--_anchor-size, 100%);
     padding-block-start: 0;
   }
 
@@ -54,12 +54,14 @@
   /* A closed menu is display none, so it is out of the layout, the Tab order, and the accessibility tree and adds no
      scrollable width to the page. Display changes at the end of the exit motion. */
   .cf-dropdown-menu__menu {
+    --_gap: var(--cf-space-050);
+    --_edge: var(--cf-space-200);
     position: absolute;
-    z-index: var(--cf-z-dropdown);
-    inset-block-start: calc(100% + var(--cf-space-050));
-    inset-inline-start: 0;
+    inset: auto;
+    margin: 0;
+    color: var(--cf-color-text-primary);
     inline-size: max-content;
-    min-inline-size: max(100%, 24ch);
+    min-inline-size: max(var(--_anchor-size, 0px), 24ch);
     max-inline-size: 40ch;
     max-block-size: 24em;
     overflow-y: auto;
@@ -72,21 +74,15 @@
     transform-origin: top;
     opacity: 0;
     display: none;
-    transition:
-      opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-exit),
-      transform var(--cf-motion-duration-fast) var(--cf-motion-easing-exit),
-      display var(--cf-motion-duration-fast) allow-discrete;
   }
 
+  /* The menu lines up with the end edge of the button, so its motion starts from that corner. */
   .cf-dropdown-menu--end .cf-dropdown-menu__menu {
-    inset-inline-start: auto;
-    inset-inline-end: 0;
+    transform-origin: top right;
   }
 
   /* No room below the trigger: the menu opens above it. */
   .cf-dropdown-menu--above .cf-dropdown-menu__menu {
-    inset-block-start: auto;
-    inset-block-end: calc(100% + var(--cf-space-050));
     transform: translateY(var(--cf-space-050));
     transform-origin: bottom;
   }
