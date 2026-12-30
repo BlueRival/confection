@@ -1,6 +1,6 @@
 // A bar of controls that is one stop of the Tab key. It measures its controls, and moves the buttons that have no room into a menu.
 import { Component, Element, Listen, Prop, State, Watch, h } from '@stencil/core';
-import type { DropdownMenuItem, MenuChoice } from '../../../shared/dropdown-menu/dropdown-menu.types';
+import type { Entry, EntryChoice } from '../../../shared/entry.types';
 import { whenDrawn } from '../../../shared/drawn';
 import { focusable, isEnabled } from '../../../shared/focusable';
 import { textOf } from '../../../shared/language/language';
@@ -40,7 +40,7 @@ export class CfToolbar {
   /** The direction of the bar: horizontal or vertical. A vertical bar shows all its controls, and has no menu. */
   @Prop({ reflect: true }) orientation: 'horizontal' | 'vertical' = 'horizontal';
 
-  @State() private items: DropdownMenuItem[] = [];
+  @State() private items: Entry[] = [];
 
   private moved: HTMLElement[][] = [];
   private active: HTMLElement | null = null;
@@ -198,7 +198,7 @@ export class CfToolbar {
   }
 
   // The page hears the click of the button, and nothing of the menu.
-  private readonly handleSelect = (event: CustomEvent<MenuChoice>): void => {
+  private readonly handleSelect = (event: CustomEvent<EntryChoice>): void => {
     event.stopPropagation();
     const button = this.moved.flat()[Number(event.detail.value)];
     if (button) {

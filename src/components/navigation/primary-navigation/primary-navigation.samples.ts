@@ -1,11 +1,11 @@
 import type { Sample, SampleValue } from '../../../../spec-support/sample.ts';
 
 const items: SampleValue[] = [
-  { href: '#home', label: 'Home', current: true },
-  { href: '#projects', label: 'Projects' },
-  { href: '#reports', label: 'Reports' },
-  { href: '#team', label: 'Team' },
-  { href: '#help', label: 'Help' },
+  { href: '#home', label: 'Home', icon: 'home', current: true },
+  { href: '#projects', label: 'Projects', icon: 'folder' },
+  { href: '#reports', label: 'Reports', icon: 'chart' },
+  { href: '#team', label: 'Team', icon: 'users' },
+  { href: '#help', label: 'Help', icon: 'help' },
 ];
 
 const groups: SampleValue[] = [
@@ -26,6 +26,8 @@ const groups: SampleValue[] = [
       { href: '#contact', label: 'Contact the support team' },
     ],
   },
+  { label: 'Forecast', disabled: true },
+  { label: 'Sign out', value: 'sign-out' },
 ];
 
 const many: SampleValue[] = [

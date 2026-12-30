@@ -28,7 +28,7 @@ import { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox
 import { ClockFaceSelectDetail, MinuteStep } from "./components/inputs/clock-face/clock-face.types";
 import { ColorChoice } from "./components/inputs/color-picker/color-picker.types";
 import { ChooserColumn } from "./components/data-display/column-chooser/column-chooser.types";
-import { DropdownMenuItem, MenuChoice } from "./shared/dropdown-menu/dropdown-menu.types";
+import { Entry, EntryChoice } from "./shared/entry.types";
 import { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
 import { NamedSide } from "./components/diagram/connector/connector.helpers";
 import { DataColumn, DataRow, RowFilter, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
@@ -51,12 +51,10 @@ import { ListAndDetailView } from "./components/layout-primitives/list-and-detai
 import { Politeness } from "./shared/live-region-announcer/live-region-announcer.types";
 import { MatrixLine, MatrixStatus } from "./components/data-visualization/matrix-grid/matrix-grid.types";
 import { MediaChapter, MediaItem, MediaKind, MediaPlace, MediaQuality, MediaTrack } from "./components/media/media-player/media-player.types";
-import { MenubarMenu } from "./components/navigation/menubar/menubar.types";
 import { StatBlockData } from "./shared/stat-block/stat-block.types";
 import { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
 import { CodeCharacters } from "./components/inputs/one-time-code-input/one-time-code-input.helpers";
 import { PasswordRule } from "./components/inputs/password-strength/password-strength.types";
-import { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 import { ProcessListStep } from "./components/content/process-list/process-list.types";
 import { RadarSeries } from "./components/data-visualization/radar-chart/radar-chart.types";
 import { RadialSeries, RadialType } from "./components/data-visualization/radial-chart/radial-chart.types";
@@ -64,7 +62,6 @@ import { RadioOption } from "./components/inputs/radio-group/radio-group";
 import { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 import { MapFile, OpenedRegion } from "./components/data-visualization/region-map/region-map.types";
 import { SelectItem } from "./components/inputs/select/select.types";
-import { SideNavigationItem } from "./components/navigation/side-navigation/side-navigation.types";
 import { StripPeriod } from "./components/data-visualization/status-strip/status-strip.types";
 import { StepperStep } from "./components/navigation/stepper/stepper.types";
 import { TableCell, TableColumn } from "./components/data-display/table/table.types";
@@ -95,7 +92,7 @@ export { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox
 export { ClockFaceSelectDetail, MinuteStep } from "./components/inputs/clock-face/clock-face.types";
 export { ColorChoice } from "./components/inputs/color-picker/color-picker.types";
 export { ChooserColumn } from "./components/data-display/column-chooser/column-chooser.types";
-export { DropdownMenuItem, MenuChoice } from "./shared/dropdown-menu/dropdown-menu.types";
+export { Entry, EntryChoice } from "./shared/entry.types";
 export { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
 export { NamedSide } from "./components/diagram/connector/connector.helpers";
 export { DataColumn, DataRow, RowFilter, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
@@ -118,12 +115,10 @@ export { ListAndDetailView } from "./components/layout-primitives/list-and-detai
 export { Politeness } from "./shared/live-region-announcer/live-region-announcer.types";
 export { MatrixLine, MatrixStatus } from "./components/data-visualization/matrix-grid/matrix-grid.types";
 export { MediaChapter, MediaItem, MediaKind, MediaPlace, MediaQuality, MediaTrack } from "./components/media/media-player/media-player.types";
-export { MenubarMenu } from "./components/navigation/menubar/menubar.types";
 export { StatBlockData } from "./shared/stat-block/stat-block.types";
 export { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
 export { CodeCharacters } from "./components/inputs/one-time-code-input/one-time-code-input.helpers";
 export { PasswordRule } from "./components/inputs/password-strength/password-strength.types";
-export { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 export { ProcessListStep } from "./components/content/process-list/process-list.types";
 export { RadarSeries } from "./components/data-visualization/radar-chart/radar-chart.types";
 export { RadialSeries, RadialType } from "./components/data-visualization/radial-chart/radial-chart.types";
@@ -131,7 +126,6 @@ export { RadioOption } from "./components/inputs/radio-group/radio-group";
 export { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 export { MapFile, OpenedRegion } from "./components/data-visualization/region-map/region-map.types";
 export { SelectItem } from "./components/inputs/select/select.types";
-export { SideNavigationItem } from "./components/navigation/side-navigation/side-navigation.types";
 export { StripPeriod } from "./components/data-visualization/status-strip/status-strip.types";
 export { StepperStep } from "./components/navigation/stepper/stepper.types";
 export { TableCell, TableColumn } from "./components/data-display/table/table.types";
@@ -1868,7 +1862,7 @@ export namespace Components {
           * The entries to show, as a list.
           * @default []
          */
-        "items": DropdownMenuItem[];
+        "items": Entry[];
         /**
           * The text of the main part when there is none between the tags.
           * @default ''
@@ -2176,7 +2170,7 @@ export namespace Components {
     /**
      * A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every action must also be available from a
      * visible control.
-     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a
+     * Each entry of `items` is `{ label, value, icon, href, current, warning, disabled, divider, heading, shortcut, type, checked, children }`. An item with `children` opens a
      * submenu. Mark the rows or items that open the menu with a `data-context` attribute: its value comes back in `detail.context`.
      * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
      * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
@@ -2186,7 +2180,7 @@ export namespace Components {
           * The entries to show, as a list.
           * @default []
          */
-        "items": DropdownMenuItem[];
+        "items": Entry[];
         /**
           * The accessible name of the menu. Without it, the text `actions` of the language of the page: "Actions" in English.
          */
@@ -2931,7 +2925,7 @@ export namespace Components {
           * The entries to show, as a list.
           * @default []
          */
-        "items": DropdownMenuItem[];
+        "items": Entry[];
         /**
           * The text of the button that opens the menu. Without it, the text `actions` of the language of the page: "Actions" in English.
          */
@@ -4708,21 +4702,21 @@ export namespace Components {
     /**
      * A row of menus that stays on the screen and holds the commands of an application, such as File, Edit and View. Follows the Menubar pattern of the WAI-ARIA
      * Authoring Practices.
-     * Each entry of `menus` is `{ label, items }`. Each of its items is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked,
-     * items }`. An item with `items` opens a submenu. `divider: true` draws a line above the item.
+     * Each entry of `items` is one menu, `{ label, children }`. Each of its children is `{ label, value, icon, href, current, warning, disabled, divider, heading,
+     * shortcut, type, checked, children }`. An item with `children` opens a submenu. `divider: true` draws a line above the item.
      * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
      * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
      */
     interface CfMenubar {
         /**
-          * The accessible name of the bar. Without it, the text `commands` of the language of the page: "Commands" in English.
-         */
-        "label"?: string;
-        /**
           * The menus to show, as a list.
           * @default []
          */
-        "menus": MenubarMenu[];
+        "items": Entry[];
+        /**
+          * The accessible name of the bar. Without it, the text `commands` of the language of the page: "Commands" in English.
+         */
+        "label"?: string;
     }
     /**
      * A metric strip shows 2 to 4 stat blocks in one bordered strip, with the period they share. The stat blocks are
@@ -5503,7 +5497,7 @@ export namespace Components {
           * The entries to show, as a list. An entry with `children` is a group that opens a panel of links.
           * @default []
          */
-        "items": PrimaryNavigationItem[];
+        "items": Entry[];
         /**
           * The accessible name of the navigation. Without it, the text `primary` of the language of the page: "Primary" in English.
          */
@@ -6904,7 +6898,9 @@ export namespace Components {
         "label": string;
     }
     /**
-     * The links for the pages of one section of an application. At the wide range it is a list of fixed width, or a rail
+     * The entries of one section of an application, which stay on the page. They are the same entries as those of `cf-dropdown-menu`: `{ label, href, value,
+     * icon, current, disabled, warning, divider, heading, children }`. An entry without `href` is a button, and `cf-select` reports the choice.
+     * At the wide range it is a list of fixed width, or a rail
      * of icons when `collapsed` is set. Below the wide range it is one button, "In this section", that opens the list.
      * It responds to the width of the nearest container, so place it in a layout where that container spans the page.
      */
@@ -6918,7 +6914,7 @@ export namespace Components {
           * The entries to show, as a list.
           * @default []
          */
-        "items": SideNavigationItem[];
+        "items": Entry[];
         /**
           * The accessible name of the navigation. Without it, the text `section` of the language of the page: "Section" in English.
          */
@@ -9868,7 +9864,7 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-select": MenuChoice;
+        "cf-select": EntryChoice;
     }
     /**
      * A button with other ways to do the same action in a menu, such as Save with Save as draft, or Export with a list of file
@@ -9982,12 +9978,12 @@ declare global {
     };
     interface HTMLCfContextMenuElementEventMap {
         "cf-open": { context: string };
-        "cf-select": MenuChoice & { context: string };
+        "cf-select": EntryChoice & { context: string };
     }
     /**
      * A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every action must also be available from a
      * visible control.
-     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a
+     * Each entry of `items` is `{ label, value, icon, href, current, warning, disabled, divider, heading, shortcut, type, checked, children }`. An item with `children` opens a
      * submenu. Mark the rows or items that open the menu with a `data-context` attribute: its value comes back in `detail.context`.
      * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
      * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
@@ -10261,7 +10257,7 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-select": MenuChoice;
+        "cf-select": EntryChoice;
     }
     /**
      * A button that opens a list of actions. Follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
@@ -11136,13 +11132,13 @@ declare global {
         "cf-key-up": KeyDetail;
         "cf-focus": void;
         "cf-blur": void;
-        "cf-select": MenuChoice;
+        "cf-select": EntryChoice;
     }
     /**
      * A row of menus that stays on the screen and holds the commands of an application, such as File, Edit and View. Follows the Menubar pattern of the WAI-ARIA
      * Authoring Practices.
-     * Each entry of `menus` is `{ label, items }`. Each of its items is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked,
-     * items }`. An item with `items` opens a submenu. `divider: true` draws a line above the item.
+     * Each entry of `items` is one menu, `{ label, children }`. Each of its children is `{ label, value, icon, href, current, warning, disabled, divider, heading,
+     * shortcut, type, checked, children }`. An item with `children` opens a submenu. `divider: true` draws a line above the item.
      * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
      * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
      */
@@ -11506,6 +11502,7 @@ declare global {
         "cf-blur": void;
         "cf-open": void;
         "cf-close": void;
+        "cf-select": EntryChoice;
     }
     /**
      * The main sections of an application. It is a horizontal row at the wide range and a vertical list below it. It
@@ -11994,9 +11991,12 @@ declare global {
         "cf-blur": void;
         "cf-open": { label?: string };
         "cf-close": { label?: string };
+        "cf-select": EntryChoice;
     }
     /**
-     * The links for the pages of one section of an application. At the wide range it is a list of fixed width, or a rail
+     * The entries of one section of an application, which stay on the page. They are the same entries as those of `cf-dropdown-menu`: `{ label, href, value,
+     * icon, current, disabled, warning, divider, heading, children }`. An entry without `href` is a button, and `cf-select` reports the choice.
+     * At the wide range it is a list of fixed width, or a rail
      * of icons when `collapsed` is set. Below the wide range it is one button, "In this section", that opens the list.
      * It responds to the width of the nearest container, so place it in a layout where that container spans the page.
      */
@@ -15131,7 +15131,7 @@ declare namespace LocalJSX {
           * The entries to show, as a list.
           * @default []
          */
-        "items"?: DropdownMenuItem[];
+        "items"?: Entry[];
         /**
           * The text of the main part when there is none between the tags.
           * @default ''
@@ -15178,7 +15178,7 @@ declare namespace LocalJSX {
         /**
           * When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. `detail.checked` says whether an item with a `type` is now checked.
          */
-        "onCf-select"?: (event: CfComboButtonCustomEvent<MenuChoice>) => void;
+        "onCf-select"?: (event: CfComboButtonCustomEvent<EntryChoice>) => void;
         /**
           * Whether the menu is open.
           * @default false
@@ -15502,7 +15502,7 @@ declare namespace LocalJSX {
     /**
      * A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every action must also be available from a
      * visible control.
-     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a
+     * Each entry of `items` is `{ label, value, icon, href, current, warning, disabled, divider, heading, shortcut, type, checked, children }`. An item with `children` opens a
      * submenu. Mark the rows or items that open the menu with a `data-context` attribute: its value comes back in `detail.context`.
      * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
      * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
@@ -15512,7 +15512,7 @@ declare namespace LocalJSX {
           * The entries to show, as a list.
           * @default []
          */
-        "items"?: DropdownMenuItem[];
+        "items"?: Entry[];
         /**
           * The accessible name of the menu. Without it, the text `actions` of the language of the page: "Actions" in English.
          */
@@ -15524,7 +15524,7 @@ declare namespace LocalJSX {
         /**
           * The user chose an item. `detail.value` is the item's value and `detail.context` is the context.
          */
-        "onCf-select"?: (event: CfContextMenuCustomEvent<MenuChoice & { context: string }>) => void;
+        "onCf-select"?: (event: CfContextMenuCustomEvent<EntryChoice & { context: string }>) => void;
         /**
           * Whether the menu is open.
           * @default false
@@ -16419,7 +16419,7 @@ declare namespace LocalJSX {
           * The entries to show, as a list.
           * @default []
          */
-        "items"?: DropdownMenuItem[];
+        "items"?: Entry[];
         /**
           * The text of the button that opens the menu. Without it, the text `actions` of the language of the page: "Actions" in English.
          */
@@ -16447,7 +16447,7 @@ declare namespace LocalJSX {
         /**
           * When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. `detail.checked` says whether an item with a `type` is now checked.
          */
-        "onCf-select"?: (event: CfDropdownMenuCustomEvent<MenuChoice>) => void;
+        "onCf-select"?: (event: CfDropdownMenuCustomEvent<EntryChoice>) => void;
         /**
           * Whether the menu is open.
           * @default false
@@ -18679,21 +18679,21 @@ declare namespace LocalJSX {
     /**
      * A row of menus that stays on the screen and holds the commands of an application, such as File, Edit and View. Follows the Menubar pattern of the WAI-ARIA
      * Authoring Practices.
-     * Each entry of `menus` is `{ label, items }`. Each of its items is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked,
-     * items }`. An item with `items` opens a submenu. `divider: true` draws a line above the item.
+     * Each entry of `items` is one menu, `{ label, children }`. Each of its children is `{ label, value, icon, href, current, warning, disabled, divider, heading,
+     * shortcut, type, checked, children }`. An item with `children` opens a submenu. `divider: true` draws a line above the item.
      * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
      * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
      */
     interface CfMenubar {
         /**
-          * The accessible name of the bar. Without it, the text `commands` of the language of the page: "Commands" in English.
-         */
-        "label"?: string;
-        /**
           * The menus to show, as a list.
           * @default []
          */
-        "menus"?: MenubarMenu[];
+        "items"?: Entry[];
+        /**
+          * The accessible name of the bar. Without it, the text `commands` of the language of the page: "Commands" in English.
+         */
+        "label"?: string;
         /**
           * After it loses the focus.
          */
@@ -18717,7 +18717,7 @@ declare namespace LocalJSX {
         /**
           * When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
          */
-        "onCf-select"?: (event: CfMenubarCustomEvent<MenuChoice>) => void;
+        "onCf-select"?: (event: CfMenubarCustomEvent<EntryChoice>) => void;
     }
     /**
      * A metric strip shows 2 to 4 stat blocks in one bordered strip, with the period they share. The stat blocks are
@@ -19758,7 +19758,7 @@ declare namespace LocalJSX {
           * The entries to show, as a list. An entry with `children` is a group that opens a panel of links.
           * @default []
          */
-        "items"?: PrimaryNavigationItem[];
+        "items"?: Entry[];
         /**
           * The accessible name of the navigation. Without it, the text `primary` of the language of the page: "Primary" in English.
          */
@@ -19795,6 +19795,10 @@ declare namespace LocalJSX {
           * When the list behind the menu button opens.
          */
         "onCf-open"?: (event: CfPrimaryNavigationCustomEvent<void>) => void;
+        /**
+          * When the user chooses an entry. `detail.value` is its `value`, or its `label` when it has no value.
+         */
+        "onCf-select"?: (event: CfPrimaryNavigationCustomEvent<EntryChoice>) => void;
         /**
           * Whether the list behind the menu button is open.
           * @default false
@@ -21507,7 +21511,9 @@ declare namespace LocalJSX {
         "label"?: string;
     }
     /**
-     * The links for the pages of one section of an application. At the wide range it is a list of fixed width, or a rail
+     * The entries of one section of an application, which stay on the page. They are the same entries as those of `cf-dropdown-menu`: `{ label, href, value,
+     * icon, current, disabled, warning, divider, heading, children }`. An entry without `href` is a button, and `cf-select` reports the choice.
+     * At the wide range it is a list of fixed width, or a rail
      * of icons when `collapsed` is set. Below the wide range it is one button, "In this section", that opens the list.
      * It responds to the width of the nearest container, so place it in a layout where that container spans the page.
      */
@@ -21521,7 +21527,7 @@ declare namespace LocalJSX {
           * The entries to show, as a list.
           * @default []
          */
-        "items"?: SideNavigationItem[];
+        "items"?: Entry[];
         /**
           * The accessible name of the navigation. Without it, the text `section` of the language of the page: "Section" in English.
          */
@@ -21554,6 +21560,10 @@ declare namespace LocalJSX {
           * When a group or the narrow list opens. `detail.label` is the label of the group.
          */
         "onCf-open"?: (event: CfSideNavigationCustomEvent<{ label?: string }>) => void;
+        /**
+          * When the user chooses an entry. `detail.value` is its `value`, or its `label` when it has no value.
+         */
+        "onCf-select"?: (event: CfSideNavigationCustomEvent<EntryChoice>) => void;
         /**
           * Whether the list is open in the narrow range.
           * @default false
@@ -25825,7 +25835,7 @@ declare module "@stencil/core" {
             /**
              * A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every action must also be available from a
              * visible control.
-             * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a
+             * Each entry of `items` is `{ label, value, icon, href, current, warning, disabled, divider, heading, shortcut, type, checked, children }`. An item with `children` opens a
              * submenu. Mark the rows or items that open the menu with a `data-context` attribute: its value comes back in `detail.context`.
              * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
              * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
@@ -26181,8 +26191,8 @@ declare module "@stencil/core" {
             /**
              * A row of menus that stays on the screen and holds the commands of an application, such as File, Edit and View. Follows the Menubar pattern of the WAI-ARIA
              * Authoring Practices.
-             * Each entry of `menus` is `{ label, items }`. Each of its items is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked,
-             * items }`. An item with `items` opens a submenu. `divider: true` draws a line above the item.
+             * Each entry of `items` is one menu, `{ label, children }`. Each of its children is `{ label, value, icon, href, current, warning, disabled, divider, heading,
+             * shortcut, type, checked, children }`. An item with `children` opens a submenu. `divider: true` draws a line above the item.
              * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
              * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
              */
@@ -26416,7 +26426,9 @@ declare module "@stencil/core" {
              */
             "cf-sequence-diagram": LocalJSX.IntrinsicElements["cf-sequence-diagram"] & JSXBase.HTMLAttributes<HTMLCfSequenceDiagramElement>;
             /**
-             * The links for the pages of one section of an application. At the wide range it is a list of fixed width, or a rail
+             * The entries of one section of an application, which stay on the page. They are the same entries as those of `cf-dropdown-menu`: `{ label, href, value,
+             * icon, current, disabled, warning, divider, heading, children }`. An entry without `href` is a button, and `cf-select` reports the choice.
+             * At the wide range it is a list of fixed width, or a rail
              * of icons when `collapsed` is set. Below the wide range it is one button, "In this section", that opens the list.
              * It responds to the width of the nearest container, so place it in a layout where that container spans the page.
              */

@@ -34,7 +34,7 @@ const SHORT = ['date-picker', 'date-range-picker', 'color-picker'].flatMap((name
 
 /** The widths of the window that give the menubar a narrow and a wide bar. */
 const WIDTHS = [600, 1280];
-const MENUS = [{ label: 'File', items: ITEMS }];
+const MENUS = [{ label: 'File', children: ITEMS }];
 const GROUPS = [{ label: 'Records', children: ENTRIES.map((label) => ({ label, href: `#${label}` })) }];
 
 const bodyOf = (tag: string, content = ''): string =>
@@ -87,7 +87,7 @@ describe.each(ENGINE_NAMES)('a popup inside a modal dialog in %s', (engine) => {
     const page = await openLibraryPage(browser, bodyOf(tag));
     await page.setViewportSize({ width, height: 1100 });
     await registerLibrary(page, [DIALOG, tag]);
-    await page.evaluate((menus) => Object.assign(document.querySelector('#field') ?? {}, { menus }), MENUS);
+    await page.evaluate((items) => Object.assign(document.querySelector('#field') ?? {}, { items }), MENUS);
     await page.locator('#field [part="name"]').click();
     await expect.poll(async () => (await seen(page, 'menu')).height).toBeGreaterThan(150);
     await expect.poll(() => seen(page, 'menu'), { timeout: 4000 }).toMatchObject({ inWindow: true, hitAtTheEnd: 'field' });

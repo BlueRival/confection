@@ -216,7 +216,7 @@ describe('the checked items of a context menu', () => {
 
 describe('the submenu of a context menu', () => {
   it('opens with Right, and says what a person chose in it with the context', async () => {
-    const { host, row, list, focused } = await rows({ items: [{ label: 'Export as', items: [{ label: 'PDF', value: 'pdf' }] }] });
+    const { host, row, list, focused } = await rows({ items: [{ label: 'Export as', children: [{ label: 'PDF', value: 'pdf' }] }] });
     const chosen = heard(host, 'cf-select');
     await rightClick(host, row);
     await press(list, 'ArrowRight');

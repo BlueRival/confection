@@ -9,7 +9,7 @@ const items: SampleValue[] = [
   {
     label: 'Language',
     divider: true,
-    items: [
+    children: [
       { label: 'English', value: 'en', type: 'radio', checked: true },
       { label: 'Spanish', value: 'es', type: 'radio' },
     ],

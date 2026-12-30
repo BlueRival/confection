@@ -4,7 +4,7 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { placeBoxes } from '../../../../spec-support/layout.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
-import { allInside, click, heardToggles, inside, leave, point, press, textsOf } from '../../../../spec-support/user.ts';
+import { allInside, click, heard, heardToggles, inside, leave, point, press, textsOf } from '../../../../spec-support/user.ts';
 import './primary-navigation.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './primary-navigation.samples.ts';
@@ -301,6 +301,23 @@ describe('a primary navigation that folds behind a menu button', () => {
     const escape = await press(inside(host, 'a'), 'Escape');
     expect([host.open, escape.defaultPrevented, host.shadowRoot?.activeElement]).toEqual([false, true, inside(host, TOGGLE)]);
     expect((await press(inside(host, 'a'), 'Escape')).defaultPrevented).toBe(false);
+  });
+
+  it('reports what a person chooses, an entry that leads nowhere too, and never a disabled one', async () => {
+    const host = await folding({
+      open: true,
+      items: [
+        { label: 'Home', href: '#home' },
+        { label: 'Sign out', value: 'out' },
+        { label: 'Forecast', href: '#forecast', disabled: true },
+      ],
+    });
+    const chosen = heard(host, 'cf-select');
+    expect(textsOf(host, 'button[part="link"]')).toEqual(['Sign out', 'Forecast']);
+    for (const link of allInside(host, '[part="link"]').toReversed()) {
+      await click(link);
+    }
+    expect(chosen).toEqual([{ value: 'out' }, { value: 'Home' }]);
   });
 
   it('closes when a link is chosen, and stays open for the button of a group', async () => {

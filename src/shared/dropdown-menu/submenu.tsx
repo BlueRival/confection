@@ -2,7 +2,7 @@
 import { h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { Icon } from '../icon/icon';
-import type { DropdownMenuEntry, DropdownMenuItem } from './dropdown-menu.types';
+import type { Entry } from '../entry.types';
 import { itemClasses, itemContent, menuItems } from './menu-item';
 
 /** Where a submenu opens: after its item, before it, or inside the menu when neither side has room. */
@@ -17,7 +17,7 @@ export interface SubmenuPlace {
 /** How long the pointer rests on an item before its submenu opens, so that a pointer on its way to an open submenu can cross other items. */
 export const REST_MS = 200;
 
-export const opensSubmenu = (item: DropdownMenuItem | undefined): boolean => Boolean(item && !item.disabled && item.items?.length);
+export const opensSubmenu = (item: Entry | undefined): boolean => Boolean(item && !item.disabled && item.children?.length);
 
 /** The place of the submenu beside its item. After the item is to its right, and to its left in a language written right to left. */
 export function placeSubmenu(item: DOMRect, submenu: HTMLElement): SubmenuPlace {
@@ -35,7 +35,7 @@ export function placeSubmenu(item: DOMRect, submenu: HTMLElement): SubmenuPlace 
 }
 
 export interface SubmenuView {
-  readonly item: DropdownMenuItem;
+  readonly item: Entry;
   /** The end of every id in the submenu: the item is `item-<id>`, the submenu `submenu-<id>`, and its first item `item-<id>-0`. */
   readonly id: string;
   /** The place of the submenu while it is open. */
@@ -45,7 +45,7 @@ export interface SubmenuView {
   readonly enterItem: (event: PointerEvent) => void;
   /** The pointer comes into the submenu. */
   readonly enterSubmenu: () => void;
-  readonly renderEntry: (item: DropdownMenuEntry, id: string) => VNode;
+  readonly renderEntry: (item: Entry, id: string) => VNode;
 }
 
 const submenuClasses = (place: SubmenuPlace | null): Record<string, boolean> => ({
@@ -75,7 +75,7 @@ export const submenuItem = ({ item, id, place, open, enterItem, enterSubmenu, re
       <Icon name="chevron-right" class="cf-dropdown-menu__more" />
     </button>
     <div part="menu" id={`submenu-${id}`} class={submenuClasses(place)} role="menu" aria-labelledby={`item-${id}`} onPointerEnter={enterSubmenu}>
-      {menuItems(item.items ?? [], (entry, index) => renderEntry(entry, `item-${id}-${index}`))}
+      {menuItems(item.children ?? [], (entry, index) => renderEntry(entry, `item-${id}-${index}`))}
     </div>
   </div>
 );

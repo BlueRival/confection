@@ -20,6 +20,7 @@
 4. Give a group 2 to 7 links. Its button only opens the panel, so when the section has a page of its own, make that page the first link.
 5. Set `overflow` to `more` when the labels can be too long for the row, such as in a translation. The entries that do not fit move into a "More" group. Put the most used entries first, because the last ones move first.
 6. The nav's accessible name states its purpose, such as "Primary".
+7. An entry takes the fields that `dropdown-menu` lists. This navigation draws `label`, `href`, `icon`, `current`, `disabled` and `children`. An entry without `href` is a button, and `cf-select` reports the choice.
 
 ## Accessibility
 

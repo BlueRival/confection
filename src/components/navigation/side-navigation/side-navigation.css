@@ -1,4 +1,3 @@
-/* Implements components/side-navigation/spec.md, spec version 0.1.0. */
 @layer cf.elements {
   .cf-side-navigation {
     --_side-width: calc(var(--cf-space-1200) * 3);
@@ -98,6 +97,19 @@
     transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
+  /* An entry that leads nowhere is a button. */
+  button.cf-side-navigation__link {
+    border-block-width: 0;
+    border-inline-end-width: 0;
+    background: transparent;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .cf-side-navigation__link--warning {
+    color: var(--cf-color-text-error);
+  }
+
   .cf-side-navigation__link:hover {
     background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent);
     color: var(--cf-color-text-primary);
@@ -120,12 +132,19 @@
     font-weight: var(--cf-font-weight-bold);
   }
 
+  .cf-side-navigation__link[aria-disabled="true"] {
+    background: transparent;
+    color: var(--cf-color-text-disabled);
+    cursor: not-allowed;
+  }
+
   .cf-side-navigation__link--parent {
     font-weight: var(--cf-font-weight-semibold);
   }
 
   .cf-side-navigation__link--child {
-    padding-inline-start: var(--cf-space-500);
+    /* Under the words of the group: past its padding, its icon and the gap. */
+    padding-inline-start: calc(var(--cf-space-150) * 2 + 1.25em);
     font-weight: var(--cf-font-weight-regular);
     color: var(--cf-color-text-secondary);
   }
@@ -133,6 +152,27 @@
   .cf-side-navigation__link--child[aria-current="page"] {
     color: var(--cf-color-text-primary);
     font-weight: var(--cf-font-weight-bold);
+  }
+
+  .cf-side-navigation__heading {
+    display: block;
+    padding: var(--cf-space-100) var(--cf-space-150) var(--cf-space-050);
+    border-inline-start: var(--cf-border-width-edge) solid transparent;
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-size: var(--cf-type-label-sm-font-size);
+    font-weight: var(--cf-type-label-sm-font-weight);
+    line-height: var(--cf-type-label-sm-line-height);
+  }
+
+  .cf-side-navigation__section:not(:first-child) {
+    margin-block-start: var(--cf-space-100);
+  }
+
+  .cf-side-navigation__item--divided {
+    margin-block-start: var(--cf-space-100);
+    padding-block-start: var(--cf-space-100);
+    border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-default);
   }
 
   .cf-side-navigation__label {
@@ -195,7 +235,7 @@
       padding-inline: 0;
     }
 
-    .cf-side-navigation--collapsed .cf-side-navigation__label {
+    .cf-side-navigation--collapsed :is(.cf-side-navigation__label, .cf-side-navigation__heading) {
       position: absolute;
       inline-size: 1px;
       block-size: 1px;
@@ -205,7 +245,7 @@
     }
 
     .cf-side-navigation--collapsed .cf-side-navigation__expander,
-    .cf-side-navigation--collapsed .cf-side-navigation__sublist {
+    .cf-side-navigation--collapsed .cf-side-navigation__item > .cf-side-navigation__sublist {
       display: none;
     }
 

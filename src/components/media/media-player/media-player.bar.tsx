@@ -2,7 +2,7 @@
 import { h } from '@stencil/core';
 import type { FunctionalComponent, VNode } from '@stencil/core';
 import { fieldText } from '../../../shared/event-target';
-import type { DropdownMenuItem } from '../../../shared/dropdown-menu/dropdown-menu.types';
+import type { Entry } from '../../../shared/entry.types';
 import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
 import { liveValue } from '../../../shared/live';
@@ -92,7 +92,7 @@ const BarRange: FunctionalComponent<RangeProps> = ({ part, label, value, max, st
 
 const entryOf =
   (heading: string, chosen: number) =>
-  (label: string, position: number): DropdownMenuItem => ({
+  (label: string, position: number): Entry => ({
     label,
     value: String(position),
     type: 'radio',

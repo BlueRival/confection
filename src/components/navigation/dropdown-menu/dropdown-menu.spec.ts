@@ -217,13 +217,13 @@ const NESTED = [
   { label: 'Open', value: 'open' },
   {
     label: 'Export as',
-    items: [
+    children: [
       { label: 'PDF', value: 'pdf' },
       { label: 'Word', value: 'word' },
     ],
   },
-  { label: 'Move to', items: [{ label: 'Archive' }] },
-  { label: 'Share', disabled: true, items: [{ label: 'Mail' }] },
+  { label: 'Move to', children: [{ label: 'Archive' }] },
+  { label: 'Share', disabled: true, children: [{ label: 'Mail' }] },
 ];
 const openSubmenus = (host: HTMLElement): string[] => textsOf(host, '[aria-expanded="true"]:not([part="trigger"])');
 

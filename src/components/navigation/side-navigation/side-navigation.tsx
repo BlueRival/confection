@@ -1,24 +1,29 @@
-// Implements components/side-navigation/spec.md, spec version 0.1.0. Renders the css-elements side navigation inside
-// its shadow root.
+// The entries of a section of an application, at the side of its pages.
 import { Component, Element, Event, Prop, State, Watch, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon/icon';
-import type { SideNavigationItem } from './side-navigation.types';
+import { choiceOf, menuSections } from '../../../shared/dropdown-menu/menu-choice';
+import type { MenuSection } from '../../../shared/dropdown-menu/menu-choice';
+import { entryControl } from '../../../shared/entry-control';
+import type { Entry, EntryChoice } from '../../../shared/entry.types';
 import { textOf } from '../../../shared/language/language';
 import { CfInteractive } from '../../../shared/interactive';
 import { StickyRegion } from '../../../shared/sticky-region';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
-const DEFAULTS = { items: [] as SideNavigationItem[] };
+const DEFAULTS = { items: [] as Entry[] };
 
 interface LinkOptions {
   readonly child?: boolean;
-  readonly parent?: boolean;
+  /** For the name of a group: opens and closes it. */
+  readonly toggle?: () => void;
 }
 
 /**
- * The links for the pages of one section of an application. At the wide range it is a list of fixed width, or a rail
+ * The entries of one section of an application, which stay on the page. They are the same entries as those of `cf-dropdown-menu`: `{ label, href, value,
+ * icon, current, disabled, warning, divider, heading, children }`. An entry without `href` is a button, and `cf-select` reports the choice.
+ * At the wide range it is a list of fixed width, or a rail
  * of icons when `collapsed` is set. Below the wide range it is one button, "In this section", that opens the list.
  * It responds to the width of the nearest container, so place it in a layout where that container spans the page.
  *
@@ -26,6 +31,7 @@ interface LinkOptions {
  * @part toggle - The button that opens the list in the narrow range.
  * @part list - The top-level list.
  * @part link - One link.
+ * @part heading - The words above some of the entries.
  * @part expander - The chevron button of a group.
  * @part icon - Each icon it shows.
  */
@@ -44,7 +50,7 @@ export class CfSideNavigation extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The entries to show, as a list. */
-  @Prop({ mutable: true }) items: SideNavigationItem[] = [];
+  @Prop({ mutable: true }) items: Entry[] = [];
   /** The accessible name of the navigation. Without it, the text `section` of the language of the page: "Section" in English. */
   @Prop() label?: string;
   /** The text of the button that opens the list in the narrow range. Without it, the text `inThisSection` of the language of the page: "In this section" in English. */
@@ -62,6 +68,9 @@ export class CfSideNavigation extends CfInteractive {
   @Event({ eventName: 'cf-open', bubbles: true, composed: true, cancelable: false }) cfOpen!: EventEmitter<{ label?: string }>;
   /** When a group or the narrow list closes. `detail.label` is the label of the group. */
   @Event({ eventName: 'cf-close', bubbles: true, composed: true, cancelable: false }) cfClose!: EventEmitter<{ label?: string }>;
+
+  /** When the user chooses an entry. `detail.value` is its `value`, or its `label` when it has no value. */
+  @Event({ eventName: 'cf-select', bubbles: true, composed: true, cancelable: false }) cfSelect!: EventEmitter<EntryChoice>;
 
   private readonly region = new StickyRegion();
 
@@ -125,64 +134,93 @@ export class CfSideNavigation extends CfInteractive {
     }
   };
 
-  private renderLink(item: SideNavigationItem, { child = false, parent = false }: LinkOptions = {}) {
+  private readonly choose = (event: Event, item: Entry, toggle?: () => void): void => {
+    if (item.disabled) {
+      event.preventDefault();
+      return;
+    }
+    if (toggle) {
+      toggle();
+      return;
+    }
+    this.cfSelect.emit(choiceOf(item));
+  };
+
+  // A group leads to its own page or to its first one. A group that has neither opens and closes.
+  private renderLink(item: Entry, { child = false, toggle }: LinkOptions = {}) {
+    const isParent = Boolean(toggle);
+    const target = { ...item, href: item.href ?? item.children?.[0]?.href };
+    const control = {
+      part: 'link',
+      class: {
+        'cf-side-navigation__link': true,
+        'cf-side-navigation__link--child': child,
+        'cf-side-navigation__link--parent': isParent,
+        'cf-side-navigation__link--warning': Boolean(item.warning),
+        'cf-side-navigation__link--has-current': Boolean(item.children?.some((entry) => entry.current)),
+      },
+      title: this.collapsed && !child ? item.label : undefined,
+      onClick: (event: MouseEvent) => this.choose(event, item, target.href ? undefined : toggle),
+    };
     const showIcon = !child && (item.icon || this.collapsed);
-    return (
-      <a
-        part="link"
-        class={{
-          'cf-side-navigation__link': true,
-          'cf-side-navigation__link--child': child,
-          'cf-side-navigation__link--parent': parent,
-          'cf-side-navigation__link--has-current': parent && Boolean(item.children?.some((entry) => entry.current)),
-        }}
-        href={item.href ?? item.children?.[0]?.href ?? '#'}
-        aria-current={item.current ? 'page' : undefined}
-        title={this.collapsed && !child ? item.label : undefined}
-      >
-        {showIcon ? <Icon name={item.icon ?? 'document'} class="cf-side-navigation__icon" /> : null}
-        <span class="cf-side-navigation__label">{item.label}</span>
-      </a>
-    );
+    return entryControl(target, control, [
+      showIcon ? <Icon name={item.icon ?? 'document'} class="cf-side-navigation__icon" /> : null,
+      <span class="cf-side-navigation__label">{item.label}</span>,
+    ]);
   }
 
-  private renderGroup(item: SideNavigationItem, index: number) {
+  private renderGroup(item: Entry, index: number) {
     const open = this.openGroups.has(index);
     const id = `group-${index}`;
+    const toggle = (): void => this.toggleGroup(index);
+    return [
+      <div class="cf-side-navigation__row">
+        {this.renderLink(item, { toggle })}
+        <button
+          part="expander"
+          class="cf-side-navigation__expander"
+          type="button"
+          aria-expanded={open ? 'true' : 'false'}
+          aria-controls={id}
+          aria-label={textOf(this.host, 'groupPages', { name: item.label })}
+          onClick={toggle}
+        >
+          <Icon name={open ? 'chevron-up' : 'chevron-down'} class="cf-side-navigation__icon" />
+        </button>
+      </div>,
+      <ul class="cf-side-navigation__sublist" id={id} hidden={!open}>
+        {(item.children ?? []).map((child) => (
+          <li>{this.renderLink(child, { child: true })}</li>
+        ))}
+      </ul>,
+    ];
+  }
+
+  private renderItem(item: Entry, index: number) {
     return (
-      <li class="cf-side-navigation__item">
-        <div class="cf-side-navigation__row">
-          {this.renderLink(item, { parent: true })}
-          <button
-            part="expander"
-            class="cf-side-navigation__expander"
-            type="button"
-            aria-expanded={open ? 'true' : 'false'}
-            aria-controls={id}
-            aria-label={textOf(this.host, 'groupPages', { name: item.label })}
-            onClick={() => this.toggleGroup(index)}
-          >
-            <Icon name={open ? 'chevron-up' : 'chevron-down'} class="cf-side-navigation__icon" />
-          </button>
-        </div>
-        <ul class="cf-side-navigation__sublist" id={id} hidden={!open}>
-          {(item.children ?? []).map((child) => (
-            <li>{this.renderLink(child, { child: true })}</li>
-          ))}
-        </ul>
+      <li class={{ 'cf-side-navigation__item': true, 'cf-side-navigation__item--divided': Boolean(item.divider && !item.heading) }}>
+        {item.children?.length ? this.renderGroup(item, index) : <div class="cf-side-navigation__row">{this.renderLink(item)}</div>}
       </li>
     );
   }
 
-  private renderItem(item: SideNavigationItem, index: number) {
-    if (!item.children?.length) {
-      return (
-        <li class="cf-side-navigation__item">
-          <div class="cf-side-navigation__row">{this.renderLink(item)}</div>
-        </li>
-      );
+  // The entries in their parts: the heading that names a part holds its entries in a list of their own.
+  private renderSection({ heading, start, items }: MenuSection<Entry>) {
+    const entries = items.map((item, place) => this.renderItem(item, start + place));
+    if (!heading) {
+      return entries;
     }
-    return this.renderGroup(item, index);
+    const id = `heading-${start}`;
+    return (
+      <li class={{ 'cf-side-navigation__section': true, 'cf-side-navigation__item--divided': Boolean(items[0]?.divider) }}>
+        <span part="heading" class="cf-side-navigation__heading" id={id}>
+          {heading}
+        </span>
+        <ul class="cf-side-navigation__sublist" aria-labelledby={id}>
+          {entries}
+        </ul>
+      </li>
+    );
   }
 
   render() {
@@ -206,7 +244,7 @@ export class CfSideNavigation extends CfInteractive {
           <Icon name={this.open ? 'chevron-up' : 'chevron-down'} class="cf-side-navigation__icon" />
         </button>
         <ul part="list" class="cf-side-navigation__list" id="list">
-          {this.items.map((item, index) => this.renderItem(item, index))}
+          {menuSections(this.items).map((section) => this.renderSection(section))}
         </ul>
       </nav>
     );

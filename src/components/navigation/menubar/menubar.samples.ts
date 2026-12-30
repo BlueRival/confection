@@ -7,14 +7,14 @@ export const samples: readonly Sample[] = [
     html: '',
     settings: {
       label: 'Document',
-      menus: [
+      items: [
         {
           label: 'File',
-          items: [
+          children: [
             { label: 'New document', value: 'new' },
             {
               label: 'Export as',
-              items: [
+              children: [
                 { label: 'PDF', value: 'pdf' },
                 { label: 'Word', value: 'word' },
                 { label: 'Plain text', value: 'text' },
@@ -25,7 +25,7 @@ export const samples: readonly Sample[] = [
         },
         {
           label: 'Edit',
-          items: [
+          children: [
             { label: 'Undo', value: 'undo', shortcut: 'Ctrl+Z' },
             { label: 'Redo', value: 'redo', disabled: true },
             { label: 'Find and replace', value: 'find', divider: true },
@@ -33,10 +33,10 @@ export const samples: readonly Sample[] = [
         },
         {
           label: 'View',
-          items: [
+          children: [
             {
               label: 'Zoom',
-              items: [
+              children: [
                 { label: '100%', value: '100' },
                 { label: '150%', value: '150' },
               ],
@@ -47,7 +47,7 @@ export const samples: readonly Sample[] = [
         },
         {
           label: 'Help',
-          items: [
+          children: [
             { label: 'Keyboard shortcuts', value: 'keys' },
             { label: 'User guide', href: '#guide' },
           ],
@@ -61,16 +61,16 @@ export const samples: readonly Sample[] = [
     html: '',
     settings: {
       label: 'Record',
-      menus: [
+      items: [
         {
           label: 'Record',
-          items: [
+          children: [
             { label: 'Edit', value: 'edit', icon: 'edit' },
             { label: 'Duplicate', value: 'copy', icon: 'copy' },
             { label: 'Delete', value: 'delete', icon: 'trash', warning: true, divider: true },
           ],
         },
-        { label: 'Export', items: [{ label: 'Download', value: 'download', icon: 'download' }] },
+        { label: 'Export', children: [{ label: 'Download', value: 'download', icon: 'download' }] },
       ],
     },
   },
@@ -80,10 +80,10 @@ export const samples: readonly Sample[] = [
     html: '',
     settings: {
       label: 'Report',
-      menus: [
+      items: [
         {
           label: 'Report',
-          items: [
+          children: [
             { label: 'Print', value: 'print' },
             { label: 'Schedule', value: 'schedule', disabled: true },
           ],
