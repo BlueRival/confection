@@ -21,6 +21,11 @@
     --_bar-value-text: var(--cf-color-text-success);
   }
 
+  .cf-progress-bar--warning {
+    --_bar-fill: var(--cf-color-status-warning-icon);
+    --_bar-value-text: var(--cf-color-text-warning);
+  }
+
   .cf-progress-bar--error {
     --_bar-fill: var(--cf-color-status-error-solid);
     --_bar-value-text: var(--cf-color-text-error);
@@ -78,6 +83,38 @@
     border-radius: var(--cf-radius-pill);
     background: var(--_bar-fill);
     transition: inline-size var(--cf-motion-duration-moderate) var(--cf-motion-easing-standard);
+  }
+
+  /* The status line names the state in words. A warning and an error add a shape, so the state is not color alone. */
+  .cf-progress-bar__status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cf-space-100);
+    margin: 0;
+    color: var(--_bar-value-text);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-type-label-sm-font-weight);
+    font-size: var(--cf-type-label-sm-font-size);
+    line-height: var(--cf-type-label-sm-line-height);
+    letter-spacing: var(--cf-type-label-sm-letter-spacing);
+  }
+
+  .cf-progress-bar--warning .cf-progress-bar__status::before,
+  .cf-progress-bar--error .cf-progress-bar__status::before {
+    content: "";
+    flex: none;
+    inline-size: 0.875em;
+    block-size: 0.875em;
+    background: var(--_bar-fill);
+    forced-color-adjust: none;
+  }
+
+  .cf-progress-bar--warning .cf-progress-bar__status::before {
+    clip-path: polygon(50% 4%, 100% 94%, 0 94%);
+  }
+
+  .cf-progress-bar--error .cf-progress-bar__status::before {
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
   }
 
   /* No value: a segment travels across the track. */

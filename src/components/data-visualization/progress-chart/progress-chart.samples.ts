@@ -3,7 +3,7 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 export const samples: readonly Sample[] = [
   {
     name: 'Spend against budget',
-    tag: 'cf-meter-and-progress-chart',
+    tag: 'cf-progress-chart',
     settings: {
       label: 'Spend against budget',
       format: 'currency',
@@ -22,7 +22,7 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'Controls in place, color 3',
-    tag: 'cf-meter-and-progress-chart',
+    tag: 'cf-progress-chart',
     settings: {
       label: 'Controls in place',
       format: 'percent',
@@ -42,7 +42,7 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'One measure, small',
-    tag: 'cf-meter-and-progress-chart',
+    tag: 'cf-progress-chart',
     settings: {
       label: 'Migration progress',
       format: 'percent',

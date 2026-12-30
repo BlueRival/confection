@@ -5159,112 +5159,6 @@ export namespace Components {
         "menus": MenubarMenu[];
     }
     /**
-     * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
-     * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
-     * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
-     * @fires cf-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
-     */
-    interface CfMeterAndProgressChart {
-        /**
-          * The name of the category column in the table of the data. Without it, the text `measure` of the language of the page: "Measure" in English.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The categorical color of the fills, from 1 to 8. A row may set its own.
-          * @default 1
-         */
-        "color": number;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data": ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable": boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The highest value, the end of the track. 0 lets the chart choose.
-          * @default 0
-         */
-        "max": number;
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary": string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
-        /**
-          * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
-         */
-        "valueLabel"?: string;
-    }
-    /**
-     * A meter bar shows how much of a limit is used: a label, the figures in words, a bar, and, for a warning or an error,
-     * a line that names the state. The consumer sets the state from its own thresholds.
-     */
-    interface CfMeterBar {
-        /**
-          * What is measured.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The used part of the limit, from 0 to 100.
-          * @default 0
-         */
-        "percent": number;
-        /**
-          * The size of the meter: medium or small.
-          * @default 'medium'
-         */
-        "size": 'medium' | 'small';
-        /**
-          * The state of the meter: normal, warning, or error.
-          * @default 'normal'
-         */
-        "state": 'normal' | 'warning' | 'error';
-        /**
-          * The line that names the state. It is drawn for a warning or an error.
-          * @default ''
-         */
-        "status": string;
-        /**
-          * The figures in words, such as "42 GB of 100 GB".
-          * @default ''
-         */
-        "value": string;
-    }
-    /**
      * A metric strip shows 2 to 4 stat blocks in one bordered strip, with the period they share. The stat blocks are
      * `cf-stat-block` tags between the tags, or the `items` property: [{ label, value, direction, sentiment, delta,
      * context, href }]. An entry with an `href` has its label as a link that covers the whole item, as in a drill-down.
@@ -6148,7 +6042,9 @@ export namespace Components {
         "heading": string;
     }
     /**
-     * A bar that shows how much of a task is done. Leave `value` out when the amount is not known.
+     * A bar that shows how much of a task is done, or, with `measure`, how much of a limit is used. Leave `value` out when
+     * the amount of a task is not known. The page sets the look from its own thresholds, and `status` names the state in
+     * words under the bar.
      */
     interface CfProgressBar {
         /**
@@ -6162,6 +6058,11 @@ export namespace Components {
          */
         "max": number;
         /**
+          * The bar measures an amount against a limit, such as storage used. It is no task that advances, so a screen reader hears a meter.
+          * @default false
+         */
+        "measure": boolean;
+        /**
           * The lowest value.
           * @default 0
          */
@@ -6172,19 +6073,94 @@ export namespace Components {
          */
         "size": 'sm' | 'md';
         /**
+          * A line under the bar that names the state, such as "Close to the limit".
+          * @default ''
+         */
+        "status": string;
+        /**
           * How much is done, between `min` and `max`. Leave it out when the amount is not known.
          */
         "value"?: number | null;
         /**
-          * The text shown beside the label. When empty, a determinate bar shows its percentage.
+          * The text shown beside the label, such as "7 of 14 workloads" or "42 GB of 100 GB". When empty, a determinate bar shows its percentage.
           * @default ''
          */
         "valueText": string;
         /**
-          * The kind of bar: default, success, or error.
+          * The kind of bar: default, success, warning, or error.
           * @default 'default'
          */
-        "variant": 'default' | 'success' | 'error';
+        "variant": 'default' | 'success' | 'warning' | 'error';
+    }
+    /**
+     * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
+     * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
+     * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
+     * @fires cf-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
+     */
+    interface CfProgressChart {
+        /**
+          * The name of the category column in the table of the data. Without it, the text `measure` of the language of the page: "Measure" in English.
+         */
+        "categoryLabel"?: string;
+        /**
+          * The categorical color of the fills, from 1 to 8. A row may set its own.
+          * @default 1
+         */
+        "color": number;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data": ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format": NumberFormat;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable": boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The highest value, the end of the track. 0 lets the chart choose.
+          * @default 0
+         */
+        "max": number;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": Size;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit": string;
+        /**
+          * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
+         */
+        "valueLabel"?: string;
     }
     /**
      * One bar split into parts that add up to a whole. The thin form sits beside figures and prints no text. The tall form
@@ -9258,10 +9234,6 @@ export interface CfMenubarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfMenubarElement;
 }
-export interface CfMeterAndProgressChartCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfMeterAndProgressChartElement;
-}
 export interface CfModalDialogCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfModalDialogElement;
@@ -9289,6 +9261,10 @@ export interface CfPopoverCustomEvent<T> extends CustomEvent<T> {
 export interface CfPrimaryNavigationCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfPrimaryNavigationElement;
+}
+export interface CfProgressChartCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfProgressChartElement;
 }
 export interface CfProportionBarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -11181,44 +11157,6 @@ declare global {
         prototype: HTMLCfMenubarElement;
         new (): HTMLCfMenubarElement;
     };
-    interface HTMLCfMeterAndProgressChartElementEventMap {
-        "cf-point-focus": {
-    index: number;
-    label: string;
-    value: number;
-    target: number;
-  };
-    }
-    /**
-     * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
-     * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
-     * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
-     * @fires cf-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
-     */
-    interface HTMLCfMeterAndProgressChartElement extends Components.CfMeterAndProgressChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfMeterAndProgressChartElementEventMap>(type: K, listener: (this: HTMLCfMeterAndProgressChartElement, ev: CfMeterAndProgressChartCustomEvent<HTMLCfMeterAndProgressChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfMeterAndProgressChartElementEventMap>(type: K, listener: (this: HTMLCfMeterAndProgressChartElement, ev: CfMeterAndProgressChartCustomEvent<HTMLCfMeterAndProgressChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfMeterAndProgressChartElement: {
-        prototype: HTMLCfMeterAndProgressChartElement;
-        new (): HTMLCfMeterAndProgressChartElement;
-    };
-    /**
-     * A meter bar shows how much of a limit is used: a label, the figures in words, a bar, and, for a warning or an error,
-     * a line that names the state. The consumer sets the state from its own thresholds.
-     */
-    interface HTMLCfMeterBarElement extends Components.CfMeterBar, HTMLStencilElement {
-    }
-    var HTMLCfMeterBarElement: {
-        prototype: HTMLCfMeterBarElement;
-        new (): HTMLCfMeterBarElement;
-    };
     /**
      * A metric strip shows 2 to 4 stat blocks in one bordered strip, with the period they share. The stat blocks are
      * `cf-stat-block` tags between the tags, or the `items` property: [{ label, value, direction, sentiment, delta,
@@ -11534,13 +11472,43 @@ declare global {
         new (): HTMLCfProcessListStepElement;
     };
     /**
-     * A bar that shows how much of a task is done. Leave `value` out when the amount is not known.
+     * A bar that shows how much of a task is done, or, with `measure`, how much of a limit is used. Leave `value` out when
+     * the amount of a task is not known. The page sets the look from its own thresholds, and `status` names the state in
+     * words under the bar.
      */
     interface HTMLCfProgressBarElement extends Components.CfProgressBar, HTMLStencilElement {
     }
     var HTMLCfProgressBarElement: {
         prototype: HTMLCfProgressBarElement;
         new (): HTMLCfProgressBarElement;
+    };
+    interface HTMLCfProgressChartElementEventMap {
+        "cf-point-focus": {
+    index: number;
+    label: string;
+    value: number;
+    target: number;
+  };
+    }
+    /**
+     * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
+     * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
+     * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
+     * @fires cf-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
+     */
+    interface HTMLCfProgressChartElement extends Components.CfProgressChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfProgressChartElementEventMap>(type: K, listener: (this: HTMLCfProgressChartElement, ev: CfProgressChartCustomEvent<HTMLCfProgressChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfProgressChartElementEventMap>(type: K, listener: (this: HTMLCfProgressChartElement, ev: CfProgressChartCustomEvent<HTMLCfProgressChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCfProgressChartElement: {
+        prototype: HTMLCfProgressChartElement;
+        new (): HTMLCfProgressChartElement;
     };
     interface HTMLCfProportionBarElementEventMap {
         "cf-point-focus": {
@@ -12568,8 +12536,6 @@ declare global {
         "cf-matrix-grid": HTMLCfMatrixGridElement;
         "cf-media-player": HTMLCfMediaPlayerElement;
         "cf-menubar": HTMLCfMenubarElement;
-        "cf-meter-and-progress-chart": HTMLCfMeterAndProgressChartElement;
-        "cf-meter-bar": HTMLCfMeterBarElement;
         "cf-metric-strip": HTMLCfMetricStripElement;
         "cf-mini-bars": HTMLCfMiniBarsElement;
         "cf-modal-dialog": HTMLCfModalDialogElement;
@@ -12589,6 +12555,7 @@ declare global {
         "cf-process-list": HTMLCfProcessListElement;
         "cf-process-list-step": HTMLCfProcessListStepElement;
         "cf-progress-bar": HTMLCfProgressBarElement;
+        "cf-progress-chart": HTMLCfProgressChartElement;
         "cf-proportion-bar": HTMLCfProportionBarElement;
         "cf-pull-quote": HTMLCfPullQuoteElement;
         "cf-pyramid-chart": HTMLCfPyramidChartElement;
@@ -17768,117 +17735,6 @@ declare namespace LocalJSX {
         "onCf-select"?: (event: CfMenubarCustomEvent<MenuChoice>) => void;
     }
     /**
-     * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
-     * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
-     * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
-     * @fires cf-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
-     */
-    interface CfMeterAndProgressChart {
-        /**
-          * The name of the category column in the table of the data. Without it, the text `measure` of the language of the page: "Measure" in English.
-         */
-        "categoryLabel"?: string;
-        /**
-          * The categorical color of the fills, from 1 to 8. A row may set its own.
-          * @default 1
-         */
-        "color"?: number;
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data"?: ChartRow[];
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable"?: boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The highest value, the end of the track. 0 lets the chart choose.
-          * @default 0
-         */
-        "max"?: number;
-        /**
-          * When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
-         */
-        "onCf-point-focus"?: (event: CfMeterAndProgressChartCustomEvent<{
-    index: number;
-    label: string;
-    value: number;
-    target: number;
-  }>) => void;
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary"?: string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
-        /**
-          * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
-         */
-        "valueLabel"?: string;
-    }
-    /**
-     * A meter bar shows how much of a limit is used: a label, the figures in words, a bar, and, for a warning or an error,
-     * a line that names the state. The consumer sets the state from its own thresholds.
-     */
-    interface CfMeterBar {
-        /**
-          * What is measured.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The used part of the limit, from 0 to 100.
-          * @default 0
-         */
-        "percent"?: number;
-        /**
-          * The size of the meter: medium or small.
-          * @default 'medium'
-         */
-        "size"?: 'medium' | 'small';
-        /**
-          * The state of the meter: normal, warning, or error.
-          * @default 'normal'
-         */
-        "state"?: 'normal' | 'warning' | 'error';
-        /**
-          * The line that names the state. It is drawn for a warning or an error.
-          * @default ''
-         */
-        "status"?: string;
-        /**
-          * The figures in words, such as "42 GB of 100 GB".
-          * @default ''
-         */
-        "value"?: string;
-    }
-    /**
      * A metric strip shows 2 to 4 stat blocks in one bordered strip, with the period they share. The stat blocks are
      * `cf-stat-block` tags between the tags, or the `items` property: [{ label, value, direction, sentiment, delta,
      * context, href }]. An entry with an `href` has its label as a link that covers the whole item, as in a drill-down.
@@ -18774,7 +18630,9 @@ declare namespace LocalJSX {
         "heading"?: string;
     }
     /**
-     * A bar that shows how much of a task is done. Leave `value` out when the amount is not known.
+     * A bar that shows how much of a task is done, or, with `measure`, how much of a limit is used. Leave `value` out when
+     * the amount of a task is not known. The page sets the look from its own thresholds, and `status` names the state in
+     * words under the bar.
      */
     interface CfProgressBar {
         /**
@@ -18788,6 +18646,11 @@ declare namespace LocalJSX {
          */
         "max"?: number;
         /**
+          * The bar measures an amount against a limit, such as storage used. It is no task that advances, so a screen reader hears a meter.
+          * @default false
+         */
+        "measure"?: boolean;
+        /**
           * The lowest value.
           * @default 0
          */
@@ -18798,19 +18661,99 @@ declare namespace LocalJSX {
          */
         "size"?: 'sm' | 'md';
         /**
+          * A line under the bar that names the state, such as "Close to the limit".
+          * @default ''
+         */
+        "status"?: string;
+        /**
           * How much is done, between `min` and `max`. Leave it out when the amount is not known.
          */
         "value"?: number | null;
         /**
-          * The text shown beside the label. When empty, a determinate bar shows its percentage.
+          * The text shown beside the label, such as "7 of 14 workloads" or "42 GB of 100 GB". When empty, a determinate bar shows its percentage.
           * @default ''
          */
         "valueText"?: string;
         /**
-          * The kind of bar: default, success, or error.
+          * The kind of bar: default, success, warning, or error.
           * @default 'default'
          */
-        "variant"?: 'default' | 'success' | 'error';
+        "variant"?: 'default' | 'success' | 'warning' | 'error';
+    }
+    /**
+     * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
+     * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
+     * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
+     * @fires cf-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
+     */
+    interface CfProgressChart {
+        /**
+          * The name of the category column in the table of the data. Without it, the text `measure` of the language of the page: "Measure" in English.
+         */
+        "categoryLabel"?: string;
+        /**
+          * The categorical color of the fills, from 1 to 8. A row may set its own.
+          * @default 1
+         */
+        "color"?: number;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data"?: ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format"?: NumberFormat;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable"?: boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The highest value, the end of the track. 0 lets the chart choose.
+          * @default 0
+         */
+        "max"?: number;
+        /**
+          * When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
+         */
+        "onCf-point-focus"?: (event: CfProgressChartCustomEvent<{
+    index: number;
+    label: string;
+    value: number;
+    target: number;
+  }>) => void;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: Size;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit"?: string;
+        /**
+          * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
+         */
+        "valueLabel"?: string;
     }
     /**
      * One bar split into parts that add up to a whole. The thin form sits beside figures and prints no text. The tall form
@@ -22690,27 +22633,6 @@ declare namespace LocalJSX {
     interface CfMenubarAttributes {
         "label": string;
     }
-    interface CfMeterAndProgressChartAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "summary": string;
-        "format": NumberFormat;
-        "unit": string;
-        "size": Size;
-        "hideTable": boolean;
-        "max": number;
-        "color": number;
-        "categoryLabel": string;
-        "valueLabel": string;
-    }
-    interface CfMeterBarAttributes {
-        "label": string;
-        "value": string;
-        "percent": number;
-        "state": 'normal' | 'warning' | 'error';
-        "size": 'medium' | 'small';
-        "status": string;
-    }
     interface CfMetricStripAttributes {
         "period": string;
     }
@@ -22883,8 +22805,23 @@ declare namespace LocalJSX {
         "value": number | null;
         "min": number;
         "max": number;
-        "variant": 'default' | 'success' | 'error';
+        "variant": 'default' | 'success' | 'warning' | 'error';
+        "measure": boolean;
+        "status": string;
         "size": 'sm' | 'md';
+    }
+    interface CfProgressChartAttributes {
+        "skeletonActive": boolean;
+        "label": string;
+        "summary": string;
+        "format": NumberFormat;
+        "unit": string;
+        "size": Size;
+        "hideTable": boolean;
+        "max": number;
+        "color": number;
+        "categoryLabel": string;
+        "valueLabel": string;
     }
     interface CfProportionBarAttributes {
         "skeletonActive": boolean;
@@ -23539,8 +23476,6 @@ declare namespace LocalJSX {
         "cf-matrix-grid": Omit<CfMatrixGrid, keyof CfMatrixGridAttributes> & { [K in keyof CfMatrixGrid & keyof CfMatrixGridAttributes]?: CfMatrixGrid[K] } & { [K in keyof CfMatrixGrid & keyof CfMatrixGridAttributes as `attr:${K}`]?: CfMatrixGridAttributes[K] } & { [K in keyof CfMatrixGrid & keyof CfMatrixGridAttributes as `prop:${K}`]?: CfMatrixGrid[K] };
         "cf-media-player": Omit<CfMediaPlayer, keyof CfMediaPlayerAttributes> & { [K in keyof CfMediaPlayer & keyof CfMediaPlayerAttributes]?: CfMediaPlayer[K] } & { [K in keyof CfMediaPlayer & keyof CfMediaPlayerAttributes as `attr:${K}`]?: CfMediaPlayerAttributes[K] } & { [K in keyof CfMediaPlayer & keyof CfMediaPlayerAttributes as `prop:${K}`]?: CfMediaPlayer[K] };
         "cf-menubar": Omit<CfMenubar, keyof CfMenubarAttributes> & { [K in keyof CfMenubar & keyof CfMenubarAttributes]?: CfMenubar[K] } & { [K in keyof CfMenubar & keyof CfMenubarAttributes as `attr:${K}`]?: CfMenubarAttributes[K] } & { [K in keyof CfMenubar & keyof CfMenubarAttributes as `prop:${K}`]?: CfMenubar[K] };
-        "cf-meter-and-progress-chart": Omit<CfMeterAndProgressChart, keyof CfMeterAndProgressChartAttributes> & { [K in keyof CfMeterAndProgressChart & keyof CfMeterAndProgressChartAttributes]?: CfMeterAndProgressChart[K] } & { [K in keyof CfMeterAndProgressChart & keyof CfMeterAndProgressChartAttributes as `attr:${K}`]?: CfMeterAndProgressChartAttributes[K] } & { [K in keyof CfMeterAndProgressChart & keyof CfMeterAndProgressChartAttributes as `prop:${K}`]?: CfMeterAndProgressChart[K] };
-        "cf-meter-bar": Omit<CfMeterBar, keyof CfMeterBarAttributes> & { [K in keyof CfMeterBar & keyof CfMeterBarAttributes]?: CfMeterBar[K] } & { [K in keyof CfMeterBar & keyof CfMeterBarAttributes as `attr:${K}`]?: CfMeterBarAttributes[K] } & { [K in keyof CfMeterBar & keyof CfMeterBarAttributes as `prop:${K}`]?: CfMeterBar[K] };
         "cf-metric-strip": Omit<CfMetricStrip, keyof CfMetricStripAttributes> & { [K in keyof CfMetricStrip & keyof CfMetricStripAttributes]?: CfMetricStrip[K] } & { [K in keyof CfMetricStrip & keyof CfMetricStripAttributes as `attr:${K}`]?: CfMetricStripAttributes[K] } & { [K in keyof CfMetricStrip & keyof CfMetricStripAttributes as `prop:${K}`]?: CfMetricStrip[K] };
         "cf-mini-bars": Omit<CfMiniBars, keyof CfMiniBarsAttributes> & { [K in keyof CfMiniBars & keyof CfMiniBarsAttributes]?: CfMiniBars[K] } & { [K in keyof CfMiniBars & keyof CfMiniBarsAttributes as `attr:${K}`]?: CfMiniBarsAttributes[K] } & { [K in keyof CfMiniBars & keyof CfMiniBarsAttributes as `prop:${K}`]?: CfMiniBars[K] };
         "cf-modal-dialog": Omit<CfModalDialog, keyof CfModalDialogAttributes> & { [K in keyof CfModalDialog & keyof CfModalDialogAttributes]?: CfModalDialog[K] } & { [K in keyof CfModalDialog & keyof CfModalDialogAttributes as `attr:${K}`]?: CfModalDialogAttributes[K] } & { [K in keyof CfModalDialog & keyof CfModalDialogAttributes as `prop:${K}`]?: CfModalDialog[K] };
@@ -23560,6 +23495,7 @@ declare namespace LocalJSX {
         "cf-process-list": Omit<CfProcessList, keyof CfProcessListAttributes> & { [K in keyof CfProcessList & keyof CfProcessListAttributes]?: CfProcessList[K] } & { [K in keyof CfProcessList & keyof CfProcessListAttributes as `attr:${K}`]?: CfProcessListAttributes[K] } & { [K in keyof CfProcessList & keyof CfProcessListAttributes as `prop:${K}`]?: CfProcessList[K] };
         "cf-process-list-step": Omit<CfProcessListStep, keyof CfProcessListStepAttributes> & { [K in keyof CfProcessListStep & keyof CfProcessListStepAttributes]?: CfProcessListStep[K] } & { [K in keyof CfProcessListStep & keyof CfProcessListStepAttributes as `attr:${K}`]?: CfProcessListStepAttributes[K] } & { [K in keyof CfProcessListStep & keyof CfProcessListStepAttributes as `prop:${K}`]?: CfProcessListStep[K] };
         "cf-progress-bar": Omit<CfProgressBar, keyof CfProgressBarAttributes> & { [K in keyof CfProgressBar & keyof CfProgressBarAttributes]?: CfProgressBar[K] } & { [K in keyof CfProgressBar & keyof CfProgressBarAttributes as `attr:${K}`]?: CfProgressBarAttributes[K] } & { [K in keyof CfProgressBar & keyof CfProgressBarAttributes as `prop:${K}`]?: CfProgressBar[K] };
+        "cf-progress-chart": Omit<CfProgressChart, keyof CfProgressChartAttributes> & { [K in keyof CfProgressChart & keyof CfProgressChartAttributes]?: CfProgressChart[K] } & { [K in keyof CfProgressChart & keyof CfProgressChartAttributes as `attr:${K}`]?: CfProgressChartAttributes[K] } & { [K in keyof CfProgressChart & keyof CfProgressChartAttributes as `prop:${K}`]?: CfProgressChart[K] };
         "cf-proportion-bar": Omit<CfProportionBar, keyof CfProportionBarAttributes> & { [K in keyof CfProportionBar & keyof CfProportionBarAttributes]?: CfProportionBar[K] } & { [K in keyof CfProportionBar & keyof CfProportionBarAttributes as `attr:${K}`]?: CfProportionBarAttributes[K] } & { [K in keyof CfProportionBar & keyof CfProportionBarAttributes as `prop:${K}`]?: CfProportionBar[K] };
         "cf-pull-quote": Omit<CfPullQuote, keyof CfPullQuoteAttributes> & { [K in keyof CfPullQuote & keyof CfPullQuoteAttributes]?: CfPullQuote[K] } & { [K in keyof CfPullQuote & keyof CfPullQuoteAttributes as `attr:${K}`]?: CfPullQuoteAttributes[K] } & { [K in keyof CfPullQuote & keyof CfPullQuoteAttributes as `prop:${K}`]?: CfPullQuote[K] };
         "cf-pyramid-chart": Omit<CfPyramidChart, keyof CfPyramidChartAttributes> & { [K in keyof CfPyramidChart & keyof CfPyramidChartAttributes]?: CfPyramidChart[K] } & { [K in keyof CfPyramidChart & keyof CfPyramidChartAttributes as `attr:${K}`]?: CfPyramidChartAttributes[K] } & { [K in keyof CfPyramidChart & keyof CfPyramidChartAttributes as `prop:${K}`]?: CfPyramidChart[K] };
@@ -24364,18 +24300,6 @@ declare module "@stencil/core" {
              */
             "cf-menubar": LocalJSX.IntrinsicElements["cf-menubar"] & JSXBase.HTMLAttributes<HTMLCfMenubarElement>;
             /**
-             * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
-             * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
-             * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
-             * @fires cf-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
-             */
-            "cf-meter-and-progress-chart": LocalJSX.IntrinsicElements["cf-meter-and-progress-chart"] & JSXBase.HTMLAttributes<HTMLCfMeterAndProgressChartElement>;
-            /**
-             * A meter bar shows how much of a limit is used: a label, the figures in words, a bar, and, for a warning or an error,
-             * a line that names the state. The consumer sets the state from its own thresholds.
-             */
-            "cf-meter-bar": LocalJSX.IntrinsicElements["cf-meter-bar"] & JSXBase.HTMLAttributes<HTMLCfMeterBarElement>;
-            /**
              * A metric strip shows 2 to 4 stat blocks in one bordered strip, with the period they share. The stat blocks are
              * `cf-stat-block` tags between the tags, or the `items` property: [{ label, value, direction, sentiment, delta,
              * context, href }]. An entry with an `href` has its label as a link that covers the whole item, as in a drill-down.
@@ -24502,9 +24426,18 @@ declare module "@stencil/core" {
              */
             "cf-process-list-step": LocalJSX.IntrinsicElements["cf-process-list-step"] & JSXBase.HTMLAttributes<HTMLCfProcessListStepElement>;
             /**
-             * A bar that shows how much of a task is done. Leave `value` out when the amount is not known.
+             * A bar that shows how much of a task is done, or, with `measure`, how much of a limit is used. Leave `value` out when
+             * the amount of a task is not known. The page sets the look from its own thresholds, and `status` names the state in
+             * words under the bar.
              */
             "cf-progress-bar": LocalJSX.IntrinsicElements["cf-progress-bar"] & JSXBase.HTMLAttributes<HTMLCfProgressBarElement>;
+            /**
+             * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
+             * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
+             * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
+             * @fires cf-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
+             */
+            "cf-progress-chart": LocalJSX.IntrinsicElements["cf-progress-chart"] & JSXBase.HTMLAttributes<HTMLCfProgressChartElement>;
             /**
              * One bar split into parts that add up to a whole. The thin form sits beside figures and prints no text. The tall form
              * prints the share of each part that has room for it. More than 6 parts fold the smallest into "Other".

@@ -7,7 +7,7 @@
 
 - A health state: use `status`.
 - A severity level: use `status` with a tone.
-- A progress value: use `meter-bar`.
+- A progress value: use `progress-bar`.
 
 ## Content rules
 
@@ -25,6 +25,6 @@
 
 ## Related items
 
-- `meter-bar`: a value against a limit.
+- `progress-bar`: a value against a limit, with `measure`.
 - `status`: the state of a service or a request.
 - `status`: a state or a severity level in a word.
