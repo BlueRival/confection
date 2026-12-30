@@ -6,6 +6,54 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.43.0 - 2026-12-30
+
+- Added: `cf-click`, `cf-key-down`, `cf-key-up`, `cf-focus` and `cf-blur` on every component that a person can use, and `cf-input`, `cf-change` and `cf-invalid` on every field.
+- Added: `event.source` on every event: the smallest component that the person used.
+- Added: `cf-before-close` on the modal dialog, drawer, popover and alert banner. `preventDefault()` keeps them open. `cf-submit` on the form, with the answers.
+- Added: a page Events in the component library, with a live sample, and a section on events on the page of every component.
+- Added: every chart takes `annotations`, `references`, `hideTooltip`, `hideLegend`, `hideAxes` and `hideTable`, and sends `cf-point-focus` with the same detail.
+- Added: a page All charts in the component library, with the settings, the data formats and a live sample, and an example Goals and limits.
+- Added: reference lines in the candlestick and waterfall charts, and labels that are not days in the line and area charts.
+- Added: `cf-chart`, one chart for bars, lines and areas, alone or together, with `display="spark"` for the small form and `expandable` to open the full chart from it.
+- Added: examples of bar, line and area charts, bars with a line, changes up and down, a histogram, and small charts in text.
+- Added: `cf-radial-chart`, one chart for bars and lines around a circle, alone or together, and examples of both.
+- Added: several bars for each category, and bars for values below zero, around a circle.
+- Added: the setting `order` of `cf-alluvial-chart`, one list of names for each stage, from the top.
+- Added: seven palettes for charts and status displays: standard, brand, vivid, muted, contrast, monochrome and grayscale. `chart.defaultPalette` in the config sets it for all charts, `palette` for one chart, legend or ring.
+- Added: The treemap takes data nested to any depth. A click, a tap or the Enter key on a tile opens its group, and a breadcrumb leads back. The new setting `path` opens a group from the page, and the event `cf-open` tells the page which group is open.
+- Changed: an event ends at the outermost component, and events inside a `cf-form` end at the form. Upgrade: listen on the component, not on an element around it or on the document.
+- Changed: one name for one kind of event. Upgrade: rename the listeners as follows, and compare `event.target` with the component when it holds other components.
+- Now `cf-change`: `cf-toggle` (button), `cf-select` (calendar, clock face), `cf-items-change` (carousel), `cf-columns-change`, `cf-pages-change`, `cf-filter-change` (drill-down), `cf-filters-change`, `cf-picture-change`, `cf-section-change`, `cf-series-toggle`, `cf-item-change`, `cf-view-change`, `cf-step-change`, `cf-tab-change`, `cf-selection-change`, `cf-page-change` and `cf-page-size-change`.
+- Now `cf-open` and `cf-close`: `cf-toggle` (accordion item, tree view, primary and side navigation), `cf-row-toggle`, `toggle` (details), `cf-drill-open` and `cf-drill-back`.
+- Now `cf-open`: `cf-context-open` and `cf-region-open`. Now `cf-invalid`: `cf-form-invalid`. Now `cf-complete`: `cf-finish`. Now `cf-clear` and `cf-retry`: `clear` and `retry` (empty state).
+- The `cf-close` of the alert banner comes after it closed. Prevent `cf-before-close` instead.
+- Changed: one format for each kind of data. Upgrade: rename the fields as follows.
+- Line chart, area chart and status strip: `date` is `label`. Line and area chart: the setting `dateLabel` is `categoryLabel`.
+- Candlestick chart: `{ label, values: { open, high, low, close } }`. Range bar chart: `{ label, values: { low, high } }`.
+- Heatmap: `data` is `[{ label, values }]`, and `series` holds the columns, in place of `rows` and `columns`.
+- Scatter plot and bubble chart: `groups` is `series`, the `group` of an item is `series`, and an item has no `id`.
+- Gantt chart: `tasks` is `data`, `phases` is `series`, and the `phase` of a task is `series`.
+- The setting `reference` is `references`, a list.
+- Changed: the color number of a series in these charts. Upgrade: `slot` is `color`.
+- Changed: the color of a series is called `color` in every chart and in the legend. Upgrade: write `color: 3` where a series of a radar chart, a scatter plot, a bubble chart, a gantt chart or an item of a legend had `slot: 3`.
+- Changed: a radar chart can take any of the eight colors.
+- Changed: `scale` of the heatmap is `default` or `error`. Upgrade: remove `scale="blue"`, and write `error` for `red`; for other colors choose a `palette`.
+- Changed: A tile in the group Other of a treemap shows its own group as one tile, and opens it.
+- Removed: the classes of chart axis, chart tooltip, chart annotation, reference line and chart with table fallback. Upgrade: use the settings of the chart.
+- Removed: `cf-bar-chart`, `cf-line-chart`, `cf-area-chart`, `cf-combo-chart`, `cf-histogram`, `cf-diverging-bar-chart`, `cf-mini-bars` and `cf-sparkline`. Upgrade: use `cf-chart` as follows.
+- `cf-bar-chart`: `type="bar"`. `cf-line-chart`: `type="line"`. `cf-area-chart`: `type="area"`.
+- `cf-combo-chart`: set `type` on each entry of `series`.
+- `cf-histogram`: count the values of each range, and give the ranges as labels of bars.
+- `cf-diverging-bar-chart`: `type="bar"`, `orientation="horizontal"` and `color="sign"`.
+- `cf-mini-bars` and `cf-sparkline`: `display="spark"` with `type="bar"` or `type="line"`.
+- Removed: `cf-radial-bar-chart` and `cf-radial-line-chart`. Upgrade: use `cf-radial-chart`, with `type="line"` for the lines. The color number of a series is `color`, not `slot`.
+- Removed: `cf-echart` and the dependency `echarts`, which makes the whole library 27 percent smaller. Upgrade: use the chart for the data, such as `cf-chart`, `cf-heatmap` or `cf-alluvial-chart`. A page that needs an option of ECharts itself installs `echarts` and draws it directly.
+- Fixed: the menu of the chart layout samples is visible as a button with the text Actions.
+- Fixed: a dialog closes with Escape while a chart inside it has the focus.
+- Fixed: in the lanes of a Gantt chart, the name of a bar no longer touches its top edge.
+- Fixed: state colors and chart colors that were too light on a light gray page are made darker until they can be seen.
+
 ## 0.42.3 - 2026-12-30
 
 - Fixed: numeric text (`cf-numeric-text`) stood at the end of its line. It now starts where the other text styles start. Upgrade: set `text-align: end` where a list of your own needs it.
