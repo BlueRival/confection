@@ -181,12 +181,12 @@ describe('a config with another prefix and other color families', () => {
 
 describe('a config with words of its own', () => {
   it('names the account in its words, in the copy and in the stylesheet of the classes', () => {
-    const identifier = text('public', '.build', 'src', 'components', 'navigation', 'site-identifier', 'site-identifier.tsx');
-    expect(identifier).toContain("tag: 'ec-site-identifier'");
+    const identifier = text('public', '.build', 'src', 'components', 'page', 'page-header-block', 'page-header-block.tsx');
+    expect(identifier).toContain("tag: 'ec-page-header-block'");
     expect(identifier).toContain("@Prop() department = '';");
     const sheet = text('public', 'src', 'generated', 'elements.css');
-    expect(sheet).toContain('.ec-site-identifier__department');
-    expect(sheet).not.toContain('site-identifier__account');
+    expect(sheet).toContain('.ec-page-header-block__department');
+    expect(sheet).not.toContain('page-header-block__account');
   });
 
   it('names the values of the email templates in its words', () => {
@@ -251,8 +251,8 @@ describe('the items that the step before the build hands on', () => {
   });
 
   it('carry the words of the config in the settings of their samples', () => {
-    const identifier = itemOf('public', 'site-identifier');
-    expect(identifier?.samples[0]?.tag).toBe('ec-site-identifier');
+    const identifier = itemOf('public', 'page-header-block');
+    expect(identifier?.samples[0]?.tag).toBe('ec-page-header-block');
     expect(Object.keys(identifier?.samples[0]?.settings ?? {})).toContain('department');
   });
 });

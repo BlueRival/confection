@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (298)
+## Components and layouts (296)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -99,7 +99,6 @@ each spec file.
 | canvases/document-canvas                     | [elements/components/canvases/document-canvas.md](elements/components/canvases/document-canvas.md)                                         |
 | cards/card                                   | [elements/components/cards/card.md](elements/components/cards/card.md)                                                                     |
 | cards/metric-card                            | [elements/components/cards/metric-card.md](elements/components/cards/metric-card.md)                                                       |
-| content/address-block                        | [elements/components/content/address-block.md](elements/components/content/address-block.md)                                               |
 | content/block-quote                          | [elements/components/content/block-quote.md](elements/components/content/block-quote.md)                                                   |
 | content/citation-reference                   | [elements/components/content/citation-reference.md](elements/components/content/citation-reference.md)                                     |
 | content/code-block                           | [elements/components/content/code-block.md](elements/components/content/code-block.md)                                                     |
@@ -270,7 +269,6 @@ each spec file.
 | navigation/previous-and-next-pager           | [elements/components/navigation/previous-and-next-pager.md](elements/components/navigation/previous-and-next-pager.md)                     |
 | navigation/primary-navigation                | [elements/components/navigation/primary-navigation.md](elements/components/navigation/primary-navigation.md)                               |
 | navigation/side-navigation                   | [elements/components/navigation/side-navigation.md](elements/components/navigation/side-navigation.md)                                     |
-| navigation/site-identifier                   | [elements/components/navigation/site-identifier.md](elements/components/navigation/site-identifier.md)                                     |
 | navigation/stepper                           | [elements/components/navigation/stepper.md](elements/components/navigation/stepper.md)                                                     |
 | navigation/tabs                              | [elements/components/navigation/tabs.md](elements/components/navigation/tabs.md)                                                           |
 | navigation/theme-toggle                      | [elements/components/navigation/theme-toggle.md](elements/components/navigation/theme-toggle.md)                                           |

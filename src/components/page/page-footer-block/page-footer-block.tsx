@@ -3,7 +3,7 @@ import { Component, Element, Prop, h } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { headingTag } from '../../../shared/heading';
 import { SlotWatcher } from '../../../shared/slots';
-import { identifierLinks, officialStatement } from '../../../shared/identifier-links';
+import { SiteIdentifier } from '../../../shared/site-identifier';
 import type { FooterGroup, FooterMetaLink } from './page-footer-block.types';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
@@ -34,6 +34,7 @@ const DEFAULTS = { groups: [] as FooterGroup[] };
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../../layout-primitives/container/container.css',
+    '../../../shared/site-identifier.css',
     'page-footer-block.css',
     'page-footer-block.host.css',
   ],
@@ -104,17 +105,13 @@ export class CfPageFooterBlock {
   }
 
   render() {
-    const statement = officialStatement(this.host);
     return (
       <footer part="base" class="cf-page-footer-block">
         {this.renderColumns()}
         <slot name="identifier">
-          <cf-site-identifier
-            part="identifier"
-            account={this.account}
-            statement={statement}
-            links={this.metaLinks ?? identifierLinks(this.host)}
-          ></cf-site-identifier>
+          <div part="identifier">
+            <SiteIdentifier host={this.host} account={this.account} links={this.metaLinks}></SiteIdentifier>
+          </div>
         </slot>
         {this.legal || this.slots.has('legal') ? (
           <div part="legal" class="cf-page-footer-block__legal">

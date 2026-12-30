@@ -31,7 +31,6 @@
 
 ## Related items
 
-- `address-block`: the recipient above the letter.
 - `page-break-rule`: keeps other blocks on one page. This block does it by itself.
 - `document-control-block`: the owner and approver facts.
 - `approval-flow`: the steps of an approval.

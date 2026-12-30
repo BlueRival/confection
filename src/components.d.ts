@@ -89,7 +89,6 @@ import { LandingCard, LandingGroup } from "./components/page/section-landing-pag
 import { SelectItem } from "./components/inputs/select/select.types";
 import { SideNavigationItem } from "./components/navigation/side-navigation/side-navigation.types";
 import { SignInHelpLink } from "./components/page/sign-in-page/sign-in-page.types";
-import { IdentifierLink } from "./components/navigation/site-identifier/site-identifier.types";
 import { SparkValue } from "./components/data-visualization/sparkline/sparkline.types";
 import { StepperStep } from "./components/navigation/stepper/stepper.types";
 import { TableCell, TableColumn } from "./components/data-display/table/table.types";
@@ -182,7 +181,6 @@ export { LandingCard, LandingGroup } from "./components/page/section-landing-pag
 export { SelectItem } from "./components/inputs/select/select.types";
 export { SideNavigationItem } from "./components/navigation/side-navigation/side-navigation.types";
 export { SignInHelpLink } from "./components/page/sign-in-page/sign-in-page.types";
-export { IdentifierLink } from "./components/navigation/site-identifier/site-identifier.types";
 export { SparkValue } from "./components/data-visualization/sparkline/sparkline.types";
 export { StepperStep } from "./components/navigation/stepper/stepper.types";
 export { TableCell, TableColumn } from "./components/data-display/table/table.types";
@@ -9156,38 +9154,6 @@ export namespace Components {
         "organization": string;
     }
     /**
-     * The site identifier closes a public page with the name of the account, the standard links, and the
-     * statement that the site is official. The account name, the product name, and the statement are attributes. The links are
-     * the `links` property, an array of `{ label, href }`. The logo is an `img` that the consumer puts in the `logo`
-     * slot and uses as supplied.
-     */
-    interface CfSiteIdentifier {
-        /**
-          * The name of the account.
-          * @default ''
-         */
-        "account": string;
-        /**
-          * The name that a screen reader says for the block. Left out, it is "Site identifier" in the language of the page.
-         */
-        "label"?: string;
-        /**
-          * The links to show, as a list.
-          * @default []
-         */
-        "links": IdentifierLink[];
-        /**
-          * The name of the parent or product.
-          * @default ''
-         */
-        "product": string;
-        /**
-          * The statement that the site is official.
-          * @default ''
-         */
-        "statement": string;
-    }
-    /**
      * Holds the place of content that is still loading with gray shapes. Alone it is one shape or a ready layout. Around content it shows the shapes until
      * `loaded` is set, and then the content.
      * With `label`, or with content in it, it tells a screen reader what loads and when it has loaded. Without both it is a decoration that says nothing, so a
@@ -14861,18 +14827,6 @@ declare global {
         new (): HTMLCfSignatureBlockSignerElement;
     };
     /**
-     * The site identifier closes a public page with the name of the account, the standard links, and the
-     * statement that the site is official. The account name, the product name, and the statement are attributes. The links are
-     * the `links` property, an array of `{ label, href }`. The logo is an `img` that the consumer puts in the `logo`
-     * slot and uses as supplied.
-     */
-    interface HTMLCfSiteIdentifierElement extends Components.CfSiteIdentifier, HTMLStencilElement {
-    }
-    var HTMLCfSiteIdentifierElement: {
-        prototype: HTMLCfSiteIdentifierElement;
-        new (): HTMLCfSiteIdentifierElement;
-    };
-    /**
      * Holds the place of content that is still loading with gray shapes. Alone it is one shape or a ready layout. Around content it shows the shapes until
      * `loaded` is set, and then the content.
      * With `label`, or with content in it, it tells a screen reader what loads and when it has loaded. Without both it is a decoration that says nothing, so a
@@ -15709,7 +15663,6 @@ declare global {
         "cf-sign-in-page": HTMLCfSignInPageElement;
         "cf-signature-block": HTMLCfSignatureBlockElement;
         "cf-signature-block-signer": HTMLCfSignatureBlockSignerElement;
-        "cf-site-identifier": HTMLCfSiteIdentifierElement;
         "cf-skeleton": HTMLCfSkeletonElement;
         "cf-slider": HTMLCfSliderElement;
         "cf-source-reference-line": HTMLCfSourceReferenceLineElement;
@@ -24952,38 +24905,6 @@ declare namespace LocalJSX {
         "organization"?: string;
     }
     /**
-     * The site identifier closes a public page with the name of the account, the standard links, and the
-     * statement that the site is official. The account name, the product name, and the statement are attributes. The links are
-     * the `links` property, an array of `{ label, href }`. The logo is an `img` that the consumer puts in the `logo`
-     * slot and uses as supplied.
-     */
-    interface CfSiteIdentifier {
-        /**
-          * The name of the account.
-          * @default ''
-         */
-        "account"?: string;
-        /**
-          * The name that a screen reader says for the block. Left out, it is "Site identifier" in the language of the page.
-         */
-        "label"?: string;
-        /**
-          * The links to show, as a list.
-          * @default []
-         */
-        "links"?: IdentifierLink[];
-        /**
-          * The name of the parent or product.
-          * @default ''
-         */
-        "product"?: string;
-        /**
-          * The statement that the site is official.
-          * @default ''
-         */
-        "statement"?: string;
-    }
-    /**
      * Holds the place of content that is still loading with gray shapes. Alone it is one shape or a ready layout. Around content it shows the shapes until
      * `loaded` is set, and then the content.
      * With `label`, or with content in it, it tells a screen reader what loads and when it has loaded. Without both it is a decoration that says nothing, so a
@@ -28658,12 +28579,6 @@ declare namespace LocalJSX {
         "organization": string;
         "date": string;
     }
-    interface CfSiteIdentifierAttributes {
-        "account": string;
-        "product": string;
-        "statement": string;
-        "label": string;
-    }
     interface CfSkeletonAttributes {
         "shape": SkeletonShape;
         "count": number;
@@ -29241,7 +29156,6 @@ declare namespace LocalJSX {
         "cf-sign-in-page": Omit<CfSignInPage, keyof CfSignInPageAttributes> & { [K in keyof CfSignInPage & keyof CfSignInPageAttributes]?: CfSignInPage[K] } & { [K in keyof CfSignInPage & keyof CfSignInPageAttributes as `attr:${K}`]?: CfSignInPageAttributes[K] } & { [K in keyof CfSignInPage & keyof CfSignInPageAttributes as `prop:${K}`]?: CfSignInPage[K] };
         "cf-signature-block": Omit<CfSignatureBlock, keyof CfSignatureBlockAttributes> & { [K in keyof CfSignatureBlock & keyof CfSignatureBlockAttributes]?: CfSignatureBlock[K] } & { [K in keyof CfSignatureBlock & keyof CfSignatureBlockAttributes as `attr:${K}`]?: CfSignatureBlockAttributes[K] } & { [K in keyof CfSignatureBlock & keyof CfSignatureBlockAttributes as `prop:${K}`]?: CfSignatureBlock[K] };
         "cf-signature-block-signer": Omit<CfSignatureBlockSigner, keyof CfSignatureBlockSignerAttributes> & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes]?: CfSignatureBlockSigner[K] } & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes as `attr:${K}`]?: CfSignatureBlockSignerAttributes[K] } & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes as `prop:${K}`]?: CfSignatureBlockSigner[K] };
-        "cf-site-identifier": Omit<CfSiteIdentifier, keyof CfSiteIdentifierAttributes> & { [K in keyof CfSiteIdentifier & keyof CfSiteIdentifierAttributes]?: CfSiteIdentifier[K] } & { [K in keyof CfSiteIdentifier & keyof CfSiteIdentifierAttributes as `attr:${K}`]?: CfSiteIdentifierAttributes[K] } & { [K in keyof CfSiteIdentifier & keyof CfSiteIdentifierAttributes as `prop:${K}`]?: CfSiteIdentifier[K] };
         "cf-skeleton": Omit<CfSkeleton, keyof CfSkeletonAttributes> & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes]?: CfSkeleton[K] } & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes as `attr:${K}`]?: CfSkeletonAttributes[K] } & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes as `prop:${K}`]?: CfSkeleton[K] };
         "cf-slider": Omit<CfSlider, keyof CfSliderAttributes> & { [K in keyof CfSlider & keyof CfSliderAttributes]?: CfSlider[K] } & { [K in keyof CfSlider & keyof CfSliderAttributes as `attr:${K}`]?: CfSliderAttributes[K] } & { [K in keyof CfSlider & keyof CfSliderAttributes as `prop:${K}`]?: CfSlider[K] };
         "cf-source-reference-line": Omit<CfSourceReferenceLine, keyof CfSourceReferenceLineAttributes> & { [K in keyof CfSourceReferenceLine & keyof CfSourceReferenceLineAttributes]?: CfSourceReferenceLine[K] } & { [K in keyof CfSourceReferenceLine & keyof CfSourceReferenceLineAttributes as `attr:${K}`]?: CfSourceReferenceLineAttributes[K] } & { [K in keyof CfSourceReferenceLine & keyof CfSourceReferenceLineAttributes as `prop:${K}`]?: CfSourceReferenceLine[K] };
@@ -30688,13 +30602,6 @@ declare module "@stencil/core" {
              * One signer of a `cf-signature-block`. It draws nothing itself: the block draws it.
              */
             "cf-signature-block-signer": LocalJSX.IntrinsicElements["cf-signature-block-signer"] & JSXBase.HTMLAttributes<HTMLCfSignatureBlockSignerElement>;
-            /**
-             * The site identifier closes a public page with the name of the account, the standard links, and the
-             * statement that the site is official. The account name, the product name, and the statement are attributes. The links are
-             * the `links` property, an array of `{ label, href }`. The logo is an `img` that the consumer puts in the `logo`
-             * slot and uses as supplied.
-             */
-            "cf-site-identifier": LocalJSX.IntrinsicElements["cf-site-identifier"] & JSXBase.HTMLAttributes<HTMLCfSiteIdentifierElement>;
             /**
              * Holds the place of content that is still loading with gray shapes. Alone it is one shape or a ready layout. Around content it shows the shapes until
              * `loaded` is set, and then the content.

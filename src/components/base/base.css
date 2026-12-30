@@ -28,6 +28,11 @@
     margin: 0;
   }
 
+  /* An address is upright, in the type of its place: browsers draw it in italics. */
+  :where(address) {
+    font-style: normal;
+  }
+
   /* Density: an app sets data-density="compact" on html or on a region, and every control in it is 1 step shorter.
      Use compact for internal tools with dense data. Public services keep the default. */
   :where([data-density="compact"]) {

@@ -39,4 +39,3 @@
 - `divider`: its brand look is the band.
 - `document-page`, `table-of-contents`: the pages after the cover.
 - `executive-summary`: the usual page 2 or page 3.
-- `site-identifier`: the text identifier when no lockup is supplied.

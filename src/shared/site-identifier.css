@@ -1,4 +1,4 @@
-/* Implements components/site-identifier/spec.md, spec version 0.2.0. */
+/* The identifier row at the foot of a page: the name of the account, the standard links and the statement. The app footer and the page footer block draw it. */
 @layer cf.elements {
   .cf-site-identifier {
     min-width: 0;
