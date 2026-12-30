@@ -5,8 +5,8 @@ import { addons } from 'storybook/manager-api';
 import { isOurs, themeOf } from './brand-look.ts';
 import type { BrandLooks } from './brand-look.ts';
 
-// The first page and the pages of the tokens have nothing to change, so they have no panel under them.
-const NOTHING_TO_CHANGE = /^(?:overview--overview|tokens-[a-z-]+--all)$/;
+// The first page, the page of the events and the pages of the tokens have nothing to change, so they have no panel under them.
+const NOTHING_TO_CHANGE = /^(?:overview--overview|events--events|tokens-[a-z-]+--all)$/;
 const IN_ADDRESS = /[?&]globals=[^&]*theme:(?<theme>light|dark)/u;
 
 /** What Storybook sends when it starts, and each time a person uses the switch. */

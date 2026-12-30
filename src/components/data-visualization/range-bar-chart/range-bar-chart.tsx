@@ -14,7 +14,6 @@ import type { TextKey } from '../../../shared/language/english';
  * A chart that shows a low and a high value for each category, as a bar that runs from one to the other. `data` is
  * [{ label, from, to }]. A row without both values has no bar and reads "No data".
  *
- * @fires cf-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, from, to }.
  * @part figure - The figure that holds the plot, the summary, and the data table.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.

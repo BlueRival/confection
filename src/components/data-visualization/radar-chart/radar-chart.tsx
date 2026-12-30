@@ -27,7 +27,6 @@ const RING_VALUE_START = 10;
  * outer ring (default: the next clean number above the highest value). A chart with more than 6 axes or 2 series draws
  * a note that names the better form; its data table still lists every value.
  *
- * @fires cf-point-focus - When an axis becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The series.
  * @part plot - The focusable plot area.

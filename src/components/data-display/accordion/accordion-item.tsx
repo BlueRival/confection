@@ -3,6 +3,7 @@ import { Component, Element, Method, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
+import { CfInteractive } from '../../../shared/interactive';
 
 let nextId = 0;
 
@@ -10,7 +11,6 @@ let nextId = 0;
  * An accordion item is a heading that opens and closes one section of content. Use it inside `cf-accordion`.
  *
  * @slot - The section content.
- * @fires cf-toggle - The section opened or closed. `detail.open` is the new state.
  * @part item - The outer block.
  * @part heading - The heading element that holds the trigger.
  * @part trigger - The button that opens and closes the section.
@@ -23,7 +23,7 @@ let nextId = 0;
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'accordion.css', 'accordion.host.css'],
   shadow: true,
 })
-export class CfAccordionItem {
+export class CfAccordionItem extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The text of the heading. */
@@ -31,12 +31,14 @@ export class CfAccordionItem {
   /** Whether the item is open. */
   @Prop({ mutable: true, reflect: true }) open = false;
 
-  /** The section opened or closed. `detail.open` is the new state. */
-  @Event({ eventName: 'cf-toggle', bubbles: true, composed: true, cancelable: false }) cfToggle!: EventEmitter<{ open: boolean }>;
+  /** When the section opens. */
+  @Event({ eventName: 'cf-open', bubbles: true, composed: true, cancelable: false }) cfOpen!: EventEmitter<void>;
+  /** When the section closes. */
+  @Event({ eventName: 'cf-close', bubbles: true, composed: true, cancelable: false }) cfClose!: EventEmitter<void>;
 
   private readonly uid = ++nextId;
 
-  /** Opens or closes the section. Pass `emit` to fire `cf-toggle`. */
+  /** Opens or closes the section. Pass `emit` to send `cf-open` or `cf-close`. */
   @Method()
   async setOpen(open: boolean, emit = false): Promise<void> {
     this.applyOpen(open, emit);
@@ -48,7 +50,7 @@ export class CfAccordionItem {
     }
     this.open = open;
     if (emit) {
-      this.cfToggle.emit({ open });
+      (open ? this.cfOpen : this.cfClose).emit();
     }
   }
 

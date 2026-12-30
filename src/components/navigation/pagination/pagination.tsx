@@ -7,16 +7,14 @@ import { pageEntries, pageSizeList } from './pagination.helpers';
 import type { PageEntry } from './pagination.helpers';
 import { textOf } from '../../../shared/language/language';
 import { fieldText } from '../../../shared/event-target';
+import { CfInteractive } from '../../../shared/interactive';
 
 let nextId = 0;
 
 /**
  * Controls that move between pages of a long list. With `href-template` the controls are links. Without it they are
- * buttons, and the component fires `cf-page-change`.
+ * buttons, and the component fires `cf-change`.
  *
- * @fires cf-page-change - When the user selects a page in button mode. `detail.page` is the new page, starting at 1.
- * @fires cf-page-size-change - When the user picks a page size. `detail.pageSize` is the new size and `detail.page`
- *   is the page that keeps the first visible item in view.
  * @part summary - The "Showing 21 to 40 of 236 results" text.
  * @part page-size - The page size select.
  * @part nav - The navigation landmark.
@@ -33,7 +31,7 @@ let nextId = 0;
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'pagination.css', 'pagination.host.css'],
   shadow: true,
 })
-export class CfPagination {
+export class CfPagination extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The current page, starting at 1. */
@@ -56,13 +54,8 @@ export class CfPagination {
   @Prop({ mutable: true }) pages = 1;
   /** The current page, kept inside 1 and the number of pages. Kept up to date by the component. */
   @Prop({ mutable: true }) current = 1;
-  /** When the user selects a page in button mode. `detail.page` is the new page, starting at 1. */
-  @Event({ eventName: 'cf-page-change', bubbles: true, composed: true, cancelable: false }) cfPageChange!: EventEmitter<{ page: number }>;
-  /** When the user picks a page size. `detail.pageSize` is the new size and `detail.page` is the page that keeps the first visible item in view. */
-  @Event({ eventName: 'cf-page-size-change', bubbles: true, composed: true, cancelable: false }) cfPageSizeChange!: EventEmitter<{
-    pageSize: number;
-    page: number;
-  }>;
+  /** When the user selects a page in button mode, or another page size. `detail.page` is the page now shown, starting at 1. `detail.pageSize` is the size, when the page set one. After a change of the size, the page is the one that keeps the first visible item in view. */
+  @Event({ eventName: 'cf-change', bubbles: true, composed: true, cancelable: false }) cfChange!: EventEmitter<{ page: number; pageSize?: number }>;
 
   private readonly uid = `cf-pagination-${++nextId}`;
   private restoreKey = '';
@@ -111,7 +104,7 @@ export class CfPagination {
     }
     this.restoreKey = key;
     this.page = page;
-    this.cfPageChange.emit({ page });
+    this.cfChange.emit({ page, pageSize: this.pageSize });
   }
 
   private readonly handleSize = (event: Event): void => {
@@ -119,7 +112,7 @@ export class CfPagination {
     const first = (this.currentPage() - 1) * (this.pageSize ?? 0) + 1;
     this.pageSize = size;
     this.page = Math.floor((first - 1) / size) + 1;
-    this.cfPageSizeChange.emit({ pageSize: size, page: this.page });
+    this.cfChange.emit({ page: this.page, pageSize: size });
   };
 
   private renderControl(kind: 'previous' | 'next', targetPage: number) {

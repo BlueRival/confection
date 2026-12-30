@@ -19,7 +19,6 @@ const roomFor = (n: number): number => n * LINE + 2 * PAD - 4;
  * groups, [{ label, children: [{ label, value }] }], or a flat list of [{ label, value }]. Each group has one color and
  * a legend entry. More than 8 groups are combined: the 7 largest stay and the rest become "Other".
  *
- * @fires cf-point-focus - When a tile becomes the active reading, by pointer or keyboard. detail: { index, label, group, value, share }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The groups, each with its total.
  * @part plot - The focusable plot area.

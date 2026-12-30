@@ -6,15 +6,15 @@ import { inSolid, inSolid1 } from './names.ts';
 /** The refs of settings, which SolidJS 2 calls with the element when it has made it. */
 const refOf = (of: object): ((element: Element) => void)[] => [Reflect.get(of, 'ref')].flat();
 const pick = vi.fn<() => void>();
-const settings = { heading: 'Offices', onCfPageChange: pick, onClick: pick, onCfoClose: 'text' };
+const settings = { heading: 'Offices', onCfBeforeClose: pick, onClick: pick, onCfoClose: 'text' };
 
 describe('the settings of a component in SolidJS 1', () => {
   const shown = inSolid1(settings, 'cf-table');
 
   it('name an event of the library as SolidJS hears it, and leave every other name', () => {
-    expect(Object.keys(shown)).toEqual(['heading', 'on:cf-page-change', 'onClick', 'onCfoClose']);
-    expect(Reflect.get(shown, 'on:cf-page-change')).toBe(pick);
-    expect('on:cf-page-change' in shown).toBe(true);
+    expect(Object.keys(shown)).toEqual(['heading', 'on:cf-before-close', 'onClick', 'onCfoClose']);
+    expect(Reflect.get(shown, 'on:cf-before-close')).toBe(pick);
+    expect('on:cf-before-close' in shown).toBe(true);
     expect('on:cf-close' in shown).toBe(false);
   });
 

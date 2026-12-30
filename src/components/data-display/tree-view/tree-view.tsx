@@ -8,6 +8,7 @@ import { Icon } from '../../../shared/icon/icon';
 import { buildRows, indexNodes, visibleNodes } from './tree-view.helpers';
 import type { TreeEntry, TreeNode } from './tree-view.types';
 import { textOf } from '../../../shared/language/language';
+import { CfInteractive } from '../../../shared/interactive';
 
 let nextId = 0;
 
@@ -20,8 +21,6 @@ const DEFAULTS = { nodes: [] as TreeNode[], expanded: [] as string[] };
  *
  * `nodes` is an array of `{ id, label, detail, icon, children }`. `detail` is optional text beside the label, such as "12 files" or "4.2 GB". `expanded` is the array of expanded node ids.
  *
- * @fires cf-select - The user selected a node. `detail.id` is its id and `detail.node` is the node.
- * @fires cf-toggle - The user expanded or collapsed a branch. `detail.id` is its id and `detail.expanded` is the new state.
  * @part tree - The root list.
  * @part item - One node row.
  * @part toggle - The chevron of a branch.
@@ -35,7 +34,7 @@ const DEFAULTS = { nodes: [] as TreeNode[], expanded: [] as string[] };
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'tree-view.css', 'tree-view.host.css'],
   shadow: true,
 })
-export class CfTreeView {
+export class CfTreeView extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The tree, as nodes with an id, a label, and children. */
@@ -50,8 +49,10 @@ export class CfTreeView {
   /** The user selected a node. `detail.id` is its id and `detail.node` is the node. */
   @Event({ eventName: 'cf-select', bubbles: true, composed: true, cancelable: false }) cfSelect!: EventEmitter<{ id: string; node: TreeNode }>;
 
-  /** The user expanded or collapsed a branch. `detail.id` is its id and `detail.expanded` is the new state. */
-  @Event({ eventName: 'cf-toggle', bubbles: true, composed: true, cancelable: false }) cfToggle!: EventEmitter<{ id: string; expanded: boolean }>;
+  /** When a branch opens. `detail.id` is its id. */
+  @Event({ eventName: 'cf-open', bubbles: true, composed: true, cancelable: false }) cfOpen!: EventEmitter<{ id: string }>;
+  /** When a branch closes. `detail.id` is its id. */
+  @Event({ eventName: 'cf-close', bubbles: true, composed: true, cancelable: false }) cfClose!: EventEmitter<{ id: string }>;
 
   @State() focusId = '';
 
@@ -102,7 +103,7 @@ export class CfTreeView {
       return;
     }
     this.expanded = expanded ? [...this.expanded, node.id] : this.expanded.filter((id) => id !== node.id);
-    this.cfToggle.emit({ id: node.id, expanded });
+    (expanded ? this.cfOpen : this.cfClose).emit({ id: node.id });
   }
 
   private select(node: TreeNode): void {

@@ -7,6 +7,7 @@ import { ChildItems, SlotWatcher, itemText } from '../../../shared/slots';
 import { isMoveKey, targetValue } from './list-and-detail.helpers';
 import type { ListAndDetailView } from './list-and-detail.types';
 import { textOf } from '../../../shared/language/language';
+import { CfInteractive } from '../../../shared/interactive';
 
 /**
  * A list and a detail side by side: a list of records on one side and the selected record on the other. Below the wide
@@ -18,8 +19,6 @@ import { textOf } from '../../../shared/language/language';
  * @slot - The body of the detail: the facts and the sections about the selected record.
  * @slot status - The status of the selected record, shown next to its title, as a status pill.
  * @slot actions - The actions on the selected record. The first one is the primary action.
- * @fires cf-select - The reader chose a record, with the pointer or the keyboard. The detail holds `value`.
- * @fires cf-view-change - The view changed below the wide range. The detail holds `view`, `list` or `detail`.
  * @part base - The layout.
  * @part list-pane - The pane that holds the list header and the list.
  * @part list-header - The header of the list.
@@ -50,13 +49,13 @@ import { textOf } from '../../../shared/language/language';
   ],
   shadow: true,
 })
-export class CfListAndDetail {
+export class CfListAndDetail extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The reader chose a record, with the pointer or the keyboard. The detail holds `value`. */
   @Event({ eventName: 'cf-select', bubbles: true, composed: true, cancelable: false }) cfSelect!: EventEmitter<{ value: string }>;
   /** The view changed below the wide range. The detail holds `view`, `list` or `detail`. */
-  @Event({ eventName: 'cf-view-change', bubbles: true, composed: true, cancelable: false }) cfViewChange!: EventEmitter<{ view: ListAndDetailView }>;
+  @Event({ eventName: 'cf-change', bubbles: true, composed: true, cancelable: false }) cfChange!: EventEmitter<{ view: ListAndDetailView }>;
 
   /** The text of the heading. */
   @Prop() heading = '';
@@ -135,7 +134,7 @@ export class CfListAndDetail {
       return;
     }
     this.view = view;
-    this.cfViewChange.emit({ view });
+    this.cfChange.emit({ view });
   }
 
   private select(value: string): void {

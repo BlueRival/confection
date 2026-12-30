@@ -57,7 +57,7 @@ afterEach(() => vi.restoreAllMocks());
 describe('form', () => {
   it('keeps the submit from the page while an answer is wrong, names each problem at its field and in the list, and moves the focus there', async () => {
     const { host, element, sent } = await form();
-    const invalid = heard(host, 'cf-form-invalid');
+    const invalid = heard(host, 'cf-invalid');
     element.requestSubmit();
     await vi.waitFor(() => expect(listed(host)).toEqual(['User name: enter an answer']));
     expect([sent.length, messages(host), invalid]).toEqual([0, ['User name: enter an answer'], [{ errors: { user: 'User name: enter an answer' } }]]);
@@ -78,6 +78,16 @@ describe('form', () => {
     element.requestSubmit(present(element.querySelector('button')));
     await vi.waitFor(() => expect(sent).toHaveLength(1));
     expect([(sent[0] as SubmitEvent).submitter?.textContent, listed(host)]).toEqual(['Send', []]);
+  });
+
+  it('tells the page the answers before it sends them, and sends nothing when the page takes them itself', async () => {
+    const { host, element, sent } = await form();
+    const submitted = heard(host, 'cf-submit');
+    host.addEventListener('cf-submit', (event) => event.preventDefault());
+    await answer(host, 'user', 'sam');
+    element.requestSubmit();
+    await vi.waitFor(() => expect(submitted).toHaveLength(1));
+    expect([submitted[0], sent.length]).toEqual([{ answers: expect.objectContaining({ user: 'sam' }) }, 0]);
   });
 
   it('leaves the focus with a person who types before the list of problems is drawn', async () => {

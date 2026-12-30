@@ -19,7 +19,6 @@ import type { TextKey } from '../../../shared/language/english';
  * `data` is [{ date: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
  * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
  *
- * @fires cf-point-focus - When a day becomes the active reading, by pointer or keyboard. detail: { index, date, status, note }.
  * @part figure - The figure that holds the legend, the strip, the summary, and the data table.
  * @part legend - The key of the statuses.
  * @part plot - The focusable strip.

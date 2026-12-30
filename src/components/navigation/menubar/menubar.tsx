@@ -16,6 +16,7 @@ import type { MenubarMenu } from './menubar.types';
 import { textOf } from '../../../shared/language/language';
 import { watchPresses } from '../../../shared/outside-press';
 import type { PressPath } from '../../../shared/outside-press';
+import { CfInteractive } from '../../../shared/interactive';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { menus: [] as MenubarMenu[] };
@@ -39,7 +40,6 @@ interface Focused {
  * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
  * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
  *
- * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
  * @part bar - The row of menu names.
  * @part name - One menu name in the bar.
  * @part menu - The raised list of items, of a menu or of a submenu.
@@ -61,7 +61,7 @@ interface Focused {
   ],
   shadow: true,
 })
-export class CfMenubar {
+export class CfMenubar extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The accessible name of the bar. Without it, the text `commands` of the language of the page: "Commands" in English. */

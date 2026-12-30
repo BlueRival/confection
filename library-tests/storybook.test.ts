@@ -134,6 +134,21 @@ describe('the browser of the library', () => {
     expect(pages.toSorted()).toEqual(library.examples.map(({ group, title }) => `Examples/${group}/${title}`).toSorted());
   });
 
+  it('has a page of the events, whose sample shows what the page around it hears, and whose names lead to the components', async () => {
+    const { page, faults } = await open('events--events');
+    await page.getByLabel('Name', { exact: true }).fill('Dana');
+    await page.locator('#storybook-root cf-button').click();
+    const heard = page.locator('.browser-table', { hasText: 'event.source' }).last();
+    await expect.poll(() => heard.innerText()).toMatch(/cf-click\s+cf-button\s+cf-button/);
+    expect(await heard.innerText()).toContain('{"value":"Dana"}');
+    const known = new Set(entries.map(({ id }) => id));
+    const pages = await page.locator('a[href^="./?path="]').evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''));
+    expect(pages.length).toBeGreaterThan(0);
+    expect(pages.filter((address) => !known.has(address.replace(/^.*\//, '')))).toEqual([]);
+    expect(faults).toEqual([]);
+    await page.close();
+  });
+
   it('has a component for every tag that an example uses', () => {
     const tags = new Set(library.items.flatMap(({ components }) => components.map(({ tag }) => tag)));
     const used = library.examples.flatMap(({ title, samples }) => samples.flatMap(({ tag }) => (tag === undefined ? [] : [{ title, tag }])));

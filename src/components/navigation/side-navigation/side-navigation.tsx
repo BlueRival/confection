@@ -6,6 +6,7 @@ import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon/icon';
 import type { SideNavigationItem } from './side-navigation.types';
 import { textOf } from '../../../shared/language/language';
+import { CfInteractive } from '../../../shared/interactive';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { items: [] as SideNavigationItem[] };
@@ -20,7 +21,6 @@ interface LinkOptions {
  * of icons when `collapsed` is set. Below the wide range it is one button, "In this section", that opens the list.
  * It responds to the width of the nearest container, so place it in a layout where that container spans the page.
  *
- * @fires cf-toggle - When a group or the narrow list opens or closes. The detail holds `open` and, for a group, `label`.
  * @part navigation - The native nav element.
  * @part toggle - The button that opens the list in the narrow range.
  * @part list - The top-level list.
@@ -33,7 +33,7 @@ interface LinkOptions {
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'side-navigation.css', 'side-navigation.host.css'],
   shadow: true,
 })
-export class CfSideNavigation {
+export class CfSideNavigation extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The entries to show, as a list. */
@@ -48,8 +48,10 @@ export class CfSideNavigation {
   @Prop({ reflect: true, mutable: true }) open = false;
 
   @State() openGroups = new Set<number>();
-  /** When a group or the narrow list opens or closes. The detail holds `open` and, for a group, `label`. */
-  @Event({ eventName: 'cf-toggle', bubbles: true, composed: true, cancelable: false }) cfToggle!: EventEmitter<{ open: boolean; label?: string }>;
+  /** When a group or the narrow list opens. `detail.label` is the label of the group. */
+  @Event({ eventName: 'cf-open', bubbles: true, composed: true, cancelable: false }) cfOpen!: EventEmitter<{ label?: string }>;
+  /** When a group or the narrow list closes. `detail.label` is the label of the group. */
+  @Event({ eventName: 'cf-close', bubbles: true, composed: true, cancelable: false }) cfClose!: EventEmitter<{ label?: string }>;
 
   // The group that holds the current page starts open.
   @Watch('items')
@@ -75,7 +77,7 @@ export class CfSideNavigation {
   // Every caller asks for the state the element is not in.
   private setOpen(open: boolean): void {
     this.open = open;
-    this.cfToggle.emit({ open });
+    (open ? this.cfOpen : this.cfClose).emit({});
   }
 
   private toggleGroup(index: number): void {
@@ -87,7 +89,7 @@ export class CfSideNavigation {
       open.delete(index);
     }
     this.openGroups = open;
-    this.cfToggle.emit({ open: opening, label: this.items[index]?.label });
+    (opening ? this.cfOpen : this.cfClose).emit({ label: this.items[index]?.label });
   }
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {

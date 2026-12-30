@@ -18,7 +18,6 @@ import type { TextKey } from '../../../shared/language/english';
  * A chart that compares a change across categories as horizontal bars that run right (increase) or left (decrease) from
  * a zero line. `data` is [{ label, value }].
  *
- * @fires cf-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The key to increase and decrease.
  * @part plot - The focusable plot area.

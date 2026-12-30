@@ -16,7 +16,6 @@ import type { TextKey } from '../../../shared/language/english';
  * The area of a bubble is proportional to `size`, so a bubble with 4 times the value has 4 times the area and twice the
  * radius. Bubbles of at most 3 groups take the colors of the scatter plot. All other properties are the scatter plot's.
  *
- * @fires cf-point-focus - When a bubble becomes the active reading, by pointer or keyboard. detail: { index, id, label, group, x, y, size }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The legend of the groups and the size key.
  * @part plot - The focusable plot area.

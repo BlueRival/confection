@@ -71,6 +71,11 @@ describe('describeLibrary', () => {
     expect(tabs?.tokens).toEqual(items.items[0]?.tokens);
   });
 
+  it('says of a component that ends the events from inside it, and of no other', () => {
+    expect(describeTabs({ docsTags: [{ name: 'stopsEvents' }] })?.components[0]?.stopsEvents).toBe(true);
+    expect(describeTabs({ docsTags: [{ name: 'part' }] })?.components[0]).not.toHaveProperty('stopsEvents');
+  });
+
   it('gives an item its components, the one named after it first, and takes its description from that one', () => {
     const [tabs] = describeWith(docsOf(panel, component)).items;
     expect(tabs?.components.map((one) => one.tag)).toEqual(['zz-tabs', 'zz-tabs-panel']);

@@ -11,6 +11,7 @@ import { resizeObserver } from '../../../shared/observers';
 import type { Size } from '../../../shared/setting-types';
 import { isSlot } from '../../../shared/slots';
 import { targetOf } from '../../../shared/event-target';
+import { CfInteractive } from '../../../shared/interactive';
 
 const within = (node: Element): readonly Element[] => [node, ...node.querySelectorAll('*')];
 
@@ -19,8 +20,6 @@ const within = (node: Element): readonly Element[] => [node, ...node.querySelect
  *
  * @slot - The dialog body.
  * @slot footer - The dialog actions.
- * @fires cf-open - When the dialog has opened and focus has moved inside.
- * @fires cf-close - When the dialog has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
  * @part dialog - The native dialog element.
  * @part surface - The visible window.
  * @part header - The header with the heading and the close button.
@@ -41,7 +40,7 @@ const within = (node: Element): readonly Element[] => [node, ...node.querySelect
   ],
   shadow: true,
 })
-export class CfModalDialog {
+export class CfModalDialog extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** Whether the dialog is open. */
@@ -59,11 +58,15 @@ export class CfModalDialog {
   @State() scrolls = false;
   /** When the dialog has opened and focus has moved inside. */
   @Event({ eventName: 'cf-open', bubbles: true, composed: true, cancelable: false }) cfOpen!: EventEmitter<void>;
+  /** When the user is about to close it. `detail.reason` is the reason of `cf-close`. `preventDefault()` keeps it open, for example while there is unsaved work. The method `close` does not ask. */
+  @Event({ eventName: 'cf-before-close', bubbles: true, composed: true, cancelable: true }) cfBeforeClose!: EventEmitter<{ reason: string }>;
   /** When the dialog has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`. */
   @Event({ eventName: 'cf-close', bubbles: true, composed: true, cancelable: false }) cfClose!: EventEmitter<{ reason: string }>;
 
   private seenOpen: boolean | null = null;
   private shown = false;
+  // Whether the page has just refused to let it close.
+  private kept = false;
   private opener: Element | null = null;
   private reason = '';
   private pointerDownTarget: EventTarget | null = null;
@@ -84,6 +87,10 @@ export class CfModalDialog {
 
   private closeFor(reason: string): void {
     if (!this.open) {
+      return;
+    }
+    this.kept = reason !== 'method' && this.cfBeforeClose.emit({ reason }).defaultPrevented;
+    if (this.kept) {
       return;
     }
     this.reason = reason;
@@ -220,10 +227,18 @@ export class CfModalDialog {
   };
 
   // A late native close event from an earlier close must not close a dialog that has opened again.
+  // A second Escape makes some browsers close the native dialog without asking. When the page keeps the dialog open, the dialog comes back.
   private readonly handleClose = (): void => {
-    if (!this.dialog()?.open) {
-      this.finishClose();
+    const dialog = this.dialog();
+    if (dialog?.open) {
+      return;
     }
+    if (this.kept && this.open) {
+      this.kept = false;
+      dialog?.showModal();
+      return;
+    }
+    this.finishClose();
   };
 
   // Runs once for each close, whether the native close event or the property change comes first.

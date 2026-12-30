@@ -8,6 +8,7 @@ import type { ClockFaceSelectDetail, ClockOption, ClockView, MinuteStep, TimeLim
 import { readerOf, textOf as textIn } from '../../../shared/language/language';
 import { usesHalfDays } from '../../../shared/language/formats';
 import { targetOf } from '../../../shared/event-target';
+import { CfInteractive } from '../../../shared/interactive';
 
 /**
  * A clock for choosing a time of day. The person chooses the hour on the dial, then the minute. The numbers are a
@@ -16,7 +17,6 @@ import { targetOf } from '../../../shared/event-target';
  * `value` holds the time as hh:mm in 24 hours, such as `14:30`. It stays empty until both the hour and the minute are
  * chosen.
  *
- * @fires cf-select - When the user chooses a time. `detail.value` is the time as hh:mm in 24 hours.
  * @part clock - The surface around the time and the dial.
  * @part time - The row with the hour, the minute, and the choice of a.m. or p.m. A language that counts 24 hours has no a.m. or p.m.: its
  * dial holds all 24 hours, from 12 on an inner ring.
@@ -31,7 +31,7 @@ import { targetOf } from '../../../shared/event-target';
   styleUrls: ['../../../shared/shadow-base.css', 'clock-face.css', 'clock-face.host.css'],
   shadow: true,
 })
-export class CfClockFace {
+export class CfClockFace extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The chosen time, as hh:mm in 24 hours. Empty when no time is chosen. */
@@ -57,7 +57,7 @@ export class CfClockFace {
   private pendingFocus = false;
 
   /** When the user chooses a time. `detail.value` is the time as hh:mm in 24 hours. */
-  @Event({ eventName: 'cf-select', bubbles: true, composed: true, cancelable: false }) cfSelect!: EventEmitter<ClockFaceSelectDetail>;
+  @Event({ eventName: 'cf-change', bubbles: true, composed: true, cancelable: false }) cfChange!: EventEmitter<ClockFaceSelectDetail>;
 
   private get limits(): TimeLimits {
     return { min: this.min, max: this.max, step: this.step };
@@ -118,7 +118,7 @@ export class CfClockFace {
   private setTime(time: number | null): void {
     if (time !== null) {
       this.value = textOf(time);
-      this.cfSelect.emit({ value: this.value });
+      this.cfChange.emit({ value: this.value });
     }
   }
 
@@ -154,7 +154,7 @@ export class CfClockFace {
     }
   }
 
-  // The event of the control inside stays inside. The page hears cf-select.
+  // The event of the control inside stays inside. The page hears cf-change.
   private readonly handleHalf = (event: Event): void => {
     event.stopPropagation();
     this.chooseHalf(this.host.shadowRoot?.querySelector('cf-button-group')?.value === 'pm');

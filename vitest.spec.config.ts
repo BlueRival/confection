@@ -4,7 +4,7 @@
 import os from 'node:os';
 import { defineConfig } from 'vitest/config';
 import { COVERAGE_FLOORS } from './spec-support/metrics.ts';
-import { generatedSource, stencilSource } from './spec-support/stencil-source.ts';
+import { RUNTIME, deliveredEvents, generatedSource, stencilSource } from './spec-support/stencil-source.ts';
 
 export default defineConfig({
   test: {
@@ -26,8 +26,14 @@ export default defineConfig({
     },
     projects: [
       {
-        plugins: [stencilSource()],
-        test: { name: 'source', include: ['src/**/*.spec.ts'], environment: 'happy-dom', setupFiles: ['spec-support/setup.ts'] },
+        plugins: [stencilSource(), deliveredEvents()],
+        test: {
+          name: 'source',
+          include: ['src/**/*.spec.ts'],
+          environment: 'happy-dom',
+          setupFiles: ['spec-support/setup.ts'],
+          server: { deps: { inline: [RUNTIME] } },
+        },
       },
       {
         plugins: [generatedSource()],

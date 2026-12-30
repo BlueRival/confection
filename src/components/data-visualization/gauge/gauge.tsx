@@ -22,7 +22,6 @@ const DEFAULTS = { bands: [] as GaugeBand[] };
  * dial, and `bands` is [{ from, to, label, tone }] where `tone` is good, caution, bad, or neutral. The bands should cover
  * the whole range from `min` to `max`.
  *
- * @fires cf-point-focus - When the value or a band becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The bands, each with its range.
  * @part plot - The focusable plot area.

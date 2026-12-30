@@ -10,6 +10,7 @@ import type { SortOrder } from '../../../shared/setting-types';
 import { textOf } from '../../../shared/language/language';
 import { written } from '../../../shared/printable';
 import { fieldText } from '../../../shared/event-target';
+import { CfInteractive } from '../../../shared/interactive';
 
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 
@@ -45,7 +46,6 @@ function compareCards(a: { card: CollectionCard; index: number }, b: { card: Col
  * `cards` is an array of `{ id, title, description, href, eyebrow, meta, status }`, where `status` is `{ label, tone }`.
  * `sortOptions` is an array of `{ value, label, key, direction }`.
  *
- * @fires cf-sort - The user chose a sort option. `detail` is `{ value, key, direction }`.
  * @part header - The row with the count and the sort control.
  * @part count - The count of cards.
  * @part sort - The sort select.
@@ -68,7 +68,7 @@ function compareCards(a: { card: CollectionCard; index: number }, b: { card: Col
   ],
   shadow: true,
 })
-export class CfCardCollection {
+export class CfCardCollection extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The cards to show, as a list. */

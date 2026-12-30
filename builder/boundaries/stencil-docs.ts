@@ -36,6 +36,7 @@ const componentSchema = z.object({
   slots: z.array(namedSchema),
   parts: z.array(namedSchema),
   dependencies: z.array(z.string()),
+  docsTags: z.array(z.object({ name: z.string() })).default([]),
 });
 export type DocsComponent = z.infer<typeof componentSchema>;
 

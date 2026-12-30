@@ -10,6 +10,7 @@ import { lockScroll, unlockScroll } from '../../../shared/scroll-lock';
 import { resizeObserver } from '../../../shared/observers';
 import type { Size } from '../../../shared/setting-types';
 import { targetOf } from '../../../shared/event-target';
+import { CfInteractive } from '../../../shared/interactive';
 
 /**
  * A side panel that slides in from the start or end edge and blocks the page until it closes. It uses the native
@@ -17,8 +18,6 @@ import { targetOf } from '../../../shared/event-target';
  *
  * @slot - The drawer body.
  * @slot footer - The drawer actions.
- * @fires cf-open - When the drawer has opened and focus has moved inside.
- * @fires cf-close - When the drawer has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
  * @part dialog - The native dialog element.
  * @part surface - The visible panel.
  * @part header - The header with the heading and the close button.
@@ -39,7 +38,7 @@ import { targetOf } from '../../../shared/event-target';
   ],
   shadow: true,
 })
-export class CfDrawer {
+export class CfDrawer extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** Whether the drawer is open. */
@@ -57,11 +56,15 @@ export class CfDrawer {
   @State() scrolls = false;
   /** When the drawer has opened and focus has moved inside. */
   @Event({ eventName: 'cf-open', bubbles: true, composed: true, cancelable: false }) cfOpen!: EventEmitter<void>;
+  /** When the user is about to close it. `detail.reason` is the reason of `cf-close`. `preventDefault()` keeps it open, for example while there is unsaved work. The method `close` does not ask. */
+  @Event({ eventName: 'cf-before-close', bubbles: true, composed: true, cancelable: true }) cfBeforeClose!: EventEmitter<{ reason: string }>;
   /** When the drawer has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`. */
   @Event({ eventName: 'cf-close', bubbles: true, composed: true, cancelable: false }) cfClose!: EventEmitter<{ reason: string }>;
 
   private seenOpen: boolean | null = null;
   private shown = false;
+  // Whether the page has just refused to let it close.
+  private kept = false;
   private opener: Element | null = null;
   private reason = '';
   private pointerDownTarget: EventTarget | null = null;
@@ -82,6 +85,10 @@ export class CfDrawer {
 
   private closeFor(reason: string): void {
     if (!this.open) {
+      return;
+    }
+    this.kept = reason !== 'method' && this.cfBeforeClose.emit({ reason }).defaultPrevented;
+    if (this.kept) {
       return;
     }
     this.reason = reason;
@@ -208,10 +215,18 @@ export class CfDrawer {
   };
 
   // A late native close event from an earlier close must not close a drawer that has opened again.
+  // A second Escape makes some browsers close the native dialog without asking. When the page keeps the drawer open, the dialog comes back.
   private readonly handleClose = (): void => {
-    if (!this.dialog()?.open) {
-      this.finishClose();
+    const dialog = this.dialog();
+    if (dialog?.open) {
+      return;
     }
+    if (this.kept && this.open) {
+      this.kept = false;
+      dialog?.showModal();
+      return;
+    }
+    this.finishClose();
   };
 
   // Runs once for each close, whether the native close event or the property change comes first.

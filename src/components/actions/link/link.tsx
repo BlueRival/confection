@@ -5,6 +5,7 @@ import { textOf } from '../../../shared/language/language';
 import { sectionAt, watchOutline } from '../../../shared/section-outline/section-outline';
 import { regionOf, skipTo } from '../../../shared/skip-link/skip-link';
 import { NEW_TAB_ICON, NEW_TAB_REL, NEW_TAB_TARGET, NEW_TAB_TEXT } from '../../../shared/new-tab';
+import { CfInteractive } from '../../../shared/interactive';
 
 const VARIANTS = ['default', 'standalone', 'subtle', 'on-brand', 'skip'];
 
@@ -37,7 +38,7 @@ const VARIANTS = ['default', 'standalone', 'subtle', 'on-brand', 'skip'];
   ],
   shadow: { delegatesFocus: true },
 })
-export class CfLink {
+export class CfLink extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The address the link goes to. */

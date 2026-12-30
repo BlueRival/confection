@@ -5,7 +5,7 @@ import { internalsOf } from '../../../../spec-support/setup.ts';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { click, heard, inside } from '../../../../spec-support/user.ts';
+import { click, heard, inside, send } from '../../../../spec-support/user.ts';
 import { present } from '../../../../spec-support/present.ts';
 import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { samples } from './button.samples.ts';
@@ -126,7 +126,7 @@ describe('what a button shows', () => {
 describe('a button that stays on or off', () => {
   it.each([ICON, { label: 'Bold' }])('changes on a click, tells the page once, and says it in aria-pressed: %o', async (settings) => {
     const host = await mountElement<HTMLElement & { pressed: boolean }>('cf-button', { ...settings, toggle: true });
-    const toggles = heard(host, 'cf-toggle');
+    const toggles = heard(host, 'cf-change');
     const button = inside(host, 'button');
     await click(button);
     expect([host.pressed, button.getAttribute('aria-pressed'), toggles]).toEqual([true, 'true', [{ pressed: true }]]);
@@ -136,7 +136,7 @@ describe('a button that stays on or off', () => {
 
   it.each([{ disabled: true }, { loading: true }, { href: '/inbox' }])('does not change when it is %o', async (settings) => {
     const host = await mountElement('cf-button', { ...ICON, toggle: true, ...settings });
-    const toggles = heard(host, 'cf-toggle');
+    const toggles = heard(host, 'cf-change');
     await click(inside(host, 'href' in settings ? 'a' : 'button'));
     expect(toggles).toHaveLength(0);
   });
@@ -322,7 +322,7 @@ describe('a button in a group with a choice', () => {
   it('looks chosen, is blocked with its group, and leaves the click to the group: it is no toggle and sends no form', async () => {
     const choice = { selection: 'single', chosen: true, blocked: false, position: 1, count: 2 };
     const host = await mountElement('cf-button', { toggle: true, choice }, 'List');
-    const toggles = heard(host, 'cf-toggle');
+    const toggles = heard(host, 'cf-change');
     const button = inside(host, 'button');
     await click(button);
     expect([toggles.length, button.getAttribute('aria-pressed'), button.getAttribute('aria-checked')]).toEqual([0, null, 'true']);
@@ -331,6 +331,50 @@ describe('a button in a group with a choice', () => {
     Reflect.set(host, 'choice', { ...choice, blocked: true });
     await rendered();
     expect(button.hasAttribute('disabled')).toBe(true);
+  });
+});
+
+describe('the events that every component has', () => {
+  it('are sent once for each thing the person does, with the held keys', async () => {
+    const host = await mountElement('cf-button', {}, 'Save');
+    const [clicks, keys, ups] = ['cf-click', 'cf-key-down', 'cf-key-up'].map((name) => heard(host, name));
+    const button = inside(host, 'button');
+    await send(button, new MouseEvent('click', { bubbles: true, composed: true, shiftKey: true }));
+    await send(button, new KeyboardEvent('keydown', { key: 'a', code: 'KeyA', bubbles: true, composed: true }));
+    await send(button, new KeyboardEvent('keyup', { key: 'a', code: 'KeyA', bubbles: true, composed: true }));
+    const held = { altKey: false, ctrlKey: false, metaKey: false, shiftKey: false };
+    expect(clicks).toEqual([{ ...held, shiftKey: true }]);
+    expect([keys, ups]).toEqual([[{ key: 'a', code: 'KeyA', repeat: false, ...held }], [{ key: 'a', code: 'KeyA', repeat: false, ...held }]]);
+  });
+
+  it('are not sent while it is disabled or loading', async () => {
+    const host = await mountElement('cf-button', { disabled: true }, 'Save');
+    const clicks = heard(host, 'cf-click');
+    await send(host, new MouseEvent('click', { bubbles: true }));
+    Object.assign(host, { disabled: false, loading: true });
+    await send(host, new MouseEvent('click', { bubbles: true }));
+    expect(clicks).toEqual([]);
+  });
+
+  it('keep the browser from acting when the page prevents them', async () => {
+    const host = await mountElement('cf-button', {}, 'Save');
+    ['cf-click', 'cf-key-down'].forEach((name) => host.addEventListener(name, (event) => event.preventDefault()));
+    const pressed = new MouseEvent('click', { bubbles: true, composed: true, cancelable: true });
+    const key = new KeyboardEvent('keydown', { key: ' ', bubbles: true, composed: true, cancelable: true });
+    await send(inside(host, 'button'), pressed);
+    await send(inside(host, 'button'), key);
+    expect([pressed.defaultPrevented, key.defaultPrevented]).toEqual([true, true]);
+  });
+
+  it('say that the focus came and went, but not when it moves inside', async () => {
+    const host = await mountElement('cf-button', {}, 'Save');
+    const [came, went] = [heard(host, 'cf-focus'), heard(host, 'cf-blur')];
+    const button = inside(host, 'button');
+    await send(button, new FocusEvent('focusin', { bubbles: true, composed: true }));
+    await send(button, new FocusEvent('focusout', { bubbles: true, composed: true, relatedTarget: button }));
+    expect([came.length, went.length]).toEqual([1, 0]);
+    await send(button, new FocusEvent('focusout', { bubbles: true, composed: true }));
+    expect(went).toHaveLength(1);
   });
 });
 

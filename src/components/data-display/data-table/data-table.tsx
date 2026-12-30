@@ -15,9 +15,6 @@ import { textOf } from '../../../shared/language/language';
  * @slot bulk-actions - Buttons for actions on the selected rows. Shown in the bulk bar while rows are selected.
  * @slot footer - Content below the table, such as `cf-pagination`.
  * @slot detail-<id> - With `expandable`, the detail of the row with that id. It shows under the row while the row is open.
- * @fires cf-sort - The user changed the sort. `detail.key` is the column key and `detail.direction` is `ascending`, `descending`, or `none`. With `server-side`, the consumer replaces `rows`.
- * @fires cf-selection-change - The selection changed. `detail.ids` lists the selected row ids.
- * @fires cf-row-toggle - The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
  * @part base - The outer block.
  * @part toolbar - The toolbar area.
  * @part bulk-bar - The bar shown while rows are selected.

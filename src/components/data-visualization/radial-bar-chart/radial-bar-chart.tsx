@@ -15,7 +15,6 @@ import type { TextKey } from '../../../shared/language/english';
  * The first category is at the top, and the others follow clockwise. `data` is [{ label, value }]. A category without a value has no bar and reads
  * "No data".
  *
- * @fires cf-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
  * @part figure - The figure that holds the plot, the summary, and the data table.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.

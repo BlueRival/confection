@@ -12,15 +12,14 @@ import { placePopup } from '../popup';
 import type { MenuAlign } from '../setting-types';
 import { watchPresses } from '../outside-press';
 import type { PressPath } from '../outside-press';
+import { CfInteractive } from '../interactive';
 
 let nextId = 0;
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { items: [] as DropdownMenuItem[] };
 
-export abstract class CfMenuBase {
-  abstract host: HTMLElement;
-
+export abstract class CfMenuBase extends CfInteractive {
   /** The text of the button that opens the menu. Without it, the text `actions` of the language of the page: "Actions" in English. */
   @Prop() label?: string;
   /** Whether the menu is open. */

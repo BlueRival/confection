@@ -31,7 +31,6 @@ import type { PiePart, Span } from './pie-chart.types';
  * A chart that shows the parts of a whole as wedges of a circle, or with `donut` as a ring with the total in the middle. A legend lists the name, the value and
  * the share of each part. A circle prints the share on each wedge that has room and holds at most 5 parts; a ring holds 6. The smallest of more parts become "Other".
  *
- * @fires cf-point-focus - When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
  * @part figure - The figure that holds the drawing, the legend, the summary, and the data table.
  * @part plot - The focusable circle or ring.
  * @part legend - The list of parts with values and shares.

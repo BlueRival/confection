@@ -52,6 +52,8 @@ export const componentSchema = z
     types: z.array(typeSchema).readonly(),
     /** The tags of the other components that it renders. */
     uses: z.array(textSchema).readonly(),
+    /** Whether the events of the components inside it end at it. Absent when they go on. */
+    stopsEvents: z.literal(true).optional(),
   })
   .strict()
   .readonly();

@@ -201,6 +201,38 @@ describe('the scroll lock of the page', () => {
   });
 });
 
+const keep = (event: Event): void => event.preventDefault();
+
+describe('a modal dialog that the page keeps open', () => {
+  it('asks before the person closes it, and stays when the page prevents it', async () => {
+    const host = await mountElement<DialogHost>('cf-modal-dialog', { heading: 'Edit', open: true });
+    const asked = heard(host, 'cf-before-close');
+    host.addEventListener('cf-before-close', keep);
+    await click(inside(host, '[part="close-button"]'));
+    expect([asked, host.open]).toEqual([[{ reason: 'close-button' }], true]);
+    host.removeEventListener('cf-before-close', keep);
+    await click(inside(host, '[part="close-button"]'));
+    expect(host.open).toBe(false);
+  });
+
+  it('closes without a question when a script closes it', async () => {
+    const host = await mountElement<DialogHost>('cf-modal-dialog', { heading: 'Edit', open: true });
+    host.addEventListener('cf-before-close', keep);
+    await host.close();
+    expect(host.open).toBe(false);
+  });
+
+  it('comes back when the browser closes it although the page kept it', async () => {
+    const host = await mountElement<DialogHost>('cf-modal-dialog', { heading: 'Edit', open: true });
+    host.addEventListener('cf-before-close', keep);
+    const dialog = inside<HTMLDialogElement>(host, 'dialog');
+    await send(dialog, new Event('cancel', { cancelable: true }));
+    dialog.close();
+    await send(dialog, new Event('close'));
+    expect([host.open, dialog.open]).toEqual([true, true]);
+  });
+});
+
 checkContract(import.meta.dirname, samples, {
   settings: ['persistent'],
 });

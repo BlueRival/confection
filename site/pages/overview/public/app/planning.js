@@ -106,7 +106,7 @@ const calendar = () =>
   el(
     'cf-card',
     { heading: 'Calendar', headingLevel: 2 },
-    el('cf-calendar', { value: '2026-12-01', today: TODAY, view: '2026-12-01', on: { 'cf-select': () => undefined } }),
+    el('cf-calendar', { value: '2026-12-01', today: TODAY, view: '2026-12-01', on: { 'cf-change': () => undefined } }),
   );
 
 export const planning = () => [

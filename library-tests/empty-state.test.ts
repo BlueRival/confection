@@ -19,10 +19,12 @@ describe.each(ENGINE_NAMES)('an empty state in %s', (engine) => {
     page = await openLibraryPage(browser, BODY);
     await registerLibrary(page, [EMPTY, BUTTON]);
     await page.evaluate(() => {
-      for (const name of ['clear', 'retry']) {
-        document.addEventListener(name, () => {
+      for (const name of ['cf-clear', 'cf-retry']) {
+        const note = (): void => {
           document.body.dataset['heard'] = `${document.body.dataset['heard'] ?? ''}${name} `;
-        });
+        };
+        // The event ends at the empty state, so the document hears it on its way down.
+        document.addEventListener(name, note, true);
       }
     });
   });
@@ -43,7 +45,7 @@ describe.each(ENGINE_NAMES)('an empty state in %s', (engine) => {
   it('has the button of its kind, which tells the page', async () => {
     await page.getByRole('button', { name: 'Clear search' }).click();
     await page.getByRole('button', { name: 'Try again' }).click();
-    expect(await page.evaluate(() => document.body.dataset['heard'])).toBe('clear retry ');
+    expect(await page.evaluate(() => document.body.dataset['heard'])).toBe('cf-clear cf-retry ');
     expect(await page.getByRole('link', { name: 'Check service status' }).getAttribute('href')).toBe('#status');
   });
 });

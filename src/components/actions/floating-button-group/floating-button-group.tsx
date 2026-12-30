@@ -6,6 +6,7 @@ import { placementWatch } from '../../../shared/placement-watch';
 import { holdPlace, isAbove } from './floating-button-group.helpers';
 import { watchPresses } from '../../../shared/outside-press';
 import type { PressPath } from '../../../shared/outside-press';
+import { CfInteractive } from '../../../shared/interactive';
 
 /**
  * One button or a few that float above the page in a corner. Put `cf-button` inside it, or one `cf-button-group` for buttons that are joined.
@@ -27,7 +28,7 @@ import type { PressPath } from '../../../shared/outside-press';
   styleUrls: ['../../../shared/shadow-base.css', '../button/button.css', 'floating-button-group.css', 'floating-button-group.host.css'],
   shadow: true,
 })
-export class CfFloatingButtonGroup {
+export class CfFloatingButtonGroup extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** What the buttons are for: the accessible name of the group. With `collapsible` it is the name and the tooltip of the button that shows the others. */

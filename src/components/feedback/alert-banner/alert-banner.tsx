@@ -7,6 +7,7 @@ import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
 import { marked } from '../../../shared/text-kinds';
 import { targetOf } from '../../../shared/event-target';
+import { CfInteractive } from '../../../shared/interactive';
 
 type Variant = CfAlertBanner['variant'];
 
@@ -20,7 +21,6 @@ const isVariant = (value: string): value is Variant => Object.hasOwn(ICONS, valu
  *
  * @slot - The message body.
  * @slot actions - Links or buttons for the next step.
- * @fires cf-close - When the user dismisses the banner. Cancelable. `detail.reason` is `close-button`.
  * @part container - The banner surface.
  * @part icon - The variant icon.
  * @part heading - The title text.
@@ -33,7 +33,7 @@ const isVariant = (value: string): value is Variant => Object.hasOwn(ICONS, valu
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'alert-banner.css', 'alert-banner.host.css'],
   shadow: true,
 })
-export class CfAlertBanner {
+export class CfAlertBanner extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The kind of message: info, success, warning, error, or emergency. */
@@ -54,12 +54,15 @@ export class CfAlertBanner {
     this.hasActions = slot.assignedNodes({ flatten: true }).length > 0;
   };
 
-  /** When the user dismisses the banner. Cancelable. */
-  @Event({ eventName: 'cf-close', bubbles: true, composed: true, cancelable: true }) cfClose!: EventEmitter<{ reason: 'close-button' }>;
+  /** When the user is about to dismiss the banner. `preventDefault()` keeps it. */
+  @Event({ eventName: 'cf-before-close', bubbles: true, composed: true, cancelable: true }) cfBeforeClose!: EventEmitter<{ reason: 'close-button' }>;
+  /** When the user has dismissed the banner. */
+  @Event({ eventName: 'cf-close', bubbles: true, composed: true, cancelable: false }) cfClose!: EventEmitter<{ reason: 'close-button' }>;
 
   private readonly dismiss = (): void => {
-    if (!this.cfClose.emit({ reason: 'close-button' }).defaultPrevented) {
+    if (!this.cfBeforeClose.emit({ reason: 'close-button' }).defaultPrevented) {
       this.host.hidden = true;
+      this.cfClose.emit({ reason: 'close-button' });
     }
   };
 

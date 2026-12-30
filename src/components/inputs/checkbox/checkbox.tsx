@@ -4,6 +4,7 @@ import { CfFormControl } from '../../../shared/form-control';
 import { Icon } from '../../../shared/icon/icon';
 import { textOf } from '../../../shared/language/language';
 import { fieldChecked } from '../../../shared/event-target';
+import type { FieldAnswer } from '../../../shared/field.types';
 
 /**
  * One option that is turned on or off, with its label to the right and an optional hint under the label. It submits
@@ -53,6 +54,10 @@ export class CfCheckbox extends CfFormControl {
   }
 
   // A checkbox submits its value only while it is checked.
+  protected override get answer(): FieldAnswer {
+    return { value: this.value, checked: this.checked };
+  }
+
   override get formValue(): string | null {
     return this.checked ? this.value : null;
   }

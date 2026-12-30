@@ -1,6 +1,7 @@
 // A reference mark that points to a note of a cf-footnote.
 import { Component, Element, Prop, forceUpdate, h } from '@stencil/core';
 import { textOf } from '../../../shared/language/language';
+import { CfInteractive } from '../../../shared/interactive';
 
 /**
  * A reference mark in the running text. It is a raised number that links to its note. The number is the content between
@@ -15,7 +16,7 @@ import { textOf } from '../../../shared/language/language';
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'footnote.css', 'footnote-ref.host.css'],
   shadow: true,
 })
-export class CfFootnoteRef {
+export class CfFootnoteRef extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The `id` of the note the mark links to. */

@@ -1,5 +1,6 @@
 // Implements components/scroll-wrapper/spec.md, spec version 0.2.0. Renders the css-elements scroll wrapper inside its shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
+import { CfInteractive } from '../../../shared/interactive';
 
 /**
  * A scroll wrapper lets content that is wider than the page, such as a table or a code sample, scroll sideways inside
@@ -24,7 +25,7 @@ import { Component, Element, Prop, h } from '@stencil/core';
   ],
   shadow: true,
 })
-export class CfScrollWrapper {
+export class CfScrollWrapper extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** Draws a border and a surface around the scrolling region. */

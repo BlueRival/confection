@@ -2,6 +2,7 @@
 import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import { textOf } from '../../../shared/language/language';
+import { CfInteractive } from '../../../shared/interactive';
 
 /**
  * One note of a `cf-footnote`. Give it an `id` that its reference mark points to, and a `reference` that is the `id` of
@@ -23,7 +24,7 @@ import { textOf } from '../../../shared/language/language';
   ],
   shadow: true,
 })
-export class CfFootnoteItem {
+export class CfFootnoteItem extends CfInteractive {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 

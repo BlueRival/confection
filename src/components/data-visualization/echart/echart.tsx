@@ -28,6 +28,7 @@ import type { EchartTable, OptionObject } from './echart.types';
 import { mutationObserver, resizeObserver } from '../../../shared/observers';
 import type { Size } from '../../../shared/setting-types';
 import { readerOf, textOf } from '../../../shared/language/language';
+import { CfInteractive } from '../../../shared/interactive';
 
 use([
   LineChart,
@@ -77,7 +78,7 @@ const WARNING =
   ],
   shadow: true,
 })
-export class CfEchart {
+export class CfEchart extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The chart to draw, as an ECharts option. The element sets the colors and the fonts. */

@@ -8,7 +8,6 @@ import { CfScatterPlotBase } from '../../../shared/scatter-plot/scatter-plot-bas
  * at most 3: each takes a color and a marker shape (circle, square, triangle). A 4th group and every group after it is
  * drawn together as "Other" in the neutral color with a diamond. Marks that share a group share a color and a shape.
  *
- * @fires cf-point-focus - When a mark becomes the active reading, by pointer or keyboard. detail: { index, ...item }, the data item with its index.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The legend of 2 or more groups.
  * @part plot - The focusable plot area.

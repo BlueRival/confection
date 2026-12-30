@@ -132,6 +132,14 @@ import confection from 'design-system/astro';
 export default defineConfig({ integrations: [confection()] });
 ```
 
+Every component tells the page what a person does with it through events, such as `cf-click` and `cf-change`. An event ends at the outermost component,
+so listen on a component and not on an element around it. `event.target` is the component that sent the event, and `event.source` is the smallest
+component that the person used. The page Events of the component library lists every event.
+
+```js
+document.querySelector('cf-text-input').addEventListener('cf-change', (event) => save(event.detail.value));
+```
+
 In Ember, pass settings as arguments that start with `@`. Pass event handlers as arguments or use `on`. Use the `slot` attribute to fill a named slot.
 Build the application with Embroider and Vite.
 

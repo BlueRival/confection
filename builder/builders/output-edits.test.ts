@@ -6,6 +6,7 @@ import { elementsSheet, isItemStylesheet } from './elements/elements-sheet.ts';
 import { htmlElementTypes } from './react/element-types.ts';
 import { defineNames, loaderModule, LOADER_TYPES } from './register/load-confection.ts';
 import { keepEarlyValues } from './register/early-values.ts';
+import { deliverEvents } from './register/event-delivery.ts';
 import { elementInterface, globalElementInterfaces } from './register/element-interface.ts';
 import { infoScaleSheet } from './values/scale-alias.ts';
 
@@ -81,6 +82,17 @@ describe('the values that an element had before it became a component', () => {
   });
 });
 
+// src/shared/event-delivery.spec.ts shows what the edit does.
+describe('the way of the events of the library', () => {
+  it('refuses a runtime of Stencil that no longer has a place it edits', () => {
+    const runtime = readFileSync(new URL('../../node_modules/@stencil/core/internal/client/index.js', import.meta.url), 'utf8');
+    expect(deliverEvents(runtime)).toContain('eventDelivery.deliver(elm, event);');
+    for (const part of ['var createEvent = (ref, name, flags) => {', 'return emitEvent(elm, name, {']) {
+      expect(() => deliverEvents(runtime.replace(part, ''))).toThrow('The runtime of Stencil has changed');
+    }
+  });
+});
+
 describe('the interface of an element', () => {
   it('puts the settings of the tag after the HTML properties of the same name', () => {
     expect(elementInterface('interface CfTag extends Components.CfTag, HTMLElement {}')).toBe(
@@ -89,6 +101,13 @@ describe('the interface of an element', () => {
     expect(globalElementInterfaces('    interface HTMLCfTagElement extends Components.CfTag, HTMLStencilElement {')).toBe(
       '    interface HTMLCfTagElement extends Omit<Components.CfTag, keyof HTMLStencilElement>, HTMLStencilElement {',
     );
+  });
+
+  it('says that an event of a component has its source', () => {
+    const made = globalElementInterfaces(
+      'export interface CfTagCustomEvent<T> extends CustomEvent<T> {\n    detail: T;\n    target: HTMLCfTagElement;\n}',
+    );
+    expect(made).toMatch(/readonly source: HTMLElement;\n {4}detail: T;\n {4}target: HTMLCfTagElement;/);
   });
 });
 

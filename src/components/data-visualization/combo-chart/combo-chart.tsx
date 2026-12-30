@@ -9,7 +9,6 @@ import type { TextKey } from '../../../shared/language/english';
  * one value axis and never a second one. `series` is [{ key, label, type: 'bar' | 'line', slot }]. `data` is
  * [{ label, values: { [key]: number } }].
  *
- * @fires cf-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The key to the bar and line series.
  * @part plot - The focusable plot area.

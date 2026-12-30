@@ -4,6 +4,7 @@ import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import type { Size } from '../../../shared/setting-types';
 import type { GalleryPicture } from './image-gallery.types';
+import { CfInteractive } from '../../../shared/interactive';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { pictures: [] as GalleryPicture[] };
@@ -12,7 +13,6 @@ const DEFAULTS = { pictures: [] as GalleryPicture[] };
  * A set of small pictures in a grid. A press on one opens it in a lightbox, where the buttons, the arrow keys and a swipe go to the picture before and after
  * it, and where it can be made larger.
  *
- * @fires cf-picture-change - When another picture is shown large, and when the lightbox closes. `detail.current` is the position of the picture, counted from 1, or 0 when none is shown.
  * @part list - The list of small pictures.
  * @part button - The button around each small picture.
  * @part caption - The line under a small picture.
@@ -23,7 +23,7 @@ const DEFAULTS = { pictures: [] as GalleryPicture[] };
   styleUrls: ['../../../shared/shadow-base.css', 'image-gallery.css', 'image-gallery.host.css'],
   shadow: true,
 })
-export class CfImageGallery {
+export class CfImageGallery extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The pictures: a list of `{ src, alt, caption, thumbnail }`. `alt` says what the picture shows. `thumbnail` is a smaller file for the list. */
@@ -38,7 +38,7 @@ export class CfImageGallery {
   @Prop({ reflect: true, mutable: true }) current = 0;
 
   /** When another picture is shown large, and when the lightbox closes. */
-  @Event({ eventName: 'cf-picture-change', bubbles: true, composed: true, cancelable: false }) cfPictureChange!: EventEmitter<{ current: number }>;
+  @Event({ eventName: 'cf-change', bubbles: true, composed: true, cancelable: false }) cfChange!: EventEmitter<{ current: number }>;
 
   componentWillRender(): void {
     applyDefaults<CfImageGallery>(this, DEFAULTS);
@@ -49,10 +49,10 @@ export class CfImageGallery {
       return;
     }
     this.current = current;
-    this.cfPictureChange.emit({ current });
+    this.cfChange.emit({ current });
   }
 
-  // The event of the lightbox stays inside: the page hears of the change from cf-picture-change.
+  // The event of the lightbox stays inside: the page hears of the change from cf-change.
   private readonly handleItem = (event: CustomEvent<{ current: number }>): void => {
     event.stopPropagation();
     this.change(event.detail.current);
@@ -83,7 +83,7 @@ export class CfImageGallery {
       >
         {this.pictures.map((one, index) => this.renderThumbnail(one, index))}
       </ul>,
-      <cf-lightbox part="lightbox" current={this.current} onCf-item-change={this.handleItem}>
+      <cf-lightbox part="lightbox" current={this.current} onCf-change={this.handleItem}>
         {this.pictures.map(({ src, alt, caption }) => (
           <img key={src} src={src} alt={alt} loading="lazy" data-caption={caption} />
         ))}

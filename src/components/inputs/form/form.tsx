@@ -38,8 +38,10 @@ const fieldsDrawn = (): Promise<void> =>
  * A field is checked when the person leaves it after a change, and on every key while it shows an error. Sending the form checks all of them, lists the
  * problems at the top, and moves the focus there. A field that is hidden or blocked is not checked and not sent.
  *
+ * Events from inside the form end at it. What is around the form hears only what the form itself says.
+ *
+ * @stopsEvents
  * @slot - The `form` with its fields, or the fields alone inside a `form` of the page, and the button that sends the form. A button with `formnovalidate` sends it without a check.
- * @fires cf-form-invalid - When the form was sent and has problems. Detail: `{ errors }`, the messages by field name.
  * @part error-summary - The list of the problems.
  * @part status - The line that says that the answers are being checked.
  * @part icon - Each icon it shows.
@@ -63,9 +65,17 @@ export class CfForm {
   @State() isSlow = false;
 
   /** When the form was sent and has problems. Detail: `{ errors }`, the messages by field name. */
-  @Event({ eventName: 'cf-form-invalid', bubbles: true, composed: true, cancelable: false }) cfFormInvalid!: EventEmitter<{
+  @Event({ eventName: 'cf-invalid', bubbles: true, composed: true, cancelable: false }) cfInvalid!: EventEmitter<{
     errors: Readonly<Record<string, string>>;
   }>;
+
+  /** When the form is sent and every answer is fine. `detail.answers` holds the answers by name. `preventDefault()` keeps the browser from sending them, for a page that sends them itself. */
+  @Event({ eventName: 'cf-submit', bubbles: true, composed: true, cancelable: true }) cfSubmit!: EventEmitter<{ answers: Answers }>;
+
+  /** The form ends the events of what is inside it (event-delivery.ts). */
+  get stopsEvents(): boolean {
+    return true;
+  }
 
   private readonly checks = new FormChecks(() => this.host);
   private readonly messages = new FieldMessages();
@@ -285,7 +295,10 @@ export class CfForm {
     this.isSlow = false;
     this.sending = false;
     if (!isFine) {
-      this.cfFormInvalid.emit({ errors: Object.fromEntries(this.listed.toReversed().map(({ name, message }) => [name, message])) });
+      this.cfInvalid.emit({ errors: Object.fromEntries(this.listed.toReversed().map(({ name, message }) => [name, message])) });
+      return;
+    }
+    if (this.cfSubmit.emit({ answers: this.checks.answers }).defaultPrevented) {
       return;
     }
     this.passed = true;

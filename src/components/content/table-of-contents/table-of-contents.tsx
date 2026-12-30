@@ -4,6 +4,7 @@ import { headingTag } from '../../../shared/heading';
 import { textOf } from '../../../shared/language/language';
 import { allAround, outlineAround, watchOutline } from '../../../shared/section-outline/section-outline';
 import type { OutlineEntry } from '../../../shared/section-outline/section-outline';
+import { CfInteractive } from '../../../shared/interactive';
 
 const SHEET = '.cf-document-page';
 const DEEPEST_LOOK = 3;
@@ -24,7 +25,7 @@ const DEEPEST_LOOK = 3;
   styleUrls: ['../../../shared/shadow-base.css', 'table-of-contents.css', 'table-of-contents.host.css'],
   shadow: true,
 })
-export class CfTableOfContents {
+export class CfTableOfContents extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The text of the heading. Without it, the text `contents` of the language of the page: "Contents" in English. */

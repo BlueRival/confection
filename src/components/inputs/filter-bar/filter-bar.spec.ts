@@ -75,7 +75,7 @@ describe('filter-bar', () => {
   it('shows a tag for each active filter and tells the page the filters with their exact detail', async () => {
     const { host, search, environment } = await bar({ noun: 'projects' });
     expect(allInside(host, '[role="search"] slot')).toHaveLength(2);
-    const changes = heard(host, 'cf-filters-change');
+    const changes = heard(host, 'cf-change');
     await type(search, 'storefront');
     await choose(environment, 'prod');
     expect(tags(host)).toEqual(['Search: storefront', 'Environment: Production']);
@@ -93,7 +93,7 @@ describe('filter-bar', () => {
 
   it('waits for the debounce, and tells the page once with the last text', async () => {
     const { host, search } = await bar({ debounce: 300 });
-    const changes = heard(host, 'cf-filters-change');
+    const changes = heard(host, 'cf-change');
     search.value = 'sto';
     search.dispatchEvent(new Event('input', { bubbles: true }));
     await vi.advanceTimersByTimeAsync(200);
@@ -107,7 +107,7 @@ describe('filter-bar', () => {
 
   it('makes one tag for each chosen value of a multi-choice control, and removing a tag keeps the others', async () => {
     const { host, team } = await bar();
-    const changes = heard(host, 'cf-filters-change');
+    const changes = heard(host, 'cf-change');
     Reflect.set(team, 'values', ['records', 'billing']);
     await settle(send(team, new Event('change', { bubbles: true })));
     expect(tags(host)).toEqual(['team: Records team', 'team: Billing team']);
@@ -240,7 +240,7 @@ describe('filter-bar', () => {
 
   it('shows the choices that the page sets on a control by code later, and does not tell the page what the page did', async () => {
     const host = await mountElement('cf-filter-bar', {}, '<cf-multiselect name="team" label="Team"></cf-multiselect>');
-    const changes = heard(host, 'cf-filters-change');
+    const changes = heard(host, 'cf-change');
     const team = present(host.querySelector('cf-multiselect'));
     Reflect.set(team, 'options', TEAMS);
     Reflect.set(team, 'values', ['billing']);
@@ -252,7 +252,7 @@ describe('filter-bar', () => {
 
   it('stops telling the page once it is removed from the page', async () => {
     const { host, search } = await bar();
-    const changes = heard(host, 'cf-filters-change');
+    const changes = heard(host, 'cf-change');
     host.remove();
     await type(search, 'a');
     await settle(send(search, new Event('change', { bubbles: true })));

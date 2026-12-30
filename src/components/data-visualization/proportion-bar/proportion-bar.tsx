@@ -15,7 +15,6 @@ import type { TextKey } from '../../../shared/language/english';
  * One bar split into parts that add up to a whole. The thin form sits beside figures and prints no text. The tall form
  * prints the share of each part that has room for it. More than 6 parts fold the smallest into "Other".
  *
- * @fires cf-point-focus - When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
  * @part figure - The figure that holds the legend, the bar, the summary, and the data table.
  * @part legend - The list of part names.
  * @part plot - The focusable bar.

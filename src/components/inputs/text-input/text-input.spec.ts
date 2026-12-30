@@ -170,6 +170,20 @@ describe('a floating label', () => {
 
 checkTextLimit('cf-text-input');
 
+describe('the events of a field', () => {
+  it('carry its answer while the person types, when the change is finished, and what a check finds', async () => {
+    const host = await mountElement('cf-text-input', { label: 'Name', required: true });
+    const [typed, changed, wrong] = ['cf-input', 'cf-change', 'cf-invalid'].map((name) => heard(host, name));
+    const input = inside<HTMLInputElement>(host, 'input');
+    await enter(input, 'Dana');
+    await send(input, new Event('change', { bubbles: true }));
+    await send(host, new Event('invalid'));
+    expect(typed).toContainEqual({ value: 'Dana' });
+    expect(changed).toEqual([{ value: 'Dana' }]);
+    expect(wrong).toEqual([{ message: expect.any(String) }]);
+  });
+});
+
 checkContract(import.meta.dirname, samples, {
   settings: ['characterCount', 'optional', 'overLimit'],
   parts: ['cut'],

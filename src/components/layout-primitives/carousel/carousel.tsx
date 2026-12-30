@@ -8,6 +8,7 @@ import { nameSlots } from '../../../shared/slots';
 import { moveFrom, rangeAt } from './carousel.helpers';
 import type { Measures, Range } from './carousel.helpers';
 import { textOf } from '../../../shared/language/language';
+import { CfInteractive } from '../../../shared/interactive';
 
 const isRightToLeft = (element: Element): boolean => getComputedStyle(element).direction === 'rtl';
 
@@ -16,7 +17,6 @@ const isRightToLeft = (element: Element): boolean => getComputedStyle(element).d
  * go to the items before and after the ones that show. It never moves on its own. The buttons are left out when every item fits.
  *
  * @slot - The items, one element for each.
- * @fires cf-items-change - When other items show. `detail.first` and `detail.last` are the positions of the first and the last item that show whole, counted from 1.
  * @part base - The group around everything.
  * @part heading - The heading.
  * @part position - The text that says which items show.
@@ -37,7 +37,7 @@ const isRightToLeft = (element: Element): boolean => getComputedStyle(element).d
   ],
   shadow: true,
 })
-export class CfCarousel {
+export class CfCarousel extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** The heading above the row. It also names the carousel for screen readers. */
@@ -54,7 +54,7 @@ export class CfCarousel {
   /** What a screen reader says after a press of a button. */
   @State() said = '';
   /** When other items show. `detail.first` and `detail.last` are positions counted from 1. */
-  @Event({ eventName: 'cf-items-change', bubbles: true, composed: true, cancelable: false }) cfItemsChange!: EventEmitter<{
+  @Event({ eventName: 'cf-change', bubbles: true, composed: true, cancelable: false }) cfChange!: EventEmitter<{
     first: number;
     last: number;
   }>;
@@ -111,7 +111,7 @@ export class CfCarousel {
     }
     this.range = next;
     if (next && before) {
-      this.cfItemsChange.emit({ ...next });
+      this.cfChange.emit({ ...next });
     }
   }
 

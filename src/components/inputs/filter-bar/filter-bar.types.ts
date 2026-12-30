@@ -13,5 +13,5 @@ export interface ActiveFilter {
   key: string;
 }
 
-// An active filter as the page receives it in the detail of cf-filters-change.
+// An active filter as the page receives it in the detail of cf-change.
 export type FilterDetail = Omit<ActiveFilter, 'control' | 'key' | 'words'>;

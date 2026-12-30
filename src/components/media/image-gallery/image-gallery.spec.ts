@@ -42,7 +42,7 @@ describe('image-gallery', () => {
 
   it('opens the picture that is pressed, and gives the lightbox all of them with their captions', async () => {
     const { host, lightbox } = await gallery();
-    const changes = heard(host, 'cf-picture-change');
+    const changes = heard(host, 'cf-change');
     await click(present(allInside(host, '[part="button"]')[2]));
     expect([lightbox.current, changes]).toEqual([3, [{ current: 3 }]]);
     const items = [...lightbox.children].map((item) => ['src', 'alt', 'data-caption'].map((name) => item.getAttribute(name)));
@@ -55,14 +55,13 @@ describe('image-gallery', () => {
 
   it('follows the lightbox, with one event of its own for each change', async () => {
     const { host, lightbox } = await gallery({ current: 1 });
-    const changes = heard(host, 'cf-picture-change');
-    const inner = heard(host, 'cf-item-change');
+    const changes = heard(host, 'cf-change');
     await press(inside(lightbox, '[part="dialog"]'), 'ArrowRight');
     expect(host.current).toBe(2);
     await inside<HTMLElement & { close(): Promise<void> }>(lightbox, '[part="dialog"]').close();
     await rendered();
     await rendered();
-    expect([host.current, changes, inner]).toEqual([0, [{ current: 2 }, { current: 0 }], []]);
+    expect([host.current, changes]).toEqual([0, [{ current: 2 }, { current: 0 }]]);
   });
 
   it('shows captions in the list only when asked', async () => {

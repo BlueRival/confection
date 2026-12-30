@@ -16,7 +16,6 @@ const shareCell = (stage: FunnelStage, i: number, part: 'ofFirst' | 'ofBefore'):
  * [{ label, value }], first stage first. Each stage also shows its share of the first stage. A stage without a value has no bar and
  * reads "No data".
  *
- * @fires cf-point-focus - When a stage becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
  * @part figure - The figure that holds the plot, the summary, and the data table.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.

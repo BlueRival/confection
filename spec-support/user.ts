@@ -65,6 +65,15 @@ export function heard(host: EventTarget, name: string): SettingValue[] {
   return details;
 }
 
+/** Records every `cf-open` and `cf-close` that reaches the element from now on: the detail, and `open` for which of the two it was. */
+export function heardToggles(host: EventTarget): SettingValue[] {
+  const toggles: SettingValue[] = [];
+  for (const name of ['cf-open', 'cf-close']) {
+    host.addEventListener(name, (event) => toggles.push({ ...(event instanceof CustomEvent && event.detail), open: name === 'cf-open' }));
+  }
+  return toggles;
+}
+
 /**
  * Sends an event from an element in a slot to the element of the component that hears it. In a browser the event passes through the slot on its way up. In the page
  * of a spec file it does not, so it is sent where it is heard, with the path it would have.

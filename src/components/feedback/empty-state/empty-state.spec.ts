@@ -40,7 +40,7 @@ describe('empty-state', () => {
 describe('an empty state for a search that found nothing', () => {
   it('tells the page once per press of the clear button, named for what it clears', async () => {
     const host = await mountElement('cf-empty-state', { kind: 'no-results', query: 'zzz' });
-    const clears = heard(host, 'clear');
+    const clears = heard(host, 'cf-clear');
     expect(textsOf(host, '[part="clear"]')).toEqual(['Clear search']);
     await click(inside(host, '[part="clear"]'));
     expect(clears).toEqual([null]);
@@ -78,7 +78,7 @@ describe('an empty state for a search that found nothing', () => {
 describe('an empty state for content that failed to load', () => {
   it('tells the page once per press of Try again, and is an alert only in a region', async () => {
     const host = await mountElement('cf-empty-state', { kind: 'error', heading: 'Could not load' });
-    const retries = heard(host, 'retry');
+    const retries = heard(host, 'cf-retry');
     await click(inside(host, '[part="retry"]'));
     expect([retries, role(host)]).toEqual([[null], 'alert']);
     Object.assign(host, { page: true, retrying: true });

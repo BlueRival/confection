@@ -4,6 +4,7 @@ import { resizeObserver } from '../../../shared/observers';
 import { SlotWatcher } from '../../../shared/slots';
 import { skipTo } from '../../../shared/skip-link/skip-link';
 import { textOf } from '../../../shared/language/language';
+import { CfInteractive } from '../../../shared/interactive';
 
 /**
  * The app shell is the frame of an application screen: the skip link, a banner, the header region, the side
@@ -42,7 +43,7 @@ import { textOf } from '../../../shared/language/language';
   ],
   shadow: true,
 })
-export class CfAppShell {
+export class CfAppShell extends CfInteractive {
   @Element() host!: HTMLElement;
 
   /** How much space a row takes. */

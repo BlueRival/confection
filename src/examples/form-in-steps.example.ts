@@ -33,7 +33,7 @@ export const example: Example = {
   title: 'Form in steps',
   group: 'Forms',
   description:
-    'A long request in short steps, with a way back and the answers to check before it is sent. It is a `stepper` whose steps hold content. Each step holds a `form` with a few fields: Continue checks that form, and stays on the step while it finds a problem. The last step shows the answers in a `key-value-list`, each with a link that changes it: the page sets `current` of the stepper to the step of that answer. `finish-label` names the button of the last step. When the stepper sends `cf-finish`, the page sends the answers, and the `done` slot shows the confirmation. A button that saves the request for later goes in the `actions` slot. With `vertical` the steps run down the side, and the fields stand inside the current step.',
+    'A long request in short steps, with a way back and the answers to check before it is sent. It is a `stepper` whose steps hold content. Each step holds a `form` with a few fields: Continue checks that form, and stays on the step while it finds a problem. The last step shows the answers in a `key-value-list`, each with a link that changes it: the page sets `current` of the stepper to the step of that answer. `finish-label` names the button of the last step. When the stepper sends `cf-complete`, the page sends the answers, and the `done` slot shows the confirmation. A button that saves the request for later goes in the `actions` slot. With `vertical` the steps run down the side, and the fields stand inside the current step.',
   samples: [
     {
       name: 'A step with its fields',

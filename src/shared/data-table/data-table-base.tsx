@@ -69,18 +69,17 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
   @Prop({ mutable: true }) sortedRows: DataRow[] = [];
 
   /** The selection changed. `detail.ids` lists the selected row ids. */
-  @Event({ eventName: 'cf-selection-change', bubbles: true, composed: true, cancelable: false }) cfSelectionChange!: EventEmitter<{
+  @Event({ eventName: 'cf-change', bubbles: true, composed: true, cancelable: false }) cfChange!: EventEmitter<{
     ids: SelectedIds;
   }>;
 
   /** The user changed the sort. `detail.key` is the column key and `detail.direction` is `ascending`, `descending`, or `none`. With `server-side`, the consumer replaces `rows`. */
   @Event({ eventName: 'cf-sort', bubbles: true, composed: true, cancelable: false }) cfSort!: EventEmitter<{ key: string; direction: SortDirection }>;
 
-  /** The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now. */
-  @Event({ eventName: 'cf-row-toggle', bubbles: true, composed: true, cancelable: false }) cfRowToggle!: EventEmitter<{
-    id: string | number;
-    open: boolean;
-  }>;
+  /** When the detail of a row opens. `detail.id` is the id of the row. */
+  @Event({ eventName: 'cf-open', bubbles: true, composed: true, cancelable: false }) cfOpen!: EventEmitter<{ id: string | number }>;
+  /** When the detail of a row closes. `detail.id` is the id of the row. */
+  @Event({ eventName: 'cf-close', bubbles: true, composed: true, cancelable: false }) cfClose!: EventEmitter<{ id: string | number }>;
 
   @State() hasToolbar = false;
   @State() hasFooter = false;
@@ -185,7 +184,7 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
   };
 
   private emitSelection(): void {
-    this.cfSelectionChange.emit({ ids: [...this.selectedIds] });
+    this.cfChange.emit({ ids: [...this.selectedIds] });
   }
 
   private setSelection(ids: SelectedIds, message: string): void {
@@ -207,7 +206,7 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
     this.setSelection(checked ? [...others, ...shown] : others, textOf(this.host, text, { count: checked ? shown.length : others.length }));
   }
 
-  /** Clears the selection, fires `cf-selection-change`, and moves focus to the select all checkbox. */
+  /** Clears the selection, fires `cf-change`, and moves focus to the select all checkbox. */
   @Method()
   async clearSelection(): Promise<void> {
     this.applyClearSelection();
@@ -223,7 +222,7 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
   private toggleDetail(id: string | number): void {
     const open = !this.openIds.includes(id);
     this.openIds = open ? [...this.openIds, id] : this.openIds.filter((x) => x !== id);
-    this.cfRowToggle.emit({ id, open });
+    (open ? this.cfOpen : this.cfClose).emit({ id });
   }
 
   // The columns of data, and the columns of boxes and buttons before them.

@@ -30,9 +30,9 @@ describe('how an alert banner is dismissed', () => {
     await click(inside(host, '[part="dismiss"]'));
     expect([closes, host.hidden]).toEqual([[{ reason: 'close-button' }], true]);
     host.hidden = false;
-    host.addEventListener('cf-close', (event) => event.preventDefault());
+    host.addEventListener('cf-before-close', (event) => event.preventDefault());
     await click(inside(host, '[part="dismiss"]'));
-    expect([closes.length, host.hidden]).toEqual([2, false]);
+    expect([closes.length, host.hidden]).toEqual([1, false]);
   });
 
   it('shows no dismiss button unless it can be dismissed, and says a status or an alert as set', async () => {
