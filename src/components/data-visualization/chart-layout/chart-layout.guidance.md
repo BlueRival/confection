@@ -7,7 +7,7 @@
 ## When not to use
 
 - A chart inside the body text of a report: use a `figure` with a caption.
-- A single number: use `stat-block` or `metric-card`.
+- A single number: use `stat-block`.
 - A table or a list: use `card`.
 
 ## Content rules

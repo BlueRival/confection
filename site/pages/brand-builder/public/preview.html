@@ -39,16 +39,22 @@
         >Orders placed after 4 p.m. on Thursday leave on Monday. <a slot="actions" href="#plan">See the plan</a></cf-alert-banner
       >
       <div class="preview__cards">
-        <cf-metric-card
-          label="Open orders"
-          value="128"
-          delta="12"
-          direction="decrease"
-          sentiment="positive"
-          context="since yesterday"
-        ></cf-metric-card>
-        <cf-metric-card label="Returns" value="9" delta="3" direction="increase" sentiment="negative" context="since yesterday"></cf-metric-card>
-        <cf-metric-card label="On time" value="96%" delta="2%" direction="increase" sentiment="positive" context="since last week"></cf-metric-card>
+        <cf-card
+          ><cf-stat-block
+            label="Open orders"
+            value="128"
+            delta="12"
+            direction="decrease"
+            sentiment="positive"
+            context="since yesterday"
+          ></cf-stat-block
+        ></cf-card>
+        <cf-card
+          ><cf-stat-block label="Returns" value="9" delta="3" direction="increase" sentiment="negative" context="since yesterday"></cf-stat-block
+        ></cf-card>
+        <cf-card
+          ><cf-stat-block label="On time" value="96%" delta="2%" direction="increase" sentiment="positive" context="since last week"></cf-stat-block
+        ></cf-card>
       </div>
       <div class="preview__pair">
         <cf-bar-chart id="bars" label="Orders by day" summary="Friday had the most orders, 58."></cf-bar-chart>

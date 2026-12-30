@@ -8,7 +8,7 @@
 ## When not to use
 
 - The links are plain rows of text: use `link-list`. The link is inside a sentence: use `link`.
-- The card shows only one number: use `metric-card`.
+- The card shows only one number: put a `stat-block` in it, as the example "Metric card" shows.
 - The content is a message to the reader: use `callout`.
 - The content is long-form text: use a page section with `section-heading`, because cards break reading flow.
 
@@ -37,6 +37,6 @@
 ## Related items
 
 - `link-list`: links as rows of text.
-- `metric-card`: a card that holds one stat block and an optional chart.
+- `stat-block`: one figure with its change, a chart and a link, as the body of a card.
 - `key-value-list`, `status`: the content of a card about a record, a contact or a service. The examples "Summary card", "Contact card" and "Status card" show them.
 - `grid`: lays out several cards in columns.

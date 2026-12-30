@@ -6,7 +6,7 @@
 ## When not to use
 
 - One figure: use `stat-block`.
-- Figures that each need a chart or a link: use `metric-card` in a `grid`.
+- Figures that each need a chart or a link: use a `stat-block` in a `card` for each, in a `grid`, as the example "Metric card" shows.
 - Figures from different periods: use separate stat blocks, each with its own context.
 - More than 4 figures: use a `table`.
 
@@ -27,5 +27,5 @@
 ## Related items
 
 - `stat-block`: the item that the strip holds.
-- `metric-card`: a stat block in a card with a chart or a link.
+- `card`: the panel around a stat block that has a chart or a link.
 - `table`: figures that need more than 4 items or more detail.

@@ -7,23 +7,23 @@ export const screen = `
     <cf-tabs label="Period">
       <cf-tabs-panel label="Today">
         <div class="cf-grid cf-grid--cols-3">
-          <cf-metric-card label="Open tickets" value="42" delta="11" direction="decrease" sentiment="positive" context="since yesterday"></cf-metric-card>
-          <cf-metric-card label="First reply" value="38 min" delta="6 min" direction="decrease" sentiment="positive" context="since yesterday"></cf-metric-card>
-          <cf-metric-card label="Waiting over an hour" value="5" delta="2" direction="increase" sentiment="negative" context="since yesterday"></cf-metric-card>
+          <cf-card><cf-stat-block label="Open tickets" value="42" delta="11" direction="decrease" sentiment="positive" context="since yesterday"></cf-stat-block></cf-card>
+          <cf-card><cf-stat-block label="First reply" value="38 min" delta="6 min" direction="decrease" sentiment="positive" context="since yesterday"></cf-stat-block></cf-card>
+          <cf-card><cf-stat-block label="Waiting over an hour" value="5" delta="2" direction="increase" sentiment="negative" context="since yesterday"></cf-stat-block></cf-card>
         </div>
       </cf-tabs-panel>
       <cf-tabs-panel label="This week">
         <div class="cf-grid cf-grid--cols-3">
-          <cf-metric-card label="Open tickets" value="186" delta="24" direction="decrease" sentiment="positive" context="since last week"></cf-metric-card>
-          <cf-metric-card label="First reply" value="44 min" delta="3 min" direction="increase" sentiment="negative" context="since last week"></cf-metric-card>
-          <cf-metric-card label="Waiting over an hour" value="17" delta="9" direction="decrease" sentiment="positive" context="since last week"></cf-metric-card>
+          <cf-card><cf-stat-block label="Open tickets" value="186" delta="24" direction="decrease" sentiment="positive" context="since last week"></cf-stat-block></cf-card>
+          <cf-card><cf-stat-block label="First reply" value="44 min" delta="3 min" direction="increase" sentiment="negative" context="since last week"></cf-stat-block></cf-card>
+          <cf-card><cf-stat-block label="Waiting over an hour" value="17" delta="9" direction="decrease" sentiment="positive" context="since last week"></cf-stat-block></cf-card>
         </div>
       </cf-tabs-panel>
       <cf-tabs-panel label="This month">
         <div class="cf-grid cf-grid--cols-3">
-          <cf-metric-card label="Open tickets" value="731" delta="58" direction="decrease" sentiment="positive" context="since last month"></cf-metric-card>
-          <cf-metric-card label="First reply" value="41 min" delta="12 min" direction="decrease" sentiment="positive" context="since last month"></cf-metric-card>
-          <cf-metric-card label="Waiting over an hour" value="64" delta="20" direction="decrease" sentiment="positive" context="since last month"></cf-metric-card>
+          <cf-card><cf-stat-block label="Open tickets" value="731" delta="58" direction="decrease" sentiment="positive" context="since last month"></cf-stat-block></cf-card>
+          <cf-card><cf-stat-block label="First reply" value="41 min" delta="12 min" direction="decrease" sentiment="positive" context="since last month"></cf-stat-block></cf-card>
+          <cf-card><cf-stat-block label="Waiting over an hour" value="64" delta="20" direction="decrease" sentiment="positive" context="since last month"></cf-stat-block></cf-card>
         </div>
       </cf-tabs-panel>
     </cf-tabs>

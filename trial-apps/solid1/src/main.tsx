@@ -8,7 +8,7 @@ import {
   CfCard,
   CfCheckbox,
   CfDataTable,
-  CfMetricCard,
+  CfStatBlock,
   CfModalDialog,
   CfPrimaryNavigation,
   CfSelect,
@@ -71,7 +71,13 @@ function App() {
           <p class="cf-lead-paragraph">A trial app in SolidJS 1. Its components are from a library that one command built from brand.json.</p>
         </div>
         <div class="cf-grid cf-grid--cols-3">
-          <For each={METRICS}>{(metric) => <CfMetricCard {...metric} />}</For>
+          <For each={METRICS}>
+            {(metric) => (
+              <CfCard>
+                <CfStatBlock {...metric} />
+              </CfCard>
+            )}
+          </For>
         </div>
         <div class="cf-grid cf-grid--cols-2">
           <CfBarChart {...CHART} />

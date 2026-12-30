@@ -10,7 +10,7 @@
 - The wait is under 1 second: show nothing.
 - The wait is inside one button: use the loading state of `button`.
 - The indicator sits in a small space with no label: use `spinner`.
-- The page needs a gauge of a limit, such as budget used: use `meter` or `metric-card`.
+- The page needs a gauge of a limit, such as budget used: use `meter` or `stat-block`.
 
 ## Content rules
 
