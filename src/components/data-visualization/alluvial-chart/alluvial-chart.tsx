@@ -67,6 +67,11 @@ export class CfAlluvialChart extends CfChartFrame {
   @Prop() data: Flow[] = [];
   /** The names of the stages, written above them, as a list. */
   @Prop() stages: string[] = [];
+  /**
+   * The order of the items in each stage, from the top: one list of names for each stage, such as [['Free', 'Team'], ['Team', 'Free']]. A stage with an empty
+   * list, and a name that is not in its list, take the order that the chart finds.
+   */
+  @Prop() order: string[][] = [];
   /** The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
   @Prop() valueLabel?: string;
 
@@ -94,7 +99,7 @@ export class CfAlluvialChart extends CfChartFrame {
   }
 
   private get layout(): AlluvialLayout {
-    return layOut(this.flows, this.height - this.stageRow - 2 * EDGE);
+    return layOut(this.flows, this.height - this.stageRow - 2 * EDGE, this.order ?? []);
   }
 
   // The name of an item, with the name of its stage when the stages have names: "Basic (January)".

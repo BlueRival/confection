@@ -1,5 +1,5 @@
 // Where the items and the flows of an alluvial chart go. Every stage is a column. An item is as high as the larger of what comes in and what goes out.
-import type { AlluvialBand, AlluvialLayout, AlluvialNode, Flow, Slot } from './alluvial-chart.types';
+import type { AlluvialBand, AlluvialLayout, AlluvialNode, Flow, Order, Slot } from './alluvial-chart.types';
 
 /** The room between two items of a stage, in px. A name of one line fits in it, so the names of two small items never touch. */
 export const NODE_GAP = 20;
@@ -80,18 +80,27 @@ function itemsOf(flows: readonly Flow[]): Item[] {
 const pull = (links: readonly Link[], end: (link: Link) => number, own: number): number =>
   links.length ? sum(links.map((link) => link.value * end(link))) / amount(links) : own;
 
-// The columns of items. An item that is in several stages keeps the order of the data, so that it stands in the same place in each. All other items go
-// next to what they are joined to, so that few bands cross.
-function columnsOf(items: readonly Item[], keepOrder: boolean): Item[][] {
+// The place of an item in the stated order of its stage. Those that the order does not name share the place after the last.
+function placeIn(order: Order, { name, stage }: Item): number {
+  const names = order[stage] ?? [];
+  const index = names.indexOf(name);
+  return index === -1 ? names.length : index;
+}
+
+// The columns of items. A stated order comes first. Without one, an item that is in several stages keeps the order of the data, so that it stands in the
+// same place in each, and all other items go next to what they are joined to, so that few bands cross.
+function columnsOf(items: readonly Item[], keepOrder: boolean, order: Order): Item[][] {
   const count = Math.max(0, ...items.map(({ stage }) => stage + 1));
   const names = [...new Set(items.map(({ name }) => name))];
   const columns = Array.from({ length: count }, (_, stage) =>
-    items.filter((item) => item.stage === stage).toSorted((a, b) => names.indexOf(a.name) - names.indexOf(b.name)),
+    items
+      .filter((item) => item.stage === stage)
+      .toSorted((a, b) => placeIn(order, a) - placeIn(order, b) || names.indexOf(a.name) - names.indexOf(b.name)),
   );
   const place = new Map(columns.flatMap((column) => column.map((item, index): [Item, number] => [item, (index + 0.5) / column.length])));
   const at = (item: Item): number => place.get(item) ?? 0;
   const settle = (column: Item[], wanted: (item: Item) => number): void => {
-    column.sort((a, b) => wanted(a) - wanted(b));
+    column.sort((a, b) => placeIn(order, a) - placeIn(order, b) || wanted(a) - wanted(b));
     column.forEach((item, index) => place.set(item, (index + 0.5) / column.length));
   };
   for (let round = 0; round < (keepOrder ? 0 : ROUNDS); round += 1) {
@@ -148,10 +157,10 @@ function bandsOf(nodes: Nodes, thickness: (link: Link) => number): AlluvialBand[
 }
 
 /** The places of all items and flows in a drawing of this height. */
-export function layOut(flows: readonly Flow[], height: number): AlluvialLayout {
+export function layOut(flows: readonly Flow[], height: number, order: Order = []): AlluvialLayout {
   const items = itemsOf(flows);
   const colorOf = colorsOf(items);
-  const columns = columnsOf(items, stagesAreGiven(flows));
+  const columns = columnsOf(items, stagesAreGiven(flows), order);
   const scale = scaleFor(columns, height);
   const thickness = ({ value }: Link): number => Math.max(THINNEST, value * scale);
   const heightOf = (item: Item): number => Math.max(sum(item.in.map(thickness)), sum(item.out.map(thickness)));
@@ -169,7 +178,7 @@ export function layOut(flows: readonly Flow[], height: number): AlluvialLayout {
 
 /** The most items that one stage has. */
 export function mostInAStage(flows: readonly Flow[]): number {
-  const columns = columnsOf(itemsOf(flows), true);
+  const columns = columnsOf(itemsOf(flows), true, []);
   return Math.max(0, ...columns.map(({ length }) => length));
 }
 

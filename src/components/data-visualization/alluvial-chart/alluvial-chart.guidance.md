@@ -42,6 +42,21 @@ the number of the stage in each flow. The flow then goes from that stage to the 
 An item that is in several stages has the same color in all of them. In a chart without such items, each stage has one color. A flow has the color of the item it comes
 from.
 
+### The order in each stage
+
+Without the setting `order`, the chart puts the items of a stage next to what they are joined to, so that few bands cross. Items that are in several stages keep the
+order in which the data names them.
+
+State the `order` when the reader expects one, such as plans from the smallest to the largest. It is one list of names for each stage, from the top. A stage with an
+empty list is left to the chart. A name that is missing from its list comes after the others:
+
+```js
+chart.stages = ['Source', 'Fund', 'Use'];
+chart.order = [[], ['Projects fund', 'General fund'], ['Schools', 'Parks', 'Roads', 'Public safety', 'Offices']];
+```
+
+A stated order can make more bands cross. The colors stay the same.
+
 ## Accessibility
 
 - 1.1.1 Non-text content: the plot is `aria-hidden`. The `summary` states the finding, and the data table holds every flow.

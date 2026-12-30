@@ -252,6 +252,11 @@ export namespace Components {
          */
         "label": string;
         /**
+          * The order of the items in each stage, from the top: one list of names for each stage, such as [['Free', 'Team'], ['Team', 'Free']]. A stage with an empty list, and a name that is not in its list, take the order that the chart finds.
+          * @default []
+         */
+        "order": string[][];
+        /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
          */
@@ -13042,6 +13047,11 @@ declare namespace LocalJSX {
           * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
          */
         "onCf-point-focus"?: (event: CfAlluvialChartCustomEvent<ChartFocus>) => void;
+        /**
+          * The order of the items in each stage, from the top: one list of names for each stage, such as [['Free', 'Team'], ['Team', 'Free']]. A stage with an empty list, and a name that is not in its list, take the order that the chart finds.
+          * @default []
+         */
+        "order"?: string[][];
         /**
           * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
           * @default []
