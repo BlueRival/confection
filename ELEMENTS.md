@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (306)
+## Components and layouts (305)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -337,7 +337,6 @@ each spec file.
 | status/freshness-banner                      | [elements/components/status/freshness-banner.md](elements/components/status/freshness-banner.md)                                           |
 | status/freshness-timestamp                   | [elements/components/status/freshness-timestamp.md](elements/components/status/freshness-timestamp.md)                                     |
 | status/incident-communication                | [elements/components/status/incident-communication.md](elements/components/status/incident-communication.md)                               |
-| status/severity-swatch                       | [elements/components/status/severity-swatch.md](elements/components/status/severity-swatch.md)                                             |
 | status/status                                | [elements/components/status/status.md](elements/components/status/status.md)                                                               |
 | status/tag                                   | [elements/components/status/tag.md](elements/components/status/tag.md)                                                                     |
 | text-styles/body-text                        | [elements/components/text-styles/body-text.md](elements/components/text-styles/body-text.md)                                               |

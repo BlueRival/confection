@@ -4,7 +4,7 @@ export const example: Example = {
   title: 'Findings summary',
   group: 'Documents',
   description:
-    'Open findings by severity, with the total, the change and what is late. It is a `stat-block`, a `table` with a `severity-swatch` in each row, and a `callout` for the most urgent finding.',
+    'Open findings by severity, with the total, the change and what is late. It is a `stat-block`, a `table` with a `status` in each row, and a `callout` for the most urgent finding.',
   samples: [
     {
       name: 'Severity table only',
@@ -46,9 +46,7 @@ export const example: Example = {
         <tbody class="cf-table__body">
           <tr class="cf-table__row">
             <th scope="row" class="cf-table__cell cf-table__cell--row-header">
-              <span class="cf-severity-swatch cf-severity-swatch--critical">
-                Critical
-              </span>
+              <cf-status form="dot" tone="error" label="Critical"></cf-status>
             </th>
             <td class="cf-table__cell cf-numeric-cell">3</td>
             <td class="cf-table__cell">down 2</td>
@@ -59,9 +57,7 @@ export const example: Example = {
           </tr>
           <tr class="cf-table__row">
             <th scope="row" class="cf-table__cell cf-table__cell--row-header">
-              <span class="cf-severity-swatch cf-severity-swatch--high">
-                High
-              </span>
+              <cf-status form="dot" tone="warning" label="High"></cf-status>
             </th>
             <td class="cf-table__cell cf-numeric-cell">14</td>
             <td class="cf-table__cell">down 5</td>
@@ -72,9 +68,7 @@ export const example: Example = {
           </tr>
           <tr class="cf-table__row">
             <th scope="row" class="cf-table__cell cf-table__cell--row-header">
-              <span class="cf-severity-swatch cf-severity-swatch--medium">
-                Medium
-              </span>
+              <cf-status form="dot" tone="info" label="Medium"></cf-status>
             </th>
             <td class="cf-table__cell cf-numeric-cell">41</td>
             <td class="cf-table__cell">up 3</td>
@@ -85,9 +79,7 @@ export const example: Example = {
           </tr>
           <tr class="cf-table__row">
             <th scope="row" class="cf-table__cell cf-table__cell--row-header">
-              <span class="cf-severity-swatch cf-severity-swatch--low">
-                Low
-              </span>
+              <cf-status form="dot" tone="neutral" label="Low"></cf-status>
             </th>
             <td class="cf-table__cell cf-numeric-cell">96</td>
             <td class="cf-table__cell">up 6</td>
@@ -185,9 +177,7 @@ export const example: Example = {
         <tbody class="cf-table__body">
           <tr class="cf-table__row">
             <th scope="row" class="cf-table__cell cf-table__cell--row-header">
-              <span class="cf-severity-swatch cf-severity-swatch--critical">
-                Critical
-              </span>
+              <cf-status form="dot" tone="error" label="Critical"></cf-status>
             </th>
             <td class="cf-table__cell cf-numeric-cell">3</td>
             <td class="cf-table__cell">down 2</td>
@@ -198,9 +188,7 @@ export const example: Example = {
           </tr>
           <tr class="cf-table__row">
             <th scope="row" class="cf-table__cell cf-table__cell--row-header">
-              <span class="cf-severity-swatch cf-severity-swatch--high">
-                High
-              </span>
+              <cf-status form="dot" tone="warning" label="High"></cf-status>
             </th>
             <td class="cf-table__cell cf-numeric-cell">14</td>
             <td class="cf-table__cell">down 5</td>
@@ -211,9 +199,7 @@ export const example: Example = {
           </tr>
           <tr class="cf-table__row">
             <th scope="row" class="cf-table__cell cf-table__cell--row-header">
-              <span class="cf-severity-swatch cf-severity-swatch--medium">
-                Medium
-              </span>
+              <cf-status form="dot" tone="info" label="Medium"></cf-status>
             </th>
             <td class="cf-table__cell cf-numeric-cell">41</td>
             <td class="cf-table__cell">up 3</td>
@@ -224,9 +210,7 @@ export const example: Example = {
           </tr>
           <tr class="cf-table__row">
             <th scope="row" class="cf-table__cell cf-table__cell--row-header">
-              <span class="cf-severity-swatch cf-severity-swatch--low">
-                Low
-              </span>
+              <cf-status form="dot" tone="neutral" label="Low"></cf-status>
             </th>
             <td class="cf-table__cell cf-numeric-cell">96</td>
             <td class="cf-table__cell">up 6</td>
@@ -277,9 +261,7 @@ export const example: Example = {
               department application team</span>
             </td>
             <td class="cf-table__cell">
-              <span class="cf-severity-swatch cf-severity-swatch--critical">
-                Critical
-              </span>
+              <cf-status form="dot" tone="error" label="Critical"></cf-status>
             </td>
             <td class="cf-table__cell cf-numeric-cell">21 days</td>
           </tr>
@@ -293,9 +275,7 @@ export const example: Example = {
               utility application team</span>
             </td>
             <td class="cf-table__cell">
-              <span class="cf-severity-swatch cf-severity-swatch--critical">
-                Critical
-              </span>
+              <cf-status form="dot" tone="error" label="Critical"></cf-status>
             </td>
             <td class="cf-table__cell cf-numeric-cell">5 days</td>
           </tr>
@@ -309,9 +289,7 @@ export const example: Example = {
               Library district application team</span>
             </td>
             <td class="cf-table__cell">
-              <span class="cf-severity-swatch cf-severity-swatch--critical">
-                Critical
-              </span>
+              <cf-status form="dot" tone="error" label="Critical"></cf-status>
             </td>
             <td class="cf-table__cell cf-numeric-cell">2 days</td>
           </tr>
@@ -325,9 +303,7 @@ export const example: Example = {
               Transit agency application team</span>
             </td>
             <td class="cf-table__cell">
-              <span class="cf-severity-swatch cf-severity-swatch--high">
-                High
-              </span>
+              <cf-status form="dot" tone="warning" label="High"></cf-status>
             </td>
             <td class="cf-table__cell cf-numeric-cell">64 days</td>
           </tr>
@@ -341,9 +317,7 @@ export const example: Example = {
               utility application team</span>
             </td>
             <td class="cf-table__cell">
-              <span class="cf-severity-swatch cf-severity-swatch--high">
-                High
-              </span>
+              <cf-status form="dot" tone="warning" label="High"></cf-status>
             </td>
             <td class="cf-table__cell cf-numeric-cell">41 days</td>
           </tr>

@@ -8,7 +8,6 @@
 
 - A count, or a word with no state behind it such as "New": use `badge`.
 - A category: use `tag`.
-- How bad a finding is: use `severity-swatch`.
 - A message that explains a problem: use `inline-message`, `callout` or `alert-banner`.
 - Work that runs and has no known state: use `spinner`.
 
@@ -31,5 +30,4 @@
 
 - `badge`: a count, or a short word with no state.
 - `tag`: a category.
-- `severity-swatch`: how bad something is.
 - `incident-communication`: what happened in an incident, step by step.
