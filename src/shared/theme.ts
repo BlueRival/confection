@@ -1,5 +1,6 @@
-// The choices of the theme toggle and what the browser storage holds for it.
-import type { LibraryValues } from '../../generated/values';
+// The theme of the page: light, dark, or that of the device. A control of the page sets it and reads it with the two functions at the end.
+import { values } from '../generated/values';
+import type { LibraryValues } from '../generated/values';
 
 /** The theme of a page that names none. */
 export type DefaultTheme = LibraryValues['theme']['default'];
@@ -42,3 +43,28 @@ export const applyTheme = (value: ThemeChoice, byDefault: DefaultTheme): void =>
     document.documentElement.dataset.theme = value;
   }
 };
+
+/** The key under which the choice is kept in the browser, when the page names none. */
+const STORAGE_KEY = 'cf-theme';
+
+const inEffect = (theme: ThemeChoice): 'light' | 'dark' => {
+  if (theme !== 'system') {
+    return theme;
+  }
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+};
+
+/**
+ * Sets the theme of the page and keeps the choice in the browser, under `storageKey`. It then sends `cf-theme-change` on the document: `detail.value` is
+ * the choice, and `detail.resolved` is `light` or `dark`, the theme in effect.
+ */
+export function setTheme(theme: ThemeChoice, storageKey = STORAGE_KEY): void {
+  applyTheme(theme, values.theme.default);
+  isStored(storageKey, theme);
+  document.dispatchEvent(new CustomEvent('cf-theme-change', { detail: { value: theme, resolved: inEffect(theme) } }));
+}
+
+/** The choice of the theme: the one kept in the browser under `storageKey`, or else the one the page shows. It changes nothing. */
+export function readTheme(storageKey = STORAGE_KEY): ThemeChoice {
+  return themeNamed(storedOrNull(storageKey)) ?? pageTheme(values.theme.default);
+}

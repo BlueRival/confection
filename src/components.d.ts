@@ -93,7 +93,6 @@ import { SparkValue } from "./components/data-visualization/sparkline/sparkline.
 import { StepperStep } from "./components/navigation/stepper/stepper.types";
 import { TableCell, TableColumn } from "./components/data-display/table/table.types";
 import { TaskSection } from "./components/data-display/task-list/task-list.types";
-import { ThemeChoice } from "./shared/theme-toggle/theme-toggle.helpers";
 import { TimelineEvent, TimelineStatus } from "./components/data-display/timeline/timeline.types";
 import { TransferItem } from "./components/inputs/transfer-list/transfer-list.types";
 import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
@@ -185,7 +184,6 @@ export { SparkValue } from "./components/data-visualization/sparkline/sparkline.
 export { StepperStep } from "./components/navigation/stepper/stepper.types";
 export { TableCell, TableColumn } from "./components/data-display/table/table.types";
 export { TaskSection } from "./components/data-display/task-list/task-list.types";
-export { ThemeChoice } from "./shared/theme-toggle/theme-toggle.helpers";
 export { TimelineEvent, TimelineStatus } from "./components/data-display/timeline/timeline.types";
 export { TransferItem } from "./components/inputs/transfer-list/transfer-list.types";
 export { TreeNode } from "./components/data-display/tree-view/tree-view.types";
@@ -10372,33 +10370,6 @@ export namespace Components {
         "value": string;
     }
     /**
-     * A group of 3 choices that sets the page theme: light, dark, or the setting of the device. It sets `data-theme` on
-     * the `html` element (for "System" it removes it, or sets `system` when the config of the library has dark as its default) and saves the choice in `localStorage`.
-     * @fires cf-theme-change - The theme changed. `detail.value` is `light`, `dark`, or `system`. `detail.resolved` is
-     * `light` or `dark`, the theme in effect.
-     */
-    interface CfThemeToggle {
-        /**
-          * Hides the legend and draws the options closer together.
-          * @default false
-         */
-        "compact": boolean;
-        /**
-          * The text of the legend. Without it, the text `theme` of the language of the page: "Theme" in English.
-         */
-        "label"?: string;
-        /**
-          * The key under which the choice is kept in the browser.
-          * @default 'cf-theme'
-         */
-        "storageKey": string;
-        /**
-          * The chosen theme: light, dark, or system.
-          * @default ''
-         */
-        "value": '' | ThemeChoice;
-    }
-    /**
      * A text field for a time of day, with a list of times every 15, 30, or 60 minutes. The user types a time such as
      * "9:30 a.m." or picks one from the list. The element has no time zone unless it is given one: `zone` is the short label shown in the
      * field, such as "UTC", and `zone-name` is the long name, such as "Central European Time". The hint says that all times are in the zone
@@ -11427,10 +11398,6 @@ export interface CfTagCustomEvent<T> extends CustomEvent<T> {
 export interface CfTaskListCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfTaskListElement;
-}
-export interface CfThemeToggleCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfThemeToggleElement;
 }
 export interface CfTimePickerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -15158,32 +15125,6 @@ declare global {
         prototype: HTMLCfTextareaElement;
         new (): HTMLCfTextareaElement;
     };
-    interface HTMLCfThemeToggleElementEventMap {
-        "cf-theme-change": {
-    value: ThemeChoice;
-    resolved: 'light' | 'dark';
-  };
-    }
-    /**
-     * A group of 3 choices that sets the page theme: light, dark, or the setting of the device. It sets `data-theme` on
-     * the `html` element (for "System" it removes it, or sets `system` when the config of the library has dark as its default) and saves the choice in `localStorage`.
-     * @fires cf-theme-change - The theme changed. `detail.value` is `light`, `dark`, or `system`. `detail.resolved` is
-     * `light` or `dark`, the theme in effect.
-     */
-    interface HTMLCfThemeToggleElement extends Components.CfThemeToggle, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfThemeToggleElementEventMap>(type: K, listener: (this: HTMLCfThemeToggleElement, ev: CfThemeToggleCustomEvent<HTMLCfThemeToggleElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfThemeToggleElementEventMap>(type: K, listener: (this: HTMLCfThemeToggleElement, ev: CfThemeToggleCustomEvent<HTMLCfThemeToggleElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfThemeToggleElement: {
-        prototype: HTMLCfThemeToggleElement;
-        new (): HTMLCfThemeToggleElement;
-    };
     interface HTMLCfTimePickerElementEventMap {
         "cf-filter-error": {
     text: string;
@@ -15648,7 +15589,6 @@ declare global {
         "cf-task-list": HTMLCfTaskListElement;
         "cf-text-input": HTMLCfTextInputElement;
         "cf-textarea": HTMLCfTextareaElement;
-        "cf-theme-toggle": HTMLCfThemeToggleElement;
         "cf-time-picker": HTMLCfTimePickerElement;
         "cf-time-range-picker": HTMLCfTimeRangePickerElement;
         "cf-timeline": HTMLCfTimelineElement;
@@ -26099,40 +26039,6 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
-     * A group of 3 choices that sets the page theme: light, dark, or the setting of the device. It sets `data-theme` on
-     * the `html` element (for "System" it removes it, or sets `system` when the config of the library has dark as its default) and saves the choice in `localStorage`.
-     * @fires cf-theme-change - The theme changed. `detail.value` is `light`, `dark`, or `system`. `detail.resolved` is
-     * `light` or `dark`, the theme in effect.
-     */
-    interface CfThemeToggle {
-        /**
-          * Hides the legend and draws the options closer together.
-          * @default false
-         */
-        "compact"?: boolean;
-        /**
-          * The text of the legend. Without it, the text `theme` of the language of the page: "Theme" in English.
-         */
-        "label"?: string;
-        /**
-          * The theme changed. `detail.value` is `light`, `dark`, or `system`. `detail.resolved` is `light` or `dark`, the theme in effect.
-         */
-        "onCf-theme-change"?: (event: CfThemeToggleCustomEvent<{
-    value: ThemeChoice;
-    resolved: 'light' | 'dark';
-  }>) => void;
-        /**
-          * The key under which the choice is kept in the browser.
-          * @default 'cf-theme'
-         */
-        "storageKey"?: string;
-        /**
-          * The chosen theme: light, dark, or system.
-          * @default ''
-         */
-        "value"?: '' | ThemeChoice;
-    }
-    /**
      * A text field for a time of day, with a list of times every 15, 30, or 60 minutes. The user types a time such as
      * "9:30 a.m." or picks one from the list. The element has no time zone unless it is given one: `zone` is the short label shown in the
      * field, such as "UTC", and `zone-name` is the long name, such as "Central European Time". The hint says that all times are in the zone
@@ -28765,12 +28671,6 @@ declare namespace LocalJSX {
         "spellcheck": string;
         "readonly": boolean;
     }
-    interface CfThemeToggleAttributes {
-        "value": '' | ThemeChoice;
-        "label": string;
-        "compact": boolean;
-        "storageKey": string;
-    }
     interface CfTimePickerAttributes {
         "label": string;
         "hint": string;
@@ -29113,7 +29013,6 @@ declare namespace LocalJSX {
         "cf-task-list": Omit<CfTaskList, keyof CfTaskListAttributes> & { [K in keyof CfTaskList & keyof CfTaskListAttributes]?: CfTaskList[K] } & { [K in keyof CfTaskList & keyof CfTaskListAttributes as `attr:${K}`]?: CfTaskListAttributes[K] } & { [K in keyof CfTaskList & keyof CfTaskListAttributes as `prop:${K}`]?: CfTaskList[K] };
         "cf-text-input": Omit<CfTextInput, keyof CfTextInputAttributes> & { [K in keyof CfTextInput & keyof CfTextInputAttributes]?: CfTextInput[K] } & { [K in keyof CfTextInput & keyof CfTextInputAttributes as `attr:${K}`]?: CfTextInputAttributes[K] } & { [K in keyof CfTextInput & keyof CfTextInputAttributes as `prop:${K}`]?: CfTextInput[K] };
         "cf-textarea": Omit<CfTextarea, keyof CfTextareaAttributes> & { [K in keyof CfTextarea & keyof CfTextareaAttributes]?: CfTextarea[K] } & { [K in keyof CfTextarea & keyof CfTextareaAttributes as `attr:${K}`]?: CfTextareaAttributes[K] } & { [K in keyof CfTextarea & keyof CfTextareaAttributes as `prop:${K}`]?: CfTextarea[K] };
-        "cf-theme-toggle": Omit<CfThemeToggle, keyof CfThemeToggleAttributes> & { [K in keyof CfThemeToggle & keyof CfThemeToggleAttributes]?: CfThemeToggle[K] } & { [K in keyof CfThemeToggle & keyof CfThemeToggleAttributes as `attr:${K}`]?: CfThemeToggleAttributes[K] } & { [K in keyof CfThemeToggle & keyof CfThemeToggleAttributes as `prop:${K}`]?: CfThemeToggle[K] };
         "cf-time-picker": Omit<CfTimePicker, keyof CfTimePickerAttributes> & { [K in keyof CfTimePicker & keyof CfTimePickerAttributes]?: CfTimePicker[K] } & { [K in keyof CfTimePicker & keyof CfTimePickerAttributes as `attr:${K}`]?: CfTimePickerAttributes[K] } & { [K in keyof CfTimePicker & keyof CfTimePickerAttributes as `prop:${K}`]?: CfTimePicker[K] };
         "cf-time-range-picker": Omit<CfTimeRangePicker, keyof CfTimeRangePickerAttributes> & { [K in keyof CfTimeRangePicker & keyof CfTimeRangePickerAttributes]?: CfTimeRangePicker[K] } & { [K in keyof CfTimeRangePicker & keyof CfTimeRangePickerAttributes as `attr:${K}`]?: CfTimeRangePickerAttributes[K] } & { [K in keyof CfTimeRangePicker & keyof CfTimeRangePickerAttributes as `prop:${K}`]?: CfTimeRangePicker[K] };
         "cf-timeline": Omit<CfTimeline, keyof CfTimelineAttributes> & { [K in keyof CfTimeline & keyof CfTimelineAttributes]?: CfTimeline[K] } & { [K in keyof CfTimeline & keyof CfTimelineAttributes as `attr:${K}`]?: CfTimelineAttributes[K] } & { [K in keyof CfTimeline & keyof CfTimelineAttributes as `prop:${K}`]?: CfTimeline[K] };
@@ -30703,13 +30602,6 @@ declare module "@stencil/core" {
              * @fires change - When the user commits a change.
              */
             "cf-textarea": LocalJSX.IntrinsicElements["cf-textarea"] & JSXBase.HTMLAttributes<HTMLCfTextareaElement>;
-            /**
-             * A group of 3 choices that sets the page theme: light, dark, or the setting of the device. It sets `data-theme` on
-             * the `html` element (for "System" it removes it, or sets `system` when the config of the library has dark as its default) and saves the choice in `localStorage`.
-             * @fires cf-theme-change - The theme changed. `detail.value` is `light`, `dark`, or `system`. `detail.resolved` is
-             * `light` or `dark`, the theme in effect.
-             */
-            "cf-theme-toggle": LocalJSX.IntrinsicElements["cf-theme-toggle"] & JSXBase.HTMLAttributes<HTMLCfThemeToggleElement>;
             /**
              * A text field for a time of day, with a list of times every 15, 30, or 60 minutes. The user types a time such as
              * "9:30 a.m." or picks one from the list. The element has no time zone unless it is given one: `zone` is the short label shown in the

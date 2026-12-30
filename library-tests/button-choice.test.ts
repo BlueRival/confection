@@ -1,4 +1,4 @@
-// A button group that keeps a choice, in each engine: by pointer and keyboard, what a screen reader gets, and what a form sends.
+// A button group that keeps a choice, in each engine: by pointer and keyboard, what a screen reader gets, what a form sends, and the theme it sets.
 import type { Browser, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { ENGINE_NAMES, launch } from './engines.ts';
@@ -10,7 +10,21 @@ const BODY = `<form>
   <${GROUP} id="one" label="Period" name="period" selection="single" value="week">${buttons('Day', 'Week', 'Month')}</${GROUP}>
   <${GROUP} id="many" label="Show" name="show" selection="multiple">${buttons('Open', 'Closed')}</${GROUP}>
 </form>
+<${GROUP} id="theme" label="Theme" selection="single">${buttons('Light', 'Dark', 'System')}</${GROUP}>
 <div style="width: 180px"><${GROUP} id="narrow" label="Period" selection="single">${buttons('This quarter', 'This half year')}</${GROUP}></div>`;
+
+// The script of a page that lets a button group choose the theme, as the example "Theme choice" gives it.
+const THEME_SCRIPT = `import { readTheme, setTheme } from './html/index.js';
+const group = document.querySelector('#theme');
+group.value = readTheme();
+group.addEventListener('change', () => setTheme(group.value));
+window.keptTheme = readTheme;`;
+
+// What the page shows as its theme, what the browser keeps, and what the library reads as the choice.
+const themeOf = (page: Page): Promise<string> =>
+  page.evaluate(() =>
+    [document.documentElement.dataset['theme'] ?? 'none', localStorage.getItem('cf-theme') ?? 'none', Reflect.get(window, 'keptTheme')()].join(' '),
+  );
 
 const sent = (page: Page): Promise<string> =>
   page.evaluate(() => {
@@ -72,6 +86,19 @@ describe.each(ENGINE_NAMES)('a button group with a choice in %s', (engine) => {
     await expect.poll(async () => (await look('Week')).boxShadow).not.toBe('none');
     expect((await look('Week')).backgroundColor).not.toBe(before[1]?.backgroundColor);
     expect([(await look('Day')).left, (await look('Week')).left, (await look('Month')).left]).toEqual(before.map(({ left }) => left));
+  });
+
+  it('chooses the theme of the page with the two functions of the library, and the choice is kept', async () => {
+    await page.addScriptTag({ type: 'module', content: THEME_SCRIPT });
+    const radio = (name: string) => page.locator('#theme').getByRole('radio', { name });
+    await expect.poll(() => radio('System').isChecked()).toBe(true);
+    await radio('Dark').click();
+    await expect.poll(() => themeOf(page)).toBe('dark dark dark');
+    // A new page names no theme: the choice comes from what the browser kept.
+    await page.evaluate(() => document.documentElement.removeAttribute('data-theme'));
+    expect(await themeOf(page)).toBe('none dark dark');
+    await radio('System').click();
+    await expect.poll(() => themeOf(page)).toBe('none system system');
   });
 
   it('stacks its buttons where they do not fit side by side', async () => {

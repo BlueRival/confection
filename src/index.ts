@@ -19,3 +19,6 @@ export type { Formats } from './shared/language/reader';
 export type { Text, Texts, TextValues } from './shared/language/language';
 export type { TextKey } from './shared/language/english';
 export { arabic, chinese, hindi, spanish } from './shared/language/languages';
+// The theme of the page: set it and keep the choice, and read the choice.
+export { readTheme, setTheme } from './shared/theme';
+export type { ThemeChoice } from './shared/theme';
