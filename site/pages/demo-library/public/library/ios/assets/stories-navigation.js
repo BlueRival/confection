@@ -1,319 +1,4 @@
-import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_7QPJUEZN as n,showSample as r}from"./library.js";var ee=t({Sample1:()=>i,Sample2:()=>a,Sample3:()=>o,__namedExportsOrder:()=>ne,default:()=>te}),te,i,a,o,ne;function re(){return(re=e((()=>{n(),te={render:r,id:`components-navigation-app-footer`,title:`Components/Navigation/App footer: cf-app-footer`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},accountName:{control:`text`,name:`accountName`,description:`The name of the account.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},copyright:{control:`text`,name:`copyright`,description:`The copyright line.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},hideBrandBand:{control:`boolean`,name:`hideBrandBand`,description:`Hides the brand band.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},metaLinks:{control:`object`,name:`metaLinks`,description:`The standard links in the identifier row, each with an address and a label. Without it, the links to accessibility, privacy, terms and contact, in the language of the page.`,table:{category:`Settings`,type:{summary:`FooterLink[]`,detail:`export interface FooterLink {
-  label: string;
-  href: string;
-}`}}},sections:{control:`object`,name:`sections`,description:`The columns of links, each with a heading.`,table:{category:`Settings`,type:{summary:`FooterSection[]`,detail:`export interface FooterSection {
-  heading: string;
-  links: FooterLink[];
-}`},defaultValue:{summary:`[]`}}},variant:{control:`select`,options:[`default`,`light`],name:`variant`,description:`The look of the footer: default or light.`,table:{category:`Settings`,type:{summary:`'default' | 'light'`},defaultValue:{summary:`"default"`}}},"cf-app-footer slot logo":{name:`logo`,description:`An img with the logo, supplied by the consumer and used as supplied. Use the mark on a light surface and the lockup on a dark one.`,control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:`The bottom of an application: the brand band, columns of links, the site identifier with the standard links, and a copyright line.
-
-\`<cf-app-footer>\``}},confection:{title:`App footer`,guidance:`## When to use
-
-- Place 1 app footer at the bottom of every company application and every multi-page company service.
-- Use the default variant with the app header. Use the \`light\` variant with the \`light\` app header.
-
-## When not to use
-
-- A short page of an editorial site that needs only the identity and the required links: use [\`page-footer-block\`](?path=/docs/components-page-page-footer-block--docs).
-- The footer of a printed page: use [\`running-header-and-footer\`](?path=/docs/components-document-running-header-and-footer--docs).
-- Links that apply to one section only: use [\`side-navigation\`](?path=/docs/components-navigation-side-navigation--docs).
-
-## Content rules
-
-1. Use at most 4 sections with at most 6 links each. Order the sections and the links from most to least used.
-2. A section heading names the group with a noun, such as "Support". Use sentence case and no final period.
-3. The standard company links, in this order: Accessibility, Privacy, Terms, Contact.
-4. The account name is the full legal name. The copyright line reads "Copyright 2026 Example Company".
-
-## Accessibility
-
-- 1.4.3 Contrast (minimum): [\`color.text.on-brand\`](?path=/story/tokens-colors--all) on [\`color.background.brand\`](?path=/story/tokens-colors--all) meets 4.5:1 in both modes. In the \`light\` variant [\`color.text.link\`](?path=/story/tokens-colors--all) meets 4.5:1 on [\`color.background.surface-subtle\`](?path=/story/tokens-colors--all).
-- 1.4.1 Use of color: links are underlined.
-- 2.4.7 Focus visible: all links show a focus ring that meets 3:1 on their surface.
-- 2.5.8 Target size (minimum): links are 24 px tall, and 44 px at narrow.
-- 1.3.1 Info and relationships: the footer is a \`footer\` element, each column is a list with a heading, and the identifier is a [\`section\`](?path=/docs/components-content-section--docs) with an accessible name.
-- ARIA pattern: none.
-
-## Related items
-
-- [\`divider\`](?path=/docs/components-content-divider--docs): its brand look is the band on the top edge.
-- [\`app-header\`](?path=/docs/components-navigation-app-header--docs): the matching top of the page.
-- [\`page-footer-block\`](?path=/docs/components-page-page-footer-block--docs): the tag for the foot of a page.`,components:{"cf-app-footer":{attributes:{accountName:`account-name`,copyright:`copyright`,hideBrandBand:`hide-brand-band`,variant:`variant`},defaults:{accountName:``,copyright:``,hideBrandBand:!1,sections:[],variant:`default`}}},events:[]}}},i={name:`Default footer with three columns`,args:{accountName:`Records team`,copyright:`Copyright 2026 Records team. All rights reserved.`,hideBrandBand:!1,sections:[{heading:`Services`,links:[{label:`Permits`,href:`#permits`},{label:`Licenses`,href:`#licenses`},{label:`Payments`,href:`#payments`}]},{heading:`Resources`,links:[{label:`Guides`,href:`#guides`},{label:`Forms`,href:`#forms`},{label:`Contact us`,href:`#contact-us`}]},{heading:`About`,links:[{label:`Our team`,href:`#our-team`},{label:`News`,href:`#news`},{label:`Careers`,href:`#careers`}]}],variant:`default`,innerHTML:``},parameters:{confection:{tag:`cf-app-footer`}}},a={name:`Light footer with two columns`,args:{accountName:`Storefront`,copyright:`Copyright 2026 Storefront.`,hideBrandBand:!1,sections:[{heading:`Shop`,links:[{label:`New items`,href:`#new-items`},{label:`Sale`,href:`#sale`}]},{heading:`Help`,links:[{label:`Shipping`,href:`#shipping`},{label:`Returns`,href:`#returns`},{label:`Support`,href:`#support`}]}],variant:`light`,innerHTML:``},parameters:{confection:{tag:`cf-app-footer`}}},o={name:`Footer without the brand band and with custom meta links`,args:{accountName:`Operations`,copyright:`Copyright 2026 Operations.`,hideBrandBand:!0,sections:[{heading:`Support`,links:[{label:`Status`,href:`#status`},{label:`Contact us`,href:`#contact-us`}]}],variant:`default`,metaLinks:[{label:`Privacy`,href:`#privacy`},{label:`Terms`,href:`#terms`},{label:`Accessibility`,href:`#accessibility`}],innerHTML:``},parameters:{confection:{tag:`cf-app-footer`}}},ne=[`Sample1`,`Sample2`,`Sample3`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
-  "name": "Default footer with three columns",
-  "args": {
-    "accountName": "Records team",
-    "copyright": "Copyright 2026 Records team. All rights reserved.",
-    "hideBrandBand": false,
-    "sections": [
-      {
-        "heading": "Services",
-        "links": [
-          {
-            "label": "Permits",
-            "href": "#permits"
-          },
-          {
-            "label": "Licenses",
-            "href": "#licenses"
-          },
-          {
-            "label": "Payments",
-            "href": "#payments"
-          }
-        ]
-      },
-      {
-        "heading": "Resources",
-        "links": [
-          {
-            "label": "Guides",
-            "href": "#guides"
-          },
-          {
-            "label": "Forms",
-            "href": "#forms"
-          },
-          {
-            "label": "Contact us",
-            "href": "#contact-us"
-          }
-        ]
-      },
-      {
-        "heading": "About",
-        "links": [
-          {
-            "label": "Our team",
-            "href": "#our-team"
-          },
-          {
-            "label": "News",
-            "href": "#news"
-          },
-          {
-            "label": "Careers",
-            "href": "#careers"
-          }
-        ]
-      }
-    ],
-    "variant": "default",
-    "innerHTML": ""
-  },
-  "parameters": {
-    "confection": {
-      "tag": "cf-app-footer"
-    }
-  }
-}`,...i.parameters?.docs?.source}}},a.parameters={...a.parameters,docs:{...a.parameters?.docs,source:{originalSource:`{
-  "name": "Light footer with two columns",
-  "args": {
-    "accountName": "Storefront",
-    "copyright": "Copyright 2026 Storefront.",
-    "hideBrandBand": false,
-    "sections": [
-      {
-        "heading": "Shop",
-        "links": [
-          {
-            "label": "New items",
-            "href": "#new-items"
-          },
-          {
-            "label": "Sale",
-            "href": "#sale"
-          }
-        ]
-      },
-      {
-        "heading": "Help",
-        "links": [
-          {
-            "label": "Shipping",
-            "href": "#shipping"
-          },
-          {
-            "label": "Returns",
-            "href": "#returns"
-          },
-          {
-            "label": "Support",
-            "href": "#support"
-          }
-        ]
-      }
-    ],
-    "variant": "light",
-    "innerHTML": ""
-  },
-  "parameters": {
-    "confection": {
-      "tag": "cf-app-footer"
-    }
-  }
-}`,...a.parameters?.docs?.source}}},o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
-  "name": "Footer without the brand band and with custom meta links",
-  "args": {
-    "accountName": "Operations",
-    "copyright": "Copyright 2026 Operations.",
-    "hideBrandBand": true,
-    "sections": [
-      {
-        "heading": "Support",
-        "links": [
-          {
-            "label": "Status",
-            "href": "#status"
-          },
-          {
-            "label": "Contact us",
-            "href": "#contact-us"
-          }
-        ]
-      }
-    ],
-    "variant": "default",
-    "metaLinks": [
-      {
-        "label": "Privacy",
-        "href": "#privacy"
-      },
-      {
-        "label": "Terms",
-        "href": "#terms"
-      },
-      {
-        "label": "Accessibility",
-        "href": "#accessibility"
-      }
-    ],
-    "innerHTML": ""
-  },
-  "parameters": {
-    "confection": {
-      "tag": "cf-app-footer"
-    }
-  }
-}`,...o.parameters?.docs?.source}}}})))()}var ie=t({Sample1:()=>s,Sample2:()=>c,Sample3:()=>l,__namedExportsOrder:()=>u,default:()=>ae}),ae,s,c,l,u;function oe(){return(oe=e((()=>{n(),ae={render:r,id:`components-navigation-app-header`,title:`Components/Navigation/App header: cf-app-header`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},accountName:{control:`text`,name:`accountName`,description:`The name of the account.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},hideBrandBand:{control:`boolean`,name:`hideBrandBand`,description:`Hides the brand band along the top edge.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},href:{control:`text`,name:`href`,description:`The address the link opens.`,table:{category:`Settings`,type:{summary:`string`}}},menuLabel:{control:`text`,name:`menuLabel`,description:'The accessible name of the menu. Without it, the text `menu` of the language of the page: "Menu" in English.',table:{category:`Settings`,type:{summary:`string`}}},menuOpen:{control:`boolean`,name:`menuOpen`,description:`Whether the navigation panel is open.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},serviceName:{control:`text`,name:`serviceName`,description:`The name of the service.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},variant:{control:`select`,options:[`default`,`light`],name:`variant`,description:`The look of the header: default or light.`,table:{category:`Settings`,type:{summary:`'default' | 'light'`},defaultValue:{summary:`"default"`}}},"cf-app-header slot actions":{name:`actions`,description:`Buttons for the user menu and help.`,control:!1,table:{category:`Slots`}},"cf-app-header slot logo":{name:`logo`,description:`An img with the logo, supplied by the consumer and used as supplied. Use the mark on a light surface and the lockup on a dark one.`,control:!1,table:{category:`Slots`}},"cf-app-header slot navigation":{name:`navigation`,description:'The main sections, normally a [`cf-primary-navigation`](?path=/docs/components-navigation-primary-navigation--docs) with `variant="on-brand"`.',control:!1,table:{category:`Slots`}},"cf-app-header slot search":{name:`search`,description:`A search field.`,control:!1,table:{category:`Slots`}},"cf-app-header event cf-toggle":{name:`cf-toggle`,description:"When the navigation panel opens or closes. The detail holds `open`.",control:!1,table:{category:`Events`,type:{summary:`{ open: boolean; }`}}}},parameters:{docs:{description:{component:`The top of an application: the brand band, the account and service name, navigation, search, and actions. Below the wide range the navigation opens from a menu button as a full-width panel under the bar.
-
-\`<cf-app-header>\``}},confection:{title:`App header`,guidance:'## When to use\n\n- Place 1 app header at the top of every company application and every multi-page company service.\n- Use the default variant for customer-facing services and the `light` variant for internal tools that want less color.\n\n## When not to use\n\n- A page of an editorial or informational site with only a title and a few links: use [`page-header-block`](?path=/docs/components-page-page-header-block--docs).\n- The navigation links of one section: use [`side-navigation`](?path=/docs/components-navigation-side-navigation--docs).\n- The identity statement at the foot of a page: use [`app-footer`](?path=/docs/components-navigation-app-footer--docs).\n- The title of a document: use [`document-title-block`](?path=/docs/examples-documents-document-title-block--docs).\n\n## Content rules\n\n1. The service name names what the user does or uses, such as "Example Company Services". It is not the account name.\n2. The account name is the full legal name, such as "Example Company". No acronym alone.\n3. Use at most 6 navigation items. Name each with a noun in sentence case.\n4. Action buttons at narrow show an icon with an accessible name. Name the action, such as "Help".\n\n## Accessibility\n\n- 1.4.3 Contrast (minimum): [`color.text.on-brand`](?path=/story/tokens-colors--all) on [`color.background.brand`](?path=/story/tokens-colors--all) meets 4.5:1 in both modes.\n- 1.4.11 Non-text contrast: the on-brand focus ring meets 3:1 against the navy bar.\n- 2.1.1 Keyboard: Tab moves through the menu button, the home link, the navigation, the search field, and the actions, in that order. Enter activates the focused button or link, and Space activates the menu button. Escape closes the open navigation panel and returns focus to the menu button.\n- 2.4.7 Focus visible: all controls show a focus ring.\n- 2.5.8 Target size (minimum): the menu button is 44 px and each action is 40 px.\n- 4.1.2 Name, role, value: the menu button exposes its name and `aria-expanded`.\n- 1.4.10 Reflow: the header reflows to 320 CSS pixels with no two-dimensional scrolling.\n- ARIA pattern: Disclosure Navigation (WAI-ARIA Authoring Practices) for the menu button and panel. The header is a `header` element, and the navigation inside it is a `nav` landmark with its own name.\n\n## Related items\n\n- [`link`](?path=/docs/components-actions-link--docs) with `variant="skip"`: comes before the banner and the header. [`app-shell`](?path=/docs/components-screen-app-shell--docs) brings it.\n- [`primary-navigation`](?path=/docs/components-navigation-primary-navigation--docs): fills the navigation slot, with `variant="on-brand"` on the navy bar.\n- [`side-navigation`](?path=/docs/components-navigation-side-navigation--docs): the navigation for one section, below the header.\n- [`app-footer`](?path=/docs/components-navigation-app-footer--docs): the matching bottom of the page.\n- [`divider`](?path=/docs/components-content-divider--docs): a part the header and footer reuse.\n- [`button`](?path=/docs/components-actions-button--docs), [`text-input`](?path=/docs/components-inputs-text-input--docs): fill the actions and search slots.',components:{"cf-app-header":{attributes:{accountName:`account-name`,hideBrandBand:`hide-brand-band`,href:`href`,menuLabel:`menu-label`,menuOpen:`menu-open`,serviceName:`service-name`,variant:`variant`},defaults:{accountName:``,hideBrandBand:!1,menuOpen:!1,serviceName:``,variant:`default`}}},events:[`cf-toggle`]}}},s={name:`Header with its navigation`,args:{accountName:`Records team`,hideBrandBand:!1,menuOpen:!1,serviceName:`Records portal`,variant:`default`,href:`#home`,innerHTML:`<cf-primary-navigation
-  slot="navigation"
-  variant="on-brand"
-  data-inner="navigation"
-></cf-primary-navigation>`,innerSettings:{navigation:{items:[{href:`#home`,label:`Home`,current:!0},{label:`Projects`,children:[{href:`#active`,label:`Active projects`},{href:`#closed`,label:`Closed projects`}]},{href:`#reports`,label:`Reports`}]}}},parameters:{confection:{tag:`cf-app-header`}}},c={name:`Light header`,args:{accountName:`Storefront`,hideBrandBand:!1,menuOpen:!1,serviceName:`Storefront admin`,variant:`light`,href:`#home`,innerHTML:``},parameters:{confection:{tag:`cf-app-header`}}},l={name:`Narrow header with the menu open and no brand band`,args:{innerHTML:`<div style="max-inline-size: 26rem">
-  <cf-app-header
-    service-name="Operations console"
-    hide-brand-band
-    menu-label="Sections"
-    menu-open
-  >
-    <cf-primary-navigation
-      slot="navigation"
-      variant="on-brand"
-      data-inner="navigation"
-    ></cf-primary-navigation>
-  </cf-app-header>
-</div>`,innerSettings:{navigation:{items:[{href:`#home`,label:`Home`,current:!0},{label:`Projects`,children:[{href:`#active`,label:`Active projects`},{href:`#closed`,label:`Closed projects`}]},{href:`#reports`,label:`Reports`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},u=[`Sample1`,`Sample2`,`Sample3`],s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{
-  "name": "Header with its navigation",
-  "args": {
-    "accountName": "Records team",
-    "hideBrandBand": false,
-    "menuOpen": false,
-    "serviceName": "Records portal",
-    "variant": "default",
-    "href": "#home",
-    "innerHTML": "<cf-primary-navigation\\n  slot=\\"navigation\\"\\n  variant=\\"on-brand\\"\\n  data-inner=\\"navigation\\"\\n></cf-primary-navigation>",
-    "innerSettings": {
-      "navigation": {
-        "items": [
-          {
-            "href": "#home",
-            "label": "Home",
-            "current": true
-          },
-          {
-            "label": "Projects",
-            "children": [
-              {
-                "href": "#active",
-                "label": "Active projects"
-              },
-              {
-                "href": "#closed",
-                "label": "Closed projects"
-              }
-            ]
-          },
-          {
-            "href": "#reports",
-            "label": "Reports"
-          }
-        ]
-      }
-    }
-  },
-  "parameters": {
-    "confection": {
-      "tag": "cf-app-header"
-    }
-  }
-}`,...s.parameters?.docs?.source}}},c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{
-  "name": "Light header",
-  "args": {
-    "accountName": "Storefront",
-    "hideBrandBand": false,
-    "menuOpen": false,
-    "serviceName": "Storefront admin",
-    "variant": "light",
-    "href": "#home",
-    "innerHTML": ""
-  },
-  "parameters": {
-    "confection": {
-      "tag": "cf-app-header"
-    }
-  }
-}`,...c.parameters?.docs?.source}}},l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{
-  "name": "Narrow header with the menu open and no brand band",
-  "args": {
-    "innerHTML": "<div style=\\"max-inline-size: 26rem\\">\\n  <cf-app-header\\n    service-name=\\"Operations console\\"\\n    hide-brand-band\\n    menu-label=\\"Sections\\"\\n    menu-open\\n  >\\n    <cf-primary-navigation\\n      slot=\\"navigation\\"\\n      variant=\\"on-brand\\"\\n      data-inner=\\"navigation\\"\\n    ></cf-primary-navigation>\\n  </cf-app-header>\\n</div>",
-    "innerSettings": {
-      "navigation": {
-        "items": [
-          {
-            "href": "#home",
-            "label": "Home",
-            "current": true
-          },
-          {
-            "label": "Projects",
-            "children": [
-              {
-                "href": "#active",
-                "label": "Active projects"
-              },
-              {
-                "href": "#closed",
-                "label": "Closed projects"
-              }
-            ]
-          },
-          {
-            "href": "#reports",
-            "label": "Reports"
-          }
-        ]
-      }
-    }
-  },
-  "parameters": {
-    "controls": {
-      "include": [
-        "HTML",
-        "Data in the HTML"
-      ]
-    }
-  }
-}`,...l.parameters?.docs?.source}}}})))()}var se=t({Sample1:()=>d,Sample2:()=>f,Sample3:()=>p,__namedExportsOrder:()=>le,default:()=>ce}),ce,d,f,p,le;function ue(){return(ue=e((()=>{n(),ce={render:r,id:`components-navigation-bottom-navigation`,title:`Components/Navigation/Bottom navigation: cf-bottom-navigation`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},items:{control:`object`,name:`items`,description:`The sections to show, as a list.`,table:{category:`Settings`,type:{summary:`BottomNavigationItem[]`,detail:`export interface BottomNavigationItem {
+import{__esmMin as t,__exportAll as e}from"./rolldown-runtime.js";import{init_chunk_7QPJUEZN as o,showSample as f}from"./library.js";var ee=e({Sample1:()=>n,Sample2:()=>r,Sample3:()=>i,__namedExportsOrder:()=>ie,default:()=>re}),re,n,r,i,ie;function a(){return(a=t((()=>{o(),re={render:f,id:`components-navigation-bottom-navigation`,title:`Components/Navigation/Bottom navigation: cf-bottom-navigation`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},items:{control:`object`,name:`items`,description:`The sections to show, as a list.`,table:{category:`Settings`,type:{summary:`BottomNavigationItem[]`,detail:`export interface BottomNavigationItem {
   readonly label: string;
   readonly href: string;
   readonly icon: IconName;
@@ -327,7 +12,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - The window is wide: show [\`primary-navigation\`](?path=/docs/components-navigation-primary-navigation--docs) or [\`side-navigation\`](?path=/docs/components-navigation-side-navigation--docs) there, and hide this bar. A page shows one of them at a time.
 - There are more than 5 sections: use [\`primary-navigation\`](?path=/docs/components-navigation-primary-navigation--docs), which folds into a menu.
 - The entries do something on the page, such as save or share: use [\`button-group\`](?path=/docs/components-actions-button-group--docs).
-- It is a public website that people visit once: the links in [\`app-header\`](?path=/docs/components-navigation-app-header--docs) are enough.
+- It is a public website that people visit once: the links in the header are enough.
 
 ## Content rules
 
@@ -351,7 +36,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`primary-navigation\`](?path=/docs/components-navigation-primary-navigation--docs): the main sections in a wide window.
 - [\`side-navigation\`](?path=/docs/components-navigation-side-navigation--docs): the pages of one section.
 - [\`tabs\`](?path=/docs/components-navigation-tabs--docs): views of the same page.
-- [\`button-group\`](?path=/docs/components-actions-button-group--docs): actions on the page.`,components:{"cf-bottom-navigation":{attributes:{label:`label`},defaults:{items:[]}}},events:[]}}},d={name:`Five sections`,args:{items:[{label:`Home`,href:`#home`,icon:`home`},{label:`Projects`,href:`#projects`,icon:`folder`,current:!0},{label:`Reports`,href:`#reports`,icon:`chart`},{label:`Team`,href:`#team`,icon:`users`},{label:`Settings`,href:`#settings`,icon:`settings`}],innerHTML:``},parameters:{confection:{tag:`cf-bottom-navigation`}}},f={name:`Three sections, named`,args:{items:[{label:`Open`,href:`#open`,icon:`folder-open`,current:!0},{label:`Receipts`,href:`#receipts`,icon:`receipt`},{label:`History`,href:`#history`,icon:`history`}],label:`Orders`,innerHTML:``},parameters:{confection:{tag:`cf-bottom-navigation`}}},p={name:`Long names`,args:{items:[{label:`Home`,href:`#home`,icon:`home`,current:!0},{label:`Open requests`,href:`#requests`,icon:`document`},{label:`Payments`,href:`#payments`,icon:`receipt`},{label:`Account settings`,href:`#account`,icon:`settings`}],innerHTML:``},parameters:{confection:{tag:`cf-bottom-navigation`}}},le=[`Sample1`,`Sample2`,`Sample3`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
+- [\`button-group\`](?path=/docs/components-actions-button-group--docs): actions on the page.`,components:{"cf-bottom-navigation":{attributes:{label:`label`},defaults:{items:[]}}},events:[]}}},n={name:`Five sections`,args:{items:[{label:`Home`,href:`#home`,icon:`home`},{label:`Projects`,href:`#projects`,icon:`folder`,current:!0},{label:`Reports`,href:`#reports`,icon:`chart`},{label:`Team`,href:`#team`,icon:`users`},{label:`Settings`,href:`#settings`,icon:`settings`}],innerHTML:``},parameters:{confection:{tag:`cf-bottom-navigation`}}},r={name:`Three sections, named`,args:{items:[{label:`Open`,href:`#open`,icon:`folder-open`,current:!0},{label:`Receipts`,href:`#receipts`,icon:`receipt`},{label:`History`,href:`#history`,icon:`history`}],label:`Orders`,innerHTML:``},parameters:{confection:{tag:`cf-bottom-navigation`}}},i={name:`Long names`,args:{items:[{label:`Home`,href:`#home`,icon:`home`,current:!0},{label:`Open requests`,href:`#requests`,icon:`document`},{label:`Payments`,href:`#payments`,icon:`receipt`},{label:`Account settings`,href:`#account`,icon:`settings`}],innerHTML:``},parameters:{confection:{tag:`cf-bottom-navigation`}}},ie=[`Sample1`,`Sample2`,`Sample3`],n.parameters={...n.parameters,docs:{...n.parameters?.docs,source:{originalSource:`{
   "name": "Five sections",
   "args": {
     "items": [
@@ -389,7 +74,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-bottom-navigation"
     }
   }
-}`,...d.parameters?.docs?.source}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+}`,...n.parameters?.docs?.source}}},r.parameters={...r.parameters,docs:{...r.parameters?.docs,source:{originalSource:`{
   "name": "Three sections, named",
   "args": {
     "items": [
@@ -418,7 +103,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-bottom-navigation"
     }
   }
-}`,...f.parameters?.docs?.source}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+}`,...r.parameters?.docs?.source}}},i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
   "name": "Long names",
   "args": {
     "items": [
@@ -451,7 +136,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-bottom-navigation"
     }
   }
-}`,...p.parameters?.docs?.source}}}})))()}var de=t({Sample1:()=>m,Sample2:()=>h,Sample3:()=>g,__namedExportsOrder:()=>tt,default:()=>et}),et,m,h,g,tt;function nt(){return(nt=e((()=>{n(),et={render:r,id:`components-navigation-breadcrumb`,title:`Components/Navigation/Breadcrumb: cf-breadcrumb cf-breadcrumb-item`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},label:{control:`text`,name:`label`,description:'The accessible name of the breadcrumb, read by a screen reader. Without it, the text `breadcrumb` of the language of the page: "Breadcrumb" in English.',table:{category:`Settings`,type:{summary:`string`}}},trail:{control:`object`,name:`trail`,description:`Set this array of { text, href } instead of the child tags. The last entry has no href.`,table:{category:`Settings`,type:{summary:`BreadcrumbLevel[]`,detail:`export interface BreadcrumbLevel {
+}`,...i.parameters?.docs?.source}}}})))()}var te=e({Sample1:()=>s,Sample2:()=>c,Sample3:()=>l,__namedExportsOrder:()=>u,default:()=>ae}),ae,s,c,l,u;function d(){return(d=t((()=>{o(),ae={render:f,id:`components-navigation-breadcrumb`,title:`Components/Navigation/Breadcrumb: cf-breadcrumb cf-breadcrumb-item`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},label:{control:`text`,name:`label`,description:'The accessible name of the breadcrumb, read by a screen reader. Without it, the text `breadcrumb` of the language of the page: "Breadcrumb" in English.',table:{category:`Settings`,type:{summary:`string`}}},trail:{control:`object`,name:`trail`,description:`Set this array of { text, href } instead of the child tags. The last entry has no href.`,table:{category:`Settings`,type:{summary:`BreadcrumbLevel[]`,detail:`export interface BreadcrumbLevel {
   readonly text: string;
   readonly href?: string;
 }`},defaultValue:{summary:`[]`}}},"cf-breadcrumb slot ":{name:`default`,description:"The levels of the trail, as `cf-breadcrumb-item` tags, in order.",control:!1,table:{category:`Slots`}},"cf-breadcrumb-item href":{control:!1,name:`href`,description:`The address the link opens.`,table:{category:`Settings of cf-breadcrumb-item`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-breadcrumb-item slot ":{name:`default`,description:`The text of the level.`,control:!1,table:{category:`Slots of cf-breadcrumb-item`}}},parameters:{docs:{description:{component:"A breadcrumb is a trail of links from the home page to the current page. Each level is a `cf-breadcrumb-item` between the tags. The last item has no `href`: it is the current page. A narrow container shows one link back to the parent page instead of the trail.\n\n`<cf-breadcrumb>` `<cf-breadcrumb-item>`"}},confection:{title:`Breadcrumb`,guidance:`## When to use
@@ -490,9 +175,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`link\`](?path=/docs/components-actions-link--docs): the back link and the trail links are links.
 - [\`tabs\`](?path=/docs/components-navigation-tabs--docs): peers on one level.
 - [\`pagination\`](?path=/docs/components-navigation-pagination--docs): moves between pages of results.
-- [\`page-header-block\`](?path=/docs/components-page-page-header-block--docs): the breadcrumb sits below it, above the page title.`,components:{"cf-breadcrumb":{attributes:{label:`label`},defaults:{trail:[]}},"cf-breadcrumb-item":{attributes:{href:`href`},defaults:{href:``}}},events:[]}}},m={name:`Trail as a setting`,args:{trail:[{text:`Home`,href:`#home`},{text:`Projects`,href:`#projects`},{text:`Storefront`,href:`#storefront`},{text:`Budget`}],innerHTML:``},parameters:{confection:{tag:`cf-breadcrumb`}}},h={name:`Trail as items, with a label`,args:{trail:[],label:`You are here`,innerHTML:`<cf-breadcrumb-item href="#home">Home</cf-breadcrumb-item>
+- [\`band\`](?path=/docs/components-layout-primitives-band--docs): the breadcrumb sits below the band of the header, above the page title.`,components:{"cf-breadcrumb":{attributes:{label:`label`},defaults:{trail:[]}},"cf-breadcrumb-item":{attributes:{href:`href`},defaults:{href:``}}},events:[]}}},s={name:`Trail as a setting`,args:{trail:[{text:`Home`,href:`#home`},{text:`Projects`,href:`#projects`},{text:`Storefront`,href:`#storefront`},{text:`Budget`}],innerHTML:``},parameters:{confection:{tag:`cf-breadcrumb`}}},c={name:`Trail as items, with a label`,args:{trail:[],label:`You are here`,innerHTML:`<cf-breadcrumb-item href="#home">Home</cf-breadcrumb-item>
 <cf-breadcrumb-item href="#reports">Reports</cf-breadcrumb-item>
-<cf-breadcrumb-item>Quarterly summary</cf-breadcrumb-item>`},parameters:{confection:{tag:`cf-breadcrumb`}}},g={name:`Short trail`,args:{trail:[{text:`Dashboard`,href:`#dashboard`},{text:`Settings`}],innerHTML:``},parameters:{confection:{tag:`cf-breadcrumb`}}},tt=[`Sample1`,`Sample2`,`Sample3`],m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
+<cf-breadcrumb-item>Quarterly summary</cf-breadcrumb-item>`},parameters:{confection:{tag:`cf-breadcrumb`}}},l={name:`Short trail`,args:{trail:[{text:`Dashboard`,href:`#dashboard`},{text:`Settings`}],innerHTML:``},parameters:{confection:{tag:`cf-breadcrumb`}}},u=[`Sample1`,`Sample2`,`Sample3`],s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{
   "name": "Trail as a setting",
   "args": {
     "trail": [
@@ -519,7 +204,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-breadcrumb"
     }
   }
-}`,...m.parameters?.docs?.source}}},h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{
+}`,...s.parameters?.docs?.source}}},c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{
   "name": "Trail as items, with a label",
   "args": {
     "trail": [],
@@ -531,7 +216,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-breadcrumb"
     }
   }
-}`,...h.parameters?.docs?.source}}},g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
+}`,...c.parameters?.docs?.source}}},l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{
   "name": "Short trail",
   "args": {
     "trail": [
@@ -550,141 +235,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-breadcrumb"
     }
   }
-}`,...g.parameters?.docs?.source}}}})))()}var rt=t({Sample1:()=>_,Sample2:()=>v,Sample3:()=>y,__namedExportsOrder:()=>at,default:()=>it}),it,_,v,y,at;function ot(){return(ot=e((()=>{n(),it={render:r,id:`components-navigation-command-palette`,title:`Components/Navigation/Command palette: cf-command-palette`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},commands:{control:`object`,name:`commands`,description:`The commands to find, as a list.`,table:{category:`Settings`,type:{summary:`PaletteCommand[]`,detail:`export interface PaletteCommand {
-  label: string;
-  value?: string;
-  group?: string;
-  icon?: IconName;
-  description?: string;
-  /** Other words people may type to find the command. They are not shown. */
-  keywords?: string;
-  href?: string;
-}`},defaultValue:{summary:`[]`}}},hotkey:{control:`text`,name:`hotkey`,description:"A letter that opens and closes the palette together with Ctrl, or Command on a Mac: `k`. Empty means the page opens it.",table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},label:{control:`text`,name:`label`,description:'The accessible name of the window and of its field. Without it, the text `commands` of the language of the page: "Commands" in English.',table:{category:`Settings`,type:{summary:`string`}}},noResultsText:{control:`text`,name:`noResultsText`,description:'The text shown when no command matches. Without it, the text `noCommands` of the language of the page: "No commands found. Try another word." in English.',table:{category:`Settings`,type:{summary:`string`}}},open:{control:`boolean`,name:`open`,description:`Whether the palette is open.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},placeholder:{control:`text`,name:`placeholder`,description:'Example text shown while the field is empty. Without it, the text `searchCommands` of the language of the page: "Search commands" in English.',table:{category:`Settings`,type:{summary:`string`}}},"cf-command-palette event cf-close":{name:`cf-close`,description:"The palette has closed. `detail.reason` is `select`, `escape`, `close-button`, `backdrop`, `hotkey`, or `method`.",control:!1,table:{category:`Events`,type:{summary:`{ reason: string; }`}}},"cf-command-palette event cf-select":{name:`cf-select`,description:"The user chose a command. Cancelable. `detail.value` is its `value`, or its `label` when it has no value. Unless canceled, the page goes to its `href`.",control:!1,table:{category:`Events`,type:{summary:`{ value: string; }`}}},"cf-command-palette method close":{name:`close`,description:`Closes the palette.`,control:!1,table:{category:`Methods`,type:{summary:`close() => Promise<void>`}}},"cf-command-palette method show":{name:`show`,description:`Opens the palette.`,control:!1,table:{category:`Methods`,type:{summary:`show() => Promise<void>`}}}},parameters:{docs:{description:{component:"A window that finds a command or a page by a few typed letters and runs it, without leaving the keyboard. Follows the Combobox pattern of the WAI-ARIA Authoring Practices. Each command is `{ label, value, group, icon, description, keywords, href }`.\n\n`<cf-command-palette>`"}},confection:{title:`Command palette`,guidance:`## When to use
-
-- An application has more commands and pages than its menus show at once, and people use it every day.
-- People who know the name of a command want to run it without taking their hands off the keyboard.
-
-## When not to use
-
-- People look for content, such as a document or a customer: use [\`global-search\`](?path=/docs/components-navigation-global-search--docs).
-- The commands fit in a few menus: use [\`menubar\`](?path=/docs/components-navigation-menubar--docs) or [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs).
-- It would be the only way to reach a command. Every command also has a place on a page or in a menu.
-
-## Content rules
-
-1. Show a button that opens the palette, with the hotkey in its label: "Search commands (Ctrl+K)". Nobody finds a hotkey that is not written down.
-2. Name a command with a verb and a thing: "New invoice". Name a page with the word its heading has: "Invoices".
-3. Use 2 to 5 groups, named for what the commands do: "Create", "Go to". Put the group people use most first.
-4. Put other words for the same command in \`keywords\`: "add bill" for "New invoice".
-5. Add a \`description\` only where two commands could be mixed up. It is one short phrase.
-6. Give every command an icon, or none of them, so the names stay in one line.
-7. A command that deletes something opens a [\`confirmation-dialog\`](?path=/docs/components-overlays-confirmation-dialog--docs).
-
-## Accessibility
-
-- 1.4.10 Reflow: in a narrow window the palette fills the screen.
-- 2.1.1 Keyboard: typing filters the commands, Up and Down move through them, Enter runs the active one, and Escape closes the palette.
-- 2.1.2 No keyboard trap: Tab moves between the field and the close button, and Escape or the close button leaves the palette.
-- 2.1.4 Character key shortcuts: the hotkey always needs Ctrl or Command.
-- 2.4.3 Focus order: focus moves into the field when the palette opens and returns to where it was when the palette closes.
-- 2.4.7 Focus visible: the line under the field takes the focus color, and the active command has a bar at its edge and a background.
-- 4.1.2 Name, role, value: the field has \`role="combobox"\` and names the active command with \`aria-activedescendant\`. The commands are options of a listbox.
-- 4.1.3 Status messages: the number of commands found is announced.
-- ARIA pattern: Combobox and Dialog (Modal) (WAI-ARIA Authoring Practices).
-
-## Related items
-
-- [\`global-search\`](?path=/docs/components-navigation-global-search--docs): finds content, from the page header.
-- [\`menubar\`](?path=/docs/components-navigation-menubar--docs): the same commands, in menus that stay on the screen.
-- [\`modal-dialog\`](?path=/docs/components-overlays-modal-dialog--docs): a window with other content.
-- [\`confirmation-dialog\`](?path=/docs/components-overlays-confirmation-dialog--docs): confirms a command that cannot be undone.`,components:{"cf-command-palette":{attributes:{hotkey:`hotkey`,label:`label`,noResultsText:`no-results-text`,open:`open`,placeholder:`placeholder`},defaults:{commands:[],hotkey:``,open:!1}}},events:[`cf-close`,`cf-select`]}}},_={name:`Commands and pages of a project application`,args:{commands:[{label:`New project`,value:`new-project`,group:`Create`,icon:`plus`,keywords:`add start`},{label:`New invoice`,value:`new-invoice`,group:`Create`,icon:`plus`,keywords:`add bill`},{label:`Projects`,group:`Go to`,icon:`folder`,href:`#projects`,description:`All open and closed projects`},{label:`Invoices`,group:`Go to`,icon:`receipt`,href:`#invoices`,description:`Sent, paid, and overdue`},{label:`Download this page`,value:`download`,group:`This page`,icon:`download`,keywords:`export save`}],hotkey:`k`,open:!0,innerHTML:``},parameters:{confection:{tag:`cf-command-palette`}}},v={name:`One list without groups`,args:{commands:[{label:`Income by month`,value:`income`},{label:`Open invoices`,value:`invoices`}],hotkey:``,open:!0,label:`Reports`,placeholder:`Search reports`,innerHTML:``},parameters:{confection:{tag:`cf-command-palette`}}},y={name:`No commands`,args:{commands:[],hotkey:``,open:!0,noResultsText:`No commands on this page.`,innerHTML:``},parameters:{confection:{tag:`cf-command-palette`}}},at=[`Sample1`,`Sample2`,`Sample3`],_.parameters={..._.parameters,docs:{..._.parameters?.docs,source:{originalSource:`{
-  "name": "Commands and pages of a project application",
-  "args": {
-    "commands": [
-      {
-        "label": "New project",
-        "value": "new-project",
-        "group": "Create",
-        "icon": "plus",
-        "keywords": "add start"
-      },
-      {
-        "label": "New invoice",
-        "value": "new-invoice",
-        "group": "Create",
-        "icon": "plus",
-        "keywords": "add bill"
-      },
-      {
-        "label": "Projects",
-        "group": "Go to",
-        "icon": "folder",
-        "href": "#projects",
-        "description": "All open and closed projects"
-      },
-      {
-        "label": "Invoices",
-        "group": "Go to",
-        "icon": "receipt",
-        "href": "#invoices",
-        "description": "Sent, paid, and overdue"
-      },
-      {
-        "label": "Download this page",
-        "value": "download",
-        "group": "This page",
-        "icon": "download",
-        "keywords": "export save"
-      }
-    ],
-    "hotkey": "k",
-    "open": true,
-    "innerHTML": ""
-  },
-  "parameters": {
-    "confection": {
-      "tag": "cf-command-palette"
-    }
-  }
-}`,..._.parameters?.docs?.source}}},v.parameters={...v.parameters,docs:{...v.parameters?.docs,source:{originalSource:`{
-  "name": "One list without groups",
-  "args": {
-    "commands": [
-      {
-        "label": "Income by month",
-        "value": "income"
-      },
-      {
-        "label": "Open invoices",
-        "value": "invoices"
-      }
-    ],
-    "hotkey": "",
-    "open": true,
-    "label": "Reports",
-    "placeholder": "Search reports",
-    "innerHTML": ""
-  },
-  "parameters": {
-    "confection": {
-      "tag": "cf-command-palette"
-    }
-  }
-}`,...v.parameters?.docs?.source}}},y.parameters={...y.parameters,docs:{...y.parameters?.docs,source:{originalSource:`{
-  "name": "No commands",
-  "args": {
-    "commands": [],
-    "hotkey": "",
-    "open": true,
-    "noResultsText": "No commands on this page.",
-    "innerHTML": ""
-  },
-  "parameters": {
-    "confection": {
-      "tag": "cf-command-palette"
-    }
-  }
-}`,...y.parameters?.docs?.source}}}})))()}var st=t({Sample1:()=>b,Sample2:()=>x,Sample3:()=>S,__namedExportsOrder:()=>lt,default:()=>ct}),ct,b,x,S,lt;function ut(){return(ut=e((()=>{n(),ct={render:r,id:`components-navigation-context-menu`,title:`Components/Navigation/Context menu: cf-context-menu`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},items:{control:`object`,name:`items`,description:`The entries to show, as a list.`,table:{category:`Settings`,type:{summary:`DropdownMenuItem[]`,detail:`export interface DropdownMenuItem extends DropdownMenuEntry {
+}`,...l.parameters?.docs?.source}}}})))()}var ne=e({Sample1:()=>p,Sample2:()=>m,Sample3:()=>h,__namedExportsOrder:()=>g,default:()=>oe}),oe,p,m,h,g;function _(){return(_=t((()=>{o(),oe={render:f,id:`components-navigation-context-menu`,title:`Components/Navigation/Context menu: cf-context-menu`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},items:{control:`object`,name:`items`,description:`The entries to show, as a list.`,table:{category:`Settings`,type:{summary:`DropdownMenuItem[]`,detail:`export interface DropdownMenuItem extends DropdownMenuEntry {
   items?: DropdownMenuEntry[];
 }`},defaultValue:{summary:`[]`}}},label:{control:`text`,name:`label`,description:'The accessible name of the menu. Without it, the text `actions` of the language of the page: "Actions" in English.',table:{category:`Settings`,type:{summary:`string`}}},open:{control:`boolean`,name:`open`,description:`Whether the menu is open.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},"cf-context-menu slot ":{name:`default`,description:`The content whose rows or items open the menu.`,control:!1,table:{category:`Slots`}},"cf-context-menu event cf-context-open":{name:`cf-context-open`,description:"Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target.",control:!1,table:{category:`Events`,type:{summary:`{ context: string; }`}}},"cf-context-menu event cf-select":{name:`cf-select`,description:"The user chose an item. `detail.value` is the item's value and `detail.context` is the context.",control:!1,table:{category:`Events`,type:{summary:`MenuChoice & { context: string; }`}}}},parameters:{docs:{description:{component:"A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every action must also be available from a visible control. Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a submenu. Mark the rows or items that open the menu with a `data-context` attribute: its value comes back in `detail.context`. `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.\n\n`<cf-context-menu>`"}},confection:{title:`Context menu`,guidance:`## When to use
 
@@ -720,11 +271,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs): the visible control with the same actions.
 - [\`data-table\`](?path=/docs/components-data-display-data-table--docs): rows that open a context menu.
-- [\`confirmation-dialog\`](?path=/docs/components-overlays-confirmation-dialog--docs): confirms a destructive item.`,components:{"cf-context-menu":{attributes:{label:`label`,open:`open`},defaults:{items:[],open:!1}}},events:[`cf-context-open`,`cf-select`]}}},b={name:`Menu with five actions, opens by right click`,args:{items:[{label:`Open`,value:`open`,icon:`folder-open`},{label:`Rename`,value:`rename`,icon:`edit`,shortcut:`F2`},{label:`Copy link`,value:`copy`,icon:`link`,divider:!0},{label:`Archive`,value:`archive`,icon:`archive`,disabled:!0},{label:`Delete`,value:`delete`,icon:`trash`,warning:!0}],open:!1,label:`File actions`,innerHTML:`<p data-context="file-1">
+- [\`confirmation-dialog\`](?path=/docs/components-overlays-confirmation-dialog--docs): confirms a destructive item.`,components:{"cf-context-menu":{attributes:{label:`label`,open:`open`},defaults:{items:[],open:!1}}},events:[`cf-context-open`,`cf-select`]}}},p={name:`Menu with five actions, opens by right click`,args:{items:[{label:`Open`,value:`open`,icon:`folder-open`},{label:`Rename`,value:`rename`,icon:`edit`,shortcut:`F2`},{label:`Copy link`,value:`copy`,icon:`link`,divider:!0},{label:`Archive`,value:`archive`,icon:`archive`,disabled:!0},{label:`Delete`,value:`delete`,icon:`trash`,warning:!0}],open:!1,label:`File actions`,innerHTML:`<p data-context="file-1">
   Right click this row to open the menu: budget-2026.csv
-</p>`},parameters:{confection:{tag:`cf-context-menu`}}},x={name:`Menu with a short list, opens by right click`,args:{items:[{label:`Open`,value:`open`,icon:`folder-open`},{label:`Rename`,value:`rename`,icon:`edit`,shortcut:`F2`}],open:!1,innerHTML:`<p data-context="note-1">
+</p>`},parameters:{confection:{tag:`cf-context-menu`}}},m={name:`Menu with a short list, opens by right click`,args:{items:[{label:`Open`,value:`open`,icon:`folder-open`},{label:`Rename`,value:`rename`,icon:`edit`,shortcut:`F2`}],open:!1,innerHTML:`<p data-context="note-1">
   Right click this row to open the menu: Meeting notes
-</p>`},parameters:{confection:{tag:`cf-context-menu`}}},S={name:`Menu on an invoice row, opens by right click`,args:{items:[{label:`Open`,value:`open`,icon:`folder-open`},{label:`Rename`,value:`rename`,icon:`edit`,shortcut:`F2`},{label:`Copy link`,value:`copy`,icon:`link`,divider:!0},{label:`Archive`,value:`archive`,icon:`archive`,disabled:!0},{label:`Delete`,value:`delete`,icon:`trash`,warning:!0},{label:`Paid`,value:`paid`,type:`checkbox`,checked:!0,heading:`Status`,divider:!0}],open:!1,label:`Row actions`,innerHTML:`<p data-context="row-1">Right click this row to open the menu: Invoice 1001</p>`},parameters:{confection:{tag:`cf-context-menu`}}},lt=[`Sample1`,`Sample2`,`Sample3`],b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{
+</p>`},parameters:{confection:{tag:`cf-context-menu`}}},h={name:`Menu on an invoice row, opens by right click`,args:{items:[{label:`Open`,value:`open`,icon:`folder-open`},{label:`Rename`,value:`rename`,icon:`edit`,shortcut:`F2`},{label:`Copy link`,value:`copy`,icon:`link`,divider:!0},{label:`Archive`,value:`archive`,icon:`archive`,disabled:!0},{label:`Delete`,value:`delete`,icon:`trash`,warning:!0},{label:`Paid`,value:`paid`,type:`checkbox`,checked:!0,heading:`Status`,divider:!0}],open:!1,label:`Row actions`,innerHTML:`<p data-context="row-1">Right click this row to open the menu: Invoice 1001</p>`},parameters:{confection:{tag:`cf-context-menu`}}},g=[`Sample1`,`Sample2`,`Sample3`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
   "name": "Menu with five actions, opens by right click",
   "args": {
     "items": [
@@ -767,7 +318,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-context-menu"
     }
   }
-}`,...b.parameters?.docs?.source}}},x.parameters={...x.parameters,docs:{...x.parameters?.docs,source:{originalSource:`{
+}`,...p.parameters?.docs?.source}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
   "name": "Menu with a short list, opens by right click",
   "args": {
     "items": [
@@ -791,7 +342,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-context-menu"
     }
   }
-}`,...x.parameters?.docs?.source}}},S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
+}`,...m.parameters?.docs?.source}}},h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{
   "name": "Menu on an invoice row, opens by right click",
   "args": {
     "items": [
@@ -842,16 +393,16 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-context-menu"
     }
   }
-}`,...S.parameters?.docs?.source}}}})))()}var dt=t({Sample1:()=>C,Sample2:()=>w,Sample3:()=>T,__namedExportsOrder:()=>tn,default:()=>en}),en,C,w,T,tn;function nn(){return(nn=e((()=>{n(),en={render:r,id:`components-navigation-dropdown-menu`,title:`Components/Navigation/Dropdown menu: cf-dropdown-menu`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},align:{control:`select`,options:[`start`,`end`],name:`align`,description:`The edge of the trigger that the menu lines up with: start or end.`,table:{category:`Settings`,type:{summary:`MenuAlign`,detail:`export type MenuAlign = 'start' | 'end';`},defaultValue:{summary:`"start"`}}},disabled:{control:`boolean`,name:`disabled`,description:`Turns the menu off: it cannot be used and the keyboard skips it.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},iconStart:{control:`select`,options:`.info.warning.emergency.error.success.check.minus.plus.close.menu.search.chevron-down.chevron-up.chevron-left.chevron-right.arrow-right.arrow-left.arrow-up.arrow-down.sort.more-horizontal.external.download.upload.filter.edit.trash.copy.eye.eye-off.home.settings.bell.document.chart.lock.help.clock.printer.folder.sun.moon.globe.cloud.shield.calendar.person.building.mail.phone.map-pin.paste.cut.save.undo.redo.refresh.sync.share.link.unlink.attach.send.reply.forward.archive.pin.bookmark.flag.star.heart.thumbs-up.thumbs-down.zoom-in.zoom-out.expand.collapse.maximize.minimize.drag-handle.more-vertical.sort-ascending.sort-descending.add-circle.remove-circle.power.log-in.log-out.users.user-add.user-check.briefcase.chat.comment.map.compass.cloud-upload.cloud-download.database.server.folder-open.file.image.camera.video.microphone.speaker.volume.captions.picture-in-picture.mute.headphones.book.tag.key.unlock.shield-check.credit-card.cart.bag.gift.truck.package.wallet.receipt.calculator.lightbulb.rocket.target.trophy.award.graduation-cap.play.pause.stop.skip-forward.skip-back.fast-forward.rewind.repeat.shuffle.bold.italic.underline.strikethrough.heading.list.list-ordered.checklist.quote.code.terminal.align-left.align-center.align-right.align-justify.indent.outdent.table.columns.grid.layout.chart-line.chart-pie.trending-up.trending-down.activity.gauge.bug.wrench.sliders.toggle.monitor.laptop.tablet.phone-device.wifi.bluetooth.battery.plug.qr-code.fingerprint.accessibility.language.hourglass.history`.split(`.`),name:`iconStart`,description:'The icon before the label. With `show="icon"` it is the icon of the button.',table:{category:`Settings`,type:{summary:`IconName`,detail:`"code" | "link" | "map" | "menu" | "search" | "table" | "video" | "filter" | "image" | "stop" | "success" | "warning" | "error" | "info" | "list" | "chart" | "close" | "copy" | "cut" | "paste" | "pause" | "play" | "toggle" | "emergency" | "check" | "minus" | "plus" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-left" | "arrow-up" | "arrow-down" | "sort" | "more-horizontal" | "external" | "download" | "upload" | "edit" | "trash" | "eye" | "eye-off" | "home" | "settings" | "bell" | "document" | "lock" | "help" | "clock" | "printer" | "folder" | "sun" | "moon" | "globe" | "cloud" | "shield" | "calendar" | "person" | "building" | "mail" | "phone" | "map-pin" | "save" | "undo" | "redo" | "refresh" | "sync" | "share" | "unlink" | "attach" | "send" | "reply" | "forward" | "archive" | "pin" | "bookmark" | "flag" | "star" | "heart" | "thumbs-up" | "thumbs-down" | "zoom-in" | "zoom-out" | "expand" | "collapse" | "maximize" | "minimize" | "drag-handle" | "more-vertical" | "sort-ascending" | "sort-descending" | "add-circle" | "remove-circle" | "power" | "log-in" | "log-out" | "users" | "user-add" | "user-check" | "briefcase" | "chat" | "comment" | "compass" | "cloud-upload" | "cloud-download" | "database" | "server" | "folder-open" | "file" | "camera" | "microphone" | "speaker" | "volume" | "captions" | "picture-in-picture" | "mute" | "headphones" | "book" | "tag" | "key" | "unlock" | "shield-check" | "credit-card" | "cart" | "bag" | "gift" | "truck" | "package" | "wallet" | "receipt" | "calculator" | "lightbulb" | "rocket" | "target" | "trophy" | "award" | "graduation-cap" | "skip-forward" | "skip-back" | "fast-forward" | "rewind" | "repeat" | "shuffle" | "bold" | "italic" | "underline" | "strikethrough" | "heading" | "list-ordered" | "checklist" | "quote" | "terminal" | "align-left" | "align-center" | "align-right" | "align-justify" | "indent" | "outdent" | "columns" | "grid" | "layout" | "chart-line" | "chart-pie" | "trending-up" | "trending-down" | "activity" | "gauge" | "bug" | "wrench" | "sliders" | "monitor" | "laptop" | "tablet" | "phone-device" | "wifi" | "bluetooth" | "battery" | "plug" | "qr-code" | "fingerprint" | "accessibility" | "language" | "hourglass" | "history"`}}},items:{control:`object`,name:`items`,description:`The entries to show, as a list.`,table:{category:`Settings`,type:{summary:`DropdownMenuItem[]`,detail:`export interface DropdownMenuItem extends DropdownMenuEntry {
+}`,...h.parameters?.docs?.source}}}})))()}var se=e({Sample1:()=>y,Sample2:()=>b,Sample3:()=>x,__namedExportsOrder:()=>ce,default:()=>v}),v,y,b,x,ce;function le(){return(le=t((()=>{o(),v={render:f,id:`components-navigation-dropdown-menu`,title:`Components/Navigation/Dropdown menu: cf-dropdown-menu`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},align:{control:`select`,options:[`start`,`end`],name:`align`,description:`The edge of the trigger that the menu lines up with: start or end.`,table:{category:`Settings`,type:{summary:`MenuAlign`,detail:`export type MenuAlign = 'start' | 'end';`},defaultValue:{summary:`"start"`}}},disabled:{control:`boolean`,name:`disabled`,description:`Turns the menu off: it cannot be used and the keyboard skips it.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},iconStart:{control:`select`,options:`.info.warning.emergency.error.success.check.minus.plus.close.menu.search.chevron-down.chevron-up.chevron-left.chevron-right.arrow-right.arrow-left.arrow-up.arrow-down.sort.more-horizontal.external.download.upload.filter.edit.trash.copy.eye.eye-off.home.settings.bell.document.chart.lock.help.clock.printer.folder.sun.moon.globe.cloud.shield.calendar.person.building.mail.phone.map-pin.paste.cut.save.undo.redo.refresh.sync.share.link.unlink.attach.send.reply.forward.archive.pin.bookmark.flag.star.heart.thumbs-up.thumbs-down.zoom-in.zoom-out.expand.collapse.maximize.minimize.drag-handle.more-vertical.sort-ascending.sort-descending.add-circle.remove-circle.power.log-in.log-out.users.user-add.user-check.briefcase.chat.comment.map.compass.cloud-upload.cloud-download.database.server.folder-open.file.image.camera.video.microphone.speaker.volume.captions.picture-in-picture.mute.headphones.book.tag.key.unlock.shield-check.credit-card.cart.bag.gift.truck.package.wallet.receipt.calculator.lightbulb.rocket.target.trophy.award.graduation-cap.play.pause.stop.skip-forward.skip-back.fast-forward.rewind.repeat.shuffle.bold.italic.underline.strikethrough.heading.list.list-ordered.checklist.quote.code.terminal.align-left.align-center.align-right.align-justify.indent.outdent.table.columns.grid.layout.chart-line.chart-pie.trending-up.trending-down.activity.gauge.bug.wrench.sliders.toggle.monitor.laptop.tablet.phone-device.wifi.bluetooth.battery.plug.qr-code.fingerprint.accessibility.language.hourglass.history`.split(`.`),name:`iconStart`,description:'The icon before the label. With `show="icon"` it is the icon of the button.',table:{category:`Settings`,type:{summary:`IconName`,detail:`"code" | "link" | "map" | "menu" | "search" | "table" | "video" | "filter" | "image" | "stop" | "success" | "warning" | "error" | "info" | "list" | "chart" | "close" | "copy" | "cut" | "paste" | "pause" | "play" | "toggle" | "emergency" | "check" | "minus" | "plus" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-left" | "arrow-up" | "arrow-down" | "sort" | "more-horizontal" | "external" | "download" | "upload" | "edit" | "trash" | "eye" | "eye-off" | "home" | "settings" | "bell" | "document" | "lock" | "help" | "clock" | "printer" | "folder" | "sun" | "moon" | "globe" | "cloud" | "shield" | "calendar" | "person" | "building" | "mail" | "phone" | "map-pin" | "save" | "undo" | "redo" | "refresh" | "sync" | "share" | "unlink" | "attach" | "send" | "reply" | "forward" | "archive" | "pin" | "bookmark" | "flag" | "star" | "heart" | "thumbs-up" | "thumbs-down" | "zoom-in" | "zoom-out" | "expand" | "collapse" | "maximize" | "minimize" | "drag-handle" | "more-vertical" | "sort-ascending" | "sort-descending" | "add-circle" | "remove-circle" | "power" | "log-in" | "log-out" | "users" | "user-add" | "user-check" | "briefcase" | "chat" | "comment" | "compass" | "cloud-upload" | "cloud-download" | "database" | "server" | "folder-open" | "file" | "camera" | "microphone" | "speaker" | "volume" | "captions" | "picture-in-picture" | "mute" | "headphones" | "book" | "tag" | "key" | "unlock" | "shield-check" | "credit-card" | "cart" | "bag" | "gift" | "truck" | "package" | "wallet" | "receipt" | "calculator" | "lightbulb" | "rocket" | "target" | "trophy" | "award" | "graduation-cap" | "skip-forward" | "skip-back" | "fast-forward" | "rewind" | "repeat" | "shuffle" | "bold" | "italic" | "underline" | "strikethrough" | "heading" | "list-ordered" | "checklist" | "quote" | "terminal" | "align-left" | "align-center" | "align-right" | "align-justify" | "indent" | "outdent" | "columns" | "grid" | "layout" | "chart-line" | "chart-pie" | "trending-up" | "trending-down" | "activity" | "gauge" | "bug" | "wrench" | "sliders" | "monitor" | "laptop" | "tablet" | "phone-device" | "wifi" | "bluetooth" | "battery" | "plug" | "qr-code" | "fingerprint" | "accessibility" | "language" | "hourglass" | "history"`}}},items:{control:`object`,name:`items`,description:`The entries to show, as a list.`,table:{category:`Settings`,type:{summary:`DropdownMenuItem[]`,detail:`export interface DropdownMenuItem extends DropdownMenuEntry {
   items?: DropdownMenuEntry[];
-}`},defaultValue:{summary:`[]`}}},label:{control:`text`,name:`label`,description:'The text of the button that opens the menu. Without it, the text `actions` of the language of the page: "Actions" in English.',table:{category:`Settings`,type:{summary:`string`}}},open:{control:`boolean`,name:`open`,description:`Whether the menu is open.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},show:{control:`select`,options:[`both`,`icon`,`label`],name:`show`,description:`What the button shows: both, icon, or label. The label stays the accessible name.`,table:{category:`Settings`,type:{summary:`ButtonShow`,detail:`export type ButtonShow = 'both' | 'icon' | 'label';`},defaultValue:{summary:`"both"`}}},size:{control:`select`,options:[`sm`,`md`,`lg`],name:`size`,description:`The size of the button that opens the menu: sm, md, or lg.`,table:{category:`Settings`,type:{summary:`Size`,detail:`export type Size = 'sm' | 'md' | 'lg';`},defaultValue:{summary:`"md"`}}},variant:{control:`select`,options:[`plain`,`primary`,`secondary`,`tertiary`],name:`variant`,description:"The look of the button that opens the menu: primary, secondary, tertiary, or plain. Plain has no frame, fill or padding: for content of the `trigger` slot that brings its own look.",table:{category:`Settings`,type:{summary:`MenuButtonVariant | 'plain'`,detail:`export type MenuButtonVariant = 'primary' | 'secondary' | 'tertiary';`},defaultValue:{summary:`"secondary"`}}},"cf-dropdown-menu slot header":{name:`header`,description:`Content above the items of the open menu.`,control:!1,table:{category:`Slots`}},"cf-dropdown-menu slot trigger":{name:`trigger`,description:"What the button holds, in place of its label, icon and chevron. Give the button a `label` when this content has no text.",control:!1,table:{category:`Slots`}},"cf-dropdown-menu event cf-select":{name:`cf-select`,description:"When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. `detail.checked` says whether an item with a `type` is now checked.",control:!1,table:{category:`Events`,type:{summary:`MenuChoice`}}}},parameters:{docs:{description:{component:'A button that opens a list of actions. Follows the Menu Button pattern of the WAI-ARIA Authoring Practices. The button shows its label and a chevron. `icon-start` puts an icon before the label, and `show="icon"` shows only the icon: 3 dots when there is no other. With `icon-start="menu"`, for the navigation of a narrow header, the button is named "Menu" and its icon becomes a cross while the menu is open. Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a submenu. `divider: true` draws a line above the item. `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open. What opens the menu can be anything: an element with `slot="trigger"` takes the place of the label, the icon and the chevron inside the button, such as an avatar and a name. `variant="plain"` then takes the frame, the fill and the padding of a button away, so the element is all that shows. An element with `slot="header"` shows above the items, such as the name and the account of the person who is signed in.\n\n`<cf-dropdown-menu>`'}},confection:{title:`Dropdown menu`,guidance:'## When to use\n\n- A page, card, or table row has 3 or more related actions and only room for one control, such as "View details", "Export", and "Delete project" on a table row.\n- A header has no room for its navigation: a menu with `icon-start="menu"` holds the links.\n- A secondary action set belongs next to a primary action, such as "More actions" next to "Save".\n- Something other than a button with a label opens a menu, such as the avatar and the name of the person who is signed in: put it in the `trigger` slot, and set `variant="plain"` when it brings its own look.\n\n## When not to use\n\n- There is 1 action, or 2 actions that fit on the screen: use [`button`](?path=/docs/components-actions-button--docs) or [`button-group`](?path=/docs/components-actions-button-group--docs).\n- The user chooses a value for a form field: use [`select`](?path=/docs/components-inputs-select--docs).\n- The items go to other pages as site navigation, and there is room to show them: use navigation links or [`tabs`](?path=/docs/components-navigation-tabs--docs).\n- The list is long, needs search, or holds more than 10 items: use a [`combobox`](?path=/docs/components-inputs-combobox--docs) or a dedicated page.\n- The content is not a list of actions, such as a form or a description: use [`popover`](?path=/docs/components-overlays-popover--docs).\n\n## Content rules\n\n1. The trigger label names the group: "Actions", "More actions", "Export". A trigger with `show="icon"` has an accessible name that names the object: "Actions for storefront-prod".\n2. Content in the `trigger` slot that has no text, such as an avatar alone, needs a `label` that names the menu: "Account of Jordan Rivera". Content in the `header` slot says whose menu it is, in 1 or 2 lines, and holds nothing to press.\n3. Each item starts with a verb and names the result: "View details", "Export CSV", "Delete project".\n4. Use sentence case and no final period. Keep the label to 1 to 4 words.\n5. Put the most used items first and destructive items last, below a divider.\n6. Use at most 7 items. Use an icon on every item or on none.\n7. A destructive item opens a [`confirmation-dialog`](?path=/docs/components-overlays-confirmation-dialog--docs). The menu does not delete on its own.\n8. Give each group of more than 2 items a short heading: "Columns", "Order". Keep items that a person checks in a group of their own.\n9. Use `type: \'checkbox\'` for settings that go on and off, and `type: \'radio\'` for one choice out of a few. Name the setting, not the action: "Show totals".\n10. Use a submenu for choices of one kind, such as file formats, with at most 7 items. Name it so that the item and the choice read together: "Export as", then "PDF". A menu with a submenu does not scroll, so keep it to 10 items.\n11. Show a `shortcut` only when the page listens for those keys. The menu shows the text and does nothing with the keys.\n\n## Accessibility\n\n- 1.4.1 Use of color: a warning item has a label that names the destructive result, and sits below a divider.\n- 1.4.3 Contrast (minimum): item text meets 4.5:1 on [`color.background.surface-raised`](?path=/story/tokens-colors--all) in every state, in both modes.\n- 1.4.13 Content on hover or focus: the menu opens on activation only, stays open until dismissed, and Escape closes it.\n- 2.1.1 Keyboard: every action works from the keyboard. Right opens a submenu, and Left or Escape closes it.\n- 2.4.3 Focus order: focus moves into the menu on open and returns to the trigger on Escape and on choosing an item.\n- 2.4.7 Focus visible: the focus ring sits inside the item and meets 3:1.\n- 2.5.8 Target size (minimum): the trigger and every item are at least 40 px tall. A plain trigger is as large as its content: make that content at least 24 px in both directions.\n- 4.1.2 Name, role, value: the trigger sets `aria-haspopup="menu"`, `aria-expanded`, and `aria-controls`. The menu has `role="menu"` and is named by the trigger. Items have `role="menuitem"`, or `menuitemcheckbox` or `menuitemradio` with `aria-checked`. A heading names its group. A disabled item sets `aria-disabled`.\n- ARIA pattern: Menu Button (WAI-ARIA Authoring Practices).\n\n## Related items\n\n- [`button`](?path=/docs/components-actions-button--docs): the trigger is a button.\n- [`context-menu`](?path=/docs/components-navigation-context-menu--docs): the menu that opens on a right click.\n- [`button-group`](?path=/docs/components-actions-button-group--docs): related actions that stay visible.\n- [`combo-button`](?path=/docs/components-actions-combo-button--docs): one action with other ways to do it in a menu.\n- [`select`](?path=/docs/components-inputs-select--docs): the user chooses a value for a field.\n- [`confirmation-dialog`](?path=/docs/components-overlays-confirmation-dialog--docs): confirms a destructive item.\n- [`table`](?path=/docs/components-data-display-table--docs): row actions sit in the last column of a table.',components:{"cf-dropdown-menu":{attributes:{align:`align`,disabled:`disabled`,iconStart:`icon-start`,label:`label`,open:`open`,show:`show`,size:`size`,variant:`variant`},defaults:{align:`start`,disabled:!1,items:[],open:!1,show:`both`,size:`md`,variant:`secondary`}}},events:[`cf-select`]}}},C={name:`Secondary menu, open`,args:{align:`start`,disabled:!1,items:[{label:`Edit`,value:`edit`,icon:`edit`},{label:`Duplicate`,value:`duplicate`,icon:`copy`},{label:`Share`,value:`share`,icon:`link`,disabled:!0},{label:`Export as`,icon:`download`,items:[{label:`PDF`,value:`pdf`},{label:`Word`,value:`word`}]},{label:`Delete`,value:`delete`,icon:`trash`,warning:!0,divider:!0}],open:!0,show:`both`,size:`md`,variant:`secondary`,label:`Actions`,innerHTML:``},parameters:{confection:{tag:`cf-dropdown-menu`}}},w={name:`Primary large menu of choices with an icon, aligned to the end, open`,args:{align:`end`,disabled:!1,items:[{label:`Show totals`,value:`totals`,type:`checkbox`,checked:!0,shortcut:`Alt+T`,heading:`Columns`},{label:`Show notes`,value:`notes`,type:`checkbox`},{label:`Newest first`,value:`newest`,type:`radio`,checked:!0,heading:`Order`,divider:!0},{label:`Oldest first`,value:`oldest`,type:`radio`}],open:!0,show:`both`,size:`lg`,variant:`primary`,label:`View`,iconStart:`eye`,innerHTML:``},parameters:{confection:{tag:`cf-dropdown-menu`}}},T={name:`An avatar and a name open the menu, with content above the items`,args:{align:`start`,disabled:!1,items:[{label:`Profile`,value:`profile`,icon:`person`},{label:`Settings`,value:`settings`,icon:`settings`},{label:`Sign out`,value:`sign-out`,icon:`log-out`,divider:!0}],open:!0,show:`both`,size:`md`,variant:`plain`,innerHTML:`<span slot="trigger" class="cf-cluster">
+}`},defaultValue:{summary:`[]`}}},label:{control:`text`,name:`label`,description:'The text of the button that opens the menu. Without it, the text `actions` of the language of the page: "Actions" in English.',table:{category:`Settings`,type:{summary:`string`}}},open:{control:`boolean`,name:`open`,description:`Whether the menu is open.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},show:{control:`select`,options:[`both`,`icon`,`label`],name:`show`,description:`What the button shows: both, icon, or label. The label stays the accessible name.`,table:{category:`Settings`,type:{summary:`ButtonShow`,detail:`export type ButtonShow = 'both' | 'icon' | 'label';`},defaultValue:{summary:`"both"`}}},size:{control:`select`,options:[`sm`,`md`,`lg`],name:`size`,description:`The size of the button that opens the menu: sm, md, or lg.`,table:{category:`Settings`,type:{summary:`Size`,detail:`export type Size = 'sm' | 'md' | 'lg';`},defaultValue:{summary:`"md"`}}},variant:{control:`select`,options:[`plain`,`primary`,`secondary`,`tertiary`],name:`variant`,description:"The look of the button that opens the menu: primary, secondary, tertiary, or plain. Plain has no frame, fill or padding: for content of the `trigger` slot that brings its own look.",table:{category:`Settings`,type:{summary:`MenuButtonVariant | 'plain'`,detail:`export type MenuButtonVariant = 'primary' | 'secondary' | 'tertiary';`},defaultValue:{summary:`"secondary"`}}},"cf-dropdown-menu slot header":{name:`header`,description:`Content above the items of the open menu.`,control:!1,table:{category:`Slots`}},"cf-dropdown-menu slot trigger":{name:`trigger`,description:"What the button holds, in place of its label, icon and chevron. Give the button a `label` when this content has no text.",control:!1,table:{category:`Slots`}},"cf-dropdown-menu event cf-select":{name:`cf-select`,description:"When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. `detail.checked` says whether an item with a `type` is now checked.",control:!1,table:{category:`Events`,type:{summary:`MenuChoice`}}}},parameters:{docs:{description:{component:'A button that opens a list of actions. Follows the Menu Button pattern of the WAI-ARIA Authoring Practices. The button shows its label and a chevron. `icon-start` puts an icon before the label, and `show="icon"` shows only the icon: 3 dots when there is no other. With `icon-start="menu"`, for the navigation of a narrow header, the button is named "Menu" and its icon becomes a cross while the menu is open. Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a submenu. `divider: true` draws a line above the item. `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open. What opens the menu can be anything: an element with `slot="trigger"` takes the place of the label, the icon and the chevron inside the button, such as an avatar and a name. `variant="plain"` then takes the frame, the fill and the padding of a button away, so the element is all that shows. An element with `slot="header"` shows above the items, such as the name and the account of the person who is signed in.\n\n`<cf-dropdown-menu>`'}},confection:{title:`Dropdown menu`,guidance:'## When to use\n\n- A page, card, or table row has 3 or more related actions and only room for one control, such as "View details", "Export", and "Delete project" on a table row.\n- A header has no room for its navigation: a menu with `icon-start="menu"` holds the links.\n- A secondary action set belongs next to a primary action, such as "More actions" next to "Save".\n- Something other than a button with a label opens a menu, such as the avatar and the name of the person who is signed in: put it in the `trigger` slot, and set `variant="plain"` when it brings its own look.\n\n## When not to use\n\n- There is 1 action, or 2 actions that fit on the screen: use [`button`](?path=/docs/components-actions-button--docs) or [`button-group`](?path=/docs/components-actions-button-group--docs).\n- The user chooses a value for a form field: use [`select`](?path=/docs/components-inputs-select--docs).\n- The items go to other pages as site navigation, and there is room to show them: use navigation links or [`tabs`](?path=/docs/components-navigation-tabs--docs).\n- The list is long, needs search, or holds more than 10 items: use a [`combobox`](?path=/docs/components-inputs-combobox--docs) or a dedicated page.\n- The content is not a list of actions, such as a form or a description: use [`popover`](?path=/docs/components-overlays-popover--docs).\n\n## Content rules\n\n1. The trigger label names the group: "Actions", "More actions", "Export". A trigger with `show="icon"` has an accessible name that names the object: "Actions for storefront-prod".\n2. Content in the `trigger` slot that has no text, such as an avatar alone, needs a `label` that names the menu: "Account of Jordan Rivera". Content in the [`header`](?path=/docs/examples-navigation-header--docs) slot says whose menu it is, in 1 or 2 lines, and holds nothing to press.\n3. Each item starts with a verb and names the result: "View details", "Export CSV", "Delete project".\n4. Use sentence case and no final period. Keep the label to 1 to 4 words.\n5. Put the most used items first and destructive items last, below a divider.\n6. Use at most 7 items. Use an icon on every item or on none.\n7. A destructive item opens a [`confirmation-dialog`](?path=/docs/components-overlays-confirmation-dialog--docs). The menu does not delete on its own.\n8. Give each group of more than 2 items a short heading: "Columns", "Order". Keep items that a person checks in a group of their own.\n9. Use `type: \'checkbox\'` for settings that go on and off, and `type: \'radio\'` for one choice out of a few. Name the setting, not the action: "Show totals".\n10. Use a submenu for choices of one kind, such as file formats, with at most 7 items. Name it so that the item and the choice read together: "Export as", then "PDF". A menu with a submenu does not scroll, so keep it to 10 items.\n11. Show a `shortcut` only when the page listens for those keys. The menu shows the text and does nothing with the keys.\n\n## Accessibility\n\n- 1.4.1 Use of color: a warning item has a label that names the destructive result, and sits below a divider.\n- 1.4.3 Contrast (minimum): item text meets 4.5:1 on [`color.background.surface-raised`](?path=/story/tokens-colors--all) in every state, in both modes.\n- 1.4.13 Content on hover or focus: the menu opens on activation only, stays open until dismissed, and Escape closes it.\n- 2.1.1 Keyboard: every action works from the keyboard. Right opens a submenu, and Left or Escape closes it.\n- 2.4.3 Focus order: focus moves into the menu on open and returns to the trigger on Escape and on choosing an item.\n- 2.4.7 Focus visible: the focus ring sits inside the item and meets 3:1.\n- 2.5.8 Target size (minimum): the trigger and every item are at least 40 px tall. A plain trigger is as large as its content: make that content at least 24 px in both directions.\n- 4.1.2 Name, role, value: the trigger sets `aria-haspopup="menu"`, `aria-expanded`, and `aria-controls`. The menu has `role="menu"` and is named by the trigger. Items have `role="menuitem"`, or `menuitemcheckbox` or `menuitemradio` with `aria-checked`. A heading names its group. A disabled item sets `aria-disabled`.\n- ARIA pattern: Menu Button (WAI-ARIA Authoring Practices).\n\n## Related items\n\n- [`button`](?path=/docs/components-actions-button--docs): the trigger is a button.\n- [`context-menu`](?path=/docs/components-navigation-context-menu--docs): the menu that opens on a right click.\n- [`button-group`](?path=/docs/components-actions-button-group--docs): related actions that stay visible.\n- [`combo-button`](?path=/docs/components-actions-combo-button--docs): one action with other ways to do it in a menu.\n- [`select`](?path=/docs/components-inputs-select--docs): the user chooses a value for a field.\n- [`confirmation-dialog`](?path=/docs/components-overlays-confirmation-dialog--docs): confirms a destructive item.\n- [`table`](?path=/docs/components-data-display-table--docs): row actions sit in the last column of a table.',components:{"cf-dropdown-menu":{attributes:{align:`align`,disabled:`disabled`,iconStart:`icon-start`,label:`label`,open:`open`,show:`show`,size:`size`,variant:`variant`},defaults:{align:`start`,disabled:!1,items:[],open:!1,show:`both`,size:`md`,variant:`secondary`}}},events:[`cf-select`]}}},y={name:`Secondary menu, open`,args:{align:`start`,disabled:!1,items:[{label:`Edit`,value:`edit`,icon:`edit`},{label:`Duplicate`,value:`duplicate`,icon:`copy`},{label:`Share`,value:`share`,icon:`link`,disabled:!0},{label:`Export as`,icon:`download`,items:[{label:`PDF`,value:`pdf`},{label:`Word`,value:`word`}]},{label:`Delete`,value:`delete`,icon:`trash`,warning:!0,divider:!0}],open:!0,show:`both`,size:`md`,variant:`secondary`,label:`Actions`,innerHTML:``},parameters:{confection:{tag:`cf-dropdown-menu`}}},b={name:`Primary large menu of choices with an icon, aligned to the end, open`,args:{align:`end`,disabled:!1,items:[{label:`Show totals`,value:`totals`,type:`checkbox`,checked:!0,shortcut:`Alt+T`,heading:`Columns`},{label:`Show notes`,value:`notes`,type:`checkbox`},{label:`Newest first`,value:`newest`,type:`radio`,checked:!0,heading:`Order`,divider:!0},{label:`Oldest first`,value:`oldest`,type:`radio`}],open:!0,show:`both`,size:`lg`,variant:`primary`,label:`View`,iconStart:`eye`,innerHTML:``},parameters:{confection:{tag:`cf-dropdown-menu`}}},x={name:`An avatar and a name open the menu, with content above the items`,args:{align:`start`,disabled:!1,items:[{label:`Profile`,value:`profile`,icon:`person`},{label:`Settings`,value:`settings`,icon:`settings`},{label:`Sign out`,value:`sign-out`,icon:`log-out`,divider:!0}],open:!0,show:`both`,size:`md`,variant:`plain`,innerHTML:`<span slot="trigger" class="cf-cluster">
   <cf-avatar name="Jordan Rivera" size="sm" decorative></cf-avatar>
   <span class="cf-label-text">Jordan Rivera</span>
 </span>
 <div slot="header" class="cf-stack cf-stack--tight">
   <span class="cf-label-text cf-label-text--lg">Jordan Rivera</span>
   <span class="cf-helper-text">Records team</span>
-</div>`},parameters:{confection:{tag:`cf-dropdown-menu`}}},tn=[`Sample1`,`Sample2`,`Sample3`],C.parameters={...C.parameters,docs:{...C.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{confection:{tag:`cf-dropdown-menu`}}},ce=[`Sample1`,`Sample2`,`Sample3`],y.parameters={...y.parameters,docs:{...y.parameters?.docs,source:{originalSource:`{
   "name": "Secondary menu, open",
   "args": {
     "align": "start",
@@ -907,7 +458,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-dropdown-menu"
     }
   }
-}`,...C.parameters?.docs?.source}}},w.parameters={...w.parameters,docs:{...w.parameters?.docs,source:{originalSource:`{
+}`,...y.parameters?.docs?.source}}},b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{
   "name": "Primary large menu of choices with an icon, aligned to the end, open",
   "args": {
     "align": "end",
@@ -953,7 +504,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-dropdown-menu"
     }
   }
-}`,...w.parameters?.docs?.source}}},T.parameters={...T.parameters,docs:{...T.parameters?.docs,source:{originalSource:`{
+}`,...b.parameters?.docs?.source}}},x.parameters={...x.parameters,docs:{...x.parameters?.docs,source:{originalSource:`{
   "name": "An avatar and a name open the menu, with content above the items",
   "args": {
     "align": "start",
@@ -987,116 +538,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-dropdown-menu"
     }
   }
-}`,...T.parameters?.docs?.source}}}})))()}var rn=t({Sample1:()=>E,Sample2:()=>D,Sample3:()=>O,__namedExportsOrder:()=>on,default:()=>an}),an,E,D,O,on;function sn(){return(sn=e((()=>{n(),an={render:r,id:`components-navigation-global-search`,title:`Components/Navigation/Global search: cf-global-search`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},action:{control:`text`,name:`action`,description:`The address of the results page. The search is sent to it.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},disabled:{control:`boolean`,name:`disabled`,description:`Turns the field off.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},filter:{control:`boolean`,name:`filter`,description:`Narrows the suggestions by the typed text. Off means the application sets the suggestions.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`true`}}},label:{control:`text`,name:`label`,description:`The accessible name of the item, read by a screen reader.`,table:{category:`Settings`,type:{summary:`string`}}},minChars:{control:`number`,name:`minChars`,description:`How many characters must be typed before suggestions show.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`2`}}},name:{control:`text`,name:`name`,description:`The name the value is sent under with a form.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`"q"`}}},open:{control:`boolean`,name:`open`,description:`Whether the list of suggestions is open.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},placeholder:{control:`text`,name:`placeholder`,description:'Example text shown while the field is empty. Without it, the text `searchPlaceholder` of the language of the page: "Projects, budgets" in English.',table:{category:`Settings`,type:{summary:`string`}}},showLabel:{control:`boolean`,name:`showLabel`,description:`Shows the label above the field.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},suggestions:{control:`object`,name:`suggestions`,description:`Suggestions to show, as a list.`,table:{category:`Settings`,type:{summary:`SearchSuggestion[]`,detail:`export interface SearchSuggestion {
-  label: string;
-  type?: string;
-  href?: string;
-  description?: string;
-}`},defaultValue:{summary:`[]`}}},value:{control:`text`,name:`value`,description:`The text typed in the field.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-global-search event cf-search":{name:`cf-search`,description:"The user sent the query. Cancelable. `detail.query` is the text. Unless canceled, the page goes to `action` with the query.",control:!1,table:{category:`Events`,type:{summary:`{ query: string; }`}}},"cf-global-search event cf-search-input":{name:`cf-search-input`,description:"The query changed. `detail.query` is the text.",control:!1,table:{category:`Events`,type:{summary:`{ query: string; }`}}},"cf-global-search event cf-search-select":{name:`cf-search-select`,description:"The user chose a suggestion. Cancelable. `detail` is `{ label, type, href }`. Unless canceled, the page goes to `href`.",control:!1,table:{category:`Events`,type:{summary:`{ label: string; type: string; href: string; }`}}}},parameters:{docs:{description:{component:"The search field of the app header. It suggests results grouped by type and sends the full query to a results page. It follows the Combobox with Listbox Popup pattern of the WAI-ARIA Authoring Practices. `suggestions` is an array of `{ label, type, href, description }`.\n\n`<cf-global-search>`"}},confection:{title:`Global search`,guidance:'## When to use\n\n- An application or site has more than about 30 pages or records of several types, such as projects, budgets, and guides, and people look for something by name.\n- The search must work from every page, so it sits in the app header.\n\n## When not to use\n\n- The user filters the rows of one table or list: use the search field of [`filter-bar`](?path=/docs/components-inputs-filter-bar--docs).\n- The user chooses 1 value for a form field from a long list: use a combobox in [`form-field`](?path=/docs/components-inputs-form-field--docs).\n- A small site with a few pages: use navigation.\n- The search form is the main content of a page, such as a search page: use [`text-input`](?path=/docs/components-inputs-text-input--docs) with a [`button`](?path=/docs/components-actions-button--docs) on a [`search-results-page`](?path=/docs/components-page-search-results-page--docs).\n\n## Content rules\n\n1. The label names the scope: "Search Example Company Services".\n2. The placeholder gives an example, not an instruction: "Projects, budgets".\n3. A group heading is a plural noun: "Projects", "Budgets", "Guides".\n4. A title is the name of the result. The detail line names where it is: "Harbor Supply Company, Production".\n5. The last option reads "See all results for" followed by the query in quotes.\n6. The empty message is "No suggestions. Press Enter to search all results."\n\n## Accessibility\n\n- 1.3.1 Info and relationships: the form is a `search` landmark. The groups are named by their headings.\n- 1.4.1 Use of color: the active option has a bar as well as a tint.\n- 1.4.3 Contrast (minimum): text meets 4.5:1 in every state in both modes.\n- 2.1.1 Keyboard: every action works from the keyboard.\n- 2.4.7 Focus visible: focus stays in the input and the active option is visible.\n- 2.5.8 Target size (minimum): the field, the button, and every option are at least 40 px tall.\n- 3.3.2 Labels or instructions: the field has a label.\n- 4.1.2 Name, role, value: the input has `role="combobox"`, `aria-expanded`, `aria-controls`, `aria-autocomplete="list"`, and `aria-activedescendant`. The popup is a `listbox` with `option` children in `group` elements.\n- 4.1.3 Status messages: the live region announces the number of suggestions without moving focus.\n- ARIA pattern: Combobox with Listbox Popup (WAI-ARIA Authoring Practices).\n\n## Related items\n\n- [`app-header`](?path=/docs/components-navigation-app-header--docs): the header that holds it.\n- [`search-results-page`](?path=/docs/components-page-search-results-page--docs): the page that the query opens.\n- [`filter-bar`](?path=/docs/components-inputs-filter-bar--docs): the search field of a table or list.\n- [`text-input`](?path=/docs/components-inputs-text-input--docs), [`button`](?path=/docs/components-actions-button--docs): the field and the submit button follow the same tokens.\n- [`empty-state`](?path=/docs/components-feedback-empty-state--docs): with `kind="no-results"`, the page for a query with no results.',components:{"cf-global-search":{attributes:{action:`action`,disabled:`disabled`,filter:`filter`,label:`label`,minChars:`min-chars`,name:`name`,open:`open`,placeholder:`placeholder`,showLabel:`show-label`,value:`value`},defaults:{action:``,disabled:!1,filter:!0,minChars:2,name:`q`,open:!1,showLabel:!1,suggestions:[],value:``}}},events:[`cf-search`,`cf-search-input`,`cf-search-select`]}}},E={name:`Search with suggestions open`,args:{action:``,disabled:!1,filter:!0,minChars:2,name:`q`,open:!0,showLabel:!0,suggestions:[{label:`Budget 2026`,type:`Report`,href:`#budget-2026`,description:`Yearly planning`},{label:`Budget review`,type:`Meeting`,href:`#budget-review`},{label:`Storefront launch`,type:`Project`,href:`#storefront`},{label:`Records team`,type:`Team`,href:`#records-team`}],value:`bud`,label:`Search the portal`,innerHTML:``},parameters:{confection:{tag:`cf-global-search`}}},D={name:`Empty search with a placeholder`,args:{action:`#search`,disabled:!1,filter:!0,minChars:2,name:`query`,open:!1,showLabel:!1,suggestions:[{label:`Budget 2026`,type:`Report`,href:`#budget-2026`,description:`Yearly planning`},{label:`Budget review`,type:`Meeting`,href:`#budget-review`},{label:`Storefront launch`,type:`Project`,href:`#storefront`},{label:`Records team`,type:`Team`,href:`#records-team`}],value:``,placeholder:`Search reports and projects`,innerHTML:``},parameters:{confection:{tag:`cf-global-search`}}},O={name:`Search that is not available`,args:{action:``,disabled:!0,filter:!0,minChars:2,name:`q`,open:!1,showLabel:!0,suggestions:[],value:`quarterly`,label:`Search`,innerHTML:``},parameters:{confection:{tag:`cf-global-search`}}},on=[`Sample1`,`Sample2`,`Sample3`],E.parameters={...E.parameters,docs:{...E.parameters?.docs,source:{originalSource:`{
-  "name": "Search with suggestions open",
-  "args": {
-    "action": "",
-    "disabled": false,
-    "filter": true,
-    "minChars": 2,
-    "name": "q",
-    "open": true,
-    "showLabel": true,
-    "suggestions": [
-      {
-        "label": "Budget 2026",
-        "type": "Report",
-        "href": "#budget-2026",
-        "description": "Yearly planning"
-      },
-      {
-        "label": "Budget review",
-        "type": "Meeting",
-        "href": "#budget-review"
-      },
-      {
-        "label": "Storefront launch",
-        "type": "Project",
-        "href": "#storefront"
-      },
-      {
-        "label": "Records team",
-        "type": "Team",
-        "href": "#records-team"
-      }
-    ],
-    "value": "bud",
-    "label": "Search the portal",
-    "innerHTML": ""
-  },
-  "parameters": {
-    "confection": {
-      "tag": "cf-global-search"
-    }
-  }
-}`,...E.parameters?.docs?.source}}},D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
-  "name": "Empty search with a placeholder",
-  "args": {
-    "action": "#search",
-    "disabled": false,
-    "filter": true,
-    "minChars": 2,
-    "name": "query",
-    "open": false,
-    "showLabel": false,
-    "suggestions": [
-      {
-        "label": "Budget 2026",
-        "type": "Report",
-        "href": "#budget-2026",
-        "description": "Yearly planning"
-      },
-      {
-        "label": "Budget review",
-        "type": "Meeting",
-        "href": "#budget-review"
-      },
-      {
-        "label": "Storefront launch",
-        "type": "Project",
-        "href": "#storefront"
-      },
-      {
-        "label": "Records team",
-        "type": "Team",
-        "href": "#records-team"
-      }
-    ],
-    "value": "",
-    "placeholder": "Search reports and projects",
-    "innerHTML": ""
-  },
-  "parameters": {
-    "confection": {
-      "tag": "cf-global-search"
-    }
-  }
-}`,...D.parameters?.docs?.source}}},O.parameters={...O.parameters,docs:{...O.parameters?.docs,source:{originalSource:`{
-  "name": "Search that is not available",
-  "args": {
-    "action": "",
-    "disabled": true,
-    "filter": true,
-    "minChars": 2,
-    "name": "q",
-    "open": false,
-    "showLabel": true,
-    "suggestions": [],
-    "value": "quarterly",
-    "label": "Search",
-    "innerHTML": ""
-  },
-  "parameters": {
-    "confection": {
-      "tag": "cf-global-search"
-    }
-  }
-}`,...O.parameters?.docs?.source}}}})))()}var cn=t({Sample1:()=>k,Sample2:()=>A,Sample3:()=>j,__namedExportsOrder:()=>un,default:()=>ln}),ln,k,A,j,un;function dn(){return(dn=e((()=>{n(),ln={render:r,id:`components-navigation-in-page-navigation`,title:`Components/Navigation/In-page navigation: cf-in-page-navigation`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},current:{control:`text`,name:`current`,description:`The id of the section that is in view. The value that the page sets holds until a section comes into view, and above the first section.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},heading:{control:`text`,name:`heading`,description:'The text of the heading. Without it, the text `onThisPage` of the language of the page: "On this page" in English.',table:{category:`Settings`,type:{summary:`string`}}},items:{control:`object`,name:`items`,description:`The entries to show, as a list.`,table:{category:`Settings`,type:{summary:`InPageItem[]`,detail:`export interface InPageItem {
+}`,...x.parameters?.docs?.source}}}})))()}var ue=e({Sample1:()=>S,Sample2:()=>C,Sample3:()=>w,__namedExportsOrder:()=>et,default:()=>de}),de,S,C,w,et;function tt(){return(tt=t((()=>{o(),de={render:f,id:`components-navigation-in-page-navigation`,title:`Components/Navigation/In-page navigation: cf-in-page-navigation`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},current:{control:`text`,name:`current`,description:`The id of the section that is in view. The value that the page sets holds until a section comes into view, and above the first section.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},heading:{control:`text`,name:`heading`,description:'The text of the heading. Without it, the text `onThisPage` of the language of the page: "On this page" in English.',table:{category:`Settings`,type:{summary:`string`}}},items:{control:`object`,name:`items`,description:`The entries to show, as a list.`,table:{category:`Settings`,type:{summary:`InPageItem[]`,detail:`export interface InPageItem {
   readonly id: string;
   readonly label: string;
   readonly level?: number;
@@ -1137,7 +579,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`tabs\`](?path=/docs/components-navigation-tabs--docs): views that replace each other.
 - [\`accordion\`](?path=/docs/components-data-display-accordion--docs): sections that open and close.
 - [\`table-of-contents\`](?path=/docs/components-content-table-of-contents--docs): a list at the start of a document that takes its entries and numbers from the [\`section\`](?path=/docs/components-content-section--docs) elements by itself.
-- [\`heading\`](?path=/docs/components-content-heading--docs): the target of each link.`,components:{"cf-in-page-navigation":{attributes:{current:`current`,heading:`heading`,label:`label`,sticky:`sticky`},defaults:{current:``,items:[],label:``,sticky:!1}}},events:[`cf-section-change`]}}},k={name:`Sections with the current one marked`,args:{current:`eligibility`,items:[{id:`overview`,label:`Overview`},{id:`eligibility`,label:`Eligibility`},{id:`who-can-apply`,label:`Who can apply`,level:3},{id:`documents`,label:`Documents`,level:3},{id:`fees`,label:`Fees`},{id:`contact`,label:`Contact`}],label:``,sticky:!1,innerHTML:``},parameters:{confection:{tag:`cf-in-page-navigation`}}},A={name:`Custom heading and label`,args:{current:`overview`,items:[{id:`overview`,label:`Overview`},{id:`eligibility`,label:`Eligibility`},{id:`who-can-apply`,label:`Who can apply`,level:3}],label:`Guide sections`,sticky:!1,heading:`In this guide`,innerHTML:``},parameters:{confection:{tag:`cf-in-page-navigation`}}},j={name:`Sticky list with sub sections`,args:{current:`documents`,items:[{id:`overview`,label:`Overview`},{id:`eligibility`,label:`Eligibility`},{id:`who-can-apply`,label:`Who can apply`,level:3},{id:`documents`,label:`Documents`,level:3},{id:`fees`,label:`Fees`},{id:`contact`,label:`Contact`}],label:``,sticky:!0,innerHTML:``},parameters:{confection:{tag:`cf-in-page-navigation`}}},un=[`Sample1`,`Sample2`,`Sample3`],k.parameters={...k.parameters,docs:{...k.parameters?.docs,source:{originalSource:`{
+- [\`heading\`](?path=/docs/components-content-heading--docs): the target of each link.`,components:{"cf-in-page-navigation":{attributes:{current:`current`,heading:`heading`,label:`label`,sticky:`sticky`},defaults:{current:``,items:[],label:``,sticky:!1}}},events:[`cf-section-change`]}}},S={name:`Sections with the current one marked`,args:{current:`eligibility`,items:[{id:`overview`,label:`Overview`},{id:`eligibility`,label:`Eligibility`},{id:`who-can-apply`,label:`Who can apply`,level:3},{id:`documents`,label:`Documents`,level:3},{id:`fees`,label:`Fees`},{id:`contact`,label:`Contact`}],label:``,sticky:!1,innerHTML:``},parameters:{confection:{tag:`cf-in-page-navigation`}}},C={name:`Custom heading and label`,args:{current:`overview`,items:[{id:`overview`,label:`Overview`},{id:`eligibility`,label:`Eligibility`},{id:`who-can-apply`,label:`Who can apply`,level:3}],label:`Guide sections`,sticky:!1,heading:`In this guide`,innerHTML:``},parameters:{confection:{tag:`cf-in-page-navigation`}}},w={name:`Sticky list with sub sections`,args:{current:`documents`,items:[{id:`overview`,label:`Overview`},{id:`eligibility`,label:`Eligibility`},{id:`who-can-apply`,label:`Who can apply`,level:3},{id:`documents`,label:`Documents`,level:3},{id:`fees`,label:`Fees`},{id:`contact`,label:`Contact`}],label:``,sticky:!0,innerHTML:``},parameters:{confection:{tag:`cf-in-page-navigation`}}},et=[`Sample1`,`Sample2`,`Sample3`],S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
   "name": "Sections with the current one marked",
   "args": {
     "current": "eligibility",
@@ -1178,7 +620,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-in-page-navigation"
     }
   }
-}`,...k.parameters?.docs?.source}}},A.parameters={...A.parameters,docs:{...A.parameters?.docs,source:{originalSource:`{
+}`,...S.parameters?.docs?.source}}},C.parameters={...C.parameters,docs:{...C.parameters?.docs,source:{originalSource:`{
   "name": "Custom heading and label",
   "args": {
     "current": "overview",
@@ -1207,7 +649,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-in-page-navigation"
     }
   }
-}`,...A.parameters?.docs?.source}}},j.parameters={...j.parameters,docs:{...j.parameters?.docs,source:{originalSource:`{
+}`,...C.parameters?.docs?.source}}},w.parameters={...w.parameters,docs:{...w.parameters?.docs,source:{originalSource:`{
   "name": "Sticky list with sub sections",
   "args": {
     "current": "documents",
@@ -1248,10 +690,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-in-page-navigation"
     }
   }
-}`,...j.parameters?.docs?.source}}}})))()}var er=t({Sample1:()=>M,Sample2:()=>N,Sample3:()=>P,__namedExportsOrder:()=>nr,default:()=>tr}),tr,M,N,P,nr;function rr(){return(rr=e((()=>{n(),tr={render:r,id:`components-navigation-menubar`,title:`Components/Navigation/Menubar: cf-menubar`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},label:{control:`text`,name:`label`,description:'The accessible name of the bar. Without it, the text `commands` of the language of the page: "Commands" in English.',table:{category:`Settings`,type:{summary:`string`}}},menus:{control:`object`,name:`menus`,description:`The menus to show, as a list.`,table:{category:`Settings`,type:{summary:`MenubarMenu[]`,detail:`export interface MenubarMenu {
+}`,...w.parameters?.docs?.source}}}})))()}var nt=e({Sample1:()=>T,Sample2:()=>E,Sample3:()=>D,__namedExportsOrder:()=>O,default:()=>rt}),rt,T,E,D,O;function k(){return(k=t((()=>{o(),rt={render:f,id:`components-navigation-menubar`,title:`Components/Navigation/Menubar: cf-menubar`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},label:{control:`text`,name:`label`,description:'The accessible name of the bar. Without it, the text `commands` of the language of the page: "Commands" in English.',table:{category:`Settings`,type:{summary:`string`}}},menus:{control:`object`,name:`menus`,description:`The menus to show, as a list.`,table:{category:`Settings`,type:{summary:`MenubarMenu[]`,detail:`export interface MenubarMenu {
   label: string;
   items: DropdownMenuItem[];
-}`},defaultValue:{summary:`[]`}}},"cf-menubar event cf-select":{name:`cf-select`,description:"When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.",control:!1,table:{category:`Events`,type:{summary:`MenuChoice`}}}},parameters:{docs:{description:{component:"A row of menus that stays on the screen and holds the commands of an application, such as File, Edit and View. Follows the Menubar pattern of the WAI-ARIA Authoring Practices. Each entry of `menus` is `{ label, items }`. Each of its items is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a submenu. `divider: true` draws a line above the item. `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.\n\n`<cf-menubar>`"}},confection:{title:`Menubar`,guidance:'## When to use\n\n- An application has many commands for one document or record, and people need them all the time, such as "File", "Edit", and "View" in an editor.\n- The commands fall into 3 to 7 groups that people know from other programs.\n\n## When not to use\n\n- The entries go to other pages: use [`primary-navigation`](?path=/docs/components-navigation-primary-navigation--docs).\n- The page has one group of commands: use [`dropdown-menu`](?path=/docs/components-navigation-dropdown-menu--docs).\n- People use a few commands most of the time: show them as buttons in a [`button-group`](?path=/docs/components-actions-button-group--docs).\n- The commands belong to one row or item: use [`dropdown-menu`](?path=/docs/components-navigation-dropdown-menu--docs) or [`context-menu`](?path=/docs/components-navigation-context-menu--docs).\n\n## Content rules\n\n1. A menu name is one word: "File", "Edit", "View". Put the menus in the order people know from other programs, with "Help" last.\n2. Each item starts with a verb or names the thing it opens: "New document", "Keyboard shortcuts". Keep the label to 1 to 4 words.\n3. Use at most 10 items in a menu and 7 in a submenu. A menu does not scroll.\n4. Use a submenu for choices of one kind, such as file formats. Name it so that the item and the choice read together: "Export as", then "PDF".\n5. Put a destructive item last, below a divider. It opens a [`confirmation-dialog`](?path=/docs/components-overlays-confirmation-dialog--docs).\n6. Keep an item that cannot be used now in its place and set `disabled`, so that people can learn where it is.\n7. `label` names what the commands act on: "Document".\n8. Headings, shortcuts and items that a person checks follow the rules of [`dropdown-menu`](?path=/docs/components-navigation-dropdown-menu--docs).\n\n## Accessibility\n\n- 1.4.1 Use of color: a warning item has a label that names the destructive result.\n- 1.4.10 Reflow: in a narrow window the names wrap, a menu is as wide as the bar, and a submenu opens inside its menu.\n- 1.4.13 Content on hover or focus: the first menu opens on activation only. Escape closes an open menu or submenu.\n- 2.1.1 Keyboard: every command works from the keyboard. Left and Right move along the bar, Down and Up open a menu and move in it, Right opens a submenu and Left closes it. Home, End, and letters move to an item.\n- 2.4.3 Focus order: Tab stops once at the bar, and leaves it from any item. Focus returns to the menu name after a choice and on Escape.\n- 2.4.7 Focus visible: the focus ring sits inside the name or the item and meets 3:1.\n- 2.5.8 Target size (minimum): every name and item is at least 40 px tall.\n- 4.1.2 Name, role, value: the bar has `role="menubar"` and a name. Names and items have `role="menuitem"`, items that a person checks have `menuitemcheckbox` or `menuitemradio` with `aria-checked`, and those that open a menu set `aria-haspopup` and `aria-expanded`. A disabled item sets `aria-disabled`.\n- ARIA pattern: Menu and Menubar (WAI-ARIA Authoring Practices).\n\n## Related items\n\n- [`dropdown-menu`](?path=/docs/components-navigation-dropdown-menu--docs): one group of commands behind one button.\n- [`context-menu`](?path=/docs/components-navigation-context-menu--docs): the commands of one row or item.\n- [`primary-navigation`](?path=/docs/components-navigation-primary-navigation--docs): links to the main pages.\n- [`confirmation-dialog`](?path=/docs/components-overlays-confirmation-dialog--docs): confirms a destructive item.',components:{"cf-menubar":{attributes:{label:`label`},defaults:{menus:[]}}},events:[`cf-select`]}}},M={name:`Commands of a document editor`,args:{menus:[{label:`File`,items:[{label:`New document`,value:`new`},{label:`Export as`,items:[{label:`PDF`,value:`pdf`},{label:`Word`,value:`word`},{label:`Plain text`,value:`text`}]},{label:`Delete document`,value:`delete`,warning:!0,divider:!0}]},{label:`Edit`,items:[{label:`Undo`,value:`undo`,shortcut:`Ctrl+Z`},{label:`Redo`,value:`redo`,disabled:!0},{label:`Find and replace`,value:`find`,divider:!0}]},{label:`View`,items:[{label:`Zoom`,items:[{label:`100%`,value:`100`},{label:`150%`,value:`150`}]},{label:`Full screen`,value:`full`},{label:`Ruler`,value:`ruler`,type:`checkbox`,checked:!0,heading:`Show`,divider:!0}]},{label:`Help`,items:[{label:`Keyboard shortcuts`,value:`keys`},{label:`User guide`,href:`#guide`}]}],label:`Document`,innerHTML:``},parameters:{confection:{tag:`cf-menubar`}}},N={name:`Commands with icons`,args:{menus:[{label:`Record`,items:[{label:`Edit`,value:`edit`,icon:`edit`},{label:`Duplicate`,value:`copy`,icon:`copy`},{label:`Delete`,value:`delete`,icon:`trash`,warning:!0,divider:!0}]},{label:`Export`,items:[{label:`Download`,value:`download`,icon:`download`}]}],label:`Record`,innerHTML:``},parameters:{confection:{tag:`cf-menubar`}}},P={name:`One menu`,args:{menus:[{label:`Report`,items:[{label:`Print`,value:`print`},{label:`Schedule`,value:`schedule`,disabled:!0}]}],label:`Report`,innerHTML:``},parameters:{confection:{tag:`cf-menubar`}}},nr=[`Sample1`,`Sample2`,`Sample3`],M.parameters={...M.parameters,docs:{...M.parameters?.docs,source:{originalSource:`{
+}`},defaultValue:{summary:`[]`}}},"cf-menubar event cf-select":{name:`cf-select`,description:"When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.",control:!1,table:{category:`Events`,type:{summary:`MenuChoice`}}}},parameters:{docs:{description:{component:"A row of menus that stays on the screen and holds the commands of an application, such as File, Edit and View. Follows the Menubar pattern of the WAI-ARIA Authoring Practices. Each entry of `menus` is `{ label, items }`. Each of its items is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a submenu. `divider: true` draws a line above the item. `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.\n\n`<cf-menubar>`"}},confection:{title:`Menubar`,guidance:'## When to use\n\n- An application has many commands for one document or record, and people need them all the time, such as "File", "Edit", and "View" in an editor.\n- The commands fall into 3 to 7 groups that people know from other programs.\n\n## When not to use\n\n- The entries go to other pages: use [`primary-navigation`](?path=/docs/components-navigation-primary-navigation--docs).\n- The page has one group of commands: use [`dropdown-menu`](?path=/docs/components-navigation-dropdown-menu--docs).\n- People use a few commands most of the time: show them as buttons in a [`button-group`](?path=/docs/components-actions-button-group--docs).\n- The commands belong to one row or item: use [`dropdown-menu`](?path=/docs/components-navigation-dropdown-menu--docs) or [`context-menu`](?path=/docs/components-navigation-context-menu--docs).\n\n## Content rules\n\n1. A menu name is one word: "File", "Edit", "View". Put the menus in the order people know from other programs, with "Help" last.\n2. Each item starts with a verb or names the thing it opens: "New document", "Keyboard shortcuts". Keep the label to 1 to 4 words.\n3. Use at most 10 items in a menu and 7 in a submenu. A menu does not scroll.\n4. Use a submenu for choices of one kind, such as file formats. Name it so that the item and the choice read together: "Export as", then "PDF".\n5. Put a destructive item last, below a divider. It opens a [`confirmation-dialog`](?path=/docs/components-overlays-confirmation-dialog--docs).\n6. Keep an item that cannot be used now in its place and set `disabled`, so that people can learn where it is.\n7. `label` names what the commands act on: "Document".\n8. Headings, shortcuts and items that a person checks follow the rules of [`dropdown-menu`](?path=/docs/components-navigation-dropdown-menu--docs).\n\n## Accessibility\n\n- 1.4.1 Use of color: a warning item has a label that names the destructive result.\n- 1.4.10 Reflow: in a narrow window the names wrap, a menu is as wide as the bar, and a submenu opens inside its menu.\n- 1.4.13 Content on hover or focus: the first menu opens on activation only. Escape closes an open menu or submenu.\n- 2.1.1 Keyboard: every command works from the keyboard. Left and Right move along the bar, Down and Up open a menu and move in it, Right opens a submenu and Left closes it. Home, End, and letters move to an item.\n- 2.4.3 Focus order: Tab stops once at the bar, and leaves it from any item. Focus returns to the menu name after a choice and on Escape.\n- 2.4.7 Focus visible: the focus ring sits inside the name or the item and meets 3:1.\n- 2.5.8 Target size (minimum): every name and item is at least 40 px tall.\n- 4.1.2 Name, role, value: the bar has `role="menubar"` and a name. Names and items have `role="menuitem"`, items that a person checks have `menuitemcheckbox` or `menuitemradio` with `aria-checked`, and those that open a menu set `aria-haspopup` and `aria-expanded`. A disabled item sets `aria-disabled`.\n- ARIA pattern: Menu and Menubar (WAI-ARIA Authoring Practices).\n\n## Related items\n\n- [`dropdown-menu`](?path=/docs/components-navigation-dropdown-menu--docs): one group of commands behind one button.\n- [`context-menu`](?path=/docs/components-navigation-context-menu--docs): the commands of one row or item.\n- [`primary-navigation`](?path=/docs/components-navigation-primary-navigation--docs): links to the main pages.\n- [`confirmation-dialog`](?path=/docs/components-overlays-confirmation-dialog--docs): confirms a destructive item.',components:{"cf-menubar":{attributes:{label:`label`},defaults:{menus:[]}}},events:[`cf-select`]}}},T={name:`Commands of a document editor`,args:{menus:[{label:`File`,items:[{label:`New document`,value:`new`},{label:`Export as`,items:[{label:`PDF`,value:`pdf`},{label:`Word`,value:`word`},{label:`Plain text`,value:`text`}]},{label:`Delete document`,value:`delete`,warning:!0,divider:!0}]},{label:`Edit`,items:[{label:`Undo`,value:`undo`,shortcut:`Ctrl+Z`},{label:`Redo`,value:`redo`,disabled:!0},{label:`Find and replace`,value:`find`,divider:!0}]},{label:`View`,items:[{label:`Zoom`,items:[{label:`100%`,value:`100`},{label:`150%`,value:`150`}]},{label:`Full screen`,value:`full`},{label:`Ruler`,value:`ruler`,type:`checkbox`,checked:!0,heading:`Show`,divider:!0}]},{label:`Help`,items:[{label:`Keyboard shortcuts`,value:`keys`},{label:`User guide`,href:`#guide`}]}],label:`Document`,innerHTML:``},parameters:{confection:{tag:`cf-menubar`}}},E={name:`Commands with icons`,args:{menus:[{label:`Record`,items:[{label:`Edit`,value:`edit`,icon:`edit`},{label:`Duplicate`,value:`copy`,icon:`copy`},{label:`Delete`,value:`delete`,icon:`trash`,warning:!0,divider:!0}]},{label:`Export`,items:[{label:`Download`,value:`download`,icon:`download`}]}],label:`Record`,innerHTML:``},parameters:{confection:{tag:`cf-menubar`}}},D={name:`One menu`,args:{menus:[{label:`Report`,items:[{label:`Print`,value:`print`},{label:`Schedule`,value:`schedule`,disabled:!0}]}],label:`Report`,innerHTML:``},parameters:{confection:{tag:`cf-menubar`}}},O=[`Sample1`,`Sample2`,`Sample3`],T.parameters={...T.parameters,docs:{...T.parameters?.docs,source:{originalSource:`{
   "name": "Commands of a document editor",
   "args": {
     "menus": [
@@ -1359,7 +801,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-menubar"
     }
   }
-}`,...M.parameters?.docs?.source}}},N.parameters={...N.parameters,docs:{...N.parameters?.docs,source:{originalSource:`{
+}`,...T.parameters?.docs?.source}}},E.parameters={...E.parameters,docs:{...E.parameters?.docs,source:{originalSource:`{
   "name": "Commands with icons",
   "args": {
     "menus": [
@@ -1404,7 +846,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-menubar"
     }
   }
-}`,...N.parameters?.docs?.source}}},P.parameters={...P.parameters,docs:{...P.parameters?.docs,source:{originalSource:`{
+}`,...E.parameters?.docs?.source}}},D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
   "name": "One menu",
   "args": {
     "menus": [
@@ -1431,7 +873,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-menubar"
     }
   }
-}`,...P.parameters?.docs?.source}}}})))()}var ir=t({Sample1:()=>F,Sample2:()=>I,Sample3:()=>L,__namedExportsOrder:()=>or,default:()=>ar}),ar,F,I,L,or;function sr(){return(sr=e((()=>{n(),ar={render:r,id:`components-navigation-pagination`,title:`Components/Navigation/Pagination: cf-pagination`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},current:{control:`number`,name:`current`,description:`The current page, kept inside 1 and the number of pages. Kept up to date by the component.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`1`}}},hrefTemplate:{control:`text`,name:`hrefTemplate`,description:`The address of a page, with {page} where the page number goes. With it the controls are links.`,table:{category:`Settings`,type:{summary:`string`}}},label:{control:`text`,name:`label`,description:'The accessible name of the navigation. Without it, the text `pagination` of the language of the page: "Pagination" in English.',table:{category:`Settings`,type:{summary:`string`}}},noun:{control:`text`,name:`noun`,description:'The word for the items in the summary text, such as results. Without it, the text `results` of the language of the page: "results" in English.',table:{category:`Settings`,type:{summary:`string`}}},page:{control:`number`,name:`page`,description:`The current page, starting at 1.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`1`}}},pageSize:{control:`number`,name:`pageSize`,description:`The number of items on a page.`,table:{category:`Settings`,type:{summary:`number`}}},pageSizeOptions:{control:`object`,name:`pageSizeOptions`,description:`The page sizes offered, as a list or as numbers separated by commas, such as "10, 20, 50".`,table:{category:`Settings`,type:{summary:`string | number[]`}}},pages:{control:`number`,name:`pages`,description:`The number of pages, kept up to date by the component.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`1`}}},totalItems:{control:`number`,name:`totalItems`,description:`The number of items in the whole list. With a page size it sets the number of pages and the summary text.`,table:{category:`Settings`,type:{summary:`number`}}},totalPages:{control:`number`,name:`totalPages`,description:`The number of pages. Used when the number of items is not set.`,table:{category:`Settings`,type:{summary:`number`}}},"cf-pagination event cf-page-change":{name:`cf-page-change`,description:"When the user selects a page in button mode. `detail.page` is the new page, starting at 1.",control:!1,table:{category:`Events`,type:{summary:`{ page: number; }`}}},"cf-pagination event cf-page-size-change":{name:`cf-page-size-change`,description:"When the user picks a page size. `detail.pageSize` is the new size and `detail.page` is the page that keeps the first visible item in view.",control:!1,table:{category:`Events`,type:{summary:`{ pageSize: number; page: number; }`}}}},parameters:{docs:{description:{component:"Controls that move between pages of a long list. With `href-template` the controls are links. Without it they are buttons, and the component fires `cf-page-change`.\n\n`<cf-pagination>`"}},confection:{title:`Pagination`,guidance:`## When to use
+}`,...D.parameters?.docs?.source}}}})))()}var it=e({Sample1:()=>j,Sample2:()=>M,Sample3:()=>N,__namedExportsOrder:()=>P,default:()=>A}),A,j,M,N,P;function F(){return(F=t((()=>{o(),A={render:f,id:`components-navigation-pagination`,title:`Components/Navigation/Pagination: cf-pagination`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},current:{control:`number`,name:`current`,description:`The current page, kept inside 1 and the number of pages. Kept up to date by the component.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`1`}}},hrefTemplate:{control:`text`,name:`hrefTemplate`,description:`The address of a page, with {page} where the page number goes. With it the controls are links.`,table:{category:`Settings`,type:{summary:`string`}}},label:{control:`text`,name:`label`,description:'The accessible name of the navigation. Without it, the text `pagination` of the language of the page: "Pagination" in English.',table:{category:`Settings`,type:{summary:`string`}}},noun:{control:`text`,name:`noun`,description:'The word for the items in the summary text, such as results. Without it, the text `results` of the language of the page: "results" in English.',table:{category:`Settings`,type:{summary:`string`}}},page:{control:`number`,name:`page`,description:`The current page, starting at 1.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`1`}}},pageSize:{control:`number`,name:`pageSize`,description:`The number of items on a page.`,table:{category:`Settings`,type:{summary:`number`}}},pageSizeOptions:{control:`object`,name:`pageSizeOptions`,description:`The page sizes offered, as a list or as numbers separated by commas, such as "10, 20, 50".`,table:{category:`Settings`,type:{summary:`string | number[]`}}},pages:{control:`number`,name:`pages`,description:`The number of pages, kept up to date by the component.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`1`}}},totalItems:{control:`number`,name:`totalItems`,description:`The number of items in the whole list. With a page size it sets the number of pages and the summary text.`,table:{category:`Settings`,type:{summary:`number`}}},totalPages:{control:`number`,name:`totalPages`,description:`The number of pages. Used when the number of items is not set.`,table:{category:`Settings`,type:{summary:`number`}}},"cf-pagination event cf-page-change":{name:`cf-page-change`,description:"When the user selects a page in button mode. `detail.page` is the new page, starting at 1.",control:!1,table:{category:`Events`,type:{summary:`{ page: number; }`}}},"cf-pagination event cf-page-size-change":{name:`cf-page-size-change`,description:"When the user picks a page size. `detail.pageSize` is the new size and `detail.page` is the page that keeps the first visible item in view.",control:!1,table:{category:`Events`,type:{summary:`{ pageSize: number; page: number; }`}}}},parameters:{docs:{description:{component:"Controls that move between pages of a long list. With `href-template` the controls are links. Without it they are buttons, and the component fires `cf-page-change`.\n\n`<cf-pagination>`"}},confection:{title:`Pagination`,guidance:`## When to use
 
 - A list or table has more items than fit on one page, such as 236 audit log entries.
 - The user needs to find a position in the list, return to it, or tell someone else which page it is on.
@@ -1471,7 +913,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`button\`](?path=/docs/components-actions-button--docs): "Load more" for a feed.
 - [\`link\`](?path=/docs/components-actions-link--docs): the page links are links.
 - [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs): a menu of actions.
-- [\`breadcrumb\`](?path=/docs/components-navigation-breadcrumb--docs), [\`tabs\`](?path=/docs/components-navigation-tabs--docs): navigation between pages and views of a site.`,components:{"cf-pagination":{attributes:{current:`current`,hrefTemplate:`href-template`,label:`label`,noun:`noun`,page:`page`,pageSize:`page-size`,pageSizeOptions:`page-size-options`,pages:`pages`,totalItems:`total-items`,totalPages:`total-pages`},defaults:{current:1,page:1,pages:1}}},events:[`cf-page-change`,`cf-page-size-change`]}}},F={name:`Page numbers in the middle of ten pages`,args:{current:1,page:5,pages:1,totalPages:10,innerHTML:``},parameters:{confection:{tag:`cf-pagination`}}},I={name:`Items with a page size choice`,args:{current:1,page:3,pages:1,totalItems:248,pageSize:25,pageSizeOptions:[10,25,50],noun:`records`,innerHTML:``},parameters:{confection:{tag:`cf-pagination`}}},L={name:`Links to pages`,args:{current:1,page:2,pages:1,totalPages:6,hrefTemplate:`#page-{page}`,label:`Search result pages`,innerHTML:``},parameters:{confection:{tag:`cf-pagination`}}},or=[`Sample1`,`Sample2`,`Sample3`],F.parameters={...F.parameters,docs:{...F.parameters?.docs,source:{originalSource:`{
+- [\`breadcrumb\`](?path=/docs/components-navigation-breadcrumb--docs), [\`tabs\`](?path=/docs/components-navigation-tabs--docs): navigation between pages and views of a site.`,components:{"cf-pagination":{attributes:{current:`current`,hrefTemplate:`href-template`,label:`label`,noun:`noun`,page:`page`,pageSize:`page-size`,pageSizeOptions:`page-size-options`,pages:`pages`,totalItems:`total-items`,totalPages:`total-pages`},defaults:{current:1,page:1,pages:1}}},events:[`cf-page-change`,`cf-page-size-change`]}}},j={name:`Page numbers in the middle of ten pages`,args:{current:1,page:5,pages:1,totalPages:10,innerHTML:``},parameters:{confection:{tag:`cf-pagination`}}},M={name:`Items with a page size choice`,args:{current:1,page:3,pages:1,totalItems:248,pageSize:25,pageSizeOptions:[10,25,50],noun:`records`,innerHTML:``},parameters:{confection:{tag:`cf-pagination`}}},N={name:`Links to pages`,args:{current:1,page:2,pages:1,totalPages:6,hrefTemplate:`#page-{page}`,label:`Search result pages`,innerHTML:``},parameters:{confection:{tag:`cf-pagination`}}},P=[`Sample1`,`Sample2`,`Sample3`],j.parameters={...j.parameters,docs:{...j.parameters?.docs,source:{originalSource:`{
   "name": "Page numbers in the middle of ten pages",
   "args": {
     "current": 1,
@@ -1485,7 +927,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-pagination"
     }
   }
-}`,...F.parameters?.docs?.source}}},I.parameters={...I.parameters,docs:{...I.parameters?.docs,source:{originalSource:`{
+}`,...j.parameters?.docs?.source}}},M.parameters={...M.parameters,docs:{...M.parameters?.docs,source:{originalSource:`{
   "name": "Items with a page size choice",
   "args": {
     "current": 1,
@@ -1506,7 +948,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-pagination"
     }
   }
-}`,...I.parameters?.docs?.source}}},L.parameters={...L.parameters,docs:{...L.parameters?.docs,source:{originalSource:`{
+}`,...M.parameters?.docs?.source}}},N.parameters={...N.parameters,docs:{...N.parameters?.docs,source:{originalSource:`{
   "name": "Links to pages",
   "args": {
     "current": 1,
@@ -1522,7 +964,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-pagination"
     }
   }
-}`,...L.parameters?.docs?.source}}}})))()}var cr=t({Sample1:()=>R,Sample2:()=>z,Sample3:()=>B,__namedExportsOrder:()=>ur,default:()=>lr}),lr,R,z,B,ur;function dr(){return(dr=e((()=>{n(),lr={render:r,id:`components-navigation-previous-and-next-pager`,title:`Components/Navigation/Previous and next pager: cf-previous-and-next-pager`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},label:{control:`text`,name:`label`,description:'The accessible name of the pager. Without it, the text `previousAndNext` of the language of the page: "Previous and next pages" in English.',table:{category:`Settings`,type:{summary:`string`}}},next:{control:`text`,name:`next`,description:`The title of the next page. With no title the next link is not drawn.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},nextHref:{control:`text`,name:`nextHref`,description:`The address of the link to the next page.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`"#"`}}},previous:{control:`text`,name:`previous`,description:`The title of the previous page. With no title the previous link is not drawn.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},previousHref:{control:`text`,name:`previousHref`,description:`The address of the link to the previous page.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`"#"`}}}},parameters:{docs:{description:{component:`A previous and next pager moves along a sequence of pages. The titles of the target pages are attributes. A side with no title is not drawn.
+}`,...N.parameters?.docs?.source}}}})))()}var at=e({Sample1:()=>L,Sample2:()=>R,Sample3:()=>z,__namedExportsOrder:()=>B,default:()=>I}),I,L,R,z,B;function V(){return(V=t((()=>{o(),I={render:f,id:`components-navigation-previous-and-next-pager`,title:`Components/Navigation/Previous and next pager: cf-previous-and-next-pager`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},label:{control:`text`,name:`label`,description:'The accessible name of the pager. Without it, the text `previousAndNext` of the language of the page: "Previous and next pages" in English.',table:{category:`Settings`,type:{summary:`string`}}},next:{control:`text`,name:`next`,description:`The title of the next page. With no title the next link is not drawn.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},nextHref:{control:`text`,name:`nextHref`,description:`The address of the link to the next page.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`"#"`}}},previous:{control:`text`,name:`previous`,description:`The title of the previous page. With no title the previous link is not drawn.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},previousHref:{control:`text`,name:`previousHref`,description:`The address of the link to the previous page.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`"#"`}}}},parameters:{docs:{description:{component:`A previous and next pager moves along a sequence of pages. The titles of the target pages are attributes. A side with no title is not drawn.
 
 \`<cf-previous-and-next-pager>\``}},confection:{title:`Previous and next pager`,guidance:`## When to use
 
@@ -1532,7 +974,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## When not to use
 
 - The pages are results of a search or rows of a list with a known total: use [\`pagination\`](?path=/docs/components-navigation-pagination--docs).
-- The user completes a form step by step: use [\`multi-step-form\`](?path=/docs/components-page-multi-step-form--docs) with Back and Continue buttons.
+- The user completes a form step by step: use [\`stepper\`](?path=/docs/components-navigation-stepper--docs), which has Back and Continue buttons.
 - The pages are peers that can be read in any order: use [\`side-navigation\`](?path=/docs/components-navigation-side-navigation--docs) or [\`tabs\`](?path=/docs/components-navigation-tabs--docs).
 - The only link is to the parent page: use [\`link\`](?path=/docs/components-actions-link--docs) with \`arrow="start"\`.
 
@@ -1559,7 +1001,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`pagination\`](?path=/docs/components-navigation-pagination--docs): numbered pages of results.
 - [\`link\`](?path=/docs/components-actions-link--docs): with \`arrow="start"\`, the link to the parent page.
 - [\`stepper\`](?path=/docs/components-navigation-stepper--docs): shows the position in a flow of steps.
-- [\`side-navigation\`](?path=/docs/components-navigation-side-navigation--docs): the complete list of pages in the guide.`,components:{"cf-previous-and-next-pager":{attributes:{label:`label`,next:`next`,nextHref:`next-href`,previous:`previous`,previousHref:`previous-href`},defaults:{next:``,nextHref:`#`,previous:``,previousHref:`#`}}},events:[]}}},R={name:`Previous and next pages`,args:{next:`Configuration`,nextHref:`#configuration`,previous:`Getting started`,previousHref:`#getting-started`,innerHTML:``},parameters:{confection:{tag:`cf-previous-and-next-pager`}}},z={name:`First page with only a next link`,args:{next:`Installation`,nextHref:`#installation`,previous:``,previousHref:`#`,label:`Guide pages`,innerHTML:``},parameters:{confection:{tag:`cf-previous-and-next-pager`}}},B={name:`Last page with only a previous link`,args:{next:``,nextHref:`#`,previous:`Troubleshooting`,previousHref:`#troubleshooting`,innerHTML:``},parameters:{confection:{tag:`cf-previous-and-next-pager`}}},ur=[`Sample1`,`Sample2`,`Sample3`],R.parameters={...R.parameters,docs:{...R.parameters?.docs,source:{originalSource:`{
+- [\`side-navigation\`](?path=/docs/components-navigation-side-navigation--docs): the complete list of pages in the guide.`,components:{"cf-previous-and-next-pager":{attributes:{label:`label`,next:`next`,nextHref:`next-href`,previous:`previous`,previousHref:`previous-href`},defaults:{next:``,nextHref:`#`,previous:``,previousHref:`#`}}},events:[]}}},L={name:`Previous and next pages`,args:{next:`Configuration`,nextHref:`#configuration`,previous:`Getting started`,previousHref:`#getting-started`,innerHTML:``},parameters:{confection:{tag:`cf-previous-and-next-pager`}}},R={name:`First page with only a next link`,args:{next:`Installation`,nextHref:`#installation`,previous:``,previousHref:`#`,label:`Guide pages`,innerHTML:``},parameters:{confection:{tag:`cf-previous-and-next-pager`}}},z={name:`Last page with only a previous link`,args:{next:``,nextHref:`#`,previous:`Troubleshooting`,previousHref:`#troubleshooting`,innerHTML:``},parameters:{confection:{tag:`cf-previous-and-next-pager`}}},B=[`Sample1`,`Sample2`,`Sample3`],L.parameters={...L.parameters,docs:{...L.parameters?.docs,source:{originalSource:`{
   "name": "Previous and next pages",
   "args": {
     "next": "Configuration",
@@ -1573,7 +1015,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-previous-and-next-pager"
     }
   }
-}`,...R.parameters?.docs?.source}}},z.parameters={...z.parameters,docs:{...z.parameters?.docs,source:{originalSource:`{
+}`,...L.parameters?.docs?.source}}},R.parameters={...R.parameters,docs:{...R.parameters?.docs,source:{originalSource:`{
   "name": "First page with only a next link",
   "args": {
     "next": "Installation",
@@ -1588,7 +1030,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-previous-and-next-pager"
     }
   }
-}`,...z.parameters?.docs?.source}}},B.parameters={...B.parameters,docs:{...B.parameters?.docs,source:{originalSource:`{
+}`,...R.parameters?.docs?.source}}},z.parameters={...z.parameters,docs:{...z.parameters?.docs,source:{originalSource:`{
   "name": "Last page with only a previous link",
   "args": {
     "next": "",
@@ -1602,9 +1044,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-previous-and-next-pager"
     }
   }
-}`,...B.parameters?.docs?.source}}}})))()}var ei=t({Sample1:()=>V,Sample2:()=>H,Sample3:()=>U,__namedExportsOrder:()=>ni,default:()=>ti}),ti,V,H,U,ni;function ri(){return(ri=e((()=>{n(),ti={render:r,id:`components-navigation-primary-navigation`,title:`Components/Navigation/Primary navigation: cf-primary-navigation`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},items:{control:`object`,name:`items`,description:"The entries to show, as a list. An entry with `children` is a group that opens a panel of links.",table:{category:`Settings`,type:{summary:`PrimaryNavigationItem[]`,detail:`export type PrimaryNavigationItem = PrimaryNavigationLink | PrimaryNavigationGroup;`},defaultValue:{summary:`[]`}}},label:{control:`text`,name:`label`,description:'The accessible name of the navigation. Without it, the text `primary` of the language of the page: "Primary" in English.',table:{category:`Settings`,type:{summary:`string`}}},moreLabel:{control:`text`,name:`moreLabel`,description:'The label of the group that holds the entries that do not fit. Without it, the text `more` of the language of the page: "More" in English.',table:{category:`Settings`,type:{summary:`string`}}},overflow:{control:`select`,options:[`wrap`,`more`],name:`overflow`,description:`What the row does with entries that do not fit: wrap puts them on a new line, more moves them into a group at the end of the row.`,table:{category:`Settings`,type:{summary:`'wrap' | 'more'`},defaultValue:{summary:`"wrap"`}}},variant:{control:`select`,options:[`default`,`on-brand`],name:`variant`,description:`The look of the navigation: default or on-brand.`,table:{category:`Settings`,type:{summary:`'default' | 'on-brand'`},defaultValue:{summary:`"default"`}}}},parameters:{docs:{description:{component:'The main sections of an application. It is a horizontal row at the wide range and a vertical list below it. It responds to the width of the nearest container, so inside an app header it follows the header. An entry with `children` is a group: a button that opens a panel of links, below the button in the row and in place in the list. It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices. With `overflow="more"` the entries that do not fit in the row move into a group of their own at its end.\n\n`<cf-primary-navigation>`'}},confection:{title:`Primary navigation`,guidance:`## When to use
+}`,...z.parameters?.docs?.source}}}})))()}var ot=e({Sample1:()=>H,Sample2:()=>U,Sample3:()=>W,__namedExportsOrder:()=>ct,default:()=>st}),st,H,U,W,ct;function lt(){return(lt=t((()=>{o(),st={render:f,id:`components-navigation-primary-navigation`,title:`Components/Navigation/Primary navigation: cf-primary-navigation`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},collapsible:{control:`boolean`,name:`collapsible`,description:`Whether the list waits behind a menu button below the wide range.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},items:{control:`object`,name:`items`,description:"The entries to show, as a list. An entry with `children` is a group that opens a panel of links.",table:{category:`Settings`,type:{summary:`PrimaryNavigationItem[]`,detail:`export type PrimaryNavigationItem = PrimaryNavigationLink | PrimaryNavigationGroup;`},defaultValue:{summary:`[]`}}},label:{control:`text`,name:`label`,description:'The accessible name of the navigation. Without it, the text `primary` of the language of the page: "Primary" in English.',table:{category:`Settings`,type:{summary:`string`}}},moreLabel:{control:`text`,name:`moreLabel`,description:'The label of the group that holds the entries that do not fit. Without it, the text `more` of the language of the page: "More" in English.',table:{category:`Settings`,type:{summary:`string`}}},open:{control:`boolean`,name:`open`,description:`Whether the list behind the menu button is open.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},overflow:{control:`select`,options:[`wrap`,`more`],name:`overflow`,description:`What the row does with entries that do not fit: wrap puts them on a new line, more moves them into a group at the end of the row.`,table:{category:`Settings`,type:{summary:`'wrap' | 'more'`},defaultValue:{summary:`"wrap"`}}},toggleLabel:{control:`text`,name:`toggleLabel`,description:'The text of the menu button. Without it, the text `menu` of the language of the page: "Menu" in English.',table:{category:`Settings`,type:{summary:`string`}}},variant:{control:`select`,options:[`default`,`on-brand`],name:`variant`,description:`The look of the navigation: default or on-brand.`,table:{category:`Settings`,type:{summary:`'default' | 'on-brand'`},defaultValue:{summary:`"default"`}}},"cf-primary-navigation event cf-toggle":{name:`cf-toggle`,description:"When the list behind the menu button opens or closes. The detail holds `open`.",control:!1,table:{category:`Events`,type:{summary:`{ open: boolean; }`}}}},parameters:{docs:{description:{component:'The main sections of an application. It is a horizontal row at the wide range and a vertical list below it. It responds to the width of the nearest container, so inside an app header it follows the header. An entry with `children` is a group: a button that opens a panel of links, below the button in the row and in place in the list. It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices. With `overflow="more"` the entries that do not fit in the row move into a group of their own at its end. With `collapsible` the list below the wide range waits behind a menu button: Escape, a press outside, focus that leaves, and a chosen link close it again.\n\n`<cf-primary-navigation>`'}},confection:{title:`Primary navigation`,guidance:`## When to use
 
-- Link the 3 to 6 main sections of an application from the navigation slot of [\`app-header\`](?path=/docs/components-navigation-app-header--docs).
+- Link the 3 to 6 main sections of an application from its header.
+- Set \`collapsible\` in a header, so the list waits behind a menu button where there is little room.
 - Show the current section so that users know where they are.
 - Group the pages of a section under one button when users often go straight to one of them.
 
@@ -1640,20 +1083,21 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- [\`app-header\`](?path=/docs/components-navigation-app-header--docs): holds the navigation in its navigation slot.
+- [\`band\`](?path=/docs/components-layout-primitives-band--docs): the bar of the header that holds the navigation. On a brand band use \`variant="on-brand"\`.
 - [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs): a menu of actions, not of pages.
 - [\`side-navigation\`](?path=/docs/components-navigation-side-navigation--docs): the navigation for the pages inside one section.
 - [\`tabs\`](?path=/docs/components-navigation-tabs--docs): switches views on one page.
-- [\`breadcrumb\`](?path=/docs/components-navigation-breadcrumb--docs): shows the path to the current page.`,components:{"cf-primary-navigation":{attributes:{label:`label`,moreLabel:`more-label`,overflow:`overflow`,variant:`variant`},defaults:{items:[],overflow:`wrap`,variant:`default`}}},events:[]}}},V={name:`Default navigation`,args:{items:[{href:`#home`,label:`Home`,current:!0},{href:`#projects`,label:`Projects`},{href:`#reports`,label:`Reports`},{href:`#team`,label:`Team`},{href:`#help`,label:`Help`}],overflow:`wrap`,variant:`default`,innerHTML:``},parameters:{confection:{tag:`cf-primary-navigation`}}},H={name:`Navigation on a brand color, with a More button for the entries that do not fit`,args:{innerHTML:`<div style="max-inline-size: 54rem; background: var(--cf-color-background-brand)">
+- [\`breadcrumb\`](?path=/docs/components-navigation-breadcrumb--docs): shows the path to the current page.`,components:{"cf-primary-navigation":{attributes:{collapsible:`collapsible`,label:`label`,moreLabel:`more-label`,open:`open`,overflow:`overflow`,toggleLabel:`toggle-label`,variant:`variant`},defaults:{collapsible:!1,items:[],open:!1,overflow:`wrap`,variant:`default`}}},events:[`cf-toggle`]}}},H={name:`Navigation that waits behind a menu button where there is little room`,args:{collapsible:!0,items:[{href:`#home`,label:`Home`,current:!0},{href:`#projects`,label:`Projects`},{href:`#reports`,label:`Reports`},{href:`#team`,label:`Team`},{href:`#help`,label:`Help`}],open:!1,overflow:`wrap`,variant:`default`,innerHTML:``},parameters:{confection:{tag:`cf-primary-navigation`}}},U={name:`Navigation on a brand color, with a More button for the entries that do not fit`,args:{innerHTML:`<div style="max-inline-size: 54rem; background: var(--cf-color-background-brand)">
   <cf-primary-navigation
     variant="on-brand"
     overflow="more"
     label="Main"
     data-inner="navigation"
   ></cf-primary-navigation>
-</div>`,innerSettings:{navigation:{items:[{href:`#home`,label:`Home`},{href:`#records`,label:`Records and requests`,current:!0},{href:`#reports`,label:`Reports and statistics`},{href:`#funding`,label:`Grants and funding`},{label:`Community programs`,children:[{href:`#events`,label:`Events`},{href:`#volunteers`,label:`Volunteers`}]},{href:`#help`,label:`Help and support`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},U={name:`Groups that open a panel`,args:{items:[{href:`#home`,label:`Home`},{label:`Records`,children:[{href:`#search`,label:`Search records`},{href:`#requests`,label:`Requests`,current:!0},{href:`#archive`,label:`Archive`}]},{href:`#reports`,label:`Reports`},{label:`Help`,children:[{href:`#guides`,label:`Guides`},{href:`#contact`,label:`Contact the support team`}]}],overflow:`wrap`,variant:`default`,label:`Sections`,innerHTML:``},parameters:{confection:{tag:`cf-primary-navigation`}}},ni=[`Sample1`,`Sample2`,`Sample3`],V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
-  "name": "Default navigation",
+</div>`,innerSettings:{navigation:{items:[{href:`#home`,label:`Home`},{href:`#records`,label:`Records and requests`,current:!0},{href:`#reports`,label:`Reports and statistics`},{href:`#funding`,label:`Grants and funding`},{label:`Community programs`,children:[{href:`#events`,label:`Events`},{href:`#volunteers`,label:`Volunteers`}]},{href:`#help`,label:`Help and support`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},W={name:`Groups that open a panel`,args:{collapsible:!1,items:[{href:`#home`,label:`Home`},{label:`Records`,children:[{href:`#search`,label:`Search records`},{href:`#requests`,label:`Requests`,current:!0},{href:`#archive`,label:`Archive`}]},{href:`#reports`,label:`Reports`},{label:`Help`,children:[{href:`#guides`,label:`Guides`},{href:`#contact`,label:`Contact the support team`}]}],open:!1,overflow:`wrap`,variant:`default`,label:`Sections`,innerHTML:``},parameters:{confection:{tag:`cf-primary-navigation`}}},ct=[`Sample1`,`Sample2`,`Sample3`],H.parameters={...H.parameters,docs:{...H.parameters?.docs,source:{originalSource:`{
+  "name": "Navigation that waits behind a menu button where there is little room",
   "args": {
+    "collapsible": true,
     "items": [
       {
         "href": "#home",
@@ -1677,6 +1121,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
         "label": "Help"
       }
     ],
+    "open": false,
     "overflow": "wrap",
     "variant": "default",
     "innerHTML": ""
@@ -1686,7 +1131,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-primary-navigation"
     }
   }
-}`,...V.parameters?.docs?.source}}},H.parameters={...H.parameters,docs:{...H.parameters?.docs,source:{originalSource:`{
+}`,...H.parameters?.docs?.source}}},U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
   "name": "Navigation on a brand color, with a More button for the entries that do not fit",
   "args": {
     "innerHTML": "<div style=\\"max-inline-size: 54rem; background: var(--cf-color-background-brand)\\">\\n  <cf-primary-navigation\\n    variant=\\"on-brand\\"\\n    overflow=\\"more\\"\\n    label=\\"Main\\"\\n    data-inner=\\"navigation\\"\\n  ></cf-primary-navigation>\\n</div>",
@@ -1739,9 +1184,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...H.parameters?.docs?.source}}},U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
+}`,...U.parameters?.docs?.source}}},W.parameters={...W.parameters,docs:{...W.parameters?.docs,source:{originalSource:`{
   "name": "Groups that open a panel",
   "args": {
+    "collapsible": false,
     "items": [
       {
         "href": "#home",
@@ -1783,6 +1229,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
         ]
       }
     ],
+    "open": false,
     "overflow": "wrap",
     "variant": "default",
     "label": "Sections",
@@ -1793,7 +1240,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-primary-navigation"
     }
   }
-}`,...U.parameters?.docs?.source}}}})))()}var ii=t({Sample1:()=>W,Sample2:()=>G,Sample3:()=>K,__namedExportsOrder:()=>q,default:()=>ai}),ai,W,G,K,q;function oi(){return(oi=e((()=>{n(),ai={render:r,id:`components-navigation-side-navigation`,title:`Components/Navigation/Side navigation: cf-side-navigation`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},collapsed:{control:`boolean`,name:`collapsed`,description:`Draws a rail of icons in place of the list of fixed width.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},items:{control:`object`,name:`items`,description:`The entries to show, as a list.`,table:{category:`Settings`,type:{summary:`SideNavigationItem[]`,detail:`export interface SideNavigationItem {
+}`,...W.parameters?.docs?.source}}}})))()}var ut=e({Sample1:()=>G,Sample2:()=>K,Sample3:()=>q,__namedExportsOrder:()=>en,default:()=>dt}),dt,G,K,q,en;function tn(){return(tn=t((()=>{o(),dt={render:f,id:`components-navigation-side-navigation`,title:`Components/Navigation/Side navigation: cf-side-navigation`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},collapsed:{control:`boolean`,name:`collapsed`,description:`Draws a rail of icons in place of the list of fixed width.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},items:{control:`object`,name:`items`,description:`The entries to show, as a list.`,table:{category:`Settings`,type:{summary:`SideNavigationItem[]`,detail:`export interface SideNavigationItem {
   readonly label: string;
   readonly href?: string;
   readonly current?: boolean;
@@ -1833,10 +1280,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Related items
 
 - [\`primary-navigation\`](?path=/docs/components-navigation-primary-navigation--docs): the main sections, above the section navigation.
-- [\`app-header\`](?path=/docs/components-navigation-app-header--docs): sits above the page that holds the side navigation.
+- [\`app-shell\`](?path=/docs/components-screen-app-shell--docs): holds the side navigation beside the main region, below the header.
 - [\`tabs\`](?path=/docs/components-navigation-tabs--docs): switches views on one page.
 - [\`breadcrumb\`](?path=/docs/components-navigation-breadcrumb--docs): shows the path to the current page.
-- [\`tree-view\`](?path=/docs/components-data-display-tree-view--docs): for a hierarchy deeper than 2 levels.`,components:{"cf-side-navigation":{attributes:{collapsed:`collapsed`,label:`label`,open:`open`,toggleLabel:`toggle-label`},defaults:{collapsed:!1,items:[],open:!1}}},events:[`cf-toggle`]}}},W={name:`Side navigation with a group`,args:{collapsed:!1,items:[{label:`Overview`,href:`#overview`,icon:`home`,current:!0},{label:`Projects`,icon:`folder`,children:[{label:`Active`,href:`#active`},{label:`Archived`,href:`#archived`}]},{label:`Reports`,href:`#reports`,icon:`chart`},{label:`Team`,href:`#team`,icon:`users`},{label:`Settings`,href:`#settings`,icon:`settings`}],open:!1,label:`Workspace`,innerHTML:``},parameters:{confection:{tag:`cf-side-navigation`}}},G={name:`Collapsed to icons`,args:{collapsed:!0,items:[{label:`Overview`,href:`#overview`,icon:`home`,current:!0},{label:`Projects`,icon:`folder`,children:[{label:`Active`,href:`#active`},{label:`Archived`,href:`#archived`}]},{label:`Reports`,href:`#reports`,icon:`chart`},{label:`Team`,href:`#team`,icon:`users`},{label:`Settings`,href:`#settings`,icon:`settings`}],open:!1,label:`Workspace`,innerHTML:``},parameters:{confection:{tag:`cf-side-navigation`}}},K={name:`Open with a current item inside the group`,args:{collapsed:!1,items:[{label:`Introduction`,href:`#introduction`},{label:`Setup`,children:[{label:`Install`,href:`#install`,current:!0},{label:`Configure`,href:`#configure`}]},{label:`FAQ`,href:`#faq`}],open:!0,toggleLabel:`In this guide`,innerHTML:``},parameters:{confection:{tag:`cf-side-navigation`}}},q=[`Sample1`,`Sample2`,`Sample3`],W.parameters={...W.parameters,docs:{...W.parameters?.docs,source:{originalSource:`{
+- [\`tree-view\`](?path=/docs/components-data-display-tree-view--docs): for a hierarchy deeper than 2 levels.`,components:{"cf-side-navigation":{attributes:{collapsed:`collapsed`,label:`label`,open:`open`,toggleLabel:`toggle-label`},defaults:{collapsed:!1,items:[],open:!1}}},events:[`cf-toggle`]}}},G={name:`Side navigation with a group`,args:{collapsed:!1,items:[{label:`Overview`,href:`#overview`,icon:`home`,current:!0},{label:`Projects`,icon:`folder`,children:[{label:`Active`,href:`#active`},{label:`Archived`,href:`#archived`}]},{label:`Reports`,href:`#reports`,icon:`chart`},{label:`Team`,href:`#team`,icon:`users`},{label:`Settings`,href:`#settings`,icon:`settings`}],open:!1,label:`Workspace`,innerHTML:``},parameters:{confection:{tag:`cf-side-navigation`}}},K={name:`Collapsed to icons`,args:{collapsed:!0,items:[{label:`Overview`,href:`#overview`,icon:`home`,current:!0},{label:`Projects`,icon:`folder`,children:[{label:`Active`,href:`#active`},{label:`Archived`,href:`#archived`}]},{label:`Reports`,href:`#reports`,icon:`chart`},{label:`Team`,href:`#team`,icon:`users`},{label:`Settings`,href:`#settings`,icon:`settings`}],open:!1,label:`Workspace`,innerHTML:``},parameters:{confection:{tag:`cf-side-navigation`}}},q={name:`Open with a current item inside the group`,args:{collapsed:!1,items:[{label:`Introduction`,href:`#introduction`},{label:`Setup`,children:[{label:`Install`,href:`#install`,current:!0},{label:`Configure`,href:`#configure`}]},{label:`FAQ`,href:`#faq`}],open:!0,toggleLabel:`In this guide`,innerHTML:``},parameters:{confection:{tag:`cf-side-navigation`}}},en=[`Sample1`,`Sample2`,`Sample3`],G.parameters={...G.parameters,docs:{...G.parameters?.docs,source:{originalSource:`{
   "name": "Side navigation with a group",
   "args": {
     "collapsed": false,
@@ -1886,7 +1333,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-side-navigation"
     }
   }
-}`,...W.parameters?.docs?.source}}},G.parameters={...G.parameters,docs:{...G.parameters?.docs,source:{originalSource:`{
+}`,...G.parameters?.docs?.source}}},K.parameters={...K.parameters,docs:{...K.parameters?.docs,source:{originalSource:`{
   "name": "Collapsed to icons",
   "args": {
     "collapsed": true,
@@ -1936,7 +1383,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-side-navigation"
     }
   }
-}`,...G.parameters?.docs?.source}}},K.parameters={...K.parameters,docs:{...K.parameters?.docs,source:{originalSource:`{
+}`,...K.parameters?.docs?.source}}},q.parameters={...q.parameters,docs:{...q.parameters?.docs,source:{originalSource:`{
   "name": "Open with a current item inside the group",
   "args": {
     "collapsed": false,
@@ -1973,19 +1420,23 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-side-navigation"
     }
   }
-}`,...K.parameters?.docs?.source}}}})))()}var si=t({Sample1:()=>J,Sample2:()=>Y,Sample3:()=>X,__namedExportsOrder:()=>li,default:()=>ci}),ci,J,Y,X,li;function ui(){return(ui=e((()=>{n(),ci={render:r,id:`components-navigation-stepper`,title:`Components/Navigation/Stepper: cf-stepper cf-stepper-step`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},current:{control:`number`,name:`current`,description:`The position of the current step, counted from 1.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`1`}}},errorStep:{control:`number`,name:`errorStep`,description:`The position of the step that has errors, counted from 1. 0 means no step has errors.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`0`}}},label:{control:`text`,name:`label`,description:'The accessible name of the stepper. Without it, the text `progress` of the language of the page: "Progress" in English.',table:{category:`Settings`,type:{summary:`string`}}},noLinks:{control:`boolean`,name:`noLinks`,description:`Leaves out the links of the completed steps.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},steps:{control:`object`,name:`steps`,description:`Set this array of { label, href } instead of the child tags.`,table:{category:`Settings`,type:{summary:`StepperStep[]`,detail:`export interface StepperStep {
+}`,...q.parameters?.docs?.source}}}})))()}var nn=e({Sample1:()=>J,Sample2:()=>Y,Sample3:()=>X,__namedExportsOrder:()=>an,default:()=>rn}),rn,J,Y,X,an;function on(){return(on=t((()=>{o(),rn={render:f,id:`components-navigation-stepper`,title:`Components/Navigation/Stepper: cf-stepper cf-stepper-step`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},backLabel:{control:`text`,name:`backLabel`,description:'The text of the button that goes back. Without it, the text `back` of the language of the page: "Back" in English.',table:{category:`Settings`,type:{summary:`string`}}},continueLabel:{control:`text`,name:`continueLabel`,description:'The text of the button that goes to the next step. Without it, the text `continue` of the language of the page: "Continue" in English.',table:{category:`Settings`,type:{summary:`string`}}},current:{control:`number`,name:`current`,description:`The position of the current step, counted from 1. One more than the number of steps means that all are completed.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`1`}}},errorStep:{control:`number`,name:`errorStep`,description:`The position of the step that has errors, counted from 1. 0 means no step has errors.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`0`}}},finishLabel:{control:`text`,name:`finishLabel`,description:'The text of that button on the last step. Without it, the text `done` of the language of the page: "Done" in English.',table:{category:`Settings`,type:{summary:`string`}}},label:{control:`text`,name:`label`,description:'The accessible name of the stepper. Without it, the text `progress` of the language of the page: "Progress" in English.',table:{category:`Settings`,type:{summary:`string`}}},noActions:{control:`boolean`,name:`noActions`,description:"Draws no Continue and Back buttons. The page moves through the steps by setting `current`.",table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},noLinks:{control:`boolean`,name:`noLinks`,description:`Leaves out the links and buttons of the completed steps.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},steps:{control:`object`,name:`steps`,description:`Set this array of { label, href } instead of the child tags, for steps without content.`,table:{category:`Settings`,type:{summary:`StepperStep[]`,detail:`export interface StepperStep {
   readonly label: string;
   readonly href: string;
-}`},defaultValue:{summary:`[]`}}},vertical:{control:`boolean`,name:`vertical`,description:`Draws the steps one under the other.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},"cf-stepper slot ":{name:`default`,description:"The steps, as `cf-stepper-step` tags, in order.",control:!1,table:{category:`Slots`}},"cf-stepper-step href":{control:!1,name:`href`,description:`The address the link opens.`,table:{category:`Settings of cf-stepper-step`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-stepper-step slot ":{name:`default`,description:`The name of the step.`,control:!1,table:{category:`Slots of cf-stepper-step`}}},parameters:{docs:{description:{component:"A stepper shows the steps of a process and where the user is. Each step is a `cf-stepper-step` between the tags. The `current` attribute is the position of the current step: the steps before it are completed and the steps after it have not started. A completed step with an `href` is a link back to it, unless `no-links` is set.\n\n`<cf-stepper>` `<cf-stepper-step>`"}},confection:{title:`Stepper`,guidance:`## When to use
+}`},defaultValue:{summary:`[]`}}},vertical:{control:`boolean`,name:`vertical`,description:`Draws the steps one under the other, with the content of the current step inside it.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},"cf-stepper slot ":{name:`default`,description:"The steps, as `cf-stepper-step` tags, in order.",control:!1,table:{category:`Slots`}},"cf-stepper slot actions":{name:`actions`,description:`More buttons beside Continue and Back, such as one that saves for later.`,control:!1,table:{category:`Slots`}},"cf-stepper slot done":{name:`done`,description:`What shows after the last step, such as a confirmation.`,control:!1,table:{category:`Slots`}},"cf-stepper event cf-continue":{name:`cf-continue`,description:"The user chose Continue. Cancelable: the page checks the step and cancels the event to stay. The detail holds `step`, counted from 1.",control:!1,table:{category:`Events`,type:{summary:`{ step: number; }`}}},"cf-stepper event cf-finish":{name:`cf-finish`,description:`The user went on from the last step.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-stepper event cf-step-change":{name:`cf-step-change`,description:"The stepper moved to another step. The detail holds `step`, counted from 1.",control:!1,table:{category:`Events`,type:{summary:`{ step: number; }`}}},"cf-stepper-step href":{control:!1,name:`href`,description:`The address the link opens.`,table:{category:`Settings of cf-stepper-step`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-stepper-step label":{control:!1,name:`label`,description:`The name of the step.`,table:{category:`Settings of cf-stepper-step`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-stepper-step slot ":{name:`default`,description:`The content of the step.`,control:!1,table:{category:`Slots of cf-stepper-step`}}},parameters:{docs:{description:{component:"A stepper shows the steps of a process and where the user is. Each step is a `cf-stepper-step` between the tags, with its name in `label`. The `current` attribute is the position of the current step: the steps before it are completed and the steps after it have not started. The steps run across, or down with `vertical`. A step may hold content: the fields of a form, text, a table, anything. Then the stepper is a workflow. It shows the content of the current step, under the steps when they run across and inside the step when they run down, with a Continue and a Back button. Continue sends `cf-continue`, which the page cancels to stay on the step. A step that holds a [`cf-form`](?path=/docs/components-inputs-form--docs) goes on only when that form finds nothing wrong. After the last step the stepper sends `cf-finish` and shows the `done` slot. A completed step is a way back to it, until the steps are finished. Focus moves to the content of the new step. With `no-actions` the stepper draws no buttons, and the page moves through the steps by setting `current`. Without content the stepper only shows the position, for a process whose steps are pages of their own: a completed step with an `href` is a link back to it.\n\n`<cf-stepper>` `<cf-stepper-step>`"}},confection:{title:`Stepper`,guidance:`## When to use
 
 - A form or process has 3 to 7 steps in a fixed order, such as "Request a service project" in 4 steps.
 - The user needs to see how far along they are and what is left, on every step.
-- A flow such as [\`multi-step-form\`](?path=/docs/components-page-multi-step-form--docs) needs the same step markers on every page.
+- A long request is easier in short steps: each step holds its fields, and the stepper shows one step at a time with Continue and Back.
+- A task that is not a form runs in a fixed order, such as an import: upload, match, check, run. Each step holds its content.
+- The steps are pages of their own and need the same step markers on every page: steps without content.
 
 ## When not to use
 
 - The steps can be done in any order, or the user returns to them over days: use a [\`table\`](?path=/docs/components-data-display-table--docs) of the tasks with a status on each row.
 - A process has 2 steps, or a single long step: show the text "Step 1 of 2" in an [\`eyebrow-label\`](?path=/docs/components-text-styles-eyebrow-label--docs).
+- A form has 7 fields or fewer that fit on one screen: use one form, as the example "Form page" shows.
+- A settings area where the user changes any group at any time: use [\`tabs\`](?path=/docs/components-navigation-tabs--docs) and save each group on its own.
 - The user switches between views of the same content: use [\`tabs\`](?path=/docs/components-navigation-tabs--docs).
 - Only a share of work done matters, not the names of the steps: use [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs).
 - The page is a record of what already happened, such as a request history: use [\`timeline\`](?path=/docs/components-data-display-timeline--docs).
@@ -1997,7 +1448,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 3. The labels match the headings of the pages they name.
 4. The status uses the fixed words: "Completed", "Current step", "Not started", "Has errors".
 5. The number in a marker is the position of the step. Numbers start at 1.
-6. Name the whole flow with an \`aria-label\` on the list: "Request a service project progress".
+6. Name the whole flow with \`label\`: "Request a service project".
+7. The button says "Continue" on every step but the last. Name the last one for what it does with \`finish-label\`: "Submit request", "Start the import".
+8. A step asks 1 question or a few related questions, at most 5 fields.
+9. A form ends with a step that shows the answers, each with a way to change it, before the button that submits.
 
 ## Accessibility
 
@@ -2005,7 +1459,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - 1.4.1 Use of color: each state has its own marker shape and its own status word.
 - 1.4.3 Contrast (minimum): label and status text meet 4.5:1 in every state in both modes.
 - 1.4.11 Non-text contrast: markers and connectors meet 3:1 against the surface.
+- 2.4.3 Focus order: after Continue, Back, or a choice of a completed step, focus moves to the content of the new step, which is a group named "Step 2 of 4: Budget".
 - 2.4.7 Focus visible: the focus ring on a link meets 3:1.
+- 3.2.2 On input: changing a field never moves to another step.
+- 3.3.1, 3.3.3: with a [\`form\`](?path=/docs/components-inputs-form--docs) in a step, each error shows at its field and in a list at the top. Continue stays on the step until that form finds nothing wrong.
 - 2.5.8 Target size (minimum): a link is at least 24 px tall.
 - 4.1.2 Name, role, value: the marker content is decorative. The label and status carry the name and the state.
 - ARIA pattern: None.
@@ -2013,37 +1470,89 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Related items
 
 - [\`timeline\`](?path=/docs/components-data-display-timeline--docs): a record of what happened, with a status on each event.
-- [\`multi-step-form\`](?path=/docs/components-page-multi-step-form--docs): the layout that shows a stepper at the top of each step.
+- [\`form\`](?path=/docs/components-inputs-form--docs): checks the answers of a step.
+- [\`key-value-list\`](?path=/docs/components-content-key-value-list--docs): the answers on the last step of a form.
 - [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs): a share of work done, with no step names.
 - [\`table\`](?path=/docs/components-data-display-table--docs): steps in any order, each with its status.
-- [\`tabs\`](?path=/docs/components-navigation-tabs--docs): peer views, not a sequence.`,components:{"cf-stepper":{attributes:{current:`current`,errorStep:`error-step`,label:`label`,noLinks:`no-links`,vertical:`vertical`},defaults:{current:1,errorStep:0,noLinks:!1,steps:[],vertical:!1}},"cf-stepper-step":{attributes:{href:`href`},defaults:{href:``}}},events:[]}}},J={name:`Steps as a setting, second step current`,args:{current:2,errorStep:0,noLinks:!1,steps:[{label:`Details`,href:`#details`},{label:`Documents`,href:`#documents`},{label:`Review`,href:`#review`},{label:`Payment`,href:`#payment`}],vertical:!1,innerHTML:``},parameters:{confection:{tag:`cf-stepper`}}},Y={name:`Vertical steps as items, one with an error`,args:{current:3,errorStep:2,noLinks:!1,steps:[],vertical:!0,label:`Application progress`,innerHTML:`<cf-stepper-step href="#account">Account</cf-stepper-step>
-<cf-stepper-step href="#profile">Profile</cf-stepper-step>
-<cf-stepper-step href="#confirm">Confirm</cf-stepper-step>`},parameters:{confection:{tag:`cf-stepper`}}},X={name:`Steps without links`,args:{current:3,errorStep:0,noLinks:!0,steps:[{label:`Details`,href:`#details`},{label:`Documents`,href:`#documents`},{label:`Review`,href:`#review`},{label:`Payment`,href:`#payment`}],vertical:!1,innerHTML:``},parameters:{confection:{tag:`cf-stepper`}}},li=[`Sample1`,`Sample2`,`Sample3`],J.parameters={...J.parameters,docs:{...J.parameters?.docs,source:{originalSource:`{
-  "name": "Steps as a setting, second step current",
+- [\`tabs\`](?path=/docs/components-navigation-tabs--docs): peer views, not a sequence.`,components:{"cf-stepper":{attributes:{backLabel:`back-label`,continueLabel:`continue-label`,current:`current`,errorStep:`error-step`,finishLabel:`finish-label`,label:`label`,noActions:`no-actions`,noLinks:`no-links`,vertical:`vertical`},defaults:{current:1,errorStep:0,noActions:!1,noLinks:!1,steps:[],vertical:!1}},"cf-stepper-step":{attributes:{href:`href`,label:`label`},defaults:{href:``,label:``}}},events:[`cf-continue`,`cf-finish`,`cf-step-change`]}}},J={name:`A form in steps, across`,args:{current:2,errorStep:0,noActions:!1,noLinks:!1,steps:[],vertical:!1,label:`Request a workload`,innerHTML:`<cf-stepper-step label="Workload">
+  <cf-form>
+    <form novalidate class="cf-stack">
+      <cf-text-input
+        name="workload"
+        label="Workload name"
+        hint="The name your team uses for the application."
+      ></cf-text-input>
+    </form>
+  </cf-form>
+</cf-stepper-step>
+<cf-stepper-step label="Budget">
+  <cf-form>
+    <form novalidate class="cf-stack">
+      <cf-text-input
+        name="budget"
+        label="Monthly budget"
+        prefix-text="$"
+        inputmode="numeric"
+        width="10"
+        hint="Whole dollars, for example 12000."
+      ></cf-text-input>
+      <cf-text-input
+        name="billing"
+        label="Billing code"
+        width="10"
+        hint="The 8 characters on your budget sheet."
+      ></cf-text-input>
+    </form>
+  </cf-form>
+</cf-stepper-step>
+<cf-stepper-step label="Contacts">
+  <cf-form>
+    <form novalidate class="cf-stack">
+      <cf-text-input
+        name="contact"
+        label="Technical contact email address"
+        type="email"
+      ></cf-text-input>
+    </form>
+  </cf-form>
+</cf-stepper-step>
+<cf-button slot="actions" variant="secondary">Save for later</cf-button>`},parameters:{confection:{tag:`cf-stepper`}}},Y={name:`A workflow that is not a form, down`,args:{current:2,errorStep:0,noActions:!1,noLinks:!1,steps:[],vertical:!0,label:`Import customers`,continueLabel:`Check the rows`,innerHTML:`<cf-stepper-step label="Upload the file">
+  <p class="cf-paragraph cf-body-text">customers-2026.csv, 1,240 rows.</p>
+</cf-stepper-step>
+<cf-stepper-step label="Match the columns">
+  <p class="cf-paragraph cf-body-text">
+    Each column of the file goes to one field. Check the three that were matched
+    by name.
+  </p>
+  <cf-key-value-list variant="bordered">
+    <cf-key-value-list-row label="Company">Customer name</cf-key-value-list-row>
+    <cf-key-value-list-row label="Mail">Email address</cf-key-value-list-row>
+    <cf-key-value-list-row label="Town">City</cf-key-value-list-row>
+  </cf-key-value-list>
+</cf-stepper-step>
+<cf-stepper-step label="Check the rows">
+  <p class="cf-paragraph cf-body-text">
+    Rows with a problem are listed here before anything is saved.
+  </p>
+</cf-stepper-step>
+<cf-stepper-step label="Import">
+  <p class="cf-paragraph cf-body-text">
+    The import runs in the background. You can leave the page.
+  </p>
+</cf-stepper-step>`},parameters:{confection:{tag:`cf-stepper`}}},X={name:`The position alone, with links back and a step with an error`,args:{current:4,errorStep:2,noActions:!1,noLinks:!1,steps:[],vertical:!1,label:`Application progress`,innerHTML:`<cf-stepper-step label="Details" href="#details"></cf-stepper-step>
+<cf-stepper-step label="Documents" href="#documents"></cf-stepper-step>
+<cf-stepper-step label="Review" href="#review"></cf-stepper-step>
+<cf-stepper-step label="Payment"></cf-stepper-step>`},parameters:{confection:{tag:`cf-stepper`}}},an=[`Sample1`,`Sample2`,`Sample3`],J.parameters={...J.parameters,docs:{...J.parameters?.docs,source:{originalSource:`{
+  "name": "A form in steps, across",
   "args": {
     "current": 2,
     "errorStep": 0,
+    "noActions": false,
     "noLinks": false,
-    "steps": [
-      {
-        "label": "Details",
-        "href": "#details"
-      },
-      {
-        "label": "Documents",
-        "href": "#documents"
-      },
-      {
-        "label": "Review",
-        "href": "#review"
-      },
-      {
-        "label": "Payment",
-        "href": "#payment"
-      }
-    ],
+    "steps": [],
     "vertical": false,
-    "innerHTML": ""
+    "label": "Request a workload",
+    "innerHTML": "<cf-stepper-step label=\\"Workload\\">\\n  <cf-form>\\n    <form novalidate class=\\"cf-stack\\">\\n      <cf-text-input\\n        name=\\"workload\\"\\n        label=\\"Workload name\\"\\n        hint=\\"The name your team uses for the application.\\"\\n      ></cf-text-input>\\n    </form>\\n  </cf-form>\\n</cf-stepper-step>\\n<cf-stepper-step label=\\"Budget\\">\\n  <cf-form>\\n    <form novalidate class=\\"cf-stack\\">\\n      <cf-text-input\\n        name=\\"budget\\"\\n        label=\\"Monthly budget\\"\\n        prefix-text=\\"$\\"\\n        inputmode=\\"numeric\\"\\n        width=\\"10\\"\\n        hint=\\"Whole dollars, for example 12000.\\"\\n      ></cf-text-input>\\n      <cf-text-input\\n        name=\\"billing\\"\\n        label=\\"Billing code\\"\\n        width=\\"10\\"\\n        hint=\\"The 8 characters on your budget sheet.\\"\\n      ></cf-text-input>\\n    </form>\\n  </cf-form>\\n</cf-stepper-step>\\n<cf-stepper-step label=\\"Contacts\\">\\n  <cf-form>\\n    <form novalidate class=\\"cf-stack\\">\\n      <cf-text-input\\n        name=\\"contact\\"\\n        label=\\"Technical contact email address\\"\\n        type=\\"email\\"\\n      ></cf-text-input>\\n    </form>\\n  </cf-form>\\n</cf-stepper-step>\\n<cf-button slot=\\"actions\\" variant=\\"secondary\\">Save for later</cf-button>"
   },
   "parameters": {
     "confection": {
@@ -2051,15 +1560,17 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     }
   }
 }`,...J.parameters?.docs?.source}}},Y.parameters={...Y.parameters,docs:{...Y.parameters?.docs,source:{originalSource:`{
-  "name": "Vertical steps as items, one with an error",
+  "name": "A workflow that is not a form, down",
   "args": {
-    "current": 3,
-    "errorStep": 2,
+    "current": 2,
+    "errorStep": 0,
+    "noActions": false,
     "noLinks": false,
     "steps": [],
     "vertical": true,
-    "label": "Application progress",
-    "innerHTML": "<cf-stepper-step href=\\"#account\\">Account</cf-stepper-step>\\n<cf-stepper-step href=\\"#profile\\">Profile</cf-stepper-step>\\n<cf-stepper-step href=\\"#confirm\\">Confirm</cf-stepper-step>"
+    "label": "Import customers",
+    "continueLabel": "Check the rows",
+    "innerHTML": "<cf-stepper-step label=\\"Upload the file\\">\\n  <p class=\\"cf-paragraph cf-body-text\\">customers-2026.csv, 1,240 rows.</p>\\n</cf-stepper-step>\\n<cf-stepper-step label=\\"Match the columns\\">\\n  <p class=\\"cf-paragraph cf-body-text\\">\\n    Each column of the file goes to one field. Check the three that were matched\\n    by name.\\n  </p>\\n  <cf-key-value-list variant=\\"bordered\\">\\n    <cf-key-value-list-row label=\\"Company\\">Customer name</cf-key-value-list-row>\\n    <cf-key-value-list-row label=\\"Mail\\">Email address</cf-key-value-list-row>\\n    <cf-key-value-list-row label=\\"Town\\">City</cf-key-value-list-row>\\n  </cf-key-value-list>\\n</cf-stepper-step>\\n<cf-stepper-step label=\\"Check the rows\\">\\n  <p class=\\"cf-paragraph cf-body-text\\">\\n    Rows with a problem are listed here before anything is saved.\\n  </p>\\n</cf-stepper-step>\\n<cf-stepper-step label=\\"Import\\">\\n  <p class=\\"cf-paragraph cf-body-text\\">\\n    The import runs in the background. You can leave the page.\\n  </p>\\n</cf-stepper-step>"
   },
   "parameters": {
     "confection": {
@@ -2067,38 +1578,23 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     }
   }
 }`,...Y.parameters?.docs?.source}}},X.parameters={...X.parameters,docs:{...X.parameters?.docs,source:{originalSource:`{
-  "name": "Steps without links",
+  "name": "The position alone, with links back and a step with an error",
   "args": {
-    "current": 3,
-    "errorStep": 0,
-    "noLinks": true,
-    "steps": [
-      {
-        "label": "Details",
-        "href": "#details"
-      },
-      {
-        "label": "Documents",
-        "href": "#documents"
-      },
-      {
-        "label": "Review",
-        "href": "#review"
-      },
-      {
-        "label": "Payment",
-        "href": "#payment"
-      }
-    ],
+    "current": 4,
+    "errorStep": 2,
+    "noActions": false,
+    "noLinks": false,
+    "steps": [],
     "vertical": false,
-    "innerHTML": ""
+    "label": "Application progress",
+    "innerHTML": "<cf-stepper-step label=\\"Details\\" href=\\"#details\\"></cf-stepper-step>\\n<cf-stepper-step label=\\"Documents\\" href=\\"#documents\\"></cf-stepper-step>\\n<cf-stepper-step label=\\"Review\\" href=\\"#review\\"></cf-stepper-step>\\n<cf-stepper-step label=\\"Payment\\"></cf-stepper-step>"
   },
   "parameters": {
     "confection": {
       "tag": "cf-stepper"
     }
   }
-}`,...X.parameters?.docs?.source}}}})))()}var di=t({Sample1:()=>Z,Sample2:()=>Q,Sample3:()=>$,__namedExportsOrder:()=>ta,default:()=>ea}),ea,Z,Q,$,ta;function na(){return(na=e((()=>{n(),ea={render:r,id:`components-navigation-tabs`,title:`Components/Navigation/Tabs: cf-tabs cf-tabs-panel`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},label:{control:`text`,name:`label`,description:`The accessible name of the list of tabs.`,table:{category:`Settings`,type:{summary:`string`}}},orientation:{control:`select`,options:[`horizontal`,`vertical`],name:`orientation`,description:`Where the tabs stand: horizontal, in a row above the panel, or vertical, in a column beside it. In a narrow space the column stands above the panel.`,table:{category:`Settings`,type:{summary:`'horizontal' | 'vertical'`},defaultValue:{summary:`"horizontal"`}}},selected:{control:`number`,name:`selected`,description:`The position of the selected tab, counted from 0.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`0`}}},variant:{control:`select`,options:[`default`,`contained`],name:`variant`,description:`The look of the tabs and their panels: default or contained.`,table:{category:`Settings`,type:{summary:`'default' | 'contained'`},defaultValue:{summary:`"default"`}}},"cf-tabs slot ":{name:`default`,description:"The `cf-tabs-panel` elements.",control:!1,table:{category:`Slots`}},"cf-tabs event cf-tab-change":{name:`cf-tab-change`,description:"When the user selects a tab. `detail.index` is the zero-based index of the new tab.",control:!1,table:{category:`Events`,type:{summary:`{ index: number; }`}}},"cf-tabs-panel badge":{control:!1,name:`badge`,description:`A count after the label of the tab.`,table:{category:`Settings of cf-tabs-panel`,type:{summary:`string`}}},"cf-tabs-panel disabled":{control:!1,name:`disabled`,description:`Turns the tab off: it cannot be used and the keyboard skips it.`,table:{category:`Settings of cf-tabs-panel`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},"cf-tabs-panel iconStart":{control:!1,options:`.info.warning.emergency.error.success.check.minus.plus.close.menu.search.chevron-down.chevron-up.chevron-left.chevron-right.arrow-right.arrow-left.arrow-up.arrow-down.sort.more-horizontal.external.download.upload.filter.edit.trash.copy.eye.eye-off.home.settings.bell.document.chart.lock.help.clock.printer.folder.sun.moon.globe.cloud.shield.calendar.person.building.mail.phone.map-pin.paste.cut.save.undo.redo.refresh.sync.share.link.unlink.attach.send.reply.forward.archive.pin.bookmark.flag.star.heart.thumbs-up.thumbs-down.zoom-in.zoom-out.expand.collapse.maximize.minimize.drag-handle.more-vertical.sort-ascending.sort-descending.add-circle.remove-circle.power.log-in.log-out.users.user-add.user-check.briefcase.chat.comment.map.compass.cloud-upload.cloud-download.database.server.folder-open.file.image.camera.video.microphone.speaker.volume.captions.picture-in-picture.mute.headphones.book.tag.key.unlock.shield-check.credit-card.cart.bag.gift.truck.package.wallet.receipt.calculator.lightbulb.rocket.target.trophy.award.graduation-cap.play.pause.stop.skip-forward.skip-back.fast-forward.rewind.repeat.shuffle.bold.italic.underline.strikethrough.heading.list.list-ordered.checklist.quote.code.terminal.align-left.align-center.align-right.align-justify.indent.outdent.table.columns.grid.layout.chart-line.chart-pie.trending-up.trending-down.activity.gauge.bug.wrench.sliders.toggle.monitor.laptop.tablet.phone-device.wifi.bluetooth.battery.plug.qr-code.fingerprint.accessibility.language.hourglass.history`.split(`.`),name:`iconStart`,description:`An icon before the label of the tab.`,table:{category:`Settings of cf-tabs-panel`,type:{summary:`IconName`,detail:`"code" | "link" | "map" | "menu" | "search" | "table" | "video" | "filter" | "image" | "stop" | "success" | "warning" | "error" | "info" | "list" | "chart" | "close" | "copy" | "cut" | "paste" | "pause" | "play" | "toggle" | "emergency" | "check" | "minus" | "plus" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-left" | "arrow-up" | "arrow-down" | "sort" | "more-horizontal" | "external" | "download" | "upload" | "edit" | "trash" | "eye" | "eye-off" | "home" | "settings" | "bell" | "document" | "lock" | "help" | "clock" | "printer" | "folder" | "sun" | "moon" | "globe" | "cloud" | "shield" | "calendar" | "person" | "building" | "mail" | "phone" | "map-pin" | "save" | "undo" | "redo" | "refresh" | "sync" | "share" | "unlink" | "attach" | "send" | "reply" | "forward" | "archive" | "pin" | "bookmark" | "flag" | "star" | "heart" | "thumbs-up" | "thumbs-down" | "zoom-in" | "zoom-out" | "expand" | "collapse" | "maximize" | "minimize" | "drag-handle" | "more-vertical" | "sort-ascending" | "sort-descending" | "add-circle" | "remove-circle" | "power" | "log-in" | "log-out" | "users" | "user-add" | "user-check" | "briefcase" | "chat" | "comment" | "compass" | "cloud-upload" | "cloud-download" | "database" | "server" | "folder-open" | "file" | "camera" | "microphone" | "speaker" | "volume" | "captions" | "picture-in-picture" | "mute" | "headphones" | "book" | "tag" | "key" | "unlock" | "shield-check" | "credit-card" | "cart" | "bag" | "gift" | "truck" | "package" | "wallet" | "receipt" | "calculator" | "lightbulb" | "rocket" | "target" | "trophy" | "award" | "graduation-cap" | "skip-forward" | "skip-back" | "fast-forward" | "rewind" | "repeat" | "shuffle" | "bold" | "italic" | "underline" | "strikethrough" | "heading" | "list-ordered" | "checklist" | "quote" | "terminal" | "align-left" | "align-center" | "align-right" | "align-justify" | "indent" | "outdent" | "columns" | "grid" | "layout" | "chart-line" | "chart-pie" | "trending-up" | "trending-down" | "activity" | "gauge" | "bug" | "wrench" | "sliders" | "monitor" | "laptop" | "tablet" | "phone-device" | "wifi" | "bluetooth" | "battery" | "plug" | "qr-code" | "fingerprint" | "accessibility" | "language" | "hourglass" | "history"`}}},"cf-tabs-panel label":{control:!1,name:`label`,description:`The text of the tab that shows the panel.`,table:{category:`Settings of cf-tabs-panel`,type:{summary:`string`}}},"cf-tabs-panel variant":{control:!1,options:[`default`,`contained`],name:`variant`,description:`The look of the panel: default or contained.`,table:{category:`Settings of cf-tabs-panel`,type:{summary:`'default' | 'contained'`},defaultValue:{summary:`"default"`}}},"cf-tabs-panel slot ":{name:`default`,description:`The panel content.`,control:!1,table:{category:`Slots of cf-tabs-panel`}}},parameters:{docs:{description:{component:"A set of tabs that switch between panels of related content. Put one `cf-tabs-panel` for each tab inside it.\n\n`<cf-tabs>` `<cf-tabs-panel>`"}},confection:{title:`Tabs`,guidance:`## When to use
+}`,...X.parameters?.docs?.source}}}})))()}var sn=e({Sample1:()=>Z,Sample2:()=>Q,Sample3:()=>$,__namedExportsOrder:()=>ln,default:()=>cn}),cn,Z,Q,$,ln;function un(){return(un=t((()=>{o(),cn={render:f,id:`components-navigation-tabs`,title:`Components/Navigation/Tabs: cf-tabs cf-tabs-panel`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},label:{control:`text`,name:`label`,description:`The accessible name of the list of tabs.`,table:{category:`Settings`,type:{summary:`string`}}},orientation:{control:`select`,options:[`horizontal`,`vertical`],name:`orientation`,description:`Where the tabs stand: horizontal, in a row above the panel, or vertical, in a column beside it. In a narrow space the column stands above the panel.`,table:{category:`Settings`,type:{summary:`'horizontal' | 'vertical'`},defaultValue:{summary:`"horizontal"`}}},selected:{control:`number`,name:`selected`,description:`The position of the selected tab, counted from 0.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`0`}}},variant:{control:`select`,options:[`default`,`contained`],name:`variant`,description:`The look of the tabs and their panels: default or contained.`,table:{category:`Settings`,type:{summary:`'default' | 'contained'`},defaultValue:{summary:`"default"`}}},"cf-tabs slot ":{name:`default`,description:"The `cf-tabs-panel` elements.",control:!1,table:{category:`Slots`}},"cf-tabs event cf-tab-change":{name:`cf-tab-change`,description:"When the user selects a tab. `detail.index` is the zero-based index of the new tab.",control:!1,table:{category:`Events`,type:{summary:`{ index: number; }`}}},"cf-tabs-panel badge":{control:!1,name:`badge`,description:`A count after the label of the tab.`,table:{category:`Settings of cf-tabs-panel`,type:{summary:`string`}}},"cf-tabs-panel disabled":{control:!1,name:`disabled`,description:`Turns the tab off: it cannot be used and the keyboard skips it.`,table:{category:`Settings of cf-tabs-panel`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},"cf-tabs-panel iconStart":{control:!1,options:`.info.warning.emergency.error.success.check.minus.plus.close.menu.search.chevron-down.chevron-up.chevron-left.chevron-right.arrow-right.arrow-left.arrow-up.arrow-down.sort.more-horizontal.external.download.upload.filter.edit.trash.copy.eye.eye-off.home.settings.bell.document.chart.lock.help.clock.printer.folder.sun.moon.globe.cloud.shield.calendar.person.building.mail.phone.map-pin.paste.cut.save.undo.redo.refresh.sync.share.link.unlink.attach.send.reply.forward.archive.pin.bookmark.flag.star.heart.thumbs-up.thumbs-down.zoom-in.zoom-out.expand.collapse.maximize.minimize.drag-handle.more-vertical.sort-ascending.sort-descending.add-circle.remove-circle.power.log-in.log-out.users.user-add.user-check.briefcase.chat.comment.map.compass.cloud-upload.cloud-download.database.server.folder-open.file.image.camera.video.microphone.speaker.volume.captions.picture-in-picture.mute.headphones.book.tag.key.unlock.shield-check.credit-card.cart.bag.gift.truck.package.wallet.receipt.calculator.lightbulb.rocket.target.trophy.award.graduation-cap.play.pause.stop.skip-forward.skip-back.fast-forward.rewind.repeat.shuffle.bold.italic.underline.strikethrough.heading.list.list-ordered.checklist.quote.code.terminal.align-left.align-center.align-right.align-justify.indent.outdent.table.columns.grid.layout.chart-line.chart-pie.trending-up.trending-down.activity.gauge.bug.wrench.sliders.toggle.monitor.laptop.tablet.phone-device.wifi.bluetooth.battery.plug.qr-code.fingerprint.accessibility.language.hourglass.history`.split(`.`),name:`iconStart`,description:`An icon before the label of the tab.`,table:{category:`Settings of cf-tabs-panel`,type:{summary:`IconName`,detail:`"code" | "link" | "map" | "menu" | "search" | "table" | "video" | "filter" | "image" | "stop" | "success" | "warning" | "error" | "info" | "list" | "chart" | "close" | "copy" | "cut" | "paste" | "pause" | "play" | "toggle" | "emergency" | "check" | "minus" | "plus" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-left" | "arrow-up" | "arrow-down" | "sort" | "more-horizontal" | "external" | "download" | "upload" | "edit" | "trash" | "eye" | "eye-off" | "home" | "settings" | "bell" | "document" | "lock" | "help" | "clock" | "printer" | "folder" | "sun" | "moon" | "globe" | "cloud" | "shield" | "calendar" | "person" | "building" | "mail" | "phone" | "map-pin" | "save" | "undo" | "redo" | "refresh" | "sync" | "share" | "unlink" | "attach" | "send" | "reply" | "forward" | "archive" | "pin" | "bookmark" | "flag" | "star" | "heart" | "thumbs-up" | "thumbs-down" | "zoom-in" | "zoom-out" | "expand" | "collapse" | "maximize" | "minimize" | "drag-handle" | "more-vertical" | "sort-ascending" | "sort-descending" | "add-circle" | "remove-circle" | "power" | "log-in" | "log-out" | "users" | "user-add" | "user-check" | "briefcase" | "chat" | "comment" | "compass" | "cloud-upload" | "cloud-download" | "database" | "server" | "folder-open" | "file" | "camera" | "microphone" | "speaker" | "volume" | "captions" | "picture-in-picture" | "mute" | "headphones" | "book" | "tag" | "key" | "unlock" | "shield-check" | "credit-card" | "cart" | "bag" | "gift" | "truck" | "package" | "wallet" | "receipt" | "calculator" | "lightbulb" | "rocket" | "target" | "trophy" | "award" | "graduation-cap" | "skip-forward" | "skip-back" | "fast-forward" | "rewind" | "repeat" | "shuffle" | "bold" | "italic" | "underline" | "strikethrough" | "heading" | "list-ordered" | "checklist" | "quote" | "terminal" | "align-left" | "align-center" | "align-right" | "align-justify" | "indent" | "outdent" | "columns" | "grid" | "layout" | "chart-line" | "chart-pie" | "trending-up" | "trending-down" | "activity" | "gauge" | "bug" | "wrench" | "sliders" | "monitor" | "laptop" | "tablet" | "phone-device" | "wifi" | "bluetooth" | "battery" | "plug" | "qr-code" | "fingerprint" | "accessibility" | "language" | "hourglass" | "history"`}}},"cf-tabs-panel label":{control:!1,name:`label`,description:`The text of the tab that shows the panel.`,table:{category:`Settings of cf-tabs-panel`,type:{summary:`string`}}},"cf-tabs-panel variant":{control:!1,options:[`default`,`contained`],name:`variant`,description:`The look of the panel: default or contained.`,table:{category:`Settings of cf-tabs-panel`,type:{summary:`'default' | 'contained'`},defaultValue:{summary:`"default"`}}},"cf-tabs-panel slot ":{name:`default`,description:`The panel content.`,control:!1,table:{category:`Slots of cf-tabs-panel`}}},parameters:{docs:{description:{component:"A set of tabs that switch between panels of related content. Put one `cf-tabs-panel` for each tab inside it.\n\n`<cf-tabs>` `<cf-tabs-panel>`"}},confection:{title:`Tabs`,guidance:`## When to use
 
 - A page shows one subject, such as a service project, and splits it into 2 to 7 views that the user compares or revisits.
 - The views have the same level of importance and the user needs only one at a time.
@@ -2148,7 +1644,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 <cf-tabs-panel label="Archive" disabled>Nothing here.</cf-tabs-panel>`},parameters:{confection:{tag:`cf-tabs`}}},$={name:`Vertical tabs with icons, second tab selected`,args:{orientation:`vertical`,selected:1,variant:`default`,label:`Settings`,innerHTML:`<cf-tabs-panel label="General" icon-start="settings">Name and language.</cf-tabs-panel>
 <cf-tabs-panel label="Notifications" icon-start="bell" badge="3">Email and alerts.</cf-tabs-panel>
 <cf-tabs-panel label="Security" icon-start="lock">Password and sign in.</cf-tabs-panel>
-<cf-tabs-panel label="Billing" icon-start="credit-card">Plan and invoices.</cf-tabs-panel>`},parameters:{confection:{tag:`cf-tabs`}}},ta=[`Sample1`,`Sample2`,`Sample3`],Z.parameters={...Z.parameters,docs:{...Z.parameters?.docs,source:{originalSource:`{
+<cf-tabs-panel label="Billing" icon-start="credit-card">Plan and invoices.</cf-tabs-panel>`},parameters:{confection:{tag:`cf-tabs`}}},ln=[`Sample1`,`Sample2`,`Sample3`],Z.parameters={...Z.parameters,docs:{...Z.parameters?.docs,source:{originalSource:`{
   "name": "Default tabs",
   "args": {
     "orientation": "horizontal",
@@ -2189,4 +1685,4 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-tabs"
     }
   }
-}`,...$.parameters?.docs?.source}}}})))()}export{ee as app_footer_stories_exports,ie as app_header_stories_exports,se as bottom_navigation_stories_exports,de as breadcrumb_stories_exports,rt as command_palette_stories_exports,st as context_menu_stories_exports,dt as dropdown_menu_stories_exports,rn as global_search_stories_exports,cn as in_page_navigation_stories_exports,re as init_app_footer_stories,oe as init_app_header_stories,ue as init_bottom_navigation_stories,nt as init_breadcrumb_stories,ot as init_command_palette_stories,ut as init_context_menu_stories,nn as init_dropdown_menu_stories,sn as init_global_search_stories,dn as init_in_page_navigation_stories,rr as init_menubar_stories,sr as init_pagination_stories,dr as init_previous_and_next_pager_stories,ri as init_primary_navigation_stories,oi as init_side_navigation_stories,ui as init_stepper_stories,na as init_tabs_stories,er as menubar_stories_exports,ir as pagination_stories_exports,cr as previous_and_next_pager_stories_exports,ei as primary_navigation_stories_exports,ii as side_navigation_stories_exports,si as stepper_stories_exports,di as tabs_stories_exports};
+}`,...$.parameters?.docs?.source}}}})))()}export{ee as bottom_navigation_stories_exports,te as breadcrumb_stories_exports,ne as context_menu_stories_exports,se as dropdown_menu_stories_exports,ue as in_page_navigation_stories_exports,a as init_bottom_navigation_stories,d as init_breadcrumb_stories,_ as init_context_menu_stories,le as init_dropdown_menu_stories,tt as init_in_page_navigation_stories,k as init_menubar_stories,F as init_pagination_stories,V as init_previous_and_next_pager_stories,lt as init_primary_navigation_stories,tn as init_side_navigation_stories,on as init_stepper_stories,un as init_tabs_stories,nt as menubar_stories_exports,it as pagination_stories_exports,at as previous_and_next_pager_stories_exports,ot as primary_navigation_stories_exports,ut as side_navigation_stories_exports,nn as stepper_stories_exports,sn as tabs_stories_exports};
