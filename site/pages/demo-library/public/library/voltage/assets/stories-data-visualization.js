@@ -1,4 +1,4 @@
-import{__esmMin as n,__exportAll as e}from"./rolldown-runtime.js";import{init_charts_page as ce,init_chunk_Q7BCIS4I as o,showCharts as re,showSample as t}from"./library.js";var ee=e({AllCharts:()=>r,__namedExportsOrder:()=>oe,default:()=>ie}),ie,ae,r,oe;function se(){return(se=n((()=>{ce(),ie={title:`Components/Data visualization/All charts`,parameters:{controls:{disable:!0}}},ae={prefix:`cf`,settings:[{name:`annotations`,description:"Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several."},{name:`format`,description:`How a value is written: as a number, a percent, or an amount of money.`},{name:`hideAxes`,description:`Leaves out the lines and the labels of the axes.`},{name:`hideLegend`,description:`Leaves out the legend.`},{name:`hideTable`,description:`Leaves out the table of the data under the chart.`},{name:`hideTooltip`,description:`Leaves out the tooltip at the value that the pointer or the keyboard is on.`},{name:`label`,description:`The accessible name of the item, read by a screen reader.`},{name:`palette`,description:"The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config."},{name:`references`,description:`Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.`},{name:`size`,description:`The height of the chart: sm, md, or lg.`},{name:`summary`,description:`One sentence that says what the content shows.`},{name:`unit`,description:`The unit written after a value.`}],formats:[{name:`One value for each label`,holds:"A list of labels, each with one number. A label can be a day, written as YYYY-MM-DD. In `treemap`, a label can have `children` in place of a number, to any depth.",example:`[{ label: 'Storage', value: 41200 }]`,charts:[{tag:`cf-chart`,page:`?path=/docs/components-data-visualization-chart--docs`},{tag:`cf-funnel-chart`,page:`?path=/docs/components-data-visualization-funnel-chart--docs`},{tag:`cf-pie-chart`,page:`?path=/docs/components-data-visualization-pie-chart--docs`},{tag:`cf-progress-chart`,page:`?path=/docs/components-data-visualization-progress-chart--docs`},{tag:`cf-proportion-bar`,page:`?path=/docs/components-data-visualization-proportion-bar--docs`},{tag:`cf-pyramid-chart`,page:`?path=/docs/components-data-visualization-pyramid-chart--docs`},{tag:`cf-radial-chart`,page:`?path=/docs/components-data-visualization-radial-chart--docs`},{tag:`cf-treemap`,page:`?path=/docs/components-data-visualization-treemap--docs`},{tag:`cf-waterfall-chart`,page:`?path=/docs/components-data-visualization-waterfall-chart--docs`}]},{name:`Several values for each label`,holds:"A list of labels, each with a number for every key. The setting `series` gives each key its name: `[{ key, label }]`. In `chart` and `radial-chart`, a series can have its own `type` too.",example:`[{ label: '2026-10-01', values: { web: 420, phone: 180 } }]`,charts:[{tag:`cf-chart`,page:`?path=/docs/components-data-visualization-chart--docs`},{tag:`cf-radar-chart`,page:`?path=/docs/components-data-visualization-radar-chart--docs`},{tag:`cf-radial-chart`,page:`?path=/docs/components-data-visualization-radial-chart--docs`},{tag:`cf-heatmap`,page:`?path=/docs/components-data-visualization-heatmap--docs`}]},{name:`A range for each label`,holds:"The same list, with fixed keys: `low` and `high`, and for a candlestick chart `open` and `close` as well.",example:`[{ label: 'Lima', values: { low: 15, high: 27 } }]`,charts:[{tag:`cf-range-bar-chart`,page:`?path=/docs/components-data-visualization-range-bar-chart--docs`},{tag:`cf-candlestick-chart`,page:`?path=/docs/components-data-visualization-candlestick-chart--docs`}]},{name:`A status for each label`,holds:`A list of days, each with the name of a status. A matrix grid takes the keys of a row and a column instead of a label.`,example:`[{ label: '2026-10-01', status: 'degraded' }]`,charts:[{tag:`cf-status-strip`,page:`?path=/docs/components-data-visualization-status-strip--docs`},{tag:`cf-matrix-grid`,page:`?path=/docs/components-data-visualization-matrix-grid--docs`}]},{name:`Points`,holds:"A list of things, each with a number for both directions. A bubble has a `size` as well. `series` names the group that it belongs to.",example:`[{ label: 'Billing', x: 12, y: 340, series: 'core' }]`,charts:[{tag:`cf-scatter-plot`,page:`?path=/docs/components-data-visualization-scatter-plot--docs`},{tag:`cf-bubble-chart`,page:`?path=/docs/components-data-visualization-bubble-chart--docs`}]},{name:`Links`,holds:`A list of amounts that go from one thing to another.`,example:`[{ from: 'Visitors', to: 'Trial', value: 1200 }]`,charts:[{tag:`cf-alluvial-chart`,page:`?path=/docs/components-data-visualization-alluvial-chart--docs`}]},{name:`Tasks`,holds:`A list of things that take time, each with its first and its last day.`,example:`[{ id: 'design', label: 'Design', start: '2026-10-01', end: '2026-10-14' }]`,charts:[{tag:`cf-gantt-chart`,page:`?path=/docs/components-data-visualization-gantt-chart--docs`}]},{name:`Regions`,holds:`A list of countries or states by their code, each with one number.`,example:`[{ id: 'US', value: 9800 }]`,charts:[{tag:`cf-region-map`,page:`?path=/docs/components-data-visualization-region-map--docs`}]},{name:`One number`,holds:"No list. The setting `value` holds the number.",example:`72`,charts:[{tag:`cf-gauge`,page:`?path=/docs/components-data-visualization-gauge--docs`}]}],palettes:[{name:`standard`,use:`Eight hues that are easy to tell apart. The start setting.`},{name:`brand`,use:`The colors of the brand first, then hues that go with them.`},{name:`vivid`,use:`The same hues with as much color as a screen can show.`},{name:`muted`,use:`The same hues with less color, for a page where the chart is not the main thing.`},{name:`contrast`,use:`Darker on a light page and lighter on a dark one, for the best contrast.`},{name:`monochrome`,use:`Shades of the brand color. Best for up to four series.`},{name:`grayscale`,use:`Shades of gray, for print. Best for up to four series.`}],sample:[{tag:`cf-chart`,title:`Bars`,type:`bar`},{tag:`cf-chart`,title:`Lines`,type:`line`},{tag:`cf-chart`,title:`Areas`,type:`area`},{tag:`cf-radial-chart`,title:`Radial bars`,type:`bar`},{tag:`cf-radial-chart`,title:`Radial lines`,type:`line`},{tag:`cf-radar-chart`,title:`Radar chart`},{tag:`cf-heatmap`,title:`Heatmap`}]},r={name:`All charts`,render:()=>re(ae)},oe=[`AllCharts`],r.parameters={...r.parameters,docs:{...r.parameters?.docs,source:{originalSource:`{ name: 'All charts', render: () => showCharts(page) }`,...r.parameters?.docs?.source}}}})))()}var te=e({Sample1:()=>i,Sample2:()=>ue,Sample3:()=>a,__namedExportsOrder:()=>de,default:()=>le}),le,i,ue,a,de;function et(){return(et=n((()=>{o(),le={render:t,id:`components-data-visualization-alluvial-chart`,title:`Components/Data visualization/Alluvial chart: cf-alluvial-chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},annotations:{control:`object`,name:`annotations`,description:"Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.",table:{category:`Settings`,type:{summary:`ChartNote[]`,detail:`export interface ChartNote {
+import{__esmMin as n,__exportAll as e}from"./rolldown-runtime.js";import{init_charts_page as ce,init_chunk_Q7BCIS4I as o,showCharts as re,showSample as t}from"./library.js";var ee=e({AllCharts:()=>r,__namedExportsOrder:()=>oe,default:()=>ie}),ie,ae,r,oe;function se(){return(se=n((()=>{ce(),ie={title:`Components/Data visualization/All charts`,parameters:{controls:{disable:!0}}},ae={prefix:`cf`,settings:[{name:`annotations`,description:"Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several."},{name:`format`,description:`How a value is written: as a number, a percent, or an amount of money.`},{name:`hideAxes`,description:`Leaves out the lines and the labels of the axes.`},{name:`hideLegend`,description:`Leaves out the legend.`},{name:`hideTable`,description:`Leaves out the table of the data under the chart.`},{name:`hideTooltip`,description:`Leaves out the tooltip at the value that the pointer or the keyboard is on.`},{name:`label`,description:`The accessible name of the item, read by a screen reader.`},{name:`palette`,description:"The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config."},{name:`references`,description:`Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.`},{name:`size`,description:`The height of the chart: sm, md, or lg.`},{name:`summary`,description:`One sentence that says what the content shows.`},{name:`unit`,description:`The unit written after a value.`}],formats:[{name:`One value for each label`,holds:"A list of labels, each with one number. A label can be a day, written as YYYY-MM-DD. In `treemap`, a label can have `children` in place of a number, to any depth.",example:`[{ label: 'Storage', value: 41200 }]`,charts:[{tag:`cf-chart`,page:`?path=/docs/components-data-visualization-chart--docs`},{tag:`cf-funnel-chart`,page:`?path=/docs/components-data-visualization-funnel-chart--docs`},{tag:`cf-pie-chart`,page:`?path=/docs/components-data-visualization-pie-chart--docs`},{tag:`cf-progress-chart`,page:`?path=/docs/components-data-visualization-progress-chart--docs`},{tag:`cf-proportion-bar`,page:`?path=/docs/components-data-visualization-proportion-bar--docs`},{tag:`cf-pyramid-chart`,page:`?path=/docs/components-data-visualization-pyramid-chart--docs`},{tag:`cf-radial-chart`,page:`?path=/docs/components-data-visualization-radial-chart--docs`},{tag:`cf-treemap`,page:`?path=/docs/components-data-visualization-treemap--docs`},{tag:`cf-waterfall-chart`,page:`?path=/docs/components-data-visualization-waterfall-chart--docs`}]},{name:`Several values for each label`,holds:"A list of labels, each with a number for every key. The setting `series` gives each key its name: `[{ key, label }]`. In `chart` and `radial-chart`, a series can have its own `type` too.",example:`[{ label: '2026-10-01', values: { web: 420, phone: 180 } }]`,charts:[{tag:`cf-chart`,page:`?path=/docs/components-data-visualization-chart--docs`},{tag:`cf-radar-chart`,page:`?path=/docs/components-data-visualization-radar-chart--docs`},{tag:`cf-radial-chart`,page:`?path=/docs/components-data-visualization-radial-chart--docs`},{tag:`cf-heatmap`,page:`?path=/docs/components-data-visualization-heatmap--docs`}]},{name:`A range for each label`,holds:"The same list, with fixed keys: `low` and `high`, and for a candlestick chart `open` and `close` as well.",example:`[{ label: 'Lima', values: { low: 15, high: 27 } }]`,charts:[{tag:`cf-range-bar-chart`,page:`?path=/docs/components-data-visualization-range-bar-chart--docs`},{tag:`cf-candlestick-chart`,page:`?path=/docs/components-data-visualization-candlestick-chart--docs`}]},{name:`Ranges of time with a status`,holds:"A list of the ranges that were not operational, exact to the minute. The settings `start` and `end` say which period the strip shows.",example:`[{ start: '2026-09-08T02:10Z', end: '2026-09-08T04:25Z', status: 'outage' }]`,charts:[{tag:`cf-status-strip`,page:`?path=/docs/components-data-visualization-status-strip--docs`}]},{name:`A status for each cell`,holds:`A list of cells, each with the key of its row, the key of its column, and a status.`,example:`[{ row: 'login', column: 'monday', status: 'approved' }]`,charts:[{tag:`cf-matrix-grid`,page:`?path=/docs/components-data-visualization-matrix-grid--docs`}]},{name:`Points`,holds:"A list of things, each with a number for both directions. A bubble has a `size` as well. `series` names the group that it belongs to.",example:`[{ label: 'Billing', x: 12, y: 340, series: 'core' }]`,charts:[{tag:`cf-scatter-plot`,page:`?path=/docs/components-data-visualization-scatter-plot--docs`},{tag:`cf-bubble-chart`,page:`?path=/docs/components-data-visualization-bubble-chart--docs`}]},{name:`Links`,holds:`A list of amounts that go from one thing to another.`,example:`[{ from: 'Visitors', to: 'Trial', value: 1200 }]`,charts:[{tag:`cf-alluvial-chart`,page:`?path=/docs/components-data-visualization-alluvial-chart--docs`}]},{name:`Tasks`,holds:`A list of things that take time, each with its first and its last day.`,example:`[{ id: 'design', label: 'Design', start: '2026-10-01', end: '2026-10-14' }]`,charts:[{tag:`cf-gantt-chart`,page:`?path=/docs/components-data-visualization-gantt-chart--docs`}]},{name:`Regions`,holds:`A list of countries or states by their code, each with one number.`,example:`[{ id: 'US', value: 9800 }]`,charts:[{tag:`cf-region-map`,page:`?path=/docs/components-data-visualization-region-map--docs`}]},{name:`One number`,holds:"No list. The setting `value` holds the number.",example:`72`,charts:[{tag:`cf-gauge`,page:`?path=/docs/components-data-visualization-gauge--docs`}]}],palettes:[{name:`standard`,use:`Eight hues that are easy to tell apart. The start setting.`},{name:`brand`,use:`The colors of the brand first, then hues that go with them.`},{name:`vivid`,use:`The same hues with as much color as a screen can show.`},{name:`muted`,use:`The same hues with less color, for a page where the chart is not the main thing.`},{name:`contrast`,use:`Darker on a light page and lighter on a dark one, for the best contrast.`},{name:`monochrome`,use:`Shades of the brand color. Best for up to four series.`},{name:`grayscale`,use:`Shades of gray, for print. Best for up to four series.`}],sample:[{tag:`cf-chart`,title:`Bars`,type:`bar`},{tag:`cf-chart`,title:`Lines`,type:`line`},{tag:`cf-chart`,title:`Areas`,type:`area`},{tag:`cf-radial-chart`,title:`Radial bars`,type:`bar`},{tag:`cf-radial-chart`,title:`Radial lines`,type:`line`},{tag:`cf-radar-chart`,title:`Radar chart`},{tag:`cf-heatmap`,title:`Heatmap`}]},r={name:`All charts`,render:()=>re(ae)},oe=[`AllCharts`],r.parameters={...r.parameters,docs:{...r.parameters?.docs,source:{originalSource:`{ name: 'All charts', render: () => showCharts(page) }`,...r.parameters?.docs?.source}}}})))()}var te=e({Sample1:()=>i,Sample2:()=>ue,Sample3:()=>a,__namedExportsOrder:()=>de,default:()=>le}),le,i,ue,a,de;function et(){return(et=n((()=>{o(),le={render:t,id:`components-data-visualization-alluvial-chart`,title:`Components/Data visualization/Alluvial chart: cf-alluvial-chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},annotations:{control:`object`,name:`annotations`,description:"Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.",table:{category:`Settings`,type:{summary:`ChartNote[]`,detail:`export interface ChartNote {
   at: string;
   series?: string;
   text: string;
@@ -2562,7 +2562,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
 - A project plan of 5 to 40 tasks with start and end dates, such as the migration of an account workload to service in phases.
 - A schedule where the order of tasks matters, with optional dependencies between them.
 - A status report that shows progress for each task.
-- A roadmap: initiatives by quarter or by month in lanes, with no task detail. Set \`layout="lanes"\`. Each phase with a \`key\` is a lane, and each bar shows its [\`status\`](?path=/docs/components-status-status--docs): planned, in progress or done.
+- A roadmap: initiatives by quarter or by month in lanes, with no task detail. Set \`layout="lanes"\`. Each phase with a \`key\` is a lane, and each bar shows its [\`status\`](?path=/docs/components-data-display-status--docs): planned, in progress or done.
 
 ## When not to use
 
@@ -3089,7 +3089,7 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
 ## When not to use
 
 - Progress toward a target: use [\`progress-chart\`](?path=/docs/components-data-visualization-progress-chart--docs), which shows the same fact in a bar that is easier to read.
-- A single headline number, with or without a change: use [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs), with a [\`delta-indicator\`](?path=/docs/components-data-display-delta-indicator--docs) for the change.
+- A single headline number, with or without a change: use [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs).
 - Several values: use [\`chart\`](?path=/docs/components-data-visualization-chart--docs) with horizontal bars. A gauge never has more than 1 value or needle.
 - A value with no bands that matter: use [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs).
 - A value over time: use [\`chart\`](?path=/docs/components-data-visualization-chart--docs) with \`type="line"\`.
@@ -3132,8 +3132,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
 ## Related items
 
 - [\`progress-chart\`](?path=/docs/components-data-visualization-progress-chart--docs): progress toward a target.
-- [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs): a single headline number.
-- [\`delta-indicator\`](?path=/docs/components-data-display-delta-indicator--docs): the change shown beside a headline number.
+- [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs): a single headline number, with its change.
 - [\`chart-layout\`](?path=/docs/components-data-visualization-chart-layout--docs): the title, takeaway, legend, and freshness line around the chart.
 - [\`legend\`](?path=/docs/components-data-display-legend--docs): the key that it draws.
 - [\`chart\`](?path=/docs/components-data-visualization-chart--docs): several values, or one value over time.`,components:{"cf-gauge":{attributes:{format:`format`,hideAxes:`hide-axes`,hideLegend:`hide-legend`,hideTable:`hide-table`,hideTooltip:`hide-tooltip`,label:`label`,max:`max`,min:`min`,palette:`palette`,size:`size`,skeletonActive:`skeleton-active`,summary:`summary`,unit:`unit`,value:`value`},defaults:{annotations:[],bands:[],data:[],format:`number`,hideAxes:!1,hideLegend:!1,hideTable:!1,hideTooltip:!1,label:``,max:100,min:0,references:[],size:`md`,skeletonActive:!1,summary:``,unit:``,value:0}}},events:[`cf-blur`,`cf-click`,`cf-focus`,`cf-key-down`,`cf-key-up`,`cf-point-focus`]}}},T={name:`Budget used, watch band`,args:{annotations:[],bands:[{from:0,to:70,label:`On track`,tone:`good`},{from:70,to:90,label:`Watch`,tone:`caution`},{from:90,to:100,label:`Over`,tone:`bad`}],data:[],format:`percent`,hideAxes:!1,hideLegend:!1,hideTable:!1,hideTooltip:!1,label:`Share of the FY2026 cloud budget used`,max:100,min:0,references:[],size:`md`,skeletonActive:!1,summary:`82% of the budget is used, in the Watch band, with 2 months left in the fiscal year.`,unit:``,value:82,innerHTML:``},parameters:{confection:{tag:`cf-gauge`}}},E={name:`Patch compliance, target met, large`,args:{annotations:[],bands:[{from:0,to:80,label:`Below target`,tone:`bad`},{from:80,to:95,label:`Near target`,tone:`caution`},{from:95,to:100,label:`Target met`,tone:`good`}],data:[],format:`percent`,hideAxes:!1,hideLegend:!1,hideTable:!1,hideTooltip:!1,label:`Servers patched within 30 days`,max:100,min:0,references:[],size:`lg`,skeletonActive:!1,summary:`96.4% of servers were patched within 30 days, above the 95% target.`,unit:``,value:96.4,innerHTML:``},parameters:{confection:{tag:`cf-gauge`}}},D={name:`Error rate, small, over budget`,args:{annotations:[],bands:[{from:0,to:1,label:`Healthy`,tone:`good`},{from:1,to:3,label:`Elevated`,tone:`caution`},{from:3,to:5,label:`Critical`,tone:`bad`}],data:[],format:`percent`,hideAxes:!1,hideLegend:!1,hideTable:!1,hideTooltip:!1,label:`Requests that failed, last hour`,max:5,min:0,references:[],size:`sm`,skeletonActive:!1,summary:`3.4% of requests failed in the last hour, in the Critical band.`,unit:``,value:3.4,innerHTML:``},parameters:{confection:{tag:`cf-gauge`}}},rr=[`Sample1`,`Sample2`,`Sample3`],T.parameters={...T.parameters,docs:{...T.parameters?.docs,source:{originalSource:`{
@@ -3807,9 +3806,9 @@ The table of settings above lists every event it sends. The page [Events](?path=
 ## When not to use
 
 - A number in each cell, where the size of the value matters: use [\`heatmap\`](?path=/docs/components-data-visualization-heatmap--docs).
-- One status for each item with no second dimension: use [\`data-table\`](?path=/docs/components-data-display-data-table--docs) with [\`status\`](?path=/docs/components-status-status--docs).
+- One status for each item with no second dimension: use [\`data-table\`](?path=/docs/components-data-display-data-table--docs) with [\`tag\`](?path=/docs/components-data-display-tag--docs).
 - More than 15 rows or 10 columns: use [\`data-table\`](?path=/docs/components-data-display-data-table--docs).
-- A single status of a single item: use [\`status\`](?path=/docs/components-status-status--docs).
+- A single state of a single item: use [\`tag\`](?path=/docs/components-data-display-tag--docs).
 
 ## Content rules
 
@@ -3844,7 +3843,7 @@ The table of settings above lists every event it sends. The page [Events](?path=
 ## Related items
 
 - [\`heatmap\`](?path=/docs/components-data-visualization-heatmap--docs): a grid with a number in each cell.
-- [\`status\`](?path=/docs/components-status-status--docs): one status with text and a shape.
+- [\`tag\`](?path=/docs/components-data-display-tag--docs): one state with text and a shape.
 - [\`empty-state\`](?path=/docs/components-feedback-empty-state--docs): the display when there is no data.
 - [\`legend\`](?path=/docs/components-data-display-legend--docs): the key that it draws.`,components:{"cf-matrix-grid":{attributes:{emptyHeading:`empty-heading`,emptyText:`empty-text`,format:`format`,hideAxes:`hide-axes`,hideLegend:`hide-legend`,hideTable:`hide-table`,hideTooltip:`hide-tooltip`,label:`label`,palette:`palette`,rowLabel:`row-label`,size:`size`,skeletonActive:`skeleton-active`,summary:`summary`,unit:`unit`},defaults:{annotations:[],columns:[],data:[],emptyText:``,format:`number`,hideAxes:!1,hideLegend:!1,hideTable:!1,hideTooltip:!1,label:``,references:[],rows:[],size:`md`,skeletonActive:!1,summary:``,unit:``}}},events:[`cf-blur`,`cf-click`,`cf-focus`,`cf-key-down`,`cf-key-up`,`cf-point-focus`]}}},j={name:`Eight controls, six projects`,args:{annotations:[],columns:[{key:`storefront`,label:`Storefront portal`},{key:`records`,label:`Records archive`},{key:`billing`,label:`Billing`},{key:`orders`,label:`Online orders`},{key:`booking`,label:`Booking system`},{key:`analytics`,label:`Analytics`}],data:[{row:`mfa`,column:`storefront`,status:`met`,note:``},{row:`mfa`,column:`records`,status:`met`,note:``},{row:`mfa`,column:`billing`,status:`met`,note:``},{row:`mfa`,column:`orders`,status:`met`,note:``},{row:`mfa`,column:`booking`,status:`met`,note:``},{row:`mfa`,column:`analytics`,status:`met`,note:``},{row:`encrypt`,column:`storefront`,status:`met`,note:``},{row:`encrypt`,column:`records`,status:`met`,note:``},{row:`encrypt`,column:`billing`,status:`met`,note:``},{row:`encrypt`,column:`orders`,status:`met`,note:``},{row:`encrypt`,column:`booking`,status:`met`,note:``},{row:`encrypt`,column:`analytics`,status:`partial`,note:`One archive bucket still uses a provider-managed key.`},{row:`logging`,column:`storefront`,status:`met`,note:``},{row:`logging`,column:`records`,status:`met`,note:``},{row:`logging`,column:`billing`,status:`met`,note:``},{row:`logging`,column:`orders`,status:`partial`,note:`Data access logs are off for 2 storage buckets.`},{row:`logging`,column:`booking`,status:`met`,note:``},{row:`logging`,column:`analytics`,status:`met`,note:``},{row:`scan`,column:`storefront`,status:`met`,note:``},{row:`scan`,column:`records`,status:`partial`,note:`Container scans cover 3 of 5 services.`},{row:`scan`,column:`billing`,status:`met`,note:``},{row:`scan`,column:`orders`,status:`partial`,note:``},{row:`scan`,column:`booking`,status:`met`,note:``},{row:`scan`,column:`analytics`,status:`met`,note:``},{row:`backup`,column:`storefront`,status:`partial`,note:`No restore test has been recorded in 2026.`},{row:`backup`,column:`records`,status:`met`,note:``},{row:`backup`,column:`billing`,status:`unmet`,note:`No restore test has been recorded in 2026.`},{row:`backup`,column:`orders`,status:`unmet`,note:``},{row:`backup`,column:`booking`,status:`met`,note:``},{row:`backup`,column:`analytics`,status:`na`,note:``},{row:`network`,column:`storefront`,status:`met`,note:``},{row:`network`,column:`records`,status:`met`,note:``},{row:`network`,column:`billing`,status:`met`,note:``},{row:`network`,column:`orders`,status:`met`,note:``},{row:`network`,column:`booking`,status:`partial`,note:``},{row:`network`,column:`analytics`,status:`met`,note:``},{row:`private`,column:`storefront`,status:`met`,note:``},{row:`private`,column:`records`,status:`met`,note:``},{row:`private`,column:`billing`,status:`na`,note:``},{row:`private`,column:`orders`,status:`met`,note:``},{row:`private`,column:`booking`,status:`met`,note:``},{row:`private`,column:`analytics`,status:`na`,note:``},{row:`classify`,column:`storefront`,status:`met`,note:``},{row:`classify`,column:`records`,status:`partial`,note:``},{row:`classify`,column:`billing`,status:`met`,note:``},{row:`classify`,column:`orders`,status:`unmet`,note:``},{row:`classify`,column:`booking`,status:`partial`,note:``},{row:`classify`,column:`analytics`,status:`met`,note:``}],emptyText:``,format:`number`,hideAxes:!1,hideLegend:!1,hideTable:!1,hideTooltip:!1,label:`Compliance controls by project, October 2026`,references:[],rows:[{key:`mfa`,label:`Multi-factor sign-in`},{key:`encrypt`,label:`Encryption at rest`},{key:`logging`,label:`Audit logging enabled`},{key:`scan`,label:`Vulnerability scanning`},{key:`backup`,label:`Backups tested in 2026`},{key:`network`,label:`Network segmentation`},{key:`private`,label:`Private service access`},{key:`classify`,label:`Data classification`}],size:`md`,skeletonActive:!1,summary:`Multi-factor sign-in is in place everywhere. Backups are the weakest control: 2 projects have not implemented them.`,unit:``,rowLabel:`Control`,innerHTML:``},parameters:{confection:{tag:`cf-matrix-grid`}}},M={name:`Four controls, four projects`,args:{annotations:[],columns:[{key:`storefront`,label:`Storefront portal`},{key:`records`,label:`Records archive`},{key:`billing`,label:`Billing`},{key:`orders`,label:`Online orders`}],data:[{row:`mfa`,column:`storefront`,status:`met`,note:``},{row:`mfa`,column:`records`,status:`met`,note:``},{row:`mfa`,column:`billing`,status:`met`,note:``},{row:`mfa`,column:`orders`,status:`met`,note:``},{row:`encrypt`,column:`storefront`,status:`met`,note:``},{row:`encrypt`,column:`records`,status:`met`,note:``},{row:`encrypt`,column:`billing`,status:`met`,note:``},{row:`encrypt`,column:`orders`,status:`met`,note:``},{row:`logging`,column:`storefront`,status:`met`,note:``},{row:`logging`,column:`records`,status:`met`,note:``},{row:`logging`,column:`billing`,status:`met`,note:``},{row:`logging`,column:`orders`,status:`partial`,note:`Data access logs are off for 2 storage buckets.`},{row:`scan`,column:`storefront`,status:`met`,note:``},{row:`scan`,column:`records`,status:`partial`,note:`Container scans cover 3 of 5 services.`},{row:`scan`,column:`billing`,status:`met`,note:``},{row:`scan`,column:`orders`,status:`partial`,note:``}],emptyText:``,format:`number`,hideAxes:!1,hideLegend:!1,hideTable:!1,hideTooltip:!1,label:`Compliance controls by project, October 2026`,references:[],rows:[{key:`mfa`,label:`Multi-factor sign-in`},{key:`encrypt`,label:`Encryption at rest`},{key:`logging`,label:`Audit logging enabled`},{key:`scan`,label:`Vulnerability scanning`}],size:`md`,skeletonActive:!1,summary:`Three of the 16 cells are partly implemented.`,unit:``,rowLabel:`Control`,innerHTML:``},parameters:{confection:{tag:`cf-matrix-grid`}}},N={name:`Custom statuses`,args:{annotations:[],columns:[{key:`api`,label:`API`},{key:`web`,label:`Web`},{key:`worker`,label:`Worker`}],data:[{row:`unit`,column:`api`,status:`pass`,note:``},{row:`unit`,column:`web`,status:`pass`,note:``},{row:`unit`,column:`worker`,status:`pass`,note:``},{row:`contract`,column:`api`,status:`pass`,note:``},{row:`contract`,column:`web`,status:`warn`,note:`2 contracts are pending review.`},{row:`contract`,column:`worker`,status:`pass`,note:``},{row:`load`,column:`api`,status:`fail`,note:`Latency is above the limit at 800 requests per second.`},{row:`load`,column:`web`,status:`skip`,note:``},{row:`load`,column:`worker`,status:`skip`,note:``},{row:`scan`,column:`api`,status:`pass`,note:``},{row:`scan`,column:`web`,status:`pass`,note:``},{row:`scan`,column:`worker`,status:`warn`,note:`One medium finding is open.`}],emptyText:``,format:`number`,hideAxes:!1,hideLegend:!1,hideTable:!1,hideTooltip:!1,label:`Release readiness by service`,references:[],rows:[{key:`unit`,label:`Unit tests`},{key:`contract`,label:`Contract tests`},{key:`load`,label:`Load test`},{key:`scan`,label:`Security scan`}],size:`md`,skeletonActive:!1,summary:`The API fails its load test. The web service and the worker skip it.`,unit:``,rowLabel:`Check`,statuses:[{key:`pass`,label:`Passed`,short:`Pass`,tone:`good`,shape:`circle`},{key:`warn`,label:`Passed with warnings`,short:`Warn`,tone:`caution`,shape:`triangle`},{key:`fail`,label:`Failed`,short:`Fail`,tone:`bad`,shape:`square`},{key:`skip`,label:`Skipped`,short:`Skip`,tone:`neutral`,shape:`dash`}],innerHTML:``},parameters:{confection:{tag:`cf-matrix-grid`}}},dr=[`Sample1`,`Sample2`,`Sample3`],j.parameters={...j.parameters,docs:{...j.parameters?.docs,source:{originalSource:`{
   "name": "Eight controls, six projects",
@@ -65917,525 +65916,100 @@ The table of settings above lists every event it sends. The page [Events](?path=
   value?: number | null;
   values?: Readonly<Record<string, number | null | undefined>>;
   [field: string]: FieldValue;
-}`},defaultValue:{summary:`[]`}}},emptyHeading:{control:`text`,name:`emptyHeading`,description:'The heading shown when there is nothing to show. Without it, the text `noStatusHistory` of the language of the page: "No status history yet" in English.',table:{category:`Settings`,type:{summary:`string`}}},emptyText:{control:`text`,name:`emptyText`,description:`The text shown when there is nothing to show.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},format:{control:`select`,options:[`number`,`percent`,`currency`],name:`format`,description:`How a value is written: as a number, a percent, or an amount of money.`,table:{category:`Settings`,type:{summary:`NumberFormat`,detail:`export type NumberFormat = 'number' | 'percent' | 'currency';`},defaultValue:{summary:`"number"`}}},hideAxes:{control:`boolean`,name:`hideAxes`,description:`Leaves out the lines and the labels of the axes.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},hideLegend:{control:`boolean`,name:`hideLegend`,description:`Leaves out the legend.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},hideTable:{control:`boolean`,name:`hideTable`,description:`Leaves out the table of the data under the chart.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},hideTooltip:{control:`boolean`,name:`hideTooltip`,description:`Leaves out the tooltip at the value that the pointer or the keyboard is on.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},label:{control:`text`,name:`label`,description:`The accessible name of the item, read by a screen reader.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},palette:{control:`select`,options:[`standard`,`brand`,`vivid`,`muted`,`contrast`,`monochrome`,`grayscale`],name:`palette`,description:"The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.",table:{category:`Settings`,type:{summary:`ChartPalette`,detail:`export type ChartPalette = 'standard' | 'brand' | 'vivid' | 'muted' | 'contrast' | 'monochrome' | 'grayscale';`}}},references:{control:`object`,name:`references`,description:`Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.`,table:{category:`Settings`,type:{summary:`ChartReference[]`,detail:`export interface ChartReference {
+}`},defaultValue:{summary:`[]`}}},emptyHeading:{control:`text`,name:`emptyHeading`,description:'The heading shown when there is nothing to show. Without it, the text `noStatusHistory` of the language of the page: "No status history yet" in English.',table:{category:`Settings`,type:{summary:`string`}}},emptyText:{control:`text`,name:`emptyText`,description:`The text shown when there is nothing to show.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},end:{control:`text`,name:`end`,description:`The end of the strip: a day, which is part of it, or a time. Without it, the strip ends with its last range.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},finest:{control:`select`,options:[`year`,`month`,`week`,`day`,`hour`,`minute`],name:`finest`,description:"The shortest step that a person can open: with `minute`, a day opens into its hours, and an hour into its minutes. Without it, blocks do not open.",table:{category:`Settings`,type:{summary:`StripStep`,detail:`export type StripStep = 'year' | 'month' | 'week' | 'day' | 'hour' | 'minute';`}}},format:{control:`select`,options:[`number`,`percent`,`currency`],name:`format`,description:`How a value is written: as a number, a percent, or an amount of money.`,table:{category:`Settings`,type:{summary:`NumberFormat`,detail:`export type NumberFormat = 'number' | 'percent' | 'currency';`},defaultValue:{summary:`"number"`}}},hideAxes:{control:`boolean`,name:`hideAxes`,description:`Leaves out the lines and the labels of the axes.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},hideLegend:{control:`boolean`,name:`hideLegend`,description:`Leaves out the legend.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},hideTable:{control:`boolean`,name:`hideTable`,description:`Leaves out the table of the data under the chart.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},hideTooltip:{control:`boolean`,name:`hideTooltip`,description:`Leaves out the tooltip at the value that the pointer or the keyboard is on.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},label:{control:`text`,name:`label`,description:`The accessible name of the item, read by a screen reader.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},palette:{control:`select`,options:[`standard`,`brand`,`vivid`,`muted`,`contrast`,`monochrome`,`grayscale`],name:`palette`,description:"The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.",table:{category:`Settings`,type:{summary:`ChartPalette`,detail:`export type ChartPalette = 'standard' | 'brand' | 'vivid' | 'muted' | 'contrast' | 'monochrome' | 'grayscale';`}}},path:{control:`object`,name:`path`,description:"The period that is open, as the starts of the blocks that lead to it: `['2026-09-08', '2026-09-08T02:00Z']`. An empty list shows the whole strip.",table:{category:`Settings`,type:{summary:`string[]`},defaultValue:{summary:`[]`}}},references:{control:`object`,name:`references`,description:`Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.`,table:{category:`Settings`,type:{summary:`ChartReference[]`,detail:`export interface ChartReference {
   value: number;
   label: string;
   variant?: 'target' | 'threshold' | 'today';
   axis?: 'x' | 'y';
-}`},defaultValue:{summary:`[]`}}},size:{control:`select`,options:[`sm`,`md`,`lg`],name:`size`,description:`The height of the chart: sm, md, or lg.`,table:{category:`Settings`,type:{summary:`Size`,detail:`export type Size = 'sm' | 'md' | 'lg';`},defaultValue:{summary:`"md"`}}},skeletonActive:{control:`boolean`,name:`skeletonActive`,description:`True while this component shows its skeleton, by its own flag or by one above it. The component sets it.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},summary:{control:`text`,name:`summary`,description:`One sentence that says what the content shows.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},unit:{control:`text`,name:`unit`,description:`The unit written after a value.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-status-strip event cf-blur":{name:`cf-blur`,description:`After it loses the focus.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-status-strip event cf-click":{name:`cf-click`,description:"When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.",control:!1,table:{category:`Events`,type:{summary:`HeldKeys`}}},"cf-status-strip event cf-focus":{name:`cf-focus`,description:"After it gets the focus. The `cf-blur` of the component that had the focus comes first.",control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-status-strip event cf-key-down":{name:`cf-key-down`,description:"When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-status-strip event cf-key-up":{name:`cf-key-up`,description:"When a key comes up while it has the focus. `detail.key` is the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-status-strip event cf-point-focus":{name:`cf-point-focus`,description:`When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.`,control:!1,table:{category:`Events`,type:{summary:`ChartFocus`}}},"cf-status-strip method skeleton":{name:`skeleton`,description:"Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.",control:!1,table:{category:`Methods`,type:{summary:`skeleton(on: boolean, options?: { cascade?: boolean; }) => Promise<void>`}}}},parameters:{docs:{description:{component:"A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime. `data` is \\[{ label: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order. Status shows as a block height and a color. A narrow container wraps the days into equal rows.\n\n`<cf-status-strip>`"}},confection:{title:`Status strip`,guidance:`## When to use
-
-- Daily uptime of a service on a status page, such as the Cloud Run platform or the login service.
-- Any series of 30 to 120 periods where each period has one of a few statuses.
-
-## When not to use
-
-- A measured value for each day: use [\`chart\`](?path=/docs/components-data-visualization-chart--docs).
-- The status of the service right now: use [\`status\`](?path=/docs/components-status-status--docs).
-- Parts of a whole: use [\`proportion-bar\`](?path=/docs/components-data-visualization-proportion-bar--docs).
-- Several services in one chart: use one status strip for each service, each with its own heading.
-
-## Content rules
-
-1. The \`label\` names the service and the period: "Cloud Run platform, status for the last 90 days".
-2. The \`summary\` counts the days: "The platform was operational on 86 of 90 days. The only outage was September 8, 2026."
-3. A \`note\` states what happened and when, with times in UTC: "Regional network fault, 02:10 to 04:25 UTC." Notes for operational days are empty.
-4. Status names are Operational, Degraded, Outage, and No data. Do not rename them in one place only.
-
-## Accessibility
-
-- 1.1.1 Non-text content: the strip is \`aria-hidden\`. The \`summary\` states the finding, and the data table holds every day with its status and note.
-- 1.3.1 Info and relationships: the chart is a \`figure\`. The strip is a labelled group that is described by the summary.
-- 1.4.1 Use of color: block height and the legend text carry the status as well as the color.
-- 1.4.11 Non-text contrast: each status color has at least 3:1 contrast with the surface in both modes.
-- 2.1.1 Keyboard: every day can be read with the arrow keys.
-- 2.4.7 Focus visible: the strip shows the focus ring.
-- 2.5.8 Target size (minimum): the line that opens the data table is at least 24 px tall. The blocks are not activation targets.
-- 4.1.3 Status messages: the live region announces each reading, such as "September 8, 2026: Outage. Regional network fault, 02:10 to 04:25 UTC."
-- ARIA pattern: None. The strip is a \`group\` with a name, and the live region announces readings.
-
-## Events
-
-Listen on the \`<cf-status-strip>\` itself:
-
-\`\`\`js
-document.querySelector('cf-status-strip').addEventListener('cf-blur', (event) => console.log(event.detail));
-\`\`\`
-
-The table of settings above lists every event it sends. The page [Events](?path=/story/events--events) says what each event carries and where it goes.
-
-## Related items
-
-- [\`status\`](?path=/docs/components-status-status--docs): the status right now.
-- [\`proportion-bar\`](?path=/docs/components-data-visualization-proportion-bar--docs): parts of a whole in one bar.
-- [\`empty-state\`](?path=/docs/components-feedback-empty-state--docs): the display when there is no history.
-- [\`legend\`](?path=/docs/components-data-display-legend--docs): the key that it draws.`,components:{"cf-status-strip":{attributes:{emptyHeading:`empty-heading`,emptyText:`empty-text`,format:`format`,hideAxes:`hide-axes`,hideLegend:`hide-legend`,hideTable:`hide-table`,hideTooltip:`hide-tooltip`,label:`label`,palette:`palette`,size:`size`,skeletonActive:`skeleton-active`,summary:`summary`,unit:`unit`},defaults:{annotations:[],data:[],emptyText:``,format:`number`,hideAxes:!1,hideLegend:!1,hideTable:!1,hideTooltip:!1,label:``,references:[],size:`md`,skeletonActive:!1,summary:``,unit:``}}},events:[`cf-blur`,`cf-click`,`cf-focus`,`cf-key-down`,`cf-key-up`,`cf-point-focus`]}}},sc={name:`Platform with one outage`,args:{annotations:[],data:[{label:`2026-08-03`,status:`operational`,note:``},{label:`2026-08-04`,status:`operational`,note:``},{label:`2026-08-05`,status:`operational`,note:``},{label:`2026-08-06`,status:`operational`,note:``},{label:`2026-08-07`,status:`operational`,note:``},{label:`2026-08-08`,status:`operational`,note:``},{label:`2026-08-09`,status:`operational`,note:``},{label:`2026-08-10`,status:`operational`,note:``},{label:`2026-08-11`,status:`operational`,note:``},{label:`2026-08-12`,status:`operational`,note:``},{label:`2026-08-13`,status:`operational`,note:``},{label:`2026-08-14`,status:`operational`,note:``},{label:`2026-08-15`,status:`operational`,note:``},{label:`2026-08-16`,status:`operational`,note:``},{label:`2026-08-17`,status:`operational`,note:``},{label:`2026-08-18`,status:`operational`,note:``},{label:`2026-08-19`,status:`degraded`,note:`Slow starts for new instances, 09:40 to 11:05 UTC.`},{label:`2026-08-20`,status:`operational`,note:``},{label:`2026-08-21`,status:`operational`,note:``},{label:`2026-08-22`,status:`operational`,note:``},{label:`2026-08-23`,status:`operational`,note:``},{label:`2026-08-24`,status:`operational`,note:``},{label:`2026-08-25`,status:`operational`,note:``},{label:`2026-08-26`,status:`operational`,note:``},{label:`2026-08-27`,status:`operational`,note:``},{label:`2026-08-28`,status:`operational`,note:``},{label:`2026-08-29`,status:`operational`,note:``},{label:`2026-08-30`,status:`operational`,note:``},{label:`2026-08-31`,status:`operational`,note:``},{label:`2026-09-01`,status:`operational`,note:``},{label:`2026-09-02`,status:`operational`,note:``},{label:`2026-09-03`,status:`operational`,note:``},{label:`2026-09-04`,status:`operational`,note:``},{label:`2026-09-05`,status:`operational`,note:``},{label:`2026-09-06`,status:`operational`,note:``},{label:`2026-09-07`,status:`operational`,note:``},{label:`2026-09-08`,status:`outage`,note:`Regional network fault, 02:10 to 04:25 UTC.`},{label:`2026-09-09`,status:`degraded`,note:`Residual errors for 2 teams, 13:00 to 13:40 UTC.`},{label:`2026-09-10`,status:`operational`,note:``},{label:`2026-09-11`,status:`operational`,note:``},{label:`2026-09-12`,status:`operational`,note:``},{label:`2026-09-13`,status:`operational`,note:``},{label:`2026-09-14`,status:`operational`,note:``},{label:`2026-09-15`,status:`operational`,note:``},{label:`2026-09-16`,status:`operational`,note:``},{label:`2026-09-17`,status:`operational`,note:``},{label:`2026-09-18`,status:`operational`,note:``},{label:`2026-09-19`,status:`operational`,note:``},{label:`2026-09-20`,status:`operational`,note:``},{label:`2026-09-21`,status:`operational`,note:``},{label:`2026-09-22`,status:`operational`,note:``},{label:`2026-09-23`,status:`operational`,note:``},{label:`2026-09-24`,status:`operational`,note:``},{label:`2026-09-25`,status:`operational`,note:``},{label:`2026-09-26`,status:`operational`,note:``},{label:`2026-09-27`,status:`operational`,note:``},{label:`2026-09-28`,status:`operational`,note:``},{label:`2026-09-29`,status:`operational`,note:``},{label:`2026-09-30`,status:`operational`,note:``},{label:`2026-10-01`,status:`operational`,note:``},{label:`2026-10-02`,status:`operational`,note:``},{label:`2026-10-03`,status:`operational`,note:``},{label:`2026-10-04`,status:`operational`,note:``},{label:`2026-10-05`,status:`operational`,note:``},{label:`2026-10-06`,status:`operational`,note:``},{label:`2026-10-07`,status:`operational`,note:``},{label:`2026-10-08`,status:`operational`,note:``},{label:`2026-10-09`,status:`operational`,note:``},{label:`2026-10-10`,status:`operational`,note:``},{label:`2026-10-11`,status:`operational`,note:``},{label:`2026-10-12`,status:`operational`,note:``},{label:`2026-10-13`,status:`operational`,note:``},{label:`2026-10-14`,status:`degraded`,note:`Elevated error rate, 14:05 to 15:20 UTC.`},{label:`2026-10-15`,status:`operational`,note:``},{label:`2026-10-16`,status:`operational`,note:``},{label:`2026-10-17`,status:`operational`,note:``},{label:`2026-10-18`,status:`operational`,note:``},{label:`2026-10-19`,status:`operational`,note:``},{label:`2026-10-20`,status:`operational`,note:``},{label:`2026-10-21`,status:`operational`,note:``},{label:`2026-10-22`,status:`operational`,note:``},{label:`2026-10-23`,status:`operational`,note:``},{label:`2026-10-24`,status:`operational`,note:``},{label:`2026-10-25`,status:`operational`,note:``},{label:`2026-10-26`,status:`operational`,note:``},{label:`2026-10-27`,status:`operational`,note:``},{label:`2026-10-28`,status:`operational`,note:``},{label:`2026-10-29`,status:`operational`,note:``},{label:`2026-10-30`,status:`operational`,note:``},{label:`2026-10-31`,status:`operational`,note:``}],emptyText:``,format:`number`,hideAxes:!1,hideLegend:!1,hideTable:!1,hideTooltip:!1,label:`Application platform, status for the last 90 days`,references:[],size:`md`,skeletonActive:!1,summary:`The platform was operational on 86 of 90 days. The only outage was September 8, 2026.`,unit:``,innerHTML:``},parameters:{confection:{tag:`cf-status-strip`}}},cc={name:`Login service with gaps in the data`,args:{annotations:[],data:[{label:`2026-08-03`,status:`nodata`,note:`The health check did not report.`},{label:`2026-08-04`,status:`nodata`,note:`The health check did not report.`},{label:`2026-08-05`,status:`nodata`,note:`The health check did not report.`},{label:`2026-08-06`,status:`operational`,note:``},{label:`2026-08-07`,status:`operational`,note:``},{label:`2026-08-08`,status:`operational`,note:``},{label:`2026-08-09`,status:`operational`,note:``},{label:`2026-08-10`,status:`operational`,note:``},{label:`2026-08-11`,status:`operational`,note:``},{label:`2026-08-12`,status:`operational`,note:``},{label:`2026-08-13`,status:`operational`,note:``},{label:`2026-08-14`,status:`operational`,note:``},{label:`2026-08-15`,status:`operational`,note:``},{label:`2026-08-16`,status:`operational`,note:``},{label:`2026-08-17`,status:`operational`,note:``},{label:`2026-08-18`,status:`operational`,note:``},{label:`2026-08-19`,status:`operational`,note:``},{label:`2026-08-20`,status:`operational`,note:``},{label:`2026-08-21`,status:`operational`,note:``},{label:`2026-08-22`,status:`operational`,note:``},{label:`2026-08-23`,status:`operational`,note:``},{label:`2026-08-24`,status:`operational`,note:``},{label:`2026-08-25`,status:`operational`,note:``},{label:`2026-08-26`,status:`degraded`,note:`Sign-in codes delayed, 16:00 to 17:30 UTC.`},{label:`2026-08-27`,status:`operational`,note:``},{label:`2026-08-28`,status:`operational`,note:``},{label:`2026-08-29`,status:`operational`,note:``},{label:`2026-08-30`,status:`operational`,note:``},{label:`2026-08-31`,status:`operational`,note:``},{label:`2026-09-01`,status:`operational`,note:``},{label:`2026-09-02`,status:`operational`,note:``},{label:`2026-09-03`,status:`operational`,note:``},{label:`2026-09-04`,status:`operational`,note:``},{label:`2026-09-05`,status:`operational`,note:``},{label:`2026-09-06`,status:`operational`,note:``},{label:`2026-09-07`,status:`operational`,note:``},{label:`2026-09-08`,status:`operational`,note:``},{label:`2026-09-09`,status:`operational`,note:``},{label:`2026-09-10`,status:`operational`,note:``},{label:`2026-09-11`,status:`operational`,note:``},{label:`2026-09-12`,status:`operational`,note:``},{label:`2026-09-13`,status:`operational`,note:``},{label:`2026-09-14`,status:`operational`,note:``},{label:`2026-09-15`,status:`operational`,note:``},{label:`2026-09-16`,status:`operational`,note:``},{label:`2026-09-17`,status:`operational`,note:``},{label:`2026-09-18`,status:`operational`,note:``},{label:`2026-09-19`,status:`operational`,note:``},{label:`2026-09-20`,status:`operational`,note:``},{label:`2026-09-21`,status:`operational`,note:``},{label:`2026-09-22`,status:`operational`,note:``},{label:`2026-09-23`,status:`outage`,note:`Identity provider certificate expired, 08:15 to 09:05 UTC.`},{label:`2026-09-24`,status:`operational`,note:``},{label:`2026-09-25`,status:`operational`,note:``},{label:`2026-09-26`,status:`operational`,note:``},{label:`2026-09-27`,status:`operational`,note:``},{label:`2026-09-28`,status:`operational`,note:``},{label:`2026-09-29`,status:`operational`,note:``},{label:`2026-09-30`,status:`operational`,note:``},{label:`2026-10-01`,status:`operational`,note:``},{label:`2026-10-02`,status:`operational`,note:``},{label:`2026-10-03`,status:`operational`,note:``},{label:`2026-10-04`,status:`operational`,note:``},{label:`2026-10-05`,status:`operational`,note:``},{label:`2026-10-06`,status:`degraded`,note:`Slow sign-in for some users, 12:20 to 12:50 UTC.`},{label:`2026-10-07`,status:`operational`,note:``},{label:`2026-10-08`,status:`operational`,note:``},{label:`2026-10-09`,status:`operational`,note:``},{label:`2026-10-10`,status:`operational`,note:``},{label:`2026-10-11`,status:`operational`,note:``},{label:`2026-10-12`,status:`operational`,note:``},{label:`2026-10-13`,status:`operational`,note:``},{label:`2026-10-14`,status:`operational`,note:``},{label:`2026-10-15`,status:`operational`,note:``},{label:`2026-10-16`,status:`operational`,note:``},{label:`2026-10-17`,status:`operational`,note:``},{label:`2026-10-18`,status:`operational`,note:``},{label:`2026-10-19`,status:`operational`,note:``},{label:`2026-10-20`,status:`operational`,note:``},{label:`2026-10-21`,status:`operational`,note:``},{label:`2026-10-22`,status:`outage`,note:`Sign-in failed for all users, 19:35 to 20:10 UTC.`},{label:`2026-10-23`,status:`operational`,note:``},{label:`2026-10-24`,status:`operational`,note:``},{label:`2026-10-25`,status:`operational`,note:``},{label:`2026-10-26`,status:`operational`,note:``},{label:`2026-10-27`,status:`operational`,note:``},{label:`2026-10-28`,status:`operational`,note:``},{label:`2026-10-29`,status:`operational`,note:``},{label:`2026-10-30`,status:`operational`,note:``},{label:`2026-10-31`,status:`operational`,note:``}],emptyText:``,format:`number`,hideAxes:!1,hideLegend:!1,hideTable:!1,hideTooltip:!1,label:`Login service, status for the last 90 days`,references:[],size:`md`,skeletonActive:!1,summary:`The login service had 2 outages in 90 days, on September 23 and October 22, 2026.`,unit:``,innerHTML:``},parameters:{confection:{tag:`cf-status-strip`}}},lc={name:`No incidents`,args:{annotations:[],data:[{label:`2026-08-03`,status:`operational`,note:``},{label:`2026-08-04`,status:`operational`,note:``},{label:`2026-08-05`,status:`operational`,note:``},{label:`2026-08-06`,status:`operational`,note:``},{label:`2026-08-07`,status:`operational`,note:``},{label:`2026-08-08`,status:`operational`,note:``},{label:`2026-08-09`,status:`operational`,note:``},{label:`2026-08-10`,status:`operational`,note:``},{label:`2026-08-11`,status:`operational`,note:``},{label:`2026-08-12`,status:`operational`,note:``},{label:`2026-08-13`,status:`operational`,note:``},{label:`2026-08-14`,status:`operational`,note:``},{label:`2026-08-15`,status:`operational`,note:``},{label:`2026-08-16`,status:`operational`,note:``},{label:`2026-08-17`,status:`operational`,note:``},{label:`2026-08-18`,status:`operational`,note:``},{label:`2026-08-19`,status:`operational`,note:``},{label:`2026-08-20`,status:`operational`,note:``},{label:`2026-08-21`,status:`operational`,note:``},{label:`2026-08-22`,status:`operational`,note:``},{label:`2026-08-23`,status:`operational`,note:``},{label:`2026-08-24`,status:`operational`,note:``},{label:`2026-08-25`,status:`operational`,note:``},{label:`2026-08-26`,status:`operational`,note:``},{label:`2026-08-27`,status:`operational`,note:``},{label:`2026-08-28`,status:`operational`,note:``},{label:`2026-08-29`,status:`operational`,note:``},{label:`2026-08-30`,status:`operational`,note:``},{label:`2026-08-31`,status:`operational`,note:``},{label:`2026-09-01`,status:`operational`,note:``},{label:`2026-09-02`,status:`operational`,note:``},{label:`2026-09-03`,status:`operational`,note:``},{label:`2026-09-04`,status:`operational`,note:``},{label:`2026-09-05`,status:`operational`,note:``},{label:`2026-09-06`,status:`operational`,note:``},{label:`2026-09-07`,status:`operational`,note:``},{label:`2026-09-08`,status:`operational`,note:``},{label:`2026-09-09`,status:`operational`,note:``},{label:`2026-09-10`,status:`operational`,note:``},{label:`2026-09-11`,status:`operational`,note:``},{label:`2026-09-12`,status:`operational`,note:``},{label:`2026-09-13`,status:`operational`,note:``},{label:`2026-09-14`,status:`operational`,note:``},{label:`2026-09-15`,status:`operational`,note:``},{label:`2026-09-16`,status:`operational`,note:``},{label:`2026-09-17`,status:`operational`,note:``},{label:`2026-09-18`,status:`operational`,note:``},{label:`2026-09-19`,status:`operational`,note:``},{label:`2026-09-20`,status:`operational`,note:``},{label:`2026-09-21`,status:`operational`,note:``},{label:`2026-09-22`,status:`operational`,note:``},{label:`2026-09-23`,status:`operational`,note:``},{label:`2026-09-24`,status:`operational`,note:``},{label:`2026-09-25`,status:`operational`,note:``},{label:`2026-09-26`,status:`operational`,note:``},{label:`2026-09-27`,status:`operational`,note:``},{label:`2026-09-28`,status:`operational`,note:``},{label:`2026-09-29`,status:`operational`,note:``},{label:`2026-09-30`,status:`operational`,note:``},{label:`2026-10-01`,status:`operational`,note:``},{label:`2026-10-02`,status:`operational`,note:``},{label:`2026-10-03`,status:`operational`,note:``},{label:`2026-10-04`,status:`operational`,note:``},{label:`2026-10-05`,status:`operational`,note:``},{label:`2026-10-06`,status:`operational`,note:``},{label:`2026-10-07`,status:`operational`,note:``},{label:`2026-10-08`,status:`operational`,note:``},{label:`2026-10-09`,status:`operational`,note:``},{label:`2026-10-10`,status:`operational`,note:``},{label:`2026-10-11`,status:`operational`,note:``},{label:`2026-10-12`,status:`operational`,note:``},{label:`2026-10-13`,status:`operational`,note:``},{label:`2026-10-14`,status:`operational`,note:``},{label:`2026-10-15`,status:`operational`,note:``},{label:`2026-10-16`,status:`operational`,note:``},{label:`2026-10-17`,status:`operational`,note:``},{label:`2026-10-18`,status:`operational`,note:``},{label:`2026-10-19`,status:`operational`,note:``},{label:`2026-10-20`,status:`operational`,note:``},{label:`2026-10-21`,status:`operational`,note:``},{label:`2026-10-22`,status:`operational`,note:``},{label:`2026-10-23`,status:`operational`,note:``},{label:`2026-10-24`,status:`operational`,note:``},{label:`2026-10-25`,status:`operational`,note:``},{label:`2026-10-26`,status:`operational`,note:``},{label:`2026-10-27`,status:`operational`,note:``},{label:`2026-10-28`,status:`operational`,note:``},{label:`2026-10-29`,status:`operational`,note:``},{label:`2026-10-30`,status:`operational`,note:``},{label:`2026-10-31`,status:`operational`,note:``}],emptyText:``,format:`number`,hideAxes:!1,hideLegend:!1,hideTable:!1,hideTooltip:!1,label:`Search service, status for the last 90 days`,references:[],size:`md`,skeletonActive:!1,summary:`The service was operational on all 90 days.`,unit:``,innerHTML:``},parameters:{confection:{tag:`cf-status-strip`}}},uc=[`Sample1`,`Sample2`,`Sample3`],sc.parameters={...sc.parameters,docs:{...sc.parameters?.docs,source:{originalSource:`{
-  "name": "Platform with one outage",
+}`},defaultValue:{summary:`[]`}}},size:{control:`select`,options:[`sm`,`md`,`lg`],name:`size`,description:`The height of the chart: sm, md, or lg.`,table:{category:`Settings`,type:{summary:`Size`,detail:`export type Size = 'sm' | 'md' | 'lg';`},defaultValue:{summary:`"md"`}}},skeletonActive:{control:`boolean`,name:`skeletonActive`,description:`True while this component shows its skeleton, by its own flag or by one above it. The component sets it.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},start:{control:`text`,name:`start`,description:"The first moment of the strip: a day, `2026-08-03`, or a time, `2026-08-03T14:00Z`. Without it, the strip starts with its first range.",table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},statuses:{control:`object`,name:`statuses`,description:`The statuses that the page uses, in the order of the legend. A range with another status is left out. Without a list, all five are used.`,table:{category:`Settings`,type:{summary:`StripStatus[]`,detail:`export type StripStatus = 'operational' | 'degraded' | 'partial' | 'outage' | 'maintenance';`}}},step:{control:`select`,options:[`year`,`month`,`week`,`day`,`hour`,`minute`],name:`step`,description:`How much time one block stands for. A step that would give more than 1,500 blocks becomes the next longer one.`,table:{category:`Settings`,type:{summary:`StripStep`,detail:`export type StripStep = 'year' | 'month' | 'week' | 'day' | 'hour' | 'minute';`},defaultValue:{summary:`"day"`}}},summary:{control:`text`,name:`summary`,description:`One sentence that says what the content shows.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},unit:{control:`text`,name:`unit`,description:`The unit written after a value.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-status-strip event cf-blur":{name:`cf-blur`,description:`After it loses the focus.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-status-strip event cf-click":{name:`cf-click`,description:"When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.",control:!1,table:{category:`Events`,type:{summary:`HeldKeys`}}},"cf-status-strip event cf-focus":{name:`cf-focus`,description:"After it gets the focus. The `cf-blur` of the component that had the focus comes first.",control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-status-strip event cf-key-down":{name:`cf-key-down`,description:"When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-status-strip event cf-key-up":{name:`cf-key-up`,description:"When a key comes up while it has the focus. `detail.key` is the key.",control:!1,table:{category:`Events`,type:{summary:`KeyDetail`}}},"cf-status-strip event cf-open":{name:`cf-open`,description:`When a person opens a block, or goes back to a longer period. detail: { path, start, end, step }.`,control:!1,table:{category:`Events`,type:{summary:`StripPeriod`}}},"cf-status-strip event cf-point-focus":{name:`cf-point-focus`,description:`When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.`,control:!1,table:{category:`Events`,type:{summary:`ChartFocus`}}},"cf-status-strip method skeleton":{name:`skeleton`,description:"Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.",control:!1,table:{category:`Methods`,type:{summary:`skeleton(on: boolean, options?: { cascade?: boolean; }) => Promise<void>`}}}},parameters:{docs:{description:{component:"A row of small blocks that shows the status of a service over time: 90 days of uptime, a year by day, or one day by minute. The page gives the period and only the ranges that were not operational, exact to the minute: `data` is \\[{ start: '2026-09-08T02:10Z', end: '2026-09-08T04:25Z', status: 'outage', note }]. `step` says how much time a block stands for, and `finest` how far a person can open a block. A block shows the worst status inside it, by a height and a color. A narrow container wraps the blocks into rows.\n\n`<cf-status-strip>`"}},confection:{title:`Status strip`,guidance:"## When to use\n\n- The history of a service on a status page: the last 90 days, a year, or one day in detail.\n- Any period in which something was in one of a few states, and was fine most of the time.\n\n### Give it the period and only what went wrong\n\nSet `start` and `end`, and give `data` one entry for each range that was not operational. Every minute that no range names is operational.\n\n```js\nstrip.start = '2026-01-01';\nstrip.end = '2026-12-31';\nstrip.data = [{ start: '2026-09-08T02:10Z', end: '2026-09-08T04:25Z', status: 'outage', note: 'Regional network fault.' }];\n```\n\n- A time is exact to the minute. A day without a time is the whole day, also as an end.\n- A range without an `end` still goes on.\n- A time without a zone is in UTC, and the strip shows every time in UTC.\n\n### Choose how much time a block stands for\n\n`step` is `year`, `month`, `week`, `day`, `hour` or `minute`. The data stays the same. `finest` lets a person open a block: with `minute`, a day opens into its\nhours, and an hour into its minutes. The event `cf-open` tells the page which period is open.\n\n### Choose the statuses\n\nThere are five: `operational`, `degraded`, `partial` for a partial outage, `outage` and `maintenance`. List the ones that you use in `statuses`. The legend shows\nthese, and a range with another status is left out. `nodata` marks a time without a measurement, and can always be used. A block that several ranges touch\nshows the worst of them. `palette` changes the colors.\n\n## When not to use\n\n- A measured value for each day: use [`chart`](?path=/docs/components-data-visualization-chart--docs).\n- The status of the service right now: use [`status`](?path=/docs/components-data-display-status--docs).\n- Parts of a whole: use [`proportion-bar`](?path=/docs/components-data-visualization-proportion-bar--docs).\n- Several services in one strip: use one status strip for each service, each with its own heading.\n\n## Content rules\n\n1. The `label` names the service and the period: \"Application platform, status for the last 90 days\".\n2. The `summary` says what the reader should know: \"The platform had one outage in 2026, for 2 hours and 15 minutes on September 8.\"\n3. A `note` says what happened, in a few words: \"Regional network fault.\" It does not repeat the time, which the strip writes.\n4. Do not leave out an outage by leaving its status out of `statuses`. Leave out only a status that the service never has.\n\n## Accessibility\n\n- 1.1.1 Non-text content: the strip is `aria-hidden`. The `summary` states the finding, and the data table holds every range with its start, end, status and note.\n- 1.3.1 Info and relationships: the chart is a `figure`. The strip is a labelled group that is described by the summary.\n- 1.4.1 Use of color: the height and the place of a block and the legend text carry the status as well as the color.\n- 1.4.11 Non-text contrast: each status color has at least 3:1 contrast with the surface in both modes.\n- 2.1.1 Keyboard: the arrow keys read every block, and Enter opens it.\n- 2.4.3 Focus order: when a period opens, the focus goes to the strip.\n- 2.4.7 Focus visible: the strip shows the focus ring.\n- 2.5.8 Target size (minimum): a block can be smaller than 24 px. The keyboard opens the same blocks, and the table holds all their ranges.\n- 4.1.3 Status messages: the live region announces each reading, such as \"September 8, 2026: Outage. 2:10 a.m. to 4:25 a.m. UTC. Regional network fault\".\n- ARIA pattern: None. The strip is a `group` with a name, and the live region announces readings.\n\n## Events\n\nListen on the `<cf-status-strip>` itself:\n\n```js\ndocument.querySelector('cf-status-strip').addEventListener('cf-open', (event) => console.log(event.detail));\n```\n\nThe table of settings above lists every event it sends. The page [Events](?path=/story/events--events) says what each event carries and where it goes.\n\n## Related items\n\n- [`status`](?path=/docs/components-data-display-status--docs): the status right now.\n- [`proportion-bar`](?path=/docs/components-data-visualization-proportion-bar--docs): parts of a whole in one bar.\n- [`empty-state`](?path=/docs/components-feedback-empty-state--docs): the display when there is no history.\n- [`legend`](?path=/docs/components-data-display-legend--docs): the key that it draws.",components:{"cf-status-strip":{attributes:{emptyHeading:`empty-heading`,emptyText:`empty-text`,end:`end`,finest:`finest`,format:`format`,hideAxes:`hide-axes`,hideLegend:`hide-legend`,hideTable:`hide-table`,hideTooltip:`hide-tooltip`,label:`label`,palette:`palette`,size:`size`,skeletonActive:`skeleton-active`,start:`start`,step:`step`,summary:`summary`,unit:`unit`},defaults:{annotations:[],data:[],emptyText:``,end:``,format:`number`,hideAxes:!1,hideLegend:!1,hideTable:!1,hideTooltip:!1,label:``,path:[],references:[],size:`md`,skeletonActive:!1,start:``,step:`day`,summary:``,unit:``}}},events:[`cf-blur`,`cf-click`,`cf-focus`,`cf-key-down`,`cf-key-up`,`cf-open`,`cf-point-focus`]}}},sc={name:`A year by day, where a day opens into its hours and minutes`,args:{annotations:[],data:[{start:`2026-01-17T22:00Z`,end:`2026-01-18T03:00Z`,status:`maintenance`,note:`Database upgrade.`},{start:`2026-02-24T09:40Z`,end:`2026-02-24T11:05Z`,status:`degraded`,note:`Slow starts for new instances.`},{start:`2026-04-11T22:00Z`,end:`2026-04-12T01:30Z`,status:`maintenance`,note:`Network upgrade.`},{start:`2026-05-06T13:20Z`,end:`2026-05-06T15:10Z`,status:`partial`,note:`Two of six regions did not answer.`},{start:`2026-07-19T06:15Z`,end:`2026-07-21T10:00Z`,status:`degraded`,note:`Slow file uploads after a storage fault.`},{start:`2026-09-08T01:48Z`,end:`2026-09-08T02:10Z`,status:`degraded`,note:`Rising error rate.`},{start:`2026-09-08T02:10Z`,end:`2026-09-08T04:25Z`,status:`outage`,note:`Regional network fault.`},{start:`2026-09-08T04:25Z`,end:`2026-09-08T06:00Z`,status:`partial`,note:`Regions came back one by one.`},{start:`2026-09-08T13:00Z`,end:`2026-09-08T13:40Z`,status:`degraded`,note:`Errors for 2 teams.`},{start:`2026-10-14T14:05Z`,end:`2026-10-14T15:20Z`,status:`degraded`,note:`Elevated error rate.`},{start:`2026-11-28T22:00Z`,end:`2026-11-29T02:00Z`,status:`maintenance`,note:`Certificate renewal.`}],emptyText:``,end:`2026-12-31`,format:`number`,hideAxes:!1,hideLegend:!1,hideTable:!1,hideTooltip:!1,label:`Application platform, status in 2026`,path:[],references:[],size:`md`,skeletonActive:!1,start:`2026-01-01`,step:`day`,summary:`The platform had one outage in 2026, for 2 hours and 15 minutes on September 8.`,unit:``,finest:`minute`,innerHTML:``},parameters:{confection:{tag:`cf-status-strip`}}},cc={name:`One day by minute, from the same data`,args:{annotations:[],data:[{start:`2026-01-17T22:00Z`,end:`2026-01-18T03:00Z`,status:`maintenance`,note:`Database upgrade.`},{start:`2026-02-24T09:40Z`,end:`2026-02-24T11:05Z`,status:`degraded`,note:`Slow starts for new instances.`},{start:`2026-04-11T22:00Z`,end:`2026-04-12T01:30Z`,status:`maintenance`,note:`Network upgrade.`},{start:`2026-05-06T13:20Z`,end:`2026-05-06T15:10Z`,status:`partial`,note:`Two of six regions did not answer.`},{start:`2026-07-19T06:15Z`,end:`2026-07-21T10:00Z`,status:`degraded`,note:`Slow file uploads after a storage fault.`},{start:`2026-09-08T01:48Z`,end:`2026-09-08T02:10Z`,status:`degraded`,note:`Rising error rate.`},{start:`2026-09-08T02:10Z`,end:`2026-09-08T04:25Z`,status:`outage`,note:`Regional network fault.`},{start:`2026-09-08T04:25Z`,end:`2026-09-08T06:00Z`,status:`partial`,note:`Regions came back one by one.`},{start:`2026-09-08T13:00Z`,end:`2026-09-08T13:40Z`,status:`degraded`,note:`Errors for 2 teams.`},{start:`2026-10-14T14:05Z`,end:`2026-10-14T15:20Z`,status:`degraded`,note:`Elevated error rate.`},{start:`2026-11-28T22:00Z`,end:`2026-11-29T02:00Z`,status:`maintenance`,note:`Certificate renewal.`}],emptyText:``,end:`2026-09-08`,format:`number`,hideAxes:!1,hideLegend:!1,hideTable:!1,hideTooltip:!1,label:`Application platform, status on September 8, 2026`,path:[],references:[],size:`md`,skeletonActive:!1,start:`2026-09-08`,step:`minute`,summary:`The platform was down from 02:10 to 04:25 UTC, and all regions worked again at 06:00 UTC.`,unit:``,innerHTML:``},parameters:{confection:{tag:`cf-status-strip`}}},lc={name:`Three statuses, days without data, and an incident that goes on`,args:{annotations:[],data:[{start:`2026-08-03`,end:`2026-08-05`,status:`nodata`,note:`The health check did not report.`},{start:`2026-08-26T16:00Z`,end:`2026-08-26T17:30Z`,status:`degraded`,note:`Sign-in codes delayed.`},{start:`2026-09-23T08:15Z`,end:`2026-09-23T09:05Z`,status:`outage`,note:`Identity provider certificate expired.`},{start:`2026-10-31T19:35Z`,status:`degraded`,note:`Slow sign-in for some users.`}],emptyText:``,end:`2026-10-31`,format:`number`,hideAxes:!1,hideLegend:!1,hideTable:!1,hideTooltip:!1,label:`Login service, status for the last 90 days`,path:[],references:[],size:`md`,skeletonActive:!1,start:`2026-08-03`,step:`day`,summary:`The login service had one outage in 90 days, on September 23, 2026. Sign-in is slow since October 31.`,unit:``,statuses:[`operational`,`degraded`,`outage`],innerHTML:``},parameters:{confection:{tag:`cf-status-strip`}}},uc=[`Sample1`,`Sample2`,`Sample3`],sc.parameters={...sc.parameters,docs:{...sc.parameters?.docs,source:{originalSource:`{
+  "name": "A year by day, where a day opens into its hours and minutes",
   "args": {
     "annotations": [],
     "data": [
       {
-        "label": "2026-08-03",
-        "status": "operational",
-        "note": ""
+        "start": "2026-01-17T22:00Z",
+        "end": "2026-01-18T03:00Z",
+        "status": "maintenance",
+        "note": "Database upgrade."
       },
       {
-        "label": "2026-08-04",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-05",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-06",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-07",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-08",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-09",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-10",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-11",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-12",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-13",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-14",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-15",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-16",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-17",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-18",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-19",
+        "start": "2026-02-24T09:40Z",
+        "end": "2026-02-24T11:05Z",
         "status": "degraded",
-        "note": "Slow starts for new instances, 09:40 to 11:05 UTC."
+        "note": "Slow starts for new instances."
       },
       {
-        "label": "2026-08-20",
-        "status": "operational",
-        "note": ""
+        "start": "2026-04-11T22:00Z",
+        "end": "2026-04-12T01:30Z",
+        "status": "maintenance",
+        "note": "Network upgrade."
       },
       {
-        "label": "2026-08-21",
-        "status": "operational",
-        "note": ""
+        "start": "2026-05-06T13:20Z",
+        "end": "2026-05-06T15:10Z",
+        "status": "partial",
+        "note": "Two of six regions did not answer."
       },
       {
-        "label": "2026-08-22",
-        "status": "operational",
-        "note": ""
+        "start": "2026-07-19T06:15Z",
+        "end": "2026-07-21T10:00Z",
+        "status": "degraded",
+        "note": "Slow file uploads after a storage fault."
       },
       {
-        "label": "2026-08-23",
-        "status": "operational",
-        "note": ""
+        "start": "2026-09-08T01:48Z",
+        "end": "2026-09-08T02:10Z",
+        "status": "degraded",
+        "note": "Rising error rate."
       },
       {
-        "label": "2026-08-24",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-25",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-26",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-27",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-28",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-29",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-30",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-31",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-01",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-02",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-03",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-04",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-05",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-06",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-07",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-08",
+        "start": "2026-09-08T02:10Z",
+        "end": "2026-09-08T04:25Z",
         "status": "outage",
-        "note": "Regional network fault, 02:10 to 04:25 UTC."
+        "note": "Regional network fault."
       },
       {
-        "label": "2026-09-09",
+        "start": "2026-09-08T04:25Z",
+        "end": "2026-09-08T06:00Z",
+        "status": "partial",
+        "note": "Regions came back one by one."
+      },
+      {
+        "start": "2026-09-08T13:00Z",
+        "end": "2026-09-08T13:40Z",
         "status": "degraded",
-        "note": "Residual errors for 2 teams, 13:00 to 13:40 UTC."
+        "note": "Errors for 2 teams."
       },
       {
-        "label": "2026-09-10",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-11",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-12",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-13",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-14",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-15",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-16",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-17",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-18",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-19",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-20",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-21",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-22",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-23",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-24",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-25",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-26",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-27",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-28",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-29",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-30",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-01",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-02",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-03",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-04",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-05",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-06",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-07",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-08",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-09",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-10",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-11",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-12",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-13",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-14",
+        "start": "2026-10-14T14:05Z",
+        "end": "2026-10-14T15:20Z",
         "status": "degraded",
-        "note": "Elevated error rate, 14:05 to 15:20 UTC."
+        "note": "Elevated error rate."
       },
       {
-        "label": "2026-10-15",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-16",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-17",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-18",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-19",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-20",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-21",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-22",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-23",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-24",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-25",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-26",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-27",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-28",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-29",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-30",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-31",
-        "status": "operational",
-        "note": ""
+        "start": "2026-11-28T22:00Z",
+        "end": "2026-11-29T02:00Z",
+        "status": "maintenance",
+        "note": "Certificate renewal."
       }
     ],
     "emptyText": "",
+    "end": "2026-12-31",
     "format": "number",
     "hideAxes": false,
     "hideLegend": false,
     "hideTable": false,
     "hideTooltip": false,
-    "label": "Application platform, status for the last 90 days",
+    "label": "Application platform, status in 2026",
+    "path": [],
     "references": [],
     "size": "md",
     "skeletonActive": false,
-    "summary": "The platform was operational on 86 of 90 days. The only outage was September 8, 2026.",
+    "start": "2026-01-01",
+    "step": "day",
+    "summary": "The platform had one outage in 2026, for 2 hours and 15 minutes on September 8.",
     "unit": "",
+    "finest": "minute",
     "innerHTML": ""
   },
   "parameters": {
@@ -66444,472 +66018,92 @@ The table of settings above lists every event it sends. The page [Events](?path=
     }
   }
 }`,...sc.parameters?.docs?.source}}},cc.parameters={...cc.parameters,docs:{...cc.parameters?.docs,source:{originalSource:`{
-  "name": "Login service with gaps in the data",
+  "name": "One day by minute, from the same data",
   "args": {
     "annotations": [],
     "data": [
       {
-        "label": "2026-08-03",
-        "status": "nodata",
-        "note": "The health check did not report."
+        "start": "2026-01-17T22:00Z",
+        "end": "2026-01-18T03:00Z",
+        "status": "maintenance",
+        "note": "Database upgrade."
       },
       {
-        "label": "2026-08-04",
-        "status": "nodata",
-        "note": "The health check did not report."
-      },
-      {
-        "label": "2026-08-05",
-        "status": "nodata",
-        "note": "The health check did not report."
-      },
-      {
-        "label": "2026-08-06",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-07",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-08",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-09",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-10",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-11",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-12",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-13",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-14",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-15",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-16",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-17",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-18",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-19",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-20",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-21",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-22",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-23",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-24",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-25",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-26",
+        "start": "2026-02-24T09:40Z",
+        "end": "2026-02-24T11:05Z",
         "status": "degraded",
-        "note": "Sign-in codes delayed, 16:00 to 17:30 UTC."
+        "note": "Slow starts for new instances."
       },
       {
-        "label": "2026-08-27",
-        "status": "operational",
-        "note": ""
+        "start": "2026-04-11T22:00Z",
+        "end": "2026-04-12T01:30Z",
+        "status": "maintenance",
+        "note": "Network upgrade."
       },
       {
-        "label": "2026-08-28",
-        "status": "operational",
-        "note": ""
+        "start": "2026-05-06T13:20Z",
+        "end": "2026-05-06T15:10Z",
+        "status": "partial",
+        "note": "Two of six regions did not answer."
       },
       {
-        "label": "2026-08-29",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-30",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-31",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-01",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-02",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-03",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-04",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-05",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-06",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-07",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-08",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-09",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-10",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-11",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-12",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-13",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-14",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-15",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-16",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-17",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-18",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-19",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-20",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-21",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-22",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-23",
-        "status": "outage",
-        "note": "Identity provider certificate expired, 08:15 to 09:05 UTC."
-      },
-      {
-        "label": "2026-09-24",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-25",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-26",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-27",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-28",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-29",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-30",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-01",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-02",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-03",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-04",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-05",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-06",
+        "start": "2026-07-19T06:15Z",
+        "end": "2026-07-21T10:00Z",
         "status": "degraded",
-        "note": "Slow sign-in for some users, 12:20 to 12:50 UTC."
+        "note": "Slow file uploads after a storage fault."
       },
       {
-        "label": "2026-10-07",
-        "status": "operational",
-        "note": ""
+        "start": "2026-09-08T01:48Z",
+        "end": "2026-09-08T02:10Z",
+        "status": "degraded",
+        "note": "Rising error rate."
       },
       {
-        "label": "2026-10-08",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-09",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-10",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-11",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-12",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-13",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-14",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-15",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-16",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-17",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-18",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-19",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-20",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-21",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-22",
+        "start": "2026-09-08T02:10Z",
+        "end": "2026-09-08T04:25Z",
         "status": "outage",
-        "note": "Sign-in failed for all users, 19:35 to 20:10 UTC."
+        "note": "Regional network fault."
       },
       {
-        "label": "2026-10-23",
-        "status": "operational",
-        "note": ""
+        "start": "2026-09-08T04:25Z",
+        "end": "2026-09-08T06:00Z",
+        "status": "partial",
+        "note": "Regions came back one by one."
       },
       {
-        "label": "2026-10-24",
-        "status": "operational",
-        "note": ""
+        "start": "2026-09-08T13:00Z",
+        "end": "2026-09-08T13:40Z",
+        "status": "degraded",
+        "note": "Errors for 2 teams."
       },
       {
-        "label": "2026-10-25",
-        "status": "operational",
-        "note": ""
+        "start": "2026-10-14T14:05Z",
+        "end": "2026-10-14T15:20Z",
+        "status": "degraded",
+        "note": "Elevated error rate."
       },
       {
-        "label": "2026-10-26",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-27",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-28",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-29",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-30",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-31",
-        "status": "operational",
-        "note": ""
+        "start": "2026-11-28T22:00Z",
+        "end": "2026-11-29T02:00Z",
+        "status": "maintenance",
+        "note": "Certificate renewal."
       }
     ],
     "emptyText": "",
+    "end": "2026-09-08",
     "format": "number",
     "hideAxes": false,
     "hideLegend": false,
     "hideTable": false,
     "hideTooltip": false,
-    "label": "Login service, status for the last 90 days",
+    "label": "Application platform, status on September 8, 2026",
+    "path": [],
     "references": [],
     "size": "md",
     "skeletonActive": false,
-    "summary": "The login service had 2 outages in 90 days, on September 23 and October 22, 2026.",
+    "start": "2026-09-08",
+    "step": "minute",
+    "summary": "The platform was down from 02:10 to 04:25 UTC, and all regions worked again at 06:00 UTC.",
     "unit": "",
     "innerHTML": ""
   },
@@ -66919,473 +66113,55 @@ The table of settings above lists every event it sends. The page [Events](?path=
     }
   }
 }`,...cc.parameters?.docs?.source}}},lc.parameters={...lc.parameters,docs:{...lc.parameters?.docs,source:{originalSource:`{
-  "name": "No incidents",
+  "name": "Three statuses, days without data, and an incident that goes on",
   "args": {
     "annotations": [],
     "data": [
       {
-        "label": "2026-08-03",
-        "status": "operational",
-        "note": ""
+        "start": "2026-08-03",
+        "end": "2026-08-05",
+        "status": "nodata",
+        "note": "The health check did not report."
       },
       {
-        "label": "2026-08-04",
-        "status": "operational",
-        "note": ""
+        "start": "2026-08-26T16:00Z",
+        "end": "2026-08-26T17:30Z",
+        "status": "degraded",
+        "note": "Sign-in codes delayed."
       },
       {
-        "label": "2026-08-05",
-        "status": "operational",
-        "note": ""
+        "start": "2026-09-23T08:15Z",
+        "end": "2026-09-23T09:05Z",
+        "status": "outage",
+        "note": "Identity provider certificate expired."
       },
       {
-        "label": "2026-08-06",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-07",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-08",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-09",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-10",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-11",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-12",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-13",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-14",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-15",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-16",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-17",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-18",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-19",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-20",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-21",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-22",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-23",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-24",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-25",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-26",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-27",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-28",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-29",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-30",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-08-31",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-01",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-02",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-03",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-04",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-05",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-06",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-07",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-08",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-09",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-10",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-11",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-12",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-13",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-14",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-15",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-16",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-17",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-18",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-19",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-20",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-21",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-22",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-23",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-24",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-25",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-26",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-27",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-28",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-29",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-09-30",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-01",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-02",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-03",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-04",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-05",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-06",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-07",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-08",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-09",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-10",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-11",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-12",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-13",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-14",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-15",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-16",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-17",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-18",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-19",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-20",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-21",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-22",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-23",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-24",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-25",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-26",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-27",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-28",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-29",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-30",
-        "status": "operational",
-        "note": ""
-      },
-      {
-        "label": "2026-10-31",
-        "status": "operational",
-        "note": ""
+        "start": "2026-10-31T19:35Z",
+        "status": "degraded",
+        "note": "Slow sign-in for some users."
       }
     ],
     "emptyText": "",
+    "end": "2026-10-31",
     "format": "number",
     "hideAxes": false,
     "hideLegend": false,
     "hideTable": false,
     "hideTooltip": false,
-    "label": "Search service, status for the last 90 days",
+    "label": "Login service, status for the last 90 days",
+    "path": [],
     "references": [],
     "size": "md",
     "skeletonActive": false,
-    "summary": "The service was operational on all 90 days.",
+    "start": "2026-08-03",
+    "step": "day",
+    "summary": "The login service had one outage in 90 days, on September 23, 2026. Sign-in is slow since October 31.",
     "unit": "",
+    "statuses": [
+      "operational",
+      "degraded",
+      "outage"
+    ],
     "innerHTML": ""
   },
   "parameters": {

@@ -28,7 +28,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- [\`diagram-canvas\`](?path=/docs/components-canvases-diagram-canvas--docs): places the ends by itself.
+- [\`diagram-canvas\`](?path=/docs/components-canvases-diagram-canvas--docs): draws the connectors and places their ends, from data.
 - [\`legend\`](?path=/docs/components-data-display-legend--docs): explains the lines of a drawing.
 - [\`card\`](?path=/docs/components-cards-card--docs): an end of a connector outside a diagram.`,components:{"cf-connector":{attributes:{arrows:`arrows`,color:`color`,from:`from`,fromSide:`from-side`,label:`label`,line:`line`,state:`state`,step:`step`,to:`to`,toSide:`to-side`},defaults:{arrows:`end`,color:0,from:``,fromSide:`auto`,label:``,line:`solid`,state:`open`,to:``,toSide:`auto`}}},events:[]}}},o={name:`The path of an order, in steps`,args:{innerHTML:`<div style="position: relative; display: grid; align-items: center; justify-items: center; padding: var(--cf-space-300); grid-template-columns: repeat(3, 1fr); min-inline-size: 48rem; row-gap: 5rem">
   <cf-card
@@ -161,7 +161,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...c.parameters?.docs?.source}}}})))()}var d=t({Sample1:()=>p,Sample2:()=>m,Sample3:()=>h,__namedExportsOrder:()=>g,default:()=>f}),f,p,m,h,g;function _(){return(_=e((()=>{n(),f={render:r,id:`components-diagram-diagram-group`,title:`Components/Diagram/Diagram group: cf-diagram-group`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},border:{control:`select`,options:[`solid`,`dashed`],name:`border`,description:`The border: solid with a light surface, or dashed with none, such as for a zone of trust.`,table:{category:`Settings`,type:{summary:`'solid' | 'dashed'`},defaultValue:{summary:`"solid"`}}},color:{control:`number`,name:`color`,description:`The color: 0 for neutral, or 1 to 8 for a chart color of the brand.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`0`}}},detail:{control:`text`,name:`detail`,description:`A second line, such as the owner.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},label:{control:`text`,name:`label`,description:`The name of the group.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-diagram-group slot ":{name:`default`,description:`The nodes and the groups in it.`,control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"A diagram group is a frame with a name around the nodes that belong together: a place, a network, a project, a team. A group can lie in a group. In a [`diagram-canvas`](?path=/docs/components-canvases-diagram-canvas--docs) with `lanes` each group is one lane. Put the connectors beside the groups, in the canvas, also those between two nodes of one group.\n\n`<cf-diagram-group>`"}},confection:{title:`Diagram group`,guidance:`## When to use
+}`,...c.parameters?.docs?.source}}}})))()}var d=t({Sample1:()=>p,Sample2:()=>m,Sample3:()=>h,__namedExportsOrder:()=>g,default:()=>f}),f,p,m,h,g;function _(){return(_=e((()=>{n(),f={render:r,id:`components-diagram-diagram-group`,title:`Components/Diagram/Diagram group: cf-diagram-group`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},border:{control:`select`,options:[`solid`,`dashed`],name:`border`,description:`The border: solid with a light surface, or dashed with none, such as for a zone of trust.`,table:{category:`Settings`,type:{summary:`'solid' | 'dashed'`},defaultValue:{summary:`"solid"`}}},color:{control:`number`,name:`color`,description:`The color: 0 for neutral, or 1 to 8 for a chart color of the brand.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`0`}}},detail:{control:`text`,name:`detail`,description:`A second line, such as the owner.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},label:{control:`text`,name:`label`,description:`The name of the group.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-diagram-group slot ":{name:`default`,description:`The nodes and the groups in it.`,control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"A diagram group is a frame with a name around the nodes that belong together: a place, a network, a project, a team. A group can lie in a group. In a [`diagram-canvas`](?path=/docs/components-canvases-diagram-canvas--docs) with `lanes` each group is one lane. A [`diagram-canvas`](?path=/docs/components-canvases-diagram-canvas--docs) draws its groups from data: a node that holds `nodes` is a group.\n\n`<cf-diagram-group>`"}},confection:{title:`Diagram group`,guidance:`## When to use
 
 - Frame the nodes of a diagram that belong together: a place, a network, a project, a team.
 - Show one lane of a process, in a [\`diagram-canvas\`](?path=/docs/components-canvases-diagram-canvas--docs) with \`lanes\`.
@@ -189,37 +189,14 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- [\`diagram-canvas\`](?path=/docs/components-canvases-diagram-canvas--docs): places the groups and the nodes.
-- [\`diagram-node\`](?path=/docs/components-diagram-diagram-node--docs): one thing in a group.`,components:{"cf-diagram-group":{attributes:{border:`border`,color:`color`,detail:`detail`,label:`label`},defaults:{border:`solid`,color:0,detail:``,label:``}}},events:[]}}},p={name:`One group with its color`,args:{border:`solid`,color:2,detail:`One service`,label:`Orders team`,innerHTML:`<cf-diagram-node label="Orders" icon="server"></cf-diagram-node>`},parameters:{confection:{tag:`cf-diagram-group`}}},m={name:`A zone around a project`,args:{innerHTML:`<cf-diagram-canvas label="Two services in one project, inside the zone of the company">
-  <cf-diagram-group
-    label="Company network"
-    detail="Run by the platform team"
-    border="dashed"
-  >
-    <cf-diagram-node id="zone-gateway" label="Gateway" icon="shield"></cf-diagram-node>
-    <cf-diagram-group label="Project: booking" color="5">
-      <cf-diagram-node id="zone-app" label="Booking service"></cf-diagram-node>
-      <cf-diagram-node id="zone-data" shape="cylinder" label="Bookings"></cf-diagram-node>
-    </cf-diagram-group>
-  </cf-diagram-group>
-  <cf-connector from="zone-gateway" to="zone-app"></cf-connector>
-  <cf-connector from="zone-app" to="zone-data" arrows="both"></cf-connector>
-</cf-diagram-canvas>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},h={name:`Two groups that a connector joins as a whole`,args:{innerHTML:`<cf-diagram-canvas label="The old data center is copied to the new one">
-  <cf-diagram-group id="move-old" label="Old data center" color="4">
-    <cf-diagram-node label="Files" shape="cylinder"></cf-diagram-node>
-    <cf-diagram-node label="Mail" icon="mail"></cf-diagram-node>
-  </cf-diagram-group>
-  <cf-diagram-group id="move-new" label="New data center" color="8">
-    <cf-diagram-node label="Files" shape="cylinder"></cf-diagram-node>
-    <cf-diagram-node label="Mail" icon="mail"></cf-diagram-node>
-  </cf-diagram-group>
-  <cf-connector
-    from="move-old"
-    to="move-new"
-    label="Copied every night"
-    line="dashed"
-  ></cf-connector>
-</cf-diagram-canvas>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},g=[`Sample1`,`Sample2`,`Sample3`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+- [\`diagram-canvas\`](?path=/docs/components-canvases-diagram-canvas--docs): draws and places the groups and the nodes from data. A node with \`nodes\` of its own is a group.
+- [\`diagram-node\`](?path=/docs/components-diagram-diagram-node--docs): one thing in a group.`,components:{"cf-diagram-group":{attributes:{border:`border`,color:`color`,detail:`detail`,label:`label`},defaults:{border:`solid`,color:0,detail:``,label:``}}},events:[]}}},p={name:`One group with its color`,args:{border:`solid`,color:2,detail:`One service`,label:`Orders team`,innerHTML:`<cf-diagram-node label="Orders" icon="server"></cf-diagram-node>`},parameters:{confection:{tag:`cf-diagram-group`}}},m={name:`A zone around a project`,args:{innerHTML:`<cf-diagram-canvas
+  data-inner="zone"
+  label="Two services in one project, inside the zone of the company"
+></cf-diagram-canvas>`,innerSettings:{zone:{data:{nodes:[{label:`Company network`,detail:`Run by the platform team`,border:`dashed`,nodes:[{id:`gateway`,label:`Gateway`,icon:`shield`},{label:`Project: booking`,color:5,nodes:[{id:`app`,label:`Booking service`},{id:`data`,label:`Bookings`,shape:`cylinder`}]}]}],links:[{from:`gateway`,to:`app`},{from:`app`,to:`data`,arrows:`both`}]}}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},h={name:`Two groups that a link joins as a whole`,args:{innerHTML:`<cf-diagram-canvas
+  data-inner="move"
+  label="The old data center is copied to the new one"
+></cf-diagram-canvas>`,innerSettings:{move:{data:{nodes:[{id:`old`,label:`Old data center`,color:4,nodes:[{label:`Files`,shape:`cylinder`},{label:`Mail`,icon:`mail`}]},{id:`new`,label:`New data center`,color:8,nodes:[{label:`Files`,shape:`cylinder`},{label:`Mail`,icon:`mail`}]}],links:[{from:`old`,to:`new`,label:`Copied every night`,line:`dashed`}]}}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},g=[`Sample1`,`Sample2`,`Sample3`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
   "name": "One group with its color",
   "args": {
     "border": "solid",
@@ -236,7 +213,53 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...p.parameters?.docs?.source}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
   "name": "A zone around a project",
   "args": {
-    "innerHTML": "<cf-diagram-canvas label=\\"Two services in one project, inside the zone of the company\\">\\n  <cf-diagram-group\\n    label=\\"Company network\\"\\n    detail=\\"Run by the platform team\\"\\n    border=\\"dashed\\"\\n  >\\n    <cf-diagram-node id=\\"zone-gateway\\" label=\\"Gateway\\" icon=\\"shield\\"></cf-diagram-node>\\n    <cf-diagram-group label=\\"Project: booking\\" color=\\"5\\">\\n      <cf-diagram-node id=\\"zone-app\\" label=\\"Booking service\\"></cf-diagram-node>\\n      <cf-diagram-node id=\\"zone-data\\" shape=\\"cylinder\\" label=\\"Bookings\\"></cf-diagram-node>\\n    </cf-diagram-group>\\n  </cf-diagram-group>\\n  <cf-connector from=\\"zone-gateway\\" to=\\"zone-app\\"></cf-connector>\\n  <cf-connector from=\\"zone-app\\" to=\\"zone-data\\" arrows=\\"both\\"></cf-connector>\\n</cf-diagram-canvas>"
+    "innerHTML": "<cf-diagram-canvas\\n  data-inner=\\"zone\\"\\n  label=\\"Two services in one project, inside the zone of the company\\"\\n></cf-diagram-canvas>",
+    "innerSettings": {
+      "zone": {
+        "data": {
+          "nodes": [
+            {
+              "label": "Company network",
+              "detail": "Run by the platform team",
+              "border": "dashed",
+              "nodes": [
+                {
+                  "id": "gateway",
+                  "label": "Gateway",
+                  "icon": "shield"
+                },
+                {
+                  "label": "Project: booking",
+                  "color": 5,
+                  "nodes": [
+                    {
+                      "id": "app",
+                      "label": "Booking service"
+                    },
+                    {
+                      "id": "data",
+                      "label": "Bookings",
+                      "shape": "cylinder"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "gateway",
+              "to": "app"
+            },
+            {
+              "from": "app",
+              "to": "data",
+              "arrows": "both"
+            }
+          ]
+        }
+      }
+    }
   },
   "parameters": {
     "controls": {
@@ -247,9 +270,55 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     }
   }
 }`,...m.parameters?.docs?.source}}},h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{
-  "name": "Two groups that a connector joins as a whole",
+  "name": "Two groups that a link joins as a whole",
   "args": {
-    "innerHTML": "<cf-diagram-canvas label=\\"The old data center is copied to the new one\\">\\n  <cf-diagram-group id=\\"move-old\\" label=\\"Old data center\\" color=\\"4\\">\\n    <cf-diagram-node label=\\"Files\\" shape=\\"cylinder\\"></cf-diagram-node>\\n    <cf-diagram-node label=\\"Mail\\" icon=\\"mail\\"></cf-diagram-node>\\n  </cf-diagram-group>\\n  <cf-diagram-group id=\\"move-new\\" label=\\"New data center\\" color=\\"8\\">\\n    <cf-diagram-node label=\\"Files\\" shape=\\"cylinder\\"></cf-diagram-node>\\n    <cf-diagram-node label=\\"Mail\\" icon=\\"mail\\"></cf-diagram-node>\\n  </cf-diagram-group>\\n  <cf-connector\\n    from=\\"move-old\\"\\n    to=\\"move-new\\"\\n    label=\\"Copied every night\\"\\n    line=\\"dashed\\"\\n  ></cf-connector>\\n</cf-diagram-canvas>"
+    "innerHTML": "<cf-diagram-canvas\\n  data-inner=\\"move\\"\\n  label=\\"The old data center is copied to the new one\\"\\n></cf-diagram-canvas>",
+    "innerSettings": {
+      "move": {
+        "data": {
+          "nodes": [
+            {
+              "id": "old",
+              "label": "Old data center",
+              "color": 4,
+              "nodes": [
+                {
+                  "label": "Files",
+                  "shape": "cylinder"
+                },
+                {
+                  "label": "Mail",
+                  "icon": "mail"
+                }
+              ]
+            },
+            {
+              "id": "new",
+              "label": "New data center",
+              "color": 8,
+              "nodes": [
+                {
+                  "label": "Files",
+                  "shape": "cylinder"
+                },
+                {
+                  "label": "Mail",
+                  "icon": "mail"
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "old",
+              "to": "new",
+              "label": "Copied every night",
+              "line": "dashed"
+            }
+          ]
+        }
+      }
+    }
   },
   "parameters": {
     "controls": {
@@ -259,7 +328,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...h.parameters?.docs?.source}}}})))()}var v=t({Sample1:()=>b,Sample2:()=>x,Sample3:()=>S,__namedExportsOrder:()=>C,default:()=>y}),y,b,x,S,C;function w(){return(w=e((()=>{n(),y={render:r,id:`components-diagram-diagram-node`,title:`Components/Diagram/Diagram node: cf-diagram-node`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},badge:{control:`text`,name:`badge`,description:`A small label on the top edge, such as "New".`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},color:{control:`number`,name:`color`,description:`The color: 0 for neutral, or 1 to 8 for a chart color of the brand.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`0`}}},detail:{control:`text`,name:`detail`,description:`A second line, such as the product or the owner.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},emphasis:{control:`select`,options:[`none`,`strong`,`quiet`],name:`emphasis`,description:`How much the node stands out: strong has a thick border, and quiet a gray surface, such as for a system of somebody else.`,table:{category:`Settings`,type:{summary:`'none' | 'strong' | 'quiet'`},defaultValue:{summary:`"none"`}}},icon:{control:`select`,options:`.info.warning.emergency.error.success.check.minus.plus.close.menu.search.chevron-down.chevron-up.chevron-left.chevron-right.arrow-right.arrow-left.arrow-up.arrow-down.sort.more-horizontal.external.download.upload.filter.edit.trash.copy.eye.eye-off.home.settings.bell.document.chart.lock.help.clock.printer.folder.sun.moon.globe.cloud.shield.calendar.person.building.mail.phone.map-pin.paste.cut.save.undo.redo.refresh.sync.share.link.unlink.attach.send.reply.forward.archive.pin.bookmark.flag.star.heart.thumbs-up.thumbs-down.zoom-in.zoom-out.expand.collapse.maximize.minimize.drag-handle.more-vertical.sort-ascending.sort-descending.add-circle.remove-circle.power.log-in.log-out.users.user-add.user-check.briefcase.chat.comment.map.compass.cloud-upload.cloud-download.database.server.folder-open.file.image.camera.video.microphone.speaker.volume.captions.picture-in-picture.mute.headphones.book.tag.key.unlock.shield-check.credit-card.cart.bag.gift.truck.package.wallet.receipt.calculator.lightbulb.rocket.target.trophy.award.graduation-cap.play.pause.stop.skip-forward.skip-back.fast-forward.rewind.repeat.shuffle.bold.italic.underline.strikethrough.heading.list.list-ordered.checklist.quote.code.terminal.align-left.align-center.align-right.align-justify.indent.outdent.table.columns.grid.layout.chart-line.chart-pie.trending-up.trending-down.activity.gauge.bug.wrench.sliders.toggle.monitor.laptop.tablet.phone-device.wifi.bluetooth.battery.plug.qr-code.fingerprint.accessibility.language.hourglass.history`.split(`.`),name:`icon`,description:`The icon before the text.`,table:{category:`Settings`,type:{summary:`IconName`,detail:`"code" | "link" | "map" | "menu" | "search" | "table" | "video" | "filter" | "image" | "stop" | "success" | "warning" | "error" | "info" | "list" | "chart" | "close" | "copy" | "cut" | "paste" | "pause" | "play" | "toggle" | "emergency" | "check" | "minus" | "plus" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-left" | "arrow-up" | "arrow-down" | "sort" | "more-horizontal" | "external" | "download" | "upload" | "edit" | "trash" | "eye" | "eye-off" | "home" | "settings" | "bell" | "document" | "lock" | "help" | "clock" | "printer" | "folder" | "sun" | "moon" | "globe" | "cloud" | "shield" | "calendar" | "person" | "building" | "mail" | "phone" | "map-pin" | "save" | "undo" | "redo" | "refresh" | "sync" | "share" | "unlink" | "attach" | "send" | "reply" | "forward" | "archive" | "pin" | "bookmark" | "flag" | "star" | "heart" | "thumbs-up" | "thumbs-down" | "zoom-in" | "zoom-out" | "expand" | "collapse" | "maximize" | "minimize" | "drag-handle" | "more-vertical" | "sort-ascending" | "sort-descending" | "add-circle" | "remove-circle" | "power" | "log-in" | "log-out" | "users" | "user-add" | "user-check" | "briefcase" | "chat" | "comment" | "compass" | "cloud-upload" | "cloud-download" | "database" | "server" | "folder-open" | "file" | "camera" | "microphone" | "speaker" | "volume" | "captions" | "picture-in-picture" | "mute" | "headphones" | "book" | "tag" | "key" | "unlock" | "shield-check" | "credit-card" | "cart" | "bag" | "gift" | "truck" | "package" | "wallet" | "receipt" | "calculator" | "lightbulb" | "rocket" | "target" | "trophy" | "award" | "graduation-cap" | "skip-forward" | "skip-back" | "fast-forward" | "rewind" | "repeat" | "shuffle" | "bold" | "italic" | "underline" | "strikethrough" | "heading" | "list-ordered" | "checklist" | "quote" | "terminal" | "align-left" | "align-center" | "align-right" | "align-justify" | "indent" | "outdent" | "columns" | "grid" | "layout" | "chart-line" | "chart-pie" | "trending-up" | "trending-down" | "activity" | "gauge" | "bug" | "wrench" | "sliders" | "monitor" | "laptop" | "tablet" | "phone-device" | "wifi" | "bluetooth" | "battery" | "plug" | "qr-code" | "fingerprint" | "accessibility" | "language" | "hourglass" | "history"`}}},label:{control:`text`,name:`label`,description:`The name of the thing.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},retired:{control:`boolean`,name:`retired`,description:'Marks a thing that is no longer in use. Its badge says "Retired" unless `badge` says more.',table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},shape:{control:`select`,options:[`box`,`pill`,`diamond`,`cylinder`,`tube`,`document`,`stack`,`note`],name:`shape`,description:`The shape: a box for a system or a step, a pill for a start or an end, a diamond for a decision, a cylinder for stored data, a tube for a queue, a document for a file, a stack for several of the same, a note for a remark about another node.`,table:{category:`Settings`,type:{summary:`'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note'`},defaultValue:{summary:`"box"`}}},status:{control:`select`,options:[`neutral`,`success`,`warning`,`error`,`info`],name:`status`,description:"The meaning of the status. It shows with `status-text`.",table:{category:`Settings`,type:{summary:`StatusTone`,detail:`export type StatusTone = 'neutral' | 'success' | 'warning' | 'error' | 'info';`},defaultValue:{summary:`"neutral"`}}},statusText:{control:`text`,name:`statusText`,description:`The status in a word or two.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-diagram-node slot icon":{name:`icon`,description:`A logo or a picture in place of the icon.`,control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what kind it is, and the label names it. It grows with its text. Give it an `id` and join it to others with `connector`.\n\n`<cf-diagram-node>`"}},confection:{title:`Diagram node`,guidance:'## When to use\n\n- Show one thing in a diagram: a system, a step, a decision, a person, a document or a store of data.\n- Join it to others with [`connector`](?path=/docs/components-diagram-connector--docs).\n\n## When not to use\n\n- The item needs a paragraph, a list or a button: use [`card`](?path=/docs/components-cards-card--docs). A connector joins cards too.\n- A zone around several things: use [`diagram-group`](?path=/docs/components-diagram-diagram-group--docs).\n\n## Content rules\n\n1. The shape says the kind. Use the same shape for the same kind in the whole drawing.\n\n| Kind                                | Setting                                              |\n| ----------------------------------- | ---------------------------------------------------- |\n| A system, a service or a step       | `shape="box"`                                        |\n| The start or the end of a flow      | `shape="pill"`, with `emphasis="strong"` for the end |\n| A decision                          | `shape="diamond"`                                    |\n| A database or other stored data     | `shape="cylinder"`                                   |\n| A queue or a channel of messages    | `shape="tube"`                                       |\n| A document or a file                | `shape="document"`                                   |\n| A person                            | `shape="box"` with `icon="person"`                   |\n| Several of the same, such as a team | `shape="stack"`                                      |\n| A remark about another node         | `shape="note"`, with a dotted connector              |\n| A system that somebody else runs    | `emphasis="quiet"` with `icon="external"`            |\n\n2. The label of a system is a name: "Booking service". The label of a step starts with a verb: "Pack the order". The label of a decision is a question: "In stock?".\n3. The detail names the product, the owner or the kind, in 1 to 3 words.\n4. The status is one word: "Healthy", "Slow". The badge is 1 or 2 words: "New", "Phase 2".\n5. Give each color one meaning, such as one team, and say it in a `legend`.\n6. A note states one point in 1 or 2 sentences, in its `detail`. Join it to its node with `line="dotted"` and `arrows="none"`. Show at most 5 notes.\n7. Put a logo in the `icon` slot. Hide it from assistive technology, because the label has the name.\n\n## Accessibility\n\n- 1.4.1 Use of color: the shape, the icon and the text carry the meaning. Color never carries it alone.\n- 1.4.3 Contrast (minimum): all text meets 4.5:1 on every fill in both modes.\n- 1.4.11 Non-text contrast: the border meets 3:1 against [`color.background.canvas`](?path=/story/tokens-colors--all) in both modes.\n- 1.3.2 Meaningful sequence: a screen reader reads the nodes in their order in the page, so write them in the order of the flow.\n- ARIA pattern: none. The node is text.\n\n## Related items\n\n- [`connector`](?path=/docs/components-diagram-connector--docs): joins two nodes.\n- [`diagram-canvas`](?path=/docs/components-canvases-diagram-canvas--docs): places the nodes by itself.\n- [`legend`](?path=/docs/components-data-display-legend--docs): explains the shapes and the colors of a drawing.',components:{"cf-diagram-node":{attributes:{badge:`badge`,color:`color`,detail:`detail`,emphasis:`emphasis`,icon:`icon`,label:`label`,retired:`retired`,shape:`shape`,status:`status`,statusText:`status-text`},defaults:{badge:``,color:0,detail:``,emphasis:`none`,label:``,retired:!1,shape:`box`,status:`neutral`,statusText:``}}},events:[]}}},b={name:`Every shape`,args:{innerHTML:`<div style="position: relative; display: grid; align-items: center; justify-items: center; grid-template-columns: repeat(4, 1fr); min-inline-size: 44rem; gap: 2rem; padding: 1rem">
+}`,...h.parameters?.docs?.source}}}})))()}var v=t({Sample1:()=>b,Sample2:()=>x,Sample3:()=>S,__namedExportsOrder:()=>C,default:()=>y}),y,b,x,S,C;function w(){return(w=e((()=>{n(),y={render:r,id:`components-diagram-diagram-node`,title:`Components/Diagram/Diagram node: cf-diagram-node`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},badge:{control:`text`,name:`badge`,description:`A small label on the top edge, such as "New".`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},color:{control:`number`,name:`color`,description:`The color: 0 for neutral, or 1 to 8 for a chart color of the brand.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`0`}}},detail:{control:`text`,name:`detail`,description:`A second line, such as the product or the owner.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},emphasis:{control:`select`,options:[`none`,`strong`,`quiet`],name:`emphasis`,description:`How much the node stands out: strong has a thick border, and quiet a gray surface, such as for a system of somebody else.`,table:{category:`Settings`,type:{summary:`'none' | 'strong' | 'quiet'`},defaultValue:{summary:`"none"`}}},icon:{control:`select`,options:`.info.warning.emergency.error.success.check.minus.plus.close.menu.search.chevron-down.chevron-up.chevron-left.chevron-right.arrow-right.arrow-left.arrow-up.arrow-down.sort.more-horizontal.external.download.upload.filter.edit.trash.copy.eye.eye-off.home.settings.bell.document.chart.lock.help.clock.printer.folder.sun.moon.globe.cloud.shield.calendar.person.building.mail.phone.map-pin.paste.cut.save.undo.redo.refresh.sync.share.link.unlink.attach.send.reply.forward.archive.pin.bookmark.flag.star.heart.thumbs-up.thumbs-down.zoom-in.zoom-out.expand.collapse.maximize.minimize.drag-handle.more-vertical.sort-ascending.sort-descending.add-circle.remove-circle.power.log-in.log-out.users.user-add.user-check.briefcase.chat.comment.map.compass.cloud-upload.cloud-download.database.server.folder-open.file.image.camera.video.microphone.speaker.volume.captions.picture-in-picture.mute.headphones.book.tag.key.unlock.shield-check.credit-card.cart.bag.gift.truck.package.wallet.receipt.calculator.lightbulb.rocket.target.trophy.award.graduation-cap.play.pause.stop.skip-forward.skip-back.fast-forward.rewind.repeat.shuffle.bold.italic.underline.strikethrough.heading.list.list-ordered.checklist.quote.code.terminal.align-left.align-center.align-right.align-justify.indent.outdent.table.columns.grid.layout.chart-line.chart-pie.trending-up.trending-down.activity.gauge.bug.wrench.sliders.toggle.monitor.laptop.tablet.phone-device.wifi.bluetooth.battery.plug.qr-code.fingerprint.accessibility.language.hourglass.history`.split(`.`),name:`icon`,description:`The icon before the text.`,table:{category:`Settings`,type:{summary:`IconName`,detail:`"code" | "link" | "map" | "menu" | "search" | "table" | "video" | "filter" | "image" | "stop" | "success" | "warning" | "error" | "info" | "list" | "chart" | "close" | "copy" | "cut" | "paste" | "pause" | "play" | "toggle" | "emergency" | "check" | "minus" | "plus" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-left" | "arrow-up" | "arrow-down" | "sort" | "more-horizontal" | "external" | "download" | "upload" | "edit" | "trash" | "eye" | "eye-off" | "home" | "settings" | "bell" | "document" | "lock" | "help" | "clock" | "printer" | "folder" | "sun" | "moon" | "globe" | "cloud" | "shield" | "calendar" | "person" | "building" | "mail" | "phone" | "map-pin" | "save" | "undo" | "redo" | "refresh" | "sync" | "share" | "unlink" | "attach" | "send" | "reply" | "forward" | "archive" | "pin" | "bookmark" | "flag" | "star" | "heart" | "thumbs-up" | "thumbs-down" | "zoom-in" | "zoom-out" | "expand" | "collapse" | "maximize" | "minimize" | "drag-handle" | "more-vertical" | "sort-ascending" | "sort-descending" | "add-circle" | "remove-circle" | "power" | "log-in" | "log-out" | "users" | "user-add" | "user-check" | "briefcase" | "chat" | "comment" | "compass" | "cloud-upload" | "cloud-download" | "database" | "server" | "folder-open" | "file" | "camera" | "microphone" | "speaker" | "volume" | "captions" | "picture-in-picture" | "mute" | "headphones" | "book" | "tag" | "key" | "unlock" | "shield-check" | "credit-card" | "cart" | "bag" | "gift" | "truck" | "package" | "wallet" | "receipt" | "calculator" | "lightbulb" | "rocket" | "target" | "trophy" | "award" | "graduation-cap" | "skip-forward" | "skip-back" | "fast-forward" | "rewind" | "repeat" | "shuffle" | "bold" | "italic" | "underline" | "strikethrough" | "heading" | "list-ordered" | "checklist" | "quote" | "terminal" | "align-left" | "align-center" | "align-right" | "align-justify" | "indent" | "outdent" | "columns" | "grid" | "layout" | "chart-line" | "chart-pie" | "trending-up" | "trending-down" | "activity" | "gauge" | "bug" | "wrench" | "sliders" | "monitor" | "laptop" | "tablet" | "phone-device" | "wifi" | "bluetooth" | "battery" | "plug" | "qr-code" | "fingerprint" | "accessibility" | "language" | "hourglass" | "history"`}}},label:{control:`text`,name:`label`,description:`The name of the thing.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},retired:{control:`boolean`,name:`retired`,description:'Marks a thing that is no longer in use. Its badge says "Retired" unless `badge` says more.',table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},shape:{control:`select`,options:[`box`,`pill`,`diamond`,`cylinder`,`tube`,`document`,`stack`,`note`],name:`shape`,description:`The shape: a box for a system or a step, a pill for a start or an end, a diamond for a decision, a cylinder for stored data, a tube for a queue, a document for a file, a stack for several of the same, a note for a remark about another node.`,table:{category:`Settings`,type:{summary:`'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note'`},defaultValue:{summary:`"box"`}}},src:{control:`text`,name:`src`,description:`The address of a logo or a picture, in place of the icon.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},status:{control:`select`,options:[`neutral`,`success`,`warning`,`error`,`info`],name:`status`,description:"The meaning of the status. It shows with `status-text`.",table:{category:`Settings`,type:{summary:`StatusTone`,detail:`export type StatusTone = 'neutral' | 'success' | 'warning' | 'error' | 'info';`},defaultValue:{summary:`"neutral"`}}},statusText:{control:`text`,name:`statusText`,description:`The status in a word or two.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}}},parameters:{docs:{description:{component:"A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what kind it is, and the label names it. It grows with its text. A [`diagram-canvas`](?path=/docs/components-canvases-diagram-canvas--docs) draws its nodes from data. In a drawing that you lay out yourself, give a node an `id` and join it to others with `connector`.\n\n`<cf-diagram-node>`"}},confection:{title:`Diagram node`,guidance:'## When to use\n\n- Show one thing in a diagram: a system, a step, a decision, a person, a document or a store of data.\n- A [`diagram-canvas`](?path=/docs/components-canvases-diagram-canvas--docs) draws its nodes from data, with the settings below as the fields of each node. Use the tag itself in a drawing that you lay out yourself.\n\n## When not to use\n\n- The item needs a paragraph, a list or a button: use [`card`](?path=/docs/components-cards-card--docs). A connector joins cards too.\n- A zone around several things: use [`diagram-group`](?path=/docs/components-diagram-diagram-group--docs).\n\n## Content rules\n\n1. The shape says the kind. Use the same shape for the same kind in the whole drawing.\n\n| Kind                                | Setting                                              |\n| ----------------------------------- | ---------------------------------------------------- |\n| A system, a service or a step       | `shape="box"`                                        |\n| The start or the end of a flow      | `shape="pill"`, with `emphasis="strong"` for the end |\n| A decision                          | `shape="diamond"`                                    |\n| A database or other stored data     | `shape="cylinder"`                                   |\n| A queue or a channel of messages    | `shape="tube"`                                       |\n| A document or a file                | `shape="document"`                                   |\n| A person                            | `shape="box"` with `icon="person"`                   |\n| Several of the same, such as a team | `shape="stack"`                                      |\n| A remark about another node         | `shape="note"`, with a dotted connector              |\n| A system that somebody else runs    | `emphasis="quiet"` with `icon="external"`            |\n\n2. The label of a system is a name: "Booking service". The label of a step starts with a verb: "Pack the order". The label of a decision is a question: "In stock?".\n3. The detail names the product, the owner or the kind, in 1 to 3 words.\n4. The status is one word: "Healthy", "Slow". The badge is 1 or 2 words: "New", "Phase 2".\n5. Give each color one meaning, such as one team, and say it in a `legend`.\n6. A note states one point in 1 or 2 sentences, in its `detail`. Join it to its node with `line="dotted"` and `arrows="none"`. Show at most 5 notes.\n7. `src` is the address of a logo. A screen reader does not hear it, because the label has the name.\n\n## Accessibility\n\n- 1.4.1 Use of color: the shape, the icon and the text carry the meaning. Color never carries it alone.\n- 1.4.3 Contrast (minimum): all text meets 4.5:1 on every fill in both modes.\n- 1.4.11 Non-text contrast: the border meets 3:1 against [`color.background.canvas`](?path=/story/tokens-colors--all) in both modes.\n- 1.3.2 Meaningful sequence: a screen reader reads the nodes in their order in the page, so write them in the order of the flow.\n- ARIA pattern: none. The node is text.\n\n## Related items\n\n- [`connector`](?path=/docs/components-diagram-connector--docs): joins two nodes.\n- [`diagram-canvas`](?path=/docs/components-canvases-diagram-canvas--docs): draws and places the nodes from data.\n- [`legend`](?path=/docs/components-data-display-legend--docs): explains the shapes and the colors of a drawing.',components:{"cf-diagram-node":{attributes:{badge:`badge`,color:`color`,detail:`detail`,emphasis:`emphasis`,icon:`icon`,label:`label`,retired:`retired`,shape:`shape`,src:`src`,status:`status`,statusText:`status-text`},defaults:{badge:``,color:0,detail:``,emphasis:`none`,label:``,retired:!1,shape:`box`,src:``,status:`neutral`,statusText:``}}},events:[]}}},b={name:`Every shape`,args:{innerHTML:`<div style="position: relative; display: grid; align-items: center; justify-items: center; grid-template-columns: repeat(4, 1fr); min-inline-size: 44rem; gap: 2rem; padding: 1rem">
   <cf-diagram-node label="Booking service" detail="Takes orders" icon="server"></cf-diagram-node>
   <cf-diagram-node shape="pill" label="Order arrives"></cf-diagram-node>
   <cf-diagram-node shape="diamond" label="In stock?"></cf-diagram-node>
@@ -300,23 +369,8 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     detail="Takes payments"
     emphasis="quiet"
     badge="New"
-  >
-    <svg slot="icon" viewBox="0 0 24 24" aria-hidden="true">
-      <circle
-        cx="9"
-        cy="12"
-        r="7"
-        fill="var(--cf-color-dataviz-categorical-5)"
-      />
-      <circle
-        cx="16"
-        cy="12"
-        r="6"
-        fill="var(--cf-color-dataviz-categorical-2)"
-        fill-opacity="0.8"
-      />
-    </svg>
-  </cf-diagram-node>
+    src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2212%22%20r%3D%227%22%20fill%3D%22%236d28d9%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2212%22%20r%3D%226%22%20fill%3D%22%230e9488%22%20fill-opacity%3D%220.85%22%2F%3E%3C%2Fsvg%3E"
+  ></cf-diagram-node>
   <cf-diagram-node id="system-queue" shape="tube" label="Shipments" color="7"></cf-diagram-node>
   <cf-diagram-node id="system-old" label="Old warehouse" retired></cf-diagram-node>
   <cf-diagram-node
@@ -372,7 +426,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...b.parameters?.docs?.source}}},x.parameters={...x.parameters,docs:{...x.parameters?.docs,source:{originalSource:`{
   "name": "A system in colors of the brand, with states",
   "args": {
-    "innerHTML": "<div style=\\"position: relative; display: grid; align-items: center; justify-items: center; grid-template-columns: repeat(3, 1fr); min-inline-size: 44rem; gap: 4rem 5rem; padding: 1.5rem 1rem\\">\\n  <cf-diagram-node\\n    id=\\"system-shop\\"\\n    label=\\"Shop\\"\\n    detail=\\"Website\\"\\n    icon=\\"globe\\"\\n    color=\\"1\\"\\n    status=\\"success\\"\\n    status-text=\\"Healthy\\"\\n  ></cf-diagram-node>\\n  <cf-diagram-node\\n    id=\\"system-orders\\"\\n    label=\\"Orders\\"\\n    detail=\\"Service\\"\\n    icon=\\"server\\"\\n    color=\\"2\\"\\n    emphasis=\\"strong\\"\\n    status=\\"warning\\"\\n    status-text=\\"Slow\\"\\n  ></cf-diagram-node>\\n  <cf-diagram-node\\n    id=\\"system-data\\"\\n    shape=\\"cylinder\\"\\n    label=\\"Order data\\"\\n    color=\\"5\\"\\n  ></cf-diagram-node>\\n  <cf-diagram-node\\n    id=\\"system-pay\\"\\n    label=\\"Coinwell\\"\\n    detail=\\"Takes payments\\"\\n    emphasis=\\"quiet\\"\\n    badge=\\"New\\"\\n  >\\n    <svg slot=\\"icon\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\">\\n      <circle\\n        cx=\\"9\\"\\n        cy=\\"12\\"\\n        r=\\"7\\"\\n        fill=\\"var(--cf-color-dataviz-categorical-5)\\"\\n      />\\n      <circle\\n        cx=\\"16\\"\\n        cy=\\"12\\"\\n        r=\\"6\\"\\n        fill=\\"var(--cf-color-dataviz-categorical-2)\\"\\n        fill-opacity=\\"0.8\\"\\n      />\\n    </svg>\\n  </cf-diagram-node>\\n  <cf-diagram-node id=\\"system-queue\\" shape=\\"tube\\" label=\\"Shipments\\" color=\\"7\\"></cf-diagram-node>\\n  <cf-diagram-node id=\\"system-old\\" label=\\"Old warehouse\\" retired></cf-diagram-node>\\n  <cf-diagram-node\\n    id=\\"system-note\\"\\n    shape=\\"note\\"\\n    label=\\"Note\\"\\n    detail=\\"A person moves the last orders by hand.\\"\\n    style=\\"grid-column: 3\\"\\n  ></cf-diagram-node>\\n  <cf-connector from=\\"system-shop\\" to=\\"system-orders\\" label=\\"Order\\"></cf-connector>\\n  <cf-connector from=\\"system-orders\\" to=\\"system-data\\" arrows=\\"both\\"></cf-connector>\\n  <cf-connector from=\\"system-shop\\" to=\\"system-pay\\"></cf-connector>\\n  <cf-connector from=\\"system-orders\\" to=\\"system-queue\\" line=\\"dashed\\"></cf-connector>\\n  <cf-connector\\n    from=\\"system-queue\\"\\n    to=\\"system-old\\"\\n    arrows=\\"none\\"\\n    state=\\"closed\\"\\n  ></cf-connector>\\n  <cf-connector from=\\"system-old\\" to=\\"system-note\\" line=\\"dotted\\" arrows=\\"none\\"></cf-connector>\\n</div>"
+    "innerHTML": "<div style=\\"position: relative; display: grid; align-items: center; justify-items: center; grid-template-columns: repeat(3, 1fr); min-inline-size: 44rem; gap: 4rem 5rem; padding: 1.5rem 1rem\\">\\n  <cf-diagram-node\\n    id=\\"system-shop\\"\\n    label=\\"Shop\\"\\n    detail=\\"Website\\"\\n    icon=\\"globe\\"\\n    color=\\"1\\"\\n    status=\\"success\\"\\n    status-text=\\"Healthy\\"\\n  ></cf-diagram-node>\\n  <cf-diagram-node\\n    id=\\"system-orders\\"\\n    label=\\"Orders\\"\\n    detail=\\"Service\\"\\n    icon=\\"server\\"\\n    color=\\"2\\"\\n    emphasis=\\"strong\\"\\n    status=\\"warning\\"\\n    status-text=\\"Slow\\"\\n  ></cf-diagram-node>\\n  <cf-diagram-node\\n    id=\\"system-data\\"\\n    shape=\\"cylinder\\"\\n    label=\\"Order data\\"\\n    color=\\"5\\"\\n  ></cf-diagram-node>\\n  <cf-diagram-node\\n    id=\\"system-pay\\"\\n    label=\\"Coinwell\\"\\n    detail=\\"Takes payments\\"\\n    emphasis=\\"quiet\\"\\n    badge=\\"New\\"\\n    src=\\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2212%22%20r%3D%227%22%20fill%3D%22%236d28d9%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2212%22%20r%3D%226%22%20fill%3D%22%230e9488%22%20fill-opacity%3D%220.85%22%2F%3E%3C%2Fsvg%3E\\"\\n  ></cf-diagram-node>\\n  <cf-diagram-node id=\\"system-queue\\" shape=\\"tube\\" label=\\"Shipments\\" color=\\"7\\"></cf-diagram-node>\\n  <cf-diagram-node id=\\"system-old\\" label=\\"Old warehouse\\" retired></cf-diagram-node>\\n  <cf-diagram-node\\n    id=\\"system-note\\"\\n    shape=\\"note\\"\\n    label=\\"Note\\"\\n    detail=\\"A person moves the last orders by hand.\\"\\n    style=\\"grid-column: 3\\"\\n  ></cf-diagram-node>\\n  <cf-connector from=\\"system-shop\\" to=\\"system-orders\\" label=\\"Order\\"></cf-connector>\\n  <cf-connector from=\\"system-orders\\" to=\\"system-data\\" arrows=\\"both\\"></cf-connector>\\n  <cf-connector from=\\"system-shop\\" to=\\"system-pay\\"></cf-connector>\\n  <cf-connector from=\\"system-orders\\" to=\\"system-queue\\" line=\\"dashed\\"></cf-connector>\\n  <cf-connector\\n    from=\\"system-queue\\"\\n    to=\\"system-old\\"\\n    arrows=\\"none\\"\\n    state=\\"closed\\"\\n  ></cf-connector>\\n  <cf-connector from=\\"system-old\\" to=\\"system-note\\" line=\\"dotted\\" arrows=\\"none\\"></cf-connector>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -565,7 +619,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...k.parameters?.docs?.source}}}})))()}var M=t({Sample1:()=>P,Sample2:()=>F,Sample3:()=>I,__namedExportsOrder:()=>L,default:()=>N}),N,P,F,I,L;function R(){return(R=e((()=>{n(),N={render:r,id:`components-diagram-sequence-diagram`,title:`Components/Diagram/Sequence diagram: cf-sequence-diagram`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},label:{control:`text`,name:`label`,description:`What the diagram shows, in one sentence. A screen reader says it before the content.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-sequence-diagram slot ":{name:`default`,description:`The participants, and then the messages.`,control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"A sequence diagram shows who sends what to whom, in the order of time. Put a [`diagram-node`](?path=/docs/components-diagram-diagram-node--docs) in it for each participant, and then a `connector` for each message, in the order in which they happen. The diagram draws the line of each participant and places every message on it. A dashed connector is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A connector from a participant to itself is a step that it does alone. It scrolls sideways where it is wider than the page.\n\n`<cf-sequence-diagram>`"}},confection:{title:`Sequence diagram`,guidance:`## When to use
+}`,...k.parameters?.docs?.source}}}})))()}var M=t({Sample1:()=>P,Sample2:()=>F,Sample3:()=>I,__namedExportsOrder:()=>L,default:()=>N}),N,P,F,I,L;function R(){return(R=e((()=>{n(),N={render:r,id:`components-diagram-sequence-diagram`,title:`Components/Diagram/Sequence diagram: cf-sequence-diagram`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},data:{control:`object`,name:`data`,description:"The diagram: the participants as `nodes`, and the messages between them as `links`, by the ids of the participants.",table:{category:`Settings`,type:{summary:`DiagramData`,detail:`export interface DiagramData {
+  nodes: DiagramNode[];
+  links?: DiagramLink[];
+}`},defaultValue:{summary:`{"nodes":[]}`}}},label:{control:`text`,name:`label`,description:`What the diagram shows, in one sentence. A screen reader says it before the content.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-sequence-diagram slot <id>":{name:`<id>`,description:`What shows in the place of the participant with that id.`,control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"A sequence diagram shows who sends what to whom, in the order of time. It draws from data: the `nodes` are the participants, and the `links` are the messages in the order in which they happen. The format is the one of [`diagram-canvas`](?path=/docs/components-canvases-diagram-canvas--docs). A dashed link is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A link from a participant to itself is a step that it does alone. To show something else in the place of a participant, put it in the diagram with `slot` set to the id of the participant. It scrolls sideways where it is wider than the page.\n\n`<cf-sequence-diagram>`"}},confection:{title:`Sequence diagram`,guidance:`## When to use
 
 - Show which system or person sends what to whom, and in which order, such as a sign-in or a payment.
 - Agree on the calls between systems before somebody builds them.
@@ -581,9 +638,13 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 1. Write the participants from the one that starts to the one that is asked last. Most messages then go from left to right.
 2. Write the messages in the order in which they happen.
 3. A message says what is asked or sent, in 1 to 4 words: "Charge the card". A reply says what comes back: "Paid".
-4. Make each reply a dashed connector from the participant that was asked to the one that asked. The bar that shows a busy participant ends there.
+4. Make each reply a link with the line \`dashed\`, from the participant that was asked to the one that asked. The bar that shows a busy participant ends there.
 5. Show 2 to 6 participants and at most about 15 messages. Split a longer sequence.
 6. Number the messages with \`step\` when a text beside the diagram speaks of them.
+
+### The data
+
+\`data\` has the format of [\`diagram-canvas\`](?path=/docs/components-canvases-diagram-canvas--docs): \`nodes\` are the participants and \`links\` are the messages. A sequence diagram has no groups.
 
 ## Accessibility
 
@@ -598,102 +659,72 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - [\`diagram-node\`](?path=/docs/components-diagram-diagram-node--docs): a participant.
 - [\`connector\`](?path=/docs/components-diagram-connector--docs): a message.
-- [\`diagram-canvas\`](?path=/docs/components-canvases-diagram-canvas--docs): how the same systems are joined.`,components:{"cf-sequence-diagram":{attributes:{label:`label`},defaults:{label:``}}},events:[]}}},P={name:`A payment between two companies`,args:{label:`A customer pays in the shop. The shop asks the payment company, which checks the card.`,innerHTML:`<cf-diagram-node id="pay-customer" label="Customer" icon="person"></cf-diagram-node>
-<cf-diagram-node
-  id="pay-shop"
-  label="Brightcart"
-  detail="Online shop"
-  color="2"
->
-  <svg slot="icon" viewBox="0 0 24 24" aria-hidden="true">
-    <rect
-      width="24"
-      height="24"
-      rx="6"
-      fill="var(--cf-color-dataviz-categorical-2)"
-    />
-    <path d="M6 8h12l-1.5 8h-9z" fill="white" />
-  </svg>
-</cf-diagram-node>
-<cf-diagram-node id="pay-company" label="Coinwell" detail="Payments" color="5">
-  <svg slot="icon" viewBox="0 0 24 24" aria-hidden="true">
-    <circle cx="9" cy="12" r="7" fill="var(--cf-color-dataviz-categorical-5)" />
-    <circle
-      cx="16"
-      cy="12"
-      r="6"
-      fill="var(--cf-color-dataviz-categorical-4)"
-      fill-opacity="0.85"
-    />
-  </svg>
-</cf-diagram-node>
-<cf-connector from="pay-customer" to="pay-shop" step="1" label="Pay"></cf-connector>
-<cf-connector
-  from="pay-shop"
-  to="pay-company"
-  step="2"
-  label="Charge the card"
-  color="2"
-></cf-connector>
-<cf-connector
-  from="pay-company"
-  to="pay-company"
-  step="3"
-  label="Check the card"
-  color="5"
-></cf-connector>
-<cf-connector
-  from="pay-company"
-  to="pay-shop"
-  step="4"
-  label="Paid"
-  line="dashed"
-  color="5"
-></cf-connector>
-<cf-connector
-  from="pay-shop"
-  to="pay-customer"
-  step="5"
-  label="Receipt"
-  line="dashed"
-  color="2"
-></cf-connector>`},parameters:{confection:{tag:`cf-sequence-diagram`}}},F={name:`A sign-in through four systems`,args:{label:`A person opens the booking app, signs in, and gets the page.`,innerHTML:`<cf-diagram-node id="sign-person" label="Employee" icon="person"></cf-diagram-node>
-<cf-diagram-node id="sign-browser" label="Browser" icon="globe"></cf-diagram-node>
-<cf-diagram-node id="sign-service" label="Sign-in service" icon="shield"></cf-diagram-node>
-<cf-diagram-node id="sign-app" label="Booking app" icon="server"></cf-diagram-node>
-<cf-connector from="sign-person" to="sign-browser" label="Open the app"></cf-connector>
-<cf-connector from="sign-browser" to="sign-app" label="Ask for the page"></cf-connector>
-<cf-connector
-  from="sign-app"
-  to="sign-browser"
-  label="Sign in first"
-  line="dashed"
-></cf-connector>
-<cf-connector from="sign-browser" to="sign-service" label="Name and password"></cf-connector>
-<cf-connector from="sign-service" to="sign-browser" label="Token" line="dashed"></cf-connector>
-<cf-connector from="sign-browser" to="sign-app" label="Page, with token"></cf-connector>
-<cf-connector from="sign-app" to="sign-app" label="Check the token"></cf-connector>
-<cf-connector from="sign-app" to="sign-browser" label="Page" line="dashed"></cf-connector>
-<cf-connector
-  from="sign-browser"
-  to="sign-person"
-  label="Show the page"
-  line="dashed"
-></cf-connector>`},parameters:{confection:{tag:`cf-sequence-diagram`}}},I={name:`A message that does not arrive`,args:{label:`The shop saves an order, but the message to the warehouse is lost.`,innerHTML:`<cf-diagram-node id="lost-shop" label="Shop" icon="bag"></cf-diagram-node>
-<cf-diagram-node id="lost-data" shape="cylinder" label="Orders"></cf-diagram-node>
-<cf-diagram-node id="lost-store" label="Warehouse" icon="server"></cf-diagram-node>
-<cf-connector from="lost-shop" to="lost-data" label="Save the order"></cf-connector>
-<cf-connector from="lost-data" to="lost-shop" label="Saved" line="dashed"></cf-connector>
-<cf-connector
-  from="lost-shop"
-  to="lost-store"
-  label="Pack the order"
-  state="broken"
-></cf-connector>`},parameters:{confection:{tag:`cf-sequence-diagram`}}},L=[`Sample1`,`Sample2`,`Sample3`],P.parameters={...P.parameters,docs:{...P.parameters?.docs,source:{originalSource:`{
+- [\`diagram-canvas\`](?path=/docs/components-canvases-diagram-canvas--docs): how the same systems are joined, from data of the same format.`,components:{"cf-sequence-diagram":{attributes:{label:`label`},defaults:{data:{nodes:[]},label:``}}},events:[]}}},P={name:`A payment between two companies`,args:{data:{nodes:[{id:`customer`,label:`Customer`,icon:`person`},{id:`shop`,label:`Brightcart`,detail:`Online shop`,color:2,src:`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%23c2410c%22%2F%3E%3Cpath%20d%3D%22M6%208h12l-1.5%208h-9z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E`},{id:`company`,label:`Coinwell`,detail:`Payments`,color:5,src:`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2212%22%20r%3D%227%22%20fill%3D%22%236d28d9%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2212%22%20r%3D%226%22%20fill%3D%22%230e9488%22%20fill-opacity%3D%220.85%22%2F%3E%3C%2Fsvg%3E`}],links:[{from:`customer`,to:`shop`,step:1,label:`Pay`},{from:`shop`,to:`company`,step:2,label:`Charge the card`,color:2},{from:`company`,to:`company`,step:3,label:`Check the card`,color:5},{from:`company`,to:`shop`,step:4,label:`Paid`,line:`dashed`,color:5},{from:`shop`,to:`customer`,step:5,label:`Receipt`,line:`dashed`,color:2}]},label:`A customer pays in the shop. The shop asks the payment company, which checks the card.`,innerHTML:``},parameters:{confection:{tag:`cf-sequence-diagram`}}},F={name:`A sign-in through four systems`,args:{data:{nodes:[{id:`person`,label:`Employee`,icon:`person`},{id:`browser`,label:`Browser`,icon:`globe`},{id:`service`,label:`Sign-in service`,icon:`shield`},{id:`app`,label:`Booking app`,icon:`server`}],links:[{from:`person`,to:`browser`,label:`Open the app`},{from:`browser`,to:`app`,label:`Ask for the page`},{from:`app`,to:`browser`,label:`Sign in first`,line:`dashed`},{from:`browser`,to:`service`,label:`Name and password`},{from:`service`,to:`browser`,label:`Token`,line:`dashed`},{from:`browser`,to:`app`,label:`Page, with token`},{from:`app`,to:`app`,label:`Check the token`},{from:`app`,to:`browser`,label:`Page`,line:`dashed`},{from:`browser`,to:`person`,label:`Show the page`,line:`dashed`}]},label:`A person opens the booking app, signs in, and gets the page.`,innerHTML:``},parameters:{confection:{tag:`cf-sequence-diagram`}}},I={name:`A message that does not arrive`,args:{data:{nodes:[{id:`shop`,label:`Shop`,icon:`bag`},{id:`data`,label:`Orders`,shape:`cylinder`},{id:`store`,label:`Warehouse`,icon:`server`}],links:[{from:`shop`,to:`data`,label:`Save the order`},{from:`data`,to:`shop`,label:`Saved`,line:`dashed`},{from:`shop`,to:`store`,label:`Pack the order`,state:`broken`}]},label:`The shop saves an order, but the message to the warehouse is lost.`,innerHTML:``},parameters:{confection:{tag:`cf-sequence-diagram`}}},L=[`Sample1`,`Sample2`,`Sample3`],P.parameters={...P.parameters,docs:{...P.parameters?.docs,source:{originalSource:`{
   "name": "A payment between two companies",
   "args": {
+    "data": {
+      "nodes": [
+        {
+          "id": "customer",
+          "label": "Customer",
+          "icon": "person"
+        },
+        {
+          "id": "shop",
+          "label": "Brightcart",
+          "detail": "Online shop",
+          "color": 2,
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%23c2410c%22%2F%3E%3Cpath%20d%3D%22M6%208h12l-1.5%208h-9z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "company",
+          "label": "Coinwell",
+          "detail": "Payments",
+          "color": 5,
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2212%22%20r%3D%227%22%20fill%3D%22%236d28d9%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2212%22%20r%3D%226%22%20fill%3D%22%230e9488%22%20fill-opacity%3D%220.85%22%2F%3E%3C%2Fsvg%3E"
+        }
+      ],
+      "links": [
+        {
+          "from": "customer",
+          "to": "shop",
+          "step": 1,
+          "label": "Pay"
+        },
+        {
+          "from": "shop",
+          "to": "company",
+          "step": 2,
+          "label": "Charge the card",
+          "color": 2
+        },
+        {
+          "from": "company",
+          "to": "company",
+          "step": 3,
+          "label": "Check the card",
+          "color": 5
+        },
+        {
+          "from": "company",
+          "to": "shop",
+          "step": 4,
+          "label": "Paid",
+          "line": "dashed",
+          "color": 5
+        },
+        {
+          "from": "shop",
+          "to": "customer",
+          "step": 5,
+          "label": "Receipt",
+          "line": "dashed",
+          "color": 2
+        }
+      ]
+    },
     "label": "A customer pays in the shop. The shop asks the payment company, which checks the card.",
-    "innerHTML": "<cf-diagram-node id=\\"pay-customer\\" label=\\"Customer\\" icon=\\"person\\"></cf-diagram-node>\\n<cf-diagram-node\\n  id=\\"pay-shop\\"\\n  label=\\"Brightcart\\"\\n  detail=\\"Online shop\\"\\n  color=\\"2\\"\\n>\\n  <svg slot=\\"icon\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\">\\n    <rect\\n      width=\\"24\\"\\n      height=\\"24\\"\\n      rx=\\"6\\"\\n      fill=\\"var(--cf-color-dataviz-categorical-2)\\"\\n    />\\n    <path d=\\"M6 8h12l-1.5 8h-9z\\" fill=\\"white\\" />\\n  </svg>\\n</cf-diagram-node>\\n<cf-diagram-node id=\\"pay-company\\" label=\\"Coinwell\\" detail=\\"Payments\\" color=\\"5\\">\\n  <svg slot=\\"icon\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\">\\n    <circle cx=\\"9\\" cy=\\"12\\" r=\\"7\\" fill=\\"var(--cf-color-dataviz-categorical-5)\\" />\\n    <circle\\n      cx=\\"16\\"\\n      cy=\\"12\\"\\n      r=\\"6\\"\\n      fill=\\"var(--cf-color-dataviz-categorical-4)\\"\\n      fill-opacity=\\"0.85\\"\\n    />\\n  </svg>\\n</cf-diagram-node>\\n<cf-connector from=\\"pay-customer\\" to=\\"pay-shop\\" step=\\"1\\" label=\\"Pay\\"></cf-connector>\\n<cf-connector\\n  from=\\"pay-shop\\"\\n  to=\\"pay-company\\"\\n  step=\\"2\\"\\n  label=\\"Charge the card\\"\\n  color=\\"2\\"\\n></cf-connector>\\n<cf-connector\\n  from=\\"pay-company\\"\\n  to=\\"pay-company\\"\\n  step=\\"3\\"\\n  label=\\"Check the card\\"\\n  color=\\"5\\"\\n></cf-connector>\\n<cf-connector\\n  from=\\"pay-company\\"\\n  to=\\"pay-shop\\"\\n  step=\\"4\\"\\n  label=\\"Paid\\"\\n  line=\\"dashed\\"\\n  color=\\"5\\"\\n></cf-connector>\\n<cf-connector\\n  from=\\"pay-shop\\"\\n  to=\\"pay-customer\\"\\n  step=\\"5\\"\\n  label=\\"Receipt\\"\\n  line=\\"dashed\\"\\n  color=\\"2\\"\\n></cf-connector>"
+    "innerHTML": ""
   },
   "parameters": {
     "confection": {
@@ -703,8 +734,83 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...P.parameters?.docs?.source}}},F.parameters={...F.parameters,docs:{...F.parameters?.docs,source:{originalSource:`{
   "name": "A sign-in through four systems",
   "args": {
+    "data": {
+      "nodes": [
+        {
+          "id": "person",
+          "label": "Employee",
+          "icon": "person"
+        },
+        {
+          "id": "browser",
+          "label": "Browser",
+          "icon": "globe"
+        },
+        {
+          "id": "service",
+          "label": "Sign-in service",
+          "icon": "shield"
+        },
+        {
+          "id": "app",
+          "label": "Booking app",
+          "icon": "server"
+        }
+      ],
+      "links": [
+        {
+          "from": "person",
+          "to": "browser",
+          "label": "Open the app"
+        },
+        {
+          "from": "browser",
+          "to": "app",
+          "label": "Ask for the page"
+        },
+        {
+          "from": "app",
+          "to": "browser",
+          "label": "Sign in first",
+          "line": "dashed"
+        },
+        {
+          "from": "browser",
+          "to": "service",
+          "label": "Name and password"
+        },
+        {
+          "from": "service",
+          "to": "browser",
+          "label": "Token",
+          "line": "dashed"
+        },
+        {
+          "from": "browser",
+          "to": "app",
+          "label": "Page, with token"
+        },
+        {
+          "from": "app",
+          "to": "app",
+          "label": "Check the token"
+        },
+        {
+          "from": "app",
+          "to": "browser",
+          "label": "Page",
+          "line": "dashed"
+        },
+        {
+          "from": "browser",
+          "to": "person",
+          "label": "Show the page",
+          "line": "dashed"
+        }
+      ]
+    },
     "label": "A person opens the booking app, signs in, and gets the page.",
-    "innerHTML": "<cf-diagram-node id=\\"sign-person\\" label=\\"Employee\\" icon=\\"person\\"></cf-diagram-node>\\n<cf-diagram-node id=\\"sign-browser\\" label=\\"Browser\\" icon=\\"globe\\"></cf-diagram-node>\\n<cf-diagram-node id=\\"sign-service\\" label=\\"Sign-in service\\" icon=\\"shield\\"></cf-diagram-node>\\n<cf-diagram-node id=\\"sign-app\\" label=\\"Booking app\\" icon=\\"server\\"></cf-diagram-node>\\n<cf-connector from=\\"sign-person\\" to=\\"sign-browser\\" label=\\"Open the app\\"></cf-connector>\\n<cf-connector from=\\"sign-browser\\" to=\\"sign-app\\" label=\\"Ask for the page\\"></cf-connector>\\n<cf-connector\\n  from=\\"sign-app\\"\\n  to=\\"sign-browser\\"\\n  label=\\"Sign in first\\"\\n  line=\\"dashed\\"\\n></cf-connector>\\n<cf-connector from=\\"sign-browser\\" to=\\"sign-service\\" label=\\"Name and password\\"></cf-connector>\\n<cf-connector from=\\"sign-service\\" to=\\"sign-browser\\" label=\\"Token\\" line=\\"dashed\\"></cf-connector>\\n<cf-connector from=\\"sign-browser\\" to=\\"sign-app\\" label=\\"Page, with token\\"></cf-connector>\\n<cf-connector from=\\"sign-app\\" to=\\"sign-app\\" label=\\"Check the token\\"></cf-connector>\\n<cf-connector from=\\"sign-app\\" to=\\"sign-browser\\" label=\\"Page\\" line=\\"dashed\\"></cf-connector>\\n<cf-connector\\n  from=\\"sign-browser\\"\\n  to=\\"sign-person\\"\\n  label=\\"Show the page\\"\\n  line=\\"dashed\\"\\n></cf-connector>"
+    "innerHTML": ""
   },
   "parameters": {
     "confection": {
@@ -714,8 +820,46 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...F.parameters?.docs?.source}}},I.parameters={...I.parameters,docs:{...I.parameters?.docs,source:{originalSource:`{
   "name": "A message that does not arrive",
   "args": {
+    "data": {
+      "nodes": [
+        {
+          "id": "shop",
+          "label": "Shop",
+          "icon": "bag"
+        },
+        {
+          "id": "data",
+          "label": "Orders",
+          "shape": "cylinder"
+        },
+        {
+          "id": "store",
+          "label": "Warehouse",
+          "icon": "server"
+        }
+      ],
+      "links": [
+        {
+          "from": "shop",
+          "to": "data",
+          "label": "Save the order"
+        },
+        {
+          "from": "data",
+          "to": "shop",
+          "label": "Saved",
+          "line": "dashed"
+        },
+        {
+          "from": "shop",
+          "to": "store",
+          "label": "Pack the order",
+          "state": "broken"
+        }
+      ]
+    },
     "label": "The shop saves an order, but the message to the warehouse is lost.",
-    "innerHTML": "<cf-diagram-node id=\\"lost-shop\\" label=\\"Shop\\" icon=\\"bag\\"></cf-diagram-node>\\n<cf-diagram-node id=\\"lost-data\\" shape=\\"cylinder\\" label=\\"Orders\\"></cf-diagram-node>\\n<cf-diagram-node id=\\"lost-store\\" label=\\"Warehouse\\" icon=\\"server\\"></cf-diagram-node>\\n<cf-connector from=\\"lost-shop\\" to=\\"lost-data\\" label=\\"Save the order\\"></cf-connector>\\n<cf-connector from=\\"lost-data\\" to=\\"lost-shop\\" label=\\"Saved\\" line=\\"dashed\\"></cf-connector>\\n<cf-connector\\n  from=\\"lost-shop\\"\\n  to=\\"lost-store\\"\\n  label=\\"Pack the order\\"\\n  state=\\"broken\\"\\n></cf-connector>"
+    "innerHTML": ""
   },
   "parameters": {
     "confection": {

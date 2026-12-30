@@ -1,0 +1,2 @@
+import"./p-Ba8qbIXm.js";const t='a, button, input, select, textarea, label, summary, option, audio[controls], video[controls], [contenteditable=""], [contenteditable="true"], [tabindex], [role="button"]';const o=o=>o.matches(t);const e=t=>{const e=t.composedPath();const n=e.slice(0,e.findIndex((o=>o===t.currentTarget)));return n.some((t=>t instanceof Element&&o(t)))};export{e as h,o as i};
+//# sourceMappingURL=p-CEM0Tp7L.js.map

@@ -1,128 +1,92 @@
-import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_Q7BCIS4I as n,showSample as r}from"./library.js";var i=t({Sample1:()=>o,Sample2:()=>s,Sample3:()=>c,__namedExportsOrder:()=>l,default:()=>a}),a,o,s,c,l;function u(){return(u=e((()=>{n(),a={render:r,id:`components-canvases-diagram-canvas`,title:`Components/Canvases/Diagram canvas: cf-diagram-canvas`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},align:{control:`select`,options:[`center`,`start`],name:`align`,description:`Where a node lies that several others follow: in the middle of them, or level with the first of them, which keeps the main path of a process straight.`,table:{category:`Settings`,type:{summary:`'center' | 'start'`},defaultValue:{summary:`"center"`}}},direction:{control:`select`,options:[`across`,`down`],name:`direction`,description:`Which way the diagram runs: across the page, or down it, such as for an organization.`,table:{category:`Settings`,type:{summary:`'across' | 'down'`},defaultValue:{summary:`"across"`}}},label:{control:`text`,name:`label`,description:`What the diagram shows, in one sentence. A screen reader says it before the content.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},lanes:{control:`boolean`,name:`lanes`,description:`Makes each group a lane across the whole diagram, such as for the teams in a process. Every node lies in a group then.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},"cf-diagram-canvas slot ":{name:`default`,description:`The nodes, the groups and the connectors.`,control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"A diagram canvas is the area of a diagram: a network, a system, a process, an organization. Put the nodes, the groups and the connectors in it, in the order in which they are read. The canvas places them by itself: a node that a connector leads to comes after the node that the connector comes from. It scrolls sideways where the diagram is wider than the page. To place one thing yourself, give it the CSS property `grid-area`.\n\n`<cf-diagram-canvas>`"}},confection:{title:`Diagram canvas`,guidance:`## When to use
-
-- Show how things are joined: a network, a system, a process, an organization, a relation between companies.
-- Show who does what in a process, with \`lanes\`.
-
-## When not to use
-
-- The messages between systems in the order of time: use [\`sequence-diagram\`](?path=/docs/components-diagram-sequence-diagram--docs).
-- Steps in one row with no choice between them: use [\`process-list\`](?path=/docs/components-content-process-list--docs) or [\`stepper\`](?path=/docs/components-navigation-stepper--docs).
-- Amounts that flow from one thing to another: use \`sankey-diagram\`.
-- A list that opens and closes: use [\`tree-view\`](?path=/docs/components-data-display-tree-view--docs).
-
-## Content rules
-
-1. Write the nodes in the order in which they are read, and the connectors after them. The canvas places a node after the one that leads to it.
-2. The label says the main point in one sentence: "The office reaches the service network over a VPN with two tunnels".
-3. Show at most about 20 nodes. Split a larger diagram, or leave out what its label does not need.
-4. An organization runs down. A system and a process run across.
-5. For a process with one main path, set \`align="start"\` and write the main path first.
-6. With \`lanes\` every node lies in a group. Lanes are in the order in which the work first passes them.
-7. A diagram with more than one kind of shape, line or color has a \`legend\` with the symbols of the diagram.
-
-## Accessibility
-
-- 1.1.1 Non-text content: the nodes are text, and each connector is one sentence, such as "Shop to Orders". The label sums the diagram up.
-- 1.3.2 Meaningful sequence: a screen reader reads the content in its order in the page, not by its place in the drawing.
-- 1.4.10 Reflow: a diagram needs two dimensions, so it scrolls sideways in its own area and the page does not.
-- 2.1.1 Keyboard: the area takes the focus when it scrolls, so the arrow keys move it.
-- ARIA pattern: none.
-
-## Related items
-
-- [\`diagram-node\`](?path=/docs/components-diagram-diagram-node--docs), [\`diagram-group\`](?path=/docs/components-diagram-diagram-group--docs), [\`connector\`](?path=/docs/components-diagram-connector--docs): the content of a canvas.
-- [\`legend\`](?path=/docs/components-data-display-legend--docs): explains the shapes, the lines and the colors.
-- [\`drawing-title-block\`](?path=/docs/components-diagram-drawing-title-block--docs): the project, the status and the date of a drawing.`,components:{"cf-diagram-canvas":{attributes:{align:`align`,direction:`direction`,label:`label`,lanes:`lanes`},defaults:{align:`center`,direction:`across`,label:``,lanes:!1}}},events:[]}}},o={name:`A network with sites and links`,args:{align:`center`,direction:`across`,label:`The office reaches the service network over a VPN with two tunnels.`,lanes:!1,innerHTML:`<cf-diagram-group label="Office, Denver" border="dashed">
-  <cf-diagram-node
-    id="net-users"
-    shape="stack"
-    label="Staff"
-    detail="10.10.0.0/16"
-    icon="users"
-  ></cf-diagram-node>
-  <cf-diagram-node
-    id="net-router"
-    label="Core router"
-    detail="2 uplinks"
-    icon="wifi"
-    color="1"
-  ></cf-diagram-node>
-</cf-diagram-group>
-<cf-diagram-group
-  label="Service network"
-  detail="Region us-central"
-  border="dashed"
->
-  <cf-diagram-node
-    id="net-gateway"
-    label="VPN gateway"
-    icon="shield"
-    color="5"
-    status="success"
-    status-text="Healthy"
-  ></cf-diagram-node>
-  <cf-diagram-group label="Project: patient portal" color="7">
-    <cf-diagram-node
-      id="net-app"
-      label="Portal"
-      detail="10.20.16.0/24"
-      icon="server"
-    ></cf-diagram-node>
-    <cf-diagram-node id="net-data" shape="cylinder" label="Records"></cf-diagram-node>
-  </cf-diagram-group>
-</cf-diagram-group>
-<cf-connector from="net-users" to="net-router"></cf-connector>
-<cf-connector
-  from="net-router"
-  to="net-gateway"
-  arrows="both"
-  label="VPN, 3 Gbps"
-></cf-connector>
-<cf-connector from="net-gateway" to="net-app" arrows="both"></cf-connector>
-<cf-connector from="net-app" to="net-data" arrows="both"></cf-connector>`},parameters:{confection:{tag:`cf-diagram-canvas`}}},s={name:`An organization, from the top down`,args:{align:`center`,direction:`down`,label:`The head of support leads three teams. The first has two roles, and one of them is open.`,lanes:!1,innerHTML:`<cf-diagram-node id="org-head" label="Head of support" icon="person" color="1"></cf-diagram-node>
-<cf-diagram-node id="org-first" label="Service desk" detail="8 people"></cf-diagram-node>
-<cf-diagram-node id="org-field" label="Field support" detail="5 people"></cf-diagram-node>
-<cf-diagram-node id="org-tools" label="Tools" detail="3 people"></cf-diagram-node>
-<cf-diagram-node id="org-night" label="Night shift lead"></cf-diagram-node>
-<cf-diagram-node
-  id="org-open"
-  label="Day shift lead"
-  emphasis="quiet"
-  badge="Open"
-></cf-diagram-node>
-<cf-connector from="org-head" to="org-first" arrows="none"></cf-connector>
-<cf-connector from="org-head" to="org-field" arrows="none"></cf-connector>
-<cf-connector from="org-head" to="org-tools" arrows="none"></cf-connector>
-<cf-connector from="org-first" to="org-night" arrows="none"></cf-connector>
-<cf-connector from="org-first" to="org-open" arrows="none"></cf-connector>`},parameters:{confection:{tag:`cf-diagram-canvas`}}},c={name:`A process in lanes, one for each team`,args:{align:`center`,direction:`across`,label:`A customer asks for a refund, support checks it, and finance pays it.`,lanes:!0,innerHTML:`<cf-diagram-group label="Customer">
-  <cf-diagram-node id="lane-ask" shape="pill" label="Ask for a refund"></cf-diagram-node>
-  <cf-diagram-node
-    id="lane-end"
-    shape="pill"
-    emphasis="strong"
-    label="Money arrives"
-  ></cf-diagram-node>
-</cf-diagram-group>
-<cf-diagram-group label="Support">
-  <cf-diagram-node id="lane-read" label="Read the request"></cf-diagram-node>
-  <cf-diagram-node id="lane-check" shape="diamond" label="Within 30 days?"></cf-diagram-node>
-  <cf-diagram-node id="lane-no" label="Explain why not"></cf-diagram-node>
-</cf-diagram-group>
-<cf-diagram-group label="Finance">
-  <cf-diagram-node id="lane-pay" label="Send the money"></cf-diagram-node>
-</cf-diagram-group>
-<cf-connector from="lane-ask" to="lane-read"></cf-connector>
-<cf-connector from="lane-read" to="lane-check"></cf-connector>
-<cf-connector from="lane-check" to="lane-no" label="No"></cf-connector>
-<cf-connector from="lane-check" to="lane-pay" label="Yes"></cf-connector>
-<cf-connector from="lane-pay" to="lane-end"></cf-connector>`},parameters:{confection:{tag:`cf-diagram-canvas`}}},l=[`Sample1`,`Sample2`,`Sample3`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
+import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_Q7BCIS4I as n,showSample as r}from"./library.js";var i=t({Sample1:()=>o,Sample2:()=>s,Sample3:()=>c,__namedExportsOrder:()=>l,default:()=>a}),a,o,s,c,l;function u(){return(u=e((()=>{n(),a={render:r,id:`components-canvases-diagram-canvas`,title:`Components/Canvases/Diagram canvas: cf-diagram-canvas`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},align:{control:`select`,options:[`center`,`start`],name:`align`,description:`Where a node lies that several others follow: in the middle of them, or level with the first of them, which keeps the main path of a process straight.`,table:{category:`Settings`,type:{summary:`'center' | 'start'`},defaultValue:{summary:`"center"`}}},data:{control:`object`,name:`data`,description:"The diagram: its `nodes`, and the `links` between them by the ids of the nodes.",table:{category:`Settings`,type:{summary:`DiagramData`,detail:`export interface DiagramData {
+  nodes: DiagramNode[];
+  links?: DiagramLink[];
+}`},defaultValue:{summary:`{"nodes":[]}`}}},direction:{control:`select`,options:[`across`,`down`],name:`direction`,description:`Which way the diagram runs: across the page, or down it, such as for an organization.`,table:{category:`Settings`,type:{summary:`'across' | 'down'`},defaultValue:{summary:`"across"`}}},label:{control:`text`,name:`label`,description:`What the diagram shows, in one sentence. A screen reader says it before the content.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},lanes:{control:`boolean`,name:`lanes`,description:`Makes each group a lane across the whole diagram, such as for the teams in a process. Every node lies in a group then.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},"cf-diagram-canvas slot <id>":{name:`<id>`,description:`What shows in the place of the node with that id, such as a card or a form.`,control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"A diagram canvas draws a diagram from data: a network, a system, a process, an organization. `data` holds the `nodes` and the `links` between them, in the order in which they are read. A node that holds `nodes` is a group with a frame. The canvas places everything by itself: a node that a link leads to comes after the node that the link comes from. To show something else in the place of a node, such as a card, put it in the canvas with `slot` set to the id of the node. It scrolls sideways where the diagram is wider than the page.\n\n`<cf-diagram-canvas>`"}},confection:{title:`Diagram canvas`,guidance:'## When to use\n\n- Show how things are joined: a network, a system, a process, an organization, a relation between companies.\n- Show who does what in a process, with `lanes`.\n\n## When not to use\n\n- The messages between systems in the order of time: use [`sequence-diagram`](?path=/docs/components-diagram-sequence-diagram--docs).\n- Steps in one row with no choice between them: use [`process-list`](?path=/docs/components-content-process-list--docs) or [`stepper`](?path=/docs/components-navigation-stepper--docs).\n- Amounts that flow from one thing to another: use `sankey-diagram`.\n- A list that opens and closes: use [`tree-view`](?path=/docs/components-data-display-tree-view--docs).\n\n## Content rules\n\n1. Write the nodes in the order in which they are read. The canvas places a node after the one that leads to it.\n2. The label says the main point in one sentence: "The office reaches the service network over a VPN with two tunnels".\n3. Show at most about 20 nodes. Split a larger diagram, or leave out what its label does not need.\n4. An organization runs down. A system and a process run across.\n5. For a process with one main path, set `align="start"` and write the main path first.\n6. With `lanes` every node lies in a group. Lanes are in the order in which the work first passes them.\n7. A diagram with more than one kind of shape, line or color has a `legend` with the symbols of the diagram.\n\n### The data\n\n`data` is one object, which a server can send as JSON. [`sequence-diagram`](?path=/docs/components-diagram-sequence-diagram--docs) takes the same format.\n\n| Field   | What it holds                                                                                                                                                                                                                   |\n| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `nodes` | The things. Each has a `label`, and an `id` when a link leads to it. The other fields are the settings of [`diagram-node`](?path=/docs/components-diagram-diagram-node--docs): `detail`, `shape`, [`icon`](?path=/docs/components-media-icon--docs), `src`, `color`, `emphasis`, [`status`](?path=/docs/components-data-display-status--docs), `statusText`, `badge` and `retired`. |\n| `links` | The lines, each with `from` and `to`, the ids of two nodes. The other fields are the settings of [`connector`](?path=/docs/components-diagram-connector--docs): `label`, `step`, `line`, `arrows`, `state`, `color`, `fromSide` and `toSide`.                                     |\n\n- A node with `nodes` of its own is a group. It takes `label`, `detail`, `border` and `color`, and a link can lead to it.\n- `row` and `column` put a node at a place of your own, counted from 1.\n- An element in the canvas with `slot="orders"` shows in the place of the node with the id `orders`, such as a card with a button.\n- A mistake in the data, such as a link to an id that no node has, is an error in the console that names the node or the link.\n\n## Accessibility\n\n- 1.1.1 Non-text content: the nodes are text, and each link is one sentence, such as "Shop to Orders". The label sums the diagram up.\n- 1.3.2 Meaningful sequence: a screen reader reads the nodes in their order in the data, not by its place in the drawing.\n- 1.4.10 Reflow: a diagram needs two dimensions, so it scrolls sideways in its own area and the page does not.\n- 2.1.1 Keyboard: the area takes the focus when it scrolls, so the arrow keys move it.\n- ARIA pattern: none.\n\n## Related items\n\n- [`diagram-node`](?path=/docs/components-diagram-diagram-node--docs), [`diagram-group`](?path=/docs/components-diagram-diagram-group--docs), [`connector`](?path=/docs/components-diagram-connector--docs): what a canvas draws, with every setting.\n- [`legend`](?path=/docs/components-data-display-legend--docs): explains the shapes, the lines and the colors.\n- [`drawing-title-block`](?path=/docs/components-diagram-drawing-title-block--docs): the project, the status and the date of a drawing.',components:{"cf-diagram-canvas":{attributes:{align:`align`,direction:`direction`,label:`label`,lanes:`lanes`},defaults:{align:`center`,data:{nodes:[]},direction:`across`,label:``,lanes:!1}}},events:[]}}},o={name:`A network with sites and links`,args:{align:`center`,data:{nodes:[{label:`Office, Denver`,border:`dashed`,nodes:[{id:`users`,label:`Staff`,detail:`10.10.0.0/16`,shape:`stack`,icon:`users`},{id:`router`,label:`Core router`,detail:`2 uplinks`,icon:`wifi`,color:1}]},{label:`Service network`,detail:`Region us-central`,border:`dashed`,nodes:[{id:`gateway`,label:`VPN gateway`,icon:`shield`,color:5,status:`success`,statusText:`Healthy`},{label:`Project: patient portal`,color:7,nodes:[{id:`app`,label:`Portal`,detail:`10.20.16.0/24`,icon:`server`},{id:`data`,label:`Records`,shape:`cylinder`}]}]}],links:[{from:`users`,to:`router`},{from:`router`,to:`gateway`,arrows:`both`,label:`VPN, 3 Gbps`},{from:`gateway`,to:`app`,arrows:`both`},{from:`app`,to:`data`,arrows:`both`}]},direction:`across`,label:`The office reaches the service network over a VPN with two tunnels.`,lanes:!1,innerHTML:``},parameters:{confection:{tag:`cf-diagram-canvas`}}},s={name:`An organization, from the top down`,args:{align:`center`,data:{nodes:[{id:`head`,label:`Head of support`,icon:`person`,color:1},{id:`first`,label:`Service desk`,detail:`8 people`},{id:`field`,label:`Field support`,detail:`5 people`},{id:`tools`,label:`Tools`,detail:`3 people`},{id:`night`,label:`Night shift lead`},{id:`open`,label:`Day shift lead`,emphasis:`quiet`,badge:`Open`}],links:[{from:`head`,to:`first`,arrows:`none`},{from:`head`,to:`field`,arrows:`none`},{from:`head`,to:`tools`,arrows:`none`},{from:`first`,to:`night`,arrows:`none`},{from:`first`,to:`open`,arrows:`none`}]},direction:`down`,label:`The head of support leads three teams. The first has two roles, and one of them is open.`,lanes:!1,innerHTML:``},parameters:{confection:{tag:`cf-diagram-canvas`}}},c={name:`A process in lanes, one for each team`,args:{align:`center`,data:{nodes:[{label:`Customer`,nodes:[{id:`ask`,label:`Ask for a refund`,shape:`pill`},{id:`end`,label:`Money arrives`,shape:`pill`,emphasis:`strong`}]},{label:`Support`,nodes:[{id:`read`,label:`Read the request`},{id:`check`,label:`Within 30 days?`,shape:`diamond`},{id:`no`,label:`Explain why not`}]},{label:`Finance`,nodes:[{id:`pay`,label:`Send the money`}]}],links:[{from:`ask`,to:`read`},{from:`read`,to:`check`},{from:`check`,to:`no`,label:`No`},{from:`check`,to:`pay`,label:`Yes`},{from:`pay`,to:`end`}]},direction:`across`,label:`A customer asks for a refund, support checks it, and finance pays it.`,lanes:!0,innerHTML:``},parameters:{confection:{tag:`cf-diagram-canvas`}}},l=[`Sample1`,`Sample2`,`Sample3`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
   "name": "A network with sites and links",
   "args": {
     "align": "center",
+    "data": {
+      "nodes": [
+        {
+          "label": "Office, Denver",
+          "border": "dashed",
+          "nodes": [
+            {
+              "id": "users",
+              "label": "Staff",
+              "detail": "10.10.0.0/16",
+              "shape": "stack",
+              "icon": "users"
+            },
+            {
+              "id": "router",
+              "label": "Core router",
+              "detail": "2 uplinks",
+              "icon": "wifi",
+              "color": 1
+            }
+          ]
+        },
+        {
+          "label": "Service network",
+          "detail": "Region us-central",
+          "border": "dashed",
+          "nodes": [
+            {
+              "id": "gateway",
+              "label": "VPN gateway",
+              "icon": "shield",
+              "color": 5,
+              "status": "success",
+              "statusText": "Healthy"
+            },
+            {
+              "label": "Project: patient portal",
+              "color": 7,
+              "nodes": [
+                {
+                  "id": "app",
+                  "label": "Portal",
+                  "detail": "10.20.16.0/24",
+                  "icon": "server"
+                },
+                {
+                  "id": "data",
+                  "label": "Records",
+                  "shape": "cylinder"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "users",
+          "to": "router"
+        },
+        {
+          "from": "router",
+          "to": "gateway",
+          "arrows": "both",
+          "label": "VPN, 3 Gbps"
+        },
+        {
+          "from": "gateway",
+          "to": "app",
+          "arrows": "both"
+        },
+        {
+          "from": "app",
+          "to": "data",
+          "arrows": "both"
+        }
+      ]
+    },
     "direction": "across",
     "label": "The office reaches the service network over a VPN with two tunnels.",
     "lanes": false,
-    "innerHTML": "<cf-diagram-group label=\\"Office, Denver\\" border=\\"dashed\\">\\n  <cf-diagram-node\\n    id=\\"net-users\\"\\n    shape=\\"stack\\"\\n    label=\\"Staff\\"\\n    detail=\\"10.10.0.0/16\\"\\n    icon=\\"users\\"\\n  ></cf-diagram-node>\\n  <cf-diagram-node\\n    id=\\"net-router\\"\\n    label=\\"Core router\\"\\n    detail=\\"2 uplinks\\"\\n    icon=\\"wifi\\"\\n    color=\\"1\\"\\n  ></cf-diagram-node>\\n</cf-diagram-group>\\n<cf-diagram-group\\n  label=\\"Service network\\"\\n  detail=\\"Region us-central\\"\\n  border=\\"dashed\\"\\n>\\n  <cf-diagram-node\\n    id=\\"net-gateway\\"\\n    label=\\"VPN gateway\\"\\n    icon=\\"shield\\"\\n    color=\\"5\\"\\n    status=\\"success\\"\\n    status-text=\\"Healthy\\"\\n  ></cf-diagram-node>\\n  <cf-diagram-group label=\\"Project: patient portal\\" color=\\"7\\">\\n    <cf-diagram-node\\n      id=\\"net-app\\"\\n      label=\\"Portal\\"\\n      detail=\\"10.20.16.0/24\\"\\n      icon=\\"server\\"\\n    ></cf-diagram-node>\\n    <cf-diagram-node id=\\"net-data\\" shape=\\"cylinder\\" label=\\"Records\\"></cf-diagram-node>\\n  </cf-diagram-group>\\n</cf-diagram-group>\\n<cf-connector from=\\"net-users\\" to=\\"net-router\\"></cf-connector>\\n<cf-connector\\n  from=\\"net-router\\"\\n  to=\\"net-gateway\\"\\n  arrows=\\"both\\"\\n  label=\\"VPN, 3 Gbps\\"\\n></cf-connector>\\n<cf-connector from=\\"net-gateway\\" to=\\"net-app\\" arrows=\\"both\\"></cf-connector>\\n<cf-connector from=\\"net-app\\" to=\\"net-data\\" arrows=\\"both\\"></cf-connector>"
+    "innerHTML": ""
   },
   "parameters": {
     "confection": {
@@ -133,10 +97,72 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   "name": "An organization, from the top down",
   "args": {
     "align": "center",
+    "data": {
+      "nodes": [
+        {
+          "id": "head",
+          "label": "Head of support",
+          "icon": "person",
+          "color": 1
+        },
+        {
+          "id": "first",
+          "label": "Service desk",
+          "detail": "8 people"
+        },
+        {
+          "id": "field",
+          "label": "Field support",
+          "detail": "5 people"
+        },
+        {
+          "id": "tools",
+          "label": "Tools",
+          "detail": "3 people"
+        },
+        {
+          "id": "night",
+          "label": "Night shift lead"
+        },
+        {
+          "id": "open",
+          "label": "Day shift lead",
+          "emphasis": "quiet",
+          "badge": "Open"
+        }
+      ],
+      "links": [
+        {
+          "from": "head",
+          "to": "first",
+          "arrows": "none"
+        },
+        {
+          "from": "head",
+          "to": "field",
+          "arrows": "none"
+        },
+        {
+          "from": "head",
+          "to": "tools",
+          "arrows": "none"
+        },
+        {
+          "from": "first",
+          "to": "night",
+          "arrows": "none"
+        },
+        {
+          "from": "first",
+          "to": "open",
+          "arrows": "none"
+        }
+      ]
+    },
     "direction": "down",
     "label": "The head of support leads three teams. The first has two roles, and one of them is open.",
     "lanes": false,
-    "innerHTML": "<cf-diagram-node id=\\"org-head\\" label=\\"Head of support\\" icon=\\"person\\" color=\\"1\\"></cf-diagram-node>\\n<cf-diagram-node id=\\"org-first\\" label=\\"Service desk\\" detail=\\"8 people\\"></cf-diagram-node>\\n<cf-diagram-node id=\\"org-field\\" label=\\"Field support\\" detail=\\"5 people\\"></cf-diagram-node>\\n<cf-diagram-node id=\\"org-tools\\" label=\\"Tools\\" detail=\\"3 people\\"></cf-diagram-node>\\n<cf-diagram-node id=\\"org-night\\" label=\\"Night shift lead\\"></cf-diagram-node>\\n<cf-diagram-node\\n  id=\\"org-open\\"\\n  label=\\"Day shift lead\\"\\n  emphasis=\\"quiet\\"\\n  badge=\\"Open\\"\\n></cf-diagram-node>\\n<cf-connector from=\\"org-head\\" to=\\"org-first\\" arrows=\\"none\\"></cf-connector>\\n<cf-connector from=\\"org-head\\" to=\\"org-field\\" arrows=\\"none\\"></cf-connector>\\n<cf-connector from=\\"org-head\\" to=\\"org-tools\\" arrows=\\"none\\"></cf-connector>\\n<cf-connector from=\\"org-first\\" to=\\"org-night\\" arrows=\\"none\\"></cf-connector>\\n<cf-connector from=\\"org-first\\" to=\\"org-open\\" arrows=\\"none\\"></cf-connector>"
+    "innerHTML": ""
   },
   "parameters": {
     "confection": {
@@ -147,17 +173,131 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   "name": "A process in lanes, one for each team",
   "args": {
     "align": "center",
+    "data": {
+      "nodes": [
+        {
+          "label": "Customer",
+          "nodes": [
+            {
+              "id": "ask",
+              "label": "Ask for a refund",
+              "shape": "pill"
+            },
+            {
+              "id": "end",
+              "label": "Money arrives",
+              "shape": "pill",
+              "emphasis": "strong"
+            }
+          ]
+        },
+        {
+          "label": "Support",
+          "nodes": [
+            {
+              "id": "read",
+              "label": "Read the request"
+            },
+            {
+              "id": "check",
+              "label": "Within 30 days?",
+              "shape": "diamond"
+            },
+            {
+              "id": "no",
+              "label": "Explain why not"
+            }
+          ]
+        },
+        {
+          "label": "Finance",
+          "nodes": [
+            {
+              "id": "pay",
+              "label": "Send the money"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ask",
+          "to": "read"
+        },
+        {
+          "from": "read",
+          "to": "check"
+        },
+        {
+          "from": "check",
+          "to": "no",
+          "label": "No"
+        },
+        {
+          "from": "check",
+          "to": "pay",
+          "label": "Yes"
+        },
+        {
+          "from": "pay",
+          "to": "end"
+        }
+      ]
+    },
     "direction": "across",
     "label": "A customer asks for a refund, support checks it, and finance pays it.",
     "lanes": true,
-    "innerHTML": "<cf-diagram-group label=\\"Customer\\">\\n  <cf-diagram-node id=\\"lane-ask\\" shape=\\"pill\\" label=\\"Ask for a refund\\"></cf-diagram-node>\\n  <cf-diagram-node\\n    id=\\"lane-end\\"\\n    shape=\\"pill\\"\\n    emphasis=\\"strong\\"\\n    label=\\"Money arrives\\"\\n  ></cf-diagram-node>\\n</cf-diagram-group>\\n<cf-diagram-group label=\\"Support\\">\\n  <cf-diagram-node id=\\"lane-read\\" label=\\"Read the request\\"></cf-diagram-node>\\n  <cf-diagram-node id=\\"lane-check\\" shape=\\"diamond\\" label=\\"Within 30 days?\\"></cf-diagram-node>\\n  <cf-diagram-node id=\\"lane-no\\" label=\\"Explain why not\\"></cf-diagram-node>\\n</cf-diagram-group>\\n<cf-diagram-group label=\\"Finance\\">\\n  <cf-diagram-node id=\\"lane-pay\\" label=\\"Send the money\\"></cf-diagram-node>\\n</cf-diagram-group>\\n<cf-connector from=\\"lane-ask\\" to=\\"lane-read\\"></cf-connector>\\n<cf-connector from=\\"lane-read\\" to=\\"lane-check\\"></cf-connector>\\n<cf-connector from=\\"lane-check\\" to=\\"lane-no\\" label=\\"No\\"></cf-connector>\\n<cf-connector from=\\"lane-check\\" to=\\"lane-pay\\" label=\\"Yes\\"></cf-connector>\\n<cf-connector from=\\"lane-pay\\" to=\\"lane-end\\"></cf-connector>"
+    "innerHTML": ""
   },
   "parameters": {
     "confection": {
       "tag": "cf-diagram-canvas"
     }
   }
-}`,...c.parameters?.docs?.source}}}})))()}var d=t({Sample1:()=>p,Sample2:()=>m,Sample3:()=>h,__namedExportsOrder:()=>g,default:()=>f}),f,p,m,h,g;function _(){return(_=e((()=>{n(),f={render:r,id:`components-canvases-document-canvas`,title:`Components/Canvases/Document canvas: cf-document-canvas`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},cover:{control:`boolean`,name:`cover`,description:`Leaves out the header and the footer of the first sheet, for a cover. It still counts as page 1.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},footerStart:{control:`text`,name:`footerStart`,description:`The text at the start of every footer, such as the classification.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},headerEnd:{control:`text`,name:`headerEnd`,description:`The text at the end of every header, such as the name of the section.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},headerStart:{control:`text`,name:`headerStart`,description:`The text at the start of every header, such as the title of the document.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},hidePageNumbers:{control:`boolean`,name:`hidePageNumbers`,description:`Leaves out the page number at the end of every footer.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},margins:{control:`select`,options:[`normal`,`narrow`],name:`margins`,description:`The empty edge of a sheet: normal, 1 inch, or narrow, half an inch.`,table:{category:`Settings`,type:{summary:`PaperMargins`,detail:`export type PaperMargins = 'normal' | 'narrow';`},defaultValue:{summary:`"normal"`}}},orientation:{control:`select`,options:[`portrait`,`landscape`],name:`orientation`,description:`How the paper is turned: portrait or landscape.`,table:{category:`Settings`,type:{summary:`PaperOrientation`,detail:`export type PaperOrientation = 'portrait' | 'landscape';`},defaultValue:{summary:`"portrait"`}}},size:{control:`select`,options:[`letter`,`legal`,`tabloid`,`a4`,`a3`],name:`size`,description:`The size of the paper: letter, legal, tabloid, a4 or a3.`,table:{category:`Settings`,type:{summary:`PaperSize`,detail:`export type PaperSize = 'letter' | 'legal' | 'tabloid' | 'a4' | 'a3';`},defaultValue:{summary:`"letter"`}}},"cf-document-canvas slot ":{name:`default`,description:`The blocks of the document, one after another: headings, paragraphs, figures and tables.`,control:!1,table:{category:`Slots`}},"cf-document-canvas event cf-change":{name:`cf-change`,description:`The document has another number of pages. detail: { pages }.`,control:!1,table:{category:`Events`,type:{summary:`{ pages: number; }`}}}},parameters:{docs:{description:{component:"A document canvas shows the content between its tags as a document on paper. It splits the content into sheets by itself, repeats the running header and footer on each, and counts the pages. When the content changes, it splits it again. Printed, each sheet is one page. A block, which is one element between the tags, stands whole on one sheet. A table ([`cf-table`](?path=/docs/components-data-display-table--docs)) or a list that is longer than a sheet goes on on the next one, between two rows or items, and a table shows its header row again there. A heading stays with the block after it. The CSS properties `break-before: page` and `break-after: page` on a block start a sheet, and [`page-break-rule`](?path=/docs/components-document-page-break-rule--docs) has classes for them.\n\n`<cf-document-canvas>`"}},confection:{title:`Document canvas`,guidance:"## When to use\n\n- Show a report, a letter or a contract in an application as it will look on paper, before it is printed or saved as a PDF.\n- Print content of any length with a header, a footer and page numbers on every sheet, without a decision about where each page ends.\n\n## When not to use\n\n- Text to read on a screen: use [`section`](?path=/docs/components-content-section--docs) and [`paragraph`](?path=/docs/components-content-paragraph--docs), which fit the width of any screen. A sheet on a phone is small.\n- One sheet whose content you place yourself, such as a form: use [`document-page`](?path=/docs/components-document-document-page--docs).\n- Slides: use [`slide-frame`](?path=/docs/components-slides-slide-frame--docs).\n\n## Content rules\n\n1. Put headings, paragraphs, figures and tables between the tags one after another, without a wrapper around them. Each that fits on a sheet stays whole, and the canvas sets the space between them.\n2. Write a long table as one `table` and a long list as one list. One that is longer than a sheet goes on on the next, between two rows or items, and the table shows its header row there again. A picture, or any other block that is taller than a sheet, makes its sheet longer.\n3. Start a chapter on a new sheet with the class `cf-page-break-rule--start-new-page` on its heading.\n4. `header-start` holds the title of the document and `footer-start` its classification. Keep each to a few words: a header is one line.\n5. Choose `letter` for readers in North America and `a4` for the rest of the world.\n\n## Accessibility\n\n- 1.3.2 Meaningful sequence: the blocks keep their order, on the sheets and for a screen reader. A table or a list on several sheets is still one, and the repeated header rows are hidden from a screen reader.\n- 1.4.10 Reflow: a sheet keeps the layout of paper, so it gets smaller on a narrow screen and does not reflow. Offer the same text as a page too.\n- 2.4.6 Headings and labels: each sheet is a region named \"Page 2 of 6\".\n- ARIA pattern: none. Each sheet is a [`section`](?path=/docs/components-content-section--docs) with its name.\n\n## Events\n\nListen on the `<cf-document-canvas>` itself:\n\n```js\ndocument.querySelector('cf-document-canvas').addEventListener('cf-change', (event) => console.log(event.detail));\n```\n\nA listener on it also hears the events of the components that you put inside it. `event.target` is the one that sent the event.\n\nThe table of settings above lists every event it sends. The page [Events](?path=/story/events--events) says what each event carries and where it goes.\n\n## Related items\n\n- [`document-page`](?path=/docs/components-document-document-page--docs): one sheet, with its content placed by hand.\n- [`page-break-rule`](?path=/docs/components-document-page-break-rule--docs): the classes that start a sheet or keep blocks together.\n- [`table-of-contents`](?path=/docs/components-content-table-of-contents--docs), [`signature-block`](?path=/docs/components-document-signature-block--docs): parts of a document.\n- [`button`](?path=/docs/components-actions-button--docs): with the icon `printer` and `window.print()`, the button that prints. The example Print control shows it.",components:{"cf-document-canvas":{attributes:{cover:`cover`,footerStart:`footer-start`,headerEnd:`header-end`,headerStart:`header-start`,hidePageNumbers:`hide-page-numbers`,margins:`margins`,orientation:`orientation`,size:`size`},defaults:{cover:!1,footerStart:``,headerEnd:``,headerStart:``,hidePageNumbers:!1,margins:`normal`,orientation:`portrait`,size:`letter`}}},events:[`cf-change`]}}},p={name:`A report that splits itself into sheets`,args:{cover:!1,footerStart:`Internal`,headerEnd:`Yearly report`,headerStart:`The office network`,hidePageNumbers:!1,margins:`normal`,orientation:`portrait`,size:`letter`,innerHTML:`<h1 class="cf-heading cf-heading--headline-md">The office network</h1>
+}`,...c.parameters?.docs?.source}}}})))()}var d=t({Sample1:()=>p,Sample2:()=>m,Sample3:()=>h,__namedExportsOrder:()=>g,default:()=>f}),f,p,m,h,g;function _(){return(_=e((()=>{n(),f={render:r,id:`components-canvases-document-canvas`,title:`Components/Canvases/Document canvas: cf-document-canvas`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},cover:{control:`boolean`,name:`cover`,description:`Leaves out the header and the footer of the first sheet, for a cover. It still counts as page 1.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},footerStart:{control:`text`,name:`footerStart`,description:`The text at the start of every footer, such as the classification.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},headerEnd:{control:`text`,name:`headerEnd`,description:`The text at the end of every header, such as the name of the section.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},headerStart:{control:`text`,name:`headerStart`,description:`The text at the start of every header, such as the title of the document.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},hidePageNumbers:{control:`boolean`,name:`hidePageNumbers`,description:`Leaves out the page number at the end of every footer.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},margins:{control:`select`,options:[`normal`,`narrow`],name:`margins`,description:`The empty edge of a sheet: normal, 1 inch, or narrow, half an inch.`,table:{category:`Settings`,type:{summary:`PaperMargins`,detail:`export type PaperMargins = 'normal' | 'narrow';`},defaultValue:{summary:`"normal"`}}},orientation:{control:`select`,options:[`portrait`,`landscape`],name:`orientation`,description:`How the paper is turned: portrait or landscape.`,table:{category:`Settings`,type:{summary:`PaperOrientation`,detail:`export type PaperOrientation = 'portrait' | 'landscape';`},defaultValue:{summary:`"portrait"`}}},size:{control:`select`,options:[`letter`,`legal`,`tabloid`,`a4`,`a3`],name:`size`,description:`The size of the paper: letter, legal, tabloid, a4 or a3.`,table:{category:`Settings`,type:{summary:`PaperSize`,detail:`export type PaperSize = 'letter' | 'legal' | 'tabloid' | 'a4' | 'a3';`},defaultValue:{summary:`"letter"`}}},"cf-document-canvas slot ":{name:`default`,description:`The blocks of the document, one after another: headings, paragraphs, figures and tables.`,control:!1,table:{category:`Slots`}},"cf-document-canvas event cf-change":{name:`cf-change`,description:`The document has another number of pages. detail: { pages }.`,control:!1,table:{category:`Events`,type:{summary:`{ pages: number; }`}}}},parameters:{docs:{description:{component:"A document canvas shows the content between its tags as a document on paper. It splits the content into sheets by itself, repeats the running header and footer on each, and counts the pages. When the content changes, it splits it again. Printed, each sheet is one page. A block, which is one element between the tags, stands whole on one sheet. A table ([`cf-table`](?path=/docs/components-data-display-table--docs)) or a list that is longer than a sheet goes on on the next one, between two rows or items, and a table shows its header row again there. A heading stays with the block after it. The CSS properties `break-before: page` and `break-after: page` on a block start a sheet, and [`page-break-rule`](?path=/docs/components-document-page-break-rule--docs) has classes for them.\n\n`<cf-document-canvas>`"}},confection:{title:`Document canvas`,guidance:`## When to use
+
+- Show a report, a letter or a contract in an application as it will look on paper, before it is printed or saved as a PDF.
+- Print content of any length with a header, a footer and page numbers on every sheet, without a decision about where each page ends.
+
+## When not to use
+
+- Text to read on a screen: use [\`section\`](?path=/docs/components-content-section--docs) and [\`paragraph\`](?path=/docs/components-content-paragraph--docs), which fit the width of any screen. A sheet on a phone is small.
+- One sheet whose content you place yourself, such as a form: use [\`document-page\`](?path=/docs/components-document-document-page--docs).
+- Slides: use the examples of slides.
+
+## Content rules
+
+1. Put headings, paragraphs, figures and tables between the tags one after another, without a wrapper around them. Each that fits on a sheet stays whole, and the canvas sets the space between them.
+2. Write a long table as one \`table\` and a long list as one list. One that is longer than a sheet goes on on the next, between two rows or items, and the table shows its header row there again. A picture, or any other block that is taller than a sheet, makes its sheet longer.
+3. Start a chapter on a new sheet with the class \`cf-page-break-rule--start-new-page\` on its heading.
+4. \`header-start\` holds the title of the document and \`footer-start\` its classification. Keep each to a few words: a header is one line.
+5. Choose \`letter\` for readers in North America and \`a4\` for the rest of the world.
+
+## Accessibility
+
+- 1.3.2 Meaningful sequence: the blocks keep their order, on the sheets and for a screen reader. A table or a list on several sheets is still one, and the repeated header rows are hidden from a screen reader.
+- 1.4.10 Reflow: a sheet keeps the layout of paper, so it gets smaller on a narrow screen and does not reflow. Offer the same text as a page too.
+- 2.4.6 Headings and labels: each sheet is a region named "Page 2 of 6".
+- ARIA pattern: none. Each sheet is a [\`section\`](?path=/docs/components-content-section--docs) with its name.
+
+## Events
+
+Listen on the \`<cf-document-canvas>\` itself:
+
+\`\`\`js
+document.querySelector('cf-document-canvas').addEventListener('cf-change', (event) => console.log(event.detail));
+\`\`\`
+
+A listener on it also hears the events of the components that you put inside it. \`event.target\` is the one that sent the event.
+
+The table of settings above lists every event it sends. The page [Events](?path=/story/events--events) says what each event carries and where it goes.
+
+## Related items
+
+- [\`document-page\`](?path=/docs/components-document-document-page--docs): one sheet, with its content placed by hand.
+- [\`page-break-rule\`](?path=/docs/components-document-page-break-rule--docs): the classes that start a sheet or keep blocks together.
+- [\`table-of-contents\`](?path=/docs/components-content-table-of-contents--docs), [\`signature-block\`](?path=/docs/components-document-signature-block--docs): parts of a document.
+- [\`button\`](?path=/docs/components-actions-button--docs): with the icon \`printer\` and \`window.print()\`, the button that prints. The example Print control shows it.`,components:{"cf-document-canvas":{attributes:{cover:`cover`,footerStart:`footer-start`,headerEnd:`header-end`,headerStart:`header-start`,hidePageNumbers:`hide-page-numbers`,margins:`margins`,orientation:`orientation`,size:`size`},defaults:{cover:!1,footerStart:``,headerEnd:``,headerStart:``,hidePageNumbers:!1,margins:`normal`,orientation:`portrait`,size:`letter`}}},events:[`cf-change`]}}},p={name:`A report that splits itself into sheets`,args:{cover:!1,footerStart:`Internal`,headerEnd:`Yearly report`,headerStart:`The office network`,hidePageNumbers:!1,margins:`normal`,orientation:`portrait`,size:`letter`,innerHTML:`<h1 class="cf-heading cf-heading--headline-md">The office network</h1>
 <h2 class="cf-heading cf-heading--headline-sm">Lines</h2>
 <p class="cf-paragraph">
   The network joins the offices in four cities. Each office has two lines, and
