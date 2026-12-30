@@ -91,6 +91,18 @@ describe.each(ENGINE_NAMES)('a popup inside a modal dialog in %s', (engine) => {
     await page.close();
   });
 
+  it('shows the whole context menu, over the edge of the dialog', async () => {
+    const tag = `${prefix}-context-menu`;
+    const page = await openLibraryPage(browser, bodyOf(tag, '<p id="row">A row</p>'));
+    await page.setViewportSize({ width: 1280, height: 1100 });
+    await registerLibrary(page, [DIALOG, tag]);
+    await page.evaluate((items) => Object.assign(document.querySelector('#field') ?? {}, { items }), ITEMS);
+    await page.locator('#row').click({ button: 'right' });
+    await expect.poll(async () => (await seen(page, 'menu')).height).toBeGreaterThan(150);
+    await expect.poll(() => seen(page, 'menu'), { timeout: 4000 }).toMatchObject({ inWindow: true, hitAtTheEnd: 'field' });
+    await page.close();
+  });
+
   // In a dialog the navigation is a list, and its panel is a part of the list. In a wide row the panel floats, and a bar that clips must not cut it off.
   it('shows the whole panel of a navigation in a bar that clips, and puts it back in the list when the bar gets narrow', async () => {
     const tag = `${prefix}-primary-navigation`;

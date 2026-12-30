@@ -70,7 +70,7 @@ describe('how a person opens a context menu', () => {
     const opening = heard(host, 'cf-context-open');
     const event = await rightClick(host, row);
     expect([event.defaultPrevented, host.open, opening, focused()]).toEqual([true, true, [{ context: 'file-1' }], 'Open']);
-    expect([list.style.getPropertyValue('--_x'), list.style.getPropertyValue('--_y')]).toEqual(['40px', '60px']);
+    expect(list.style).toMatchObject({ left: '40px', top: '60px' });
   });
 
   it('moves left and up when it would run past the edge of the window', async () => {
@@ -79,7 +79,7 @@ describe('how a person opens a context menu', () => {
       const { host, row, list } = await rows();
       Object.defineProperty(list, 'offsetWidth', { value: 200 });
       await rightClick(host, row, { clientX: 1200, clientY: 700 });
-      expect([list.style.getPropertyValue('--_x'), list.style.getPropertyValue('--_y')]).toEqual(['984px', '400px']);
+      expect(list.style).toMatchObject({ left: '1000px', top: '400px' });
     } finally {
       restore();
     }

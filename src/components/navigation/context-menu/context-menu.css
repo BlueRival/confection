@@ -6,13 +6,9 @@
     display: block;
   }
 
-  /* The point comes from the pointer or the focused item, set by the element as custom properties. */
+  /* The element puts the menu at the pointer or at the focused item. A menu that the page opened stands this far inside the element. */
   .cf-context-menu__menu {
-    z-index: var(--cf-z-dropdown);
-    inset-block-start: var(--_y, var(--cf-space-800));
-    inset-inline-start: var(--_x, var(--cf-space-800));
-    inset-inline-end: auto;
-    inset-block-end: auto;
+    --_gap: var(--cf-space-800);
     min-inline-size: 24ch;
   }
 }
