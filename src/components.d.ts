@@ -33,7 +33,6 @@ import { DropdownMenuItem, MenuChoice } from "./shared/dropdown-menu/dropdown-me
 import { BarLineSeries } from "./shared/combo-chart/combo-chart.types";
 import { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
 import { PaletteCommand } from "./components/navigation/command-palette/command-palette.types";
-import { ConfirmationLink } from "./components/page/confirmation-page/confirmation-page.types";
 import { NamedSide } from "./components/diagram/connector/connector.helpers";
 import { DataColumn, DataRow, RowFilter, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
 import { DateRangePreset } from "./components/inputs/date-range-picker/date-range-picker.presets";
@@ -86,7 +85,6 @@ import { SignInHelpLink } from "./components/page/sign-in-page/sign-in-page.type
 import { SparkValue } from "./components/data-visualization/sparkline/sparkline.types";
 import { StepperStep } from "./components/navigation/stepper/stepper.types";
 import { TableCell, TableColumn } from "./components/data-display/table/table.types";
-import { TaskSection } from "./components/data-display/task-list/task-list.types";
 import { TimelineEvent, TimelineStatus } from "./components/data-display/timeline/timeline.types";
 import { TransferItem } from "./components/inputs/transfer-list/transfer-list.types";
 import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
@@ -118,7 +116,6 @@ export { DropdownMenuItem, MenuChoice } from "./shared/dropdown-menu/dropdown-me
 export { BarLineSeries } from "./shared/combo-chart/combo-chart.types";
 export { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
 export { PaletteCommand } from "./components/navigation/command-palette/command-palette.types";
-export { ConfirmationLink } from "./components/page/confirmation-page/confirmation-page.types";
 export { NamedSide } from "./components/diagram/connector/connector.helpers";
 export { DataColumn, DataRow, RowFilter, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
 export { DateRangePreset } from "./components/inputs/date-range-picker/date-range-picker.presets";
@@ -171,7 +168,6 @@ export { SignInHelpLink } from "./components/page/sign-in-page/sign-in-page.type
 export { SparkValue } from "./components/data-visualization/sparkline/sparkline.types";
 export { StepperStep } from "./components/navigation/stepper/stepper.types";
 export { TableCell, TableColumn } from "./components/data-display/table/table.types";
-export { TaskSection } from "./components/data-display/task-list/task-list.types";
 export { TimelineEvent, TimelineStatus } from "./components/data-display/timeline/timeline.types";
 export { TransferItem } from "./components/inputs/transfer-list/transfer-list.types";
 export { TreeNode } from "./components/data-display/tree-view/tree-view.types";
@@ -1680,138 +1676,6 @@ export namespace Components {
         "time": string;
     }
     /**
-     * Check your answers shows every answer the reader gave, grouped in sections, with a way to change each one before the
-     * reader submits. The sections are `cf-check-your-answers-section` tags between the tags, and each section holds
-     * `cf-check-your-answers-row` tags. The tag draws the heading, the Back button, the declaration with its error, and the
-     * Submit button. It owns the declaration: Submit without the box selected shows the error and fires nothing, and
-     * `cf-submit` fires only when the reader may submit.
-     * @fires cf-back - The reader chose Back.
-     * @fires cf-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
-     * @fires cf-submit - The reader chose Submit with the declaration selected, and the tag is not `busy`.
-     */
-    interface CfCheckYourAnswers {
-        /**
-          * The text of the link that goes back.
-          * @default ''
-         */
-        "backLabel": string;
-        /**
-          * Shows that an action is running and blocks a second one.
-          * @default false
-         */
-        "busy": boolean;
-        /**
-          * The error shown when the request is submitted without the declaration. Without it, the text `confirmRequestError` of the language of the page: "Select the box to confirm your request" in English.
-         */
-        "declarationError"?: string;
-        /**
-          * The label of the declaration checkbox. Without it no declaration is shown.
-          * @default ''
-         */
-        "declarationLabel": string;
-        /**
-          * Whether the declaration is checked.
-          * @default false
-         */
-        "declared": boolean;
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * Moves focus to the heading, for a page that shows this one after another page.
-         */
-        "focusHeading": () => Promise<void>;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * How much of the request is complete, as a percent from 0 to 100. A progress bar shows when it is above 0.
-          * @default 0
-         */
-        "progress": number;
-        /**
-          * The accessible name of the progress indicator. Without it, the text `progress` of the language of the page: "Progress" in English.
-         */
-        "progressLabel"?: string;
-        /**
-          * Shows the error of the declaration.
-          * @default false
-         */
-        "showError": boolean;
-        /**
-          * The text of the button that submits the request. Without it, the text `submitRequest` of the language of the page: "Submit request" in English.
-         */
-        "submitLabel"?: string;
-    }
-    /**
-     * One question and its answer in a `cf-check-your-answers-section`. It draws nothing itself: the section draws it. The
-     * `label` is the question in 1 to 4 words, the `value` is the answer in the words the reader chose, and the `name` names
-     * the field that holds the answer, so the page can open it. An empty `value` shows "Not provided" and an Add link.
-     */
-    interface CfCheckYourAnswersRow {
-        /**
-          * The text of the link shown when the answer is empty.
-          * @default ''
-         */
-        "addLabel": string;
-        /**
-          * The address the link of the row opens.
-          * @default ''
-         */
-        "changeHref": string;
-        /**
-          * The text of the link that changes the answer.
-          * @default ''
-         */
-        "changeLabel": string;
-        /**
-          * The text shown when there is nothing to show.
-          * @default ''
-         */
-        "emptyText": string;
-        /**
-          * The question, in 1 to 4 words.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The name of the field that holds the answer.
-          * @default ''
-         */
-        "name": string;
-        /**
-          * The answer, in the reader's words. An empty answer shows "Not provided".
-          * @default ''
-         */
-        "value": string;
-    }
-    /**
-     * One group of answers in `cf-check-your-answers`, such as the answers of one step. It holds a heading and the
-     * `cf-check-your-answers-row` tags between the tags, and draws them as a list of terms and answers.
-     * @fires cf-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
-     */
-    interface CfCheckYourAnswersSection {
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel": number;
-    }
-    /**
      * One option that is turned on or off, with its label to the right and an optional hint under the label. It submits
      * its value when it is checked.
      * @fires input - Native input event, when the checked state changes.
@@ -2541,49 +2405,6 @@ export namespace Components {
           * @default 'default'
          */
         "variant": ConfirmationVariant;
-    }
-    /**
-     * A confirmation page tells the user that a task is done, gives the reference number, and says what happens next. The
-     * title, the reference, and the email address are attributes. The steps that follow are the content between the tags,
-     * normally a `cf-ordered-list`. The links onward are the `links` property: [{ label, href }]. The title is the `h1` of
-     * the page unless `heading-level` says otherwise. The page is a whole page: it draws its own `main` landmark and a skip
-     * link, and the frame is the content of the `banner`, `header`, and `footer` slots. A region with no content is not
-     * drawn.
-     */
-    interface CfConfirmationPage {
-        /**
-          * The address the confirmation was sent to. Without it the line is left out.
-          * @default ''
-         */
-        "email": string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel": number;
-        /**
-          * The links onward: [{ label, href }].
-          * @default []
-         */
-        "links": ConfirmationLink[];
-        /**
-          * The heading above the next steps. Without it, the text `whatHappensNext` of the language of the page: "What happens next" in English.
-         */
-        "nextHeading"?: string;
-        /**
-          * A reference the reader can quote, such as a request number.
-          * @default ''
-         */
-        "reference": string;
-        /**
-          * The word before the reference number. Without it, the text `request` of the language of the page: "Request" in English.
-         */
-        "referenceLabel"?: string;
     }
     /**
      * A connector joins two elements of a drawing by their ids: `from` and `to`. An end can be any element, such as a node, a card or a group. The connector finds its
@@ -4037,41 +3858,6 @@ export namespace Components {
           * @default ''
          */
         "iconName": string;
-    }
-    /**
-     * Asks "Was this page helpful?" with Yes and No buttons, then collects an optional comment. It fires `cf-feedback` and
-     * shows a thank-you message. It does not send anything itself.
-     * @fires cf-feedback - When the user sends feedback. `detail` is `{ helpful: boolean, comment: string }`.
-     */
-    interface CfFeedbackWidget {
-        /**
-          * The answer that was chosen: yes or no.
-          * @default ''
-         */
-        "answer": '' | 'yes' | 'no';
-        /**
-          * Which answers lead to a comment field: no, both, or none.
-          * @default 'no'
-         */
-        "commentOn": 'no' | 'both' | 'none';
-        /**
-          * The most characters the comment accepts.
-          * @default 500
-         */
-        "maxlength": number;
-        /**
-          * The question the widget asks. Without it, the text `pageHelpful` of the language of the page: "Was this page helpful?" in English.
-         */
-        "question"?: string;
-        /**
-          * Returns the widget to its first state, for a new page.
-         */
-        "reset": () => Promise<void>;
-        /**
-          * The step of the widget: initial, comment, or sent.
-          * @default 'initial'
-         */
-        "state": 'initial' | 'comment' | 'sent';
     }
     /**
      * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
@@ -6326,8 +6112,9 @@ export namespace Components {
      * shows the current step with its Back button, the step indicator, the progress bar, and the Continue button, and it
      * moves between the steps, the review page, and the saved page. The page keeps the answers and checks them: it listens
      * for `cf-continue`, shows errors with the `errors` property, and cancels the event to stay on the step. The review page
-     * is a `cf-check-your-answers` in the `review` slot. The `view` says which page shows: `step`, `review`, `saved`, or
-     * `done`.
+     * is the content of the `review` slot: the answers with a link to change each, and the button that submits. To open the
+     * step of an answer from there, the page sets `step`, `returning` and `view`. The `view` says which page shows: `step`,
+     * `review`, `saved`, or `done`.
      * @fires cf-continue - The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.
      * @fires cf-save - The reader chose the save button. Cancelable. The detail holds `step`.
      * @fires cf-step-change - The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
@@ -9598,42 +9385,6 @@ export namespace Components {
         "variant": 'neutral' | 'brand';
     }
     /**
-     * A task list shows the tasks of one piece of work in numbered sections, with a status for each task, a count of the
-     * completed tasks, and a submit section that opens when every task is complete. A task that waits on other tasks is
-     * shown as Cannot start yet, with no link, until those tasks are completed.
-     * `sections` is [{ heading, tasks: [{ id, name, hint, status, needs, needsText }] }]. `status` is `Not started`,
-     * `In progress`, or `Completed`. `needs` lists the ids of the tasks that must be completed first, and `needsText` is the
-     * hint to show while they are not. The section headings and the submit heading are headings at `heading-level`.
-     * @fires cf-task-open - The user selected a task link. detail: { id }. The page shows the task.
-     * @fires cf-task-submit - The user selected the submit button, which is enabled when every task is complete.
-     */
-    interface CfTaskList {
-        /**
-          * Moves focus to the link of a task, for a page that returns to the list from the task.
-         */
-        "focusTask": (id: string) => Promise<void>;
-        /**
-          * The level of the headings, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel": number;
-        /**
-          * The numbered sections, each with a heading and its tasks.
-          * @default []
-         */
-        "sections": TaskSection[];
-        /**
-          * The heading of the submit section.
-          * @default ''
-         */
-        "submitHeading": string;
-        /**
-          * The text of the submit button. The submit section is drawn only when this is set.
-          * @default ''
-         */
-        "submitLabel": string;
-    }
-    /**
      * A single-line field for typed text, with its label, hint, and error message.
      */
     interface CfTextInput {
@@ -10557,14 +10308,6 @@ export interface CfChatMessageCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfChatMessageElement;
 }
-export interface CfCheckYourAnswersCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfCheckYourAnswersElement;
-}
-export interface CfCheckYourAnswersSectionCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfCheckYourAnswersSectionElement;
-}
 export interface CfClockFaceCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfClockFaceElement;
@@ -10628,10 +10371,6 @@ export interface CfDropdownMenuCustomEvent<T> extends CustomEvent<T> {
 export interface CfEmptyStateCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfEmptyStateElement;
-}
-export interface CfFeedbackWidgetCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfFeedbackWidgetElement;
 }
 export interface CfFilterBarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -10816,10 +10555,6 @@ export interface CfTabsCustomEvent<T> extends CustomEvent<T> {
 export interface CfTagCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfTagElement;
-}
-export interface CfTaskListCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfTaskListElement;
 }
 export interface CfTimePickerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -11396,67 +11131,6 @@ declare global {
         prototype: HTMLCfChatMessageElement;
         new (): HTMLCfChatMessageElement;
     };
-    interface HTMLCfCheckYourAnswersElementEventMap {
-        "cf-back": void;
-        "cf-submit": void;
-    }
-    /**
-     * Check your answers shows every answer the reader gave, grouped in sections, with a way to change each one before the
-     * reader submits. The sections are `cf-check-your-answers-section` tags between the tags, and each section holds
-     * `cf-check-your-answers-row` tags. The tag draws the heading, the Back button, the declaration with its error, and the
-     * Submit button. It owns the declaration: Submit without the box selected shows the error and fires nothing, and
-     * `cf-submit` fires only when the reader may submit.
-     * @fires cf-back - The reader chose Back.
-     * @fires cf-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
-     * @fires cf-submit - The reader chose Submit with the declaration selected, and the tag is not `busy`.
-     */
-    interface HTMLCfCheckYourAnswersElement extends Components.CfCheckYourAnswers, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfCheckYourAnswersElementEventMap>(type: K, listener: (this: HTMLCfCheckYourAnswersElement, ev: CfCheckYourAnswersCustomEvent<HTMLCfCheckYourAnswersElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfCheckYourAnswersElementEventMap>(type: K, listener: (this: HTMLCfCheckYourAnswersElement, ev: CfCheckYourAnswersCustomEvent<HTMLCfCheckYourAnswersElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfCheckYourAnswersElement: {
-        prototype: HTMLCfCheckYourAnswersElement;
-        new (): HTMLCfCheckYourAnswersElement;
-    };
-    /**
-     * One question and its answer in a `cf-check-your-answers-section`. It draws nothing itself: the section draws it. The
-     * `label` is the question in 1 to 4 words, the `value` is the answer in the words the reader chose, and the `name` names
-     * the field that holds the answer, so the page can open it. An empty `value` shows "Not provided" and an Add link.
-     */
-    interface HTMLCfCheckYourAnswersRowElement extends Components.CfCheckYourAnswersRow, HTMLStencilElement {
-    }
-    var HTMLCfCheckYourAnswersRowElement: {
-        prototype: HTMLCfCheckYourAnswersRowElement;
-        new (): HTMLCfCheckYourAnswersRowElement;
-    };
-    interface HTMLCfCheckYourAnswersSectionElementEventMap {
-        "cf-change": { name: string; href: string };
-    }
-    /**
-     * One group of answers in `cf-check-your-answers`, such as the answers of one step. It holds a heading and the
-     * `cf-check-your-answers-row` tags between the tags, and draws them as a list of terms and answers.
-     * @fires cf-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
-     */
-    interface HTMLCfCheckYourAnswersSectionElement extends Components.CfCheckYourAnswersSection, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfCheckYourAnswersSectionElementEventMap>(type: K, listener: (this: HTMLCfCheckYourAnswersSectionElement, ev: CfCheckYourAnswersSectionCustomEvent<HTMLCfCheckYourAnswersSectionElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfCheckYourAnswersSectionElementEventMap>(type: K, listener: (this: HTMLCfCheckYourAnswersSectionElement, ev: CfCheckYourAnswersSectionCustomEvent<HTMLCfCheckYourAnswersSectionElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfCheckYourAnswersSectionElement: {
-        prototype: HTMLCfCheckYourAnswersSectionElement;
-        new (): HTMLCfCheckYourAnswersSectionElement;
-    };
     /**
      * One option that is turned on or off, with its label to the right and an optional hint under the label. It submits
      * its value when it is checked.
@@ -11702,20 +11376,6 @@ declare global {
     var HTMLCfConfirmationDialogElement: {
         prototype: HTMLCfConfirmationDialogElement;
         new (): HTMLCfConfirmationDialogElement;
-    };
-    /**
-     * A confirmation page tells the user that a task is done, gives the reference number, and says what happens next. The
-     * title, the reference, and the email address are attributes. The steps that follow are the content between the tags,
-     * normally a `cf-ordered-list`. The links onward are the `links` property: [{ label, href }]. The title is the `h1` of
-     * the page unless `heading-level` says otherwise. The page is a whole page: it draws its own `main` landmark and a skip
-     * link, and the frame is the content of the `banner`, `header`, and `footer` slots. A region with no content is not
-     * drawn.
-     */
-    interface HTMLCfConfirmationPageElement extends Components.CfConfirmationPage, HTMLStencilElement {
-    }
-    var HTMLCfConfirmationPageElement: {
-        prototype: HTMLCfConfirmationPageElement;
-        new (): HTMLCfConfirmationPageElement;
     };
     /**
      * A connector joins two elements of a drawing by their ids: `from` and `to`. An end can be any element, such as a node, a card or a group. The connector finds its
@@ -12173,31 +11833,6 @@ declare global {
     var HTMLCfErrorPageHelpItemElement: {
         prototype: HTMLCfErrorPageHelpItemElement;
         new (): HTMLCfErrorPageHelpItemElement;
-    };
-    interface HTMLCfFeedbackWidgetElementEventMap {
-        "cf-feedback": {
-    helpful: boolean;
-    comment: string;
-  };
-    }
-    /**
-     * Asks "Was this page helpful?" with Yes and No buttons, then collects an optional comment. It fires `cf-feedback` and
-     * shows a thank-you message. It does not send anything itself.
-     * @fires cf-feedback - When the user sends feedback. `detail` is `{ helpful: boolean, comment: string }`.
-     */
-    interface HTMLCfFeedbackWidgetElement extends Components.CfFeedbackWidget, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfFeedbackWidgetElementEventMap>(type: K, listener: (this: HTMLCfFeedbackWidgetElement, ev: CfFeedbackWidgetCustomEvent<HTMLCfFeedbackWidgetElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfFeedbackWidgetElementEventMap>(type: K, listener: (this: HTMLCfFeedbackWidgetElement, ev: CfFeedbackWidgetCustomEvent<HTMLCfFeedbackWidgetElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfFeedbackWidgetElement: {
-        prototype: HTMLCfFeedbackWidgetElement;
-        new (): HTMLCfFeedbackWidgetElement;
     };
     /**
      * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
@@ -13133,8 +12768,9 @@ declare global {
      * shows the current step with its Back button, the step indicator, the progress bar, and the Continue button, and it
      * moves between the steps, the review page, and the saved page. The page keeps the answers and checks them: it listens
      * for `cf-continue`, shows errors with the `errors` property, and cancels the event to stay on the step. The review page
-     * is a `cf-check-your-answers` in the `review` slot. The `view` says which page shows: `step`, `review`, `saved`, or
-     * `done`.
+     * is the content of the `review` slot: the answers with a link to change each, and the button that submits. To open the
+     * step of an answer from there, the page sets `step`, `returning` and `view`. The `view` says which page shows: `step`,
+     * `review`, `saved`, or `done`.
      * @fires cf-continue - The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.
      * @fires cf-save - The reader chose the save button. Cancelable. The detail holds `step`.
      * @fires cf-step-change - The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
@@ -14269,34 +13905,6 @@ declare global {
         prototype: HTMLCfTagElement;
         new (): HTMLCfTagElement;
     };
-    interface HTMLCfTaskListElementEventMap {
-        "cf-task-open": { id: string };
-        "cf-task-submit": void;
-    }
-    /**
-     * A task list shows the tasks of one piece of work in numbered sections, with a status for each task, a count of the
-     * completed tasks, and a submit section that opens when every task is complete. A task that waits on other tasks is
-     * shown as Cannot start yet, with no link, until those tasks are completed.
-     * `sections` is [{ heading, tasks: [{ id, name, hint, status, needs, needsText }] }]. `status` is `Not started`,
-     * `In progress`, or `Completed`. `needs` lists the ids of the tasks that must be completed first, and `needsText` is the
-     * hint to show while they are not. The section headings and the submit heading are headings at `heading-level`.
-     * @fires cf-task-open - The user selected a task link. detail: { id }. The page shows the task.
-     * @fires cf-task-submit - The user selected the submit button, which is enabled when every task is complete.
-     */
-    interface HTMLCfTaskListElement extends Components.CfTaskList, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfTaskListElementEventMap>(type: K, listener: (this: HTMLCfTaskListElement, ev: CfTaskListCustomEvent<HTMLCfTaskListElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfTaskListElementEventMap>(type: K, listener: (this: HTMLCfTaskListElement, ev: CfTaskListCustomEvent<HTMLCfTaskListElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfTaskListElement: {
-        prototype: HTMLCfTaskListElement;
-        new (): HTMLCfTaskListElement;
-    };
     /**
      * A single-line field for typed text, with its label, hint, and error message.
      */
@@ -14581,9 +14189,6 @@ declare global {
         "cf-chart-page-item": HTMLCfChartPageItemElement;
         "cf-chat": HTMLCfChatElement;
         "cf-chat-message": HTMLCfChatMessageElement;
-        "cf-check-your-answers": HTMLCfCheckYourAnswersElement;
-        "cf-check-your-answers-row": HTMLCfCheckYourAnswersRowElement;
-        "cf-check-your-answers-section": HTMLCfCheckYourAnswersSectionElement;
         "cf-checkbox": HTMLCfCheckboxElement;
         "cf-checkbox-group": HTMLCfCheckboxGroupElement;
         "cf-clock-face": HTMLCfClockFaceElement;
@@ -14596,7 +14201,6 @@ declare global {
         "cf-command-palette": HTMLCfCommandPaletteElement;
         "cf-confidence-indicator": HTMLCfConfidenceIndicatorElement;
         "cf-confirmation-dialog": HTMLCfConfirmationDialogElement;
-        "cf-confirmation-page": HTMLCfConfirmationPageElement;
         "cf-connector": HTMLCfConnectorElement;
         "cf-context-menu": HTMLCfContextMenuElement;
         "cf-create-resource-flow": HTMLCfCreateResourceFlowElement;
@@ -14622,7 +14226,6 @@ declare global {
         "cf-empty-state": HTMLCfEmptyStateElement;
         "cf-error-page": HTMLCfErrorPageElement;
         "cf-error-page-help-item": HTMLCfErrorPageHelpItemElement;
-        "cf-feedback-widget": HTMLCfFeedbackWidgetElement;
         "cf-fieldset": HTMLCfFieldsetElement;
         "cf-figure-and-caption": HTMLCfFigureAndCaptionElement;
         "cf-file-upload": HTMLCfFileUploadElement;
@@ -14742,7 +14345,6 @@ declare global {
         "cf-tabs": HTMLCfTabsElement;
         "cf-tabs-panel": HTMLCfTabsPanelElement;
         "cf-tag": HTMLCfTagElement;
-        "cf-task-list": HTMLCfTaskListElement;
         "cf-text-input": HTMLCfTextInputElement;
         "cf-textarea": HTMLCfTextareaElement;
         "cf-time-picker": HTMLCfTimePickerElement;
@@ -16310,146 +15912,6 @@ declare namespace LocalJSX {
         "time"?: string;
     }
     /**
-     * Check your answers shows every answer the reader gave, grouped in sections, with a way to change each one before the
-     * reader submits. The sections are `cf-check-your-answers-section` tags between the tags, and each section holds
-     * `cf-check-your-answers-row` tags. The tag draws the heading, the Back button, the declaration with its error, and the
-     * Submit button. It owns the declaration: Submit without the box selected shows the error and fires nothing, and
-     * `cf-submit` fires only when the reader may submit.
-     * @fires cf-back - The reader chose Back.
-     * @fires cf-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
-     * @fires cf-submit - The reader chose Submit with the declaration selected, and the tag is not `busy`.
-     */
-    interface CfCheckYourAnswers {
-        /**
-          * The text of the link that goes back.
-          * @default ''
-         */
-        "backLabel"?: string;
-        /**
-          * Shows that an action is running and blocks a second one.
-          * @default false
-         */
-        "busy"?: boolean;
-        /**
-          * The error shown when the request is submitted without the declaration. Without it, the text `confirmRequestError` of the language of the page: "Select the box to confirm your request" in English.
-         */
-        "declarationError"?: string;
-        /**
-          * The label of the declaration checkbox. Without it no declaration is shown.
-          * @default ''
-         */
-        "declarationLabel"?: string;
-        /**
-          * Whether the declaration is checked.
-          * @default false
-         */
-        "declared"?: boolean;
-        /**
-          * A short line above the heading that names the category.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The reader chose Back.
-         */
-        "onCf-back"?: (event: CfCheckYourAnswersCustomEvent<void>) => void;
-        /**
-          * The reader chose Submit with the declaration selected, and the tag is not `busy`.
-         */
-        "onCf-submit"?: (event: CfCheckYourAnswersCustomEvent<void>) => void;
-        /**
-          * How much of the request is complete, as a percent from 0 to 100. A progress bar shows when it is above 0.
-          * @default 0
-         */
-        "progress"?: number;
-        /**
-          * The accessible name of the progress indicator. Without it, the text `progress` of the language of the page: "Progress" in English.
-         */
-        "progressLabel"?: string;
-        /**
-          * Shows the error of the declaration.
-          * @default false
-         */
-        "showError"?: boolean;
-        /**
-          * The text of the button that submits the request. Without it, the text `submitRequest` of the language of the page: "Submit request" in English.
-         */
-        "submitLabel"?: string;
-    }
-    /**
-     * One question and its answer in a `cf-check-your-answers-section`. It draws nothing itself: the section draws it. The
-     * `label` is the question in 1 to 4 words, the `value` is the answer in the words the reader chose, and the `name` names
-     * the field that holds the answer, so the page can open it. An empty `value` shows "Not provided" and an Add link.
-     */
-    interface CfCheckYourAnswersRow {
-        /**
-          * The text of the link shown when the answer is empty.
-          * @default ''
-         */
-        "addLabel"?: string;
-        /**
-          * The address the link of the row opens.
-          * @default ''
-         */
-        "changeHref"?: string;
-        /**
-          * The text of the link that changes the answer.
-          * @default ''
-         */
-        "changeLabel"?: string;
-        /**
-          * The text shown when there is nothing to show.
-          * @default ''
-         */
-        "emptyText"?: string;
-        /**
-          * The question, in 1 to 4 words.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The name of the field that holds the answer.
-          * @default ''
-         */
-        "name"?: string;
-        /**
-          * The answer, in the reader's words. An empty answer shows "Not provided".
-          * @default ''
-         */
-        "value"?: string;
-    }
-    /**
-     * One group of answers in `cf-check-your-answers`, such as the answers of one step. It holds a heading and the
-     * `cf-check-your-answers-row` tags between the tags, and draws them as a list of terms and answers.
-     * @fires cf-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
-     */
-    interface CfCheckYourAnswersSection {
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel"?: number;
-        /**
-          * The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
-         */
-        "onCf-change"?: (event: CfCheckYourAnswersSectionCustomEvent<{ name: string; href: string }>) => void;
-    }
-    /**
      * One option that is turned on or off, with its label to the right and an optional hint under the label. It submits
      * its value when it is checked.
      * @fires input - Native input event, when the checked state changes.
@@ -17193,49 +16655,6 @@ declare namespace LocalJSX {
           * @default 'default'
          */
         "variant"?: ConfirmationVariant;
-    }
-    /**
-     * A confirmation page tells the user that a task is done, gives the reference number, and says what happens next. The
-     * title, the reference, and the email address are attributes. The steps that follow are the content between the tags,
-     * normally a `cf-ordered-list`. The links onward are the `links` property: [{ label, href }]. The title is the `h1` of
-     * the page unless `heading-level` says otherwise. The page is a whole page: it draws its own `main` landmark and a skip
-     * link, and the frame is the content of the `banner`, `header`, and `footer` slots. A region with no content is not
-     * drawn.
-     */
-    interface CfConfirmationPage {
-        /**
-          * The address the confirmation was sent to. Without it the line is left out.
-          * @default ''
-         */
-        "email"?: string;
-        /**
-          * The text of the heading.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 1
-         */
-        "headingLevel"?: number;
-        /**
-          * The links onward: [{ label, href }].
-          * @default []
-         */
-        "links"?: ConfirmationLink[];
-        /**
-          * The heading above the next steps. Without it, the text `whatHappensNext` of the language of the page: "What happens next" in English.
-         */
-        "nextHeading"?: string;
-        /**
-          * A reference the reader can quote, such as a request number.
-          * @default ''
-         */
-        "reference"?: string;
-        /**
-          * The word before the reference number. Without it, the text `request` of the language of the page: "Request" in English.
-         */
-        "referenceLabel"?: string;
     }
     /**
      * A connector joins two elements of a drawing by their ids: `from` and `to`. An end can be any element, such as a node, a card or a group. The connector finds its
@@ -18714,44 +18133,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "iconName"?: string;
-    }
-    /**
-     * Asks "Was this page helpful?" with Yes and No buttons, then collects an optional comment. It fires `cf-feedback` and
-     * shows a thank-you message. It does not send anything itself.
-     * @fires cf-feedback - When the user sends feedback. `detail` is `{ helpful: boolean, comment: string }`.
-     */
-    interface CfFeedbackWidget {
-        /**
-          * The answer that was chosen: yes or no.
-          * @default ''
-         */
-        "answer"?: '' | 'yes' | 'no';
-        /**
-          * Which answers lead to a comment field: no, both, or none.
-          * @default 'no'
-         */
-        "commentOn"?: 'no' | 'both' | 'none';
-        /**
-          * The most characters the comment accepts.
-          * @default 500
-         */
-        "maxlength"?: number;
-        /**
-          * When the user sends feedback. `detail` is `{ helpful: boolean, comment: string }`.
-         */
-        "onCf-feedback"?: (event: CfFeedbackWidgetCustomEvent<{
-    helpful: boolean;
-    comment: string;
-  }>) => void;
-        /**
-          * The question the widget asks. Without it, the text `pageHelpful` of the language of the page: "Was this page helpful?" in English.
-         */
-        "question"?: string;
-        /**
-          * The step of the widget: initial, comment, or sent.
-          * @default 'initial'
-         */
-        "state"?: 'initial' | 'comment' | 'sent';
     }
     /**
      * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
@@ -21062,8 +20443,9 @@ declare namespace LocalJSX {
      * shows the current step with its Back button, the step indicator, the progress bar, and the Continue button, and it
      * moves between the steps, the review page, and the saved page. The page keeps the answers and checks them: it listens
      * for `cf-continue`, shows errors with the `errors` property, and cancels the event to stay on the step. The review page
-     * is a `cf-check-your-answers` in the `review` slot. The `view` says which page shows: `step`, `review`, `saved`, or
-     * `done`.
+     * is the content of the `review` slot: the answers with a link to change each, and the button that submits. To open the
+     * step of an answer from there, the page sets `step`, `returning` and `view`. The `view` says which page shows: `step`,
+     * `review`, `saved`, or `done`.
      * @fires cf-continue - The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.
      * @fires cf-save - The reader chose the save button. Cancelable. The detail holds `step`.
      * @fires cf-step-change - The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
@@ -24412,46 +23794,6 @@ declare namespace LocalJSX {
         "variant"?: 'neutral' | 'brand';
     }
     /**
-     * A task list shows the tasks of one piece of work in numbered sections, with a status for each task, a count of the
-     * completed tasks, and a submit section that opens when every task is complete. A task that waits on other tasks is
-     * shown as Cannot start yet, with no link, until those tasks are completed.
-     * `sections` is [{ heading, tasks: [{ id, name, hint, status, needs, needsText }] }]. `status` is `Not started`,
-     * `In progress`, or `Completed`. `needs` lists the ids of the tasks that must be completed first, and `needsText` is the
-     * hint to show while they are not. The section headings and the submit heading are headings at `heading-level`.
-     * @fires cf-task-open - The user selected a task link. detail: { id }. The page shows the task.
-     * @fires cf-task-submit - The user selected the submit button, which is enabled when every task is complete.
-     */
-    interface CfTaskList {
-        /**
-          * The level of the headings, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel"?: number;
-        /**
-          * The user selected a task link. detail: { id }. The page shows the task.
-         */
-        "onCf-task-open"?: (event: CfTaskListCustomEvent<{ id: string }>) => void;
-        /**
-          * The user selected the submit button, which is enabled when every task is complete.
-         */
-        "onCf-task-submit"?: (event: CfTaskListCustomEvent<void>) => void;
-        /**
-          * The numbered sections, each with a heading and its tasks.
-          * @default []
-         */
-        "sections"?: TaskSection[];
-        /**
-          * The heading of the submit section.
-          * @default ''
-         */
-        "submitHeading"?: string;
-        /**
-          * The text of the submit button. The submit section is drawn only when this is set.
-          * @default ''
-         */
-        "submitLabel"?: string;
-    }
-    /**
      * A single-line field for typed text, with its label, hint, and error message.
      */
     interface CfTextInput {
@@ -25633,33 +24975,6 @@ declare namespace LocalJSX {
         "state": 'sent' | 'sending' | 'failed' | 'writing';
         "continued": boolean;
     }
-    interface CfCheckYourAnswersAttributes {
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "progress": number;
-        "progressLabel": string;
-        "backLabel": string;
-        "declarationLabel": string;
-        "declarationError": string;
-        "submitLabel": string;
-        "showError": boolean;
-        "declared": boolean;
-        "busy": boolean;
-    }
-    interface CfCheckYourAnswersRowAttributes {
-        "label": string;
-        "value": string;
-        "name": string;
-        "changeHref": string;
-        "changeLabel": string;
-        "addLabel": string;
-        "emptyText": string;
-    }
-    interface CfCheckYourAnswersSectionAttributes {
-        "heading": string;
-        "headingLevel": number;
-    }
     interface CfCheckboxAttributes {
         "label": string;
         "hint": string;
@@ -25789,14 +25104,6 @@ declare namespace LocalJSX {
         "cancelLabel": string;
         "variant": ConfirmationVariant;
         "requireText": string;
-    }
-    interface CfConfirmationPageAttributes {
-        "heading": string;
-        "headingLevel": number;
-        "reference": string;
-        "referenceLabel": string;
-        "email": string;
-        "nextHeading": string;
     }
     interface CfConnectorAttributes {
         "from": string;
@@ -26061,13 +25368,6 @@ declare namespace LocalJSX {
     }
     interface CfErrorPageHelpItemAttributes {
         "iconName": string;
-    }
-    interface CfFeedbackWidgetAttributes {
-        "question": string;
-        "commentOn": 'no' | 'both' | 'none';
-        "maxlength": number;
-        "state": 'initial' | 'comment' | 'sent';
-        "answer": '' | 'yes' | 'no';
     }
     interface CfFieldsetAttributes {
         "legend": string;
@@ -27110,11 +26410,6 @@ declare namespace LocalJSX {
         "href": string;
         "removable": boolean;
     }
-    interface CfTaskListAttributes {
-        "headingLevel": number;
-        "submitHeading": string;
-        "submitLabel": string;
-    }
     interface CfTextInputAttributes {
         "label": string;
         "hint": string;
@@ -27317,9 +26612,6 @@ declare namespace LocalJSX {
         "cf-chart-page-item": Omit<CfChartPageItem, keyof CfChartPageItemAttributes> & { [K in keyof CfChartPageItem & keyof CfChartPageItemAttributes]?: CfChartPageItem[K] } & { [K in keyof CfChartPageItem & keyof CfChartPageItemAttributes as `attr:${K}`]?: CfChartPageItemAttributes[K] } & { [K in keyof CfChartPageItem & keyof CfChartPageItemAttributes as `prop:${K}`]?: CfChartPageItem[K] };
         "cf-chat": Omit<CfChat, keyof CfChatAttributes> & { [K in keyof CfChat & keyof CfChatAttributes]?: CfChat[K] } & { [K in keyof CfChat & keyof CfChatAttributes as `attr:${K}`]?: CfChatAttributes[K] } & { [K in keyof CfChat & keyof CfChatAttributes as `prop:${K}`]?: CfChat[K] };
         "cf-chat-message": Omit<CfChatMessage, keyof CfChatMessageAttributes> & { [K in keyof CfChatMessage & keyof CfChatMessageAttributes]?: CfChatMessage[K] } & { [K in keyof CfChatMessage & keyof CfChatMessageAttributes as `attr:${K}`]?: CfChatMessageAttributes[K] } & { [K in keyof CfChatMessage & keyof CfChatMessageAttributes as `prop:${K}`]?: CfChatMessage[K] };
-        "cf-check-your-answers": Omit<CfCheckYourAnswers, keyof CfCheckYourAnswersAttributes> & { [K in keyof CfCheckYourAnswers & keyof CfCheckYourAnswersAttributes]?: CfCheckYourAnswers[K] } & { [K in keyof CfCheckYourAnswers & keyof CfCheckYourAnswersAttributes as `attr:${K}`]?: CfCheckYourAnswersAttributes[K] } & { [K in keyof CfCheckYourAnswers & keyof CfCheckYourAnswersAttributes as `prop:${K}`]?: CfCheckYourAnswers[K] };
-        "cf-check-your-answers-row": Omit<CfCheckYourAnswersRow, keyof CfCheckYourAnswersRowAttributes> & { [K in keyof CfCheckYourAnswersRow & keyof CfCheckYourAnswersRowAttributes]?: CfCheckYourAnswersRow[K] } & { [K in keyof CfCheckYourAnswersRow & keyof CfCheckYourAnswersRowAttributes as `attr:${K}`]?: CfCheckYourAnswersRowAttributes[K] } & { [K in keyof CfCheckYourAnswersRow & keyof CfCheckYourAnswersRowAttributes as `prop:${K}`]?: CfCheckYourAnswersRow[K] };
-        "cf-check-your-answers-section": Omit<CfCheckYourAnswersSection, keyof CfCheckYourAnswersSectionAttributes> & { [K in keyof CfCheckYourAnswersSection & keyof CfCheckYourAnswersSectionAttributes]?: CfCheckYourAnswersSection[K] } & { [K in keyof CfCheckYourAnswersSection & keyof CfCheckYourAnswersSectionAttributes as `attr:${K}`]?: CfCheckYourAnswersSectionAttributes[K] } & { [K in keyof CfCheckYourAnswersSection & keyof CfCheckYourAnswersSectionAttributes as `prop:${K}`]?: CfCheckYourAnswersSection[K] };
         "cf-checkbox": Omit<CfCheckbox, keyof CfCheckboxAttributes> & { [K in keyof CfCheckbox & keyof CfCheckboxAttributes]?: CfCheckbox[K] } & { [K in keyof CfCheckbox & keyof CfCheckboxAttributes as `attr:${K}`]?: CfCheckboxAttributes[K] } & { [K in keyof CfCheckbox & keyof CfCheckboxAttributes as `prop:${K}`]?: CfCheckbox[K] };
         "cf-checkbox-group": Omit<CfCheckboxGroup, keyof CfCheckboxGroupAttributes> & { [K in keyof CfCheckboxGroup & keyof CfCheckboxGroupAttributes]?: CfCheckboxGroup[K] } & { [K in keyof CfCheckboxGroup & keyof CfCheckboxGroupAttributes as `attr:${K}`]?: CfCheckboxGroupAttributes[K] } & { [K in keyof CfCheckboxGroup & keyof CfCheckboxGroupAttributes as `prop:${K}`]?: CfCheckboxGroup[K] };
         "cf-clock-face": Omit<CfClockFace, keyof CfClockFaceAttributes> & { [K in keyof CfClockFace & keyof CfClockFaceAttributes]?: CfClockFace[K] } & { [K in keyof CfClockFace & keyof CfClockFaceAttributes as `attr:${K}`]?: CfClockFaceAttributes[K] } & { [K in keyof CfClockFace & keyof CfClockFaceAttributes as `prop:${K}`]?: CfClockFace[K] };
@@ -27332,7 +26624,6 @@ declare namespace LocalJSX {
         "cf-command-palette": Omit<CfCommandPalette, keyof CfCommandPaletteAttributes> & { [K in keyof CfCommandPalette & keyof CfCommandPaletteAttributes]?: CfCommandPalette[K] } & { [K in keyof CfCommandPalette & keyof CfCommandPaletteAttributes as `attr:${K}`]?: CfCommandPaletteAttributes[K] } & { [K in keyof CfCommandPalette & keyof CfCommandPaletteAttributes as `prop:${K}`]?: CfCommandPalette[K] };
         "cf-confidence-indicator": Omit<CfConfidenceIndicator, keyof CfConfidenceIndicatorAttributes> & { [K in keyof CfConfidenceIndicator & keyof CfConfidenceIndicatorAttributes]?: CfConfidenceIndicator[K] } & { [K in keyof CfConfidenceIndicator & keyof CfConfidenceIndicatorAttributes as `attr:${K}`]?: CfConfidenceIndicatorAttributes[K] } & { [K in keyof CfConfidenceIndicator & keyof CfConfidenceIndicatorAttributes as `prop:${K}`]?: CfConfidenceIndicator[K] };
         "cf-confirmation-dialog": Omit<CfConfirmationDialog, keyof CfConfirmationDialogAttributes> & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes]?: CfConfirmationDialog[K] } & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes as `attr:${K}`]?: CfConfirmationDialogAttributes[K] } & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes as `prop:${K}`]?: CfConfirmationDialog[K] };
-        "cf-confirmation-page": Omit<CfConfirmationPage, keyof CfConfirmationPageAttributes> & { [K in keyof CfConfirmationPage & keyof CfConfirmationPageAttributes]?: CfConfirmationPage[K] } & { [K in keyof CfConfirmationPage & keyof CfConfirmationPageAttributes as `attr:${K}`]?: CfConfirmationPageAttributes[K] } & { [K in keyof CfConfirmationPage & keyof CfConfirmationPageAttributes as `prop:${K}`]?: CfConfirmationPage[K] };
         "cf-connector": Omit<CfConnector, keyof CfConnectorAttributes> & { [K in keyof CfConnector & keyof CfConnectorAttributes]?: CfConnector[K] } & { [K in keyof CfConnector & keyof CfConnectorAttributes as `attr:${K}`]?: CfConnectorAttributes[K] } & { [K in keyof CfConnector & keyof CfConnectorAttributes as `prop:${K}`]?: CfConnector[K] };
         "cf-context-menu": Omit<CfContextMenu, keyof CfContextMenuAttributes> & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes]?: CfContextMenu[K] } & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes as `attr:${K}`]?: CfContextMenuAttributes[K] } & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes as `prop:${K}`]?: CfContextMenu[K] };
         "cf-create-resource-flow": Omit<CfCreateResourceFlow, keyof CfCreateResourceFlowAttributes> & { [K in keyof CfCreateResourceFlow & keyof CfCreateResourceFlowAttributes]?: CfCreateResourceFlow[K] } & { [K in keyof CfCreateResourceFlow & keyof CfCreateResourceFlowAttributes as `attr:${K}`]?: CfCreateResourceFlowAttributes[K] } & { [K in keyof CfCreateResourceFlow & keyof CfCreateResourceFlowAttributes as `prop:${K}`]?: CfCreateResourceFlow[K] };
@@ -27358,7 +26649,6 @@ declare namespace LocalJSX {
         "cf-empty-state": Omit<CfEmptyState, keyof CfEmptyStateAttributes> & { [K in keyof CfEmptyState & keyof CfEmptyStateAttributes]?: CfEmptyState[K] } & { [K in keyof CfEmptyState & keyof CfEmptyStateAttributes as `attr:${K}`]?: CfEmptyStateAttributes[K] } & { [K in keyof CfEmptyState & keyof CfEmptyStateAttributes as `prop:${K}`]?: CfEmptyState[K] };
         "cf-error-page": Omit<CfErrorPage, keyof CfErrorPageAttributes> & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes]?: CfErrorPage[K] } & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes as `attr:${K}`]?: CfErrorPageAttributes[K] } & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes as `prop:${K}`]?: CfErrorPage[K] };
         "cf-error-page-help-item": Omit<CfErrorPageHelpItem, keyof CfErrorPageHelpItemAttributes> & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes]?: CfErrorPageHelpItem[K] } & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes as `attr:${K}`]?: CfErrorPageHelpItemAttributes[K] } & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes as `prop:${K}`]?: CfErrorPageHelpItem[K] };
-        "cf-feedback-widget": Omit<CfFeedbackWidget, keyof CfFeedbackWidgetAttributes> & { [K in keyof CfFeedbackWidget & keyof CfFeedbackWidgetAttributes]?: CfFeedbackWidget[K] } & { [K in keyof CfFeedbackWidget & keyof CfFeedbackWidgetAttributes as `attr:${K}`]?: CfFeedbackWidgetAttributes[K] } & { [K in keyof CfFeedbackWidget & keyof CfFeedbackWidgetAttributes as `prop:${K}`]?: CfFeedbackWidget[K] };
         "cf-fieldset": Omit<CfFieldset, keyof CfFieldsetAttributes> & { [K in keyof CfFieldset & keyof CfFieldsetAttributes]?: CfFieldset[K] } & { [K in keyof CfFieldset & keyof CfFieldsetAttributes as `attr:${K}`]?: CfFieldsetAttributes[K] } & { [K in keyof CfFieldset & keyof CfFieldsetAttributes as `prop:${K}`]?: CfFieldset[K] };
         "cf-figure-and-caption": Omit<CfFigureAndCaption, keyof CfFigureAndCaptionAttributes> & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes]?: CfFigureAndCaption[K] } & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes as `attr:${K}`]?: CfFigureAndCaptionAttributes[K] } & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes as `prop:${K}`]?: CfFigureAndCaption[K] };
         "cf-file-upload": Omit<CfFileUpload, keyof CfFileUploadAttributes> & { [K in keyof CfFileUpload & keyof CfFileUploadAttributes]?: CfFileUpload[K] } & { [K in keyof CfFileUpload & keyof CfFileUploadAttributes as `attr:${K}`]?: CfFileUploadAttributes[K] } & { [K in keyof CfFileUpload & keyof CfFileUploadAttributes as `prop:${K}`]?: CfFileUpload[K] };
@@ -27478,7 +26768,6 @@ declare namespace LocalJSX {
         "cf-tabs": Omit<CfTabs, keyof CfTabsAttributes> & { [K in keyof CfTabs & keyof CfTabsAttributes]?: CfTabs[K] } & { [K in keyof CfTabs & keyof CfTabsAttributes as `attr:${K}`]?: CfTabsAttributes[K] } & { [K in keyof CfTabs & keyof CfTabsAttributes as `prop:${K}`]?: CfTabs[K] };
         "cf-tabs-panel": Omit<CfTabsPanel, keyof CfTabsPanelAttributes> & { [K in keyof CfTabsPanel & keyof CfTabsPanelAttributes]?: CfTabsPanel[K] } & { [K in keyof CfTabsPanel & keyof CfTabsPanelAttributes as `attr:${K}`]?: CfTabsPanelAttributes[K] } & { [K in keyof CfTabsPanel & keyof CfTabsPanelAttributes as `prop:${K}`]?: CfTabsPanel[K] };
         "cf-tag": Omit<CfTag, keyof CfTagAttributes> & { [K in keyof CfTag & keyof CfTagAttributes]?: CfTag[K] } & { [K in keyof CfTag & keyof CfTagAttributes as `attr:${K}`]?: CfTagAttributes[K] } & { [K in keyof CfTag & keyof CfTagAttributes as `prop:${K}`]?: CfTag[K] };
-        "cf-task-list": Omit<CfTaskList, keyof CfTaskListAttributes> & { [K in keyof CfTaskList & keyof CfTaskListAttributes]?: CfTaskList[K] } & { [K in keyof CfTaskList & keyof CfTaskListAttributes as `attr:${K}`]?: CfTaskListAttributes[K] } & { [K in keyof CfTaskList & keyof CfTaskListAttributes as `prop:${K}`]?: CfTaskList[K] };
         "cf-text-input": Omit<CfTextInput, keyof CfTextInputAttributes> & { [K in keyof CfTextInput & keyof CfTextInputAttributes]?: CfTextInput[K] } & { [K in keyof CfTextInput & keyof CfTextInputAttributes as `attr:${K}`]?: CfTextInputAttributes[K] } & { [K in keyof CfTextInput & keyof CfTextInputAttributes as `prop:${K}`]?: CfTextInput[K] };
         "cf-textarea": Omit<CfTextarea, keyof CfTextareaAttributes> & { [K in keyof CfTextarea & keyof CfTextareaAttributes]?: CfTextarea[K] } & { [K in keyof CfTextarea & keyof CfTextareaAttributes as `attr:${K}`]?: CfTextareaAttributes[K] } & { [K in keyof CfTextarea & keyof CfTextareaAttributes as `prop:${K}`]?: CfTextarea[K] };
         "cf-time-picker": Omit<CfTimePicker, keyof CfTimePickerAttributes> & { [K in keyof CfTimePicker & keyof CfTimePickerAttributes]?: CfTimePicker[K] } & { [K in keyof CfTimePicker & keyof CfTimePickerAttributes as `attr:${K}`]?: CfTimePickerAttributes[K] } & { [K in keyof CfTimePicker & keyof CfTimePickerAttributes as `prop:${K}`]?: CfTimePicker[K] };
@@ -27723,29 +27012,6 @@ declare module "@stencil/core" {
              */
             "cf-chat-message": LocalJSX.IntrinsicElements["cf-chat-message"] & JSXBase.HTMLAttributes<HTMLCfChatMessageElement>;
             /**
-             * Check your answers shows every answer the reader gave, grouped in sections, with a way to change each one before the
-             * reader submits. The sections are `cf-check-your-answers-section` tags between the tags, and each section holds
-             * `cf-check-your-answers-row` tags. The tag draws the heading, the Back button, the declaration with its error, and the
-             * Submit button. It owns the declaration: Submit without the box selected shows the error and fires nothing, and
-             * `cf-submit` fires only when the reader may submit.
-             * @fires cf-back - The reader chose Back.
-             * @fires cf-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
-             * @fires cf-submit - The reader chose Submit with the declaration selected, and the tag is not `busy`.
-             */
-            "cf-check-your-answers": LocalJSX.IntrinsicElements["cf-check-your-answers"] & JSXBase.HTMLAttributes<HTMLCfCheckYourAnswersElement>;
-            /**
-             * One question and its answer in a `cf-check-your-answers-section`. It draws nothing itself: the section draws it. The
-             * `label` is the question in 1 to 4 words, the `value` is the answer in the words the reader chose, and the `name` names
-             * the field that holds the answer, so the page can open it. An empty `value` shows "Not provided" and an Add link.
-             */
-            "cf-check-your-answers-row": LocalJSX.IntrinsicElements["cf-check-your-answers-row"] & JSXBase.HTMLAttributes<HTMLCfCheckYourAnswersRowElement>;
-            /**
-             * One group of answers in `cf-check-your-answers`, such as the answers of one step. It holds a heading and the
-             * `cf-check-your-answers-row` tags between the tags, and draws them as a list of terms and answers.
-             * @fires cf-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
-             */
-            "cf-check-your-answers-section": LocalJSX.IntrinsicElements["cf-check-your-answers-section"] & JSXBase.HTMLAttributes<HTMLCfCheckYourAnswersSectionElement>;
-            /**
              * One option that is turned on or off, with its label to the right and an optional hint under the label. It submits
              * its value when it is checked.
              * @fires input - Native input event, when the checked state changes.
@@ -27842,15 +27108,6 @@ declare module "@stencil/core" {
              * @fires cf-close - When the dialog has closed. Comes from the modal dialog inside.
              */
             "cf-confirmation-dialog": LocalJSX.IntrinsicElements["cf-confirmation-dialog"] & JSXBase.HTMLAttributes<HTMLCfConfirmationDialogElement>;
-            /**
-             * A confirmation page tells the user that a task is done, gives the reference number, and says what happens next. The
-             * title, the reference, and the email address are attributes. The steps that follow are the content between the tags,
-             * normally a `cf-ordered-list`. The links onward are the `links` property: [{ label, href }]. The title is the `h1` of
-             * the page unless `heading-level` says otherwise. The page is a whole page: it draws its own `main` landmark and a skip
-             * link, and the frame is the content of the `banner`, `header`, and `footer` slots. A region with no content is not
-             * drawn.
-             */
-            "cf-confirmation-page": LocalJSX.IntrinsicElements["cf-confirmation-page"] & JSXBase.HTMLAttributes<HTMLCfConfirmationPageElement>;
             /**
              * A connector joins two elements of a drawing by their ids: `from` and `to`. An end can be any element, such as a node, a card or a group. The connector finds its
              * path by itself. It bends around every other element that a connector beside it joins, and it is drawn again when an end moves or changes its size.
@@ -28065,12 +27322,6 @@ declare module "@stencil/core" {
              * and its content. The content is text or a link.
              */
             "cf-error-page-help-item": LocalJSX.IntrinsicElements["cf-error-page-help-item"] & JSXBase.HTMLAttributes<HTMLCfErrorPageHelpItemElement>;
-            /**
-             * Asks "Was this page helpful?" with Yes and No buttons, then collects an optional comment. It fires `cf-feedback` and
-             * shows a thank-you message. It does not send anything itself.
-             * @fires cf-feedback - When the user sends feedback. `detail` is `{ helpful: boolean, comment: string }`.
-             */
-            "cf-feedback-widget": LocalJSX.IntrinsicElements["cf-feedback-widget"] & JSXBase.HTMLAttributes<HTMLCfFeedbackWidgetElement>;
             /**
              * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
              * error are attributes. The fields are the content between the tags. A native `fieldset` in a shadow root does not
@@ -28455,8 +27706,9 @@ declare module "@stencil/core" {
              * shows the current step with its Back button, the step indicator, the progress bar, and the Continue button, and it
              * moves between the steps, the review page, and the saved page. The page keeps the answers and checks them: it listens
              * for `cf-continue`, shows errors with the `errors` property, and cancels the event to stay on the step. The review page
-             * is a `cf-check-your-answers` in the `review` slot. The `view` says which page shows: `step`, `review`, `saved`, or
-             * `done`.
+             * is the content of the `review` slot: the answers with a link to change each, and the button that submits. To open the
+             * step of an answer from there, the page sets `step`, `returning` and `view`. The `view` says which page shows: `step`,
+             * `review`, `saved`, or `done`.
              * @fires cf-continue - The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.
              * @fires cf-save - The reader chose the save button. Cancelable. The detail holds `step`.
              * @fires cf-step-change - The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
@@ -28947,17 +28199,6 @@ declare module "@stencil/core" {
              * @fires cf-remove - When the user presses the remove button. `detail.label` is the label of the tag.
              */
             "cf-tag": LocalJSX.IntrinsicElements["cf-tag"] & JSXBase.HTMLAttributes<HTMLCfTagElement>;
-            /**
-             * A task list shows the tasks of one piece of work in numbered sections, with a status for each task, a count of the
-             * completed tasks, and a submit section that opens when every task is complete. A task that waits on other tasks is
-             * shown as Cannot start yet, with no link, until those tasks are completed.
-             * `sections` is [{ heading, tasks: [{ id, name, hint, status, needs, needsText }] }]. `status` is `Not started`,
-             * `In progress`, or `Completed`. `needs` lists the ids of the tasks that must be completed first, and `needsText` is the
-             * hint to show while they are not. The section headings and the submit heading are headings at `heading-level`.
-             * @fires cf-task-open - The user selected a task link. detail: { id }. The page shows the task.
-             * @fires cf-task-submit - The user selected the submit button, which is enabled when every task is complete.
-             */
-            "cf-task-list": LocalJSX.IntrinsicElements["cf-task-list"] & JSXBase.HTMLAttributes<HTMLCfTaskListElement>;
             /**
              * A single-line field for typed text, with its label, hint, and error message.
              */

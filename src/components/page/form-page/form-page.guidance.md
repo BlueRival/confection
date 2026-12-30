@@ -2,12 +2,12 @@
 
 - A page where the user answers questions, such as a step of a `multi-step-form`.
 - A single form, such as a contact form or a budget alert form.
-- The `check-your-answers` page.
+- The page that lists every answer before the reader submits.
 
 ## When not to use
 
 - A sign-in page: use `sign-in-page`.
-- A page that shows the result of a submission: use `confirmation-page`.
+- A page that shows the result of a submission: use a `page-title` and a strong `callout`.
 - A page where the user compares or filters many records: use a table page.
 - A settings page with several independent groups: use tabs, each tab holding a form page region.
 
@@ -32,7 +32,7 @@
 ## Related items
 
 - `form-layout`: fields in columns, for short fields that belong together.
-- `multi-step-form`, `check-your-answers`: the layouts and components this layout holds.
+- `multi-step-form`: the component this layout holds.
 - `breadcrumb`, `button`, `form`, `form-field`, `app-header`, `app-footer`: the parts.
-- `confirmation-page`: the page after submit.
+- `callout`: the result on the page after submit.
 - `sign-in-page`: the layout for sign-in.

@@ -7,7 +7,7 @@
 
 - People compare many fields across items, or sort and filter by several columns: use `data-table`.
 - 1 to 3 cards: place `card` elements in a `grid`.
-- The items are steps in a process: use `stepper` or `task-list`.
+- The items are steps in a process: use `stepper`, or a `table` of the tasks with a status on each row.
 - The list is longer than 24 items and needs paging: use `data-table` with `pagination`.
 
 ## Content rules

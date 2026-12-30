@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (275)
+## Components and layouts (271)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -133,7 +133,6 @@ each spec file.
 | data-display/ranked-bar-list                 | [elements/components/data-display/ranked-bar-list.md](elements/components/data-display/ranked-bar-list.md)                                 |
 | data-display/stat-block                      | [elements/components/data-display/stat-block.md](elements/components/data-display/stat-block.md)                                           |
 | data-display/table                           | [elements/components/data-display/table.md](elements/components/data-display/table.md)                                                     |
-| data-display/task-list                       | [elements/components/data-display/task-list.md](elements/components/data-display/task-list.md)                                             |
 | data-display/timeline                        | [elements/components/data-display/timeline.md](elements/components/data-display/timeline.md)                                               |
 | data-display/tree-view                       | [elements/components/data-display/tree-view.md](elements/components/data-display/tree-view.md)                                             |
 | data-visualization/alluvial-chart            | [elements/components/data-visualization/alluvial-chart.md](elements/components/data-visualization/alluvial-chart.md)                       |
@@ -185,7 +184,6 @@ each spec file.
 | document/signature-block                     | [elements/components/document/signature-block.md](elements/components/document/signature-block.md)                                         |
 | feedback/alert-banner                        | [elements/components/feedback/alert-banner.md](elements/components/feedback/alert-banner.md)                                               |
 | feedback/empty-state                         | [elements/components/feedback/empty-state.md](elements/components/feedback/empty-state.md)                                                 |
-| feedback/feedback-widget                     | [elements/components/feedback/feedback-widget.md](elements/components/feedback/feedback-widget.md)                                         |
 | feedback/inline-message                      | [elements/components/feedback/inline-message.md](elements/components/feedback/inline-message.md)                                           |
 | feedback/live-region-announcer               | [elements/components/feedback/live-region-announcer.md](elements/components/feedback/live-region-announcer.md)                             |
 | feedback/loading-overlay                     | [elements/components/feedback/loading-overlay.md](elements/components/feedback/loading-overlay.md)                                         |
@@ -268,8 +266,6 @@ each spec file.
 | overlays/tooltip                             | [elements/components/overlays/tooltip.md](elements/components/overlays/tooltip.md)                                                         |
 | page/activity-item                           | [elements/components/page/activity-item.md](elements/components/page/activity-item.md)                                                     |
 | page/chart-page                              | [elements/components/page/chart-page.md](elements/components/page/chart-page.md)                                                           |
-| page/check-your-answers                      | [elements/components/page/check-your-answers.md](elements/components/page/check-your-answers.md)                                           |
-| page/confirmation-page                       | [elements/components/page/confirmation-page.md](elements/components/page/confirmation-page.md)                                             |
 | page/create-resource-flow                    | [elements/components/page/create-resource-flow.md](elements/components/page/create-resource-flow.md)                                       |
 | page/detail-page                             | [elements/components/page/detail-page.md](elements/components/page/detail-page.md)                                                         |
 | page/detail-panel                            | [elements/components/page/detail-panel.md](elements/components/page/detail-panel.md)                                                       |

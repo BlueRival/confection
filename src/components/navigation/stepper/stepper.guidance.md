@@ -6,7 +6,7 @@
 
 ## When not to use
 
-- The steps can be done in any order, or the user returns to them over days: use `task-list`.
+- The steps can be done in any order, or the user returns to them over days: use a `table` of the tasks with a status on each row.
 - A process has 2 steps, or a single long step: show the text "Step 1 of 2" in an `eyebrow-label`.
 - The user switches between views of the same content: use `tabs`.
 - Only a share of work done matters, not the names of the steps: use `progress-bar`.
@@ -37,5 +37,5 @@
 - `timeline`: a record of what happened, with a status on each event.
 - `multi-step-form`: the layout that shows a stepper at the top of each step.
 - `progress-bar`: a share of work done, with no step names.
-- `task-list`: steps in any order.
+- `table`: steps in any order, each with its status.
 - `tabs`: peer views, not a sequence.

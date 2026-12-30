@@ -7,7 +7,7 @@
 ## When not to use
 
 - A page with a form that collects data after sign-in: use `form-page`.
-- A page that confirms a submission: use `confirmation-page`.
+- A page that confirms a submission: use a `page-title` and a strong `callout`.
 - A page for an error such as 403 or 404: use `error-page`.
 - A page with a username and password field: the company identity provider owns that page.
 
@@ -31,5 +31,5 @@
 ## Related items
 
 - `app-header`, `app-footer`, `card`, `button`: the parts.
-- `form-page`, `confirmation-page`: other pages of a service.
+- `form-page`: another page of a service.
 - `error-page`: the page for a failure.
