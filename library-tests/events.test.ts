@@ -10,10 +10,11 @@ const BODY = `<div id="page"><${prefix}-card id="card">
   <${prefix}-text-input id="name" label="Name"></${prefix}-text-input>
   <${prefix}-date-picker id="day" label="Day" value="2026-12-01"></${prefix}-date-picker>
   <${prefix}-form id="form"><form><${prefix}-text-input id="city" label="City" name="city"></${prefix}-text-input></form></${prefix}-form>
+  <${prefix}-tabs id="tabs"><${prefix}-tabs-panel label="Address"><${prefix}-text-input id="street" label="Street"></${prefix}-text-input></${prefix}-tabs-panel></${prefix}-tabs>
 </${prefix}-card></div>`;
-const TAGS = ['card', 'text-input', 'date-picker', 'form'].map((name) => `${prefix}-${name}`);
+const TAGS = ['card', 'text-input', 'date-picker', 'form', 'tabs', 'tabs-panel'].map((name) => `${prefix}-${name}`);
 const NAMES = [`${prefix}-click`, `${prefix}-focus`, `${prefix}-blur`, `${prefix}-input`, `${prefix}-change`];
-const PLACES = ['page', 'card', 'form'];
+const PLACES = ['page', 'card', 'form', 'tabs'];
 
 /** One line for each time an event reaches a place. */
 const heardOn = async (page: Page, place: string): Promise<readonly string[]> => {
@@ -59,6 +60,14 @@ describe.each(ENGINE_NAMES)('the events of the library in %s', (engine) => {
     await page.locator('#city input').fill('Oslo');
     await expect.poll(() => heardOn(page, 'form')).toContain(`${prefix}-input city ${prefix}-text-input`);
     expect((await heardOn(page, 'card')).filter((line) => line.includes(' city '))).toEqual([]);
+  });
+
+  it('go on through a component that sends the same event and only holds the one that changed', async () => {
+    await page.locator('#street input').fill('Main Street 1');
+    await page.locator('#street input').press('Tab');
+    for (const place of ['tabs', 'card']) {
+      await expect.poll(() => heardOn(page, place)).toContain(`${prefix}-change street ${prefix}-text-input`);
+    }
   });
 
   it('name the smallest component that the person used, and come once from a component that is made of others', async () => {
