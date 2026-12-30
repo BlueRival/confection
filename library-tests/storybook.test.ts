@@ -143,7 +143,11 @@ describe('the browser of the library', () => {
     const work = async (): Promise<void> => {
       for (let id = waiting.pop(); id !== undefined; id = waiting.pop()) {
         const { page, faults } = await open(id);
-        found.push(...faults);
+        const isEmpty = await page
+          .locator('#storybook-root > *')
+          .first()
+          .evaluate((one) => one.localName === 'div' && one.innerHTML === '');
+        found.push(...faults, ...(isEmpty ? [`${id}: an empty sample`] : []));
         await page.close();
       }
     };

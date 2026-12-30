@@ -30,8 +30,9 @@ const GUIDANCE: readonly (readonly [keyof Guidance, string, Manner])[] = [
   ['relatedItems', 'Related items', 'use'],
 ];
 
-/** What the page of an item takes from the rest of the library: the names of the icons, and the links to the other pages. */
+/** What a page takes from the rest of the library: the names of the icons, every component, and the links to the other pages. */
 export interface Surroundings {
+  readonly components: readonly Component[];
   readonly icons: LibraryDescription['icons'];
   readonly link: Linker;
 }
@@ -117,10 +118,11 @@ const defaultsOf = ({ properties }: Component) =>
 // The HTML in a sample, with the line breaks that a person sees in its control. A component whose spaces count keeps them.
 const contentOf = ({ tag = '', html }: Sample): string => (isKept(tag) ? html : formatHtml(html));
 
-// One sample as a story. Its controls start at the settings of the sample, and at the default for every other setting.
-function storyOf(sample: Sample, item: Pick<Item, 'components'>) {
-  const component = item.components.find(({ tag }) => tag === sample.tag);
-  const first = component !== undefined && component === item.components[0];
+// One sample as a story. Its controls start at the settings of the sample, and at the default for every other setting. The page has controls for the
+// settings of one component at most, which is `controlled`.
+function storyOf(sample: Sample, components: readonly Component[], controlled?: Component) {
+  const component = components.find(({ tag }) => tag === sample.tag);
+  const first = component !== undefined && component === controlled;
   return {
     name: sample.name,
     args: {
@@ -135,6 +137,14 @@ function storyOf(sample: Sample, item: Pick<Item, 'components'>) {
     },
   };
 }
+
+// What the preview needs of the components whose tags stand for whole samples: how to write their settings, and the events to show.
+const partsOf = (components: readonly Component[]) => ({
+  components: Object.fromEntries(
+    components.map((component) => [component.tag, { attributes: attributesOf(component), defaults: defaultsOf(component) }]),
+  ),
+  events: components.flatMap(({ events }) => events.map(({ name }) => name)),
+});
 
 /** The categories whose samples fill a window or lie over the page. On a page of its own each of them gets a frame, so that none covers the text. */
 const FRAMED: Readonly<Record<string, string>> = { overlays: '480px', page: '640px', screen: '640px', slides: '560px', feedback: '320px' };
@@ -157,10 +167,7 @@ function metaOf(item: Item, { icons, link }: Surroundings) {
       confection: {
         title: item.title,
         guidance: guidanceText(item, link),
-        components: Object.fromEntries(
-          item.components.map((component) => [component.tag, { attributes: attributesOf(component), defaults: defaultsOf(component) }]),
-        ),
-        events: item.components.flatMap(({ events }) => events.map(({ name }) => name)),
+        ...partsOf(item.components),
       },
     },
   };
@@ -182,12 +189,24 @@ export const componentStories = (item: Item, surroundings: Surroundings): StoryF
   text: fileOf(
     '../../..',
     metaOf(item, surroundings),
-    item.samples.map((sample) => storyOf(sample, item)),
+    item.samples.map((sample) => storyOf(sample, item.components, item.components[0])),
   ),
 });
 
+// The components whose tags stand for whole samples of an example. A tag with no component would leave an empty page.
+function usedIn({ title, samples }: Example, components: readonly Component[]): readonly Component[] {
+  const tags = [...new Set(samples.flatMap(({ tag }) => (tag === undefined ? [] : [tag])))];
+  return tags.map((tag) => {
+    const component = components.find((one) => one.tag === tag);
+    if (component === undefined) {
+      throw new Error(`The example ${title} uses the tag ${tag}, which no component has`);
+    }
+    return component;
+  });
+}
+
 /** The file of stories of an example. Its page has the text of the example, and its HTML to copy and to change. */
-export const exampleStories = (example: Example, { link }: Surroundings): StoryFile => ({
+export const exampleStories = (example: Example, { components, link }: Surroundings): StoryFile => ({
   // A folder for each group keeps the examples of a group together in the menu.
   path: `examples/${addressOf(example.group)}/${addressOf(example.title)}.stories.js`,
   text: fileOf(
@@ -198,9 +217,9 @@ export const exampleStories = (example: Example, { link }: Surroundings): StoryF
       argTypes: CONTENT,
       parameters: {
         docs: { description: { component: link(asMarkdown(example.description), { id: '' }, 'use') } },
-        confection: { guidance: '', components: {}, events: [] },
+        confection: { guidance: '', ...partsOf(usedIn(example, components)) },
       },
     },
-    example.samples.map((sample) => storyOf(sample, { components: [] })),
+    example.samples.map((sample) => storyOf(sample, components)),
   ),
 });
