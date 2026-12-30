@@ -10,6 +10,7 @@ import { textOf } from '../../../shared/language/language';
 import { targetOf } from '../../../shared/event-target';
 import { watchPresses } from '../../../shared/outside-press';
 import type { PressPath } from '../../../shared/outside-press';
+import { pageRoomOf, showOnPage } from '../../../shared/page-popup';
 
 let nextId = 0;
 
@@ -75,7 +76,11 @@ export class CfContextMenu {
   });
   private pending: { clientX: number; clientY: number } | null = null;
 
+  /** The point the menu opens at, from the corner of the element, or null when the page opened it. */
+  private at: { x: number; y: number } | null = null;
+
   private stopPresses?: () => void;
+  private hideMenu?: () => void;
 
   private readonly outside = (path: PressPath): void => {
     const menu = this.menuElement();
@@ -98,6 +103,8 @@ export class CfContextMenu {
 
   disconnectedCallback(): void {
     this.stopPresses?.();
+    this.hideMenu?.();
+    this.hideMenu = undefined;
     window.removeEventListener('resize', this.dismiss);
     window.removeEventListener('scroll', this.dismiss, true);
   }
@@ -107,33 +114,43 @@ export class CfContextMenu {
   }
 
   componentDidRender(): void {
-    this.placeAtPointer();
+    this.showMenu();
     this.list.afterRender(this.open);
   }
 
-  // The menu is placed after the render that opened it.
-  private placeAtPointer(): void {
-    if (!this.open || !this.pending) {
+  // The menu is a popover: the browser draws it in the top layer, where no dialog and no part that scrolls cuts it off.
+  private showMenu(): void {
+    const menu = this.menuElement();
+    if (!this.open || !menu) {
+      this.hideMenu?.();
+      this.hideMenu = undefined;
+      this.at = null;
       return;
     }
-    const { clientX, clientY } = this.pending;
+    const { pending } = this;
     this.pending = null;
-    const menu = this.menuElement();
-    if (menu) {
+    if (pending) {
       const host = this.host.getBoundingClientRect();
-      // The menu is positioned against the host. It moves left or up when it would run past the window.
-      let x = clientX - host.left;
-      let y = clientY - host.top;
-      if (clientX + menu.offsetWidth > window.innerWidth) {
-        x = Math.max(0, clientX - menu.offsetWidth - host.left);
-      }
-      if (clientY + menu.offsetHeight > window.innerHeight) {
-        y = Math.max(0, clientY - menu.offsetHeight - host.top);
-      }
-      menu.style.setProperty('--_x', `${x}px`);
-      menu.style.setProperty('--_y', `${y}px`);
+      this.at = { x: pending.clientX - host.left, y: pending.clientY - host.top };
+    }
+    if (!this.hideMenu) {
+      this.hideMenu = showOnPage(menu, this.host, () => this.place(menu));
+    } else if (pending) {
+      this.place(menu);
+    }
+    if (pending) {
       this.list.focus('first');
     }
+  }
+
+  // The menu starts at the point that opened it, or a little inside the element when the page opened it. It moves left or up when it would run past the window.
+  private place(menu: HTMLElement): void {
+    const host = this.host.getBoundingClientRect();
+    const { gap } = pageRoomOf(menu);
+    const [x, y] = [host.left + (this.at?.x ?? gap), host.top + (this.at?.y ?? gap)];
+    const left = x + menu.offsetWidth > window.innerWidth ? Math.max(0, x - menu.offsetWidth) : x;
+    const top = y + menu.offsetHeight > window.innerHeight ? Math.max(0, y - menu.offsetHeight) : y;
+    Object.assign(menu.style, { left: `${left + window.scrollX}px`, top: `${top + window.scrollY}px` });
   }
 
   private menuElement(): HTMLElement | null {
@@ -195,6 +212,7 @@ export class CfContextMenu {
           part="menu"
           id={`${this.uid}-menu`}
           class="cf-dropdown-menu__menu cf-context-menu__menu"
+          popover="manual"
           role="menu"
           aria-label={this.label ?? textOf(this.host, 'actions')}
           onKeyDown={this.list.handleKeydown}

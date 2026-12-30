@@ -75,7 +75,9 @@
     position: absolute;
     inset: auto;
     margin: 0;
-    overflow: visible;
+    /* A popup that is higher than the window scrolls inside itself. */
+    max-block-size: calc(100dvh - 2 * var(--_edge));
+    overflow: auto;
     color: var(--cf-color-text-primary);
     inline-size: max-content;
     text-align: start;

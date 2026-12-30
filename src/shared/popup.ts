@@ -23,6 +23,15 @@ export const opensAbove = (box: DOMRect, needed: number): boolean => {
 export const leftInWindow = (wanted: number, width: number, edge: number): number =>
   Math.min(Math.max(wanted, edge), Math.max(edge, window.innerWidth - edge - width));
 
+/**
+ * The top edge of a surface that is as near as it can be to the wanted one while the surface stays in the window, with the given room kept above and under
+ * it. A surface that is higher than the window stays where it was wanted: the page scrolls to the rest of it.
+ */
+export const topInWindow = (wanted: number, height: number, edge: number): number => {
+  const last = window.innerHeight - edge - height;
+  return last < edge ? wanted : Math.min(Math.max(wanted, edge), last);
+};
+
 export const placePopup = (popup: HTMLElement, anchor: Element, align: MenuAlign = 'start', gap = GAP): PopupPlacement => {
   const box = anchor.getBoundingClientRect();
   const width = popup.offsetWidth;

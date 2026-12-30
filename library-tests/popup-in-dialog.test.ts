@@ -29,6 +29,9 @@ const CASES: readonly Case[] = [
   { name: 'column-chooser', part: 'panel', settings: { columns: COLUMNS, open: true } },
 ];
 
+/** The pickers in windows that are too low for their popup above or under the field. */
+const SHORT = ['date-picker', 'date-range-picker', 'color-picker'].flatMap((name) => [720, 360].map((height) => ({ name, height })));
+
 /** The widths of the window that give the menubar a narrow and a wide bar. */
 const WIDTHS = [600, 1280];
 const MENUS = [{ label: 'File', items: ITEMS }];
@@ -86,6 +89,30 @@ describe.each(ENGINE_NAMES)('a popup inside a modal dialog in %s', (engine) => {
     await registerLibrary(page, [DIALOG, tag]);
     await page.evaluate((menus) => Object.assign(document.querySelector('#field') ?? {}, { menus }), MENUS);
     await page.locator('#field [part="name"]').click();
+    await expect.poll(async () => (await seen(page, 'menu')).height).toBeGreaterThan(150);
+    await expect.poll(() => seen(page, 'menu'), { timeout: 4000 }).toMatchObject({ inWindow: true, hitAtTheEnd: 'field' });
+    await page.close();
+  });
+
+  // A window with too little room above and under the field, and one that is lower than the popup, as on a phone that lies on its side.
+  it.each(SHORT)('keeps the whole popup of $name in a window that is $height high', async ({ name, height }) => {
+    const tag = `${prefix}-${name}`;
+    const page = await openLibraryPage(browser, `<div style="height:${height / 2 - 40}px"></div><${tag} id="field" label="Choice"></${tag}>`);
+    await page.setViewportSize({ width: 1280, height });
+    await registerLibrary(page, [tag]);
+    await page.evaluate(() => Object.assign(document.querySelector('#field') ?? {}, { open: true }));
+    await expect.poll(async () => (await seen(page, 'popup')).height).toBeGreaterThan(150);
+    await expect.poll(() => seen(page, 'popup'), { timeout: 4000 }).toMatchObject({ inWindow: true, hitAtTheEnd: 'field' });
+    await page.close();
+  });
+
+  it('shows the whole context menu, over the edge of the dialog', async () => {
+    const tag = `${prefix}-context-menu`;
+    const page = await openLibraryPage(browser, bodyOf(tag, '<p id="row">A row</p>'));
+    await page.setViewportSize({ width: 1280, height: 1100 });
+    await registerLibrary(page, [DIALOG, tag]);
+    await page.evaluate((items) => Object.assign(document.querySelector('#field') ?? {}, { items }), ITEMS);
+    await page.locator('#row').click({ button: 'right' });
     await expect.poll(async () => (await seen(page, 'menu')).height).toBeGreaterThan(150);
     await expect.poll(() => seen(page, 'menu'), { timeout: 4000 }).toMatchObject({ inWindow: true, hitAtTheEnd: 'field' });
     await page.close();

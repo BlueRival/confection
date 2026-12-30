@@ -96,6 +96,17 @@ describe('putBeside', () => {
     expect(surface.style).toMatchObject({ left: '120px', top: '196px' });
     expect(surface.style.getPropertyValue('--_anchor-size')).toBe('300px');
   });
+
+  it.each([
+    { where: 'above an anchor with too little room above', top: 380, height: 500, above: true, at: '16px' },
+    { where: 'under an anchor with too little room below', top: 360, height: 500, above: false, at: '284px' },
+    { where: 'under an anchor that is out of the window', top: 900, height: 500, above: false, at: '944px' },
+    { where: 'above an anchor, and higher than the window', top: 700, height: 790, above: true, at: '-94px' },
+  ])('keeps the surface whole in the window when it can: $where', ({ top, height, above, at }) => {
+    const { anchor, surface } = parts(top, height);
+    putBeside(surface, anchor, { above, end: false, ...ROOM });
+    expect(surface.style.top).toBe(at);
+  });
 });
 
 describe('showOnPage', () => {

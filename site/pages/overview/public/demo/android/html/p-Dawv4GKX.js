@@ -1,2 +1,0 @@
-const n=8;const t=n=>n.bottom>0&&n.top<window.innerHeight;const o=(n,o)=>{const s=window.innerHeight-n.bottom;return t(n)&&o>s&&n.top>s};const s=(n,t,o)=>Math.min(Math.max(n,o),Math.max(o,window.innerWidth-o-t));const c=(t,s,c="start",a=n)=>{const w=s.getBoundingClientRect();const d=t.offsetWidth;const e=o(w,t.offsetHeight+a);const r=w.right-d>=0;const i=r&&(c==="end"||w.left+d>window.innerWidth);return{above:e,end:i}};export{t as i,s as l,o,c as p};
-//# sourceMappingURL=p-Dawv4GKX.js.map
