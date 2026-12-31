@@ -5,10 +5,13 @@ import { describe, expect, it } from 'vitest';
 import { libraryDescriptionSchema } from '../builder/boundaries/library-description.ts';
 
 const DIST = path.resolve(import.meta.dirname, '..', 'dist');
-const { items, examples, baseClasses, prefix } = libraryDescriptionSchema.parse(JSON.parse(fs.readFileSync(path.join(DIST, 'library.json'), 'utf8')));
-const classes = new Set(
-  [baseClasses, ...items.map((item) => item.classes)].flatMap(({ blocks, elements, variants }) => [...blocks, ...elements, ...variants]),
+const { items, examples, baseClasses, icons, prefix } = libraryDescriptionSchema.parse(
+  JSON.parse(fs.readFileSync(path.join(DIST, 'library.json'), 'utf8')),
 );
+const classes = new Set([
+  ...[baseClasses, ...items.map((item) => item.classes)].flatMap(({ blocks, elements, variants }) => [...blocks, ...elements, ...variants]),
+  ...icons.map((name) => `${prefix}-icon-${name}`),
+]);
 const tags = new Set(items.flatMap(({ components }) => components.map(({ tag }) => tag)));
 const named = (html: string, names: RegExp): string[] =>
   Array.from(html.matchAll(names), ({ groups }) => groups?.['name'] ?? '').flatMap((name) => name.split(/\s+/u));

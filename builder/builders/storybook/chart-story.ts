@@ -42,7 +42,7 @@ export const FORMATS: readonly Format[] = [
   {
     name: 'One value for each label',
     holds:
-      'A list of labels, each with one number. A label can be a day, written as YYYY-MM-DD. In `treemap`, a label can have `children` in place of a number, to any depth.',
+      'A list of labels, each with one number. A label can be a day, written as YYYY-MM-DD. In `treemap`, a label can have `children` in place of a number, to any depth, and in `pyramid-chart` a level can have them to be split into parts.',
     example: "[{ label: 'Storage', value: 41200 }]",
     items: ['chart', 'funnel-chart', 'pie-chart', 'progress-chart', 'proportion-bar', 'pyramid-chart', 'radial-chart', 'treemap', 'waterfall-chart'],
   },
@@ -64,12 +64,6 @@ export const FORMATS: readonly Format[] = [
     holds: 'A list of the ranges that were not operational, exact to the minute. The settings `start` and `end` say which period the strip shows.',
     example: "[{ start: '2026-09-08T02:10Z', end: '2026-09-08T04:25Z', status: 'outage' }]",
     items: ['status-strip'],
-  },
-  {
-    name: 'A status for each cell',
-    holds: 'A list of cells, each with the key of its row, the key of its column, and a status.',
-    example: "[{ row: 'login', column: 'monday', status: 'approved' }]",
-    items: ['matrix-grid'],
   },
   {
     name: 'Points',

@@ -8,7 +8,7 @@ const NAME = /^[\w-]+$/;
 
 const COLOR = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(/i;
 const HOLDS_COLOR = /color|background|fill|stroke|border|outline|shadow/;
-const LENGTH = /(?<![\w-])\d*\.?\d+(?:px|r?em|pt)\b/;
+const LENGTH = /(?<![\w.-])(?:\d+(?:\.\d+)?|\.\d+)(?:px|r?em|pt)\b/;
 const HOLDS_LINE = /^(?:border(?!-(?:collapse|spacing))|outline(?!-offset)|stroke-width|text-decoration-thickness)/;
 const TOKEN = /var\([^)]*\)/g;
 

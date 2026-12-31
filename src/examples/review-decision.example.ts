@@ -29,7 +29,7 @@ const OPTIONS = [
 
 export const example: Example = {
   title: 'Review decision',
-  group: 'Screens',
+  group: 'Pages',
   description:
     'The screen where a reviewer reads a request and its evidence, records one decision with a reason, and submits it. A `grid` with a side column holds the request and the checks as two `key-value-list`s, each check with a `tag`, beside a `card` with the form: a `radio-group`, a `textarea` and a button. After the decision, a `callout` takes the place of the card and says what happens next. The page keeps the choice and the reason, and swaps the card for the callout.',
   samples: [

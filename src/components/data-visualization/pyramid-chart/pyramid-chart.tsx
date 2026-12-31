@@ -1,17 +1,23 @@
 import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfRowChart } from '../../../shared/chart';
-import { HEIGHTS, formatValue } from '../../../shared/chart.helpers';
+import { GLYPH, HEIGHTS, formatValue, wrapLabel } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
-import { SIDE_GAP, shareText, sideColumns, sideName, sideValue, spreadLabels, textWidth } from '../../../shared/chart-parts/chart-parts';
-import { ROW, TOP, WIDEST, levelShapes, pyramidLevels } from './pyramid-chart.helpers';
-import type { LevelShape, PyramidLevel, PyramidPlot } from './pyramid-chart.types';
+import { FONT, SIDE_GAP, shareText } from '../../../shared/chart-parts/chart-parts';
+import { inkClass, shadeClass } from '../../../shared/chart-shades';
+import { outlineOf, pyramidLevels, pyramidPlot, pyramidStops } from './pyramid-chart.helpers';
+import { insideTexts, sideTexts } from './pyramid-chart.parts';
+import type { AmountText, LevelTexts, PyramidLevel, PyramidPart, PyramidPlot, PyramidStop } from './pyramid-chart.types';
 import { textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
 
+// The share of the width that a name beside the pyramid can take.
+const NAME_ROOM = 0.4;
+
 /**
- * A chart that shows the levels of an order as a pyramid, with the top level first. The area of each level follows its value. `data` is
- * [{ label, value }]. A level without a value has no shape and reads "No data".
+ * A chart that shows the levels of an order as a pyramid, with the top level first. All levels have the same height, and the text beside each says how much it
+ * holds. `data` is [{ label, value }]. A level can be split: [{ label, children: [{ label, value }] }], and holds the sum of its parts. A level without a
+ * value reads "No data".
  *
  * @part figure - The figure that holds the plot, the summary, and the data table.
  * @part plot - The focusable plot area.
@@ -27,6 +33,7 @@ import type { TextKey } from '../../../shared/language/english';
     '../../../shared/chart-axis.css',
     '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
+    '../../../shared/chart-shades.css',
     'pyramid-chart.css',
     '../../../shared/skeleton-shape.css',
     'pyramid-chart.host.css',
@@ -36,8 +43,8 @@ import type { TextKey } from '../../../shared/language/english';
 export class CfPyramidChart extends CfRowChart {
   @Element() host!: HTMLElement;
 
-  /** The categorical color of the levels, from 1 to 8. */
-  @Prop() color = 1;
+  /** The categorical color of all levels, from 1 to 8. Without it, the levels take shades of the scale of the palette, the strongest at the top. */
+  @Prop() color?: number;
   /** The name of the column of levels in the table of the data. Without it, the text `level` of the language of the page: "Level" in English. */
   @Prop() categoryLabel?: string;
   /** The name of the column of values in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
@@ -51,135 +58,143 @@ export class CfPyramidChart extends CfRowChart {
   protected override get readUnit(): TextKey {
     return 'unitLevel';
   }
+  private get stops(): PyramidStop[] {
+    return pyramidStops(this.levels);
+  }
   protected override get points(): ChartPoint[] {
-    return this.levels.map(({ label, value }) => ({ label, value }));
+    return this.stops.map(({ label, value, series }) => ({ label, value, ...(series === undefined ? {} : { series }) }));
   }
   protected override get tableColumns(): string[] {
     return [this.categoryLabel ?? textOf(this.host, 'level'), this.valueLabel ?? textOf(this.host, 'value'), textOf(this.host, 'shareOfTheTotal')];
   }
   protected override get tableRows(): string[][] {
-    return this.levels.map(({ label, value, share }) => [label, formatValue(value, this.fmt), share === null ? '' : shareText(share)]);
+    return this.stops.map(({ label, series, value, share }) => [
+      series === undefined ? label : `${series}, ${label}`,
+      formatValue(value, this.fmt),
+      share === null ? '' : shareText(share),
+    ]);
   }
 
   // The texts of the levels need their own rows, so a pyramid with many levels is taller than its size.
   override get height(): number {
-    return Math.max(HEIGHTS[this.size] ?? HEIGHTS.md, TOP * 2 + this.levels.length * ROW);
+    return this.measure(this.width).height;
   }
 
   protected override reading(i: number = this.active): ChartReading | null {
-    const level = this.levels[i];
-    if (!level) {
+    const stop = this.stops[i];
+    if (!stop) {
       return null;
     }
-    const value = formatValue(level.value, this.fmt);
-    return { label: level.label, value: level.share === null ? value : textOf(this.host, 'ofTotal', { value, share: shareText(level.share) }) };
+    const value = formatValue(stop.value, this.fmt);
+    return {
+      label: stop.series === undefined ? stop.label : `${stop.series}, ${stop.label}`,
+      value: stop.share === null ? value : textOf(this.host, 'ofTotal', { value, share: shareText(stop.share) }),
+    };
   }
 
   protected override renderTooltip(): VNode | null {
-    const level = this.levels[this.active];
-    if (!level) {
+    const [stop, reading] = [this.stops[this.active], this.reading()];
+    if (!stop || !reading) {
       return null;
     }
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
-        <span class="cf-chart-tooltip__value">{formatValue(level.value, this.fmt)}</span>
-        <span class="cf-chart-tooltip__label">{level.label}</span>
-        {level.share === null ? null : (
-          <span class="cf-chart-tooltip__label">{textOf(this.host, 'percentOfTotal', { share: shareText(level.share) })}</span>
+        <span class="cf-chart-tooltip__value">{formatValue(stop.value, this.fmt)}</span>
+        <span class="cf-chart-tooltip__label">{reading.label}</span>
+        {stop.share === null ? null : (
+          <span class="cf-chart-tooltip__label">{textOf(this.host, 'percentOfTotal', { share: shareText(stop.share) })}</span>
         )}
       </div>
     );
   }
 
-  private measure(w: number): PyramidPlot {
+  // The texts of every level, with names cut to the room beside the pyramid.
+  private get texts(): LevelTexts[] {
     const { levels } = this;
     const large = levels.some(({ value }) => (value ?? 0) >= 100000);
-    const text = (v: number | null): string => formatValue(v, { ...this.fmt, compact: large });
-    const {
-      lines,
-      left,
-      right: edge,
-    } = sideColumns(w, {
-      names: levels.map(({ label }) => label),
-      values: levels.map(({ value }) => text(value)),
-      shares: levels.map((level) => this.shareOf(level)),
+    const amount = ({ value, share }: PyramidPart): AmountText => ({
+      value: formatValue(value, { ...this.fmt, compact: large }),
+      share: share === null ? '' : `(${shareText(share)})`,
     });
-    const height = this.height - TOP * 2;
-    const base = Math.max(0, Math.min(edge - left, height * WIDEST));
-    // The values stand beside the base, not at the far edge of a wide container, so each stays close to its level.
-    const triangle = { center: left + base / 2, top: TOP, height, base };
-    const shapes = levelShapes(levels, triangle);
-    const rows = spreadLabels(
-      shapes.map(({ y0, y1 }) => (y0 + y1) / 2),
-      { gap: ROW, lo: TOP + ROW / 2, hi: this.height - TOP - ROW / 2 },
-    );
-    return { levels, lines, right: left + base, shift: Math.max(0, edge - left - base) / 2, triangle, shapes, rows, text };
+    const chars = Math.max(8, Math.min(24, Math.floor((this.width * NAME_ROOM) / (FONT * GLYPH))));
+    return levels.map((level) => ({
+      ...amount(level),
+      name: wrapLabel(level.label, chars),
+      parts: level.parts.map((part) => ({ ...amount(part), label: part.label })),
+    }));
   }
 
-  private shareOf({ share }: PyramidLevel): string {
-    return share === null ? '' : shareText(share);
+  private measure(w: number): PyramidPlot {
+    return pyramidPlot(this.texts, [w, HEIGHTS[this.size] ?? HEIGHTS.md]);
   }
 
   protected override renderPlot(w: number): VNode | null {
-    if (!this.levels.length) {
+    const { levels, texts } = this;
+    if (!levels.length) {
       return null;
     }
-    const m = this.measure(w);
+    const plot = this.measure(w);
     return (
-      <g transform={`translate(${m.shift},0)`}>
-        {m.levels.map((level, i) => this.renderTexts(m, level, i))}
-        {m.shapes.map((shape, i) => this.renderLevel(m, shape, i))}
+      <g transform={`translate(${plot.shift},0)`}>
+        {levels.map((level, i) => (
+          <Fragment>
+            {this.renderSide(plot, texts[i], i)}
+            {(level.parts.length > 0 ? level.parts : [level]).map((_, part, all) => this.renderShape(plot, { level: i, part, count: all.length }))}
+          </Fragment>
+        ))}
       </g>
     );
   }
 
-  // The texts of one level and the area around them that a pointer can reach.
-  private renderTexts(m: PyramidPlot, level: PyramidLevel, i: number): VNode {
-    const y = m.rows[i] ?? 0;
+  private isActive({ level, part, split }: { level: number; part: number; split: boolean }): boolean {
+    const stop = this.stops[this.active];
+    return stop?.level === level && (stop.part === part || stop.part === -1 || !split);
+  }
+  private read(level: number, part: number): void {
+    this.active = this.stops.findIndex((stop) => stop.level === level && stop.part === part);
+  }
+
+  // The texts beside a level, the line to them, and the area around them that a pointer can reach.
+  private renderSide(plot: PyramidPlot, texts: LevelTexts | undefined, i: number): VNode {
+    const { y0, y1, b0, b1 } = outlineOf(plot, i, [0, 1]);
+    const [x, y] = [plot.base + SIDE_GAP * 2, (y0 + y1) / 2];
     return (
       <Fragment>
-        <rect
-          class="cf-chart-axis__hit"
-          x={-m.shift}
-          y={y - ROW / 2}
-          width={this.width}
-          height={ROW}
-          onPointerEnter={() => {
-            this.active = i;
-          }}
-        ></rect>
-        {sideName(m.lines[i] ?? [], y, i === this.active)}
-        {sideValue({ value: m.text(level.value), share: this.shareOf(level) }, m.right + SIDE_GAP, y)}
+        <rect class="cf-chart-axis__hit" x={-plot.shift} y={y0} width={this.width} height={plot.step} onPointerEnter={() => this.read(i, -1)}></rect>
+        <path class="cf-chart-axis__leader" d={`M${(b0 + b1) / 2 + SIDE_GAP},${y}H${x - SIDE_GAP / 2}`} pointer-events="none"></path>
+        {texts ? sideTexts(texts, [x, y], plot.inside) : null}
       </Fragment>
     );
   }
 
-  // One level: its shape, and the line from its name to its edge.
-  private renderLevel(
-    { triangle: { center, base }, lines, rows, shift }: PyramidPlot,
-    { y0, y1, half0, half1 }: LevelShape,
-    i: number,
-  ): VNode | null {
-    const active = i === this.active;
-    const [middle, half] = [(y0 + y1) / 2, (half0 + half1) / 2];
+  // One level, or one part of a split level, with its text on it.
+  private renderShape(plot: PyramidPlot, { level, part, count }: { level: number; part: number; count: number }): VNode {
+    const split = (this.levels[level]?.parts.length ?? 0) > 0;
+    const active = this.isActive({ level, part, split });
+    const outline = outlineOf(plot, level, [part, count]);
+    const { y0, y1, a0, b0, a1, b1 } = outline;
     if (active) {
-      this.anchor = { x: center + shift, y: y0, below: y1, half };
+      const whole = this.stops[this.active]?.part === -1 ? outlineOf(plot, level, [0, 1]) : outline;
+      this.anchor = {
+        x: (whole.a0 + whole.b0 + whole.a1 + whole.b1) / 4 + plot.shift,
+        y: y0,
+        below: y1,
+        half: (whole.b0 + whole.b1 - whole.a0 - whole.a1) / 4,
+      };
     }
-    if (y1 === y0) {
-      return null;
-    }
-    const name = Math.max(...(lines[i] ?? []).map((line) => textWidth(line))) + 6;
-    const bend = Math.max(name, center - base / 2 - SIDE_GAP / 2);
+    const shown = split ? this.levels[level]?.parts[part] : this.levels[level];
+    const color = shown?.value === null ? 'cf-pyramid-chart__level--empty' : shadeClass(level, this.levels.length, this.color);
+    const texts = split && plot.inside ? this.texts[level]?.parts[part] : undefined;
     return (
       <Fragment>
-        <path class="cf-chart-axis__leader" d={`M${name},${rows[i]} L${bend},${rows[i]} L${center - half},${middle}`} pointer-events="none"></path>
         <path
-          class={`cf-pyramid-chart__level cf-pyramid-chart__level--s${this.color} ${active ? 'cf-pyramid-chart__level--active' : ''}`}
-          d={`M${center - half0},${y0} L${center + half0},${y0} L${center + half1},${y1} L${center - half1},${y1} Z`}
-          onPointerEnter={() => {
-            this.active = i;
-          }}
+          class={`cf-pyramid-chart__level ${color} ${active ? 'cf-pyramid-chart__level--active' : ''}`}
+          d={`M${a0},${y0}L${b0},${y0}L${b1},${y1}L${a1},${y1}Z`}
+          onPointerEnter={() => this.read(level, split ? part : -1)}
         ></path>
+        {texts
+          ? insideTexts(texts, outline, shown?.value === null ? 'cf-pyramid-chart__value' : inkClass(level, this.levels.length, this.color))
+          : null}
       </Fragment>
     );
   }

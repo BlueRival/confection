@@ -14,7 +14,7 @@ const DETAILS = `<cf-card variant="subtle" heading="Request details" heading-lev
 
 export const example: Example = {
   title: 'Approval request',
-  group: 'Screens',
+  group: 'Pages',
   description:
     'A request on its way from submission through review to a decision: where it stands, who acts next and by when, and what happened so far. A `card` holds the number with a `tag`, the stages as a horizontal `timeline`, a `callout` for the next step, and the actions of the requester. The history is a second `timeline`, newest first. The details of the request stand in a `card` in the side column of a `grid`. The page sets the status of each stage and shows the buttons that fit the state; confirm a withdrawal with a `dialog`.',
   samples: [

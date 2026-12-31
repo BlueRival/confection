@@ -66,9 +66,10 @@ describe('templateProblems', () => {
     expect(wrongIn('<slot each="topic in topics" name="{topic.value}"></slot>', { slots: { sales: 'For sales.' } })).toEqual([]);
   });
 
-  it('reads a long stylesheet whose comments never end in no noticeable time', () => {
+  it('reads a long number, and comments that never end, in no noticeable time', () => {
     const start = performance.now();
     expect(styleProblems('/*'.repeat(100_000) + '--'.repeat(100_000))).toEqual([]);
+    expect(styleProblems(`.x { border-width: ${'1'.repeat(100_000)}; }`)).toEqual([]);
     expect(performance.now() - start).toBeLessThan(500);
   });
 

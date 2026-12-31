@@ -1,39 +1,45 @@
 @layer cf.elements {
-  .cf-pyramid-chart__level--s1 {
-    fill: var(--cf-color-dataviz-categorical-1);
-  }
-  .cf-pyramid-chart__level--s2 {
-    fill: var(--cf-color-dataviz-categorical-2);
-  }
-  .cf-pyramid-chart__level--s3 {
-    fill: var(--cf-color-dataviz-categorical-3);
-  }
-  .cf-pyramid-chart__level--s4 {
-    fill: var(--cf-color-dataviz-categorical-4);
-  }
-  .cf-pyramid-chart__level--s5 {
-    fill: var(--cf-color-dataviz-categorical-5);
-  }
-  .cf-pyramid-chart__level--s6 {
-    fill: var(--cf-color-dataviz-categorical-6);
-  }
-  .cf-pyramid-chart__level--s7 {
-    fill: var(--cf-color-dataviz-categorical-7);
-  }
-  .cf-pyramid-chart__level--s8 {
-    fill: var(--cf-color-dataviz-categorical-8);
+  /* The line around a shape has the color of the shape, so its corners are a little round. The drawing leaves room for the line. */
+  .cf-pyramid-chart__level {
+    stroke: currentColor;
+    stroke-width: 4px;
+    stroke-linejoin: round;
   }
 
   .cf-pyramid-chart__level--active {
     stroke: var(--cf-color-text-primary);
-    stroke-width: var(--cf-border-width-thick);
+  }
+
+  .cf-pyramid-chart__level--empty {
+    fill: var(--cf-color-background-surface-subtle);
+    stroke: var(--cf-color-border-subtle);
+  }
+
+  .cf-pyramid-chart__name {
+    fill: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-md-font-size);
+  }
+
+  .cf-pyramid-chart__value {
+    fill: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-size: var(--cf-type-label-sm-font-size);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cf-pyramid-chart__inside {
+    font-family: var(--cf-type-label-sm-font-family);
+    font-size: var(--cf-type-label-sm-font-size);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cf-pyramid-chart__inside-name {
+    font-weight: var(--cf-font-weight-semibold);
   }
 
   @media (forced-colors: active) {
-    .cf-pyramid-chart__level {
-      fill: CanvasText;
-    }
-
     .cf-pyramid-chart__level--active {
       stroke: Highlight;
     }

@@ -1,4 +1,4 @@
-import type { Example } from '../../spec-support/sample.ts';
+import type { Example, SampleValue } from '../../spec-support/sample.ts';
 
 const SERVICES: readonly (readonly [string, string])[] = [
   ['Project requests', 'Create and manage projects.'],
@@ -22,13 +22,45 @@ const INCIDENTS = [
   { start: '2026-09-08T02:10Z', end: '2026-09-08T04:25Z', status: 'outage', note: 'Regional network fault.' },
   { start: '2026-10-14T14:05Z', end: '2026-10-14T15:20Z', status: 'degraded', note: 'Elevated error rate.' },
 ];
+const history = (id: string, name: string, state: string, uptime: string): string =>
+  `<section class="cf-stack cf-stack--tight"><div class="cf-cluster cf-cluster--between"><h3 class="cf-heading cf-heading--title-md">${name}</h3><div class="cf-cluster"><span class="cf-caption-text">${uptime} in 90 days</span><cf-status state="${state}"></cf-status></div></div><cf-status-strip hide-legend hide-table data-inner="${id}"></cf-status-strip></section>`;
+const strip = (name: string, data: readonly SampleValue[]): Record<string, SampleValue> => ({
+  label: `${name}, status for the last 90 days`,
+  start: '2026-08-02',
+  end: '2026-10-30',
+  finest: 'hour',
+  data: [...data],
+});
 
 export const example: Example = {
   title: 'Status page',
   group: 'Pages',
   description:
-    'A page that says whether each service works now, what is wrong, and how the last 90 days went. The answer comes first, as a strong `callout` in the color of the state. Under it, a `grid` holds the open incidents and the planned work as `card`s, each with a `tag` for its stage. The services are a `key-value-list` with a `status` on each row. The history is a `status-strip` of the days and a `table` of the numbers. Use the same words for a state everywhere on the page.',
+    'A page that says whether each service works now, what is wrong, and how the last 90 days went. The answer comes first, as a strong `callout` in the color of the state. Under it, a `grid` holds the open incidents and the planned work as `card`s, each with a `tag` for its stage. The services are a `key-value-list` with a `status` on each row. The history is a `status-strip` of the days: one for each service, under one legend, or one strip and a `table` of the numbers. Use the same words for a state everywhere on the page.',
   samples: [
+    {
+      name: 'Four services, with the last 90 days of each',
+      html: `<div class="cf-container cf-container--flush"><div class="cf-stack cf-stack--loose">
+  <header class="cf-stack"><h1 class="cf-page-title">Parcel desk status</h1><cf-callout variant="warning" strong heading="Label printing is slow"><p>Labels take up to 2 minutes. All other services work. Next update at 15:15 UTC.</p></cf-callout></header>
+  <section class="cf-stack cf-stack--loose">
+    <div class="cf-stack cf-stack--tight"><h2 class="cf-section-heading">The last 90 days</h2><cf-status-strip legend-only></cf-status-strip><p class="cf-caption-text">The shorter a block, the worse the day was. A block in the middle is planned maintenance. Choose a day to see its hours.</p></div>
+    ${history('web', 'Website', 'operational', '99.98%')}${history('tracking', 'Tracking', 'operational', '99.62%')}${history('labels', 'Label printing', 'degraded', '99.96%')}${history('messages', 'Messages to customers', 'operational', '100%')}
+  </section>
+  <section class="cf-stack"><h2 class="cf-section-heading">What happened</h2><cf-timeline><cf-timeline-event heading="Label printing is slow" time="Today, 14:05 UTC" datetime="2026-10-30T14:05" status="warning">A printer queue is full. We add more machines.</cf-timeline-event><cf-timeline-event heading="New label printers" time="October 3, 2026, 22:00 to 02:00 UTC" datetime="2026-10-03" status="info">Planned maintenance. No labels were printed for 4 hours.</cf-timeline-event><cf-timeline-event heading="Tracking was down for 2 hours" time="September 8, 2026" datetime="2026-09-08" status="error">A network fault in one region. <a class="cf-link" href="#report">Read the report</a></cf-timeline-event><cf-timeline-event heading="The website was slow for 25 minutes" time="August 18, 2026" datetime="2026-08-18" status="warning">Too many visitors after a sale. We doubled the servers.</cf-timeline-event></cf-timeline></section>
+</div></div>`,
+      inner: {
+        web: strip('Website', [{ start: '2026-08-18T09:40Z', end: '2026-08-18T10:05Z', status: 'degraded', note: 'Slow pages.' }]),
+        tracking: strip('Tracking', [
+          { start: '2026-09-08T02:10Z', end: '2026-09-08T04:25Z', status: 'outage', note: 'Network fault.' },
+          { start: '2026-09-08T04:25Z', end: '2026-09-08T10:25Z', status: 'partial', note: 'Regions came back one by one.' },
+        ]),
+        labels: strip('Label printing', [
+          { start: '2026-10-03T22:00Z', end: '2026-10-04T02:00Z', status: 'maintenance', note: 'New printers.' },
+          { start: '2026-10-30T14:05Z', status: 'degraded', note: 'A printer queue is full.' },
+        ]),
+        messages: strip('Messages to customers', []),
+      },
+    },
     {
       name: 'Everything works, and work is planned',
       html: `<div class="cf-container cf-container--flush"><div class="cf-stack cf-stack--loose">

@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (212)
+## Components and layouts (211)
 
 | Element                              | Entry                                                                                                                      |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
@@ -144,7 +144,6 @@ each spec file.
 | data-visualization/gantt-chart       | [elements/components/data-visualization/gantt-chart.md](elements/components/data-visualization/gantt-chart.md)             |
 | data-visualization/gauge             | [elements/components/data-visualization/gauge.md](elements/components/data-visualization/gauge.md)                         |
 | data-visualization/heatmap           | [elements/components/data-visualization/heatmap.md](elements/components/data-visualization/heatmap.md)                     |
-| data-visualization/matrix-grid       | [elements/components/data-visualization/matrix-grid.md](elements/components/data-visualization/matrix-grid.md)             |
 | data-visualization/progress-chart    | [elements/components/data-visualization/progress-chart.md](elements/components/data-visualization/progress-chart.md)       |
 | data-visualization/pie-chart         | [elements/components/data-visualization/pie-chart.md](elements/components/data-visualization/pie-chart.md)                 |
 | data-visualization/proportion-bar    | [elements/components/data-visualization/proportion-bar.md](elements/components/data-visualization/proportion-bar.md)       |

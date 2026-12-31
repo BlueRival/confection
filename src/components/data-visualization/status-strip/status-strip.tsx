@@ -58,6 +58,8 @@ export class CfStatusStrip extends CfRowChart {
   @Prop() step: StripStep = 'day';
   /** The shortest step that a person can open: with `minute`, a day opens into its hours, and an hour into its minutes. Without it, blocks do not open. */
   @Prop() finest?: StripStep;
+  /** Draws the legend alone. A page with a strip for each of several services shows one legend, and gives the strips `hide-legend`, which also hides the line that says that a block opens. */
+  @Prop() legendOnly = false;
   /** The statuses that the page uses, in the order of the legend. A range with another status is left out. Without a list, all five are used. */
   @Prop() statuses?: StripStatus[];
   /** The period that is open, as the starts of the blocks that lead to it: `['2026-09-08', '2026-09-08T02:00Z']`. An empty list shows the whole strip. */
@@ -269,7 +271,8 @@ export class CfStatusStrip extends CfRowChart {
 
   // The way back, and the line that says that a block opens.
   private renderWay(): VNode | null {
-    const { views, opens } = this;
+    const { views } = this;
+    const opens = this.opens && !this.hideLegend;
     const [whole] = views;
     if (!whole || (views.length === 1 && !opens)) {
       return null;
@@ -292,7 +295,7 @@ export class CfStatusStrip extends CfRowChart {
     return [this.renderWay(), ...super.renderBody()].filter((node): node is VNode => node !== null);
   }
 
-  protected override renderLegend(): VNode | null {
+  protected override renderLegend(): VNode {
     const used: string[] = [...(this.statuses ?? ALL_STATUSES), ...(this.ranges.some(({ status }) => status === 'nodata') ? ['nodata'] : [])];
     return (
       <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'status')}>
@@ -309,6 +312,9 @@ export class CfStatusStrip extends CfRowChart {
   }
 
   override renderLoaded(): VNode {
+    if (this.legendOnly) {
+      return this.renderLegend();
+    }
     if (!this.blocks.length) {
       return <ChartEmpty size="sm" heading={this.emptyHeading ?? textOf(this.host, 'noStatusHistory')} text={this.emptyText} icon="clock" />;
     }

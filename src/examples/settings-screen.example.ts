@@ -53,7 +53,7 @@ const screen = (selected: number): string =>
 
 export const example: Example = {
   title: 'Settings screen',
-  group: 'Screens',
+  group: 'Pages',
   description:
     'The settings of one thing in groups, with a menu at the side and one group showing at a time. It is `tabs` with the tabs down the side: each panel has a label and an icon, and choosing a tab shows its group. A group opens with a `section-heading` and a line of `caption-text`. A setting that saves at once is a `switch`. Settings that save together stand in a `form` with its buttons under a `divider` and an `inline-message` that says whether there are unsaved changes. An action that cannot be undone is a row with its consequence in words and a secondary button, and the page asks again in a dialog.',
   samples: [

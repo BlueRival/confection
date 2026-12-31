@@ -39,19 +39,31 @@ export const samples: readonly Sample[] = [
     html: '',
   },
   {
-    name: 'Support requests by level, small',
+    name: 'Staff by level, two levels split into parts',
     tag: 'cf-pyramid-chart',
     settings: {
-      label: 'Support requests by level',
-      size: 'sm',
-      color: 2,
-      valueLabel: 'Requests',
+      label: 'Staff by level and place of work',
+      valueLabel: 'People',
       data: [
-        { label: 'Engineering', value: 40 },
-        { label: 'Specialist', value: 160 },
-        { label: 'First contact', value: 600 },
+        { label: 'Directors', value: 12 },
+        { label: 'Managers', value: 48 },
+        {
+          label: 'Team leads',
+          children: [
+            { label: 'Stores', value: 80 },
+            { label: 'Office', value: 50 },
+          ],
+        },
+        {
+          label: 'Staff',
+          children: [
+            { label: 'Stores', value: 420 },
+            { label: 'Warehouse', value: 120 },
+            { label: 'Office', value: 70 },
+          ],
+        },
       ],
-      summary: 'The first contact resolves three of four requests.',
+      summary: 'Half of all people are staff in the stores.',
     },
     html: '',
   },

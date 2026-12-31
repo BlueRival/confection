@@ -5,7 +5,7 @@ import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { CfSkeletonElement, DEFAULT_SKELETON_ROWS, lineShape, skeletonColumns, skeletonLabel } from '../../../shared/skeleton';
 import { restHeight, setSplitter, type Pieces, type SheetBreak } from '../../../shared/sheet-parts';
-import { cellContent } from './table.helpers';
+import { cellContent, dataCell, fillOf } from './table.helpers';
 import type { TableCell, TableColumn } from './table.types';
 import { textOf } from '../../../shared/language/language';
 
@@ -25,6 +25,9 @@ const DEFAULTS = {
  * (`neutral`, `info`, `success`, `warning`, or `error`), `{ amount, direction, sentiment }` is a tag with the direction of the change,
  * `{ text, href }` is a link, and `{ slot }` holds a tag or other content of your own. `totals` is the values of the totals
  * row for the columns after the first.
+ *
+ * With `fill-cells`, a cell with a `tone` is filled with the color of the tone, for a table whose cells say a state for each pair of a row and a column.
+ * Its `icon` stands before its text, and `iconOnly` shows the icon alone: the text is still read aloud.
  *
  * A cell that holds a tag, a control, or a chart names a slot, and the children of the table that have that slot name
  * are drawn in the cell. Name the slot `<column>-<row>`, for example `status-api-gateway`, so that the markup reads as a
@@ -53,6 +56,7 @@ const DEFAULTS = {
     '../../../shared/visually-hidden-text.css',
     'table.css',
     'table-on-sheets.css',
+    'table-filled.css',
     '../../actions/link/link.css',
     '../../../shared/skeleton-shape.css',
     'table.host.css',
@@ -74,6 +78,8 @@ export class CfTable extends CfSkeletonElement {
   @Prop({ reflect: true }) striped = false;
   /** Uses less space for each row. */
   @Prop({ reflect: true }) compact = false;
+  /** Fills each cell that has a tone with the color of the tone, in place of a tag in the cell. */
+  @Prop({ reflect: true }) fillCells = false;
   /** Draws each row as a block on a narrow page. */
   @Prop({ reflect: true }) stacked = false;
   /** The header of the totals row. */
@@ -132,6 +138,7 @@ export class CfTable extends CfSkeletonElement {
       'cf-table--striped': this.striped,
       'cf-table--compact': this.compact,
       'cf-table--stacked': this.stacked,
+      'cf-table--filled': this.fillCells,
       'cf-table--on-sheets': this._breaks !== undefined,
     };
   }
@@ -249,8 +256,14 @@ export class CfTable extends CfSkeletonElement {
               {cellContent(row[index])}
             </th>
           ) : (
-            <td part="cell" class={{ 'cf-table__cell': true, 'cf-numeric-cell': Boolean(column.numeric) }} data-label={column.label} role="cell">
-              {cellContent(row[index])}
+            <td
+              part="cell"
+              class={{ 'cf-table__cell': true, 'cf-numeric-cell': Boolean(column.numeric) }}
+              data-label={column.label}
+              data-fill={fillOf(row[index], this.fillCells)}
+              role="cell"
+            >
+              {dataCell(row[index], this.fillCells)}
             </td>
           ),
         )}
@@ -287,7 +300,12 @@ export class CfTable extends CfSkeletonElement {
         role="region"
         aria-label={this.label || textOf(this.host, this.caption ? 'captionScrollable' : 'tableScrollable', { caption: this.caption })}
       >
-        <table part="table" class={this.tableClasses()} role="table">
+        <table
+          part="table"
+          class={this.tableClasses()}
+          style={this.fillCells ? { '--_states': String(Math.max(1, this.columns.length - 1)) } : {}}
+          role="table"
+        >
           {this.renderCaption()}
           <thead part="head" class="cf-table__head" role="rowgroup">
             <tr class="cf-table__row" role="row">

@@ -52,7 +52,7 @@ const SPEND_ROWS = {
 
 export const example: Example = {
   title: 'Dashboard',
-  group: 'Screens',
+  group: 'Pages',
   description:
     'The state of one thing at a glance: a few key figures, then cards that each answer one question and link to the report behind it. The top is a `cluster` of the `page-title` and the controls of the page. The key figures are a `metric-strip`. The cards stand in `grid`s with a side column, so that a wide card and a narrow one share a row. Each `card` says in its `meta` when its data was updated, opens with the one sentence the reader needs, and ends with a link in its footer.',
   samples: [

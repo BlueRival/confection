@@ -1,0 +1,113 @@
+/* A table whose cells are filled with the color of their state. The cells stand apart, so the pattern of the states is seen before any word is read. */
+@layer cf.elements {
+  .cf-table--filled {
+    padding: var(--cf-space-100);
+    border-collapse: separate;
+    border-spacing: var(--cf-space-050);
+  }
+
+  .cf-table--filled .cf-table__header-cell {
+    background: none;
+    border-block-end: 0;
+    /* The columns of the states have one width, and the names of the rows a quarter of the table. */
+    inline-size: calc(75% / var(--_states));
+    padding-inline: var(--cf-space-100);
+    text-align: center;
+    white-space: normal;
+  }
+
+  .cf-table--filled .cf-table__header-cell:first-child {
+    inline-size: 25%;
+    text-align: start;
+  }
+
+  .cf-table--filled .cf-table__cell {
+    padding: var(--cf-space-100);
+  }
+
+  .cf-table--filled [data-fill] {
+    --_fill: var(--cf-color-status-neutral-background);
+    --_ink: var(--cf-color-status-neutral-text);
+    border-radius: var(--cf-radius-control);
+    background: var(--_fill);
+    color: var(--_ink);
+    text-align: center;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cf-table--filled [data-fill="success"] {
+    --_fill: var(--cf-color-status-success-background);
+    --_ink: var(--cf-color-status-success-text);
+  }
+
+  .cf-table--filled [data-fill="warning"] {
+    --_fill: var(--cf-color-status-warning-background);
+    --_ink: var(--cf-color-status-warning-text);
+  }
+
+  .cf-table--filled [data-fill="error"] {
+    --_fill: var(--cf-color-status-error-background);
+    --_ink: var(--cf-color-status-error-text);
+  }
+
+  .cf-table--filled [data-fill="info"] {
+    --_fill: var(--cf-color-status-info-background);
+    --_ink: var(--cf-color-status-info-text);
+  }
+
+  .cf-table__state {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--cf-space-050);
+    vertical-align: middle;
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+  }
+
+  .cf-table__state-icon {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+  }
+
+  /* A page wide enough for the table shows the icon alone. In the stacked form there is room for the word. */
+  @container (width >= 480px) {
+    .cf-table__state-word--hidden {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  /* Stacked: the name of the column and the state are the two ends of one filled line. */
+  @container (width < 480px) {
+    .cf-table--filled .cf-table__row {
+      border-block-end: 0;
+    }
+
+    .cf-table--filled [data-fill] {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      margin-block-end: var(--cf-space-050);
+      padding: var(--cf-space-100) var(--cf-space-150);
+    }
+
+    .cf-table--filled [data-fill]::before {
+      color: inherit;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .cf-table--filled [data-fill] {
+      border: var(--cf-border-width-thin) solid CanvasText;
+    }
+  }
+}

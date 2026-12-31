@@ -1,4 +1,4 @@
-// The box a drawn mark covers, read from its path. The paths of the charts use only the absolute commands M, H, V, L, Q and Z.
+// The box a drawn mark covers, read from its path. The paths of the charts use only the absolute commands M, H, V, L, Q, C and Z. A curve counts with its two ends.
 export interface MarkBox {
   readonly x0: number;
   readonly x1: number;
@@ -17,7 +17,7 @@ export function boxOfPath(d: string | null | undefined): MarkBox | null {
   const ys: number[] = [];
   let x = 0;
   let y = 0;
-  for (const [, command = '', rest = ''] of d.matchAll(/([MHVLQ])([^MHVLQZ]*)/g)) {
+  for (const [, command = '', rest = ''] of d.matchAll(/([MHVLQC])([^MHVLQCZ]*)/g)) {
     const numbers = rest
       .split(/[\s,]+/)
       .filter((n) => n !== '')

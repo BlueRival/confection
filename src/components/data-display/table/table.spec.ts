@@ -18,6 +18,22 @@ describe('table', () => {
     expect(textsOf(host, 'tbody tr')).toEqual(['Plain']);
   });
 
+  it('fills the cells that have a tone, with an icon and a word that is still read when the icon stands alone', async () => {
+    const settings = {
+      columns: [{ label: 'Control' }, { label: 'Shop' }, { label: 'Archive' }, { label: 'Note' }],
+      rows: [['Backups', { text: 'Met', tone: 'success', icon: 'check', iconOnly: true }, { text: 'Not met', tone: 'error' }, 'Checked in May']],
+    };
+    const host = await mountElement('cf-table', { ...settings, fillCells: true });
+    const cells = allInside(host, 'td');
+    expect(cells.map((cell) => cell.getAttribute('data-fill'))).toEqual(['success', 'error', null]);
+    expect(cells.map((cell) => cell.textContent)).toEqual(['Met', 'Not met', 'Checked in May']);
+    expect(allInside(host, 'td svg').map((icon) => icon.getAttribute('data-icon'))).toEqual(['check']);
+    expect(textsOf(host, '.cf-table__state-word--hidden')).toEqual(['Met']);
+    const plain = await mountElement('cf-table', settings);
+    expect(allInside(plain, 'cf-tag')).toHaveLength(2);
+    expect(allInside(plain, '[data-fill]')).toHaveLength(0);
+  });
+
   it('leaves room and shows its header row again before a row that starts a sheet of paper', async () => {
     const host = await mountElement('cf-table', {
       columns: [{ label: 'City' }, { label: 'Desks' }],
@@ -52,6 +68,9 @@ checkContract(import.meta.dirname, samples, {
   // For a table that is written in HTML.
   classes: [
     'cf-numeric-cell--total',
+    // For filled cells, which the test above and the example "Status matrix" draw.
+    'cf-table__state-icon',
+    'cf-table__state-word--hidden',
     // For a table in a document canvas, which the test above and library-tests/document-canvas.test.ts draw.
     'cf-table--on-sheets',
     'cf-table__row--ends-sheet',

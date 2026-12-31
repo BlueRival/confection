@@ -1,0 +1,2 @@
+import"./p-14A1NQIB.js";import{t as e}from"./p-Ltg0uoV3.js";const s={increase:"increase",decrease:"decrease",none:"noChange"};const o=(o,n)=>`${e(o,s[n])} `;export{o as c};
+//# sourceMappingURL=p-NILPRQX5.js.map

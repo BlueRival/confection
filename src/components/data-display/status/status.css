@@ -92,7 +92,9 @@
     color: var(--cf-color-text-secondary);
   }
 
+  /* The state keeps its words whole: the text beside it gives way first. */
   .cf-status__label {
+    overflow-wrap: break-word;
     font-weight: var(--cf-font-weight-semibold);
   }
 

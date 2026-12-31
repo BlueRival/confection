@@ -228,6 +228,11 @@ export interface ChartRow {
   [field: string]: FieldValue;
 }
 
+const isRow = (value: FieldValue): value is ChartRow =>
+  typeof value === 'object' && value !== null && !Array.isArray(value) && !(value instanceof Date);
+/** The rows inside a row, at any depth of the data. */
+export const childrenOf = ({ children }: ChartRow): ChartRow[] => (Array.isArray(children) ? children.filter(isRow) : []);
+
 /** The value that became the active reading: its place in the order of reading, its label in the data, and its value, or its values by series. */
 export interface ChartFocus {
   index: number;
