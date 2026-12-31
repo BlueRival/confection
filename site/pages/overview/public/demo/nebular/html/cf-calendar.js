@@ -1,2 +1,2 @@
-import{C as o,d as s}from"./p-Napi_QgC.js";const p=o;const t=s;export{p as CfCalendar,t as defineCustomElement};
+import{C as s,d as o}from"./p-DV1gsNjV.js";const t=s;const p=o;export{t as CfCalendar,p as defineCustomElement};
 //# sourceMappingURL=cf-calendar.js.map
