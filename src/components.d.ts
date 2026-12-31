@@ -5836,8 +5836,9 @@ export namespace Components {
         "name": string;
     }
     /**
-     * A chart that shows the levels of an order as a pyramid, with the top level first. The area of each level follows its value. `data` is
-     * [{ label, value }]. A level without a value has no shape and reads "No data".
+     * A chart that shows the levels of an order as a pyramid, with the top level first. All levels have the same height, and the text beside each says how much it
+     * holds. `data` is [{ label, value }]. A level can be split: [{ label, children: [{ label, value }] }], and holds the sum of its parts. A level without a
+     * value reads "No data".
      */
     interface CfPyramidChart {
         /**
@@ -5850,10 +5851,9 @@ export namespace Components {
          */
         "categoryLabel"?: string;
         /**
-          * The categorical color of the levels, from 1 to 8.
-          * @default 1
+          * The categorical color of all levels, from 1 to 8. Without it, the levels take shades of the scale of the palette, the strongest at the top.
          */
-        "color": number;
+        "color"?: number;
         /**
           * The data to draw, as a list of rows.
           * @default []
@@ -11634,8 +11634,9 @@ declare global {
         "cf-point-focus": ChartFocus;
     }
     /**
-     * A chart that shows the levels of an order as a pyramid, with the top level first. The area of each level follows its value. `data` is
-     * [{ label, value }]. A level without a value has no shape and reads "No data".
+     * A chart that shows the levels of an order as a pyramid, with the top level first. All levels have the same height, and the text beside each says how much it
+     * holds. `data` is [{ label, value }]. A level can be split: [{ label, children: [{ label, value }] }], and holds the sum of its parts. A level without a
+     * value reads "No data".
      */
     interface HTMLCfPyramidChartElement extends Components.CfPyramidChart, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfPyramidChartElementEventMap>(type: K, listener: (this: HTMLCfPyramidChartElement, ev: CfPyramidChartCustomEvent<HTMLCfPyramidChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -20173,8 +20174,9 @@ declare namespace LocalJSX {
         "name"?: string;
     }
     /**
-     * A chart that shows the levels of an order as a pyramid, with the top level first. The area of each level follows its value. `data` is
-     * [{ label, value }]. A level without a value has no shape and reads "No data".
+     * A chart that shows the levels of an order as a pyramid, with the top level first. All levels have the same height, and the text beside each says how much it
+     * holds. `data` is [{ label, value }]. A level can be split: [{ label, children: [{ label, value }] }], and holds the sum of its parts. A level without a
+     * value reads "No data".
      */
     interface CfPyramidChart {
         /**
@@ -20187,8 +20189,7 @@ declare namespace LocalJSX {
          */
         "categoryLabel"?: string;
         /**
-          * The categorical color of the levels, from 1 to 8.
-          * @default 1
+          * The categorical color of all levels, from 1 to 8. Without it, the levels take shades of the scale of the palette, the strongest at the top.
          */
         "color"?: number;
         /**
@@ -26334,8 +26335,9 @@ declare module "@stencil/core" {
              */
             "cf-pull-quote": LocalJSX.IntrinsicElements["cf-pull-quote"] & JSXBase.HTMLAttributes<HTMLCfPullQuoteElement>;
             /**
-             * A chart that shows the levels of an order as a pyramid, with the top level first. The area of each level follows its value. `data` is
-             * [{ label, value }]. A level without a value has no shape and reads "No data".
+             * A chart that shows the levels of an order as a pyramid, with the top level first. All levels have the same height, and the text beside each says how much it
+             * holds. `data` is [{ label, value }]. A level can be split: [{ label, children: [{ label, value }] }], and holds the sum of its parts. A level without a
+             * value reads "No data".
              */
             "cf-pyramid-chart": LocalJSX.IntrinsicElements["cf-pyramid-chart"] & JSXBase.HTMLAttributes<HTMLCfPyramidChartElement>;
             /**

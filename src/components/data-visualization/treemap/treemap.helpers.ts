@@ -1,7 +1,7 @@
+import { childrenOf } from '../../../shared/chart.helpers';
 import type { ChartRow } from '../../../shared/chart.helpers';
 import type { Rect, TreemapGroup, TreemapLeaf } from './treemap.types';
 import { written } from '../../../shared/printable';
-import type { FieldValue } from '../../../shared/printable';
 
 export const FONT = 12;
 export const HEIGHTS: { readonly [size: string]: number | undefined; readonly md: number } = { sm: 260, md: 380, lg: 500 };
@@ -64,10 +64,6 @@ export function squarify(values: readonly number[], rect: Rect): Rect[] {
   return out;
 }
 
-const isRow = (value: FieldValue): value is ChartRow =>
-  typeof value === 'object' && value !== null && !Array.isArray(value) && !(value instanceof Date);
-/** The rows inside a row, at any depth of the data. */
-export const childrenOf = ({ children }: ChartRow): ChartRow[] => (Array.isArray(children) ? children.filter(isRow) : []);
 const nameOf = ({ label }: ChartRow): string => written(label);
 
 // The value of a row: its own, or the sum of the rows without children under it. A value of zero or less counts as nothing.
