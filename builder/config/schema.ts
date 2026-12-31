@@ -40,7 +40,7 @@ const removed = {
   compat: 'it had no effect, so remove it',
   fiscal: 'set formats.fiscalYearStart',
   brand: 'nothing shows its words now: write the name of the company and any statement in your own footer, and remove it',
-  place: 'it set the address entry, which is the example "Address form" made of form fields now, so remove it',
+  place: 'it set the address entry, which the examples under "Address Forms" compose of form fields now, so remove it',
 };
 
 export const configSchema = section(keys, { removed, notAMap: 'the config must be a map of keys' }).superRefine((config, context) => {
