@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.46.4 - 2026-12-31
+
+- Internal: the tests of popups in a dialog take less than half the time.
+
 ## 0.46.3 - 2026-12-31
 
 - Internal: a slow package server of Ubuntu no longer fails a check.
