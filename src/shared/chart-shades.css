@@ -1,0 +1,49 @@
+/* The colors of the marks of a chart whose order is shown by shades: the five strong steps of the scale of the palette, or one color of the palette for all of
+   them. Every step has 3:1 contrast with the surface, and its text has 4.5:1 contrast with the step, in light and in dark. */
+@layer cf.elements {
+  .cf-chart-shade--5 {
+    fill: var(--cf-color-dataviz-scale-5);
+  }
+  .cf-chart-shade--6 {
+    fill: var(--cf-color-dataviz-scale-6);
+  }
+  .cf-chart-shade--7 {
+    fill: var(--cf-color-dataviz-scale-7);
+  }
+  .cf-chart-shade--8 {
+    fill: var(--cf-color-dataviz-scale-8);
+  }
+  .cf-chart-shade--9 {
+    fill: var(--cf-color-dataviz-scale-9);
+  }
+  .cf-chart-shade--s1 {
+    fill: var(--cf-color-dataviz-categorical-1);
+  }
+  .cf-chart-shade--s2 {
+    fill: var(--cf-color-dataviz-categorical-2);
+  }
+  .cf-chart-shade--s3 {
+    fill: var(--cf-color-dataviz-categorical-3);
+  }
+  .cf-chart-shade--s4 {
+    fill: var(--cf-color-dataviz-categorical-4);
+  }
+  .cf-chart-shade--s5 {
+    fill: var(--cf-color-dataviz-categorical-5);
+  }
+  .cf-chart-shade--s6 {
+    fill: var(--cf-color-dataviz-categorical-6);
+  }
+  .cf-chart-shade--s7 {
+    fill: var(--cf-color-dataviz-categorical-7);
+  }
+  .cf-chart-shade--s8 {
+    fill: var(--cf-color-dataviz-categorical-8);
+  }
+
+  @media (forced-colors: active) {
+    [class*="cf-chart-shade--"] {
+      fill: CanvasText;
+    }
+  }
+}

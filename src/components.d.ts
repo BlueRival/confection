@@ -3382,9 +3382,9 @@ export namespace Components {
         "wrapBelow": string;
     }
     /**
-     * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
-     * [{ label, value }], first stage first. Each stage also shows its share of the first stage. A stage without a value has no bar and
-     * reads "No data".
+     * A chart that shows how many remain at each stage of a process, as columns or as one smooth shape whose size follows the values. `data` is
+     * [{ label, value }], first stage first. Each stage also shows its share of the first stage, and how much is lost before the next one. A stage without
+     * a value has no shape and reads "No data". In a narrow container the stages stand under each other.
      */
     interface CfFunnelChart {
         /**
@@ -3397,10 +3397,9 @@ export namespace Components {
          */
         "categoryLabel"?: string;
         /**
-          * The categorical color of the bars, from 1 to 8.
-          * @default 1
+          * The categorical color of all stages, from 1 to 8. Without it, columns take color 1, and the smooth shape takes shades of the scale of the palette.
          */
-        "color": number;
+        "color"?: number;
         /**
           * The data to draw, as a list of rows.
           * @default []
@@ -3445,6 +3444,11 @@ export namespace Components {
           * @default []
          */
         "references": ChartReference[];
+        /**
+          * How the stages are drawn: `columns` with a slope from each to the next, or `smooth`, one shape that narrows from stage to stage.
+          * @default 'columns'
+         */
+        "shape": 'columns' | 'smooth';
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -10551,9 +10555,9 @@ declare global {
         "cf-point-focus": ChartFocus;
     }
     /**
-     * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
-     * [{ label, value }], first stage first. Each stage also shows its share of the first stage. A stage without a value has no bar and
-     * reads "No data".
+     * A chart that shows how many remain at each stage of a process, as columns or as one smooth shape whose size follows the values. `data` is
+     * [{ label, value }], first stage first. Each stage also shows its share of the first stage, and how much is lost before the next one. A stage without
+     * a value has no shape and reads "No data". In a narrow container the stages stand under each other.
      */
     interface HTMLCfFunnelChartElement extends Components.CfFunnelChart, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfFunnelChartElementEventMap>(type: K, listener: (this: HTMLCfFunnelChartElement, ev: CfFunnelChartCustomEvent<HTMLCfFunnelChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -17024,9 +17028,9 @@ declare namespace LocalJSX {
         "wrapBelow"?: string;
     }
     /**
-     * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
-     * [{ label, value }], first stage first. Each stage also shows its share of the first stage. A stage without a value has no bar and
-     * reads "No data".
+     * A chart that shows how many remain at each stage of a process, as columns or as one smooth shape whose size follows the values. `data` is
+     * [{ label, value }], first stage first. Each stage also shows its share of the first stage, and how much is lost before the next one. A stage without
+     * a value has no shape and reads "No data". In a narrow container the stages stand under each other.
      */
     interface CfFunnelChart {
         /**
@@ -17039,8 +17043,7 @@ declare namespace LocalJSX {
          */
         "categoryLabel"?: string;
         /**
-          * The categorical color of the bars, from 1 to 8.
-          * @default 1
+          * The categorical color of all stages, from 1 to 8. Without it, columns take color 1, and the smooth shape takes shades of the scale of the palette.
          */
         "color"?: number;
         /**
@@ -17111,6 +17114,11 @@ declare namespace LocalJSX {
           * @default []
          */
         "references"?: ChartReference[];
+        /**
+          * How the stages are drawn: `columns` with a slope from each to the next, or `smooth`, one shape that narrows from stage to stage.
+          * @default 'columns'
+         */
+        "shape"?: 'columns' | 'smooth';
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -24449,6 +24457,7 @@ declare namespace LocalJSX {
         "hideTooltip": boolean;
         "hideLegend": boolean;
         "hideAxes": boolean;
+        "shape": 'columns' | 'smooth';
         "color": number;
         "categoryLabel": string;
         "valueLabel": string;
@@ -26023,9 +26032,9 @@ declare module "@stencil/core" {
              */
             "cf-form-layout": LocalJSX.IntrinsicElements["cf-form-layout"] & JSXBase.HTMLAttributes<HTMLCfFormLayoutElement>;
             /**
-             * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
-             * [{ label, value }], first stage first. Each stage also shows its share of the first stage. A stage without a value has no bar and
-             * reads "No data".
+             * A chart that shows how many remain at each stage of a process, as columns or as one smooth shape whose size follows the values. `data` is
+             * [{ label, value }], first stage first. Each stage also shows its share of the first stage, and how much is lost before the next one. A stage without
+             * a value has no shape and reads "No data". In a narrow container the stages stand under each other.
              */
             "cf-funnel-chart": LocalJSX.IntrinsicElements["cf-funnel-chart"] & JSXBase.HTMLAttributes<HTMLCfFunnelChartElement>;
             /**

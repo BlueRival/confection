@@ -1,20 +1,23 @@
 import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfRowChart } from '../../../shared/chart';
-import { bandScale, formatValue } from '../../../shared/chart.helpers';
+import { GLYPH, formatValue, wrapLabel } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
-import { SIDE_GAP, shareText, sideColumns, sideName, sideValue } from '../../../shared/chart-parts/chart-parts';
-import { ROW, SMALLEST_BAR, TOP, funnelStages } from './funnel-chart.helpers';
+import { FONT, LABEL_GAP, SIDE_GAP, shareText, sideColumns, sideName, sideValue } from '../../../shared/chart-parts/chart-parts';
+import { NARROWEST, ROW, TOP, bendsOf, funnelStages, sizesOf } from './funnel-chart.helpers';
+import { FOOT, anchorOf, columnStage, headOf, headTexts, lossText, smoothStage } from './funnel-chart.parts';
 import type { FunnelPlot, FunnelStage } from './funnel-chart.types';
 import { textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
 
+type PlotTexts = Pick<FunnelPlot, 'stages' | 'turned' | 'text'>;
+
 const shareCell = (stage: FunnelStage, i: number, part: 'ofFirst' | 'ofBefore'): string => (i ? shareText(stage[part]) : '');
 
 /**
- * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
- * [{ label, value }], first stage first. Each stage also shows its share of the first stage. A stage without a value has no bar and
- * reads "No data".
+ * A chart that shows how many remain at each stage of a process, as columns or as one smooth shape whose size follows the values. `data` is
+ * [{ label, value }], first stage first. Each stage also shows its share of the first stage, and how much is lost before the next one. A stage without
+ * a value has no shape and reads "No data". In a narrow container the stages stand under each other.
  *
  * @part figure - The figure that holds the plot, the summary, and the data table.
  * @part plot - The focusable plot area.
@@ -30,6 +33,7 @@ const shareCell = (stage: FunnelStage, i: number, part: 'ofFirst' | 'ofBefore'):
     '../../../shared/chart-axis.css',
     '../../../shared/chart-tooltip.css',
     '../../../shared/chart-data-table.css',
+    '../../../shared/chart-shades.css',
     'funnel-chart.css',
     '../../../shared/skeleton-shape.css',
     'funnel-chart.host.css',
@@ -39,8 +43,10 @@ const shareCell = (stage: FunnelStage, i: number, part: 'ofFirst' | 'ofBefore'):
 export class CfFunnelChart extends CfRowChart {
   @Element() host!: HTMLElement;
 
-  /** The categorical color of the bars, from 1 to 8. */
-  @Prop() color = 1;
+  /** How the stages are drawn: `columns` with a slope from each to the next, or `smooth`, one shape that narrows from stage to stage. */
+  @Prop({ reflect: true }) shape: 'columns' | 'smooth' = 'columns';
+  /** The categorical color of all stages, from 1 to 8. Without it, columns take color 1, and the smooth shape takes shades of the scale of the palette. */
+  @Prop() color?: number;
   /** The name of the column of stages in the table of the data. Without it, the text `stage` of the language of the page: "Stage" in English. */
   @Prop() categoryLabel?: string;
   /** The name of the column of values in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
@@ -74,9 +80,12 @@ export class CfFunnelChart extends CfRowChart {
     ]);
   }
 
-  // One row for each stage, so the height follows the number of stages.
+  // Beside each other the stages take the height of the size. In a narrow container they stand under each other, one row for each.
+  private get turned(): boolean {
+    return this.width < this.stages.length * NARROWEST;
+  }
   override get height(): number {
-    return TOP * 2 + this.stages.length * (ROW[this.size] ?? ROW.md);
+    return this.turned ? TOP * 2 + this.stages.length * (ROW[this.size] ?? ROW.md) : super.height;
   }
 
   // The shares of a stage in words, or null when it has none. The second stage has only one, because the stage before it is the first.
@@ -114,32 +123,33 @@ export class CfFunnelChart extends CfRowChart {
   }
 
   private measure(w: number): FunnelPlot {
-    const { stages } = this;
-    const values = stages.map(({ value }) => value);
-    const largest = Math.max(0, ...values.map((v) => v ?? 0));
-    const text = (v: number | null): string => formatValue(v, { ...this.fmt, compact: largest >= 100000 });
+    const { stages, turned } = this;
+    const large = stages.some(({ value }) => (value ?? 0) >= 100000);
+    const text = (v: number | null): string => formatValue(v, { ...this.fmt, compact: large });
+    const shared = { stages, turned, text };
+    return turned ? this.measureRows(w, shared) : this.measureColumns(w, shared);
+  }
+
+  private measureColumns(w: number, shared: PlotTexts): FunnelPlot {
+    const step = w / shared.stages.length;
+    const lines = shared.stages.map(({ label }) => wrapLabel(label, Math.floor((step - LABEL_GAP) / (FONT * GLYPH))));
+    const room = this.height - headOf(lines) - FOOT;
+    const sizes = sizesOf(shared.stages, room);
+    const base = headOf(lines) + (this.shape === 'smooth' ? room / 2 : room);
+    return { ...shared, lines, step, start: 0, base, sizes, bends: bendsOf(sizes), right: w };
+  }
+
+  private measureRows(w: number, shared: PlotTexts): FunnelPlot {
+    const { stages, text } = shared;
     const { lines, left, right } = sideColumns(w, {
       names: stages.map(({ label }) => label),
-      values: values.map(text),
+      values: stages.map(({ value }) => text(value)),
       shares: stages.map(({ ofFirst }) => this.ofFirstText(ofFirst)),
     });
-    const width = (i: number): number | null => {
-      const value = values[i] ?? null;
-      if (value === null) {
-        return null;
-      }
-      return value > 0 ? Math.max(SMALLEST_BAR, (value / largest) * Math.max(0, right - left)) : 0;
-    };
-    return {
-      stages,
-      lines,
-      left,
-      right,
-      text,
-      width,
-      center: (left + right) / 2,
-      band: bandScale(stages.length, [TOP, this.height - TOP], { padding: 0.36, maxMark: 48 }),
-    };
+    const room = Math.max(0, right - left);
+    const sizes = sizesOf(stages, room);
+    const base = this.shape === 'smooth' ? left + room / 2 : left;
+    return { ...shared, lines, step: (this.height - TOP * 2) / stages.length, start: TOP, base, sizes, bends: bendsOf(sizes), right };
   }
 
   private ofFirstText(share: number | null): string {
@@ -154,61 +164,38 @@ export class CfFunnelChart extends CfRowChart {
     return <Fragment>{m.stages.map((stage, i) => this.renderStage(m, stage, i))}</Fragment>;
   }
 
-  // One stage: its hit area, its name, its bar, the slope down to the next stage, and its value with its share.
+  // One stage: its hit area, its texts, and its shape.
   private renderStage(m: FunnelPlot, stage: FunnelStage, i: number): VNode {
-    const { band } = m;
     const active = i === this.active;
-    const width = m.width(i);
-    const middle = band.center(i);
-    const top = middle - band.mark / 2;
-    const share = this.ofFirstText(stage.ofFirst);
+    const from = m.start + i * m.step;
     if (active) {
-      this.anchor = { x: m.center, y: top, below: top + band.mark, half: (width ?? 0) / 2 };
+      this.anchor = anchorOf(m, i, this.shape);
     }
+    const texts = { name: m.lines[i] ?? [], value: m.text(stage.value), share: this.ofFirstText(stage.ofFirst), active };
+    const place = m.turned ? { x: 0, y: from, width: this.width, height: m.step } : { x: from, y: 0, width: m.step, height: this.height };
     return (
       <Fragment>
         <rect
           class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`}
-          x="0"
-          y={band.start(i)}
-          width={this.width}
-          height={band.band}
+          {...place}
           rx="4"
           onPointerEnter={() => {
             this.active = i;
           }}
         ></rect>
-        {sideName(m.lines[i] ?? [], middle, active)}
-        {this.renderSlope(m, i)}
-        {width ? (
-          <rect
-            class={`cf-funnel-chart__bar cf-funnel-chart__bar--s${this.color}`}
-            x={m.center - width / 2}
-            y={top}
-            width={width}
-            height={band.mark}
-            rx="2"
-            pointer-events="none"
-          ></rect>
-        ) : null}
-        {sideValue({ value: m.text(stage.value), share }, m.right + SIDE_GAP, middle)}
+        {m.turned ? (
+          <Fragment>
+            {sideName(texts.name, from + m.step / 2, active)}
+            {sideValue(texts, m.right + SIDE_GAP, from + m.step / 2)}
+          </Fragment>
+        ) : (
+          <Fragment>
+            {headTexts(texts, from, headOf(m.lines))}
+            {lossText(m, i, { y: this.height - FOOT / 3, shape: this.shape, options: this.fmt })}
+          </Fragment>
+        )}
+        {this.shape === 'smooth' ? smoothStage(m, i, this.color) : columnStage(m, i, this.color ?? 1)}
       </Fragment>
-    );
-  }
-
-  // The slope joins a bar to the bar of the next stage, so the eye follows the loss between them.
-  private renderSlope({ band, center, width }: FunnelPlot, i: number): VNode | null {
-    const [upper, lower] = [width(i), width(i + 1)];
-    if (upper === null || lower === null || i + 1 >= this.stages.length) {
-      return null;
-    }
-    const [y0, y1] = [band.center(i) + band.mark / 2, band.center(i + 1) - band.mark / 2];
-    return (
-      <path
-        class={`cf-funnel-chart__slope cf-funnel-chart__bar--s${this.color}`}
-        pointer-events="none"
-        d={`M${center - upper / 2},${y0} L${center + upper / 2},${y0} L${center + lower / 2},${y1} L${center - lower / 2},${y1} Z`}
-      ></path>
     );
   }
 }
