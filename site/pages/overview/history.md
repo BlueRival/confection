@@ -1,3 +1,7 @@
+## 0.46.1 - 2026-12-31
+
+- Added: a group of examples, Address Forms: the address form of 16 countries, and one for any other country. The example "Address form" is now "United States" and "United Kingdom" in that group.
+
 ## 0.46.0 - 2026-12-31
 
 - Added: a level of `cf-pyramid-chart` can be split into parts with `children`, each with its own name and value.
