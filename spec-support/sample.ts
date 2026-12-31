@@ -75,7 +75,19 @@ export const samplesSchema = z.array(sampleSchema).length(SAMPLES_OF_AN_ELEMENT)
 export const EXAMPLE_END = '.example.ts';
 
 /** The groups of the examples, in the order of the menu, which is that of the alphabet. Every example is in one of them. */
-export const EXAMPLE_GROUPS = ['Pages', 'Forms', 'Navigation', 'Actions', 'Cards', 'Charts', 'Diagrams', 'Documents', 'Slides', 'Emails'] as const;
+export const EXAMPLE_GROUPS = [
+  'Pages',
+  'Forms',
+  'Address Forms',
+  'Navigation',
+  'Actions',
+  'Cards',
+  'Charts',
+  'Diagrams',
+  'Documents',
+  'Slides',
+  'Emails',
+] as const;
 
 /** An example: a complete layout made of parts of the library, to copy. It is no part of the library itself, so it has no tag, no class and no styles. */
 export const exampleSchema = z
