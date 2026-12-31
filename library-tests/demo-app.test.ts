@@ -76,6 +76,9 @@ describe.concurrent.each(VISITS)('the sample app in %s with the brand %s', (engi
   it('opens a screen from the menu, finds a shipment, and shows the same screen in another brand', async ({ expect }) => {
     const page = await openScreen('overview');
     await page.getByRole('link', { name: 'Shipments' }).click();
+    // Two steps, so that a failure says whether the click was lost or the screen came late.
+    await expect.poll(() => new URL(page.url()).hash).toBe('#shipments');
+    await page.getByRole('heading', { level: 1, name: 'Shipments' }).waitFor();
     await page.getByLabel('Search', { exact: true }).fill('texas');
     await expect.poll(() => page.getByText(/^\d+ of 240 shipments$/u).count()).toBe(1);
     await page.getByRole('link', { name: /^P-/u }).first().click();
