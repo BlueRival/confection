@@ -66,12 +66,6 @@ export const FORMATS: readonly Format[] = [
     items: ['status-strip'],
   },
   {
-    name: 'A status for each cell',
-    holds: 'A list of cells, each with the key of its row, the key of its column, and a status.',
-    example: "[{ row: 'login', column: 'monday', status: 'approved' }]",
-    items: ['matrix-grid'],
-  },
-  {
     name: 'Points',
     holds: 'A list of things, each with a number for both directions. A bubble has a `size` as well. `series` names the group that it belongs to.',
     example: "[{ label: 'Billing', x: 12, y: 340, series: 'core' }]",

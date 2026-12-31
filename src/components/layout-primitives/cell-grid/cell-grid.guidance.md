@@ -8,7 +8,7 @@
 - Tabular data with headers that a reader sorts or compares: use `data-table`.
 - Cards or figures that vary in size: use `grid`.
 - A calendar or a date choice: use `date-picker`.
-- A chart of values in cells: use `matrix-grid`.
+- A state for each pair of a row and a column: use `table` with `fill-cells`.
 
 ## Content rules
 
@@ -32,4 +32,4 @@
 
 - `grid`: equal columns of content that collapse on narrow widths.
 - `marker`: a disc, square, or letter that an application places in a cell.
-- `matrix-grid`: values shown in cells as a chart.
+- `table`: with `fill-cells`, a named state for each pair.

@@ -49,7 +49,6 @@ import { LegendItem, LegendSymbol, SeriesToggleDetail } from "./components/data-
 import { LinkListLink } from "./components/content/link-list/link-list.types";
 import { ListAndDetailView } from "./components/layout-primitives/list-and-detail/list-and-detail.types";
 import { Politeness } from "./shared/live-region-announcer/live-region-announcer.types";
-import { MatrixLine, MatrixStatus } from "./components/data-visualization/matrix-grid/matrix-grid.types";
 import { MediaChapter, MediaItem, MediaKind, MediaPlace, MediaQuality, MediaTrack } from "./components/media/media-player/media-player.types";
 import { StatBlockData } from "./shared/stat-block/stat-block.types";
 import { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
@@ -113,7 +112,6 @@ export { LegendItem, LegendSymbol, SeriesToggleDetail } from "./components/data-
 export { LinkListLink } from "./components/content/link-list/link-list.types";
 export { ListAndDetailView } from "./components/layout-primitives/list-and-detail/list-and-detail.types";
 export { Politeness } from "./shared/live-region-announcer/live-region-announcer.types";
-export { MatrixLine, MatrixStatus } from "./components/data-visualization/matrix-grid/matrix-grid.types";
 export { MediaChapter, MediaItem, MediaKind, MediaPlace, MediaQuality, MediaTrack } from "./components/media/media-player/media-player.types";
 export { StatBlockData } from "./shared/stat-block/stat-block.types";
 export { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
@@ -4470,115 +4468,6 @@ export namespace Components {
         "rowHeight": 'sm' | 'md' | 'lg';
     }
     /**
-     * A grid of rows and columns with a symbol and a status name in each cell, such as the state of each compliance control
-     * in each project. `rows` and `columns` are [{ key, label }]. `data` is [{ row, column, status, note }] by key.
-     * `statuses` is [{ key, label, short, tone, shape }]; the default is Implemented, Partly implemented, Not implemented,
-     * and Not applicable. Each status has a color and its own shape, and the cell shows its name when the column is wide enough.
-     */
-    interface CfMatrixGrid {
-        /**
-          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
-          * @default []
-         */
-        "annotations": ChartNote[];
-        /**
-          * The columns to show, as a list of { key, label }.
-          * @default []
-         */
-        "columns": MatrixLine[];
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data": ChartRow[];
-        /**
-          * The heading shown when there is nothing to show. Without it, the text `nothingToCompare` of the language of the page: "Nothing to compare yet" in English.
-         */
-        "emptyHeading"?: string;
-        /**
-          * The text shown when there is nothing to show.
-          * @default ''
-         */
-        "emptyText": string;
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format": NumberFormat;
-        /**
-          * Leaves out the lines and the labels of the axes.
-          * @default false
-         */
-        "hideAxes": boolean;
-        /**
-          * Leaves out the legend.
-          * @default false
-         */
-        "hideLegend": boolean;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable": boolean;
-        /**
-          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
-          * @default false
-         */
-        "hideTooltip": boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
-         */
-        "palette"?: ChartPalette;
-        /**
-          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
-          * @default []
-         */
-        "references": ChartReference[];
-        /**
-          * The name of the row column in the table of the data. Without it, the text `row` of the language of the page: "Row" in English.
-         */
-        "rowLabel"?: string;
-        /**
-          * The rows to show, as a list of { key, label }.
-          * @default []
-         */
-        "rows": MatrixLine[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * The statuses a cell can have, each with a key, a label, a short form, a tone, and a shape.
-          * @default [...DEFAULT_STATUSES]
-         */
-        "statuses": MatrixStatus[];
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary": string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit": string;
-    }
-    /**
      * A player for a video, a sound, or a virtual tour. Its controls stand under the picture and always show. `controls` chooses how many there are, and `place` where
      * it shows. Nothing plays before the reader asks for it, and only one player of a page plays at a time.
      * With the focus in the player, Space or K plays and pauses, Left and Right go 5 seconds, J and L 10 seconds, Up and Down change the volume, M turns the
@@ -7652,6 +7541,8 @@ export namespace Components {
      * (`neutral`, `info`, `success`, `warning`, or `error`), `{ amount, direction, sentiment }` is a tag with the direction of the change,
      * `{ text, href }` is a link, and `{ slot }` holds a tag or other content of your own. `totals` is the values of the totals
      * row for the columns after the first.
+     * With `fill-cells`, a cell with a `tone` is filled with the color of the tone, for a table whose cells say a state for each pair of a row and a column.
+     * Its `icon` stands before its text, and `iconOnly` shows the icon alone: the text is still read aloud.
      * A cell that holds a tag, a control, or a chart names a slot, and the children of the table that have that slot name
      * are drawn in the cell. Name the slot `<column>-<row>`, for example `status-api-gateway`, so that the markup reads as a
      * table. Children with the same slot name share the cell. A slot name that no cell uses draws nothing. For example, the
@@ -7684,6 +7575,11 @@ export namespace Components {
           * @default false
          */
         "compact": boolean;
+        /**
+          * Fills each cell that has a tone with the color of the tone, in place of a tag in the cell.
+          * @default false
+         */
+        "fillCells": boolean;
         /**
           * The accessible name of the scroll region. The default is the caption followed by "scrollable".
           * @default ''
@@ -8937,10 +8833,6 @@ export interface CfLiveRegionAnnouncerCustomEvent<T> extends CustomEvent<T> {
 export interface CfLoadingOverlayCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfLoadingOverlayElement;
-}
-export interface CfMatrixGridCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfMatrixGridElement;
 }
 export interface CfMediaPlayerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -11071,34 +10963,6 @@ declare global {
         prototype: HTMLCfMasonryElement;
         new (): HTMLCfMasonryElement;
     };
-    interface HTMLCfMatrixGridElementEventMap {
-        "cf-click": HeldKeys;
-        "cf-key-down": KeyDetail;
-        "cf-key-up": KeyDetail;
-        "cf-focus": void;
-        "cf-blur": void;
-        "cf-point-focus": ChartFocus;
-    }
-    /**
-     * A grid of rows and columns with a symbol and a status name in each cell, such as the state of each compliance control
-     * in each project. `rows` and `columns` are [{ key, label }]. `data` is [{ row, column, status, note }] by key.
-     * `statuses` is [{ key, label, short, tone, shape }]; the default is Implemented, Partly implemented, Not implemented,
-     * and Not applicable. Each status has a color and its own shape, and the cell shows its name when the column is wide enough.
-     */
-    interface HTMLCfMatrixGridElement extends Components.CfMatrixGrid, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfMatrixGridElementEventMap>(type: K, listener: (this: HTMLCfMatrixGridElement, ev: CfMatrixGridCustomEvent<HTMLCfMatrixGridElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfMatrixGridElementEventMap>(type: K, listener: (this: HTMLCfMatrixGridElement, ev: CfMatrixGridCustomEvent<HTMLCfMatrixGridElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfMatrixGridElement: {
-        prototype: HTMLCfMatrixGridElement;
-        new (): HTMLCfMatrixGridElement;
-    };
     interface HTMLCfMediaPlayerElementEventMap {
         "cf-click": HeldKeys;
         "cf-key-down": KeyDetail;
@@ -12320,6 +12184,8 @@ declare global {
      * (`neutral`, `info`, `success`, `warning`, or `error`), `{ amount, direction, sentiment }` is a tag with the direction of the change,
      * `{ text, href }` is a link, and `{ slot }` holds a tag or other content of your own. `totals` is the values of the totals
      * row for the columns after the first.
+     * With `fill-cells`, a cell with a `tone` is filled with the color of the tone, for a table whose cells say a state for each pair of a row and a column.
+     * Its `icon` stands before its text, and `iconOnly` shows the icon alone: the text is still read aloud.
      * A cell that holds a tag, a control, or a chart names a slot, and the children of the table that have that slot name
      * are drawn in the cell. Name the slot `<column>-<row>`, for example `status-api-gateway`, so that the markup reads as a
      * table. Children with the same slot name share the cell. A slot name that no cell uses draws nothing. For example, the
@@ -12818,7 +12684,6 @@ declare global {
         "cf-live-region-announcer": HTMLCfLiveRegionAnnouncerElement;
         "cf-loading-overlay": HTMLCfLoadingOverlayElement;
         "cf-masonry": HTMLCfMasonryElement;
-        "cf-matrix-grid": HTMLCfMatrixGridElement;
         "cf-media-player": HTMLCfMediaPlayerElement;
         "cf-menubar": HTMLCfMenubarElement;
         "cf-metric-strip": HTMLCfMetricStripElement;
@@ -18408,135 +18273,6 @@ declare namespace LocalJSX {
         "rowHeight"?: 'sm' | 'md' | 'lg';
     }
     /**
-     * A grid of rows and columns with a symbol and a status name in each cell, such as the state of each compliance control
-     * in each project. `rows` and `columns` are [{ key, label }]. `data` is [{ row, column, status, note }] by key.
-     * `statuses` is [{ key, label, short, tone, shape }]; the default is Implemented, Partly implemented, Not implemented,
-     * and Not applicable. Each status has a color and its own shape, and the cell shows its name when the column is wide enough.
-     */
-    interface CfMatrixGrid {
-        /**
-          * Notes on the values of the chart. `at` is the label of the value in the data; `series` is the key of its series, when there are several.
-          * @default []
-         */
-        "annotations"?: ChartNote[];
-        /**
-          * The columns to show, as a list of { key, label }.
-          * @default []
-         */
-        "columns"?: MatrixLine[];
-        /**
-          * The data to draw, as a list of rows.
-          * @default []
-         */
-        "data"?: ChartRow[];
-        /**
-          * The heading shown when there is nothing to show. Without it, the text `nothingToCompare` of the language of the page: "Nothing to compare yet" in English.
-         */
-        "emptyHeading"?: string;
-        /**
-          * The text shown when there is nothing to show.
-          * @default ''
-         */
-        "emptyText"?: string;
-        /**
-          * How a value is written: as a number, a percent, or an amount of money.
-          * @default 'number'
-         */
-        "format"?: NumberFormat;
-        /**
-          * Leaves out the lines and the labels of the axes.
-          * @default false
-         */
-        "hideAxes"?: boolean;
-        /**
-          * Leaves out the legend.
-          * @default false
-         */
-        "hideLegend"?: boolean;
-        /**
-          * Leaves out the table of the data under the chart.
-          * @default false
-         */
-        "hideTable"?: boolean;
-        /**
-          * Leaves out the tooltip at the value that the pointer or the keyboard is on.
-          * @default false
-         */
-        "hideTooltip"?: boolean;
-        /**
-          * The accessible name of the item, read by a screen reader.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * After it loses the focus.
-         */
-        "onCf-blur"?: (event: CfMatrixGridCustomEvent<void>) => void;
-        /**
-          * When the user presses it with the mouse, a finger, Enter or Space. `detail` says which of Alt, Ctrl, Meta and Shift were held. `preventDefault()` keeps a link from opening.
-         */
-        "onCf-click"?: (event: CfMatrixGridCustomEvent<HeldKeys>) => void;
-        /**
-          * After it gets the focus. The `cf-blur` of the component that had the focus comes first.
-         */
-        "onCf-focus"?: (event: CfMatrixGridCustomEvent<void>) => void;
-        /**
-          * When a key goes down while it has the focus. `detail.key` is the key. `preventDefault()` keeps the browser from acting on the key.
-         */
-        "onCf-key-down"?: (event: CfMatrixGridCustomEvent<KeyDetail>) => void;
-        /**
-          * When a key comes up while it has the focus. `detail.key` is the key.
-         */
-        "onCf-key-up"?: (event: CfMatrixGridCustomEvent<KeyDetail>) => void;
-        /**
-          * When a value becomes the active reading, by pointer or keyboard. detail: { index, label, value, series, values }.
-         */
-        "onCf-point-focus"?: (event: CfMatrixGridCustomEvent<ChartFocus>) => void;
-        /**
-          * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
-         */
-        "palette"?: ChartPalette;
-        /**
-          * Values to compare with, such as a budget: each a line across the chart, or a line of text under a chart that has no axis of values.
-          * @default []
-         */
-        "references"?: ChartReference[];
-        /**
-          * The name of the row column in the table of the data. Without it, the text `row` of the language of the page: "Row" in English.
-         */
-        "rowLabel"?: string;
-        /**
-          * The rows to show, as a list of { key, label }.
-          * @default []
-         */
-        "rows"?: MatrixLine[];
-        /**
-          * The height of the chart: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * The statuses a cell can have, each with a key, a label, a short form, a tone, and a shape.
-          * @default [...DEFAULT_STATUSES]
-         */
-        "statuses"?: MatrixStatus[];
-        /**
-          * One sentence that says what the content shows.
-          * @default ''
-         */
-        "summary"?: string;
-        /**
-          * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
-    }
-    /**
      * A player for a video, a sound, or a virtual tour. Its controls stand under the picture and always show. `controls` chooses how many there are, and `place` where
      * it shows. Nothing plays before the reader asks for it, and only one player of a page plays at a time.
      * With the focus in the player, Space or K plays and pauses, Left and Right go 5 seconds, J and L 10 seconds, Up and Down change the volume, M turns the
@@ -22474,6 +22210,8 @@ declare namespace LocalJSX {
      * (`neutral`, `info`, `success`, `warning`, or `error`), `{ amount, direction, sentiment }` is a tag with the direction of the change,
      * `{ text, href }` is a link, and `{ slot }` holds a tag or other content of your own. `totals` is the values of the totals
      * row for the columns after the first.
+     * With `fill-cells`, a cell with a `tone` is filled with the color of the tone, for a table whose cells say a state for each pair of a row and a column.
+     * Its `icon` stands before its text, and `iconOnly` shows the icon alone: the text is still read aloud.
      * A cell that holds a tag, a control, or a chart names a slot, and the children of the table that have that slot name
      * are drawn in the cell. Name the slot `<column>-<row>`, for example `status-api-gateway`, so that the markup reads as a
      * table. Children with the same slot name share the cell. A slot name that no cell uses draws nothing. For example, the
@@ -22506,6 +22244,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "compact"?: boolean;
+        /**
+          * Fills each cell that has a tone with the color of the tone, in place of a tag in the cell.
+          * @default false
+         */
+        "fillCells"?: boolean;
         /**
           * The accessible name of the scroll region. The default is the caption followed by "scrollable".
           * @default ''
@@ -24646,22 +24389,6 @@ declare namespace LocalJSX {
         "rowHeight": 'sm' | 'md' | 'lg';
         "gap": 'tight' | 'default' | 'loose';
     }
-    interface CfMatrixGridAttributes {
-        "skeletonActive": boolean;
-        "label": string;
-        "summary": string;
-        "format": NumberFormat;
-        "unit": string;
-        "size": Size;
-        "palette": ChartPalette;
-        "hideTable": boolean;
-        "hideTooltip": boolean;
-        "hideLegend": boolean;
-        "hideAxes": boolean;
-        "rowLabel": string;
-        "emptyHeading": string;
-        "emptyText": string;
-    }
     interface CfMediaPlayerAttributes {
         "kind": MediaKind;
         "src": string;
@@ -25242,6 +24969,7 @@ declare namespace LocalJSX {
         "label": string;
         "striped": boolean;
         "compact": boolean;
+        "fillCells": boolean;
         "stacked": boolean;
         "totalsLabel": string;
         "subtotal": boolean;
@@ -25521,7 +25249,6 @@ declare namespace LocalJSX {
         "cf-live-region-announcer": CfLiveRegionAnnouncer;
         "cf-loading-overlay": Omit<CfLoadingOverlay, keyof CfLoadingOverlayAttributes> & { [K in keyof CfLoadingOverlay & keyof CfLoadingOverlayAttributes]?: CfLoadingOverlay[K] } & { [K in keyof CfLoadingOverlay & keyof CfLoadingOverlayAttributes as `attr:${K}`]?: CfLoadingOverlayAttributes[K] } & { [K in keyof CfLoadingOverlay & keyof CfLoadingOverlayAttributes as `prop:${K}`]?: CfLoadingOverlay[K] };
         "cf-masonry": Omit<CfMasonry, keyof CfMasonryAttributes> & { [K in keyof CfMasonry & keyof CfMasonryAttributes]?: CfMasonry[K] } & { [K in keyof CfMasonry & keyof CfMasonryAttributes as `attr:${K}`]?: CfMasonryAttributes[K] } & { [K in keyof CfMasonry & keyof CfMasonryAttributes as `prop:${K}`]?: CfMasonry[K] };
-        "cf-matrix-grid": Omit<CfMatrixGrid, keyof CfMatrixGridAttributes> & { [K in keyof CfMatrixGrid & keyof CfMatrixGridAttributes]?: CfMatrixGrid[K] } & { [K in keyof CfMatrixGrid & keyof CfMatrixGridAttributes as `attr:${K}`]?: CfMatrixGridAttributes[K] } & { [K in keyof CfMatrixGrid & keyof CfMatrixGridAttributes as `prop:${K}`]?: CfMatrixGrid[K] };
         "cf-media-player": Omit<CfMediaPlayer, keyof CfMediaPlayerAttributes> & { [K in keyof CfMediaPlayer & keyof CfMediaPlayerAttributes]?: CfMediaPlayer[K] } & { [K in keyof CfMediaPlayer & keyof CfMediaPlayerAttributes as `attr:${K}`]?: CfMediaPlayerAttributes[K] } & { [K in keyof CfMediaPlayer & keyof CfMediaPlayerAttributes as `prop:${K}`]?: CfMediaPlayer[K] };
         "cf-menubar": Omit<CfMenubar, keyof CfMenubarAttributes> & { [K in keyof CfMenubar & keyof CfMenubarAttributes]?: CfMenubar[K] } & { [K in keyof CfMenubar & keyof CfMenubarAttributes as `attr:${K}`]?: CfMenubarAttributes[K] } & { [K in keyof CfMenubar & keyof CfMenubarAttributes as `prop:${K}`]?: CfMenubar[K] };
         "cf-metric-strip": Omit<CfMetricStrip, keyof CfMetricStripAttributes> & { [K in keyof CfMetricStrip & keyof CfMetricStripAttributes]?: CfMetricStrip[K] } & { [K in keyof CfMetricStrip & keyof CfMetricStripAttributes as `attr:${K}`]?: CfMetricStripAttributes[K] } & { [K in keyof CfMetricStrip & keyof CfMetricStripAttributes as `prop:${K}`]?: CfMetricStrip[K] };
@@ -26185,13 +25912,6 @@ declare module "@stencil/core" {
              */
             "cf-masonry": LocalJSX.IntrinsicElements["cf-masonry"] & JSXBase.HTMLAttributes<HTMLCfMasonryElement>;
             /**
-             * A grid of rows and columns with a symbol and a status name in each cell, such as the state of each compliance control
-             * in each project. `rows` and `columns` are [{ key, label }]. `data` is [{ row, column, status, note }] by key.
-             * `statuses` is [{ key, label, short, tone, shape }]; the default is Implemented, Partly implemented, Not implemented,
-             * and Not applicable. Each status has a color and its own shape, and the cell shows its name when the column is wide enough.
-             */
-            "cf-matrix-grid": LocalJSX.IntrinsicElements["cf-matrix-grid"] & JSXBase.HTMLAttributes<HTMLCfMatrixGridElement>;
-            /**
              * A player for a video, a sound, or a virtual tour. Its controls stand under the picture and always show. `controls` chooses how many there are, and `place` where
              * it shows. Nothing plays before the reader asks for it, and only one player of a page plays at a time.
              * With the focus in the player, Space or K plays and pauses, Left and Right go 5 seconds, J and L 10 seconds, Up and Down change the volume, M turns the
@@ -26554,6 +26274,8 @@ declare module "@stencil/core" {
              * (`neutral`, `info`, `success`, `warning`, or `error`), `{ amount, direction, sentiment }` is a tag with the direction of the change,
              * `{ text, href }` is a link, and `{ slot }` holds a tag or other content of your own. `totals` is the values of the totals
              * row for the columns after the first.
+             * With `fill-cells`, a cell with a `tone` is filled with the color of the tone, for a table whose cells say a state for each pair of a row and a column.
+             * Its `icon` stands before its text, and `iconOnly` shows the icon alone: the text is still read aloud.
              * A cell that holds a tag, a control, or a chart names a slot, and the children of the table that have that slot name
              * are drawn in the cell. Name the slot `<column>-<row>`, for example `status-api-gateway`, so that the markup reads as a
              * table. Children with the same slot name share the cell. A slot name that no cell uses draws nothing. For example, the
