@@ -63,6 +63,19 @@ async function open(id: string, more = '', view: 'story' | 'docs' = 'story'): Pr
   return { page, faults };
 }
 
+// Changes the story of an open page as the menu does, without loading the page again. Gives what came of it: 'storyRendered' when it is drawn.
+const change = (page: Page, id: string): Promise<string> =>
+  page.evaluate(async (storyId) => {
+    const channel: { once: (name: string, heard: () => void) => void; emit: (name: string, value: object) => void } = Reflect.get(
+      globalThis,
+      '__STORYBOOK_ADDONS_CHANNEL__',
+    );
+    const ends = ['storyRendered', 'storyMissing', 'storyErrored', 'storyThrewException'];
+    const end = Promise.race(ends.map((name) => new Promise<string>((resolve) => channel.once(name, () => resolve(name)))));
+    channel.emit('setCurrentStory', { storyId, viewMode: 'story' });
+    return end;
+  }, id);
+
 const BUTTON = 'components-actions-button--sample-1';
 
 // The color of the page of a story in one theme.
@@ -184,22 +197,24 @@ describe('the browser of the library', () => {
     expect(used.filter(({ tag }) => !tags.has(tag))).toEqual([]);
   });
 
-  it('draws the first page, every page of tokens, and an item of each category with no fault', async () => {
+  it('draws the first page, every page of tokens, every example, and an item of each category with no fault', async () => {
     const places = new Map(
       entries.filter(({ type }) => type === 'story').map(({ id, title }) => [title.startsWith('Components/') ? title.split('/')[1] : title, id]),
     );
     const waiting = [...places.values()];
     const found: string[] = [];
     const work = async (): Promise<void> => {
+      const { page, faults } = await open(BUTTON);
       for (let id = waiting.pop(); id !== undefined; id = waiting.pop()) {
-        const { page, faults } = await open(id);
+        const end = await change(page, id);
         const isEmpty = await page
           .locator('#storybook-root > *')
           .first()
           .evaluate((one) => one.localName === 'div' && one.innerHTML === '');
-        found.push(...faults, ...(isEmpty ? [`${id}: an empty sample`] : []));
-        await page.close();
+        const isDrawn = end === 'storyRendered' && new URL(page.url()).searchParams.get('id') === id;
+        found.push(...faults.splice(0).map((fault) => `${id}, ${fault}`), ...(isEmpty || !isDrawn ? [`${id}: an empty sample, ${end}`] : []));
       }
+      await page.close();
     };
     await Promise.all([work(), work(), work(), work()]);
     expect(places.size).toBeGreaterThan(30);
