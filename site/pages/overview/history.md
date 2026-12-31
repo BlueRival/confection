@@ -1,3 +1,18 @@
+## 0.46.0 - 2026-12-31
+
+- Added: a level of `cf-pyramid-chart` can be split into parts with `children`, each with its own name and value.
+- Added: `cf-table` has `fill-cells`, which fills each cell that has a `tone` with the color of the tone.
+- Added: example pages: three home pages, three product pages, three landing pages and three blog posts.
+- Added: the sign-in page example has ten versions: a password, single sign-on, a code by email, a passkey, and accounts of Google, Outlook, Microsoft, iCloud and LinkedIn.
+- Added: `legend-only` on `cf-status-strip` draws its legend alone, for a page that shows the history of several services. With `hide-legend`, the line that says that a block opens is hidden too.
+- Changed: `cf-funnel-chart` has a new design, and shows the loss from each stage to the next. The new setting `shape` chooses between `columns` and `smooth`.
+- Changed: `cf-pyramid-chart` has a new design with levels of the same height. Before, the area of a level followed its value.
+- Changed: the example groups Pages and Screens are one group, Pages. The former example Home page is now Service start page.
+- Removed: `cf-matrix-grid`. Upgrade: use `cf-table` with `fill-cells`, as the example "Status matrix" shows. A cell is `{ text, tone, icon, iconOnly }`.
+- Fixed: checking the stylesheet of a component of your own took seconds when it held a very long number.
+- Fixed: `cf-status` broke a word in two when the text beside it needed the room.
+- Internal: a test of the parcel app says at which step it stops.
+
 ## 0.45.0 - 2026-12-30
 
 - Added: `cf-side-navigation` draws headings, lines, disabled entries, warnings and entries that are actions; `cf-primary-navigation` draws icons, disabled entries and actions. Both report a choice with `cf-select`.
