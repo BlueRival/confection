@@ -1,3 +1,8 @@
+## 0.46.3 - 2026-12-31
+
+- Internal: a slow package server of Ubuntu no longer fails a check.
+- Internal: the release step that measures the time of a release no longer fails.
+
 ## 0.46.2 - 2026-12-31
 
 - Internal: the library tests run in three groups, and the brand builder tests do a third less work.
