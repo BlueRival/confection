@@ -1,8 +1,9 @@
-// The media player in each engine, with a real sound: it plays, shows captions, answers the keys, and fits each place and each width.
+// The tests of the media player, which media-player.<engine>.test.ts runs in each engine, with a real sound: it plays, shows captions, answers the keys, and fits each place and each width.
 import type { Browser, Locator, Page } from 'playwright';
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, expect, it } from 'vitest';
 import { samples } from '../src/components/media/media-player/media-player.samples.ts';
-import { ENGINE_NAMES, launch } from './engines.ts';
+import { launch } from './engines.ts';
+import type { Engine } from './engines.ts';
 import { openLibraryPage, readPrefix, registerLibrary } from './open-library.ts';
 import { serveMelody } from './sound.ts';
 
@@ -12,7 +13,8 @@ const TAG = `${PREFIX}-media-player`;
 const NOTES = [262, 294, 330, 349, 392, 440, 494, 523, 494, 440, 392, 349];
 const SETTINGS = { ...samples[0]?.settings, transcript: '' };
 
-describe.each(ENGINE_NAMES)('the media player in %s', (engine) => {
+/** The tests of the media player in one engine. Each engine has a file of its own, so that no file takes 10 seconds on a CI machine. */
+export const testMediaPlayer = (engine: Engine): void => {
   let browser: Browser;
   let page: Page;
   let player: Locator;
@@ -185,4 +187,4 @@ describe.each(ENGINE_NAMES)('the media player in %s', (engine) => {
     }
     expect((await media()).time).toBeGreaterThan(0.1);
   });
-});
+};

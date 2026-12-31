@@ -18,11 +18,15 @@ const PREFERENCES = { 'media.volume_scale': '0.0', 'privacy.bounceTrackingProtec
 // This setting of WebKit has it paint on the processor, where the same list never stood still for more than 0.1 seconds.
 const PAINT_ON_THE_PROCESSOR = { WEBKIT_SKIA_ENABLE_CPU_RENDERING: '1' };
 
+// For each sound, WebKit on Linux asks five kinds of sound output for a device. A CI machine has none, so all five fail before the sound plays on a silent
+// output. This setting has it take the silent one at once. Other systems do not know the setting.
+const PLAY_ON_THE_SILENT_OUTPUT = { GST_PLUGIN_FEATURE_RANK: 'fakeaudiosink:MAX' };
+
 const optionsOf = (engine: Engine): LaunchOptions =>
   ({
     chromium: { args: ['--mute-audio'] },
     firefox: { firefoxUserPrefs: PREFERENCES },
-    webkit: { env: { ...process.env, ...PAINT_ON_THE_PROCESSOR } },
+    webkit: { env: { ...process.env, ...PAINT_ON_THE_PROCESSOR, ...PLAY_ON_THE_SILENT_OUTPUT } },
   })[engine];
 
 /** Starts the browser of an engine, silent. */

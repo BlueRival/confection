@@ -6,6 +6,12 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.46.3 - 2026-12-31
+
+- Internal: a slow package server of Ubuntu no longer fails a check.
+- Internal: the release step that measures the time of a release no longer fails.
+- Internal: the tests of the media player take less than 10 seconds and wait for no sound device.
+
 ## 0.46.2 - 2026-12-31
 
 - Internal: the library tests run in three groups, and the brand builder tests do a third less work.
