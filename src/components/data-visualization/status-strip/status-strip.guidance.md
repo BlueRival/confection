@@ -28,6 +28,16 @@ There are five: `operational`, `degraded`, `partial` for a partial outage, `outa
 these, and a range with another status is left out. `nodata` marks a time without a measurement, and can always be used. A block that several ranges touch
 shows the worst of them. `palette` changes the colors.
 
+### Show several services on one page
+
+Use one strip for each service, each under its own heading. Show the legend once, with `legend-only`, and give each strip `hide-legend`. With
+`hide-table` as well, list what happened in words below the strips.
+
+### What the blocks look like
+
+A block says its status by its shape as well as its color, so that people who do not see the colors can read it. A block of full height is operational. The
+shorter the block, the worse the status. A block in the middle of its room is planned maintenance, which is no fault.
+
 ## When not to use
 
 - A measured value for each day: use `chart`.

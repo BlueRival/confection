@@ -30,6 +30,12 @@ const trail = (host: HTMLElement): readonly string[] => {
   return way ? (Reflect.get(way, 'trail') as Array<{ text: string }>).map(({ text }) => text) : [];
 };
 
+/** Which parts a strip draws: the legend, the hint, the blocks and the table. */
+async function partsWith(settings: Record<string, boolean>): Promise<boolean[]> {
+  const host = await mountElement('cf-status-strip', { ...THREE_DAYS, finest: 'hour', ...settings });
+  return ['legend', 'hint', 'plot', 'table'].map((name) => allInside(host, `[part="${name}"]`).length > 0);
+}
+
 describe('status-strip', () => {
   it('renders cf-status-strip with its defaults', async () => {
     const host = await mount('<cf-status-strip></cf-status-strip>');
@@ -230,6 +236,17 @@ describe('a status strip that has no width', () => {
     } finally {
       vi.unstubAllGlobals();
     }
+  });
+
+  it('draws its blocks alone, or its legend alone, for a page with several strips', async () => {
+    expect(await partsWith({})).toEqual([true, true, true, true]);
+    expect(await partsWith({ hideLegend: true, hideTable: true })).toEqual([false, false, true, false]);
+    expect(await partsWith({ legendOnly: true })).toEqual([true, false, false, false]);
+  });
+
+  it('keeps the way back when its blocks stand alone', async () => {
+    const host = await mountElement('cf-status-strip', { ...THREE_DAYS, finest: 'hour', hideLegend: true, path: ['2026-10-01'] });
+    expect(allInside(host, '[part="breadcrumb"]')).toHaveLength(1);
   });
 
   it('keeps the day the reader is on when a key that moves nothing is pressed', async () => {

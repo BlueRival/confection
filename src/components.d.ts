@@ -7336,6 +7336,11 @@ export namespace Components {
          */
         "label": string;
         /**
+          * Draws the legend alone. A page with a strip for each of several services shows one legend, and gives the strips `hide-legend`, which also hides the line that says that a block opens.
+          * @default false
+         */
+        "legendOnly": boolean;
+        /**
           * The set of colors of the chart. Without one, it takes `chart.defaultPalette` of the config.
          */
         "palette"?: ChartPalette;
@@ -21917,6 +21922,11 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * Draws the legend alone. A page with a strip for each of several services shows one legend, and gives the strips `hide-legend`, which also hides the line that says that a block opens.
+          * @default false
+         */
+        "legendOnly"?: boolean;
+        /**
           * After it loses the focus.
          */
         "onCf-blur"?: (event: CfStatusStripCustomEvent<void>) => void;
@@ -24930,6 +24940,7 @@ declare namespace LocalJSX {
         "end": string;
         "step": StripStep;
         "finest": StripStep;
+        "legendOnly": boolean;
         "emptyHeading": string;
         "emptyText": string;
     }
