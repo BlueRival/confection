@@ -1,3 +1,8 @@
+## 0.46.2 - 2026-12-31
+
+- Internal: the library tests run in three groups, and the brand builder tests do a third less work.
+- Internal: a release no longer waits until npm shows its version.
+
 ## 0.46.1 - 2026-12-31
 
 - Added: a group of examples, Address Forms: the address form of 16 countries, and one for any other country. The example "Address form" is now "United States" and "United Kingdom" in that group.
