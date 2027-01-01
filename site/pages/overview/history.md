@@ -1,3 +1,8 @@
+## 0.46.5 - 2027-01-01
+
+- SECURITY.md says that version 0 is strictly for non-production use, and that all our software is used at your own risk and has no warranty.
+- SECURITY.md no longer promises a time for an answer or a fix for version 0.
+
 ## 0.46.4 - 2026-12-31
 
 - Internal: the tests of popups in a dialog take less than half the time.
