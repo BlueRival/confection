@@ -1,5 +1,12 @@
 # Security policy
 
+## Use at your own risk
+
+- Version 0 of any software from BlueRival or its subsidiaries is strictly for non-production use.
+  You use it at your own risk.
+- You also use our production software, version 1 and newer, at your own risk. None of our software
+  has a warranty.
+
 ## Reporting a vulnerability
 
 Do not open a public issue for a vulnerability.
@@ -10,10 +17,10 @@ reproduce it.
 
 ## What happens next
 
-- You get an answer within 5 working days.
-- A confirmed vulnerability is fixed and released within 30 days.
-- The advisory is published when the fix is released, or after 90 days at the latest, whichever comes first. The reporter is credited, unless they ask
-  not to be.
+- We read every report.
+- There is no service level (SLA) for version 0: we do not promise when a report is answered or when
+  a problem is fixed.
+- If we publish an advisory, it credits the reporter, unless they ask not to be named.
 
 ## Supported versions
 
@@ -21,6 +28,6 @@ Every version before 1.0.0 is a pre-release. Only the newest release gets securi
 
 | Version                   | Security fixes                                         |
 | ------------------------- | ------------------------------------------------------ |
-| The newest 0.y.z release  | Yes                                                    |
+| The newest 0.y.z release  | With no promise of a time                              |
 | Every older 0.y.z release | No                                                     |
 | 0.1.1 and older on npm    | No. Those versions are an unrelated package from 2012. |
